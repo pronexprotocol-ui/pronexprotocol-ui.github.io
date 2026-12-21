@@ -52,6 +52,13 @@ for (const [nome, W, H] of TAMANHOS) {
 
   // visitante sem conta: vê o site, com o menu, e não vê «O teu dia»
   { const [c, p] = await contexto(null); await p.goto(BASE + '/'); ok((await separadores(p)).map(x => x.n).join() === NOMES.join(), 'visitante: o Início tem os cinco separadores'); ok(!(await p.isVisible('#teu-dia')), 'visitante: não vê «O teu dia»'); await c.close(); }
+  // o cartão do topo de cada página do site começa por baixo do cabeçalho e da faixa dos separadores
+  { const [c, p] = await contexto(null), maus = [];
+    for (const u of ['/', '/servicos.html', '/portfolio.html', '/orcamento.html', '/sobre.html', '/contacto.html', '/study.html', '/privacidade.html']) {
+      const r = await p.goto(BASE + u); if (!r.ok()) { maus.push(u + ' (não abre)'); continue; }
+      const d = await p.evaluate(() => { const v = s => { const e = document.querySelector(s); if (!e || !e.offsetHeight) return null; const r = e.getBoundingClientRect(); return r.width > innerWidth / 2 ? r : null; }, t = document.querySelector('.hero, .page-hero'); const fundo = Math.max(...['.site-header', '.pxn'].map(v).map(r => (r ? r.bottom : 0))); return t ? Math.round(t.getBoundingClientRect().top - fundo) : null; });
+      if (d !== null && d < 0) maus.push(u + ' (' + -d + ' px tapados)'); }
+    ok(!maus.length, 'site: o topo das páginas não fica tapado pelo cabeçalho' + (maus.length ? ': ' + maus.join(', ') : '')); await c.close(); }
 
   const [c, p] = await contexto(DADOS);
   const partes = {};

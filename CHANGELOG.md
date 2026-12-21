@@ -3,7 +3,12 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
-## site-v4.0 · 21-12-2026 · uma só app, um só menu (Study 1.55.1, Freelancer 0.26.1)
+## site-v4.0.1 · 21-12-2026 · acertos no telemóvel (Study 1.55.1, Freelancer 0.26.1)
+- **Barra de baixo:** os nomes dos cinco separadores cabem sempre inteiros (a 375 px «Comunidade» ficava cortada).
+- **Topo das páginas do site:** no telemóvel e no tablet o cartão do topo começava 33 px por baixo do cabeçalho; agora vê-se inteiro. No Orçamento sai o espaço vazio por cima do título. Sai também a linha clara por baixo do cabeçalho.
+- **Ensaios:** o menu passa a ser testado a 320, 375, 820 e 1366 px e confirma que os nomes cabem e que o topo não fica tapado. A verificação do PIN do painel compara com o hash esperado (a antiga falhava por acaso, 1 em 510).
+
+## site-v4.0 · 21-12-2026 · uma só app, um só menu (Study 1.55.0, Freelancer 0.26.0)
 - **Um menu em todo o lado:** Início, Estudar, Trabalhos, Comunidade e Perfil, iguais no site, no Study e no Freelancer. Substitui os três menus antigos (16 separadores), a faixa Início · Study · Freelancer e o grupo «Apps PRONEX». Cada separador tem os seus ecrãs numa linha (telemóvel) ou na barra lateral (computador).
 - **«O teu dia»** no Início: exercícios que faltam, trabalhos à espera e mensagens por ler, só para quem usa a app naquele aparelho (resumo local `pronex-resumo`, que sai ao terminar a sessão).
 - **O antigo Início do Freelancer** foi repartido por Trabalhos › Resumo e Comunidade › Publicações.
