@@ -8,6 +8,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { chromium } from 'playwright-core';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -239,7 +240,13 @@ async function principal() {
     ok(await ve(adm.page, '#f-pin .erro:has-text("não são iguais")'), 'PIN diferentes são recusados');
     await adm.page.fill('#pin2', '2468'); await adm.page.click('#f-pin .btn');
     ok(await ve(adm.page, '[data-a="pn-sep"][data-s="mod"]', 15000), 'o PIN abre o painel');
-    ok(await ate(async () => { const c = await lerDoc('config/admin'); return !!(c && c.fields && c.fields.pinHash && !JSON.stringify(c).includes('2468')); }), 'o PIN fica guardado em config/admin (só o hash)');
+    // compara com o hash esperado: procurar «2468» no texto do documento falhava quando o hash, o sal ou as horas calhavam a ter esses algarismos
+    let docPin = null;
+    ok(await ate(async () => {
+      docPin = await lerDoc('config/admin'); const c = docPin && docPin.fields; if (!c || !c.pinHash || !c.salt) return false;
+      return c.pinHash.stringValue === createHash('sha256').update(c.salt.stringValue + ':2468').digest('hex')
+        && Object.keys(c).sort().join() === 'atualizado,pinHash,salt';
+    }), 'o PIN fica guardado em config/admin (só o hash)' + (docPin && docPin.fields ? '' : ' [sem documento]'));
     await adm.page.click('[data-a="pn-sep"][data-s="mod"]');
     ok(await ve(adm.page, '.citacao:has-text("começo hoje")', 15000), 'o administrador vê a mensagem denunciada');
     await adm.page.click('[data-a="pn-apagar-msg"]'); await adm.page.click('.folha .btn.perigo');
