@@ -129,7 +129,7 @@ function painelPin(g) {
 }
 // Entrada. Com o Firebase configurado, mostra o passo em que a conta está; sem ele (ou no modo de demonstração), o formulário local.
 let ERRO_NUVEM = '';
-const marca = () => '<div class="brand"><img src="icons/pronex-80.webp" alt="" width="40" height="41"><span class="px-marca">PRONEX</span></div>';
+const marca = () => '<a class="brand" href="../" aria-label="PRONEX, ir para o Início"><img src="icons/pronex-80.webp" alt="" width="40" height="41"><span class="px-marca">PRONEX</span></a>';
 const frase = '<h1>Pede ajuda a quem sabe. Mostra o que sabes fazer.</h1><p>Para alunos e professores da escola. Quem pede explica o que precisa. Quem faz ganha um trabalho real para o portefólio.</p>';
 function chaveEntrada() { return Nuvem.disponivel() && !Nuvem.modoDemo() ? 'n-' + (ERRO_NUVEM ? 'erro' : Nuvem.estado()) : 'demo'; }
 function ecraEntrada() {

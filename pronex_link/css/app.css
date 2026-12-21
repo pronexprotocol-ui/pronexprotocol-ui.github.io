@@ -226,7 +226,7 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc)}
 .regras{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.5}
 
 /* ---------- 12. Entrada ---------- */
-.entrada{max-width:520px;margin:0 auto;padding:28px 18px 40px;display:flex;flex-direction:column;gap:22px}
+.entrada{max-width:520px;margin:0 auto;padding:28px 18px calc(104px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:22px}
 .entrada .brand img{width:48px;height:48px}
 .entrada h1{font:800 clamp(30px,8vw,40px)/1.05 var(--f-display)}
 .entrada>p{color:var(--muted);font-size:17px;line-height:1.5}

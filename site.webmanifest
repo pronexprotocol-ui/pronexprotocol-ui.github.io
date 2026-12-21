@@ -2,7 +2,7 @@
   "id": "/",
   "name": "PRONEX",
   "short_name": "PRONEX",
-  "description": "PRONEX: o site do estúdio e, lá dentro, o Study para estudar e o Freelancer para pedidos, trabalhos e rede, com a mesma conta.",
+  "description": "PRONEX: estuda, pede e oferece trabalho e fala com a tua turma, com uma só conta. O início é o estúdio PRONEX.",
   "lang": "pt-PT",
   "dir": "ltr",
   "start_url": "/",
@@ -36,8 +36,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Study",
-      "short_name": "Study",
+      "name": "Estudar",
+      "short_name": "Estudar",
       "description": "Estudar para os testes",
       "url": "/pronex_study/",
       "icons": [
@@ -49,10 +49,10 @@
       ]
     },
     {
-      "name": "Freelancer",
-      "short_name": "Freelancer",
-      "description": "Pedidos, trabalhos e rede",
-      "url": "/pronex_link/",
+      "name": "Trabalhos",
+      "short_name": "Trabalhos",
+      "description": "Os teus trabalhos e pedidos",
+      "url": "/pronex_link/#trabalhos",
       "icons": [
         {
           "src": "/pronex_study/icons/v2/icon-192.png",
@@ -74,9 +74,9 @@
       ]
     },
     {
-      "name": "Pedidos",
-      "short_name": "Pedidos",
-      "url": "/pronex_link/#pedidos",
+      "name": "Conversas",
+      "short_name": "Conversas",
+      "url": "/pronex_link/#conversas",
       "icons": [
         {
           "src": "/pronex_study/icons/v2/icon-192.png",

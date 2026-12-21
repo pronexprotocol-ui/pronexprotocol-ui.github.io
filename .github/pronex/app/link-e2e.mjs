@@ -112,6 +112,23 @@ async function principal() {
     await entrar(rui.page, RUI, 'Rui Matos'); ok(true, 'Rui entra e cria o perfil (computador)');
     ok(!!(await lerDoc('consent/' + uRui)), 'a entrada regista a aceitação dos termos');
 
+    // ---------- 0.26: um só registo. Quem já tem perfil no Study não repete o nome nem a idade ----------
+    {
+      const MARTA = 'marta.link@exemplo.pt', uM = await conta(MARTA);
+      await escrever('perfis/' + uM, { nick: 'Marta Dias', curso: '12.º, Multimédia', cor: 3, foto: '', nivel: 2, streak: 1, xp: 40 });
+      await escrever('consent/' + uM, { versao: '1.9', idade13: true, termos: true });
+      const m = await abrir(browser, TEL, 'Marta');
+      await m.page.waitForSelector('#f-email', { timeout: 30000 }); await m.page.fill('#en-email', MARTA); await m.page.fill('#en-pass', PASS); await m.page.click('#f-email .btn.pri');
+      await m.page.waitForSelector('#f-perfil', { timeout: 20000 });
+      ok(await m.page.isVisible('.entrada .quem:has-text("Marta Dias")') && !(await m.page.isVisible('#en-nome')) && !(await m.page.isVisible('#en-idade')), 'quem já estuda na PRONEX não repete o nome nem a idade');
+      ok(await m.page.inputValue('#en-curso') === '12.º, Multimédia', 'o ano e curso vêm preenchidos');
+      await m.page.click('#f-perfil .btn.pri'); ok(await ve(m.page, '#en-erro'), 'sem aceitar as regras dos trabalhos não entra');
+      await m.page.check('#en-regras'); await m.page.click('#f-perfil .btn.pri');
+      await m.page.waitForSelector('.folha .passosg', { timeout: 20000 }); await m.page.click('.folha .btn.pri');
+      ok(await ate(async () => { const d = await lerDoc('link_pessoas/' + uM); return !!(d && d.fields.nome.stringValue === 'Marta Dias'); }, 15000), 'o perfil fica criado com o nome do registo');
+      await m.ctx.close();
+    }
+
     // ---------- perfil do Rui ----------
     await nav(rui.page, 'Perfil', true); await rui.page.click('[data-a="editar-perfil"]');
     await rui.page.fill('#ep-bio', 'Faço logótipos e cartazes em Illustrator.');

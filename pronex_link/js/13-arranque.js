@@ -51,7 +51,8 @@ function desenhar(topo) {
   talvezCarregarRede();
   const eu = DB && (!Nuvem.ativa() || Nuvem.estado() === 'dentro') ? Loja.eu() : null, app = $('#app'), ent = $('#entrada');
   if (!eu) {
-    app.hidden = true; $('#tabbar').hidden = true; ent.hidden = false;
+    app.hidden = true; ent.hidden = false;
+    $('#tabbar').hidden = false; window.pxMenu.pintar({ v: NAV.v });   // 0.26: na entrada também há menu, para voltar ao Início ou ir estudar
     const k = chaveEntrada(); if (ent.dataset.k !== k) { ent.dataset.k = k; ent.innerHTML = ecraEntrada(); ligarEntrada(); window.scrollTo(0, 0); }
     return;
   }
