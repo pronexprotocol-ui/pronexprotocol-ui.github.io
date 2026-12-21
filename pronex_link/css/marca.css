@@ -61,11 +61,11 @@ html.x13light,html.claro{--px-ac:#4A32D4}
 .pxn a,.tabbar a,.snav a{color:var(--muted,#A9B0D6);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .pxn a:focus-visible,.tabbar a:focus-visible,.snav a:focus-visible,.snav button:focus-visible{outline:2px solid var(--px-ac);outline-offset:-2px}
 @media (max-width:900px){
-  html body .tabbar{position:fixed;inset:auto 0 0 0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;justify-content:stretch;padding:6px max(4px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));
+  html body .tabbar{position:fixed;inset:auto 0 0 0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(min-content,1fr));gap:0;justify-content:stretch;padding:6px max(4px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));
     background:var(--bg2);border-top:1px solid var(--line);view-transition-name:px-barra}
   html body .tabbar[hidden]{display:none}
-  .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:50px;border-radius:14px;font:600 12px/1.2 "Inter","Segoe UI",system-ui,sans-serif}
-  .tabbar a>span:not(.pxb){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:50px;border-radius:14px;font:600 12px/1.2 "Inter","Segoe UI",system-ui,sans-serif}
+  .tabbar a>span:not(.pxb){white-space:nowrap}
   .tabbar svg{width:23px;height:23px;flex:none}
   .tabbar a[aria-current]{color:var(--px-ac);font-weight:700}
   .tabbar a[aria-current]::before{content:"";position:absolute;top:-7px;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:var(--px-ac)}

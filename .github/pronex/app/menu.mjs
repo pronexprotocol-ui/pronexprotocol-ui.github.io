@@ -13,7 +13,7 @@ let falhas = 0;
 const ok = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ ') + m); if (!c) falhas++; };
 const ler = f => readFileSync(path.join(RAIZ, f), 'utf8');
 const NOMES = ['Início', 'Estudar', 'Trabalhos', 'Comunidade', 'Perfil'];
-const TAMANHOS = [['telemóvel', 390, 844], ['tablet', 820, 1180], ['computador', 1366, 800]];
+const TAMANHOS = [['telemóvel estreito', 320, 640], ['telemóvel', 375, 812], ['tablet', 820, 1180], ['computador', 1366, 800]];
 
 /* ---------- código: uma só definição ---------- */
 console.log('\n== código ==');
@@ -47,7 +47,7 @@ for (const [nome, W, H] of TAMANHOS) {
   const contexto = async dados => { const c = await b.newContext({ viewport: { width: W, height: H }, locale: 'pt-PT', reducedMotion: 'reduce', serviceWorkers: 'block' });
     await c.addInitScript(d => { try { sessionStorage.setItem('pronex-splash', '1'); if (d && !localStorage.getItem('ensaio')) { localStorage.setItem('ensaio', '1'); Object.keys(d).forEach(k => localStorage.setItem(k, typeof d[k] === 'string' ? d[k] : JSON.stringify(d[k]))); } } catch (e) { /* sem acesso */ } }, dados);
     const p = await c.newPage(); p.on('pageerror', e => erros.push(e.message)); return [c, p]; };
-  const separadores = p => p.evaluate(pc => [...document.querySelectorAll(pc ? '#snav > a, .nav-links > li > a' : '.tabbar > a')].filter(a => a.offsetHeight).map(a => ({ n: a.querySelector('span').textContent.trim(), atual: a.getAttribute('aria-current') || '', h: Math.round(a.getBoundingClientRect().height), url: a.href })), pc);
+  const separadores = p => p.evaluate(pc => [...document.querySelectorAll(pc ? '#snav > a, .nav-links > li > a' : '.tabbar > a')].filter(a => a.offsetHeight).map(a => ({ n: a.querySelector('span').textContent.trim(), atual: a.getAttribute('aria-current') || '', h: Math.round(a.getBoundingClientRect().height), url: a.href, cabe: (s => { const r = s.getBoundingClientRect(), v = a.getBoundingClientRect(); return s.scrollWidth <= s.clientWidth + 1 || getComputedStyle(s).display === 'inline' ? r.left >= -0.5 && r.right <= innerWidth + 0.5 && r.width <= v.width + 1 : false; })(a.querySelector('span')) })), pc);
   const limpo = async p => { await p.waitForTimeout(350); await p.evaluate(() => document.querySelectorAll('.nsheet,.nsheet-bg,.x8sheet,.x8sheet-bg,.folha .x').forEach(e => (e.classList.contains('x') ? e.click() : e.remove()))); };
 
   // visitante sem conta: vê o site, com o menu, e não vê «O teu dia»
@@ -60,6 +60,7 @@ for (const [nome, W, H] of TAMANHOS) {
     ok(partes[k].map(x => x.n).join() === NOMES.join(), k + ': os mesmos cinco separadores, pela mesma ordem');
     ok(partes[k].filter(x => x.atual).length === 1, k + ': um só separador marcado (' + (partes[k].find(x => x.atual) || {}).n + ')');
     ok(partes[k].every(x => x.h >= 44), k + ': separadores com 44 px ou mais');
+    ok(partes[k].every(x => x.cabe), k + ': os nomes dos separadores cabem inteiros' + partes[k].filter(x => !x.cabe).map(x => ' (' + x.n + ')').join(''));
   }
   // o que a pessoa fez no Study aparece no Início
   await p.goto(BASE + '/'); await p.waitForTimeout(300);

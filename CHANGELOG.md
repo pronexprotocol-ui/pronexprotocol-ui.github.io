@@ -3,7 +3,7 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
-## site-v4.0 · 21-12-2026 · uma só app, um só menu (Study 1.55.0, Freelancer 0.26.0)
+## site-v4.0 · 21-12-2026 · uma só app, um só menu (Study 1.55.1, Freelancer 0.26.1)
 - **Um menu em todo o lado:** Início, Estudar, Trabalhos, Comunidade e Perfil, iguais no site, no Study e no Freelancer. Substitui os três menus antigos (16 separadores), a faixa Início · Study · Freelancer e o grupo «Apps PRONEX». Cada separador tem os seus ecrãs numa linha (telemóvel) ou na barra lateral (computador).
 - **«O teu dia»** no Início: exercícios que faltam, trabalhos à espera e mensagens por ler, só para quem usa a app naquele aparelho (resumo local `pronex-resumo`, que sai ao terminar a sessão).
 - **O antigo Início do Freelancer** foi repartido por Trabalhos › Resumo e Comunidade › Publicações.
