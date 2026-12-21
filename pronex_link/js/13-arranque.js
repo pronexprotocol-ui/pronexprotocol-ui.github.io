@@ -14,12 +14,10 @@ function aplicarTema() {
 }
 function pintarBarras() {
   const eu = Loja.eu(); if (!eu) return;
-  const nl = Loja.totalNaoLidas() + Loja.salasPorLer(), cv = Loja.convites().length, av = Loja.avisosPorLer();
-  const bolha = id => id === 'conversas' && nl ? '<span class="dot">' + nl + '</span>' : id === 'inicio' && cv ? '<span class="dot">' + cv + '</span>' : '';
-  const nav = SEPARADORES.map(s => '<button type="button" data-a="ir" data-v="' + s.id + '"' + (NAV.v === s.id ? ' aria-current="page"' : '') + '>' + ico(s.ico) + '<span>' + s.nome + '</span>' + bolha(s.id) + '</button>').join('');
-  $('#tabbar').innerHTML = nav;
+  const av = Loja.avisosPorLer(), pontos = { conversas: Loja.totalNaoLidas() + Loja.salasPorLer(), trabalhos: Loja.convites().length };
   const pq = $('#procurar'); if (pq && !pq.innerHTML) pq.innerHTML = ico('procurar');
-  $('#snav').innerHTML = nav + '<button type="button" data-a="procurar">' + ico('procurar') + '<span>Procurar</span><kbd>/</kbd></button><button type="button" data-a="avisos">' + ico('sino') + '<span>Avisos</span>' + (av ? '<span class="dot">' + av + '</span>' : '') + '</button>';
+  window.pxMenu.pintar({ v: NAV.v, pontos, avisos: av });
+  guardarResumo(eu, pontos, av);
   $('#sino').innerHTML = ico('sino') + (av ? '<span class="dot">' + av + '</span>' : '');
   $('#sino').setAttribute('aria-label', av ? 'Avisos, ' + av + ' por ler' : 'Avisos');
   $('#sidecard').innerHTML = avatar(eu) + '<div><b>' + esc(eu.nome) + '</b><span>' + esc(rotuloTipo(eu)) + '</span></div>';
@@ -30,11 +28,22 @@ function pintarBarras() {
   const trocar = Nuvem.ativa() ? '' : '<button type="button" data-a="trocar">Trocar</button>';
   $('#demo').innerHTML = (sp ? '<span>' + esc(sp) + '</span>' : Nuvem.ativa() ? '' : '<span>Demonstração. Estás a usar a app como <b>' + esc(eu.nome) + '</b>' + (/[.!?]$/.test(eu.nome) ? '' : '.') + '</span>') + trocar;
 }
+window.pxMenu.abrir = v => ACOES.ir({ v });   // a mesma ação dos outros botões: fecha folhas e repõe os separadores do ecrã
+window.pxMenu.procurar = () => ACOES.procurar({});
+window.pxMenu.avisos = () => ACOES.avisos({});
+// O nome que o ecrã tem no menu (js/marca.js)
+const nomeEcra = v => { for (const t of window.pxMenu.menu) for (const s of t.subs) if (s[1] === 'freelancer' && s[2] === v) return s[0] === 'Resumo' ? t.nome : s[0]; return 'PRONEX'; };
+// O resumo do dia, para o Início da PRONEX (o site) mostrar «O teu dia» (js/marca.js, pxResumo). Só números. Na demonstração não se guarda.
+function guardarResumo(eu, pontos, avisos) {
+  if (!Nuvem.ativa()) return;
+  const emCurso = Loja.emCurso(), aTratar = emCurso.filter(p => /^(Tens |Falta |Confirma )/.test(proximoPasso(p))).length;
+  window.pxResumo({ nome: String(eu.nome || '').slice(0, 30), trabalhos: emCurso.length, aTratar, avisos, pontos });
+}
 // Ao mudar de ecrã para um que mostra a rede, pede ao servidor o que mudou (a rede não chega em tempo real).
 let ultimoEcraRede = '';
 function talvezCarregarRede() {
   if (!Nuvem.ativa() || Nuvem.estado() !== 'dentro' || !NAV) return;
-  const sub = NAV.sub || {}, rede = ['inicio', 'freelancers', 'perfil', 'estudo', 'conversas'].includes(NAV.v) || ['post', 'grupo', 'vaga', 'pessoa', 'duvida', 'sessao', 'sala'].includes(sub.t) || (NAV.v === 'pedidos' && F.pedSeg === 'vagas');
+  const sub = NAV.sub || {}, rede = ['trabalhos', 'inicio', 'freelancers', 'perfil', 'estudo', 'conversas'].includes(NAV.v) || ['post', 'grupo', 'vaga', 'pessoa', 'duvida', 'sessao', 'sala'].includes(sub.t) || (NAV.v === 'pedidos' && F.pedSeg === 'vagas');
   const k = NAV.v + '/' + (sub.t || '') + '/' + (sub.id || sub.uid || '') + '/' + F.pedSeg + '/' + F.redeSeg + '/' + F.estSeg;
   if (rede && k !== ultimoEcraRede) Nuvem.carregarRede(); ultimoEcraRede = k;
 }
@@ -59,11 +68,11 @@ function desenhar(topo) {
   document.body.classList.toggle('modo-chat', emChat);
   document.body.classList.toggle('chat-aberto', emChat && !!NAV.sub);
   pintarBarras();
-  v.innerHTML = NAV.v === 'pedidos' ? ecraPedidos() : NAV.v === 'freelancers' ? ecraRede() : NAV.v === 'estudo' ? ecraEstudo() : NAV.v === 'conversas' ? ecraConversas() : NAV.v === 'perfil' ? ecraPessoa(DB.eu) : ecraInicio();
+  v.innerHTML = NAV.v === 'pedidos' ? ecraPedidos() : NAV.v === 'freelancers' ? ecraRede() : NAV.v === 'estudo' ? ecraEstudo() : NAV.v === 'conversas' ? ecraConversas() : NAV.v === 'perfil' ? ecraPessoa(DB.eu) : NAV.v === 'trabalhos' ? ecraTrabalhos() : ecraInicio();
   if (topo && !poupanca()) { v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); } // ao mudar de ecrã, o conteúdo entra com suavidade
   if (poupanca()) v.querySelectorAll('img[loading="lazy"]').forEach(im => { const b = document.createElement('button'); b.type = 'button'; b.className = 'img-poupada'; b.textContent = 'Mostrar imagem'; b.addEventListener('click', ev => { ev.stopPropagation(); b.replaceWith(im); }); im.replaceWith(b); });
   const sub = NAV.sub, ped = sub && sub.t === 'pedido' ? Loja.pedido(sub.id) : null, pes = sub && sub.t === 'pessoa' ? Loja.pessoa(sub.uid) : null, n = pintarContagem();
-  document.title = (n ? '(' + n + ') ' : '') + (ped ? ped.titulo : pes ? pes.nome : sub && sub.t === 'conversa' ? 'Conversa' : sub && sub.t === 'post' ? 'Publicação' : sub && sub.t === 'grupo' ? ((Loja.grupo(sub.id) || {}).nome || 'Grupo') : sub && sub.t === 'vaga' ? ((Loja.vaga(sub.id) || {}).titulo || 'Vaga') : sub && sub.t === 'duvida' ? ((Loja.duvida(sub.id) || {}).titulo || 'Dúvida') : sub && sub.t === 'sessao' ? ((Loja.sessao(sub.id) || {}).titulo || 'Sessão de estudo') : sub && sub.t === 'sala' ? ((Loja.sala(sub.id) || {}).nome || 'Conversa de grupo') : (SEPARADORES.find(s => s.id === NAV.v) || SEPARADORES[0]).nome) + ' · ' + APP_NOME;
+  document.title = (n ? '(' + n + ') ' : '') + (ped ? ped.titulo : pes ? pes.nome : sub && sub.t === 'conversa' ? 'Conversa' : sub && sub.t === 'post' ? 'Publicação' : sub && sub.t === 'grupo' ? ((Loja.grupo(sub.id) || {}).nome || 'Grupo') : sub && sub.t === 'vaga' ? ((Loja.vaga(sub.id) || {}).titulo || 'Vaga') : sub && sub.t === 'duvida' ? ((Loja.duvida(sub.id) || {}).titulo || 'Dúvida') : sub && sub.t === 'sessao' ? ((Loja.sessao(sub.id) || {}).titulo || 'Sessão de estudo') : sub && sub.t === 'sala' ? ((Loja.sala(sub.id) || {}).nome || 'Conversa de grupo') : nomeEcra(NAV.v)) + ' · PRONEX';
   try { const h = hashDe(NAV); if (location.hash !== h) history.replaceState(null, '', h); } catch (e) { /* sem histórico */ }
   verNovidades();
   if (!topo) Object.keys(porEnviar).forEach(id => { const el = document.getElementById(id); if (el) el.value = porEnviar[id]; });
@@ -86,7 +95,7 @@ function ligarEntrada() {
       e.preventDefault();
       const r = Loja.criarPerfil({ nome: $('#en-nome').value, tipo: $('[aria-checked=true]', g).dataset.tipo, curso: $('#en-curso').value, idade: $('#en-idade').checked, regras: $('#en-regras').checked });
       if (r.erro) return erro(r.erro);
-      ir('inicio'); if (!Loja.guiaVisto()) { Loja.verGuia(); ACOES.guia(); }
+      ir(CASA); if (!Loja.guiaVisto()) { Loja.verGuia(); ACOES.guia(); }
     });
   }
   // conta: entrar com email
@@ -100,12 +109,11 @@ function ligarEntrada() {
   const fp = $('#f-perfil');
   if (fp) {
     const g = tipoRadios(fp);
-    Nuvem.nomeDaStudy().then(n => { const i = $('#en-nome'); if (n && i && !i.value) i.value = n.slice(0, 40); });
     fp.addEventListener('submit', async e => {
       e.preventDefault(); const b = $('.btn.pri', fp); b.disabled = true; erro('');
       try {
         const r = await Nuvem.criarPerfil({ nome: $('#en-nome').value, tipo: $('[aria-checked=true]', g).dataset.tipo, curso: $('#en-curso').value, idade: $('#en-idade').checked, regras: $('#en-regras').checked });
-        if (r.erro) erro(r.erro); else { ir('inicio'); if (!Loja.guiaVisto()) { Loja.verGuia(); ACOES.guia(); } }
+        if (r.erro) erro(r.erro); else { ir(CASA); if (!Loja.guiaVisto()) { Loja.verGuia(); ACOES.guia(); } }
       } catch (x) { erro('Não foi possível criar o perfil (' + ((x && x.code) || 'erro') + ').'); }
       b.disabled = false;
     });
@@ -204,7 +212,7 @@ document.addEventListener('keydown', e => {
 // conversa: Enter envia, Shift+Enter muda de linha
 document.addEventListener('keydown', e => { if (e.target.id === 'msg-t' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); enviarMsg(e.target.form); } });
 // 0.21: botão (ou gesto) «voltar» do telemóvel. Antes saía da app; agora fecha a folha aberta, volta do ecrã de detalhe
-// ou regressa ao Início, e só depois sai. Há sempre um passo de histórico «de guarda» por cima do atual, posto a cada
+// ou regressa ao ecrã em que a secção abre, e só depois sai. Há sempre um passo de histórico «de guarda» por cima do atual, posto a cada
 // toque (o Chrome salta os passos postos sem um toque da pessoa).
 (function () {
   let armado = false, tam = 0;
@@ -214,20 +222,20 @@ document.addEventListener('keydown', e => { if (e.target.id === 'msg-t' && e.key
     armado = false;
     // uma ligação #pedido/… (ou location.hash = …) também dispara popstate, mas acrescenta um passo: não é «voltar»
     if (history.length !== tam) return;
-    const sair = !document.querySelector('.folha') && !NAV.sub && NAV.v === 'inicio';
+    const sair = !document.querySelector('.folha') && !NAV.sub && NAV.v === CASA;
     // o passo de baixo pode ter outro endereço (#pedidos…): repõe o do ecrã atual antes de o «hashchange» mudar de ecrã
     if (!sair) try { history.replaceState(null, '', hashDe(NAV)); } catch (e) { /* sem histórico */ }
     if (document.querySelector('.folha')) fecharFolha();
     else if (NAV.sub) voltar();
-    else if (NAV.v !== 'inicio') ir('inicio');
-    else history.back();   // já no Início, sem nada aberto: sai da app como antes
+    else if (NAV.v !== CASA) ir(CASA);
+    else history.back();   // já no ecrã em que abriu, sem nada aberto: sai da app como antes
   });
   ['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, e => { if (!armado && !(e.key && e.key !== 'Enter' && e.key !== ' ')) armar(); }, { capture: true, passive: true }));
 })();
 window.addEventListener('hashchange', () => {
   const h = location.hash.slice(1), l = lerLigacao(h);
   if (l) { LIGACAO = l; if (DB) desenhar(true); return; }
-  if (SEPARADORES.some(s => s.id === h) && (h !== NAV.v || NAV.sub)) { PILHA.length = 0; NAV = { v: h, sub: null }; desenhar(true); }
+  if (ECRAS.includes(h) && (h !== NAV.v || NAV.sub)) { PILHA.length = 0; NAV = { v: h, sub: null }; desenhar(true); }
 });
 // ao voltar à app, o título e o número no ícone ficam certos; avisos do sistema que abrem a app levam a ligação
 document.addEventListener('visibilitychange', () => { if (!document.hidden && DB && Loja.eu()) pintarContagem(); });
@@ -248,7 +256,7 @@ pintarRede();
   }
   // 0.16: ecrã de arranque da marca PRONEX (uma vez por sessão, comum ao Study; ver js/marca.js)
   if (typeof window.pxSplash === 'function') window.pxSplash();
-  const h = location.hash.slice(1); if (SEPARADORES.some(s => s.id === h)) NAV.v = h;
+  const h = location.hash.slice(1); if (ECRAS.includes(h)) NAV.v = h;
   if (Nuvem.disponivel() && !Nuvem.modoDemo()) {
     // Com conta: DB fica vazio até a conta e os dados chegarem (Nuvem chama desenhar).
     DB = null; desenhar(true);
@@ -263,6 +271,3 @@ pintarRede();
   }
 })();
 
-// Mudar de app: a lista fecha ao carregar fora dela ou em Escape.
-document.addEventListener('click', e => document.querySelectorAll('details.troca[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; }));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('details.troca[open]').forEach(d => { d.open = false; }); });

@@ -67,7 +67,13 @@ async function abrir(browser, tam, nome) {
   return { ctx, page, nome };
 }
 const ve = (page, sel, t = 8000) => page.locator(sel).first().waitFor({ state: 'visible', timeout: t }).then(() => true).catch(() => false);
-const nav = (page, nome, pc) => page.click(`${pc ? '#snav' : '#tabbar'} button:has-text("${nome}")`);
+// O menu da PRONEX (js/marca.js): cada ecrã abre-se pelo separador e, dentro dele, pela linha de ecrãs (telemóvel) ou pela barra lateral (computador).
+const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Conversas'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
+const nav = async (page, nome, pc) => {
+  const [t, e] = ECRAS[nome];
+  if (nome === 'Estudo') return page.evaluate(() => ir('estudo'));   // «Estudar» abre no Study; as Dúvidas são o único ecrã dele que vive aqui
+  await page.click(`${pc ? '#snav' : '#tabbar'} > a:has-text("${t}")`); await page.click(`${pc ? '#snav .pxf' : '#pxn'} a:has-text("${e}")`);
+};
 async function entrar(page, email, nome, tipo = 'aluno') {
   await page.waitForSelector('#f-email', { timeout: 30000 });
   await page.fill('#en-email', email); await page.fill('#en-pass', PASS); await page.click('#f-email .btn.pri');
@@ -196,7 +202,7 @@ async function principal() {
 
     // ---------- denúncia e moderação ----------
     await nav(ana.page, 'Pedidos'); await ana.page.click('[data-a="ped-seg"][data-s="abertos"]');
-    await prof.page.click('#tabbar button:has-text("Início")');
+    await nav(prof.page, 'Início');
     await prof.page.click('.hero [data-a="novo-pedido"]'); await prof.page.fill('#np-titulo', 'Vídeo do clube de Matemática');
     await prof.page.fill('#np-precisa', 'Um vídeo curto com imagens das sessões do clube.'); await prof.page.fill('#np-objetivo', 'Mostrar o clube aos alunos novos.'); await prof.page.check('#np-nota'); await prof.page.click('.folha form .btn.pri');
     ok(await ve(ana.page, '.pedb:has-text("Vídeo do clube")', 15000), 'o pedido do professor aparece à Ana');
@@ -301,12 +307,12 @@ async function principal() {
     // ---------- rede (0.13): publicar, reagir, comentar, ligar e mensagem direta ----------
     const uAna = await ana.page.evaluate(() => DB.eu);
     await ana.page.waitForTimeout(11000); // o último pedido da Ana foi há pouco (ritmo de 10 s)
-    await nav(ana.page, 'Início'); await ana.page.click('.compor-b'); await ana.page.fill('#po-t', 'Acabámos o cartaz do desporto escolar. Obrigada à equipa!'); await ana.page.click('#f-post .btn.pri');
+    await nav(ana.page, 'Publicações'); await ana.page.click('.compor-b'); await ana.page.fill('#po-t', 'Acabámos o cartaz do desporto escolar. Obrigada à equipa!'); await ana.page.click('#f-post .btn.pri');
     const achaPs = () => ana.page.evaluate(() => { const p = DB.posts.find(x => x.texto.startsWith('Acabámos o cartaz')); return p ? p.id : ''; });
     await ate(async () => !!(await achaPs()), 10000); const psId = await achaPs();
     ok(!!psId && await ate(async () => !!(await lerDoc('link_posts/' + psId)), 15000), 'a Ana publica no feed e fica no servidor');
-    await nav(rui.page, 'Início', true);
-    ok(await ve(rui.page, '#post-' + psId, 20000), 'a publicação chega ao feed do Rui ao abrir o Início');
+    await nav(rui.page, 'Publicações', true);
+    ok(await ve(rui.page, '#post-' + psId, 20000), 'a publicação chega ao Rui ao abrir Comunidade > Publicações');
     await rui.page.click('#post-' + psId + ' [data-a="reagir"]');
     ok(await ate(async () => !!(await lerDoc('link_reacoes/' + psId + '_' + uRui)), 15000), 'o Rui reage (documento próprio no servidor)');
     await rui.page.click('#post-' + psId + ' .post-a [data-a="abrir-comentarios"]'); await rui.page.fill('#com-' + psId, 'Ficou mesmo bem!'); await rui.page.press('#com-' + psId, 'Enter');

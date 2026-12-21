@@ -138,7 +138,7 @@ Object.assign(Loja, (function () {
   function cancelarSessao(id) {
     const s = sessao(id); if (!s || (s.uid !== DB.eu && !moderador())) return { erro: 'Só quem marcou a sessão a pode cancelar.' };
     if (s.cancelada) return { ok: true };
-    // quem se inscreveu vê «Cancelada» no Início (um aviso a cada pessoa passaria do limite do servidor)
+    // quem se inscreveu vê «Cancelada» em Trabalhos (um aviso a cada pessoa passaria do limite do servidor)
     return comEspaco(() => { s.cancelada = true; });
   }
   function ocultarSessao(id, oculto) { const s = sessao(id); if (!s || !moderador()) return { erro: 'Só a moderação pode ocultar.' }; return comEspaco(() => { s.oculto = !!oculto; }); }
@@ -158,7 +158,7 @@ Object.assign(Loja, (function () {
     if (uid !== DB.eu && (!s || s.uid !== DB.eu)) return { erro: 'Só quem marcou a sessão pode tirar alguém.' };
     return comEspaco(() => { DB.inscricoes = DB.inscricoes.filter(x => x !== i); });
   }
-  // Lembrete no Início: sessões minhas (marcadas ou inscritas) nas próximas 24 horas, a decorrer, ou canceladas e ainda por acontecer.
+  // Lembrete em Trabalhos > Resumo: sessões minhas (marcadas ou inscritas) nas próximas 24 horas, a decorrer, ou canceladas e ainda por acontecer.
   const proximasSessoes = () => sessoes({ minhas: true }).filter(s => fim(s) > Date.now() && (s.cancelada ? s.uid !== DB.eu && s.quando > Date.now() : s.quando - Date.now() < DIA));
 
   /* ---------- conversas de grupo ---------- */

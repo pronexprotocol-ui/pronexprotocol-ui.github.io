@@ -36,7 +36,6 @@
     // ----- Textos em português -----
     pt: {
       // Rótulos (aria-label) do botão do menu móvel: dizem o que o botão vai fazer
-      menuOpen: 'Abrir menu', menuClose: 'Fechar menu',
       // Botão do tema: o texto indica o modo para onde se vai mudar
       toLight: 'Mudar para modo claro', toDark: 'Mudar para modo escuro',
       // Botão do rodapé que pausa/retoma as animações
@@ -146,7 +145,6 @@
     // Mesmas chaves e mesma ordem do bloco português, para ser fácil comparar e manter as duas línguas.
     en: {
       // Rótulos do botão do menu móvel
-      menuOpen: 'Open menu', menuClose: 'Close menu',
       // Botões do tema e da pausa das animações
       toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
       motionPause: 'Pause animations', motionResume: 'Resume animations',
@@ -235,7 +233,7 @@
       }
     }
   };
-  // T: atalho para os textos da língua atual (ex.: T.menuOpen)
+  // T: atalho para os textos da língua atual (ex.: T.openNow)
   const T = TEXT[LANG];
 
   /* ---------- 01. UTILITÁRIOS ---------- */
@@ -324,42 +322,10 @@
   // Corre uma vez logo ao abrir (a página pode abrir a meio, ex.: ao recarregar ou com uma âncora #)
   onScroll();
 
-  // Menu móvel (botão hambúrguer)
-  const toggle = $('.nav-toggle'); // botão que abre/fecha o menu
-  const menu = $('#menu');         // a lista de links (o botão aponta para ela com aria-controls)
-  if (toggle && menu) {
-    // setMenu(open): abre (true) ou fecha (false) o menu, mantendo a acessibilidade em dia
-    const setMenu = (open) => {
-      // aria-expanded diz aos leitores de ecrã se o menu está aberto
-      toggle.setAttribute('aria-expanded', String(open));
-      // O nome do botão passa a dizer a ação seguinte ("Fechar menu" quando está aberto)
-      toggle.setAttribute('aria-label', open ? T.menuClose : T.menuOpen);
-      $$('.tab-mais').forEach((b) => b.setAttribute('aria-expanded', String(open)));   // v3.4: «Mais» da barra de baixo
-      menu.classList.toggle('is-open', open);
-      // menu-open no <body>: o CSS usa-a para impedir o scroll da página por trás do menu
-      document.body.classList.toggle('menu-open', open);
-      // Com o menu aberto (ocupa o ecrã todo), o resto da página fica "inerte":
-      // o Tab e os leitores de ecrã não passam para o que está tapado por trás.
-      $$('.skip-link, main, .site-footer, .mbar, .to-top, .wa-float, .lang-note, .tabbar a').forEach((el) => { el.inert = open; });
-      // O foco passa para o primeiro link (pequena espera: o menu aparece com uma transição)
-      // (volta-se a confirmar que o menu continua aberto, caso tenha sido fechado nesses 60 ms)
-      if (open) setTimeout(() => { const first = $('a', menu); if (first && menu.classList.contains('is-open')) first.focus(); }, 60);
-    };
-    // isOpen(): devolve true se o menu está aberto neste momento
-    const isOpen = () => menu.classList.contains('is-open');
-    // Clique no botão: alterna entre aberto e fechado
-    toggle.addEventListener('click', () => setMenu(!isOpen()));
-    // v3.4: no telemóvel o menu abre no «Mais» da barra de baixo (a app PRONEX não tem hambúrguer)
-    $$('.tab-mais').forEach((b) => b.addEventListener('click', () => setMenu(!isOpen())));
-    // Ao escolher um link do menu, este fecha-se (sobretudo para âncoras na mesma página)
-    $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
-    // Tecla Escape fecha o menu e devolve o foco ao botão, para quem usa teclado não se perder
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isOpen()) { setMenu(false); toggle.focus(); }
-    });
-    // Rodar o tablet ou alargar a janela com o menu aberto: fecha-o (em ecrãs largos o botão nem existe)
-    onMedia(window.matchMedia('(min-width: 960px)'), (e) => { if (e.matches && isOpen()) setMenu(false); });
-  }
+  // Menu da PRONEX (escrito por _nao-publicar/menu.js): na linha das páginas, a página atual fica à vista
+  const linhaPaginas = $('.pxn');
+  const paginaAtual = linhaPaginas && $('[aria-current]', linhaPaginas);
+  if (paginaAtual) linhaPaginas.scrollLeft = Math.max(0, paginaAtual.offsetLeft - 24);
 
   // Tema claro / escuro. A escolha fica guardada neste dispositivo; sem escolha, segue o tema do sistema.
   // (O tema é aplicado logo no <head>, para a página não "piscar"; aqui só acertamos o botão.)
@@ -2463,36 +2429,67 @@
     jump.addEventListener('focusin', (e) => e.target.scrollIntoView({ inline: 'nearest', block: 'nearest' }));
   });
 
-  // Enquanto se escreve num campo, a barra de ações de baixo esconde-se (não tapa o teclado)
+  // Enquanto se escreve num campo, a barra do formulário deixa de ficar presa em baixo (não tapa o teclado)
   document.addEventListener('focusin', (e) => {
     const el = e.target;
     // Conta como "a escrever" só os campos que abrem o teclado do telemóvel: rádios, caixas,
     // sliders e ficheiros ficam de fora. "!!el.matches" protege contra alvos sem matches (ex.: document).
     const typing = !!el.matches && el.matches('input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="file"]), textarea, select');
-    // A classe vai para <html> (root); o CSS esconde a barra .mbar enquanto ela existir
+    // A classe vai para <html> (root)
     root.classList.toggle('is-typing', typing);
   });
   // Ao sair do campo a barra volta; se o foco passar para outro campo, o focusin seguinte volta a pô-la
   document.addEventListener('focusout', () => root.classList.remove('is-typing'));
 
-  // "Ligar" que sabe as horas: os links de chamada do menu e da barra do telemóvel dizem
-  // (no título, lido também pelos leitores de ecrã) se estamos a atender agora ou quando abrimos.
-  // initCallState(): encontra os links tel: da barra do telemóvel (.mbar) e do menu (.menu-quick)
-  function initCallState() {
-    // [href^="tel:"] = links cujo endereço começa por "tel:" (os que fazem uma chamada)
-    const links = $$('.mbar a[href^="tel:"], .menu-quick a[href^="tel:"]');
-    if (!links.length) return;
-    // paint(): mesma informação do cartão "Ligar" (nextOpen), aqui no title e na classe call-open
-    const paint = () => {
-      const n = nextOpen();
-      if (!n) return;
-      links.forEach((a) => {
-        a.classList.toggle('call-open', n.open);
-        a.title = n.open ? T.openNow(n.end) : T.closedNow(n.when, n.start);
-      });
-    };
-    paint();
-    setInterval(paint, 60000);    // revê o estado a cada minuto
+  // O teu dia: quem usa a app neste aparelho vê, no Início, o que falta estudar, os trabalhos à espera e as mensagens por ler.
+  // Os números vêm de "pronex-resumo", um resumo que o Study e o Freelancer guardam no aparelho (js/marca.js, pxResumo) e que
+  // sai quando a pessoa termina a sessão. Nada disto vai para a internet.
+  function initTeuDia() {
+    let r = null;
+    try { r = JSON.parse(localStorage.getItem('pronex-resumo')); } catch (e) { return; }
+    const st = r && r.study, fr = r && r.freelancer;
+    if (!st && !fr) return;
+    const pontos = Object.assign({}, st && st.pontos, fr && fr.pontos), n = (v) => Math.max(0, Number(v) || 0);
+    const conta = (k, um, varios) => k + ' ' + (k === 1 ? um : varios);
+    // números por ver nos separadores do menu (em todas as páginas do site)
+    [['trabalhos', n(pontos.trabalhos)], ['comunidade', n(pontos.conversas)]].forEach(([id, k]) => {
+      if (k) $$('[data-pxt="' + id + '"]').forEach((a) => { const b = document.createElement('span'); b.className = 'pxb'; b.textContent = k > 99 ? '99+' : k; a.append(b); });
+    });
+    // quem usa a app abre os outros separadores a partir daqui: os ficheiros deles ficam guardados para abrirem logo
+    const rede = navigator.connection || {};
+    if ('serviceWorker' in navigator && location.protocol === 'https:' && !rede.saveData && !/2g/.test(rede.effectiveType || '')) {
+      window.addEventListener('load', () => setTimeout(() => ['/pronex_study/sw.js', '/pronex_link/sw.js'].forEach((f) => navigator.serviceWorker.register(f).catch(() => {})), 5000));
+    }
+    const sec = $('#teu-dia');
+    if (!sec) return;                                        // só a página inicial tem «O teu dia»
+    const cartoes = [];
+    if (st) {
+      // o dia guardado pode ser de ontem ou mais antigo: aí, hoje ainda não se fez nada
+      const dia = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const agora = new Date(), ontem = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() - 1);
+      const meta = n(st.meta) || 15, feitos = st.dia === dia(agora) ? n(st.hoje) : 0, falta = Math.max(0, meta - feitos), notas = [];
+      if (n(st.seq) && (st.dia === dia(agora) || st.dia === dia(ontem))) notas.push(conta(n(st.seq), 'dia seguido', 'dias seguidos'));
+      if (n(st.rever)) notas.push(conta(n(st.rever), 'tema para rever', 'temas para rever'));
+      if (st.dia === dia(agora) && st.teste != null && st.teste <= 7) notas.push(st.teste === 0 ? 'teste hoje' : st.teste === 1 ? 'teste amanhã' : 'teste daqui a ' + st.teste + ' dias');
+      cartoes.push(['estudar', !falta ? 'Objetivo de hoje cumprido' : feitos ? (falta === 1 ? 'Falta 1 exercício' : 'Faltam ' + falta + ' exercícios') : 'Hoje são ' + conta(meta, 'exercício', 'exercícios'), notas.join(', ') || 'Escolhe a disciplina e começa pelo primeiro', 'pronex_study/', Math.min(1, feitos / meta)]);
+    }
+    if (fr) {
+      const espera = n(fr.aTratar), curso = n(fr.trabalhos), convites = n(pontos.trabalhos), msgs = n(pontos.conversas), avisos = n(fr.avisos);
+      cartoes.push(['trabalhos', espera ? conta(espera, 'trabalho à tua espera', 'trabalhos à tua espera') : curso ? conta(curso, 'trabalho a decorrer', 'trabalhos a decorrer') : 'Sem trabalhos a decorrer', convites ? conta(convites, 'convite por responder', 'convites por responder') : 'Vê os pedidos abertos', 'pronex_link/#trabalhos']);
+      if (msgs || avisos) cartoes.push(['comunidade', msgs ? conta(msgs, 'mensagem por ler', 'mensagens por ler') : conta(avisos, 'aviso por ler', 'avisos por ler'), msgs && avisos ? conta(avisos, 'aviso por ler', 'avisos por ler') : 'Abre para veres', msgs ? 'pronex_link/#conversas' : 'pronex_link/#inicio']);
+    }
+    const nome = String((st && st.nome) || (fr && fr.nome) || '').trim().split(' ')[0];
+    if (nome) $('#dia-titulo').textContent = 'O teu dia, ' + nome;
+    // textContent e createElement (nunca innerHTML): o nome é escrito por pessoas
+    $('.dia-grid', sec).append(...cartoes.map(([id, titulo, nota, href, parte]) => {
+      const a = document.createElement('a'), t = document.createElement('b'), p = document.createElement('span');
+      a.className = 'dia-c'; a.href = href; t.textContent = titulo; p.textContent = nota;
+      const ic = $('.tabbar [data-pxt="' + id + '"] .ni'); if (ic) a.append(ic.cloneNode(true));
+      a.append(t, p);
+      if (parte != null) { const b = document.createElement('i'); b.className = 'dia-b'; b.style.setProperty('--p', parte); a.append(b); }
+      return a;
+    }));
+    sec.hidden = false; root.classList.add('tem-dia');
   }
 
   // Aviso discreto para quem tem o navegador noutra língua: "Also available in English"
@@ -2563,7 +2560,7 @@
   initBooking();                  // agenda de conversas (secção 11)
   // Os extras não são essenciais: se um falhar, o resto do site continua a funcionar
   // Cada um corre no seu próprio try/catch, por esta ordem (initPresetStart tem de vir depois de initLangNote)
-  [initOpenNow, initSwipe, initCallState, initLangNote, initPresetStart].forEach((fn) => {
+  [initOpenNow, initSwipe, initTeuDia, initLangNote, initPresetStart].forEach((fn) => {
     try { fn(); } catch (e) { /* segue sem este extra */ }
   });
 

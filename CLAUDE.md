@@ -18,8 +18,9 @@ Como se cumpre:
 - `js/guarda.js` (igual no Study e no Freelancer, primeiro script a correr) guarda no aparelho uma cópia dos dados antes de cada versão nova.
 
 ## Outras regras
-- Site, Study e Freelancer são tratados em conjunto: cada alteração é feita e testada nos três.
+- A PRONEX é uma só app com um só menu (Início, Estudar, Trabalhos, Comunidade, Perfil). O mapa está em `ESTRUTURA.md`. Site, Study e Freelancer são tratados em conjunto: cada alteração é feita e testada nos três.
+- O menu muda-se em dois sítios: `js/marca.js` (Study e Freelancer) e `fonte/_nao-publicar/menu.js` (site, que o escreve em todas as páginas). O ensaio `menu.mjs` falha se ficarem diferentes.
 - `css/marca.css` e `js/marca.js` têm de ser iguais byte a byte no Study e no Freelancer.
 - As regras do Firestore só são publicadas pelo Kaizer ou com a autorização dele.
 - Sem IA na nuvem dentro da app; sem segredos no código.
-- Ilustrações, ícones desenhados, o Nex e qualquer peça de design visual são feitos no Higgsfield (decisão do Kaizer, 25-11-2026). Não se desenham em código (SVG ou CSS).
+- O design é do Kaizer (decisão de 6-12-2026): ele faz as ilustrações, os ícones, o Nex e as animações no Illustrator, no After Effects e no Figma, e o código só as monta. Não se inventam peças visuais novas em código (SVG ou CSS). (Substitui a decisão de 25-11-2026, que as mandava fazer no Higgsfield.)

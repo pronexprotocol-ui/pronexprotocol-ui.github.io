@@ -12,7 +12,7 @@ const Nuvem = (function () {
   const MODO = 'pronex-link-modo';
   let A, Au, Fs, app, auth, fs, user = null, ativa = false, admin = false, professor = false, moderador = false, estado = 'carregar';
   let cota = { dia: '', n: 0 }, statsGeral = null;
-  let susp = null, perfilStudy = null, registoCache = null, pin = { estado: 'carregar', salt: '', hash: '', falhas: 0 }, tentativas = {}, porConfirmar = new Set(), ouvintes = [], ouvMsgs = {}, base = new Map(), dados = {}, primeira = {}, tempoDesenho = 0;
+  let aceitou = false, susp = null, perfilStudy = null, registoCache = null, pin = { estado: 'carregar', salt: '', hash: '', falhas: 0 }, tentativas = {}, porConfirmar = new Set(), ouvintes = [], ouvMsgs = {}, base = new Map(), dados = {}, primeira = {}, tempoDesenho = 0;
   const COLS = { pessoas: 'link_pessoas', pedidos: 'link_pedidos', propostas: 'link_propostas', conversas: 'link_conversas', perguntas: 'link_perguntas', recs: 'link_recs', avisos: 'link_avisos', denuncias: 'link_denuncias', pecas: 'link_pecas',
     posts: 'link_posts', comentarios: 'link_comentarios', reacoes: 'link_reacoes', ligacoes: 'link_ligacoes', validacoes: 'link_validacoes', testemunhos: 'link_testemunhos', visitas: 'link_visitas', grupos: 'link_grupos', membros: 'link_membros', vagas: 'link_vagas', candidaturas: 'link_candidaturas',
     duvidas: 'link_duvidas', respostas: 'link_respostas', votos: 'link_votos', sessoes: 'link_sessoes', inscricoes: 'link_inscricoes' };
@@ -50,11 +50,13 @@ const Nuvem = (function () {
     if (!user) { ativa = false; estado = 'fora'; desenhar(true); return; }
     if (!user.emailVerified && !user.isAnonymous) { ativa = false; estado = 'confirmar'; desenhar(true); return; }
     if (user.isAnonymous) { ativa = false; estado = 'anonimo'; desenhar(true); return; }
-    try { professor = (await Fs.getDoc(Fs.doc(fs, 'link_professores', user.email.toLowerCase()))).exists(); } catch (e) { professor = false; }
-    // administrador: só ele lê config/admin (os moderadores também leem denúncias, por isso não serve de teste)
-    try { await Fs.getDoc(Fs.doc(fs, 'config', 'admin')); admin = true; } catch (e) { admin = false; }
-    try { moderador = !admin && (await Fs.getDoc(Fs.doc(fs, 'link_moderadores', user.email.toLowerCase()))).exists(); } catch (e) { moderador = false; }
-    await prepararConta();
+    // 0.26: estas leituras saem todas ao mesmo tempo. Eram feitas uma a uma e atrasavam a abertura (cada uma espera pelo servidor).
+    const quem = user, email = user.email.toLowerCase(), existe = p => Fs.getDoc(Fs.doc(fs, ...p)).then(d => d.exists(), () => false);
+    const [prof, adm, mod] = await Promise.all([existe(['link_professores', email]),
+      Fs.getDoc(Fs.doc(fs, 'config', 'admin')).then(() => true, () => false),   // administrador: só ele lê config/admin (os moderadores também leem denúncias, por isso não serve de teste)
+      existe(['link_moderadores', email]), prepararConta()]);
+    if (user !== quem) return;   // entretanto a pessoa saiu ou mudou de conta
+    professor = prof; admin = adm; moderador = !adm && mod;
     DB = { v: 2, eu: user.uid, minha: user.uid, tema: lerLocal('tema') || 'escuro', texto: lerLocal('texto') || 'normal', pessoas: {}, pedidos: [], propostas: [], conversas: [], denuncias: [], avisos: [], perguntas: [], recs: [], pecas: [], posts: [], comentarios: [], reacoes: [], ligacoes: [], validacoes: [], testemunhos: [], visitas: [], grupos: [], membros: [], vagas: [], candidaturas: [], duvidas: [], respostas: [], votos: [], sessoes: [], inscricoes: [], salamsgs: [], lidas: {}, guardados: {}, bloqueios: {}, rascunhos: {}, guia: {} };
     const r = lerLocal('rascunho'); if (r) DB.rascunhos[user.uid] = r;
     if (lerLocal('guia')) DB.guia[user.uid] = true;
@@ -65,16 +67,18 @@ const Nuvem = (function () {
   // Registo na Pronex_Study (utilizadores/{uid}): as regras usam-no para o ritmo entre mensagens e publicações.
   // Quem só usou a Pronex_Link ainda não o tem: cria-se aqui, como a Pronex_Study faz.
   async function prepararConta() {
-    const me = user.uid;
+    const me = user.uid, email = user.email || '', L = (...p) => Fs.getDoc(Fs.doc(fs, ...p)).then(d => d, () => null);
+    const [perfil, aceite, ban, banE] = await Promise.all([L('perfis', me), L('consent', me), L('bans', me), email ? L('bansEmail', email) : null, registoConta(me)]);
+    perfilStudy = perfil && perfil.exists() ? perfil.data() : null;
+    aceitou = !!(aceite && aceite.exists() && aceite.data().idade13 === true);
+    // Suspensão (a mesma da Pronex_Study): por conta e por email
+    const ler = d => { if (!d || !d.exists()) return null; const v = d.data(), ate = v.ate && v.ate.toMillis ? v.ate.toMillis() : 0; return (!ate || ate > Date.now()) ? { motivo: String(v.motivo || ''), ate } : null; };
+    susp = ler(ban) || ler(banE);
+    if (!susp && perfilStudy && perfilStudy.banned === true) susp = { motivo: '', ate: 0 };
+  }
+  async function registoConta(me) {
     try { const u = await Fs.getDoc(Fs.doc(fs, 'utilizadores', me)); if (!u.exists()) { const st = Fs.serverTimestamp(); await Fs.setDoc(Fs.doc(fs, 'utilizadores', me), { uid: me, criadoEm: st, ultimoPost: st, ultimaMsg: st }); ritmoEm.ultimoPost = ritmoEm.ultimaMsg = Date.now(); }
       else { const v = u.data(), ms = t => (t && t.toMillis ? t.toMillis() : 0); ritmoEm.ultimoPost = ms(v.ultimoPost) || ms(v.criadoEm); ritmoEm.ultimaMsg = ms(v.ultimaMsg) || ms(v.criadoEm); } } catch (e) { console.warn('Pronex_Link: registo', e && e.code); }
-    try { const p = await Fs.getDoc(Fs.doc(fs, 'perfis', me)); perfilStudy = p.exists() ? p.data() : null; } catch (e) { perfilStudy = null; }
-    // Suspensão (a mesma da Pronex_Study): por conta e por email
-    susp = null;
-    const ler = d => { if (!d || !d.exists()) return null; const v = d.data(), ate = v.ate && v.ate.toMillis ? v.ate.toMillis() : 0; return (!ate || ate > Date.now()) ? { motivo: String(v.motivo || ''), ate } : null; };
-    try { susp = ler(await Fs.getDoc(Fs.doc(fs, 'bans', me))); } catch (e) { /* sem acesso */ }
-    if (!susp && user.email) try { susp = ler(await Fs.getDoc(Fs.doc(fs, 'bansEmail', user.email))); } catch (e) { /* sem acesso */ }
-    if (!susp && perfilStudy && perfilStudy.banned === true) susp = { motivo: '', ate: 0 };
   }
   // Traz o nome, a foto, a cor e os números da Pronex_Study para o perfil daqui (uma só identidade).
   function sincronizarIdentidade() {
@@ -461,8 +465,8 @@ const Nuvem = (function () {
     await new Promise(ok => setTimeout(ok, 300));
     return r;
   }
-  // Nome da Pronex_Study, para propor na criação do perfil.
-  async function nomeDaStudy() { return perfilStudy ? String(perfilStudy.nick || '') : ''; }
+  // 0.26: o que já se sabe da pessoa pelo registo do Study. Com isto, quem já tem conta não volta a preencher tudo.
+  const doRegisto = () => (perfilStudy && /^[^ ].{0,38}[^ ]$/.test(String(perfilStudy.nick || '')) ? { uid: user.uid, nome: perfilStudy.nick, curso: String(perfilStudy.curso || '').slice(0, 60), foto: typeof perfilStudy.foto === 'string' ? perfilStudy.foto : '', cor: Number.isInteger(perfilStudy.cor) ? perfilStudy.cor : 0, aceitou } : null);
   // Perguntas do pedido aberto (uma leitura em tempo real de cada vez).
   let pergPedido = '', pergParar = null;
   function verPerguntas(pid) {
@@ -559,5 +563,5 @@ const Nuvem = (function () {
     guardarFlags: f => Fs.setDoc(Fs.doc(fs, 'link_config', 'flags'), f),
     guardarPalavras: l => Fs.setDoc(Fs.doc(fs, 'link_config', 'filtro'), { palavras: l, por: user.uid, em: Date.now() }),
     ultimasMsgs: async (cid, mid) => { const s = await Fs.getDocs(Fs.query(Fs.collection(fs, 'link_conversas', cid, 'msgs'), Fs.orderBy('em'), Fs.limitToLast(40))); const l = s.docs.map(d => d.data()); const i = l.findIndex(m => m.id === mid); return i < 0 ? l.slice(-6) : l.slice(Math.max(0, i - 4), i + 3); }, publicarAnuncio, retirarAnuncio, listaPedidosProf, aprovarProfessor, pinEstado, abrirPin, criarPin, registar, registo, carregarRegisto, carregarSuspensoes, suspender, retirarSuspensao, apagarMsgAdmin,
-    enviar, entrarGoogle, entrarEmail, recuperar, enviarConfirmacao, jaConfirmei, sair, criarPerfil, nomeDaStudy, msgErro, professores, juntarProfessor, tirarProfessor, _mudancas: () => mudancas() };
+    enviar, entrarGoogle, entrarEmail, recuperar, enviarConfirmacao, jaConfirmei, sair, criarPerfil, doRegisto, msgErro, professores, juntarProfessor, tirarProfessor, _mudancas: () => mudancas() };
 })();

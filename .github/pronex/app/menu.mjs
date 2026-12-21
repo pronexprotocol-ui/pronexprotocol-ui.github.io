@@ -1,0 +1,101 @@
+// PRONEX · ensaio do menu único (site, Study e Freelancer).
+// Confirma que as três partes mostram o mesmo menu e que se chega a todos os ecrãs por ele, com cliques a sério,
+// no telemóvel, no tablet e no computador. Também confirma «O teu dia» no Início e que o visitante sem conta não o vê.
+// Correr em .github/pronex/app:  npm ci && node menu.mjs
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+const AQUI = path.dirname(fileURLToPath(import.meta.url)), RAIZ = path.resolve(AQUI, '../../..');
+let falhas = 0;
+const ok = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ ') + m); if (!c) falhas++; };
+const ler = f => readFileSync(path.join(RAIZ, f), 'utf8');
+const NOMES = ['Início', 'Estudar', 'Trabalhos', 'Comunidade', 'Perfil'];
+const TAMANHOS = [['telemóvel', 390, 844], ['tablet', 820, 1180], ['computador', 1366, 800]];
+
+/* ---------- código: uma só definição ---------- */
+console.log('\n== código ==');
+ok(ler('pronex_study/js/marca.js') === ler('pronex_link/js/marca.js'), 'js/marca.js é igual nas duas pastas');
+ok(ler('pronex_study/css/marca.css') === ler('pronex_link/css/marca.css'), 'css/marca.css é igual nas duas pastas');
+{
+  // os ícones do menu do site são os da app (os números podem estar escritos de outra forma: 3.5 e 3.500)
+  const nums = t => t.replace(/(\d*\.\d+)/g, x => String(+x)), m = ler('pronex_study/js/marca.js'), s = ler('fonte/_nao-publicar/menu.js');
+  for (const id of ['inicio', 'estudar', 'trabalhos', 'comunidade', 'perfil']) { const re = new RegExp(id + ": '(<[^']+)'"); ok(nums(re.exec(m)[1]) === nums(re.exec(s)[1]), 'ícone de «' + id + '» igual na app e no site'); }
+  for (const f of readdirSync(path.join(RAIZ, 'fonte')).filter(x => x.endsWith('.html'))) { const h = ler('fonte/' + f); if (/site-header/.test(h)) ok(NOMES.every(n => h.includes('<span>' + n + '</span>')) && /class="pxn"/.test(h) && /class="tabbar"/.test(h), f + ' tem o menu'); }
+}
+
+/* ---------- servidor: o site (fonte/) na raiz e as duas pastas da app ---------- */
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.avif': 'image/avif', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json' };
+const servidor = createServer(async (req, res) => {
+  let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
+  if (p.endsWith('/config.js')) { res.writeHead(200, { 'content-type': TIPOS['.js'] }); res.end('/* ensaio sem servidor */'); return; }
+  const f = [path.join(RAIZ, 'fonte', p), path.join(RAIZ, p)].find(x => x.startsWith(RAIZ) && existsSync(x));
+  if (!f) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); res.end(await readFile(f));
+});
+await new Promise(r => servidor.listen(8798, '127.0.0.1', r));
+const BASE = 'http://127.0.0.1:8798';
+const semente = nome => JSON.parse(readFileSync(path.join(AQUI, 'dados-antigos', nome), 'utf8')).localStorage || JSON.parse(readFileSync(path.join(AQUI, 'dados-antigos', nome), 'utf8'));
+const DADOS = Object.assign({}, semente('study-1.48.0.json'), semente('freelancer-0.22.0.json'), { 'pronex-link-modo': 'demo', 'x8-inst': '1' });
+const b = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE, headless: true } : { channel: 'chrome', headless: true });
+
+for (const [nome, W, H] of TAMANHOS) {
+  console.log('\n== ' + nome + ' ==');
+  const pc = W > 959, erros = [];
+  const contexto = async dados => { const c = await b.newContext({ viewport: { width: W, height: H }, locale: 'pt-PT', reducedMotion: 'reduce', serviceWorkers: 'block' });
+    await c.addInitScript(d => { try { sessionStorage.setItem('pronex-splash', '1'); if (d && !localStorage.getItem('ensaio')) { localStorage.setItem('ensaio', '1'); Object.keys(d).forEach(k => localStorage.setItem(k, typeof d[k] === 'string' ? d[k] : JSON.stringify(d[k]))); } } catch (e) { /* sem acesso */ } }, dados);
+    const p = await c.newPage(); p.on('pageerror', e => erros.push(e.message)); return [c, p]; };
+  const separadores = p => p.evaluate(pc => [...document.querySelectorAll(pc ? '#snav > a, .nav-links > li > a' : '.tabbar > a')].filter(a => a.offsetHeight).map(a => ({ n: a.querySelector('span').textContent.trim(), atual: a.getAttribute('aria-current') || '', h: Math.round(a.getBoundingClientRect().height), url: a.href })), pc);
+  const limpo = async p => { await p.waitForTimeout(350); await p.evaluate(() => document.querySelectorAll('.nsheet,.nsheet-bg,.x8sheet,.x8sheet-bg,.folha .x').forEach(e => (e.classList.contains('x') ? e.click() : e.remove()))); };
+
+  // visitante sem conta: vê o site, com o menu, e não vê «O teu dia»
+  { const [c, p] = await contexto(null); await p.goto(BASE + '/'); ok((await separadores(p)).map(x => x.n).join() === NOMES.join(), 'visitante: o Início tem os cinco separadores'); ok(!(await p.isVisible('#teu-dia')), 'visitante: não vê «O teu dia»'); await c.close(); }
+
+  const [c, p] = await contexto(DADOS);
+  const partes = {};
+  for (const [parte, url] of [['site', '/'], ['Study', '/pronex_study/'], ['Freelancer', '/pronex_link/']]) { await p.goto(BASE + url); await p.waitForTimeout(700); await limpo(p); partes[parte] = await separadores(p); }
+  for (const k of Object.keys(partes)) {
+    ok(partes[k].map(x => x.n).join() === NOMES.join(), k + ': os mesmos cinco separadores, pela mesma ordem');
+    ok(partes[k].filter(x => x.atual).length === 1, k + ': um só separador marcado (' + (partes[k].find(x => x.atual) || {}).n + ')');
+    ok(partes[k].every(x => x.h >= 44), k + ': separadores com 44 px ou mais');
+  }
+  // o que a pessoa fez no Study aparece no Início
+  await p.goto(BASE + '/'); await p.waitForTimeout(300);
+  ok(await p.isVisible('#teu-dia') && /O teu dia, \S+/.test(await p.textContent('#dia-titulo')), '«O teu dia» aparece a quem usa a app: ' + (await p.textContent('#dia-titulo')));
+  ok(/exercício|Objetivo/.test(await p.textContent('.dia-grid')), '«O teu dia» diz o que falta estudar: ' + (await p.textContent('.dia-c b')));
+
+  // todos os ecrãs, a partir do Início, só com cliques no menu
+  const MENU = await (async () => { await p.goto(BASE + '/pronex_study/'); await p.waitForTimeout(500); return p.evaluate(() => pxMenu.menu.map(t => ({ n: t.nome, subs: t.subs.map(s => s[0]) }))); })();
+  let vistos = 0;
+  for (const t of MENU) for (const s of t.subs) {
+    await p.goto(BASE + '/'); await p.waitForTimeout(150);
+    await p.click(`${pc ? '.nav-links > li' : '.tabbar'} > a:has-text("${t.n}")`); await p.waitForSelector(pc ? '#snav .pxf a' : '#pxn a', { timeout: 15000 }); await limpo(p);
+    const sub = `${pc ? '#snav .pxf' : '#pxn'} a:has-text("${s}")`;
+    await p.click(sub); await p.waitForTimeout(400); await limpo(p);
+    await p.waitForSelector(`${pc ? '#snav .pxf' : '#pxn'} a[aria-current="page"]:has-text("${s}")`, { timeout: 15000 }).catch(() => {});
+    const r = await p.evaluate(pc => { const a = document.querySelector((pc ? '#snav .pxf' : '#pxn') + ' a[aria-current="page"]'), t = document.querySelector(pc ? '#snav > a[aria-current]' : '.tabbar a[aria-current]');
+      const vista = [...document.querySelectorAll('[data-view]')].find(x => !x.hidden) || document.getElementById('vista');
+      return { s: a ? a.querySelector('span').textContent : '', t: t ? t.querySelector('span').textContent : '', texto: vista ? vista.innerText.trim().length : 0, sobra: document.documentElement.scrollWidth - innerWidth, onde: location.pathname + location.hash }; }, pc);
+    const bom = r.s === s && r.t === t.n && r.texto > 10 && r.sobra <= 0; if (bom) vistos++;
+    if (!bom) ok(false, t.n + ' › ' + s + ' ' + JSON.stringify(r));
+  }
+  ok(vistos === MENU.reduce((a, t) => a + t.subs.length, 0), 'chega-se a todos os ecrãs pelo menu (' + vistos + ')');
+
+  // recarregar fica no mesmo ecrã; voltar atrás regressa ao ecrã anterior, também de uma parte para a outra
+  await p.goto(BASE + '/pronex_study/#ranking'); await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => menuV()) === 'rank', 'recarregar no Ranking fica no Ranking');
+  await p.click(`${pc ? '#snav' : '.tabbar'} > a:has-text("Trabalhos")`); await p.waitForFunction(() => typeof NAV !== 'undefined'); await p.waitForTimeout(400);
+  await p.goBack(); await p.waitForFunction(() => typeof menuV === 'function'); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => menuV()) === 'rank', 'voltar atrás, de Trabalhos, regressa ao Ranking');
+  await p.goto(BASE + '/pronex_link/#conversas'); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => NAV.v) === 'conversas', 'um endereço antigo do Freelancer (#conversas) abre o ecrã certo');
+  // sair da conta apaga o resumo do dia
+  await p.evaluate(() => pxResumo(null)); await p.goto(BASE + '/'); ok(!(await p.isVisible('#teu-dia')), 'sem sessão, «O teu dia» deixa de aparecer');
+  ok(!erros.length, 'sem erros de JavaScript' + (erros.length ? ': ' + [...new Set(erros)].slice(0, 3).join(' | ') : ''));
+  await c.close();
+}
+await b.close(); servidor.close();
+console.log(falhas ? '\n' + falhas + ' problema(s).' : '\nMenu único: sem problemas.');
+process.exit(falhas ? 1 : 0);

@@ -3,11 +3,11 @@
 App para alunos e professores da escola: quem precisa publica um pedido, quem sabe fazer responde, e o trabalho concluído entra no portefólio de quem o fez.
 Segue a mesma organização da Pronex_Study: uma página só (`index.html`), folhas de estilo e ficheiros JavaScript normais, sem passo de compilação.
 
-## Estado desta versão (0.15.0)
+## Estado desta versão (0.26.0)
 
 Funciona **com contas verdadeiras**: a mesma conta e a mesma base de dados (Firebase, projeto `pronex-study`) da Pronex_Study.
 Quem já entrou na Pronex_Study no mesmo browser entra aqui sem voltar a escrever a palavra-passe (o site é o mesmo).
-O **modo de demonstração** continua disponível na entrada («Experimentar sem conta»): guarda tudo só no dispositivo, com pessoas de exemplo.
+O **modo de demonstração** (dados só no dispositivo, com pessoas de exemplo) existe só para os testes, em localhost.
 
 ### Novo na 0.15 (mensageiro e acabamentos)
 
@@ -138,11 +138,16 @@ Funcionalidades de rede profissional com a identidade da PRONEX (sem copiar o as
 - **Conversa:** cada mensagem com avatar, nome e hora; menu ⋯ para copiar, apagar (as próprias) ou denunciar (as dos outros).
 - **Painel:** só a conta de administrador (a das regras). Pede o PIN do painel da Pronex_Study (`config/admin`, hash com sal; 5 tentativas erradas bloqueiam 5 minutos; aberto 30 minutos). Separadores Resumo, Moderação, Utilizadores (suspender e retirar), Professores e Registo (`audit`, ações começadas por `link_`).
 
-## Dentro da app PRONEX (0.16)
+## Uma só app PRONEX (0.26)
 
-- Esta pasta é a secção **Freelancer** da app **PRONEX** (a outra é o Study, em `pronex_study/`). O manifesto é o do site (`../site.webmanifest`): instalada, é uma só app, «PRONEX».
-- `css/marca.css` e `js/marca.js` são **iguais** aos da Study (muda os dois ao mesmo tempo): topo com o escudo, «PRONEX» e «Freelancer», lista para mudar de secção, ecrã de arranque da marca (`pxSplash()`, chamado no início de `13-arranque.js`) e `localStorage["pronex-secao"]="freelancer"`.
-- `APP_NOME` passou a `'PRONEX'`; os textos que falavam da «Pronex_Study» dizem agora «Study». O ecrã de entrada (`marca()` em `09-ecra-mais.js`) usa o mesmo escudo de cristal (`icons/pronex.webp`).
+O mapa da app inteira está em `../ESTRUTURA.md`. O que toca a esta pasta:
+
+- Esta pasta tem os ecrãs **Resumo e Pedidos** (separador Trabalhos), **Publicações, Pessoas e Conversas** (Comunidade), **Dúvidas** (Estudar) e **Portefólio** (Perfil). A lista está em `ECRAS` (`04-pecas.js`); os nomes e a ordem no menu estão em `js/marca.js`.
+- `ecraTrabalhos()` e `ecraInicio()` (`05-ecra-inicio.js`) eram um só ecrã até à 0.25: o que tenho para fazer ficou em Trabalhos, o que os outros publicam ficou em Comunidade. Os endereços não mudaram (`#inicio` abre as publicações).
+- `pintarBarras()` diz a `pxMenu` o ecrã aberto e o que há por ver; `guardarResumo()` guarda os números de «O teu dia». Sair da conta apaga-os.
+- **Um só registo:** quem já tem perfil no Study (`perfis/{uid}`) não repete nome, foto nem idade (`Nuvem.doRegisto()`); confirma o ano e curso e aceita as regras dos trabalhos.
+- **Abertura:** as leituras da conta (`entrou` e `prepararConta`, `12-nuvem.js`) saem todas ao mesmo tempo.
+- `css/marca.css` e `js/marca.js` são **iguais** aos do Study (muda os dois ao mesmo tempo).
 
 ## Pastas
 
@@ -269,7 +274,6 @@ Limites (`LIMITES` em `01-dados.js`): 5 pedidos abertos por pessoa, 10 propostas
 - 0.15.1 (histórico): houve uma app PRONEX com separadores, em que esta app abria numa moldura (`fonte/app/`, site-v2.2). Na 0.16 foi substituída pela app PRONEX sem molduras (secção «Dentro da app PRONEX»). O código que, dentro de uma moldura, troca o Google por redirecionamento por abrir a app no ecrã inteiro (`12-nuvem.js`, `entrarGoogle`) ficou: fora de molduras não muda nada.
 
 ## O mesmo visual no site e nas secções (0.18.1)
-- A ordem é: site da PRONEX (início da app instalada, `start_url` "/") e, lá dentro, Study e Freelancer. A faixa do topo (`js/marca.js`) tem as abas Site · Study · Freelancer; não há outra forma de mudar de secção.
 - Site, Study e Freelancer usam a mesma paleta (fundo #090B1A, cartões #12152B, violeta #6F4FF2, ciano #7FE0FF; claro: #F4F5FA, #FFFFFF, #5B3DF5), títulos em Bricolage Grotesque e texto em Inter. No site, isto está no bloco «site-v3.0» de `fonte/style.css`.
 - `css/marca.css` e `js/marca.js` têm de ser iguais byte a byte no Study e no Freelancer (`cmp`).
 
@@ -288,7 +292,7 @@ Limites (`LIMITES` em `01-dados.js`): 5 pedidos abertos por pessoa, 10 propostas
 - `js/marca.js` (igual ao do Study): uma app instalada que abre direto nesta secção é enviada para o início do site (`../`), que é a entrada da app PRONEX.
 
 ## 0.21 · correções do relatório de testes
-- **Botão voltar** (`13-arranque.js`): um passo de histórico «de guarda» posto a cada toque; o `popstate` fecha a folha, volta do detalhe ou vai ao Início, e só no Início sai. Uma ligação `#pedido/…` também dispara `popstate`, mas aumenta `history.length`: aí não é «voltar».
+- **Botão voltar** (`13-arranque.js`): um passo de histórico «de guarda» posto a cada toque; o `popstate` fecha a folha, volta do detalhe ou vai a Trabalhos › Resumo, e só aí sai. Uma ligação `#pedido/…` também dispara `popstate`, mas aumenta `history.length`: aí não é «voltar».
 - **Gravação por campos** (`12-nuvem.js`): um documento que já existe vai com `update` só dos campos que mudaram (`deleteField` para os que saíram). Assim duas pessoas a mexer no mesmo pedido não se anulam nas regras.
 - **Curso privado**: com `cursoPrivado`, o `link_pessoas` leva `curso: ''` (as regras obrigam) e o curso fica em `link_privado.curso`; `reporCursoPrivado()` volta a pô-lo no perfil só neste dispositivo.
 - **Avisos do sistema** (`sistema()` em `02-loja.js`): as regras só aceitam os textos desta lista (`lkAvisoSistema`). Se mudares um texto, muda também a expressão regular nas regras. O nome vai sem pontos e tudo numa linha.

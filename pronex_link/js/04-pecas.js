@@ -1,16 +1,13 @@
 /* Pronex_Link · 04-pecas.js
    Navegação entre ecrãs e peças que se repetem em vários: cabeçalho, estado vazio, cartão de pedido e de pessoa. */
 'use strict';
-const SEPARADORES = [
-  { id: 'inicio', nome: 'Início', ico: 'inicio' },
-  { id: 'pedidos', nome: 'Pedidos', ico: 'pedidos' },
-  { id: 'estudo', nome: 'Estudo', ico: 'ajuda' },
-  { id: 'freelancers', nome: 'Rede', ico: 'pessoas' },
-  { id: 'conversas', nome: 'Conversas', ico: 'conversas' },
-  { id: 'perfil', nome: 'Perfil', ico: 'perfil' }
-];
-// NAV.v = separador ativo; NAV.sub = ecrã aberto por cima dele (um pedido, uma pessoa, uma conversa).
-let NAV = { v: 'inicio', sub: null };
+// Os ecrãs desta secção. O menu é o mesmo em toda a app PRONEX e está em js/marca.js (pxMenu): é lá que se diz em que
+// separador aparece cada um e com que nome (Trabalhos: trabalhos, pedidos · Comunidade: inicio, freelancers, conversas ·
+// Estudar: estudo · Perfil: perfil). Os endereços (#pedidos, #conversas…) já existiam antes do menu único e não mudam.
+const ECRAS = ['trabalhos', 'pedidos', 'inicio', 'freelancers', 'conversas', 'estudo', 'perfil'];
+const CASA = 'trabalhos';   // o ecrã em que a secção abre e para onde o botão «voltar» regressa
+// NAV.v = ecrã ativo; NAV.sub = o que está aberto por cima dele (um pedido, uma pessoa, uma conversa).
+let NAV = { v: CASA, sub: null };
 const PILHA = [];
 const FILTROS_INICIAIS = { perfTab: 'resumo', pnSep: 'res', pnQ: '', pedSeg: 'abertos', pedArea: '', pedQ: '', pedOrd: 'recentes', pedFmt: '', pesArea: '', pesQ: '', pesDisp: false, pesGuard: false, pesEscola: false, pedEscola: false, pesOrd: 'sugeridos', redeSeg: 'pessoas', vagaTipo: '', estSeg: 'duvidas', estArea: '', estExame: '', estEstado: 'todas', estQ: '', cvQ: '' };
 const F = Object.assign({}, FILTROS_INICIAIS);

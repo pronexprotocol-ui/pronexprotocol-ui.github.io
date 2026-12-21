@@ -441,7 +441,7 @@ a:hover { color: var(--white); }
    Começa transparente, por cima do hero. */
 .site-header {
   position: fixed;
-  inset: var(--pxt-h) 0 auto 0;      /* por baixo da faixa da app PRONEX */
+  inset: 0 0 auto 0;
   z-index: 100;
   height: var(--header-h);
   transition: background-color 0.3s, border-color 0.3s, backdrop-filter 0.3s;
@@ -487,59 +487,6 @@ a:hover { color: var(--white); }
 /* o nome não muda de cor no hover (anula o a:hover genérico) */
 .brand:hover { color: var(--white); }
 
-/* Menu: escondido no telemóvel, aberto pelo botão */
-/* Painel fixo logo abaixo do cabeçalho, com os links em coluna.
-   Fechado: transparente, 8px acima e visibility: hidden (assim os links não recebem
-   foco do teclado nem cliques). A animação de abrir/fechar usa opacidade e transform,
-   que são baratas para o navegador. A media query de ecrã largo transforma-o numa linha. */
-.nav-menu {
-  position: fixed;
-  inset: calc(var(--header-h) + var(--pxt-h)) 0 auto 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-2);
-  padding: var(--s-5);
-  background: var(--menu-bg);
-  border-bottom: 1px solid var(--line);
-  transform: translateY(-8px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s, transform 0.3s var(--ease), visibility 0.3s;
-}
-/* Classe posta pelo script.js ao carregar no botão do menu: o painel aparece e desce para o lugar */
-.nav-menu.is-open { opacity: 1; transform: none; visibility: visible; }
-
-/* Lista de links do menu, em coluna no telemóvel */
-.nav-links { list-style: none; display: flex; flex-direction: column; gap: var(--s-1); }
-/* Cada link ocupa a linha toda (display: block) para ter uma área de toque grande */
-.nav-links a {
-  position: relative;
-  display: block;
-  padding: var(--s-3) var(--s-2);
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--fs-lg);
-  color: var(--gray);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-/* Link em hover e link da página atual ficam brancos.
-   aria-current="page" vem do HTML e diz aos leitores de ecrã em que página se está;
-   o CSS aproveita o mesmo atributo para o destaque visual. */
-.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--white); }
-/* pontinho azul brilhante à esquerda do link da página atual
-   (top: 50% com translateY(-50%) centra-o na vertical) */
-.nav-links a[aria-current="page"]::before {
-  content: "";
-  position: absolute;
-  left: -8px; top: 50%;
-  width: 4px; height: 4px;
-  border-radius: 50%;
-  background: var(--electric);
-  box-shadow: 0 0 10px var(--electric);
-  transform: translateY(-50%);
-}
-
 /* Zona de botões à direita do cabeçalho */
 .nav-actions { display: flex; align-items: center; gap: var(--s-3); }
 
@@ -562,39 +509,6 @@ a:hover { color: var(--white); }
   box-shadow: 0 0 0 0 rgba(46, 230, 166, 0.6);
   animation: pulse 2s infinite;
 }
-
-/* Botão "hambúrguer" do menu no telemóvel: 44 por 44px, o tamanho mínimo de toque
-   recomendado; as três barras são <span> empilhados em coluna */
-.nav-toggle {
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  width: 44px; height: 44px;
-  padding: 0 12px;
-  background: transparent;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-}
-/* cada uma das três barras do ícone */
-.nav-toggle span {
-  display: block;
-  height: 2px;
-  background: var(--white);
-  border-radius: 2px;
-  transition: transform 0.3s var(--ease), opacity 0.2s;
-}
-/* Menu aberto (o script.js põe aria-expanded="true", que também informa os leitores de ecrã):
-   as barras de cima e de baixo descem/sobem 7px (2px de barra + 5px de gap) até ao centro
-   e rodam 45 graus em sentidos opostos, formando um "X"; a do meio desaparece. */
-.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-/* No HTML o botão vem antes do menu (ordem certa para o teclado), mas aparece no fim, à direita */
-/* order: 2 muda só a posição visual. A margem negativa calc(s-3 menos s-5) encurta o gap
-   grande da .nav, para o botão ficar à mesma distância dos outros botões de ação. */
-.nav > .nav-toggle { order: 2; flex: none; margin-left: calc(var(--s-3) - var(--s-5)); }
 
 /* Botão de chamada à ação do cabeçalho: escondido no telemóvel (há pouco espaço);
    aparece em ecrãs largos através das media queries */
@@ -2108,42 +2022,8 @@ address { font-style: normal; }
   /* Cabeçalho mais alto no portátil; como tudo usa a variável, o espaço por baixo do cabeçalho acompanha */
   :root { --header-h: 80px; }
 
-  /* Menu horizontal: o botão hambúrguer desaparece */
-  .nav-toggle { display: none; }
-  /* O painel do menu deixa de ser uma gaveta escondida (posicionada e invisível no telemóvel)
-     e passa a uma linha normal dentro do cabeçalho, sempre visível */
-  .nav-menu {
-    position: static;
-    flex-direction: row;
-    padding: 0;
-    background: none;
-    border: 0;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-  }
-  /* Links lado a lado e mais pequenos */
-  .nav-links { flex-direction: row; gap: var(--s-2); }
-  .nav-links a { font-size: var(--fs-sm); padding: var(--s-2) var(--s-3); }
-  /* Sublinhado animado: uma linha de 1px por baixo do link que começa com largura 0 (scaleX(0)) */
-  .nav-links a::after {
-    content: "";
-    position: absolute;
-    left: var(--s-3); right: var(--s-3); bottom: 2px;   /* da largura do texto, sem o padding */
-    height: 1px;
-    background: var(--electric);
-    transform: scaleX(0);
-    transform-origin: right;        /* ao sair do rato, a linha encolhe para a direita */
-    transition: transform 0.3s var(--ease);
-  }
-  /* Ao passar o rato, e na página atual (aria-current="page"), a linha cresce a partir da esquerda:
-     a troca de transform-origin faz a linha "entrar" pela esquerda e "sair" pela direita */
-  .nav-links a:hover::after, .nav-links a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
-  /* O marcador da página atual usado no menu do telemóvel deixa de ser preciso */
-  .nav-links a[aria-current="page"]::before { display: none; }
   /* Botão "Calcular orçamento" no cabeçalho, escondido no telemóvel */
   .nav-cta { display: inline-flex; }
-  .mobile-only { display: none; }   /* no desktop o botão "Calcular orçamento" substitui este link */
 
   /* Hero da página inicial em duas colunas: texto um pouco mais largo (1.1fr) do que o visual (0.9fr) */
   /* minmax(0, …): as colunas não mudam de largura quando o título troca de frase */
@@ -3079,100 +2959,11 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
    botão "Continuar" sempre visível e topo mais compacto.
    ========================================================================== */
 
-/* --- Menu em ecrã inteiro, com orçamento e contactos rápidos --- */
-/* Bloco extra no fim do menu do telemóvel (botão de orçamento + atalhos), separado dos links por uma linha */
-.menu-extra { display: grid; gap: var(--s-3); margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); }
-.menu-extra .btn { width: 100%; }                 /* botão à largura toda: fácil de tocar com o polegar */
-/* Pequeno título por cima dos atalhos de contacto */
-.menu-hint { font-family: var(--font-mono); font-size: var(--fs-xs);}
-/* Três atalhos de contacto lado a lado, em colunas iguais */
-.menu-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); }
-/* Cada atalho: ícone em cima, texto em baixo, centrados */
-.menu-quick a {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 12px 8px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-strong);
-  color: var(--white);
-  font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm);
-  text-decoration: none;
-}
-.menu-quick svg { width: 22px; height: 22px; color: var(--electric); }
-/* Horário de atendimento em letra pequena, por baixo dos atalhos */
-.menu-hours { font-size: var(--fs-xs); color: var(--gray-dim); text-align: center; margin: 0; max-width: none; }
-/* "Ligar" em horário de atendimento: ponto verde no canto (o script põe a classe call-open) */
-/* position: relative serve de referência ao ponto, que é posicionado em absoluto no canto superior direito */
-.call-open { position: relative; }
-.call-open::after { content: ""; position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
-/* Até 959px: abaixo do ponto em que o menu deixa de caber em linha no cabeçalho */
-@media (max-width: 959px) {
-  /* só no telemóvel: se a janela alargar com o menu aberto, a página não fica bloqueada */
-  /* overflow: hidden no body impede a página de deslizar por trás do menu aberto */
-  body.menu-open { overflow: hidden; }
-  .nav-actions { margin-left: auto; }      /* os botões (e o do menu, a seguir) ficam à direita */
-  /* menu compacto: os atalhos de contacto veem-se sem descer */
-  .nav-menu {
-    height: calc(100vh - calc(var(--header-h) + var(--pxt-h)));       /* para navegadores antigos, que não conhecem "svh" */
-    /* svh = altura do ecrã com as barras do navegador visíveis: o fundo do menu nunca fica escondido */
-    height: calc(100svh - calc(var(--header-h) + var(--pxt-h)));
-    overflow-y: auto;                            /* se o menu for mais alto do que o ecrã, desliza por dentro */
-    overscroll-behavior: contain;                /* ao chegar ao fim do menu, a página por trás não começa a deslizar */
-    padding-top: var(--s-3);
-    /* env(safe-area-inset-bottom) = espaço da barra de gestos dos iPhone: o último atalho não fica por baixo dela */
-    padding-bottom: calc(var(--s-6) + env(safe-area-inset-bottom));
-  }
-  /* Links do menu com 11px em cima e em baixo (alvo de toque confortável) e uma linha entre eles */
-  .nav-links a { padding: 12px var(--s-2); border-bottom: 1px solid var(--line); }
-}
-/* No computador os links estão no cabeçalho: o bloco extra do menu não é preciso */
-@media (min-width: 960px) { .menu-extra { display: none; } }
+@media (max-width: 959px) { .nav-actions { margin-left: auto; } }      /* os botões do cabeçalho ficam à direita */
 
-/* --- Barra de ações fixa em baixo: Ligar · WhatsApp · Orçamento --- */
-/* No computador a barra não existe (há o botão flutuante do WhatsApp e os links do cabeçalho) */
-.mbar { display: none; }
+/* --- Barra de baixo (o menu da PRONEX, ver o fim do ficheiro): espaço para ela no resto da página --- */
 @media (max-width: 959px) {
-  /* Barra presa ao fundo do ecrã, de ponta a ponta. z-index 94: acima do conteúdo e do
-     botão do WhatsApp (92), abaixo do cabeçalho (100) */
-  .mbar {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 94;
-    display: grid;
-    /* Ligar e WhatsApp com a mesma largura; o botão de orçamento (o principal) fica 1,5 vezes maior */
-    grid-template-columns: 1fr 1fr 1.5fr;
-    gap: var(--s-2);
-    /* em baixo soma-se a zona segura da barra de gestos do iPhone (env(safe-area-inset-bottom)) */
-    padding: var(--s-2) var(--s-3) calc(var(--s-2) + env(safe-area-inset-bottom));
-    background: var(--header-bg);
-    /* efeito de vidro: desfoca o que passa por trás (mais abaixo, na secção 23, é desligado no telemóvel por desempenho) */
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);   /* prefixo para o Safari */
-    border-top: 1px solid var(--line);
-    transition: transform 0.25s var(--ease);              /* desliza suavemente ao esconder-se */
-  }
-  /* Os três botões da barra: ícone e texto centrados, 48px de altura (bom alvo de toque).
-     min-width: 0 deixa o botão encolher dentro da grelha em vez de a fazer transbordar. */
-  .mbar a {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    min-width: 0;
-    min-height: 48px;
-    padding-inline: 12px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line-strong);
-    color: var(--white);
-    font-family: var(--font-display); font-weight: 600; font-size: var(--fs-sm);
-    text-decoration: none;
-  }
-  .mbar svg { flex: none; width: 20px; height: 20px; }   /* o ícone nunca é esmagado */
-  /* Ícone do WhatsApp no verde da marca */
-  .mbar .mbar-wa svg { color: var(--wa); }
-  /* Botão de orçamento: o único com fundo em degradé da marca, para ser a ação principal */
-  .mbar .mbar-cta { background: var(--grad-brand); border-color: transparent; color: var(--on-accent); box-shadow: 0 8px 24px -10px rgba(30, 58, 255, 0.8); }
-  /* enquanto se escreve num campo, a barra esconde-se para não tapar o teclado */
-  /* (o script põe a classe .is-typing; 110% empurra a barra um pouco mais do que a sua própria altura) */
-  .is-typing .mbar { transform: translateY(110%); }
-
-  /* A barra já tem WhatsApp: o botão flutuante sairia repetido */
+  /* O contacto está no menu: o botão flutuante do WhatsApp taparia a barra */
   .wa-float { display: none; }
   /* "Voltar ao topo" sobe para ficar por cima da barra (76px ≈ altura da barra) */
   .to-top { right: var(--s-3); bottom: calc(76px + env(safe-area-inset-bottom)); width: 44px; height: 44px; }
@@ -3182,9 +2973,6 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
   /* scroll-padding-bottom: ao saltar para um elemento (Tab, âncora), o navegador deixa esta folga em baixo */
   html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 
-  /* Orçamento: a barra do formulário ocupa o fundo (a barra de ações não aparece) */
-  /* .has-est-bar é a classe da página de orçamento (que tem a barra de estimativa) */
-  .has-est-bar .mbar { display: none; }
   .has-est-bar .site-footer { padding-bottom: var(--s-5); }
   /* :has() aplica a regra ao <html> quando a página contém .has-est-bar; a barra do formulário é mais alta (96px) */
   html:has(.has-est-bar) { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
@@ -3357,9 +3145,9 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
 /* backdrop-filter obriga o navegador a redesenhar o desfoque a cada movimento: em telemóveis
    mais fracos isso nota-se como "engasgos". Aqui troca-se por cores opacas. */
 @media (max-width: 959px) {
-  .site-header.is-scrolled, .mbar, .to-top { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .site-header.is-scrolled, .to-top { backdrop-filter: none; -webkit-backdrop-filter: none; }
   /* sem desfoque, o fundo semitransparente deixaria o texto por trás a ver-se: passa a opaco */
-  .site-header.is-scrolled, .mbar { background: var(--menu-bg); }
+  .site-header.is-scrolled { background: var(--menu-bg); }
   .to-top { background: var(--navy-2); }
 }
 
@@ -3458,28 +3246,12 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
 /* O site tem de funcionar mesmo que o script não carregue (bloqueadores, rede lenta, erro).
    html:not(.js) só se aplica nesse caso, porque é o script que põe a classe .js no <html>. */
 /* botões que só funcionam com o script não aparecem */
-html:not(.js) .theme-toggle, html:not(.js) .motion-toggle, html:not(.js) .nav-toggle { display: none; }
+html:not(.js) .theme-toggle, html:not(.js) .motion-toggle { display: none; }
 /* o cabeçalho ganha fundo (com script, só o ganha depois de se descer a página) */
 html:not(.js) .site-header { background: var(--header-bg); border-bottom-color: var(--line); }
 /* orçamento: o preço não é calculado na página (há uma tabela de preços no fim do formulário) */
 html:not(.js) .estimate, html:not(.js) .nav-est { display: none; }
-@media (max-width: 959px) {
-  /* o menu do telemóvel não abre sem script: o cabeçalho deixa de estar preso e mostra os links todos */
-  /* altura do cabeçalho a 0: as regras que somam --header-h (topo, âncoras, sticky) deixam de reservar espaço para ele */
-  html:not(.js) { --header-h: 0px; }
-  /* o cabeçalho volta ao fluxo normal da página e cresce com os links */
-  html:not(.js) .site-header { position: static; height: auto; background: var(--menu-bg); }
-  /* logótipo e botões numa linha, links por baixo (flex-wrap) */
-  html:not(.js) .nav { flex-wrap: wrap; height: auto; padding-block: var(--s-3); row-gap: var(--s-2); }
-  /* o painel do menu deixa de ser uma camada escondida: fica visível, numa linha própria (flex-basis 100%, order 3 = no fim) */
-  html:not(.js) .nav-menu { position: static; order: 3; flex: 0 0 100%; height: auto; padding: 0; overflow: visible; background: none; border: 0; opacity: 1; visibility: visible; transform: none; }
-  /* links lado a lado, a passar à linha seguinte quando não cabem */
-  html:not(.js) .nav-links { flex-direction: row; flex-wrap: wrap; gap: 0 var(--s-4); }
-  html:not(.js) .nav-links a { padding: 12px 0; border-bottom: 0; font-size: var(--fs-base); }
-  /* sem o marcador da página atual, que foi desenhado para o menu vertical */
-  html:not(.js) .nav-links a[aria-current="page"]::before { display: none; }
-  html:not(.js) .menu-extra { display: none; }
-}
+/* o menu são ligações normais: funciona igual sem script */
 
 /* --- Ecrãs muito estreitos (320–419px) --- */
 /* Barra do formulário de orçamento mais apertada, para Voltar, preço e Continuar caberem numa linha */
@@ -3488,14 +3260,8 @@ html:not(.js) .estimate, html:not(.js) .nav-est { display: none; }
   .form-nav .btn { padding-inline: 1rem; }
   .js .form-nav { padding-inline: var(--s-4); }
 }
-/* Abaixo de 480px as proporções fixas (1fr 1fr 1.5fr) apertavam os textos dos botões */
-@media (max-width: 479px) {
-  .mbar { grid-template-columns: auto auto 1fr; }   /* Ligar e WhatsApp à medida do texto; o orçamento fica com o resto */
-}
 /* Abaixo de 380px: menos espaço entre e dentro dos botões e letra de 13px */
 @media (max-width: 379px) {
-  .mbar { gap: 6px; }
-  .mbar a { gap: 4px; padding-inline: 8px; font-size: 0.8125rem; }
   .form-nav .btn { padding-inline: 0.85rem; }
 }
 /* Abaixo de 360px (telemóveis muito pequenos, ex.: 320px): logótipo mais pequeno e botões mais juntos no cabeçalho */
@@ -3551,7 +3317,6 @@ html:not(.js) .estimate, html:not(.js) .nav-est { display: none; }
   /* o cabeçalho deixa de estar fixo, por isso as âncoras já não precisam de lhe deixar espaço */
   html { scroll-padding-top: 1rem; }
   .site-header { position: absolute; }
-  body.menu-open .site-header { position: fixed; }     /* com o menu aberto o cabeçalho volta ao sítio */
   /* painéis que eram sticky passam a deslizar com a página */
   .estimate, .booking-summary, .finder-result, .guide-toc { position: static; }
 }
@@ -3559,8 +3324,6 @@ html:not(.js) .estimate, html:not(.js) .nav-est { display: none; }
 @media (max-height: 480px) and (max-width: 959px) {
   /* sem barras fixas em baixo, deixa de ser preciso reservar-lhes espaço */
   html, html:has(.has-est-bar) { scroll-padding-bottom: 0; }
-  .mbar { position: static; }
-  .is-typing .mbar { transform: none; }
   .js .form-nav { position: static; box-shadow: none; }
   .site-footer { padding-bottom: var(--s-5); }
   .to-top { bottom: var(--s-3); }          /* "voltar ao topo" desce para o canto, já não há barra por baixo */
@@ -3665,7 +3428,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
     --band-bg: #FFFFFF;
   }
   /* Sem desfoque: o texto por trás do vidro baixava o contraste do que está por cima */
-  .site-header.is-scrolled, .mbar, .to-top { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .site-header.is-scrolled, .to-top { backdrop-filter: none; -webkit-backdrop-filter: none; }
   /* Anel de foco do teclado mais grosso (3px) */
   :focus-visible { outline-width: 3px; }
   /* Campos de formulário com foco: o contorno usa a cor de destaque, bem visível */
@@ -3686,8 +3449,8 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   .opt-box .check { forced-color-adjust: none; border-color: ButtonText; }
   .opt input:checked + .opt-box .check { background: Highlight; border-color: Highlight; }
   .opt-box .check::after { background: HighlightText; }   /* o visto dentro da caixa */
-  /* Riscas do botão de menu e pontos das faixas: são desenhados com background, que este modo apagaria */
-  .nav-toggle span, .swipe-dot::before { forced-color-adjust: none; background: ButtonText; }
+  /* Pontos das faixas: são desenhados com background, que este modo apagaria */
+  .swipe-dot::before { forced-color-adjust: none; background: ButtonText; }
   /* Barras de progresso (orçamento e leitura dos guias) e ponto ativo, na cor de seleção */
   .progress-bar span, .read-progress, .swipe-dot[aria-current="true"]::before { forced-color-adjust: none; background: Highlight; }
 }
@@ -3737,7 +3500,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   }
   /* Esconde tudo o que só serve no ecrã: navegação, barras e botões flutuantes, decorações do topo,
      controlos das faixas, atalhos e filtros. !important ganha a qualquer display definido antes. */
-  .site-header, .site-footer, .mbar, .wa-float, .to-top, .lang-note, .read-progress, .skip-link,
+  .site-header, .site-footer, .wa-float, .to-top, .lang-note, .read-progress, .skip-link,
   .hero-grid, .terminal, .scroll-cue, .marquee, .swipe-ctrl, .jump, .filters { display: none !important; }
   body { background: #fff; color: #000; }
   body::before { display: none; }          /* sem os brilhos decorativos do fundo */
@@ -3958,14 +3721,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .apps-grid--page .app-card { padding: var(--s-7); }
 @media (max-width: 639px) { .app-card, .apps-grid--page .app-card { padding: var(--s-5); } }
 
-/* site-v2.1.1 · Com o link "Apps" o menu do computador tem seis entradas. Entre 960 e 1099px os links ficam com
-   menos margem lateral, para o botão "Calcular orçamento" do cabeçalho caber numa só linha (antes partia em duas
-   a 960px e o cabeçalho ficava mais alto). */
-@media (min-width: 960px) and (max-width: 1099px) {
-  .nav-links { gap: var(--s-1); }
-  .nav-links a { padding-inline: var(--s-2); }
-  .nav-links a::after { left: var(--s-2); right: var(--s-2); }
-}
+
 .nav-cta { white-space: nowrap; }
 
 /* ---------- site-v2.3 · A APP PRONEX: STUDY E FREELANCER ----------
@@ -4029,46 +3785,46 @@ picture { display: inline-block; line-height: 0; }
 .footer-links .with-icon, .faq-link, .marquee-track a, .extras li > a { min-height: 24px; display: inline-flex; align-items: center; }
 
 /* =====================================================================
-   v3.4 · O SITE COMO APP PRONEX (mesma estrutura do Study e do Freelancer)
-   Computador (≥ 960 px): barra lateral fixa à esquerda com o escudo, as páginas e o grupo «Apps PRONEX»
-   (Study e Freelancer), e em baixo o estado, a língua, o tema e o botão de orçamento.
-   Telemóvel: barra de cima só com a marca e os botões; barra de baixo com Início, Serviços, Study,
-   Freelancer e «Mais» (abre o menu com tudo o resto). As cores são as do Study (azul-noite, ciano, violeta).
+   O MENU DA PRONEX (v4.0) · o mesmo em toda a app
+   O site é o separador «Início»; Estudar, Trabalhos, Comunidade e Perfil são ecrãs do Study e do
+   Freelancer (css/marca.css tem lá as mesmas medidas). O HTML é escrito por _nao-publicar/menu.js.
+   Computador (≥ 960 px): barra lateral com os cinco separadores e, por baixo do Início, as páginas do site.
+   Telemóvel: cabeçalho com a marca, uma linha com as páginas do site e a barra de baixo com os cinco separadores.
    ===================================================================== */
-.ni { width: 20px; height: 20px; flex: none; }
-.nav-grupo { margin: var(--s-4) 0 var(--s-1); padding: 0 14px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray-dim); }
-.nav-links a { display: flex; align-items: center; gap: 12px; }
-.nav-links .mobile-only { display: list-item; }
-.nav-apps a .ni { color: var(--electric); }
+.ni { width: 21px; height: 21px; flex: none; }
+.nav-links, .nav-sub { list-style: none; margin: 0; padding: 0; }
+.nav-links a, .pxn a, .tabbar a { color: var(--gray); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.nav-links a:focus-visible, .pxn a:focus-visible, .tabbar a:focus-visible { outline: 2px solid var(--electric); outline-offset: -2px; }
+/* número de coisas por ver (mensagens e convites), posto pelo script a partir do resumo que a app deixa no aparelho */
+.pxb { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #FF7D8E; color: #3A0811; font: 700 11px/18px var(--font-body); text-align: center; flex: none; }
+.nav-menu, .tabbar, .pxn { display: none; }
 
-/* ---- Barra de baixo (telemóvel e tablet) ---- */
-.tabbar { display: none; }
 @media (max-width: 959px) {
+  :root { --pxt-h: 45px; }        /* a linha das páginas: todas as contas do topo da página já somam esta altura */
+  .pxn {
+    position: fixed; inset: var(--header-h) 0 auto 0; z-index: 99; height: var(--pxt-h);
+    display: flex; gap: 2px; padding: 0 10px; overflow-x: auto; scrollbar-width: none;
+    background: var(--menu-bg); border-bottom: 1px solid var(--line);
+  }
+  .pxn::-webkit-scrollbar { display: none; }
+  .pxn a { flex: none; display: inline-flex; align-items: center; padding: 0 10px; font: 600 14px/1 var(--font-body); border-block: 3px solid transparent; }
+  .pxn a[aria-current] { color: var(--white); border-bottom-color: var(--electric); }
   .tabbar {
-    position: fixed; inset: auto 0 0 0; z-index: 101;   /* por cima do cabeçalho e do menu do «Mais» */
-    display: grid; grid-template-columns: repeat(5, 1fr);
-    height: calc(var(--tab-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
-    background: var(--menu-bg); border-top: 1px solid var(--line);
+    position: fixed; inset: auto 0 0 0; z-index: 101;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: calc(var(--tab-h) + env(safe-area-inset-bottom)); padding: 0 4px env(safe-area-inset-bottom);
+    background: var(--menu-bg); border-top: 1px solid var(--line); view-transition-name: px-barra;
   }
-  .tabbar a, .tabbar button {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-    min-width: 0; padding: 6px 2px; border: 0; background: none; cursor: pointer;
-    font: 600 11.5px/1.1 var(--font-body); color: var(--gray); text-decoration: none;
-  }
-  .tabbar span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tabbar a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; font: 600 12px/1.2 var(--font-body); }
+  .tabbar a > span:not(.pxb) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tabbar .ni { width: 23px; height: 23px; }
-  .tabbar a[aria-current="page"], .tabbar .tab-mais[aria-expanded="true"] { color: var(--electric); }
-  .tabbar a:focus-visible, .tabbar button:focus-visible { outline: 2px solid var(--electric); outline-offset: -4px; border-radius: 12px; }
-  /* a barra de ações rápidas e o hambúrguer saem: o «Mais» faz o papel deles */
-  .mbar, .nav > .nav-toggle { display: none !important; }
-  .site-header .brand span { font-size: 1.1rem; }
-  /* o menu do «Mais» ocupa o espaço entre as duas barras e desliza sem mexer na página */
-  .nav-menu { max-height: calc(100dvh - var(--header-h) - var(--pxt-h)); overflow-y: auto; overscroll-behavior: contain;
-    padding-bottom: calc(var(--s-5) + var(--tab-h) + env(safe-area-inset-bottom)); }
-  .nav-links a { font-size: var(--fs-md, 1.05rem); padding: 12px 10px; border-radius: 14px; }
-  .nav-links a[aria-current="page"] { background: var(--navy-3); color: var(--white); }
-  .nav-links a[aria-current="page"]::before { display: none; }
+  .tabbar a[aria-current] { color: var(--electric); font-weight: 700; }
+  .tabbar a[aria-current]::before { content: ""; position: absolute; top: -1px; left: 50%; width: 28px; height: 3px; margin-left: -14px; border-radius: 0 0 3px 3px; background: var(--electric); }
+  .tabbar .pxb { position: absolute; top: 4px; left: calc(50% + 5px); }
+  .site-header, .site-header.is-scrolled { inset: 0 0 auto 0; background: var(--menu-bg); border-bottom-color: transparent; }
+  .site-header .brand span { font-size: 1.05rem; }
 }
+@media (max-width: 959px) and (max-height: 480px) { .pxn { position: absolute; } }
 
 /* ---- Barra lateral (computador) ---- */
 @media (min-width: 960px) {
@@ -4084,17 +3840,17 @@ picture { display: inline-block; line-height: 0; }
     flex-direction: column; align-items: stretch; justify-content: flex-start; gap: var(--s-5); min-height: 100%; height: auto;
   }
   .site-header .brand { padding: 0; }
-  .nav-menu { flex-direction: column; align-items: stretch; gap: 0; }
-  .nav-links { flex-direction: column; gap: 4px; }
-  .nav-links a {
-    font-family: var(--font-body); font-size: 15px; font-weight: 600;
-    padding: 11px 14px; border-radius: 14px; color: var(--gray);
-  }
-  .nav-links a::after, .nav-links a[aria-current="page"]::before { display: none; }
+  .site-header { view-transition-name: px-lado; }
+  .nav-menu { display: block; }
+  .nav-links { display: flex; flex-direction: column; gap: 4px; }
+  .nav-links a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border-radius: 14px; font: 600 15px var(--font-body); }
   .nav-links a:hover { background: rgba(var(--accent-rgb), 0.06); color: var(--white); }
-  .nav-links a[aria-current="page"] { background: var(--navy-3); color: var(--white); box-shadow: inset 3px 0 0 var(--electric); }
-  .nav-links a[aria-current="page"] .ni { color: var(--electric); }
-  .menu-extra { display: none; }
+  .nav-links > li > a[aria-current] { background: var(--navy-3); color: var(--white); box-shadow: inset 3px 0 0 var(--electric); }
+  .nav-links > li > a[aria-current] .ni { color: var(--electric); }
+  .nav-links .pxb { margin-left: auto; }
+  .nav-sub { display: flex; flex-direction: column; gap: 2px; margin: 4px 0 6px 24px; padding-left: 8px; border-left: 1px solid var(--line); }
+  .nav-sub a { min-height: 40px; padding: 0 12px; border-radius: 12px; font-size: 14px; }
+  .nav-sub a[aria-current] { color: var(--electric); }
   /* em baixo: estado, língua, tema e orçamento, num cartão como o do perfil no Study */
   .nav-actions {
     margin-top: auto; flex-wrap: wrap; justify-content: flex-start; gap: var(--s-2);
@@ -4108,8 +3864,37 @@ picture { display: inline-block; line-height: 0; }
   .read-progress { left: calc(var(--app-pad) + var(--side) + var(--app-gap)); right: var(--app-pad); }
   main > .hero, main > .page-hero, main .hero, main .page-hero { margin-inline: 0; }
 }
-@media print { .tabbar, .site-header { display: none; } main, .site-footer { margin-left: 0; } }
+@media print { .tabbar, .pxn, .site-header { display: none !important; } main, .site-footer { margin-left: 0; } }
 @media (max-width: 959px) { :root[data-theme="light"] .site-header, :root[data-theme="light"] .site-header.is-scrolled { background: var(--navy-2); } }
+/* ---- O teu dia (página inicial, só para quem usa a app neste aparelho) ---- */
+.dia { padding-block: var(--s-6) var(--s-5); }
+.dia[hidden] { display: none; }
+.dia h2 { font-size: var(--fs-2xl); margin-bottom: var(--s-4); }
+.dia-grid { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.dia-c {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; align-content: center;
+  padding: 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--navy-2); color: var(--white); text-decoration: none;
+}
+.dia-c:hover { border-color: var(--line-strong); color: var(--white); }
+.dia-c:focus-visible { outline: 2px solid var(--electric); outline-offset: 2px; }
+.dia-c .ni { grid-row: span 2; width: 26px; height: 26px; color: var(--electric); }
+.dia-c b { font: 700 1.05rem/1.25 var(--font-display); }
+.dia-c span { font-size: var(--fs-sm); color: var(--gray); }
+.dia-b { grid-column: 1 / -1; height: 6px; margin-top: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--electric), var(--electric)) no-repeat left / calc(var(--p) * 100%) 100%, var(--line); }
+/* com «O teu dia», o topo da marca fica mais baixo, para o dia aparecer logo a seguir */
+.tem-dia .hero { min-height: 0; }
+.tem-dia .hero .scroll-cue { display: none; }
+@media (max-width: 959px) {
+  .tem-dia .hero .hero-visual { display: none; }
+  .tem-dia .hero { padding-bottom: var(--s-6); }
+  .tem-dia .hero-actions { margin-bottom: 0; }
+}
+
+/* Passar do site para o Study ou o Freelancer é mudar de página: a transição faz com que pareça mudar de ecrã, com o menu parado. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
 /* v3.4: o topo de cada página é um cartão, como o «Estuda ao nível do teu objetivo» do Study:
    cantos redondos, degradé azul-violeta e a linha ciano → violeta em baixo. */
 .hero, .page-hero {

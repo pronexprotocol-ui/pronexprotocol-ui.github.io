@@ -18,7 +18,7 @@ for (const f of ordem.concat('sw.js')) {
   inicio.push([linha, f]); partes.push(t); linha += t.split('\n').length;
 }
 // Globais que a app define com window.X = … (e o RM do mapa de Matemática, e o claude do modo artefacto)
-const EXTRA = Object.fromEntries(['CR', 'ERRO_ENTRADA', 'ERRO_RESET', 'FIREBASE_CONFIG', 'PN', 'SYNC_ERR', 'TNEX', 'X26GR', 'XD', 'nexCrise', 'RM', 'claude', 'lottie', 'loadPyodide', 'PRONEX_EMULADOR'].map(k => [k, 'writable']));
+const EXTRA = Object.fromEntries(['CR', 'ERRO_ENTRADA', 'ERRO_RESET', 'FIREBASE_CONFIG', 'PN', 'SYNC_ERR', 'TNEX', 'X26GR', 'XD', 'nexCrise', 'RM', 'claude', 'lottie', 'loadPyodide', 'PRONEX_EMULADOR', 'pxMenu', 'pxResumo'].map(k => [k, 'writable']));
 const regras = { 'no-undef': 'error', 'no-dupe-keys': 'error', 'no-redeclare': 'error', 'no-unreachable': 'error', 'no-self-assign': 'error', 'no-dupe-else-if': 'error', 'no-unsafe-finally': 'error', 'no-unused-vars': 'off' };
 const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, ...EXTRA } }, rules: regras }] });
 const sw = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.serviceworker } }, rules: regras }] });

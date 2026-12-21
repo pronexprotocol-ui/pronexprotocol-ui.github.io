@@ -44,24 +44,10 @@ html body :focus-visible{outline:2px solid var(--nv-acc);outline-offset:2px}
 @media (max-width:900px){
   html body .topbar{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:0;padding-block:10px}
   html body .topbar .brand img{width:34px;height:34px}
-  html body .tabbar{background:var(--bg2);border-top:1px solid var(--line);padding-top:6px}
-  html body .tabbar button{position:relative;font:600 11px/1.2 var(--f-body);gap:4px;border-radius:14px;min-height:50px}
-  html body .tabbar button span{font-size:11px!important;font-weight:600}
-  html body .tabbar button:not([aria-current="page"]){color:var(--muted)!important}
-  html body .tabbar button[aria-current="page"]{color:var(--nv-acc)!important;background:transparent}
-  html body .tabbar button[aria-current="page"]::before{content:"";position:absolute;top:-7px;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:var(--nv-acc)}
-  html body .tabbar button[aria-current="page"] span{font-weight:700}
-  html body .tabbar svg{width:23px;height:23px}
-}
+                }
 html body #topstats .chipstat{background:var(--surface);border:0;border-radius:999px;padding:7px 12px;font:700 14px/1 var(--f-body);gap:6px}
 html body #topstats .x8bell{width:40px;height:40px;border-radius:999px;background:var(--surface);border:0;display:grid;place-items:center}
 html body .side .brand img{width:38px;height:38px}
-html body .side .brand b{font:800 20px var(--f-display)}
-html body .snav{gap:6px}
-html body .snav button{font:600 15px var(--f-body);padding:12px 14px;border-radius:14px;color:var(--muted)}
-html body .snav button:hover{background:var(--surface)}
-html body .snav button[aria-current="page"]{background:var(--surface2);color:var(--ink);box-shadow:inset 3px 0 0 var(--nv-acc)}
-html body .snav button[aria-current="page"] svg{color:var(--nv-acc)}
 
 /* ---------- 4. Botões ---------- */
 html body .x8p,html body .btn{font-family:var(--f-body);font-weight:700;border-radius:16px;min-height:52px;letter-spacing:0}
@@ -186,7 +172,6 @@ html body .x8empty{border:1px dashed var(--line2);border-radius:var(--nv-r-lg);b
 html body .badge{border-radius:var(--nv-r);background:var(--surface);border:1px solid var(--line)}
 html body .league{border-radius:var(--nv-r-lg)}
 html body .tip{border-radius:var(--nv-r);background:var(--surface);border:1px solid var(--line)}
-html body .x25fab{box-shadow:0 6px 20px rgba(0,0,0,.35)}
 
 /* ---------- 10. Separadores: um só estilo em toda a app ---------- */
 html body .seg,html body .x16modes{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
@@ -326,7 +311,7 @@ html body .xdnav.xdfix{position:sticky;bottom:12px;z-index:6;padding:10px;margin
 
 /* ---------- 14. Nex: conversa a toda a altura e respostas escritas com a matéria da app ---------- */
 #v-comm.nxmode .pagehead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-html body #v-comm.nxmode .chat.x25chat.nxchat{display:flex;flex-direction:column;padding:0;overflow:hidden;height:calc(100dvh - 176px - env(safe-area-inset-bottom));min-height:380px;border-radius:22px}
+html body #v-comm.nxmode .chat.x25chat.nxchat{display:flex;flex-direction:column;padding:0;overflow:hidden;height:calc(100dvh - 212px - env(safe-area-inset-bottom));min-height:380px;border-radius:22px}
 @media (min-width:761px){html body #v-comm.nxmode .chat.x25chat.nxchat{height:min(calc(100dvh - 150px),820px)}}
 html body .nxchat .x25hd{flex:none;gap:12px;padding:10px 14px;align-items:center}
 html body .nxchat .x25hd>.x8nex{flex:none;margin:0;width:40px}
@@ -409,7 +394,6 @@ html.x13light:root .fb.bad h3,html.x13light:root .fb .trap{color:var(--bad)}
 html.x13light:root .fb.ok h3{color:var(--ok)}
 html.x13light:root .x16lvh b{color:var(--ink)!important}
 /* o botão do Nex não fica por cima da entrada nem das folhas abertas */
-body:has(#x8onb) .x25fab,body:has(.x11sh) .x25fab,body:has(.x8sheet) .x25fab,body:has(.x8sh) .x25fab,body:has(.nsheet) .x25fab{display:none!important}
 @media (max-width:899px){#v-home::after,#v-study::after{content:"";display:block;height:72px}}
 /* durante um exercício, os avisos aparecem em cima, para não taparem «Seguinte» */
 body:has(.xdnav.xdfix) .toast{bottom:calc(178px + env(safe-area-inset-bottom,0px))}
@@ -432,11 +416,6 @@ html body .x8fb img,html body .x8fb .x8nex,html body .x8fb svg:first-child{width
 html body .x8fb .xp{font-size:15px;padding:2px 10px}
 body:has(.x8fb.show) #v-play{padding-bottom:0}
 /* barra de navegação: etiquetas com 12 px */
-html body .tabbar button,html body .tabbar button span{font-size:12px!important}
-/* botão do Nex encolhe enquanto se desliza para baixo e volta ao parar */
-html body .x25fab{transition:transform .25s ease,opacity .25s ease}
-body.nxrolar .x25fab{transform:scale(.72);opacity:.7}
-@media (prefers-reduced-motion:reduce){html body .x25fab{transition:none}}
 html body .x8fb>:first-child{width:40px!important;height:40px!important;min-width:40px;max-width:40px;margin:0!important;flex:none;overflow:hidden}
 html body .x8fb>:first-child *{max-width:40px;max-height:40px}
 html body .x8fb>div:nth-child(2){flex:1;text-align:left}
@@ -480,7 +459,7 @@ html body .x38fun li{display:grid;grid-template-columns:1fr auto 3.2em;align-ite
 html body .x38fun li em{font-style:normal;text-align:right;font-size:13px}
 html body .x38fun li i{grid-column:1/-1;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--nv-pri,#4F8CFF) var(--w),rgba(127,127,127,.2) var(--w))}
 /* 1.39: «Reportar um problema» no topo do Perfil (js/08) */
-html body .x39rep{display:flex;justify-content:flex-end;margin:-4px 0 12px}
+html body .x39rep{display:flex;justify-content:flex-end;margin:12px 0}
 html body .x39rep button{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 html body .x39rep svg{width:18px;height:18px}
 /* 1.39: acessibilidade (axe-core): contraste dos canais calmos e dos emblemas bloqueados */
@@ -490,20 +469,6 @@ html body .badge.locked .bi{opacity:.45;filter:grayscale(1)}
 html body .badge.locked span{color:var(--muted)}
 html body .msgs:focus-visible,html body .tbl:focus-visible{outline:2px solid var(--nv-pri,#4F8CFF);outline-offset:2px}
 
-/* ---------- Mudar de app (Study, Link, site): o nome da app no topo abre a lista ---------- */
-.troca{position:relative;min-width:0}
-.troca>summary{list-style:none;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
-.troca>summary::-webkit-details-marker{display:none}
-.troca>summary .seta{width:16px;height:16px;flex:none;color:var(--muted);transition:transform .15s}
-.troca[open]>summary .seta{transform:rotate(180deg)}
-.troca-m{position:absolute;z-index:80;top:calc(100% + 8px);left:0;width:max-content;min-width:230px;max-width:calc(100vw - 32px);display:grid;gap:2px;padding:6px;border-radius:16px;background:var(--surface);border:1px solid var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.45)}
-.troca-m a{display:grid;grid-template-columns:36px 1fr;column-gap:10px;align-items:center;padding:8px 10px;min-height:52px;border-radius:12px;color:var(--ink);text-decoration:none}
-.troca-m a img{grid-row:span 2;width:36px;height:36px;border-radius:10px;filter:none}
-.troca-m a b{display:block;font:700 15px/1.2 var(--f-display);letter-spacing:0}
-.troca-m a span{font-size:12.5px;color:var(--muted)}
-.troca-m a:hover,.troca-m a[aria-current]{background:var(--surface2)}
-.topbar .troca{flex:1 1 auto}
-.topbar .troca>summary{width:max-content;max-width:100%}
 
 /* ---------- 1.47 · Início arrumado ---------- */
 /* «O que estudas?» fica numa linha; abre ao carregar */
@@ -521,3 +486,10 @@ html body .nvhome>.xdtoday{margin:0}
 /* o convite para instalar deixa de ser a primeira coisa do ecrã */
 html body #v-home>.instcard{margin:22px 0 0}
 
+
+/* ---------- 1.55 · topo no telemóvel ---------- */
+/* A pesquisa e os avisos cabem sempre; o XP fica no Hoje e no Perfil. O enfeite da época só aparece onde há espaço. */
+@media (max-width:480px){#topstats .chipstat:has(.bolt),.topbar .x12sea{display:none}}
+/* no Ranking, o cartão da liga não encosta ao aviso de cima; no tema claro, a mensagem da noite lê-se em fundo claro */
+html body #v-comm .x16lgc{margin-top:14px}
+html.x13light .x11msg.night{background:linear-gradient(135deg,#E9E6FB,#DDE6FF);border-color:#C9C2F2}

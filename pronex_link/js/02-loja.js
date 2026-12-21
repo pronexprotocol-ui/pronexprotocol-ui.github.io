@@ -177,7 +177,7 @@ const Loja = (function () {
     const nome = limpa(d.nome, 40);
     if (nome.length < 2) return { erro: 'Escreve o teu nome.' };
     const fl = filtro(nome, d.curso); if (fl) return { erro: fl };
-    if (!d.idade || !d.regras) return { erro: 'Para entrar, confirma as duas caixas.' };
+    if (!d.idade || !d.regras) return { erro: 'Para entrar, marca as caixas de confirmação.' };
     const uid = typeof Nuvem !== 'undefined' && Nuvem.ativa() ? Nuvem.uid() : novoId('u_');
     DB.pessoas[uid] = { uid, nome, tipo: d.tipo === 'professor' ? 'professor' : 'aluno', curso: limpa(d.curso, 60), bio: '', oferece: '', areas: [], niveis: {}, ferramentas: [], horas: '', foto: d.foto || '', cor: d.cor >= 0 && d.cor < CORES ? d.cor : corInicial(uid), disponivel: false, experiencias: [], criadoEm: Date.now() };
     DB.eu = uid; DB.minha = uid; gravar();

@@ -187,12 +187,8 @@ X11.applyA11y();
 {const _rcS=renderComm;renderComm=function(){if(commTab==='mural'||commTab==='chat')lastSocial=commTab;const r=_rcS.apply(this,arguments);try{
   const el=document.getElementById('v-comm'),ph=el.querySelector('.pagehead'),seg=el.querySelector('.sect > .seg');el.classList.toggle('x25chatmode',commTab==='chat');el.classList.toggle('nxmode',commTab==='ai');
   if(commTab==='rank'||commTab==='ai'){if(seg)seg.remove();if(ph)ph.innerHTML=commTab==='rank'?'<div class="eyebrow">Ligas e turma</div><h1>Ranking</h1>':'<div class="eyebrow">O teu tutor</div><h1>Nex</h1><p class="muted">Responde com a matéria da app: definições, diferenças, exemplos e exercícios corrigidos.</p>';}
-  else{if(seg){seg.querySelectorAll('[data-ct="rank"],[data-ct="ai"]').forEach(b=>b.remove());const c=seg.querySelector('[data-ct="chat"]');if(c){c.textContent='Conversas';seg.prepend(c);}}if(ph)ph.innerHTML='<div class="eyebrow">Turma</div><h1>Estuda com a turma</h1>';}
+  else{if(seg){seg.querySelectorAll('[data-ct="rank"],[data-ct="ai"]').forEach(b=>b.remove());const c=seg.querySelector('[data-ct="chat"]');if(c){c.textContent='Conversa da turma';seg.prepend(c);}}if(ph)ph.innerHTML='<div class="eyebrow">Turma</div><h1>Estuda com a turma</h1>';}
   try{renderChrome();}catch(e){}}catch(e){}return r;};}
-/* 1.25: botão flutuante do Nex no Início e nas páginas de estudo (1.33: em todos os dispositivos) */
-function nexFab(){let b=document.getElementById('x25fab');const show=['home','study'].includes(view)&&!document.querySelector('#v-disc .xdplay')&&!(typeof SUSPENSA!=='undefined'&&SUSPENSA);
-  if(!b){b=document.createElement('button');b.type='button';b.id='x25fab';b.className='x25fab';b.setAttribute('aria-label','Perguntar ao Nex');b.innerHTML=NEX8('normal',46);b.onclick=()=>go('nex');document.body.appendChild(b);}b.hidden=!show;}
-{const _rcF=renderChrome;renderChrome=function(){const r=_rcF.apply(this,arguments);try{nexFab();}catch(e){}return r;};}
 /* 1.25: ações de uma mensagem num menu (antes «apagar/denunciar» em texto pequeno em todas) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-more]');if(!b)return;e.preventDefault();const box=b.closest('.msg')||b.parentElement,del=box.querySelector('[data-del]'),rp=box.querySelector('[data-rep]');
   if(typeof X11==='undefined'){(del||rp)&&(del||rp).click();return;}

@@ -73,7 +73,7 @@ function comparar(agora, antes, chaves, quando) {
 const b = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE, headless: true } : { channel: 'chrome', headless: true });
 const CASOS = [
   { nome: 'Freelancer', pasta: 'pronex_link/', sec: 'freelancer', ficheiros: readdirSync(path.join(AQUI, 'dados-antigos')).filter(f => f.startsWith('freelancer-')),
-    passear: async p => { for (const h of ['pedidos', 'conversas', 'perfil', 'inicio']) { await p.evaluate(h => { if (typeof ir === 'function') ir(h); }, h); await p.waitForTimeout(350); } } },
+    passear: async p => { for (const h of ['pedidos', 'conversas', 'perfil', 'inicio', 'trabalhos']) { await p.evaluate(h => { if (typeof ir === 'function') ir(h); }, h); await p.waitForTimeout(350); } } },
   { nome: 'Study', pasta: 'pronex_study/', sec: 'study', ficheiros: readdirSync(path.join(AQUI, 'dados-antigos')).filter(f => f.startsWith('study-')),
     passear: async p => { for (const v of ['study', 'profile', 'home']) { await p.evaluate(v => { try { if (typeof go === 'function') go(v); } catch (e) { /* sem conta: o ecrã de entrada fica à frente */ } }, v); await p.waitForTimeout(350); } } }
 ];

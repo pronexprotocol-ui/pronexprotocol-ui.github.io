@@ -2,13 +2,20 @@
    Ecrãs: navegação, sessões de exercícios, Início, Estudar, módulo de Matemática, resultado, Comunidade, Perfil, calculadora e instalação.
    Os ficheiros js/01 a js/11 correm por esta ordem e partilham as mesmas variáveis globais (ver ESTRUTURA.md). */
 /* ================= Navegação ================= */
-/* 1.25: Ranking com separador próprio; a Comunidade fica com as conversas e o mural; o Nex tem ecrã próprio (botão flutuante) */
-const NAV=[['home','Início'],['study','Estudar'],['rank','Ranking'],['social','Turma'],['profile','Perfil']];let lastSocial='chat';
+/* 1.55: o menu é o mesmo em toda a app PRONEX e está em js/marca.js (pxMenu). Aqui só se diz qual é o ecrã aberto. */
+let lastSocial='chat';
 let view='home',modTab='ex',profTab='stats';
-function navHTML(){const on=v=>v==='rank'?view==='comm'&&commTab==='rank':v==='social'?view==='comm'&&commTab!=='rank'&&commTab!=='ai':view===v||(v==='study'&&(view==='module'||view==='play'||view==='disc'));
-  return NAV.map(([v,n])=>'<button type="button" data-go="'+v+'" aria-current="'+(on(v)?'page':'false')+'">'+(IC[v]||(v==='rank'?IC.trophy:v==='social'?IC.comm:''))+'<span>'+n+'</span></button>').join('');}
+/* o ecrã aberto, com o nome que tem no menu: home, study, nex, rank, social ou profile */
+function menuV(){return view==='comm'?(commTab==='rank'?'rank':commTab==='ai'?'nex':'social'):view==='home'||view==='profile'?view:'study';}
+/* cada ecrã do menu tem um endereço (…/pronex_study/#ranking): serve para vir de fora, recarregar e partilhar */
+const MORADAS={home:'',study:'#disciplinas',nex:'#nex',rank:'#ranking',social:'#turma',profile:'#perfil'};
+const ecraDaMorada=h=>Object.keys(MORADAS).find(v=>MORADAS[v]&&MORADAS[v]===h)||'';
+function pintarMenu(){pxMenu.pintar({v:menuV(),pontos:{},avisos:typeof X8!=='undefined'?X8.unread():0});}
+pxMenu.procurar=()=>X11.tool('find');pxMenu.avisos=()=>X8.openNotifs();
 function renderChrome(){
-  document.getElementById('snav').innerHTML=navHTML();document.getElementById('tabbar').innerHTML=navHTML();
+  const v=menuV();
+  pintarMenu();
+  try{const m=MORADAS[v];if(location.hash!==m&&(m||ecraDaMorada(location.hash)))history.replaceState(history.state,'',location.pathname+location.search+m);}catch(e){}
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   const S=stats();
   document.getElementById('topstats').innerHTML='<span class="chipstat" role="img" aria-label="'+S.streak+' dias seguidos"><span class="flame" aria-hidden="true">'+IC.flame+'</span>'+S.streak+'</span><span class="chipstat" role="img" aria-label="'+S.xp+' XP"><span class="bolt" aria-hidden="true">'+IC.bolt+'</span>'+S.xp+'</span>';
@@ -16,6 +23,8 @@ function renderChrome(){
     '<div class="bar"><i style="width:'+Math.round(S.lv.into/S.lv.need*100)+'%"></i></div><div style="display:flex;justify-content:space-between;margin-top:8px;font:.74rem var(--f-mono);color:var(--dim)"><span class="flame">'+pl(S.streak,'dia','dias')+'</span><span>'+S.xp+' XP</span></div>';
 }
 function go(v){view=v;document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);document.body.classList.toggle('playing',v==='play');if(v!=='play')closePanel();refresh();if(typeof appBar==='function')appBar();window.scrollTo(0,0);}
+pxMenu.abrir=v=>go(v);
+addEventListener('hashchange',()=>{const v=ecraDaMorada(location.hash);if(v&&v!==menuV())go(v);});
 function refresh(){renderChrome();({home:renderHome,study:renderStudy,module:renderModule,comm:renderComm,profile:renderProfile,play:renderPlay})[view]();}
 function avatar(nick,cor,size,foto){const ini=String(nick||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';const f=typeof safeImg==='function'?safeImg(foto):'';return'<span class="avatar '+(size||'')+' g'+((cor|0)%12)+(f?' ph':'')+'">'+(f?'<img src="'+f+'" alt="">':esc(ini))+'</span>';}
 
@@ -324,7 +333,7 @@ function renderMsgs(){const box=document.getElementById('msgs');if(!box)return;
   box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{db.doc('canais/'+chan+'/msgs/'+b.dataset.del).delete().catch(()=>toast('Não foi possível apagar.'));});}
 function renderComm(){
   let h='<div class="pagehead compact"><div class="eyebrow">Comunidade</div><h1>Estuda com a turma</h1><p class="muted">Publica no mural, conversa por canais, compara o teu progresso e tira dúvidas com o tutor.</p></div>';
-  h+='<div class="sect"><div class="seg" role="group"><button type="button" data-ct="mural" aria-pressed="'+(commTab==='mural')+'">Mural</button><button type="button" data-ct="chat" aria-pressed="'+(commTab==='chat')+'">Conversa</button><button type="button" data-ct="rank" aria-pressed="'+(commTab==='rank')+'">Ranking</button><button type="button" data-ct="ai" aria-pressed="'+(commTab==='ai')+'">Tutor IA</button></div>';
+  h+='<div class="sect"><div class="seg" role="group"><button type="button" data-ct="mural" aria-pressed="'+(commTab==='mural')+'">Mural da turma</button><button type="button" data-ct="chat" aria-pressed="'+(commTab==='chat')+'">Conversa</button><button type="button" data-ct="rank" aria-pressed="'+(commTab==='rank')+'">Ranking</button><button type="button" data-ct="ai" aria-pressed="'+(commTab==='ai')+'">Tutor IA</button></div>';
   if(commTab==='ai'){h+=tutorHTML()+'</div>';}
   else if(!db){
     if(BACKEND==='claude'||!IS_APP)h+='<div class="card" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><b>A comunidade está na app</b><p class="muted" style="font-size:.9rem">O mural, a conversa e o ranking funcionam na app PRONEX.</p><a class="btn pri" href="'+APP_URL+'" target="_blank" rel="noopener">Abrir a app</a></div></div>';
@@ -507,7 +516,7 @@ dB.onclick=()=>{deg=true;dB.setAttribute('aria-pressed','true');rB.setAttribute(
 rB.onclick=()=>{deg=false;rB.setAttribute('aria-pressed','true');dB.setAttribute('aria-pressed','false');live();};
 
 /* ================= App instalável: instalação e atualizações ================= */
-const APP_VERSION='1.54.0';
+const APP_VERSION='1.55.0';
 let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];

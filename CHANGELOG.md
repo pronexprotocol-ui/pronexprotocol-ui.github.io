@@ -3,6 +3,18 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v4.0 · 21-12-2026 · uma só app, um só menu (Study 1.55.0, Freelancer 0.26.0)
+- **Um menu em todo o lado:** Início, Estudar, Trabalhos, Comunidade e Perfil, iguais no site, no Study e no Freelancer. Substitui os três menus antigos (16 separadores), a faixa Início · Study · Freelancer e o grupo «Apps PRONEX». Cada separador tem os seus ecrãs numa linha (telemóvel) ou na barra lateral (computador).
+- **«O teu dia»** no Início: exercícios que faltam, trabalhos à espera e mensagens por ler, só para quem usa a app naquele aparelho (resumo local `pronex-resumo`, que sai ao terminar a sessão).
+- **O antigo Início do Freelancer** foi repartido por Trabalhos › Resumo e Comunidade › Publicações.
+- **Um só registo:** quem já estuda na PRONEX não repete nome, foto nem idade para usar os Trabalhos.
+- **Endereços novos no Study** (`#disciplinas`, `#nex`, `#ranking`, `#turma`, `#perfil`); os do Freelancer não mudaram.
+- **Mais rápido:** as leituras de entrada do Freelancer saem ao mesmo tempo (eram sete seguidas); os ficheiros da outra parte da app ficam guardados uns segundos depois de abrir; transição entre páginas com o menu parado.
+- Saiu o botão flutuante do Nex (tapava cartões): o Nex está em Estudar.
+- Menu do site escrito a partir de um só ficheiro (`fonte/_nao-publicar/menu.js`). Cache `pronex-site-v12`.
+- Lista de dados congelados: mais 13 chaves do Study, 2 do Freelancer e 7 coleções. Nenhum campo, chave ou coleção mudou de nome.
+- Ensaio novo: `menu.mjs`.
+
 ## 25-11-2026 · anular, apagados e histórico (Freelancer 0.25.0)
 - **Pedido por acabar:** se houver um rascunho de pedido, o Início mostra um aviso com «Continuar» e «Descartar».
 - **Apagados recentemente:** o que se retira do portefólio ou da experiência fica 30 dias guardado no aparelho (`pl-apagados`, até 40 itens) e pode ser reposto, na conta. A seguir a retirar, o aviso traz o botão «Anular».

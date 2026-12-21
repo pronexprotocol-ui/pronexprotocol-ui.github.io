@@ -161,5 +161,5 @@ function dispositivo() {
 function verApagarAgendado() {
   if (!DB || !Loja.eu()) return false; const a = Loja.apagarEm(); if (!a || a > Date.now()) return false;
   const r = Loja.apagarConta(); if (r.erro) { toast(r.erro + ' O apagar fica em espera.'); return false; }
-  PILHA.length = 0; NAV = { v: 'inicio', sub: null }; toast('Os teus dados foram apagados, como pediste há 7 dias.'); return true;
+  window.pxResumo(null); PILHA.length = 0; NAV = { v: CASA, sub: null }; toast('Os teus dados foram apagados, como pediste há 7 dias.'); return true;
 }

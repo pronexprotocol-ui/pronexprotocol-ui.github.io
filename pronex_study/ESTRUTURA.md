@@ -38,7 +38,7 @@ Regra prática: o que é novo vai para `nova.css`, numa secção numerada.
 | `04-ecras.js` | Navegação e ecrãs base: Início, treino de Matemática, Turma, Perfil. **`APP_VERSION` está aqui** |
 | `05-contas-mural-painel.js` | Contas, mural, denúncias, suspensões e base do painel do administrador |
 | `06-entrada-definicoes.js` | Entrada na app, Definições, PIN do painel, avisos e o modelo opcional do Nex (`IA8`) |
-| `07-cartoes-ferramentas.js` | Cartões de memória, emblemas, folhas (`X11.sheet`), ferramentas de estudo, botão do Nex |
+| `07-cartoes-ferramentas.js` | Cartões de memória, emblemas, folhas (`X11.sheet`), ferramentas de estudo |
 | `08-comunidade.js` | Reações, grupos, duelos, salas de estudo, baús, loja e moedas (`X12`) |
 | `09-erro-fichas-tema.js` | Caderno de erros, fichas, tema claro/escuro, cartão «App» |
 | `10-pontos-ligas.js` | XP a partir do histórico, níveis, ligas, rankings, «Os teus pontos», carteira na conta (`X16`) |
@@ -84,14 +84,16 @@ autorizado pelo seu sha256. Por isso:
 - As mudanças nos dados da conta (`data/users/{uid}`) redesenham o ecrã uma vez por cada 250 ms (`refreshDados`, js/03). Durante um exercício ou a escrever, só a barra de cima.
 - Um ouvinte (`onSnapshot`) que escreve no mesmo documento que ouve tem de ignorar o eco da própria escrita (`snap.metadata.hasPendingWrites`) e marcar o envio como feito logo ao sair. Sem isso, entra em ciclo até o servidor responder (era o que acontecia com a loja em `js/10`).
 
-## Uma só app PRONEX (1.41)
+## Uma só app PRONEX (1.55)
 
-- A app instalada chama-se **PRONEX** e tem duas secções: **Study** (esta pasta) e **Freelancer** (`pronex_link/`). O manifesto é o do site, `../site.webmanifest` (fonte em `fonte/site.webmanifest`): abre em `/app/` (escolha da secção; da segunda vez segue para a última usada) e o âmbito é `/`, por isso Study, Freelancer e site abrem na mesma janela. O `id` é `/`, o mesmo que as instalações antigas da Pronex_Study e da Pronex_Link já tinham, por isso estas recebem a atualização para «PRONEX».
-- `css/marca.css` e `js/marca.js` são **iguais** nas duas pastas (Study e Freelancer): topo com o escudo, «PRONEX» e o nome da secção (Exo 2, a letra do site, em `fontes/exo-2-latin.woff2`); lista para mudar de secção (Study, Freelancer, site); ecrã de arranque da marca uma vez por sessão (`pxSplash`, chave `pronex-splash` comum às duas secções); guarda a secção em `localStorage["pronex-secao"]`.
-- O `<html>` tem `data-secao="study"`. O escudo é o de cristal com a coroa azul-clara (`icons/pronex.webp`), o logótipo correto da marca.
-- No fim do Início, `#x40-link` leva ao Freelancer (js/10); em Perfil → Definições → App há ligações para o Freelancer e para o site (js/09). Abrem na mesma janela.
-- Os textos que o aluno vê dizem «PRONEX» / «Study» / «Freelancer»; os nomes antigos ficam só no histórico de versões e nos campos de exportação de dados (`app:'Pronex_Study'`), que não mudam para não estragar cópias antigas.
-- A página `sobre/` (apresentação pública) diz as 10 disciplinas e liga ao Freelancer e às páginas do site (`study.html`, `freelancer.html`).
+O mapa da app inteira está em `../ESTRUTURA.md`. O que toca a esta pasta:
+
+- Esta pasta tem os ecrãs **Hoje, Disciplinas, Nex e Ranking** (separador Estudar), **Turma** (Comunidade) e **Progresso** (Perfil). O manifesto é o do site (`../site.webmanifest`).
+- O menu não está aqui: `renderChrome` diz a `pxMenu` (`js/marca.js`) qual é o ecrã aberto (`menuV()`) e `pxMenu.abrir` chama `go(v)`. Cada ecrã do menu tem endereço (`MORADAS`, js/04): serve para vir de outra parte da app, recarregar e partilhar.
+- `resumoDoDia()` (js/11) guarda os números que o Início mostra em «O teu dia». `logout` apaga-os.
+- `css/marca.css` e `js/marca.js` são **iguais** nas duas pastas. O `<html>` tem `data-secao="study"`. O escudo é o de cristal com a coroa azul-clara (`icons/pronex-80.webp`), o logótipo correto da marca.
+- Os nomes antigos (`Pronex_Study`) ficam só no histórico de versões e nos campos de exportação de dados (`app:'Pronex_Study'`), que não mudam para não estragar cópias antigas.
+- A página `sobre/` é a apresentação pública e liga às páginas do site (`study.html`, `freelancer.html`).
 
 ## Folhas (janelas por cima do ecrã)
 
@@ -119,7 +121,6 @@ Os testes e as tarefas do servidor estão em `.github/pronex/` (ver `LEIA-ME.md`
 - 1.40.1 (histórico): houve uma app PRONEX com separadores, em que esta app abria numa moldura (`fonte/app/`, site-v2.2). Na 1.41 foi substituída pela app PRONEX sem molduras (secção acima). O código que, dentro de uma moldura (`window.top!==window.self`), troca o Google por redirecionamento por abrir a app no ecrã inteiro (`05-contas-mural-painel.js`, `loginGoogle`) ficou: fora de molduras não muda nada.
 
 ## O mesmo visual no site e nas secções (1.43.1)
-- A ordem é: site da PRONEX (início da app instalada, `start_url` "/") e, lá dentro, Study e Freelancer. A faixa do topo (`js/marca.js`) tem as abas Site · Study · Freelancer; não há outra forma de mudar de secção.
 - Site, Study e Freelancer usam a mesma paleta (fundo #090B1A, cartões #12152B, violeta #6F4FF2, ciano #7FE0FF; claro: #F4F5FA, #FFFFFF, #5B3DF5), títulos em Bricolage Grotesque e texto em Inter. No site, isto está no bloco «site-v3.0» de `fonte/style.css`.
 - `css/marca.css` e `js/marca.js` têm de ser iguais byte a byte no Study e no Freelancer (`cmp`).
 
@@ -133,4 +134,4 @@ Os testes e as tarefas do servidor estão em `.github/pronex/` (ver `LEIA-ME.md`
 - 1.44.1 (auditoria de 24-11-2026, 2.ª ronda): o service worker só recarrega a página quando substitui uma versão anterior (na 1.ª visita recarregava sem precisar, ~6 s); o cristal.js observa `document.body` de forma explícita; escudo do topo em `icons/pronex-80.webp`; nomes acessíveis certos nos botões XP/moedas, na visita guiada (`#x8onb`) e no menu de baixo; código morto retirado (st_ord, MOTIV, STAR, MODES, popping, timer, chunks, todayAt, CLAUDE_URL, AI_MODEL, tutT, EVN, devIcon); espaços especiais da expressão NUM escritos como \\u00a0 e \\u202f.
 
 ## 1.45 · app PRONEX
-- `js/marca.js` (igual ao do Freelancer): uma app instalada que abre direto nesta secção é enviada para o início do site (`../`). A aba do site chama-se «Início».
+- `js/marca.js` (igual ao do Freelancer): uma app instalada que abre direto nesta secção é enviada para o início do site (`../`).

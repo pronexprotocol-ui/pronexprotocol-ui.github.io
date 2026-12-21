@@ -40,7 +40,13 @@ p.on('requestfailed', r => { const f = r.failure(); if (!f || !/ERR_ABORTED/.tes
 const shot = async () => {};
 const ok = (c, msg) => { if (!c) { erros.push('FALHOU: ' + msg); console.log('  ✗ ' + msg); } else console.log('  ✓ ' + msg); };
 const nav = W > 900 ? '#snav' : '#tabbar';
-const tab = async nome => { await p.click(`${nav} button:has-text("${nome}")`); };
+// O menu da PRONEX (js/marca.js): cada ecrã abre-se pelo separador e, dentro dele, pela linha de ecrãs (telemóvel) ou pela barra lateral (computador).
+const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Conversas'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
+const tab = async nome => {
+  const [t, e] = ECRAS[nome];
+  if (nome === 'Estudo') return p.evaluate(() => ir('estudo'));   // «Estudar» abre no Study; as Dúvidas são o único ecrã dele que vive aqui
+  await p.click(`${nav} > a:has-text("${t}")`); await p.click(`${W > 900 ? '#snav .pxf' : '#pxn'} a:has-text("${e}")`);
+};
 const usarComo = async nome => { await p.keyboard.press('Escape'); await p.click('#demo button'); await p.click(`.folha .conv:has-text("${nome}")`); await p.waitForTimeout(120); };
 const overflow = async onde => { const o = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); ok(o <= 0, 'sem deslize horizontal em ' + onde + (o > 0 ? ' (+' + o + 'px)' : '')); };
 const erroFolha = async () => { try { return (await p.textContent('.folha .erro', { timeout: 5000 })) || ''; } catch (e) { return 'SEM FOLHA'; } };
@@ -130,7 +136,7 @@ ok(await p.locator('#ped-lista .ped').count() === 1, 'pedido guardado aparece em
 
 // ---------- dono: avisos, resposta, escolha ----------
 await usarComo('Kaizer');
-ok(await p.locator(W > 900 ? '#snav button:has-text("Avisos") .dot' : '#sino .dot').isVisible(), 'sino mostra avisos por ler');
+ok(await p.locator(W > 900 ? '#snav button:has-text("Avisos") .pxb' : '#sino .dot').isVisible(), 'sino mostra avisos por ler');
 await p.click(W > 900 ? '#snav button:has-text("Avisos")' : '#sino'); await shot('avisos');
 ok(await p.locator('.folha .conv.novo').count() === 2, 'dois avisos novos (pergunta e proposta)');
 await p.click('.folha .conv >> nth=0'); ok(await p.isVisible('.passos'), 'aviso abre o pedido');
@@ -524,7 +530,7 @@ ok(await p.evaluate(() => Loja.uso().some(x => x.id.endsWith('_publicar')) && Lo
 // zonas de toque: botões e campos visíveis com pelo menos 44 px de altura (ou de largura, nos ícones redondos)
 {
   const pequenos = [];
-  for (const s of ['Início', 'Pedidos', 'Rede', 'Conversas', 'Perfil']) {
+  for (const s of ['Início', 'Pedidos', 'Publicações', 'Rede', 'Conversas', 'Perfil']) {
     await tab(s);
     pequenos.push(...await p.evaluate(nome => [...document.querySelectorAll('#vista button, #vista input:not([type=checkbox]):not([type=radio]):not([type=file]), #vista select, #vista a[href], nav button')].filter(e => e.offsetParent !== null).filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && Math.max(r.height, r.width >= 44 && r.height >= 32 ? 44 : r.height) < 44 && !e.closest('.chat'); }).slice(0, 5).map(e => nome + ': ' + (e.getAttribute('aria-label') || e.textContent || e.className).trim().slice(0, 40) + ' (' + Math.round(e.getBoundingClientRect().height) + ' px)'), s));
   }
@@ -533,8 +539,8 @@ ok(await p.evaluate(() => Loja.uso().some(x => x.id.endsWith('_publicar')) && Lo
 }
 
 // ---------- 0.13: a rede (publicações, ligações, perfil, grupos, vagas, mensagens diretas) ----------
-await tab('Início');
-ok(await p.isVisible('.feed .compor'), 'o Início tem o feed com a caixa para publicar');
+await tab('Publicações');
+ok(await p.isVisible('.feed .compor'), 'Comunidade > Publicações tem a caixa para publicar');
 ok(await p.locator('.feed .post').count() >= 2, 'o feed mostra as publicações de exemplo (tutorial)');
 await p.click('.compor-b'); await p.fill('#po-t', 'Hoje aprendi a exportar SVG no Illustrator. Alguém tem dicas?'); await p.click('#f-post .btn.pri');
 ok(await p.isVisible('.feed .post:has-text("exportar SVG")'), 'publicar aparece no feed');

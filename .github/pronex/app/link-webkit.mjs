@@ -31,7 +31,9 @@ const erros = [];
 p.on('pageerror', e => erros.push('pageerror: ' + e.message));
 p.on('console', m => { if (m.type() === 'error') erros.push('console: ' + m.text()); });
 const ok = (c, msg) => { if (!c) { erros.push('FALHOU: ' + msg); console.log('  ✗ ' + msg); } else console.log('  ✓ ' + msg); };
-const tab = nome => p.click(`#tabbar button:has-text("${nome}")`);
+// O menu da PRONEX (js/marca.js): separador na barra de baixo e, por baixo do topo, a linha com os ecrãs dele
+const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Conversas'], Perfil: ['Perfil', 'Portefólio'] };
+const tab = async nome => { const [t, e] = ECRAS[nome]; await p.click(`#tabbar > a:has-text("${t}")`); await p.click(`#pxn a:has-text("${e}")`); };
 const semDeslize = async onde => { const o = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); ok(o <= 0, 'sem deslize horizontal em ' + onde + (o > 0 ? ' (+' + o + 'px)' : '')); };
 
 console.log('== WebKit (iPhone) ==');
@@ -42,7 +44,7 @@ await p.fill('#en-nome', 'Kaizer'); await p.fill('#en-curso', '11.º, Multimédi
 ok(await p.isVisible('.folha .passosg'), 'cria o perfil e mostra as boas-vindas'); await p.click('.folha .btn.pri');
 await p.waitForSelector('#vista .hero, #vista .phead, #tabbar', { timeout: 15000 });
 ok(await p.isVisible('#tabbar'), 'a app arranca e mostra a barra de baixo');
-for (const s of ['Início', 'Pedidos', 'Rede', 'Conversas', 'Perfil']) {
+for (const s of ['Início', 'Pedidos', 'Publicações', 'Rede', 'Conversas', 'Perfil']) {
   await tab(s); await p.waitForTimeout(150);
   ok(await p.evaluate(() => document.querySelector('#vista').children.length > 0), 'desenha ' + s);
   await semDeslize(s);

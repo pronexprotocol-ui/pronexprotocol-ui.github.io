@@ -1,5 +1,5 @@
 /* Pronex_Link · 14-ecra-rede.js
-   Ecrãs e ações da rede (0.13): publicações no Início, a Rede (freelancers, ligações, grupos), um grupo,
+   Ecrãs e ações da rede (0.13): publicações, Pessoas (freelancers, ligações, grupos), um grupo,
    uma publicação aberta, as vagas (no separador Pedidos) e uma vaga aberta. */
 'use strict';
 const COMENTARIOS_ABERTOS = new Set();
@@ -53,7 +53,7 @@ function compositor(gid) {
 }
 function blocoFeed() {
   const l = Loja.feed().slice(0, 40);
-  return '<div class="col feed"><h2 class="h2">Publicações</h2>' + compositor('') + (l.length ? l.map(p => cartaoPost(p)).join('') : vazio('Ainda não há publicações', 'Conta o que estás a fazer: um trabalho acabado, uma dica, uma dúvida. Quem te segue e as tuas ligações veem primeiro.')) + '</div>';
+  return '<div class="col feed">' + compositor('') + (l.length ? l.map(p => cartaoPost(p)).join('') : vazio('Ainda não há publicações', 'Conta o que estás a fazer: um trabalho acabado, uma dica, uma dúvida. Quem te segue e as tuas ligações veem primeiro.')) + '</div>';
 }
 function cartaoMini() {
   const eu = Loja.eu(), n = Loja.ligados().length, v = Loja.visitas().length;
@@ -84,7 +84,7 @@ function ecraRede() {
   if (NAV.sub && NAV.sub.t === 'grupo') return ecraGrupo(NAV.sub.id);
   if (NAV.sub && NAV.sub.t === 'pessoa') return ecraPessoa(NAV.sub.uid);
   const seg = SEG_REDE.some(s => s[0] === F.redeSeg) ? F.redeSeg : 'pessoas', nL = Loja.ligados().length, nC = Loja.convitesLigacao().length;
-  const topo = pagina('A tua rede') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_REDE.map(s => '<button type="button" data-a="rede-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + (s[0] === 'ligacoes' ? ' (' + nL + ')' + (nC ? ' <span class="bolha">' + nC + '</span>' : '') : '') + '</button>').join('') + '</div>';
+  const topo = pagina('Pessoas') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_REDE.map(s => '<button type="button" data-a="rede-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + (s[0] === 'ligacoes' ? ' (' + nL + ')' + (nC ? ' <span class="bolha">' + nC + '</span>' : '') : '') + '</button>').join('') + '</div>';
   if (seg === 'ligacoes') {
     const l = Loja.ligados().map(Loja.pessoa).sort((a, b) => a.nome.localeCompare(b.nome, 'pt')), sug = Loja.talvezConhecas(8);
     return topo + blocoConvites()
@@ -260,7 +260,7 @@ Object.assign(ACOES, {
     $('form', f).addEventListener('submit', e => { e.preventDefault(); const r = Loja.criarGrupo({ nome: $('#gr-n', f).value, tipo: $('#gr-t', f).value, area: $('#gr-a', f).value, descricao: $('#gr-d', f).value }); if (resultado(r, $('.erro', f), 'Grupo criado')) ACOES['ver-grupo']({ id: r.id }); });
   }),
   'entrar-grupo': d => { if (resultado(Loja.entrarGrupo(d.id), null, 'Entraste no grupo')) desenhar(); },
-  'sair-grupo': d => confirmar('Sair do grupo?', 'Deixas de ver as publicações do grupo no Início.', 'Sair', () => { if (resultado(Loja.sairGrupo(d.id), null, 'Saíste do grupo')) { if (!Loja.grupo(d.id)) voltar(); else desenhar(); } }),
+  'sair-grupo': d => confirmar('Sair do grupo?', 'Deixas de ver as publicações do grupo em Comunidade.', 'Sair', () => { if (resultado(Loja.sairGrupo(d.id), null, 'Saíste do grupo')) { if (!Loja.grupo(d.id)) voltar(); else desenhar(); } }),
   'apagar-grupo': d => confirmar('Apagar o grupo?', 'O grupo deixa de existir para toda a gente.', 'Apagar', () => { if (resultado(Loja.apagarGrupo(d.id), null, 'Grupo apagado')) voltar(); }),
   'ir-vagas': () => { F.pedSeg = 'vagas'; ir('pedidos'); },
   'nova-vaga': () => folha('Publicar uma vaga', '<form class="form" novalidate>' + campo('vg-t', 'Título', '<input id="vg-t" maxlength="100" placeholder="Ex.: Estágio em fotografia (FCT)">') + campo('vg-e', 'Quem oferece', '<input id="vg-e" maxlength="80" placeholder="Empresa, escola ou associação">') + '<div class="linhaf">' + campo('vg-ti', 'Tipo', '<select id="vg-ti">' + TIPOS_VAGA.map(t => '<option value="' + t[0] + '">' + t[1] + '</option>').join('') + '</select>') + campo('vg-a', 'Área', '<select id="vg-a">' + AREAS.map(a => '<option value="' + a.id + '">' + esc(a.nome) + '</option>').join('') + '</select>') + '</div>'

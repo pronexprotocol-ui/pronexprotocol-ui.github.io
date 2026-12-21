@@ -6,8 +6,8 @@
 <!-- 0.20: política de segurança do conteúdo (como no Study): só corre código desta pasta, do Firebase e do login Google. O sha256 é o do script do tema logo abaixo; muda-o se mudares esse script. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tmoe6LixUwldg0Ikow2ueMduYmI5xW4We3L1UNpldJ0=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com wss://*.firebaseio.com http://localhost:* http://127.0.0.1:*; frame-src 'self' https://pronex-study.firebaseapp.com https://*.google.com https://apis.google.com http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>PRONEX · Freelancer</title>
-<meta name="description" content="PRONEX Freelancer: pede ajuda a quem sabe e mostra o que sabes fazer. Pedidos, freelancers e portefólio para alunos e professores.">
+<title>Trabalhos e Comunidade · PRONEX</title>
+<meta name="description" content="PRONEX, trabalhos e comunidade: pede ajuda a quem sabe e mostra o que sabes fazer. Pedidos, freelancers e portefólio para alunos e professores.">
 <meta name="theme-color" content="#090B1A">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script>/* tema aplicado antes da primeira pintura */try{if(JSON.parse(localStorage.getItem('pronex-link-v1')||'{}').tema==='claro')document.documentElement.classList.add('claro');}catch(e){}</script>
 <link rel="stylesheet" href="css/app.css">
-<!-- 0.16: marca PRONEX (topo, lista de secções e ecrã de arranque). Igual em pronex_study/css/marca.css. -->
+<!-- 0.16: o que é igual em toda a app PRONEX (topo, menu e ecrã de arranque). Igual em pronex_study/css/marca.css. -->
 <link rel="stylesheet" href="css/marca.css">
 </head>
 <body>
@@ -27,17 +27,17 @@
 
 <div class="shell" id="app" hidden>
   <aside class="side" aria-label="Navegação">
-    <details class="troca"><summary class="brand" aria-label="PRONEX Freelancer. Mudar de secção"><img src="icons/pronex-80.webp" alt="" width="40" height="41"><span class="px-nome"><span class="px-marca">PRONEX</span><span class="px-sec">Freelancer</span></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><nav class="troca-m" aria-label="Secções da PRONEX"><a href="../pronex_study/"><i class="px-ic study" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></i><b>Study</b><span>Estudar para os testes</span></a><a href="../pronex_link/" aria-current="page"><i class="px-ic free" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></i><b>Freelancer</b><span>Pedidos, trabalhos e rede</span></a><a href="../"><i class="px-ic site" aria-hidden="true"><img src="icons/pronex-80.webp" alt="" width="26" height="26"></i><b>Site da PRONEX</b><span>Serviços, portfólio e contactos</span></a></nav></details>
-    <nav class="snav" id="snav" aria-label="Secções"></nav>
+    <a class="brand" href="../" aria-label="PRONEX, ir para o Início"><img src="icons/pronex-80.webp" alt="" width="40" height="41"><span class="px-marca">PRONEX</span></a>
+    <nav class="snav" id="snav" aria-label="Menu da PRONEX"></nav>
     <button type="button" class="sidecard" id="sidecard" data-a="ir" data-v="perfil" aria-label="O meu perfil"></button>
   </aside>
   <div class="main">
-    <header class="topbar"><details class="troca"><summary class="brand" aria-label="PRONEX Freelancer. Mudar de secção"><img src="icons/pronex-80.webp" alt="" width="40" height="41"><span class="px-nome"><span class="px-marca">PRONEX</span><span class="px-sec">Freelancer</span></span><svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><nav class="troca-m" aria-label="Secções da PRONEX"><a href="../pronex_study/"><i class="px-ic study" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></i><b>Study</b><span>Estudar para os testes</span></a><a href="../pronex_link/" aria-current="page"><i class="px-ic free" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></i><b>Freelancer</b><span>Pedidos, trabalhos e rede</span></a><a href="../"><i class="px-ic site" aria-hidden="true"><img src="icons/pronex-80.webp" alt="" width="26" height="26"></i><b>Site da PRONEX</b><span>Serviços, portfólio e contactos</span></a></nav></details><span class="sp"></span><button type="button" class="icobtn" id="procurar" data-a="procurar" aria-label="Procurar"></button><button type="button" class="icobtn" id="sino" data-a="avisos" aria-label="Avisos"></button><button type="button" class="icobtn" data-a="novo-pedido" aria-label="Publicar um pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></header>
+    <header class="topbar"><a class="brand" href="../" aria-label="PRONEX, ir para o Início"><img src="icons/pronex-80.webp" alt="" width="40" height="41"><span class="px-marca">PRONEX</span></a><span class="sp"></span><button type="button" class="icobtn" id="procurar" data-a="procurar" aria-label="Procurar"></button><button type="button" class="icobtn" id="sino" data-a="avisos" aria-label="Avisos"></button><button type="button" class="icobtn" data-a="novo-pedido" aria-label="Publicar um pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></header>
     <div class="demo" id="demo" role="region" aria-label="Aviso da app"></div>
     <main class="view" id="vista" aria-label="Conteúdo"></main>
   </div>
 </div>
-<nav class="tabbar" id="tabbar" aria-label="Menu de baixo" hidden></nav>
+<nav class="tabbar" id="tabbar" aria-label="Menu da PRONEX" hidden></nav>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <!-- Configuração do Firebase (a mesma da Pronex_Study) e código da app. A ordem conta: ver ESTRUTURA.md -->

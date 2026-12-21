@@ -137,7 +137,7 @@ Object.assign(ACOES, {
     });
   },
   desafixar: d => resultado(Loja.fixar(d.c, null), null, 'Mensagem desafixada'),
-  'marcar-reuniao': d => folha('Marcar uma reunião', '<form class="form" id="f-reuniao" data-c="' + esc(d.c) + '" novalidate>' + campo('ru-d', 'Dia', '<input type="date" id="ru-d" min="' + hojeISO() + '">') + campo('ru-h', 'Hora', '<input type="time" id="ru-h" step="900">') + campo('ru-o', 'Onde', '<input id="ru-o" maxlength="80" placeholder="Ex.: sala 12, biblioteca, videochamada">', 'As duas pessoas veem a reunião no Início na semana em que acontece.') + ERRO + '<button type="submit" class="btn pri w">Marcar</button></form>'),
+  'marcar-reuniao': d => folha('Marcar uma reunião', '<form class="form" id="f-reuniao" data-c="' + esc(d.c) + '" novalidate>' + campo('ru-d', 'Dia', '<input type="date" id="ru-d" min="' + hojeISO() + '">') + campo('ru-h', 'Hora', '<input type="time" id="ru-h" step="900">') + campo('ru-o', 'Onde', '<input id="ru-o" maxlength="80" placeholder="Ex.: sala 12, biblioteca, videochamada">', 'As duas pessoas veem a reunião em Trabalhos na semana em que acontece.') + ERRO + '<button type="submit" class="btn pri w">Marcar</button></form>'),
   'novo-pedido-desafio': () => { const d = Loja.desafio(); if (!d) return; formPedido({ area: d.area || '', titulo: '', precisa: 'Para o desafio do mês «' + d.titulo + '»: ' }); },
   'sus-depois': () => { try { localStorage.setItem('pl-sus-fechado', '1'); } catch (e) { /* sem acesso */ } desenhar(); },
   poupar: () => { try { localStorage.setItem('pl-poupar', poupanca() ? '0' : '1'); } catch (e) { /* sem acesso */ } aplicarTema(); toast(poupanca() ? 'Poupança de dados ligada' : 'Poupança de dados desligada'); desenhar(); },
@@ -229,7 +229,7 @@ Object.assign(ACOES, {
   recuperar: () => { const v = ($('#en-email') || {}).value || ''; folhaTexto('Recuperar a palavra-passe', 'O teu email', 'Enviamos um link para escolheres uma palavra-passe nova.', 'Enviar link', 120, t => { Nuvem.recuperar(t).then(() => toast('Se o email tiver conta, o link chega em poucos minutos.'), e => toast(Nuvem.msgErro(e))); return { ok: true }; }, '', v); },
   reenviar: () => Nuvem.enviarConfirmacao().then(() => toast('Email enviado. Vê também a pasta de spam.'), e => toast(Nuvem.msgErro(e))),
   'ja-confirmei': () => Nuvem.jaConfirmei().then(ok => { if (!ok) toast('O email ainda não está confirmado. Abre o link que enviámos.'); }),
-  sair: () => Nuvem.sair().then(() => { PILHA.length = 0; NAV = { v: 'inicio', sub: null }; Object.assign(F, FILTROS_INICIAIS); }),
+  sair: () => Nuvem.sair().then(() => { window.pxResumo(null); PILHA.length = 0; NAV = { v: CASA, sub: null }; Object.assign(F, FILTROS_INICIAIS); }),
   recarregar: () => location.reload(),
   'modo-demo': () => { Nuvem.escolherDemo(true); location.reload(); },
   'modo-conta': () => { Nuvem.escolherDemo(false); location.reload(); },
@@ -272,11 +272,11 @@ Object.assign(ACOES, {
     registar('link_ver_contexto', x.alvo, '');
     folha('Contexto da mensagem', '<p class="muted">As mensagens à volta da denunciada. Ver isto fica registado.</p><div class="chat">' + l.map(m => '<div class="msg' + (m.id === mid ? ' denunciada' : '') + (m.uid ? '' : ' sis') + '"><b>' + esc(m.uid ? ((Loja.pessoa(m.uid) || {}).nome || 'Conta apagada') : 'Aviso') + '</b> ' + esc(m.texto || (m.img ? 'Imagem' : '')) + '</div>').join('') + '</div>');
   },
-  'apagar-conta-ja': () => confirmar(Nuvem.ativa() ? 'Apagar os teus dados da ' + APP_NOME + '?' : 'Apagar a tua conta?', 'Apaga o teu perfil, o portefólio, os pedidos por concluir, as conversas e as recomendações. Não dá para voltar atrás.', Nuvem.ativa() ? 'Apagar os meus dados' : 'Apagar a minha conta', () => { const r = Loja.apagarConta(); if (r.erro) return toast(r.erro); PILHA.length = 0; NAV = { v: 'inicio', sub: null }; desenhar(true); toast('Conta apagada'); }, true),
+  'apagar-conta-ja': () => confirmar(Nuvem.ativa() ? 'Apagar os teus dados da ' + APP_NOME + '?' : 'Apagar a tua conta?', 'Apaga o teu perfil, o portefólio, os pedidos por concluir, as conversas e as recomendações. Não dá para voltar atrás.', Nuvem.ativa() ? 'Apagar os meus dados' : 'Apagar a minha conta', () => { const r = Loja.apagarConta(); if (r.erro) return toast(r.erro); window.pxResumo(null); PILHA.length = 0; NAV = { v: CASA, sub: null }; desenhar(true); toast('Conta apagada'); }, true),
   trocar: () => {
     folha('Usar a app como…', '<p class="muted">Serve para experimentares os dois lados: publica um pedido como tu, responde como outra pessoa e volta a ti para a escolheres.</p><div class="lista">' + Object.values(DB.pessoas).map(p => '<button type="button" class="conv" data-u="' + esc(p.uid) + '">' + avatar(p) + '<div><b>' + esc(p.nome) + (p.uid === DB.minha ? ' (tu)' : '') + '</b><span>' + esc(rotuloTipo(p)) + '</span></div>' + (p.uid === DB.eu ? '<span class="chip pri">A usar</span>' : '') + '</button>').join('') + '</div>', f => {
-      f.addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; Loja.usarComo(b.dataset.u); Object.assign(F, FILTROS_INICIAIS); fecharFolha(); toast('A usar como ' + Loja.eu().nome); ir('inicio'); });
+      f.addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; Loja.usarComo(b.dataset.u); Object.assign(F, FILTROS_INICIAIS); fecharFolha(); toast('A usar como ' + Loja.eu().nome); ir(CASA); });
     });
   },
-  repor: () => confirmar('Apagar tudo e recomeçar?', 'Apaga o teu perfil, os pedidos e as conversas deste dispositivo e repõe os exemplos.', 'Apagar tudo', () => { Loja.repor(); Object.assign(F, FILTROS_INICIAIS); aplicarTema(); ir('inicio'); }, true)
+  repor: () => confirmar('Apagar tudo e recomeçar?', 'Apaga o teu perfil, os pedidos e as conversas deste dispositivo e repõe os exemplos.', 'Apagar tudo', () => { Loja.repor(); Object.assign(F, FILTROS_INICIAIS); aplicarTema(); ir(CASA); }, true)
 });

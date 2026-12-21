@@ -15,13 +15,6 @@
   }
   if (typeof renderComm === 'function') { const _rc = renderComm; renderComm = function () { const r = _rc.apply(this, arguments); fitChat(); setTimeout(fitChat, 60); return r; }; }
   addEventListener('resize', fitChat);
-  /* 1.35: o botão do Nex encolhe enquanto se desliza para baixo (deixa de tapar os cartões) e volta ao parar */
-  let ultY = 0, tRol = 0;
-  addEventListener('scroll', () => {
-    const y = scrollY, desce = y > ultY + 4 && y > 80; ultY = y;
-    if (desce) document.body.classList.add('nxrolar');
-    clearTimeout(tRol); tRol = setTimeout(() => document.body.classList.remove('nxrolar'), 700);
-  }, { passive: true });
   /* 1.35: sem rede, os envios que precisam do servidor ficam por fazer e o texto escrito não se perde */
   const PRECISA_REDE = ['composer', 'pcomp', 'pform', 'x12-gf', 'x12-gjf', 'x12-rf', 'acc-f'];
   document.addEventListener('submit', e => {

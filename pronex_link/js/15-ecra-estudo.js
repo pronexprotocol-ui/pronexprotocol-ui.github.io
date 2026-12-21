@@ -29,7 +29,7 @@ function blocoEstudoPerfil(p, souEu) {
   return '<div class="card"><h2>Dúvidas</h2>' + (n.respostas ? '<div class="nums mini3"><div class="num"><b>' + n.respostas + '</b><span>' + (n.respostas === 1 ? 'resposta dada' : 'respostas dadas') + '</span></div><div class="num"><b>' + n.escolhidas + '</b><span>' + (n.escolhidas === 1 ? 'resolveu a dúvida' : 'resolveram a dúvida') + '</span></div><div class="num"><b>' + n.votos + '</b><span>' + (n.votos === 1 ? 'voto recebido' : 'votos recebidos') + '</span></div></div>'
     : '<p class="muted">Ainda não respondeste a dúvidas. Quem responde bem fica com a resposta no perfil.</p><button type="button" class="btn mini" data-a="ir-duvidas">Ver dúvidas por resolver</button>') + '</div>';
 }
-// Lembrete no Início: as sessões das próximas 24 horas (e as canceladas em que estava inscrito).
+// Lembrete em Trabalhos > Resumo: as sessões das próximas 24 horas (e as canceladas em que estava inscrito).
 function blocoSessoesInicio() {
   const l = Loja.proximasSessoes(); if (!l.length) return '';
   return '<div class="card reunioes"><h2>Sessões de estudo</h2>' + l.slice(0, 3).map(s => '<button type="button" class="conv" data-a="ver-sessao" data-id="' + esc(s.id) + '">' + ico('calendario') + '<div><b>' + esc(s.titulo) + '</b><span>' + (s.cancelada ? 'Cancelada por quem a marcou' : Loja.aDecorrer(s) ? 'A decorrer · ' + esc(s.formato === 'online' ? 'Online' : s.onde) : esc(quandoSessao(s)) + ' · ' + esc(s.formato === 'online' ? 'Online' : s.onde)) + '</span></div></button>').join('') + '</div>';
@@ -42,7 +42,7 @@ function ecraEstudo() {
   if (sub && sub.t === 'sessao') return ecraSessao(sub.id);
   if (sub && sub.t === 'pessoa') return ecraPessoa(sub.uid);
   const seg = SEG_ESTUDO.some(s => s[0] === F.estSeg) ? F.estSeg : 'duvidas';
-  const topo = pagina('Estudo') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_ESTUDO.map(s => '<button type="button" data-a="estudo-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
+  const topo = pagina('Dúvidas e sessões') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_ESTUDO.map(s => '<button type="button" data-a="estudo-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
   if (seg === 'sessoes') {
     const minhas = Loja.sessoes({ minhas: true }), outras = Loja.sessoes({ area: F.estArea }).filter(s => !minhas.includes(s));
     return topo + '<div class="acoes"><button type="button" class="btn pri" data-a="nova-sessao">' + ico('mais') + 'Marcar uma sessão</button></div>'
@@ -177,8 +177,8 @@ Object.assign(ACOES, {
     folha('Mudar a sessão', '<form class="form" novalidate>' + campo('se-o', 'Onde', '<input id="se-o" maxlength="120" value="' + esc(s.onde) + '">') + campo('se-x', 'O que vão fazer', '<textarea id="se-x" rows="4" maxlength="800">' + esc(s.texto) + '</textarea>') + '<p class="muted sm">Para mudar o dia ou a hora, cancela e marca outra: quem se inscreveu pode já não poder.</p>' + ERRO + '<button type="submit" class="btn pri w">Guardar</button></form>', f => {
       $('form', f).addEventListener('submit', e => { e.preventDefault(); const o = $('#se-o', f).value, x = $('#se-x', f).value; verificarAntes([o, x], () => resultado(Loja.editarSessao(d.id, { onde: o, texto: x }), $('.erro', f), 'Sessão guardada')); });
     }); },
-  'cancelar-sessao': d => confirmar('Cancelar a sessão?', 'Quem se inscreveu vê «Cancelada» no Início. Não dá para voltar atrás.', 'Cancelar a sessão', () => resultado(Loja.cancelarSessao(d.id), null, 'Sessão cancelada'), true),
-  inscrever: d => resultado(Loja.inscrever(d.id), null, 'Inscrição feita. Vês o lembrete no Início no dia antes.'),
+  'cancelar-sessao': d => confirmar('Cancelar a sessão?', 'Quem se inscreveu vê «Cancelada» em Trabalhos. Não dá para voltar atrás.', 'Cancelar a sessão', () => resultado(Loja.cancelarSessao(d.id), null, 'Sessão cancelada'), true),
+  inscrever: d => resultado(Loja.inscrever(d.id), null, 'Inscrição feita. Vês o lembrete em Trabalhos no dia antes.'),
   desinscrever: d => confirmar('Desistir da sessão?', 'O teu lugar fica livre para outra pessoa.', 'Desistir', () => resultado(Loja.desinscrever(d.id), null, 'Desististe da sessão')),
   'tirar-inscrito': d => confirmar('Tirar esta pessoa da sessão?', 'O lugar fica livre.', 'Tirar', () => resultado(Loja.desinscrever(d.id, d.uid), null, 'Pessoa tirada da sessão')),
   'ocultar-sessao': d => resultado(Loja.ocultarSessao(d.id, d.o === '1'), null, d.o === '1' ? 'Sessão ocultada' : 'Sessão visível'),
