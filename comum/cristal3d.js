@@ -4,13 +4,12 @@
    PX3.modelo(json) prepara um modelo; PX3.palco(canvas, modelo) devolve { desenhar(pose), medir(), fechar() }. */
 (function () {
   'use strict';
-  var VS = 'attribute vec3 p,n;attribute vec4 k;uniform mat4 VP;uniform mat4 M;varying vec3 vp,vn;varying vec4 vk;void main(){vec4 w=M*vec4(p,1.);vp=w.xyz;vn=mat3(M[0].xyz,M[1].xyz,M[2].xyz)*n;vk=k;gl_Position=VP*w;}';
-  var FS = 'precision highp float;varying vec3 vp,vn;varying vec4 vk;uniform vec3 C[80];uniform vec3 olho;uniform float alfa,brilho;uniform vec3 ncor;uniform vec2 nev;' +
-    'vec3 cr(int i){for(int j=0;j<80;j++){if(j==i)return C[j];}return C[0];}' +
+  // as cinco cores de cada face saem do vértice: escolhê-las em cada ponto do ecrã custava quase todo o tempo do desenho
+  var VS = 'attribute vec3 p,n;attribute vec4 k;uniform mat4 VP;uniform mat4 M;uniform vec3 C[80];varying vec3 vp,vn,c0,c1,c2,c3,c4;varying vec4 vk;void main(){vec4 w=M*vec4(p,1.);vp=w.xyz;vn=mat3(M[0].xyz,M[1].xyz,M[2].xyz)*n;vk=k;int b=int(k.x+.5)*5;c0=C[b];c1=C[b+1];c2=C[b+2];c3=C[b+3];c4=C[b+4];gl_Position=VP*w;}';
+  var FS = 'precision highp float;varying vec3 vp,vn,c0,c1,c2,c3,c4;varying vec4 vk;uniform vec3 olho;uniform float alfa,brilho;uniform vec3 ncor;uniform vec2 nev;' +
     'vec3 sg(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,1.055*pow(max(c,vec3(.0001)),vec3(1./2.4))-.055,step(.0031308,c));}' +
-    'void main(){vec3 n=normalize(vn),v=normalize(olho-vp);int b=int(vk.x+.5)*5;float tipo=vk.w;vec3 a;' +
+    'void main(){vec3 n=normalize(vn),v=normalize(olho-vp);float tipo=vk.w;vec3 a;' +
     'float f=dot(n,normalize(vec3(-.42,-.40,.81)))*.5+.5+vk.y*.30-.15;' +
-    'vec3 c0=cr(b),c1=cr(b+1),c2=cr(b+2),c3=cr(b+3),c4=cr(b+4);' +
     'a=f<.5?mix(c0,c1,clamp((f-.14)/.36,0.,1.)):f<.82?mix(c1,c2,(f-.5)/.32):mix(c2,c3,clamp((f-.82)/.18,0.,1.));' +
     'a=mix(a,c4,clamp((dot(n,normalize(vec3(.93,-.28,-.22)))-.55)/.45,0.,1.)*.72);' +
     'vec3 K=normalize(vec3(-3.2,-4.2,5.2)),R=normalize(vec3(4.6,-1.4,1.2)),L=normalize(vec3(-4.6,-.6,-1.2)),T=normalize(vec3(.5,4.2,4.2));' +
@@ -80,23 +79,37 @@
     var ix = {}; d.partes.forEach(function (p, i) { ix[p.n] = i; });
     return { F: F, C: C, partes: d.partes, ix: ix };
   }
+  /* põe primeiro, em cada parte, os sólidos fechados: desses, as faces viradas para trás nunca se veem e não precisam de ser pintadas */
+  function solidos(M) {
+    if (M.solidos) return M; M.solidos = 1; var L = M.v === 2 ? 42 : 30, S = L / 3, F = M.F, ch = function (o) { return Math.round(F[o] * 7000) + ',' + Math.round(F[o + 1] * 7000) + ',' + Math.round(F[o + 2] * 7000); };
+    M.partes.forEach(function (p) {
+      if (/^boca|^fx_/.test(p.n)) return; var n = p.c, pai = [], ar = {}, i, j, id = {}, nv = 0, V = new Int32Array(n * 3), de = function (x) { while (pai[x] !== x) x = pai[x] = pai[pai[x]]; return x; };
+      for (i = 0; i < n; i++) { pai[i] = i; for (j = 0; j < 3; j++) { var c = ch((p.a + i) * L + j * S); V[i * 3 + j] = id[c] == null ? (id[c] = nv++) : id[c]; } }
+      for (i = 0; i < n; i++) for (j = 0; j < 3; j++) { var a = V[i * 3 + j], b = V[i * 3 + (j + 1) % 3], k = a < b ? a + '_' + b : b + '_' + a; (ar[k] = ar[k] || []).push([i, a < b]); }
+      var mau = {}, vol = {}; Object.keys(ar).forEach(function (k) { var q = ar[k]; for (var z = 1; z < q.length; z++) pai[de(q[z][0])] = de(q[0][0]); }); Object.keys(ar).forEach(function (k) { var q = ar[k]; if (q.length !== 2 || q[0][1] === q[1][1]) mau[de(q[0][0])] = 1; });
+      for (i = 0; i < n; i++) { var o = (p.a + i) * L, r = de(i), A = [F[o], F[o + 1], F[o + 2]], B = [F[o + S], F[o + S + 1], F[o + S + 2]], C_ = [F[o + 2 * S], F[o + 2 * S + 1], F[o + 2 * S + 2]]; vol[r] = (vol[r] || 0) + pt(A, cruz(B, C_)); }
+      var bons = [], res = []; for (i = 0; i < n; i++) { var r2 = de(i); (!mau[r2] && vol[r2] > 0 ? bons : res).push(i); } var N = new Float32Array(n * L); bons.concat(res).forEach(function (x, y) { N.set(F.subarray((p.a + x) * L, (p.a + x + 1) * L), y * L); }); F.set(N, p.a * L); p.f = bons.length; });
+    return M;
+  }
   function prog(gl, v, f) { var p = gl.createProgram();[[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(function (x) { var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); }); gl.linkProgram(p); return p; }
   function palco(cv, o) {
     o = o || {}; var gl = cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true, preserveDrawingBuffer: !!o.guardar, powerPreference: 'low-power' }); if (!gl) return null;
-    var P = prog(gl, VS, FS), S = prog(gl, SVS, SFS), U = {}, bs = gl.createBuffer(), bufs = [], P2 = null, U2 = {}, L2 = null;
+    var P = prog(gl, VS, FS), S = prog(gl, SVS, SFS), U = {}, US = {}, bs = gl.createBuffer(), bufs = [], P2 = null, U2 = {}, L2 = null;
     var segundo = function () { if (P2) return; gl.getExtension('OES_standard_derivatives'); P2 = prog(gl, VS2, FS2); ['VP', 'M', 'C', 'olho', 'alfa', 'brilho', 'ncor', 'nev', 'eixo', 'gz', 'gc', 'tom'].forEach(function (n) { U2[n] = gl.getUniformLocation(P2, n); }); L2 = ['p', 'n', 'k', 'g', 'd'].map(function (n) { return gl.getAttribLocation(P2, n); }); };
     ['VP', 'M', 'C', 'olho', 'alfa', 'brilho', 'ncor', 'nev'].forEach(function (n) { U[n] = gl.getUniformLocation(P, n); });
+    ['VP', 'S', 'cor'].forEach(function (n) { US[n] = gl.getUniformLocation(S, n); });
     gl.bindBuffer(gl.ARRAY_BUFFER, bs); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
     var L = ['p', 'n', 'k'].map(function (n) { return gl.getAttribLocation(P, n); }), lq = gl.getAttribLocation(S, 'q');
     var buf = function (m) { for (var i = 0; i < bufs.length; i++) if (bufs[i].m === m) return bufs[i].b; var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, m.F, gl.STATIC_DRAW); bufs.push({ m: m, b: b }); return b; };
     return {
       gl: gl,
+      tamanho: function (w, h) { w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } },
       medir: function (d) { var r = cv.getBoundingClientRect(), k = d || Math.min(2, window.devicePixelRatio || 1), w = Math.max(1, Math.round(r.width * k)), h = Math.max(1, Math.round(r.height * k)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } },
       /* cam = { de:[x,y,z], para:[x,y,z], fov }, itens = [{ m: modelo, T: matriz, pose: { parte: matriz local }, alfa, brilho }], sombra = [x,y,z,raio,força] */
       desenhar: function (cam, itens, sombras) {
         var w = cv.width, h = cv.height, vp = mul(persp(cam.fov || .42, w / h, .5, 60), ver(cam.de, cam.para)); if (cam.dx) vp = mul(tr(cam.dx, cam.dy || 0, 0), vp);
         gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-        if (sombras && !Array.isArray(sombras[0])) sombras = [sombras]; var chao = function () { if (!sombras) return; gl.depthMask(false); sombras.forEach(function (sombra) { gl.useProgram(S); gl.bindBuffer(gl.ARRAY_BUFFER, bs); gl.enableVertexAttribArray(lq); gl.vertexAttribPointer(lq, 2, gl.FLOAT, false, 0, 0); gl.uniformMatrix4fv(gl.getUniformLocation(S, 'VP'), false, vp); gl.uniform4f(gl.getUniformLocation(S, 'S'), sombra[0], sombra[1], sombra[2], sombra[3]); var c = sombra[5] || [0, .01, .08]; gl.uniform4f(gl.getUniformLocation(S, 'cor'), c[0], c[1], c[2], sombra[4]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }); gl.depthMask(true); };
+        if (sombras && !Array.isArray(sombras[0])) sombras = [sombras]; var chao = function () { if (!sombras) return; gl.depthMask(false); sombras.forEach(function (sombra) { gl.useProgram(S); gl.bindBuffer(gl.ARRAY_BUFFER, bs); gl.enableVertexAttribArray(lq); gl.vertexAttribPointer(lq, 2, gl.FLOAT, false, 0, 0); gl.uniformMatrix4fv(US.VP, false, vp); gl.uniform4f(US.S, sombra[0], sombra[1], sombra[2], sombra[3]); var c = sombra[5] || [0, .01, .08]; gl.uniform4f(US.cor, c[0], c[1], c[2], sombra[4]); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }); gl.depthMask(true); };
         gl.enable(gl.DEPTH_TEST); if (!cam.chao) chao(); var nv = cam.nevoa, usa = null;
         var abre = function (p, u) { if (usa === p) return; usa = p; for (var z = 0; z < 8; z++) gl.disableVertexAttribArray(z); gl.useProgram(p); gl.uniformMatrix4fv(u.VP, false, vp); gl.uniform3fv(u.olho, cam.de); gl.uniform2f(u.nev, nv ? nv[0] : 0, nv ? nv[1] : 0); gl.uniform3fv(u.ncor, nv ? nv[2] : [0, 0, 0]); };
         itens.forEach(function (it, ni) {
@@ -105,11 +118,11 @@
           (dois ? [[0, 3, 0], [1, 3, 12], [2, 4, 24], [3, 1, 40], [4, 3, 44]] : [[0, 3, 0], [1, 3, 12], [2, 4, 24]]).forEach(function (x) { var l = (dois ? L2 : L)[x[0]]; if (l < 0) return; gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, x[1], gl.FLOAT, false, dois ? 56 : 40, x[2]); });
           gl.uniform3fv(u.C, it.m.C); gl.uniform1f(u.alfa, it.alfa == null ? 1 : it.alfa); gl.uniform1f(u.brilho, it.brilho || 0); if (dois) gl.uniform1f(u.tom, it.tom || 0);
           var g = {}, T = it.T || I(), po = it.pose || {};
-          it.m.partes.forEach(function (p) { var b = p.p ? g[p.p] : T, l = po[p.n]; if (l === null) { g[p.n] = null; return; } if (b === null) { g[p.n] = null; return; } g[p.n] = l ? mul(b, mul(tr(p.e[0], p.e[1], p.e[2]), mul(l, tr(-p.e[0], -p.e[1], -p.e[2])))) : b; if (dois && p.o) { gl.uniform3fv(u.eixo, p.e); gl.uniform3fv(u.gz, p.o[0]); gl.uniform3fv(u.gc, p.o[1]); } gl.uniformMatrix4fv(u.M, false, g[p.n]); gl.drawArrays(gl.TRIANGLES, p.a * 3, p.c * 3); });
+          it.m.partes.forEach(function (p) { var b = p.p ? g[p.p] : T, l = po[p.n]; if (l === null) { g[p.n] = null; return; } if (b === null) { g[p.n] = null; return; } g[p.n] = l ? mul(b, mul(tr(p.e[0], p.e[1], p.e[2]), mul(l, tr(-p.e[0], -p.e[1], -p.e[2])))) : b; if (dois && p.o) { gl.uniform3fv(u.eixo, p.e); gl.uniform3fv(u.gz, p.o[0]); gl.uniform3fv(u.gc, p.o[1]); } gl.uniformMatrix4fv(u.M, false, g[p.n]); if (p.f) { gl.enable(gl.CULL_FACE); gl.drawArrays(gl.TRIANGLES, p.a * 3, p.f * 3); gl.disable(gl.CULL_FACE); if (p.c > p.f) gl.drawArrays(gl.TRIANGLES, (p.a + p.f) * 3, (p.c - p.f) * 3); } else gl.drawArrays(gl.TRIANGLES, p.a * 3, p.c * 3); });
         });
       },
       fechar: function () { var e = gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); }
     };
   }
-  window.PX3 = { modelo: modelo, palco: palco, mul: mul, tr: tr, es: es, rx: rx, ry: ry, rz: rz, I: I };
+  window.PX3 = { modelo: modelo, solidos: solidos, palco: palco, mul: mul, tr: tr, es: es, rx: rx, ry: ry, rz: rz, I: I };
 })();

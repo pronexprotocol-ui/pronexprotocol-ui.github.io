@@ -3,6 +3,19 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v6.2 · 22-12-2026 · tudo mais liso e o Nex a falar (Study 6.2.0, Freelancer 6.2.0)
+Feito a partir da gravação do Kaizer de 22-12.
+- **O Nex em 3D corre à parte da página** (`comum/nex-fio.js`): deslizar, tocar e mudar de ecrã já não esperam por ele. Com o Nex à vista, o fio principal passou de 99 % para 26 % de ocupação num telemóvel lento simulado, e o ecrã de 36 para 60 imagens por segundo. Onde o aparelho não deixa, corre na página como antes.
+- **Ritmo:** mexe-se ao ritmo do ecrã, também parado (antes, 30 imagens por segundo). Se o aparelho não aguentar, desenha com menos pontos e depois passa a metade das imagens, sempre certas.
+- **Desenho mais leve:** as cores de cada face escolhem-se uma vez por vértice e não em cada ponto do ecrã; a imagem é a mesma.
+- **Ecrã do Nex:** o índice das matérias faz-se aos bocadinhos. As tarefas que prendiam o ecrã ao abri-lo desceram de 1233 para 100 ms, no mesmo telemóvel simulado.
+- **Cartões:** a entrada ao deslizar já não obriga a página a calcular posições a meio do trabalho.
+- **Escolha da matéria:** a luz do fundo muda de cor aos poucos em vez de saltar.
+- **Vídeo de boas-vindas refeito:** 60 imagens por segundo; arrasto de câmara nas viagens; o Nex ocupa a altura do ecrã, aponta para o que se fala e diz o texto, com a boca a acompanhar; as peças que ficavam atrás do telemóvel estão inteiras e à vista; «Agora é contigo.» entra letra a letra com o Nex ao meio; no fim, o logótipo com volume e PRONEX em grande, em Exo 2.
+- **Voz:** gerada por computador (Piper, voz portuguesa «tugão», dados em domínio público), provisória até haver a gravação do Kaizer. `comum/_fabrico/filme/labios.py` transforma qualquer gravação na boca do Nex.
+- **Anúncios das matérias:** 60 imagens por segundo, entradas mais suaves e o Nex maior no fim.
+- **Registos:** nenhuma chave, campo ou coleção mudou. As regras do Firestore não mudaram.
+
 ## site-v6.1 · 22-12-2026 · o Nex é o guardião, com 82 animações (Study 6.1.0, Freelancer 6.1.0)
 - **A mascote:** o Nex passa a ser o guardião de cristal, com coroa, armadura e capa (`comum/_fabrico/guardiao.py`). O grifo sai.
 - **Animações:** 65 de corpo inteiro e 17 de cara, em `comum/nex3d.js`. A lista está em `comum/_fabrico/ANIMACOES.md`. Passa-se de uma para outra sem saltos e, quando ninguém lhe toca, o Nex distrai-se sozinho.

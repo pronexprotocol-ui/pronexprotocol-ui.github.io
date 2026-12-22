@@ -2,7 +2,7 @@
 (function () {
   const X = PX3, m = X.mul, G = Math.PI / 180;
   const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
-  const E = { fora: t => 1 - Math.pow(1 - cl(t), 3), dentro: t => Math.pow(cl(t), 3), suave: t => { t = cl(t); return t * t * t * (t * (t * 6 - 15) + 10); }, mola: t => { t = cl(t); return t === 0 ? 0 : t === 1 ? 1 : Math.pow(2, -9 * t) * Math.sin((t * 8 - .75) * (2 * Math.PI) / 3) + 1; }, salto: t => { t = cl(t); const n = 7.5625, d = 2.75; return t < 1 / d ? n * t * t : t < 2 / d ? n * (t -= 1.5 / d) * t + .75 : t < 2.5 / d ? n * (t -= 2.25 / d) * t + .9375 : n * (t -= 2.625 / d) * t + .984375; } };
+  const E = { fora: t => 1 - Math.pow(1 - cl(t), 3), dentro: t => Math.pow(cl(t), 3), suave: t => { t = cl(t); return t * t * t * (t * (t * 6 - 15) + 10); }, mola: t => { t = cl(t); return t === 0 ? 0 : t === 1 ? 1 : 1 - Math.exp(-6.2 * Math.pow(t, 1.18)) * Math.cos(1.75 * Math.PI * Math.pow(t, 1.18)); }, salto: t => { t = cl(t); const n = 7.5625, d = 2.75; return t < 1 / d ? n * t * t : t < 2 / d ? n * (t -= 1.5 / d) * t + .75 : t < 2.5 / d ? n * (t -= 2.25 / d) * t + .9375 : n * (t -= 2.625 / d) * t + .984375; } };
   const ac = s => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), lin = c => c.map(x => x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4));
   const rgba = (h, a) => { const c = hx(h).map(x => Math.round(x * 255)); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; };

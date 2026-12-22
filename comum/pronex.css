@@ -411,7 +411,8 @@ html body .instcard{background:var(--surface);color:var(--ink);box-shadow:var(--
 .fe{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;background:#090B1F;color:#fff;overflow:hidden;animation:feEntra .35s ease both}
 @keyframes feEntra{from{opacity:0}}
 .fe.fora{opacity:0;transition:opacity .3s ease}
-.fe-luz{position:absolute;inset:-10%;background:radial-gradient(60% 46% at 50% 30%,color-mix(in srgb,var(--xd,#7C5CFF) 62%,transparent),transparent 72%);transition:background .5s ease;opacity:.75}
+@property --xd{syntax:'<color>';inherits:true;initial-value:#7C5CFF}
+.fe-luz{position:absolute;inset:-10%;background:radial-gradient(60% 46% at 50% 30%,color-mix(in srgb,var(--xd,#7C5CFF) 62%,transparent),transparent 72%);transition:--xd .5s ease;opacity:.75}
 .fe header{position:relative;padding:max(26px,env(safe-area-inset-top)) 22px 6px;text-align:center}
 .fe h1{margin:0;font:800 clamp(27px,7.4vw,42px)/1.08 var(--f-display);letter-spacing:-.03em;text-wrap:balance}
 .fe header p{margin:8px auto 0;max-width:44ch;font:400 15.5px/1.45 var(--f-body);color:#C9D1F6}

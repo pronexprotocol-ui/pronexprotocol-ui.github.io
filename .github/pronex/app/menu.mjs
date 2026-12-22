@@ -37,6 +37,7 @@ ok(ler('pronex_study/css/marca.css') === ler('pronex_link/css/marca.css'), 'css/
   const app = ['comum/pronex.js', 'pronex_study/js/foco.js', 'pronex_study/js/disciplinas.js', ...readdirSync(path.join(RAIZ, 'pronex_link/js')).filter(f => f.endsWith('.js')).map(f => 'pronex_link/js/' + f)].map(ler).join('\n');
   const usos = [...app.matchAll(/(?:const gestoDeHoje = .*|comp\.nex\.fazer\(l.*|const c = s\.combo.*|vida: \[[^\]]*\]|pxNex\([^\n]*?, true, [^\n]*?\) ?[+:]|, GESTO = \{[^}]*\})/g)].flatMap(m => [...m[0].replace(/^pxNex\(.*?, true, /, '').replace(/^, GESTO = |\w+: (?=')/g, '').matchAll(/'([a-z_0-9 ]+)'/g)].flatMap(x => x[1].split(' '))).concat([...app.matchAll(/'nex:([a-z_0-9]+)'/g)].map(m => m[1]));
   const semGesto = [...new Set(usos)].filter(k => !GE[k]); ok(new Set(usos).size > 25 && !semGesto.length, new Set(usos).size + ' animações pedidas pela app, todas em comum/nex3d.js' + (semGesto.length ? ': faltam ' + semGesto.join(', ') : ''));
+  for (const f of ['pronex_study/sw.js', 'pronex_link/sw.js']) ok(ler(f).includes('../comum/nex-fio.js'), f + ' guarda o fio do Nex para usar sem rede');
   const poses = [...ler('comum/pronex.js').match(/var POSES = \{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map(m => m[1]); ok(poses.length === 11 && poses.every(k => existsSync(path.join(RAIZ, 'comum/nex/guardiao', k + '.webp'))), 'as ' + poses.length + ' imagens do Nex existem');
   for (const f of readdirSync(path.join(RAIZ, 'fonte')).filter(x => x.endsWith('.html'))) { const h = ler('fonte/' + f); if (/site-header/.test(h)) ok(NOMES.every(n => h.includes('<span>' + n + '</span>')) && /class="pxn"/.test(h) && /class="tabbar"/.test(h), f + ' tem o menu'); }
 }
@@ -54,7 +55,8 @@ await new Promise(r => servidor.listen(8798, '127.0.0.1', r));
 const BASE = 'http://127.0.0.1:8798';
 const semente = nome => JSON.parse(readFileSync(path.join(AQUI, 'dados-antigos', nome), 'utf8')).localStorage || JSON.parse(readFileSync(path.join(AQUI, 'dados-antigos', nome), 'utf8'));
 const DADOS = Object.assign({}, semente('study-1.48.0.json'), semente('freelancer-0.22.0.json'), { 'pronex-link-modo': 'demo', 'x8-inst': '1', 'x30-video': '1', 'x30-foco': 'psicologia' });
-const b = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE, headless: true } : { channel: 'chrome', headless: true });
+const GL = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']; // para haver 3D sem placa gráfica
+const b = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE, headless: true, args: GL } : { channel: 'chrome', headless: true, args: GL });
 
 for (const [nome, W, H] of TAMANHOS) {
   console.log('\n== ' + nome + ' ==');
@@ -129,6 +131,16 @@ for (const [nome, W, H] of TAMANHOS) {
   await p.evaluate(() => [...document.querySelectorAll('.fe button')].find(b => /^Escolher/.test(b.textContent)).click()); await p.waitForTimeout(700);
   ok(await p.evaluate(() => !!localStorage.getItem('x30-foco') && document.querySelectorAll('#v-home .fc-go').length === 1 && !document.querySelector('.fe,.pxt')), 'a matéria escolhida fica à frente em Hoje');
   await p.evaluate(() => localStorage.setItem('x30-foco', 'psicologia'));
+  // 6.2: o Nex em 3D desenha-se fora da página (comum/nex-fio.js); se esse fio falhar, continua a mexer-se dentro dela
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const semFio of [false, true]) {
+    if (semFio) await c.route('**/nex-fio.js', r => r.abort()); await p.goto(BASE + '/pronex_link/'); await p.waitForTimeout(300);
+    await p.evaluate(() => { const d = document.createElement('div'); d.id = 'nx'; d.style.cssText = 'position:fixed;left:20px;top:20px;z-index:999'; d.innerHTML = pxNex('normal', 120, true, 'ola'); document.body.appendChild(d); });
+    const vivo = await p.waitForSelector('#nx .pxnex.vivo canvas.viva', { timeout: 25000 }).then(() => true).catch(() => false), pinta = async () => (await p.locator('#nx').screenshot()).toString('base64');
+    const a = vivo ? await pinta() : 0; await p.waitForTimeout(700); const b2 = vivo ? await pinta() : 0;
+    ok(vivo && a !== b2, 'o Nex aparece em 3D e mexe-se ' + (semFio ? 'na página, quando o fio à parte falha' : 'fora da página')); if (semFio) await c.unroute('**/nex-fio.js');
+  }
+  await p.emulateMedia({ reducedMotion: 'reduce' });
 
   // recarregar fica no mesmo ecrã; voltar atrás regressa ao ecrã anterior, também de uma parte para a outra
   await p.goto(BASE + '/pronex_study/#ranking'); await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(500);

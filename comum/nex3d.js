@@ -155,7 +155,7 @@
   function estado(o) {
     var t = o.t || 0, a = o.acao && GE[o.acao] ? o.acao : null, g = GE[a], D = o.dur || (g ? g.d : 0), u = a ? t - (o.desde || 0) : 0, S = o.semente || 0, laco = g && g.l && !o.uma; if (a && !laco && u > D) { a = null; g = null; }
     var W = function (b) { return o.ciclo ? PI2 * Math.max(1, Math.round(b * o.ciclo / PI2)) / o.ciclo : b; }, resp = sen(t * W(1.9) + S), lento = sen(t * W(.8) + S), as = o.asas == null ? .1 : o.asas * .6;
-    var r = { gx: 0, gy: 0, gz: 0, gz2: 0, bx: 0, by: 0, bz: resp * .003 - .012, bp: 0, bq: -1.5, bw: 0, tx: resp * .5, ty: 2 + lento * 1.2, tz: 2 - lento * .6, om: resp * .004, cx: sen(t * W(1.9) + S - .5) * .8, cy: 0, cz: lento * 1.4, crz: 0, ol: o.ciclo ? 1 : pisca(t, S), olh: [1, 1], lad: [0, 0], lar: 0, sor: .2, so: [.7, .7], sl: [0, 0], lx: 0, ly: 0, fe: 0, b: 's', bo: 0, lb: 1, br: 0, ca: .25 + as, cor: 0, lag: 0, got: 0, fxn: null, fxw: 0, tg: 0, voo: 0, escudo: 0, livro: 0, lapis: 0, cab: 0,
+    var r = { gx: 0, gy: 0, gz: 0, gz2: 0, bx: 0, by: 0, bz: resp * .003 - .012, bp: 0, bq: -1.5, bw: 0, tx: resp * .5, ty: 2 + lento * 1.2, tz: 2 - lento * .6, om: resp * .004, cx: sen(t * W(1.9) + S - .5) * .8, cy: 0, cz: lento * 1.4, crz: 0, ol: o.ciclo ? 1 : pisca(t, S), olh: [1, 1], lad: [0, 0], lar: 0, sor: .2, so: [.7, .7], sl: [0, 0], lx: 0, ly: 0, fe: 0, b: 's', bo: 0, lb: 1, lg: 0, br: 0, ca: .25 + as, cor: 0, lag: 0, got: 0, fxn: null, fxw: 0, tg: 0, voo: 0, escudo: 0, livro: 0, lapis: 0, cab: 0,
       A: [mist(MAO.solto, MAO.solto, 0), mist(MAO.cintura, MAO.cintura, 0)], F: [{ x: .02, y: 0, z: 0, p: 0, ab: 0 }, { x: .045, y: -.03, z: 0, p: 0, ab: 0 }] };
     r.bx = .012; r.A[0].m[2] += resp * .006; r.A[1].m[2] += resp * .004;
     if (o.ciclo && g && !/^cara_/.test(a)) { var bl = (t % o.ciclo) / o.ciclo * o.ciclo - o.ciclo * .82; if (bl > 0 && bl < .17) r.ol = 1 - sen(bl / .17 * Math.PI) * .96; } else if (o.ciclo && !g) { var b2 = t % o.ciclo - o.ciclo * .6; if (b2 > 0 && b2 < .17) r.ol = 1 - sen(b2 / .17 * Math.PI) * .96; }
@@ -168,6 +168,8 @@
     if (g) g.f(r, laco ? (o.ciclo ? u % D : u) : u, h);
     var vv = o.voa ? (o.voa === true ? 1 : o.voa) : 0; if (o.anda) vv = Math.max(vv, .85); if (vv) h.voar(vv, t);
     if (o.fala) r.bo = Math.max(r.bo, o.fala === true ? cl(.34 + sen(t * 19) * .30 + sen(t * 11.3) * .26, 0, 1) : o.fala);
+    // lábios: { a: abertura 0..1, f: 'a' | 'e' | 'o' }, um valor por imagem, tirado de uma voz gravada (comum/_fabrico/filme/labios.py)
+    if (o.labios) { r.b = o.labios.f === 'o' && o.labios.a > .1 ? 'o' : 's'; r.bo = o.labios.a; r.lg = o.labios.f === 'e' ? 1 : 0; if (r.b === 'o') r.lb = .86; }
     if (o.cara) for (var c_ in o.cara) { var v_ = o.cara[c_]; r[c_] = c_ === 'so' && !v_.length ? [v_, v_] : v_; }
     if (o.olhar) { r.lx += o.olhar[0]; r.ly += o.olhar[1]; r.cy += o.olhar[0] * 24; r.cx += -o.olhar[1] * 13; r.cz += o.olhar[0] * 3; }
     r.t = t; r.S = S; r.W = W; r.u = u; return r;
@@ -202,7 +204,7 @@
     });
     // boca: uma de cada vez, como nas mascotes de volume
     var b = r.b, bo = r.bo; if (bo >= .1 && (b === 's' || b === 'n' || (b === 't' && bo > .1))) b = b === 't' ? 'g' : 'a'; if (b === 'a' && bo < .1) b = 's'; if (b === 'g' && bo < .1) b = 't';
-    P.boca = b === 's' ? undefined : b === 't' ? m(X.tr(0, 0, -.02), X.es(.9, 1, -.85)) : null; P.boca_a = b === 'a' ? X.es(.90 + Math.min(1, r.sor) * .12, 1, .30 + .72 * bo) : b === 'g' ? m(X.tr(0, 0, -.075), X.es(.82, 1, -(.30 + .55 * bo))) : null; P.boca_n = b === 'n' ? undefined : null; P.boca_l = b === 'l' ? undefined : null; P.boca_d = b === 'd' ? undefined : null; P.boca_o = b === 'o' ? X.es(.62 * r.lb + .36 * Math.min(1, bo), 1, .30 + .72 * bo) : null;
+    P.boca = b === 's' ? undefined : b === 't' ? m(X.tr(0, 0, -.02), X.es(.9, 1, -.85)) : null; P.boca_a = b === 'a' ? X.es(.90 + Math.min(1, r.sor) * .12 + r.lg * .13, 1, .30 + .72 * bo) : b === 'g' ? m(X.tr(0, 0, -.075), X.es(.82, 1, -(.30 + .55 * bo))) : null; P.boca_n = b === 'n' ? undefined : null; P.boca_l = b === 'l' ? undefined : null; P.boca_d = b === 'd' ? undefined : null; P.boca_o = b === 'o' ? X.es(.62 * r.lb + .36 * Math.min(1, bo), 1, .30 + .72 * bo) : null;
     P.gota = r.got > .1 ? m(X.tr(0, 0, -.05 * ((t * .7) % 1)), X.es(r.got, r.got, r.got)) : null;
     ['q', 'e', 'i', 'c', 'z', 'n'].forEach(function (n) { var w = r.fxn === n ? r.fxw : 0; if (w < .03) { P['fx_' + n] = null; return; } var e = 1.45 * (w < 1 ? w * (1 + sen(w * Math.PI) * .35) : 1); P['fx_' + n] = m(X.tr(n === 'z' ? .10 * sen(t * W(1.6)) : 0, 0, .03 * sen(t * W(3)) + (n === 'z' ? .06 : 0)), m(X.rz(sen(t * W(2.4)) * 16 * G), m(X.ry(sen(t * W(2)) * 5 * G), X.es(e, e, e * (n === 'c' ? 1 + .06 * sen(t * W(6)) : 1))))); });
     var ed = r.escudo; P.escudo = null; if (ed > .03) { var ne = un([-1, -.10, .02]), n1 = gira(RE, ne), u1 = gira(RE, [0, 0, 1]), up = un(su([0, 0, 1], vz(n1, n1[2]))); u1 = un(su(u1, vz(n1, dt(u1, n1)))); P.escudo = m(eixo(ne, Math.atan2(dt(cz(u1, up), n1), dt(u1, up))), X.es(ed, ed, ed)); } P.livro = r.livro > .5 ? undefined : null; P.lapis = r.lapis > .5 ? undefined : null;
@@ -212,30 +214,65 @@
   }
   function pose(o) { return corpo(estado(o), o); }
   var CAM = function (z) { return { de: [0, -12.6, 3.5], para: [0, 0, 1.98], fov: z || .385 }; }, MOD = null, espera = null;
-  var base = ((document.currentScript || {}).src || '').replace(/nex3d\.js.*$/, '');
+  var base = typeof document === 'undefined' ? '' : ((document.currentScript || {}).src || '').replace(/nex3d\.js.*$/, '');
   function carregar() { if (MOD) return Promise.resolve(MOD); return espera || (espera = fetch(base + 'modelos/guardiao.json').then(function (r) { return r.json(); }).then(function (d) { return (MOD = X.modelo(d)); }).catch(function (e) { espera = null; throw e; })); }
-  function criar(cv, o) {
-    o = o || {}; var P = null, viva = true, visto = true, at = null, desde = 0, t0 = performance.now(), alvo = [0, 0], ol = [0, 0], fala = false, fila = [], ult = 0, raf = 0, parado = function () { return !!(window.RM || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)); };
-    var yaw = o.yaw == null ? -14 : o.yaw, yv = yaw, andaAte = 0, andaDe = 0, antes = null, muda = 0, agora_ = null;
-    var pinta = function (agora) { var ad = agora < andaAte; yv += ((ad ? 48 : yaw) - yv) * .16; if (!P || !MOD) return; P.medir(); var t = (agora - t0) / 1000; ol[0] += (alvo[0] - ol[0]) * .12; ol[1] += (alvo[1] - ol[1]) * .12;
-      var op = { t: parado() ? 1 : t, acao: parado() ? null : at, desde: desde, olhar: ol, fala: fala, yaw: parado() ? yaw : yv, anda: ad && !parado() ? (agora - andaDe) / 1000 : 0, semente: o.semente, lado: o.lado, asas: o.asas }, r = estado(op); if (antes) { var w = (t - muda) / .22; if (w < 1) r = entre(antes, r, w * w * (3 - 2 * w)); else antes = null; } agora_ = r;
-      var q = corpo(r, op); P.desenhar(CAM(o.fov), [{ m: MOD, T: q.T, pose: q.pose, brilho: q.brilho }], o.sombra === false ? null : q.sombra); if (at && !GE[at].l && t - desde > GE[at].d) { at = null; if (fila.length) fazer(fila.shift()); } };
-    // não gasta nada por trás de um vídeo; e num aparelho que não aguenta (15 quadros seguidos abaixo de 9 por segundo) fica a imagem parada
+  /* ---------- o motor: decide o que o Nex faz em cada quadro e desenha-o ----------
+     Corre à parte da página (nex-fio.js) sempre que o aparelho deixa, para que deslizar, abrir um menu ou mudar de ecrã nunca esperem por ele; se não deixar, corre na própria página.
+     amb = { parado(): movimento reduzido, ve(): está à vista, quadro(f): pede o próximo quadro, larga(id), medida(): [largura, altura, densidade], lento(): o aparelho não aguenta } */
+  function motor(P, o, amb) {
+    var viva = true, at = null, desde = 0, t0 = performance.now(), alvo = [0, 0], ol = [0, 0], fala = false, fila = [], ult = 0, raf = 0;
+    var yaw = o.yaw == null ? -14 : o.yaw, yv = yaw, andaAte = 0, andaDe = 0, antes = null, muda = 0, agora_ = null, esc = 1, media = 16, baixou = 0, dtp = 16, lentos = 0, minimo = 11;
+    var pinta = function (agora) {
+      if (!viva) return; var calmo = amb.parado(), ad = agora < andaAte, ka = 1 - Math.exp(-dtp / 95), kb = 1 - Math.exp(-dtp / 130), md = amb.medida(); yv += ((ad ? 48 : yaw) - yv) * ka; P.tamanho(md[0] * Math.min(2, md[2]) * esc, md[1] * Math.min(2, md[2]) * esc); var t = (agora - t0) / 1000; ol[0] += (alvo[0] - ol[0]) * kb; ol[1] += (alvo[1] - ol[1]) * kb;
+      var op = { t: calmo ? 1 : t, acao: calmo ? null : at, desde: desde, olhar: ol, fala: fala, yaw: calmo ? yaw : yv, anda: ad && !calmo ? (agora - andaDe) / 1000 : 0, semente: o.semente, lado: o.lado, asas: o.asas }, r = estado(op); if (antes) { var w = (t - muda) / .22; if (w < 1) r = entre(antes, r, w * w * (3 - 2 * w)); else antes = null; } agora_ = r;
+      var q = corpo(r, op); P.desenhar(CAM(o.fov), [{ m: MOD, T: q.T, pose: q.pose, brilho: q.brilho }], o.sombra === false ? null : q.sombra); if (at && !GE[at].l && t - desde > GE[at].d) { at = null; if (fila.length) fazer(fila.shift()); }
+    };
     // quando ninguém lhe toca, de vez em quando faz uma coisa pequena por iniciativa própria (vida: false desliga; uma lista escolhe o quê)
     var VIDA = o.vida === false ? [] : o.vida || ['espreita', 'coroa', 'capa', 'espreguica', 'cara_pisca', 'cara_alegre', 'cara_malandro'], prox = 11 + Math.random() * 6;
-    var lentos = 0, tapado = function () { var v = document.querySelector('.pxt'); return !!v && !v.contains(cv); };
-    var passo = function (n) { raf = 0; if (!viva) return; if (!cv.isConnected) { if (n - t0 > 4000) { fechar(); return; } } else if (visto && !document.hidden && n - ult > (at ? 14 : 30) && !tapado()) { if (ult && n - ult < 900) { lentos = n - ult > 110 ? lentos + 1 : 0; if (lentos > 14) { fechar(); if (o.lento) o.lento(); return; } } ult = n; pinta(n); var tv = (n - t0) / 1000; if (at || fala) prox = tv + 9 + Math.random() * 9; else if (VIDA.length && tv > prox && !parado()) fazer(VIDA[Math.floor(Math.random() * VIDA.length)]); } if (!parado()) raf = requestAnimationFrame(passo); };
-    var acorda = function () { if (viva && !raf) raf = requestAnimationFrame(passo); };
-    function fazer(a, d) { if (a && !GE[a]) return; if (d && at && !GE[at].l) { fila.push(a); return; } var t = (performance.now() - t0) / 1000; if (agora_ && !parado()) { antes = agora_; muda = t; } at = a || null; desde = t; acorda(); }
-    function fechar() { viva = false; if (raf) cancelAnimationFrame(raf); if (P) P.fechar(); removeEventListener('pointermove', segue); if (io) io.disconnect(); }
-    var segue = function (e) { if (!visto || o.olhar === false) return; var r = cv.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (innerWidth / 2), y = -(e.clientY - r.top - r.height * .32) / (innerHeight / 2); alvo = [cl(x, -1, 1), cl(y, -1, 1)]; clearTimeout(segue.t); segue.t = setTimeout(function () { alvo = [0, 0]; }, 2600); };
-    var io = window.IntersectionObserver ? new IntersectionObserver(function (l) { visto = l[0].isIntersecting; }) : null; if (io) io.observe(cv); addEventListener('pointermove', segue, { passive: true });
-    if (o.toque !== false) cv.addEventListener('click', function () { fazer(['salta', 'ola', 'consegui', 'polegar', 'gira', 'coroa', 'riso', 'orgulho'][Math.floor(Math.random() * 8)]); if (window.pxSom) pxSom('nex'); });
-    var api = { fazer: fazer, andar: function (ms) { andaDe = performance.now(); andaAte = andaDe + ms; acorda(); }, falar: function (v) { fala = v; acorda(); }, olhar: function (x, y) { alvo = [x, y]; }, fechar: fechar, pronto: null };
-    api.pronto = carregar().then(function () { P = X.palco(cv); if (!P) throw new Error('sem WebGL'); cv.classList.add('viva'); if (o.gesto) fazer(o.gesto); pinta(performance.now()); acorda(); if (parado()) addEventListener('resize', function () { pinta(performance.now()); }); });
-    api.pronto.catch(function () { cv.classList.add('falhou'); }); return api;
+    var passo = function () {
+      raf = 0; if (!viva) return; var n = performance.now();
+      if (amb.ve() && n - ult > minimo) {
+        // o ritmo é sempre o do ecrã; se não chegar lá, desenha com menos pontos e, depois disso, um quadro sim, um não (certo vê-se melhor do que irregular); e num aparelho que não aguenta de todo (15 quadros seguidos abaixo de 9 por segundo) fica a imagem parada
+        dtp = ult ? Math.min(60, n - ult) : 16; if (ult && n - ult < 900) { media += (n - ult - media) * .07; if (media > 23 && minimo < 20 && n - baixou > 900) { if (esc * Math.min(2, amb.medida()[2]) > 1.05) { esc -= .2; media = 18; } else minimo = 28; baixou = n; } lentos = n - ult > 110 ? lentos + 1 : 0; if (lentos > 14) { fechar(); amb.lento(); return; } }
+        ult = n; pinta(n); var tv = (n - t0) / 1000; if (at || fala) prox = tv + 9 + Math.random() * 9; else if (VIDA.length && tv > prox && !amb.parado()) fazer(VIDA[Math.floor(Math.random() * VIDA.length)]);
+      } else if (!amb.ve()) { ult = 0; return; } // fora do ecrã não gasta nada: acorda() volta a pô-lo a andar
+      if (!amb.parado()) raf = amb.quadro(passo);
+    };
+    var acorda = function () { if (viva && !raf) raf = amb.quadro(passo); };
+    function fazer(a, d) { if (a && !GE[a]) return; if (d && at && !GE[at].l) { fila.push(a); return; } var t = (performance.now() - t0) / 1000; if (agora_ && !amb.parado()) { antes = agora_; muda = t; } at = a || null; desde = t; acorda(); }
+    function fechar() { if (!viva) return; viva = false; if (raf) amb.larga(raf); P.fechar(); }
+    return { fazer: fazer, andar: function (ms) { andaDe = performance.now(); andaAte = andaDe + ms; acorda(); }, falar: function (v) { fala = v; acorda(); }, olhar: function (x, y) { alvo = [x, y]; }, acorda: acorda, pinta: function () { pinta(performance.now()); }, fechar: fechar };
+  }
+  /* o fio à parte, um só para todos os Nex da página */
+  var FIO = null, fioN = 0, fioM = {}, daFio = null;
+  function fio() {
+    if (daFio === null) daFio = !!(window.Worker && window.OffscreenCanvas && HTMLCanvasElement.prototype.transferControlToOffscreen); // se o fio não conseguir desenhar, avisa e o Nex passa para a página
+    if (daFio && !FIO) { try { FIO = new Worker(base + 'nex-fio.js'); FIO.onmessage = function (e) { var f = fioM[e.data.id]; if (f) f(e.data); }; FIO.onerror = function () { daFio = false; Object.keys(fioM).forEach(function (k) { fioM[k]({ q: 'falhou' }); }); }; } catch (e) { daFio = false; } }
+    return daFio ? FIO : null;
+  }
+  function criar(cv, o) {
+    o = o || {}; var viva = true, visto = true, perto = true, M = null, id = 0, F = null, espera_ = [], nasceu = performance.now(), md = [1, 1, 1];
+    var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null, parado = function () { return !!(window.RM || (mq && mq.matches)); }, mede = function () { md = [cv.clientWidth || 1, cv.clientHeight || 1, window.devicePixelRatio || 1]; return md; };
+    var ve = function () { return visto && perto && !document.hidden; }, diz = function (q, v) { if (!viva) return; if (F) F.postMessage({ id: id, q: q, v: v }); else if (M) M[q].apply(M, v || []); else espera_.push([q, v]); };
+    var avisa = function () { if (F) F.postMessage({ id: id, q: 'ver', v: [ve(), parado()] }); else if (M && ve()) M.acorda(); };
+    // o que só a página sabe (se está à vista, se há um vídeo por cima, se o Nex já saiu do ecrã) vê-se duas vezes por segundo e não em cada quadro
+    var ronda = setInterval(function () { if (!cv.isConnected) { if (performance.now() - nasceu > 4000) fechar(); return; } var v = document.querySelector('.pxt'), p = !v || v.contains(cv); if (p !== perto) { perto = p; avisa(); } }, 500);
+    var segue = function (e) { if (!visto || o.olhar === false) return; var r = cv.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (innerWidth / 2), y = -(e.clientY - r.top - r.height * .32) / (innerHeight / 2); diz('olhar', [cl(x, -1, 1), cl(y, -1, 1)]); clearTimeout(segue.t); segue.t = setTimeout(function () { diz('olhar', [0, 0]); }, 2600); }, espreita = 0, seguePouco = function (e) { if (espreita) return; espreita = requestAnimationFrame(function () { espreita = 0; segue(e); }); };
+    var io = window.IntersectionObserver ? new IntersectionObserver(function (l) { visto = l[l.length - 1].isIntersecting; avisa(); }) : null, ro = window.ResizeObserver ? new ResizeObserver(function () { mede(); if (F) F.postMessage({ id: id, q: 'medida', v: md }); else if (M && parado()) M.pinta(); }) : null;
+    var toca = function () { diz('fazer', [['salta', 'ola', 'consegui', 'polegar', 'gira', 'coroa', 'riso', 'orgulho'][Math.floor(Math.random() * 8)]]); if (window.pxSom) pxSom('nex'); };
+    var liga = function () { if (io) io.observe(cv); if (ro) ro.observe(cv); if (o.toque !== false) cv.addEventListener('click', toca); }; document.addEventListener('visibilitychange', avisa); addEventListener('pointermove', seguePouco, { passive: true }); if (mq && mq.addEventListener) mq.addEventListener('change', avisa);
+    function fechar() { if (!viva) return; if (F) { F.postMessage({ id: id, q: 'fechar' }); delete fioM[id]; } else if (M) M.fechar(); viva = false; clearInterval(ronda); document.removeEventListener('visibilitychange', avisa); removeEventListener('pointermove', seguePouco); if (mq && mq.removeEventListener) mq.removeEventListener('change', avisa); if (io) io.disconnect(); if (ro) ro.disconnect(); }
+    var naoAguenta = function () { fechar(); if (o.lento) o.lento(); };
+    var naPagina = function () { return carregar().then(function () { var P = X.palco(cv); if (!P) throw new Error('sem WebGL'); M = motor(P, o, { parado: parado, ve: ve, quadro: function (f) { return requestAnimationFrame(f); }, larga: function (r) { cancelAnimationFrame(r); }, medida: function () { return md; }, lento: naoAguenta }); mede(); espera_.splice(0).forEach(function (x) { M[x[0]].apply(M, x[1] || []); }); M.pinta(); M.acorda(); }); };
+    var noFio = function (W) { return new Promise(function (ok, mal) {
+      id = ++fioN; mede(); var c2 = cv.transferControlToOffscreen(), q = {}; for (var k in o) if (typeof o[k] !== 'function') q[k] = o[k];
+      fioM[id] = function (d) { if (d.q === 'pronto') { F = W; espera_.splice(0).forEach(function (x) { diz(x[0], x[1]); }); avisa(); ok(); } else if (d.q === 'lento') naoAguenta(); else if (d.q === 'falhou') { delete fioM[id]; F = null; var n = cv.cloneNode(false); if (cv.parentNode) cv.parentNode.replaceChild(n, cv); if (io) io.unobserve(cv); if (ro) ro.unobserve(cv); cv = api.cv = n; if (viva) { liga(); naPagina().then(ok, mal); } else mal(new Error('fechado')); } };
+      W.postMessage({ id: id, q: 'criar', cv: c2, o: q, v: [ve(), parado()], md: md }, [c2]); }); };
+    var api = { cv: cv, fazer: function (a, d) { diz('fazer', [a, d]); }, andar: function (ms) { diz('andar', [ms]); }, falar: function (v) { diz('falar', [v]); }, olhar: function (x, y) { diz('olhar', [x, y]); }, fechar: fechar, pronto: null }, W = o.fio === false ? null : fio();
+    liga(); if (o.gesto) diz('fazer', [o.gesto]); api.pronto = (W ? noFio(W) : naPagina()).then(function () { api.cv.classList.add('viva'); });
+    api.pronto.catch(function () { api.cv.classList.add('falhou'); }); return api;
   }
   /* posição final de cada parte (para as fotografias e o ficheiro do Blender) */
   function matrizes(q) { var g = {}, o = {}; MOD.partes.forEach(function (p) { var b = p.p ? g[p.p] : q.T, l = q.pose[p.n]; g[p.n] = b === null || l === null ? null : l ? m(b, m(X.tr(p.e[0], p.e[1], p.e[2]), m(l, X.tr(-p.e[0], -p.e[1], -p.e[2])))) : b; o[p.n] = g[p.n]; }); return o; }
-  window.PXNEX = { pose: pose, estado: estado, matrizes: matrizes, criar: criar, carregar: carregar, camara: CAM, dar: function (d) { MOD = X.modelo(d); return MOD; }, DUR: DUR, GESTOS: GE, MAO: MAO };
+  window.PXNEX = { pose: pose, estado: estado, matrizes: matrizes, criar: criar, motor: motor, carregar: carregar, camara: CAM, dar: function (d) { MOD = X.modelo(d); return MOD; }, DUR: DUR, GESTOS: GE, MAO: MAO };
 })();

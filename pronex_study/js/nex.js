@@ -91,46 +91,50 @@
   // fichas de comparação («Kant · Mill»): junta cada valor ao nome da sua coluna
   function colunas(cab, txt) { const c = cab && cab[1] ? String(cab[1]).split(' · ') : [], v = String(txt || '').split(' · '); return c.length > 1 && c.length === v.length ? c.map((n, i) => n + ': ' + v[i]).join('; ') : String(txt || ''); }
   const ehQuiz = it => !it._excerto && it.enunciado && ((it.tipo === 'mc' && Array.isArray(it.opcoes) && typeof it.certa === 'number') || (it.tipo === 'vf' && typeof it.certa === 'boolean'));
+  // 6.2: o índice faz-se aos bocadinhos (6 ms de cada vez), para o ecrã continuar a mexer-se enquanto as matérias são preparadas
+  let ultFolga = 0; const folga = () => performance.now() - ultFolga < 6 ? null : new Promise(r => setTimeout(r, 0)).then(() => { ultFolga = performance.now(); });
   function kbDisc(D) {
     if (KB.feito[D.id]) return Promise.resolve();
     if (KB.p[D.id]) return KB.p[D.id];
-    return (KB.p[D.id] = Promise.all([XD.load(D.id), XD.ferr(D.id).catch(() => null)]).then(([j, F]) => {
-      if (KB.feito[D.id]) return; KB.feito[D.id] = 1; KB.j[D.id] = j;
+    return (KB.p[D.id] = Promise.all([XD.load(D.id), XD.ferr(D.id).catch(() => null)]).then(async ([j, F]) => {
+      if (KB.feito[D.id]) return; KB.j[D.id] = j; let e;
       const base = { did: D.id, disc: j.titulo_app || D.n }, cDe = {};
-      ((j.mapa && j.mapa.anos) || []).forEach(a => (a.temas || []).forEach(t => (t.conceitos || []).forEach(c => {
-        const f = c.ficha || {};
+      for (const a of (j.mapa && j.mapa.anos) || []) for (const t of a.temas || []) for (const c of t.conceitos || []) {
+        if ((e = folga())) await e; const f = c.ficha || {};
         const d = junta(Object.assign({ tipo: 'conceito', titulo: c.nome, texto: f.texto || '', exemplo: f.exemplo || '', pag: f.pag, onde: t.titulo, cid: c.id, itens: c.itens || [] }, base), [t.titulo, f.texto, f.exemplo].join(' '));
         (c.itens || []).forEach(id => { cDe[id] = d; });
-      })));
-      j.mods.forEach(m => {
-        const l = m.licao; if (!l || !(l.resumo || (l.pontos || []).length)) return;
+      }
+      for (const m of j.mods) {
+        const l = m.licao; if (!l || !(l.resumo || (l.pontos || []).length)) continue; if ((e = folga())) await e;
         junta(Object.assign({ tipo: 'licao', titulo: titMod(m.titulo), texto: l.resumo || '', pontos: l.pontos || [], exemplo: typeof l.exemplo === 'string' ? l.exemplo : '', pag: m.pags && m.pags[0], mid: m.id }, base), [l.resumo, (l.pontos || []).join(' ')].join(' '));
-      });
+      }
       if (F) {
-        (F.fichas || []).forEach(f => {
+        for (const f of F.fichas || []) {
+          if ((e = folga())) await e;
           const ls = (f.linhas || []).filter(l => l.a && l.b).map(l => ({ a: l.a, b: colunas(f.cabecalho, l.b) }));
           junta(Object.assign({ tipo: 'ficha', titulo: f.titulo, texto: f.intro || '', linhas: ls, pag: f.pag, mid: f.mod }, base), [f.intro, ls.map(l => l.a + ' ' + l.b).join(' ')].join(' '));
           ls.forEach(l => { if (l.b.length >= 25) junta(Object.assign({ tipo: 'linha', titulo: l.a, texto: l.b, onde: 'ficha «' + f.titulo + '»', pag: f.pag, mid: f.mod }, base), l.b); });
-        });
-        (F.glossario || []).forEach(g => {
+        }
+        for (const g of F.glossario || []) {
+          if ((e = folga())) await e;
           const d = junta(Object.assign({ tipo: 'termo', titulo: g.termo, texto: g.def, onde: 'glossário', pag: g.pag, mid: g.mod }, base), g.def);
           d.ks = nrm(g.termo).split(/\s*(?:\/|;|\(|\)|,| ou )\s*/).map(x => x.replace(/[^a-z0-9 ]+/g, ' ').trim()).filter(x => x.length >= 4);
-        });
+        }
       }
-      XD.itens(j).forEach(it => {
-        if (!['mc', 'vf', 'escrita'].includes(it.tipo) || !it.enunciado || !it.explicacao) return;
+      for (const it of XD.itens(j)) {
+        if (!['mc', 'vf', 'escrita'].includes(it.tipo) || !it.enunciado || !it.explicacao) continue; if ((e = folga())) await e;
         junta(Object.assign({ tipo: 'ex', titulo: curto(it.enunciado, 150), texto: it.explicacao, it, cd: cDe[it._pai || it.id] || null, mid: it._m, pag: it.pag }, base), [it.enunciado, it.explicacao, it.tipo === 'mc' ? (it.opcoes || [])[it.certa] : ''].join(' '), true);
-      });
-      KB.cDe = Object.assign(KB.cDe || {}, Object.fromEntries(Object.entries(cDe).map(([k, v]) => [D.id + ':' + k, v])));
+      }
+      KB.cDe = Object.assign(KB.cDe || {}, Object.fromEntries(Object.entries(cDe).map(([k, v]) => [D.id + ':' + k, v]))); KB.feito[D.id] = 1;
     }).catch(() => { delete KB.p[D.id]; }));
   }
-  const pausa = () => new Promise(r => setTimeout(r, 0));
+  const pausa = ms => new Promise(r => setTimeout(r, ms || 0));
   // prepara o índice: primeiro a disciplina pedida; «tudo» espera pelas outras, senão ficam a carregar em fundo
   TNEX.preparar = async function (prio, tudo) {
     kbMat();
     const Ds = (window.XD && XD.DISC) || [], p = prio && Ds.find(d => d.id === prio);
     if (p) await kbDisc(p);
-    const resto = (async () => { for (const D of Ds) { if (!KB.feito[D.id]) { await kbDisc(D); await pausa(); } } })();
+    const resto = (async () => { if (!tudo) await pausa(450); for (const D of Ds) { if (!KB.feito[D.id]) { await kbDisc(D); await pausa(); } } })();
     if (tudo || !p) await resto; else resto.catch(() => { });
   };
   const ALIAS = [[/\bfiguras? de (estilo|linguagem|retorica)\b/, 'recursos expressivos'], [/\bif clauses?\b/, 'conditional'], [/\bverbos? modais\b/, 'modal verbs'], [/\bdiscurso indireto\b/, 'reported speech'],

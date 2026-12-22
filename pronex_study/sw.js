@@ -2,7 +2,7 @@
    Guarda a app no telemóvel para funcionar sem internet.
    Para publicar uma atualização: muda VERSION. A app mostra "Nova versão disponível"
    e só passa para a nova versão quando o utilizador carregar em "Atualizar". */
-const VERSION = 'pronex-study-6.1.0';
+const VERSION = 'pronex-study-6.2.0';
 const FILES = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const FILES = [
   '../comum/abertura.js',
   '../comum/cristal3d.js',
   '../comum/nex3d.js',
+  '../comum/nex-fio.js',
   '../comum/logo.webp',
   '../comum/abertura/fundo-v.webp',
   '../comum/nex/guardiao/normal.webp',

@@ -84,10 +84,12 @@ def boas(sai,voz):
     [M.poe('efeitos',asa(),.35+i*.62,.20+.10*i,-.6+i*.3) for i in range(4)]
     for i,m in enumerate((74,78,81)): M.poe('eco',sino(m+12,1.8),C[1]+.95+i,.20,-.3+i*.3); M.poe('efeitos',toque(),C[1]+.95+i,.35)
     for j,m in enumerate((74,76,78,81,86)): M.poe('eco',sino(m+(12 if j<4 else 12),1.7),C[7]+1.45+j*.34,.18,-.5+j*.25)
-    for c,a in ((2,4.0),(3,.62),(4,1.28),(4,3.72),(5,1.88),(6,1.72),(6,4.48)): M.poe('efeitos',toque(),C[c]+a,.75); M.poe('eco',sino(88,.7),C[c]+a+.02,.07)
+    for c,a in ((2,1.0),(2,1.85),(2,2.70),(3,1.35),(3,2.45),(4,5.1)): M.poe('efeitos',sopro(.42,900,2600,.20,.35),C[c]+a-.05)
+    for c,a in ((2,4.17),(3,.57),(4,1.27),(4,3.72),(5,1.87),(6,1.72),(6,4.47)): M.poe('efeitos',toque(),C[c]+a,.75); M.poe('eco',sino(88,.7),C[c]+a+.02,.07)
     M.poe('efeitos',lead(56,.4)*.6,C[4]+4.05,.30); M.poe('efeitos',lead(51,.6)*.6,C[4]+4.22,.30); [M.poe('eco',sino(m,1.4),C[4]+5.2+i*.09,.12) for i,m in enumerate((78,81,86))]
-    M.poe('efeitos',sopro(1.0,300,6000,.5,.85),C[8]+.5); M.poe('efeitos',pancada(.8),C[8]+1.45); [M.poe('eco',sino(m,2.6),C[8]+1.45+i*.04,.14,(-1)**i*.6) for i,m in enumerate((74,81,86,90,93))]
+    M.poe('efeitos',sopro(1.0,300,6000,.5,.85),C[8]+.5); M.poe('efeitos',pancada(.8),C[8]+1.55); [M.poe('eco',sino(m,2.6),C[8]+1.55+i*.04,.14,(-1)**i*.6) for i,m in enumerate((74,81,86,90,93))]
     M.poe('efeitos',pancada(1.0),58.4); [M.poe('musica',almofada(n,3.7),58.4,.62) for n in (50,57,62,66,69)]; [M.poe('eco',sino(m,3.2),58.4+i*.07,.20,(-1)**i*.6) for i,m in enumerate((74,78,81,86,90,98))]
+    [M.poe('eco',sino(m,1.6),59.2+i*.085,.12,-.5+i*.2) for i,m in enumerate((81,83,86,88,90,93))] # as seis letras da PRONEX
     M.fecha(sai,voz)
 PROG={'pad':((-3,(0,3,7,10)),(-7,(-4,0,3,8)),(0,(-5,0,3,7)),(-5,(-5,-2,2,5))),'pluck':((0,(0,4,7,11)),(-5,(-1,2,7,11)),(-3,(0,4,9,12)),(-7,(0,5,9,12))),'guit':((-3,(0,4,9,12)),(-7,(0,5,9,12)),(0,(0,4,7,12)),(-5,(-1,2,7,11))),'synth':((0,(0,3,7,12)),(-2,(-2,2,5,10)),(-4,(-4,0,3,8)),(-2,(-2,2,5,10)))}
 def materia(id,tom,est,sai,voz):
