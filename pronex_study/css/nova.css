@@ -306,7 +306,7 @@ html body .xdrev li>.rv-r{padding:8px 10px;border-radius:10px;background:var(--s
 .nvturma svg{width:19px;height:19px;flex:none;color:var(--nv-acc)}
 
 /* depois de responder, «Seguinte» fica sempre à vista, mesmo com a explicação comprida */
-html body .xdnav.xdfix{position:sticky;bottom:12px;z-index:6;padding:10px;margin:4px -6px 0;border-radius:20px;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 96%,transparent);}
+html body .xdnav.xdfix{position:sticky;bottom:12px;z-index:6;padding:10px;margin:4px -6px 0;border-radius:20px;border:1px solid var(--line2);background:var(--bg);}
 @media (max-width:760px){html body .xdnav.xdfix{bottom:calc(72px + env(safe-area-inset-bottom))}}
 
 /* ---------- 14. Nex: conversa a toda a altura e respostas escritas com a matéria da app ---------- */
@@ -423,7 +423,7 @@ html body .x8fb>div:nth-child(2){flex:1;text-align:left}
 /* ---------- 18. 1.36 ---------- */
 /* fim da sessão: as ações ficam sempre à vista */
 /* Com três ou quatro erradas, a revisão empurrava «Treinar outra vez» e «Continuar» para fora do ecrã. */
-html body .xdsum .xdacts{position:sticky;bottom:12px;z-index:6;padding:10px;margin:14px -6px 0;border-radius:20px;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 96%,transparent);}
+html body .xdsum .xdacts{position:sticky;bottom:12px;z-index:6;padding:10px;margin:14px -6px 0;border-radius:20px;border:1px solid var(--line2);background:var(--bg);}
 @media (max-width:760px){html body .xdsum .xdacts{bottom:calc(72px + env(safe-area-inset-bottom))}}
 body:has(.xdsum .xdacts) .toast{bottom:calc(250px + env(safe-area-inset-bottom,0px))}
 @media (min-width:761px){body:has(.xdsum .xdacts) .toast{bottom:164px}}

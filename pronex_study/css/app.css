@@ -488,7 +488,7 @@ input[type=password]:focus{border-color:var(--cyan-line);outline:none}
 .node.new .hex{background:var(--bg2);box-shadow:inset 0 0 0 2px var(--line2)}
 .node.new .hex::after{opacity:.4}
 .node.new .hex svg{color:var(--dim)}
-.chapjump{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;padding:8px;background:rgba(10,15,43,.95);border-radius:14px;margin-top:6px}
+.chapjump{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;padding:8px;background:rgb(10,15,43);border-radius:14px;margin-top:6px}
 @media (max-width:900px){.chapjump{top:calc(env(safe-area-inset-top,0px) + 60px)}}
 .chap{scroll-margin-top:120px}
 .soon{display:flex;flex-direction:column;gap:8px;margin-top:4px}

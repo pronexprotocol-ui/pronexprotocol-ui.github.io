@@ -3704,7 +3704,7 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
   .nav-actions { border-color: transparent; background: var(--navy-2); box-shadow: var(--luz); }
 }
 @media (max-width: 959px) {
-  .tabbar { background: color-mix(in srgb, var(--menu-bg) 96%, transparent); border-top: 0; box-shadow: 0 -1px 0 rgba(150, 165, 255, .12); }
+  .tabbar { background: var(--menu-bg); border-top: 0; box-shadow: 0 -1px 0 rgba(150, 165, 255, .12); }
   .tabbar .ni { width: 26px; height: 26px; }
   .tabbar a > * { position: relative; }
   .tabbar .pxb { position: absolute; }
