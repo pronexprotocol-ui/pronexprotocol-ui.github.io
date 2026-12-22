@@ -161,12 +161,13 @@ async function principal() {
 
     // ---------- Ana recebe, responde e escolhe ----------
     ok(await ve(ana.page, '#sino .dot', 15000), 'Ana recebe o aviso em tempo real');
-    // 1.0: um só sino. O que o professor manda no Study (coleção notifs) também aparece aqui
-    await escrever('notifs/ensaio_sino', { titulo: 'Teste de Matemática na sexta', texto: 'Revê a matéria do módulo P1.', alvo: 'todos', tipo: 'aviso', por: 'equipa', criadoEm: new Date() });
-    ok(await ate(async () => { await ana.page.evaluate(() => { fecharFolha(); ACOES.avisos({}); }); return ve(ana.page, '.folha:has-text("Teste de Matemática na sexta")', 600); }, 15000), 'os avisos do Study aparecem nos Avisos dos Trabalhos');
-    ok(await ana.page.evaluate(() => /proposta/i.test(document.querySelector('.folha').innerText)), 'na mesma lista está a proposta do Rui');
-    await ana.page.evaluate(() => fecharFolha());
     ok(await ve(ana.page, '.prop:has-text("Entrega em 5 dias")', 15000), 'a proposta aparece no pedido da Ana');
+    // 5.0: um só sino. O que o professor manda no Study (coleção notifs) aparece ao lado da proposta do Rui
+    await escrever('notifs/ensaio_sino', { titulo: 'Teste de Matemática na sexta', texto: 'Revê a matéria do módulo P1.', alvo: 'todos', tipo: 'aviso', por: 'equipa', criadoEm: new Date() });
+    const sino = async t => ate(async () => { await ana.page.evaluate(() => { fecharFolha(); ACOES.avisos({}); }); return ve(ana.page, '.folha:has-text("' + t + '")', 800); }, 15000);
+    ok(await sino('Teste de Matemática na sexta'), 'os avisos do Study aparecem nos Avisos dos Trabalhos');
+    ok(await sino('enviou uma proposta'), 'na mesma lista está a proposta do Rui');
+    await ana.page.evaluate(() => fecharFolha());
     await ana.page.click('[data-a="responder"]'); await ana.page.fill('#ft-t', 'Para as duas coisas.'); await ana.page.click('.folha form .btn.pri');
     await ana.page.click('.prop [data-a="aceitar"]');
     ok(await ve(ana.page, '#chat', 15000), 'Ana escolhe o Rui e abre a conversa');

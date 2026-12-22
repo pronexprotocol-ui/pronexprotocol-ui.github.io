@@ -81,7 +81,7 @@ await p.goto(ENDERECO);
   // antes de cada versão nova e a janela «Os meus registos e cópias» (regra fixa de 25-11-2026).
   // 0.25: 600 → 625 KB. Entraram «Apagados recentemente», «Anular», o aviso de pedido por acabar e o histórico do pedido (5 KB).
   // É tamanho sem compressão; próximo passo antes de voltar a subir: minificar na publicação.
-  // 1.0: 625 → 700 KB. Entrou comum/ (ícones, peças, perfil, pontes e estilo), que o Study também usa: descarrega-se uma vez para as duas partes (67 KB; 20 KB comprimidos).
+  // 5.0: 625 → 700 KB. Entrou comum/ (ícones, peças, perfil, pontes e estilo), que o Study também usa: descarrega-se uma vez para as duas partes (67 KB; 20 KB comprimidos).
   ok(r.js + r.css < 700, 'JS e CSS juntos abaixo de 700 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------

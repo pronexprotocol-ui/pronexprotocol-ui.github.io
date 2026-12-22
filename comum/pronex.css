@@ -265,3 +265,11 @@ html body .x20sub button[aria-selected="true"]{background:color-mix(in srgb,var(
 .post-n .rc:last-of-type{margin-right:6px}
 .pedl .chips{padding-right:34px}
 html body .x8home{max-width:none}
+
+/* capítulos da Matemática: a mesma faixa dos temas das outras disciplinas */
+html body .chap.crband:not(.xdchap){max-width:none;justify-content:flex-start}
+html body .chap.crband:not(.xdchap)::before,html body .chap.crband:not(.xdchap)::after{content:none}
+html body .chap.crband:not(.xdchap) span{font:700 19px/1.2 var(--f-display)!important;color:var(--ink)}
+html body .xdback{padding:0;background:transparent;min-height:40px;justify-self:start}
+html body .xdtop .xdback{background:var(--surface)}
+.entr-t{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-6px}

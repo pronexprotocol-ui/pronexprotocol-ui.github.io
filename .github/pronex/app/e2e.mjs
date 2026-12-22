@@ -456,7 +456,7 @@ async function principal() {
     assert.deepEqual(qr, [true, false, false], 'o código QR devia sair da biblioteca da própria app, sem cdnjs, e a app aberta normalmente não se esconde: ' + JSON.stringify(qr));
     passo('código QR desenhado pela própria app, sem servidores externos');
 
-    // ---------- 2.0: um só sino e passagens entre partes ----------
+    // ---------- 5.0: um só sino e passagens entre partes ----------
     const uAlice = await alice.page.evaluate(() => uid);
     await escrever('link_avisos/ensaio_sino', { id: 'ensaio_sino', para: uAlice, de: 'outra_pessoa', texto: 'O Bruno enviou-te uma proposta', alvo: { t: 'pedido', id: 'pe_ensaio' }, em: Date.now(), lido: false });
     await fecharFolhas(alice.page);

@@ -377,7 +377,7 @@ html body .nxchat .composer .x8p{margin:0;flex:none}
 html body .btn.sm,html body .chip,html body .x10chip,html body .x20sub button,html body .xdrep,html body .x17nx,html body .x11tq button,html body .accb .btn{min-height:44px}
 html body #v-module>.back,html body .back{min-height:44px;display:inline-flex;align-items:center}
 html body #inst-x{min-width:44px;min-height:44px}
-html body .xdback{width:44px;height:44px}
+html body .xdtop .xdback{width:44px;height:44px}
 html body .x11seg button{min-width:44px}
 html body label.toggle,html body label.x12ask{min-height:44px;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
 /* Matemática: as três ferramentas cabem numa linha (antes «Fórmula» ficava cortada) */
