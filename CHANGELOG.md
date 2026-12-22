@@ -10,6 +10,7 @@ As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`)
 - **Vídeos:** o de boas-vindas e os vinte das matérias filmados de novo com ele.
 - **Ficheiros novos em vez de trocados:** as imagens estão em `comum/nex/guardiao/` e o modelo em `comum/modelos/guardiao.json`, para nenhum aparelho misturar a mascote antiga com a nova. Os antigos ficam nesta versão para quem ainda tem a 6.0 aberta e podem sair na próxima.
 - **Início:** em janelas entre 960 e 1180 px, «Comunidade» já não sai do cartão.
+- **Tema claro:** a ligação «Preciso de ajuda» dos exercícios de escrita lê-se bem em todas as matérias.
 - **Registos:** nenhuma chave, campo ou coleção mudou. As regras do Firestore não mudaram.
 
 ## site-v6.0 · 22-12-2026 · uma matéria de cada vez, o grifo, capas e vídeos (Study 6.0.0, Freelancer 6.0.0)

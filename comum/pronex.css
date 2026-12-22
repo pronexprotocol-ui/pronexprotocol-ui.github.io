@@ -490,6 +490,8 @@ html body .x8p.l:active:not(:disabled){transform:translateY(5px);box-shadow:0 0 
 
 /* cartao:inicio */
 /* ---------- 13. O Nex ---------- */
+/* no tema claro, as cores das matérias são claras de mais para texto: escurecem */
+html.x13light body .xdlink,html.claro body .xdlink{color:color-mix(in srgb,var(--xd) 40%,#17124A)}
 .pxnex{position:relative;display:inline-block;aspect-ratio:1;flex:none;max-width:100%}
 .pxnex img,.pxnex canvas{position:absolute;inset:0;width:100%;height:100%;display:block;filter:var(--nex-f,none)}
 .pxnex canvas{opacity:0;cursor:pointer;touch-action:manipulation}
