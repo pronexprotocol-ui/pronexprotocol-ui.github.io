@@ -27,7 +27,7 @@ else {
     if (!script.includes(h)) falhas.push('index.html: um script dentro da página mudou; atualiza a CSP com ' + h);
   }
 }
-const ficheiros = ['index.html', ...readdirSync(path.join(APP, 'js')).filter((f) => f.endsWith('.js')).map((f) => 'js/' + f)];
+const ficheiros = ['index.html', ...readdirSync(path.join(APP, 'js')).filter((f) => f.endsWith('.js')).map((f) => 'js/' + f), '../comum/pronex.js', '../comum/icones.js'];
 let guarda = false;
 for (const f of ficheiros) {
   const s = readFileSync(path.join(APP, f), 'utf8');

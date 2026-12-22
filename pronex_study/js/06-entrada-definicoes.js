@@ -179,7 +179,7 @@ function ntStart(){if(!isFB()||ntSubs.length)return;const F=FB.Fs,got={};
   try{ntSubs.push(F.onSnapshot(F.query(fcol('notifs'),F.where('alvo','==','todos'),F.limit(30)),onSnap('t'),()=>{}));
     ntSubs.push(F.onSnapshot(F.query(fcol('notifs'),F.where('alvo','==',uid),F.limit(30)),onSnap('u'),()=>{}));}catch(e){}
   /* 5.0: um só sino. Os avisos dos Trabalhos e da Comunidade (link_avisos: propostas, convites, entregas, respostas) aparecem também aqui, em tempo real. */
-  try{ntSubs.push(F.onSnapshot(F.query(fcol('link_avisos'),F.where('para','==',uid),F.limit(60)),s=>{NTL=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.em||0)-(a.em||0)).slice(0,30);renderBell();if(document.querySelector('.x8sheet.nt'))openNotifs(true);},()=>{}));}catch(e){}}
+  try{ntSubs.push(F.onSnapshot(F.query(fcol('link_avisos'),F.where('para','==',uid),F.limit(200)),s=>{NTL=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.em||0)-(a.em||0)).slice(0,30);renderBell();if(document.querySelector('.x8sheet.nt'))openNotifs(true);},()=>{}));}catch(e){}}
 let NTL=[];
 const HASHL={pedido:'#pedido/',pessoa:'#pessoa/',post:'#post/',vaga:'#vaga/',duvida:'#duvida/',sessao:'#sessao/',grupo:'#grupo/'};
 const destinoL=a=>'../pronex_link/'+(a&&HASHL[a.t]&&a.id?HASHL[a.t]+a.id:a&&a.t==='ligacao'?'#freelancers':'#trabalhos');
@@ -214,7 +214,7 @@ function openNotifs(keep){const list=allNotifs();const hoje=new Date();hoje.setH
   let h='<span class="grab"></span><div class="x8sh"><h2>Avisos</h2>'+(list.some(n=>n.novo)?'<button type="button"class="x8lk" id="x8-rall" style="font-size:15px">Ler todas</button>':'')+'</div>';
   if(canPush)h+='<div class="x8perm">'+ic('bell')+'<div><b>Ativar avisos</b><span>Sabe logo quando alguém te responde ou há uma versão nova.</span></div><button type="button"class="x8p l sm" id="x8-push">Ativar</button></div>';
   if(!list.length)h+='<div class="x8empty">'+nex('dormir',110,'x8sleep')+'<b>Tudo em dia</b><p>Avisos do estudo, dos trabalhos e da comunidade aparecem todos aqui.</p></div>';
-  else{if(a.length)h+='<div class="x8sec">HOJE</div>'+a.map(card).join('');if(b.length)h+='<div class="x8sec">ANTES</div>'+b.map(card).join('');}
+  else{if(a.length)h+='<div class="x8sec">Hoje</div>'+a.map(card).join('');if(b.length)h+='<div class="x8sec">Antes</div>'+b.map(card).join('');}
   if(!keep)closeSheet8();let sh=document.querySelector('.x8sheet.nt');
   if(!sh){const bg=document.createElement('div');bg.className='x8sheet-bg';bg.onclick=()=>{lerTodos();closeSheet8();renderBell();};document.body.appendChild(bg);sh=document.createElement('div');sh.className='x8sheet nt';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Notificações');document.body.appendChild(sh);}
   sh.innerHTML=h;if(!sh.querySelector('.x17nx')){(sh.querySelector('.x8sh')||sh).insertAdjacentHTML('beforeend','<button type="button"class="x17nx" aria-label="Fechar">✕</button>');sh.querySelector('.x17nx').onclick=()=>{lerTodos();closeSheet8();renderBell();};}

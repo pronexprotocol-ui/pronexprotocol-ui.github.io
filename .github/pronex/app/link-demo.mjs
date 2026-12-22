@@ -12,14 +12,14 @@ const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(AQUI, "../../../pronex_link");
 const IMG = path.join(APP, 'icons');
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const servidor = createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p === '/') p = '/index.html';
   // A app PRONEX usa o manifesto do site (../site.webmanifest), que no site publicado está na raiz: aqui serve-se o de fonte/.
   if (p === '/site.webmanifest') { res.writeHead(200, { 'content-type': 'application/manifest+json' }); res.end(await readFile(new URL('../../../fonte/site.webmanifest', import.meta.url))); return; }
   if (p === '/config.js') { res.writeHead(200, { 'content-type': TIPOS['.js'] }); res.end('/* ensaio sem servidor */'); return; }
-  const f = path.join(APP, p);
-  if (!f.startsWith(APP) || !existsSync(f)) { res.writeHead(404); res.end(); return; }
+  const f = path.join(APP, p.startsWith('/comum/') ? '..' : '', p);   // comum/ (peças, ícones, estilo) fica ao lado das apps
+  if (!f.startsWith(p.startsWith('/comum/') ? path.join(APP, '../comum') : APP) || !existsSync(f)) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); res.end(await readFile(f));
 });
 await new Promise(r => servidor.listen(8796, '127.0.0.1', r));
@@ -81,7 +81,8 @@ await p.goto(ENDERECO);
   // antes de cada versão nova e a janela «Os meus registos e cópias» (regra fixa de 25-11-2026).
   // 0.25: 600 → 625 KB. Entraram «Apagados recentemente», «Anular», o aviso de pedido por acabar e o histórico do pedido (5 KB).
   // É tamanho sem compressão; próximo passo antes de voltar a subir: minificar na publicação.
-  ok(r.js + r.css < 625, 'JS e CSS juntos abaixo de 625 KB (' + (r.js + r.css) + ' KB)');
+  // 1.0: 625 → 700 KB. Entrou comum/ (ícones, peças, perfil, pontes e estilo), que o Study também usa: descarrega-se uma vez para as duas partes (67 KB; 20 KB comprimidos).
+  ok(r.js + r.css < 700, 'JS e CSS juntos abaixo de 700 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');
@@ -251,8 +252,8 @@ ok(/área/.test(await erroFolha()), 'disponível exige pelo menos uma área');
 ok(await p.locator('.folha .cores [data-cor]').count() >= 6, 'escolha da cor do avatar (as cores da Pronex_Study)');
 await p.click('.folha .cores [data-cor="3"]');
 await p.click('.folha [data-area="3d"]'); await p.selectOption('.folha [data-niv="3d"]', '2'); await p.fill('#ep-ferr', 'Blender, Premiere, Blender'); await p.fill('#ep-of', 'Cenas 3D simples para sites.'); await shot('editar-perfil'); await enviar();
-ok(await p.isVisible('.phead .chip.ok') && await p.isVisible('.areasniv:has-text("Com prática")') && await p.locator('.card .chip:has-text("Blender")').count() === 1, 'perfil com área, nível e programas sem repetidos');
-ok(await p.locator('.phead .av img').count() === 1, 'fotografia de perfil');
+ok(await p.isVisible('.pxc .chip.ok') && await p.isVisible('.areasniv:has-text("Com prática")') && await p.locator('.card .chip:has-text("Blender")').count() === 1, 'perfil com área, nível e programas sem repetidos');
+ok(await p.locator('.pxc .av img').count() === 1, 'fotografia de perfil');
 await p.click('[data-a="editar-exp"][data-id=""]'); await p.fill('#ex-t', 'Luzes de palco'); await enviar();
 await p.click('.exp [aria-label^="Editar a experiência"]'); await p.fill('#ex-t', 'Luzes de palco num espetáculo da escola'); await enviar();
 ok(await p.isVisible('.exp:has-text("num espetáculo da escola")'), 'experiência editada');
@@ -261,7 +262,7 @@ await p.click('.peca:has-text("Cena 3D")'); await p.click('.folha [data-a="edita
 ok(await p.isVisible('.peca:has-text("quarto de estudante")'), 'peça editada');
 const barra = await p.evaluate(() => Loja.completo(DB.eu)); ok(barra.pct === 100, 'perfil 100% completo' + (barra.pct < 100 ? ' (falta: ' + barra.falta.join(', ') + ')' : '')); await overflow('o meu perfil'); await shot('perfil-meu');
 ok(await p.isVisible('.nums:has-text("5,0")'), 'nota de quando pede aparece no perfil');
-ok(await p.locator('.phead .av.g3').count() === 1 || await p.locator('.phead .av img').count() === 1, 'avatar com a cor escolhida');
+ok(await p.locator('.pxc .av.g3').count() === 1 || await p.locator('.pxc .av img').count() === 1, 'avatar com a cor escolhida');
 // painel: suspender uma pessoa e ver a faixa de conta suspensa
 await perfTab('painel'); await p.click('[data-a="pn-sep"][data-s="uti"]');
 await p.click('.pnrow:has-text("Inês F.") [data-a="pn-suspender"]'); await p.fill('#sp-m', 'Ensaio do painel'); await p.click('.folha .btn.perigo');
@@ -323,7 +324,7 @@ if (cv) {
   await acess('conversa');
 } else ok(false, 'havia uma conversa aberta para testar as respostas');
 await perfTab('resumo'); await p.click('[data-a="editar-perfil"]'); await p.click('.folha [data-dia="seg"]'); await p.click('.folha [data-dia="qua"]'); await enviar();
-ok(await p.isVisible('.phead .chip:has-text("Seg, Qua")'), 'dias em que pode aparecem no perfil');
+ok(await p.isVisible('.pxc .chip:has-text("Seg, Qua")'), 'dias em que pode aparecem no perfil');
 ok(await p.isVisible('.card h2:has-text("Os teus números")'), 'números pessoais no perfil');
 const destaque = await p.evaluate(() => { const x = DB.pecas.find(k => k.uid === DB.eu); if (!x) return 'sem peça'; Loja.destacarPeca(x.id); return Loja.portefolio(DB.eu)[0].id === x.id ? 'ok' : 'não'; });
 ok(destaque === 'ok' || destaque === 'sem peça', 'peça em destaque aparece primeiro no portefólio');
@@ -683,7 +684,7 @@ ok(await p.evaluate(() => DB.pedidos.some(x => x.titulo.includes('clube de músi
 
 // ---------- dados gravados pela versão 0.1 continuam a abrir ----------
 await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('pronex-link-v1')); d.v = 1; ['avisos', 'perguntas', 'recs', 'guardados', 'bloqueios', 'rascunhos', 'guia', 'texto'].forEach(k => delete d[k]); Object.values(d.pessoas).forEach(x => { delete x.foto; delete x.ferramentas; delete x.niveis; delete x.horas; }); d.pedidos.forEach(x => { delete x.tarefas; delete x.entregas; delete x.formato; delete x.img; }); d.eu = 'ex_rita'; localStorage.setItem('pronex-link-v1', JSON.stringify(d)); });
-await p.reload(); ok(await p.isVisible('#vista .phead, #vista .hero') && await p.evaluate(() => DB.v === 2 && Array.isArray(DB.pedidos[0].tarefas)), 'dados da versão 0.1 são convertidos sem erros');
+await p.reload(); ok(await p.isVisible('#vista .pxc, #vista .hero') && await p.evaluate(() => DB.v === 2 && Array.isArray(DB.pedidos[0].tarefas)), 'dados da versão 0.1 são convertidos sem erros');
 for (const s of ['Pedidos', 'Rede', 'Conversas', 'Perfil']) { await tab(s); await overflow(s + ' (dados antigos)'); }
 
 console.log(erros.length ? '\nPROBLEMAS:\n' + erros.join('\n') : '\nSem erros.');

@@ -11,14 +11,14 @@ import { webkit, devices } from 'playwright-core';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(AQUI, '../../../pronex_link');
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const servidor = createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p === '/') p = '/index.html';
   // A app PRONEX usa o manifesto do site (../site.webmanifest), que no site publicado está na raiz: aqui serve-se o de fonte/.
   if (p === '/site.webmanifest') { res.writeHead(200, { 'content-type': 'application/manifest+json' }); res.end(await readFile(new URL('../../../fonte/site.webmanifest', import.meta.url))); return; }
   if (p === '/config.js') { res.writeHead(200, { 'content-type': TIPOS['.js'] }); res.end('/* ensaio sem servidor */'); return; }
-  const f = path.join(APP, p);
-  if (!f.startsWith(APP) || !existsSync(f)) { res.writeHead(404); res.end(); return; }
+  const f = path.join(APP, p.startsWith('/comum/') ? '..' : '', p);   // comum/ (peças, ícones, estilo) fica ao lado das apps
+  if (!f.startsWith(p.startsWith('/comum/') ? path.join(APP, '../comum') : APP) || !existsSync(f)) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); res.end(await readFile(f));
 });
 await new Promise(r => servidor.listen(8797, '127.0.0.1', r));
@@ -42,7 +42,7 @@ await p.goto('http://127.0.0.1:8797/');
 await p.waitForSelector('#f-entrada', { timeout: 15000 });
 await p.fill('#en-nome', 'Kaizer'); await p.fill('#en-curso', '11.º, Multimédia'); await p.check('#en-idade'); await p.check('#en-regras'); await p.click('#f-entrada .btn.pri');
 ok(await p.isVisible('.folha .passosg'), 'cria o perfil e mostra as boas-vindas'); await p.click('.folha .btn.pri');
-await p.waitForSelector('#vista .hero, #vista .phead, #tabbar', { timeout: 15000 });
+await p.waitForSelector('#vista .hero, #vista .pxc, #tabbar', { timeout: 15000 });
 ok(await p.isVisible('#tabbar'), 'a app arranca e mostra a barra de baixo');
 for (const s of ['Início', 'Pedidos', 'Publicações', 'Rede', 'Conversas', 'Perfil']) {
   await tab(s); await p.waitForTimeout(150);

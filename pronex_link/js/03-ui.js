@@ -48,12 +48,6 @@ function avatar(p, cls) {
   const ini = String(p.nome || '?').replace(/^Prof\.\s*/i, '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
   return '<span class="av ' + (cls || '') + ' g' + cor + (foto ? ' ph' : '') + '" aria-hidden="true">' + (foto ? '<img loading="lazy" decoding="async" src="' + foto + '" alt="">' : esc(ini)) + '</span>';
 }
-// Números da Pronex_Study (nível, sequência, XP), em fichas como no perfil de lá.
-function fichasStudy(uid) {
-  const s = Loja.study(uid); if (!s) return '';
-  const n = v => Number(v) || 0;
-  return '<span class="fichas"><span class="ficha">Nível ' + Math.max(1, n(s.nivel)) + '</span><span class="ficha chama">' + ico('chama') + n(s.streak) + (n(s.streak) === 1 ? ' dia' : ' dias') + '</span><span class="ficha raio">' + ico('raio') + n(s.xp).toLocaleString('pt-PT') + ' XP</span></span>';
-}
 // A peça 3D de uma área (comum/pecas/)
 const pecaArea = id => (PXA[id] || PXA.outra)[0];
 const chipArea = id => { const a = AREA(id); return '<span class="chip area" style="--ac:' + a.cor + '">' + ico(ICO_AREA[a.id]) + esc(a.nome) + '</span>'; };

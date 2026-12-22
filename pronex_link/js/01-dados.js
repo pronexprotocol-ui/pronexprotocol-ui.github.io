@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '0.26.1';
+const APP_VERSION = '5.0.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -192,6 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '5.0.0', d: 'dezembro de 2026', itens: ['A PRONEX tem um visual novo: cada área, disciplina e liga tem a sua peça 3D, e os ícones são os mesmos em toda a app.', 'Um só perfil: os dias seguidos, o XP, os trabalhos feitos e a avaliação aparecem juntos em Progresso e em Portefólio.', 'Um só sino: os avisos do estudo aparecem ao lado das propostas, dos convites e das respostas.', 'Escolhe a área pela imagem, no Resumo ou no Início, e vês logo os pedidos dela.', 'Numa dúvida ou num pedido de uma matéria, um toque abre a disciplina para estudar. A pesquisa encontra também disciplinas e ecrãs.'] },
   { v: '0.26.1', d: 'dezembro de 2026', itens: ['A PRONEX passa a ter um só menu em todo o lado: Início, Estudar, Trabalhos, Comunidade e Perfil.', 'O antigo Início do Freelancer foi repartido: o que tens para fazer está em Trabalhos › Resumo; o que os outros publicam está em Comunidade › Publicações.', 'Quem já estuda na PRONEX não volta a preencher o nome, a foto nem a idade: confirma o ano e curso e as regras dos trabalhos.', 'No Início da PRONEX, «O teu dia» mostra os exercícios que faltam, os trabalhos à tua espera e as mensagens por ler.', 'A app abre mais depressa: as leituras da conta passaram a sair todas ao mesmo tempo.'] },
   { v: '0.25.0', d: 'novembro de 2026', itens: ['Se deixares um pedido a meio, o Início avisa e deixa-te continuar onde ficaste.', 'O que retiras do portefólio ou da experiência fica 30 dias em «Apagados recentemente» (na tua conta) e podes repor; logo a seguir a retirar aparece «Anular».', 'Cada pedido mostra o histórico: quando foi publicado, alterado, começado, entregue, concluído e avaliado.'] },
   { v: '0.24.0', d: 'novembro de 2026', itens: ['O que fazes sem internet já não se perde se fechares a app: fica guardado neste aparelho e é enviado quando a voltares a abrir com ligação.', 'Em «Os meus registos e cópias» passas a ver quantas alterações estão por enviar neste aparelho.'] },

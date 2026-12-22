@@ -19,12 +19,16 @@ for (const f of ordem.concat('sw.js')) {
 }
 // Globais que a app define com window.X = … (e o RM do mapa de Matemática, e o claude do modo artefacto)
 const EXTRA = Object.fromEntries(['CR', 'ERRO_ENTRADA', 'ERRO_RESET', 'FIREBASE_CONFIG', 'PN', 'SYNC_ERR', 'TNEX', 'X26GR', 'XD', 'nexCrise', 'RM', 'claude', 'lottie', 'loadPyodide', 'PRONEX_EMULADOR', 'pxMenu', 'pxResumo'].map(k => [k, 'writable']));
+// O que é comum às duas partes (comum/pronex.js e comum/icones.js) define globais com window.X = … ou var X
+const COMUM = Object.fromEntries([...readFileSync(path.join(APP, '../comum/pronex.js'), 'utf8').matchAll(/window\.(px\w+|PX\w+) =/g)].map(m => m[1]).concat('PXI', 'pxIco', 'pxMenu', 'module').map(k => [k, 'writable']));
 const regras = { 'no-undef': 'error', 'no-dupe-keys': 'error', 'no-redeclare': 'error', 'no-unreachable': 'error', 'no-self-assign': 'error', 'no-dupe-else-if': 'error', 'no-unsafe-finally': 'error', 'no-unused-vars': 'off' };
-const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, ...EXTRA } }, rules: regras }] });
+const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, ...EXTRA, ...COMUM } }, rules: regras }] });
 const sw = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.serviceworker } }, rules: regras }] });
 const [r] = await eslint.lintText(partes.join('\n'), { filePath: 'app.js' });
+// comum/ corre em módulos próprios (IIFE): verifica-se à parte
+const rc = await Promise.all(['icones.js', 'pronex.js'].map(f => eslint.lintText(readFileSync(path.join(APP, '../comum', f), 'utf8'), { filePath: f })));
 const [r2] = await sw.lintText(readFileSync(path.join(APP, 'sw.js'), 'utf8'), { filePath: 'sw.js' });
 const onde = n => { let f = '', b = 1; for (const [l, nome] of inicio) if (l <= n) { f = nome; b = l; } return f + ':' + (n - b + 1); };
-const msgs = r.messages.map(m => onde(m.line) + '  ' + m.message + ' (' + m.ruleId + ')').concat(r2.messages.map(m => 'sw.js:' + m.line + '  ' + m.message + ' (' + m.ruleId + ')'));
+const msgs = r.messages.map(m => onde(m.line) + '  ' + m.message + ' (' + m.ruleId + ')').concat(rc.flatMap(([x]) => x.messages.filter(m => m.ruleId !== 'no-redeclare').map(m => 'comum/' + path.basename(x.filePath) + ':' + m.line + '  ' + m.message))).concat(r2.messages.map(m => 'sw.js:' + m.line + '  ' + m.message + ' (' + m.ruleId + ')'));
 console.log(msgs.length ? 'Problemas no código:\n  ' + msgs.join('\n  ') : 'Código da Pronex_Study sem problemas (' + ordem.length + ' ficheiros + sw.js).');
 process.exit(msgs.length ? 1 : 0);

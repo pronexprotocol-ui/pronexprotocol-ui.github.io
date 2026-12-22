@@ -5,7 +5,7 @@ name: Site PRONEX · CodeQL
 on:
   push:
     branches: [main]
-    paths: ['fonte/**/*.js']
+    paths: ['fonte/**/*.js', 'comum/*.js']
   schedule:
     - cron: '41 4 * * 1'
   workflow_dispatch:
@@ -24,4 +24,5 @@ jobs:
           config: |
             paths:
               - fonte
+              - comum
       - uses: github/codeql-action/analyze@v3

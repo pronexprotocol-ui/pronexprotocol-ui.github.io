@@ -16,7 +16,7 @@ const APP = path.resolve(AQUI, '../../../pronex_link');
 const SAIDA = path.join(AQUI, 'resultados');
 const PROJETO = 'demo-pronex', AUTH = 'http://127.0.0.1:9099', FS = 'http://127.0.0.1:8080', PORTA = 8798;
 const TEL = { width: 390, height: 844 }, PC = { width: 1280, height: 800 };
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const CONFIG = `window.FIREBASE_CONFIG={apiKey:"fake-api-key",authDomain:"${PROJETO}.firebaseapp.com",projectId:"${PROJETO}",appId:"1:1:web:1"};window.PRONEX_EMULADOR={auth:"${AUTH}",host:"127.0.0.1",porta:8080};`;
 // O email do administrador é o das regras (assim o ensaio não fica desatualizado).
 const ADMIN_EMAIL = (readFileSync(path.resolve(AQUI, '../regras/firestore.rules'), 'utf8').match(/token\.get\('email', ''\) == '([^']+)'/) || [])[1];
@@ -28,8 +28,8 @@ const servidor = createServer(async (req, res) => {
   if (p === '/site.webmanifest') { res.writeHead(200, { 'content-type': 'application/manifest+json' }); res.end(await readFile(new URL('../../../fonte/site.webmanifest', import.meta.url))); return; }
   if (p === '/' || p === '') p = '/index.html';
   if (p === '/config.js') { res.writeHead(200, { 'content-type': TIPOS['.js'] }); res.end(CONFIG); return; }
-  const f = path.join(APP, p);
-  if (!f.startsWith(APP) || !existsSync(f)) { res.writeHead(404); res.end('não existe'); return; }
+  const f = path.join(APP, p.startsWith('/comum/') ? '..' : '', p);   // comum/ (peças, ícones, estilo) fica ao lado das apps
+  if (!f.startsWith(p.startsWith('/comum/') ? path.join(APP, '../comum') : APP) || !existsSync(f)) { res.writeHead(404); res.end('não existe'); return; }
   res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); res.end(await readFile(f));
 });
 
@@ -47,7 +47,7 @@ async function conta(email, confirmado = true) {
 }
 const docUrl = p => `${FS}/v1/projects/${PROJETO}/databases/(default)/documents/${p}`;
 async function escrever(p, campos) {
-  const v = o => (typeof o === 'string' ? { stringValue: o } : typeof o === 'number' ? { integerValue: String(o) } : { booleanValue: !!o });
+  const v = o => (typeof o === 'string' ? { stringValue: o } : typeof o === 'number' ? { integerValue: String(o) } : o instanceof Date ? { timestampValue: o.toISOString() } : { booleanValue: !!o });
   await jr(docUrl(p), { method: 'PATCH', body: JSON.stringify({ fields: Object.fromEntries(Object.entries(campos).map(([k, x]) => [k, v(x)])) }) });
 }
 // Espera até a condição ser verdadeira (as escritas da app são assíncronas).
@@ -134,8 +134,8 @@ async function principal() {
     await nav(rui.page, 'Perfil', true); await rui.page.click('[data-a="editar-perfil"]');
     await rui.page.fill('#ep-bio', 'Faço logótipos e cartazes em Illustrator.');
     await rui.page.click('.folha [data-area="design"]'); await rui.page.check('#ep-disp'); await rui.page.click('.folha form .btn.pri');
-    ok(await ve(rui.page, '.phead .chip.ok'), 'Rui fica disponível');
-    ok(await ve(rui.page, '.phead .av'), 'o perfil mostra o avatar ao estilo da Pronex_Study');
+    ok(await ve(rui.page, '.pxc .chip.ok'), 'Rui fica disponível');
+    ok(await ve(rui.page, '.pxc .av'), 'o perfil mostra o avatar ao estilo da Pronex_Study');
 
     // ---------- Ana publica ----------
     await ana.page.click('.hero [data-a="novo-pedido"]');
@@ -161,6 +161,11 @@ async function principal() {
 
     // ---------- Ana recebe, responde e escolhe ----------
     ok(await ve(ana.page, '#sino .dot', 15000), 'Ana recebe o aviso em tempo real');
+    // 1.0: um só sino. O que o professor manda no Study (coleção notifs) também aparece aqui
+    await escrever('notifs/ensaio_sino', { titulo: 'Teste de Matemática na sexta', texto: 'Revê a matéria do módulo P1.', alvo: 'todos', tipo: 'aviso', por: 'equipa', criadoEm: new Date() });
+    ok(await ate(async () => { await ana.page.evaluate(() => { fecharFolha(); ACOES.avisos({}); }); return ve(ana.page, '.folha:has-text("Teste de Matemática na sexta")', 600); }, 15000), 'os avisos do Study aparecem nos Avisos dos Trabalhos');
+    ok(await ana.page.evaluate(() => /proposta/i.test(document.querySelector('.folha').innerText)), 'na mesma lista está a proposta do Rui');
+    await ana.page.evaluate(() => fecharFolha());
     ok(await ve(ana.page, '.prop:has-text("Entrega em 5 dias")', 15000), 'a proposta aparece no pedido da Ana');
     await ana.page.click('[data-a="responder"]'); await ana.page.fill('#ft-t', 'Para as duas coisas.'); await ana.page.click('.folha form .btn.pri');
     await ana.page.click('.prop [data-a="aceitar"]');

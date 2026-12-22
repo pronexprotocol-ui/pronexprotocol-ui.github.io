@@ -19,7 +19,7 @@ const PORTA = 8799;
 const MOBILE = { width: 390, height: 844 };
 const DESKTOP = { width: 1280, height: 800 };
 
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8' };
 const CONFIG = `window.FIREBASE_CONFIG={apiKey:"fake-api-key",authDomain:"${PROJETO}.firebaseapp.com",projectId:"${PROJETO}",appId:"1:1:web:1"};window.PRONEX_EMULADOR={auth:"${AUTH}",host:"127.0.0.1",porta:8080};`;
 
 // ---------- servidor local: serve a app com a configuração de teste ----------
@@ -30,8 +30,8 @@ const servidor = createServer(async (req, res) => {
   // A app PRONEX usa o manifesto do site (../site.webmanifest), que no site publicado está na raiz: aqui serve-se o de fonte/.
   if (p === '/site.webmanifest') { res.writeHead(200, { 'content-type': 'application/manifest+json' }); res.end(await readFile(new URL('../../../fonte/site.webmanifest', import.meta.url))); return; }
   if (p === '/config.js') { res.writeHead(200, { 'content-type': TIPOS['.js'] }); res.end(CONFIG); return; }
-  const f = path.join(APP, p);
-  if (!f.startsWith(APP) || !existsSync(f)) { res.writeHead(404); res.end('não existe'); return; }
+  const f = path.join(APP, p.startsWith('/comum/') ? '..' : '', p);   // comum/ (peças, ícones, estilo) fica ao lado das apps
+  if (!f.startsWith(p.startsWith('/comum/') ? path.join(APP, '../comum') : APP) || !existsSync(f)) { res.writeHead(404); res.end('não existe'); return; }
   try { res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); res.end(await readFile(f)); }
   catch { res.writeHead(500); res.end(); }
 });
@@ -455,6 +455,21 @@ async function principal() {
     });
     assert.deepEqual(qr, [true, false, false], 'o código QR devia sair da biblioteca da própria app, sem cdnjs, e a app aberta normalmente não se esconde: ' + JSON.stringify(qr));
     passo('código QR desenhado pela própria app, sem servidores externos');
+
+    // ---------- 2.0: um só sino e passagens entre partes ----------
+    const uAlice = await alice.page.evaluate(() => uid);
+    await escrever('link_avisos/ensaio_sino', { id: 'ensaio_sino', para: uAlice, de: 'outra_pessoa', texto: 'O Bruno enviou-te uma proposta', alvo: { t: 'pedido', id: 'pe_ensaio' }, em: Date.now(), lido: false });
+    await fecharFolhas(alice.page);
+    await alice.page.waitForFunction(() => /por ler/.test((document.querySelector('.x8bell') || {}).ariaLabel || ''), null, { timeout: 15000 });
+    await alice.page.evaluate(() => X8.openNotifs());
+    const linhaSino = alice.page.locator('.x8sheet.nt a.x8n:has-text("O Bruno enviou-te uma proposta")');
+    assert.equal(await linhaSino.count(), 1, 'um aviso dos Trabalhos devia aparecer no sino do Study');
+    assert.match(await linhaSino.getAttribute('href'), /pronex_link\/#pedido\/pe_ensaio$/, 'o aviso devia levar ao pedido certo');
+    await alice.page.evaluate(() => document.querySelector('.x8sheet.nt .x17nx').click());
+    await alice.page.waitForTimeout(900);
+    const lidoSino = await lerDoc('link_avisos/ensaio_sino');
+    assert.equal(lidoSino.fields.lido.booleanValue, true, 'ler o aviso no Study devia marcá-lo como lido na conta');
+    passo('os avisos dos Trabalhos aparecem no sino do Study, levam ao sítio certo e ficam lidos nos dois lados');
 
     const ecras = ['home', 'study', 'comm', 'profile'];
     let vistos = 0;

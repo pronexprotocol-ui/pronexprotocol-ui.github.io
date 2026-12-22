@@ -2179,9 +2179,9 @@
   // sai quando a pessoa termina a sessão. Nada disto vai para a internet.
   function initTeuDia() {
     let r = null;
-    try { r = JSON.parse(localStorage.getItem('pronex-resumo')); } catch (e) { return; }
+    try { r = JSON.parse(localStorage.getItem('pronex-resumo')); } catch (e) { r = null; }
     const st = r && r.study, fr = r && r.freelancer;
-    if (!st && !fr) return;
+    if (!st && !fr) { root.classList.remove('tem-dia'); return; }   // o <head> pôs a classe a contar com o resumo: sem ele, volta a apresentação
     const pontos = Object.assign({}, st && st.pontos, fr && fr.pontos), n = (v) => Math.max(0, Number(v) || 0);
     const conta = (k, um, varios) => k + ' ' + (k === 1 ? um : varios);
     // números por ver nos separadores do menu (em todas as páginas do site)

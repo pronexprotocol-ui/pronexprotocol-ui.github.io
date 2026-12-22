@@ -22,6 +22,8 @@
     var g = px > 150;
     return '<img class="px3d' + (classe ? ' ' + classe : '') + '" src="' + BASE + 'comum/pecas/' + nome + (g ? '-g' : '') + '.webp" width="' + px + '" height="' + px + '" alt=""' + (g ? '' : ' loading="lazy"') + ' decoding="async">';
   };
+  // sem internet, uma peça que ainda não foi guardada fica em branco em vez de mostrar o símbolo de imagem partida
+  document.addEventListener('error', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('px3d')) t.style.visibility = 'hidden'; }, true);
   // disciplina do Study → peça, nome curto e a área das Dúvidas onde se pergunta sobre ela
   window.PXD = {
     mat: ['matematica', 'Matemática', 'mat'], filosofia: ['filosofia', 'Filosofia', 'outra'], portugues: ['portugues', 'Português', 'pt'], ingles: ['ingles', 'Inglês', 'ing'],

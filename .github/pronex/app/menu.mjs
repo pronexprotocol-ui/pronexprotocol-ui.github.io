@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 const AQUI = path.dirname(fileURLToPath(import.meta.url)), RAIZ = path.resolve(AQUI, '../../..');
@@ -20,9 +21,14 @@ console.log('\n== código ==');
 ok(ler('pronex_study/js/marca.js') === ler('pronex_link/js/marca.js'), 'js/marca.js é igual nas duas pastas');
 ok(ler('pronex_study/css/marca.css') === ler('pronex_link/css/marca.css'), 'css/marca.css é igual nas duas pastas');
 {
-  // os ícones do menu do site são os da app (os números podem estar escritos de outra forma: 3.5 e 3.500)
-  const nums = t => t.replace(/(\d*\.\d+)/g, x => String(+x)), m = ler('pronex_study/js/marca.js'), s = ler('fonte/_nao-publicar/menu.js');
-  for (const id of ['inicio', 'estudar', 'trabalhos', 'comunidade', 'perfil']) { const re = new RegExp(id + ": '(<[^']+)'"); ok(nums(re.exec(m)[1]) === nums(re.exec(s)[1]), 'ícone de «' + id + '» igual na app e no site'); }
+  // os ícones do menu vêm do mesmo ficheiro (comum/icones.js) na app e no site
+  const { PXI } = createRequire(import.meta.url)(path.join(RAIZ, 'comum/icones.js')), pagina = ler('fonte/index.html');
+  ok(/pxIco\(/.test(ler('pronex_study/js/marca.js')) && /comum', 'icones\.js'/.test(ler('fonte/_nao-publicar/menu.js')), 'a app e o site usam comum/icones.js no menu');
+  for (const id of ['estudar', 'trabalhos', 'comunidade', 'perfil']) ok(pagina.includes(PXI[id][0]), 'ícone de «' + id + '» do site em dia com comum/icones.js');
+  // as peças 3D que o código pede existem todas, nos dois tamanhos
+  const pedidas = new Set([...['comum/pronex.js', 'pronex_study/js/07-cartoes-ferramentas.js', 'pronex_study/js/nova.js', 'pronex_link/js/04-pecas.js', 'pronex_link/js/05-ecra-inicio.js'].flatMap(f => [...ler(f).matchAll(/pxPeca\('([a-z0-9_]+)'|peca: '([a-z0-9_]+)'/g)].map(m => m[1] || m[2])), ...[...ler('comum/pronex.js').matchAll(/(?:: \[|Bronze: |Prata: |Ouro: |Safira: |Diamante: )'([a-z0-9_]+)'/g)].map(m => m[1])]);
+  const faltam = [...pedidas].filter(n => !existsSync(path.join(RAIZ, 'comum/pecas', n + '.webp')) || !existsSync(path.join(RAIZ, 'comum/pecas', n + '-g.webp')));
+  ok(pedidas.size > 25 && !faltam.length, pedidas.size + ' peças 3D pedidas pelo código, todas em comum/pecas/' + (faltam.length ? ': faltam ' + faltam.join(', ') : ''));
   for (const f of readdirSync(path.join(RAIZ, 'fonte')).filter(x => x.endsWith('.html'))) { const h = ler('fonte/' + f); if (/site-header/.test(h)) ok(NOMES.every(n => h.includes('<span>' + n + '</span>')) && /class="pxn"/.test(h) && /class="tabbar"/.test(h), f + ' tem o menu'); }
 }
 
@@ -71,7 +77,7 @@ for (const [nome, W, H] of TAMANHOS) {
   }
   // o que a pessoa fez no Study aparece no Início
   await p.goto(BASE + '/'); await p.waitForTimeout(300);
-  ok(await p.isVisible('#teu-dia') && /O teu dia, \S+/.test(await p.textContent('#dia-titulo')), '«O teu dia» aparece a quem usa a app: ' + (await p.textContent('#dia-titulo')));
+  ok(await p.isVisible('#teu-dia') && /^(Bom dia|Boa tarde|Boa noite), \S+/.test(await p.textContent('#dia-titulo')), '«O teu dia» aparece a quem usa a app: ' + (await p.textContent('#dia-titulo')));
   ok(/exercício|Objetivo/.test(await p.textContent('.dia-grid')), '«O teu dia» diz o que falta estudar: ' + (await p.textContent('.dia-c b')));
 
   // todos os ecrãs, a partir do Início, só com cliques no menu
@@ -90,6 +96,19 @@ for (const [nome, W, H] of TAMANHOS) {
     if (!bom) ok(false, t.n + ' › ' + s + ' ' + JSON.stringify(r));
   }
   ok(vistos === MENU.reduce((a, t) => a + t.subs.length, 0), 'chega-se a todos os ecrãs pelo menu (' + vistos + ')');
+
+  // tudo ligado: do Início abre-se uma disciplina e uma área; do Study passa-se uma pergunta e uma pesquisa para o Freelancer, já escritas
+  await p.goto(BASE + '/'); await p.waitForTimeout(300);
+  await p.click('.dia-d a[href$="#disciplina/psicologia"]'); await p.waitForFunction(() => /Psicologia/.test((document.querySelector('#v-disc .xdhero h1') || {}).textContent || ''), null, { timeout: 15000 }).catch(() => {});
+  ok(/Psicologia/.test(await p.evaluate(() => (document.querySelector('#v-disc .xdhero h1') || {}).textContent || '')), 'do Início, um toque abre a disciplina de Psicologia');
+  await limpo(p); await p.click('#v-disc [data-pxperg]'); await p.waitForSelector('.folha #nd-titulo, .folha input', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => location.pathname.includes('pronex_link') && /Fazer uma pergunta/.test(document.querySelector('.folha').innerText)), 'da disciplina, «Perguntar» abre a pergunta nas Dúvidas');
+  await p.goto(BASE + '/#x'); await p.goto(BASE + '/'); await p.click('.atalhos a[href$="#area/video"]'); await p.waitForFunction(() => typeof F !== 'undefined' && F.pedArea === 'video', null, { timeout: 15000 }).catch(() => {});
+  ok(await p.evaluate(() => typeof F !== 'undefined' && F.pedArea === 'video' && NAV.v === 'pedidos'), 'do Início, «Vídeo» abre os pedidos dessa área');
+  await p.goto(BASE + '/pronex_study/'); await p.waitForTimeout(500); await limpo(p);
+  await p.evaluate(() => X11.tool('find')); await p.fill('#x11-sq', 'video'); await p.click('.pxr a[data-pxq]'); await p.waitForSelector('#pg-q', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
+  ok(await p.evaluate(() => (document.querySelector('#pg-q') || {}).value) === 'video', 'uma pesquisa feita no Study continua no Freelancer, com o mesmo texto');
+  await p.evaluate(() => { const x = document.querySelector('.folha .x'); if (x) x.click(); });
 
   // recarregar fica no mesmo ecrã; voltar atrás regressa ao ecrã anterior, também de uma parte para a outra
   await p.goto(BASE + '/pronex_study/#ranking'); await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(500);

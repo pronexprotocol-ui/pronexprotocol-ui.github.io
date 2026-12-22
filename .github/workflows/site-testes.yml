@@ -4,9 +4,9 @@
 name: Site PRONEX · testes
 on:
   push:
-    paths: ['*.html', 'en/**', '*.css', '*.js', 'imagens/**', 'fontes/**', '.github/site/**', 'fonte/**', '.github/workflows/site-testes.yml']
+    paths: ['*.html', 'en/**', '*.css', '*.js', 'imagens/**', 'fontes/**', '.github/site/**', 'fonte/**', 'comum/**', '.github/workflows/site-testes.yml']
   pull_request:
-    paths: ['*.html', 'en/**', '*.css', '*.js', 'imagens/**', 'fontes/**', '.github/site/**', 'fonte/**', '.github/workflows/site-testes.yml']
+    paths: ['*.html', 'en/**', '*.css', '*.js', 'imagens/**', 'fontes/**', '.github/site/**', 'fonte/**', 'comum/**', '.github/workflows/site-testes.yml']
   workflow_dispatch:
 permissions:
   contents: read

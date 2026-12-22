@@ -3,6 +3,20 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v5.0 · 22-12-2026 · tudo ligado, com um visual novo (Study 5.0.0, Freelancer 5.0.0)
+A partir desta versão, o site, o Study e o Freelancer têm o mesmo número.
+- **Peças 3D próprias:** 49 imagens de cristal, feitas em Blender na linguagem do logótipo (`comum/pecas/`, fontes em `comum/_fabrico/`): uma por disciplina, por área de trabalho, por liga, por conquista e por formato de site, mais a cena de abertura. Substituem os quadrados com letras, as medalhas e os hexágonos cinzentos.
+- **Uma pasta comum (`comum/`):** ícones (biblioteca Phosphor, licença MIT), peças, cabeçalho do perfil, pontes entre partes, pesquisa cruzada e estilo, usados pelo Study, pelo Freelancer e pelo site.
+- **Um só perfil:** o mesmo cabeçalho em Progresso e em Portefólio, com dias seguidos, XP, trabalhos feitos e avaliação média.
+- **Um só sino:** no Study aparecem os avisos dos Trabalhos e da Comunidade (`link_avisos`); no Freelancer, os do Study (`notifs`). Lidos num lado, ficam lidos no outro.
+- **Uma só pesquisa:** cada parte encontra ecrãs e disciplinas e continua a pesquisa na outra, com o texto já escrito.
+- **Passagens:** «Perguntar a um colega» num exercício falhado, numa disciplina ou quando o Nex não sabe abre as Dúvidas preenchidas; uma dúvida ou um pedido de uma matéria abre a disciplina. Endereços novos: `#disciplina/<id>`, `#procurar`, `#perguntar`, `#area/<id>`.
+- **Início:** topo novo; quem usa a app vê primeiro o seu dia (estudo, trabalhos, conversas, números do perfil e as dez disciplinas). Saem o terminal animado, a faixa de links e a secção «O problema».
+- **Site:** uma peça no topo de cada página, títulos numa só cor, sem etiquetas por cima dos títulos nem letra de máquina.
+- Matemática passa a ter o mesmo topo das outras disciplinas. Reações das publicações com ícones em vez de emojis.
+- Nenhuma chave, campo ou coleção mudou de nome. As regras do Firestore não mudaram.
+- Ensaios: `menu.mjs` confirma as passagens entre partes e que todas as peças existem; `e2e.mjs` e `link-e2e.mjs` confirmam o sino único.
+
 ## site-v4.0.1 · 21-12-2026 · acertos no telemóvel (Study 1.55.1, Freelancer 0.26.1)
 - **Barra de baixo:** os nomes dos cinco separadores cabem sempre inteiros (a 375 px «Comunidade» ficava cortada).
 - **Topo das páginas do site:** no telemóvel e no tablet o cartão do topo começava 33 px por baixo do cabeçalho; agora vê-se inteiro. No Orçamento sai o espaço vazio por cima do título. Sai também a linha clara por baixo do cabeçalho.

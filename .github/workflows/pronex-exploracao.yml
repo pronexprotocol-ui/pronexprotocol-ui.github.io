@@ -8,6 +8,7 @@ on:
     branches: [disciplinas]
     paths:
       - 'pronex_study/**'
+      - 'comum/**'
       - '.github/pronex/app/exploracao.mjs'
       - '.github/workflows/pronex-exploracao.yml'
 permissions:
