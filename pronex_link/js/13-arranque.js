@@ -29,14 +29,17 @@ function pintarBarras() {
   $('#demo').innerHTML = (sp ? '<span>' + esc(sp) + '</span>' : Nuvem.ativa() ? '' : '<span>Demonstração. Estás a usar a app como <b>' + esc(eu.nome) + '</b>' + (/[.!?]$/.test(eu.nome) ? '' : '.') + '</span>') + trocar;
 }
 // 5.0: passagens que vêm da outra parte: #perguntar abre «Fazer uma pergunta» já preenchida; #procurar abre a pesquisa com o texto
-let PASSAGEM = /^#(perguntar|procurar)$/.test(location.hash) ? location.hash : '';
+let PASSAGEM = /^#(perguntar|procurar|area\/[a-z0-9]{1,12})$/.test(location.hash) ? location.hash : '';
 if (PASSAGEM === '#perguntar') NAV = { v: 'estudo', sub: null };
+// #area/video (do Início): os pedidos já filtrados por essa área
+if (/^#area/.test(PASSAGEM)) NAV = { v: 'pedidos', sub: null };
 function tratarPassagem() {
   const p = PASSAGEM; if (!p) return; PASSAGEM = '';
+  if (/^#area\//.test(p)) { const a = p.slice(6); if (AREAS.some(x => x.id === a)) ACOES['ir-area']({ area: a }); return; }
   if (p === '#perguntar') { PERG = pxPerguntaLer(); F.estSeg = 'duvidas'; if (NAV.v !== 'estudo') ir('estudo'); setTimeout(() => ACOES['nova-duvida'](), 60); }
   else { PROCURA = pxProcuraLer() || ''; setTimeout(() => ACOES.procurar(), 60); }
 }
-window.addEventListener('hashchange', () => { if (/^#(perguntar|procurar)$/.test(location.hash)) { PASSAGEM = location.hash; if (DB && Loja.eu()) tratarPassagem(); } });
+window.addEventListener('hashchange', () => { if (/^#(perguntar|procurar|area\/[a-z0-9]{1,12})$/.test(location.hash)) { PASSAGEM = location.hash; if (DB && Loja.eu()) tratarPassagem(); } });
 window.pxMenu.abrir = v => ACOES.ir({ v });   // a mesma ação dos outros botões: fecha folhas e repõe os separadores do ecrã
 window.pxMenu.procurar = () => ACOES.procurar({});
 window.pxMenu.avisos = () => ACOES.avisos({});

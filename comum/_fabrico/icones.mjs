@@ -9,10 +9,10 @@ const P = process.argv[2], AQUI = path.dirname(fileURLToPath(import.meta.url));
 const NOMES = {
   '*inicio': 'house', '*estudar': 'graduation-cap', '*trabalhos': 'briefcase', '*comunidade': 'users-three', '*perfil': 'user-circle',
   procurar: 'magnifying-glass', avisos: 'bell', mais: 'plus', voltar: 'caret-left', seguinte: 'caret-right', seta: 'arrow-right', fechar: 'x', certo: 'check', certoc: 'check-circle',
-  gosto: 'thumbs-up', repetir: 'repeat', pincel: 'pen-nib', codigo: 'code', video: 'video-camera', camara: 'camera', cubo: 'cube', nota: 'music-notes', lapis: 'pencil-simple', texto: 'text-align-left',
+  '*gosto': 'thumbs-up', '*bravo': 'hands-clapping', '*apoio': 'handshake', '*curioso': 'question', repetir: 'repeat', pincel: 'pen-nib', codigo: 'code', video: 'video-camera', camara: 'camera', cubo: 'cube', nota: 'music-notes', lapis: 'pencil-simple', texto: 'text-align-left',
   globo: 'globe', calendario: 'calendar-blank', pino: 'push-pin', '*chama': 'flame', '*raio': 'lightning', mais3: 'dots-three', cadeado: 'lock-simple', marcador: 'bookmark-simple', partilhar: 'export', escudo: 'shield-check',
   ajuda: 'question', info: 'info', imagem: 'image', copiar: 'copy', selo: 'medal', documento: 'file-text', conversas: 'chat-circle-dots', enviar: 'paper-plane-tilt', bandeira: 'flag', lixo: 'trash', sol: 'sun', lua: 'moon', ligacao: 'link',
-  livro: 'book-open', calculadora: 'calculator', cerebro: 'brain', colunas: 'bank', trofeu: 'trophy', alvo: 'target', '*estrela': 'star', '*coroa': 'crown', brilho: 'sparkle', floco: 'snowflake', ideia: 'lightbulb', descarregar: 'download-simple', coracao: 'heart',
+  livro: 'book-open', calculadora: 'calculator', cerebro: 'brain', colunas: 'bank', trofeu: 'trophy', alvo: 'target', '*estrela': 'star', '*coroa': 'crown', brilho: 'sparkle', floco: 'snowflake', '*ideia': 'lightbulb', descarregar: 'download-simple', coracao: 'heart',
   cartoes: 'cards', alerta: 'warning', olho: 'eye', correio: 'envelope-simple', atualizar: 'arrows-clockwise', sair: 'sign-out', telemovel: 'device-mobile', frasco: 'flask', prova: 'exam', grelha: 'squares-four', relogio: 'clock', aplicar: 'arrow-up-right', filtro: 'sliders-horizontal', local: 'map-pin'
 };
 // o menu usa o traço normal (aparece grande); os outros, o traço forte, para se lerem a 18 px

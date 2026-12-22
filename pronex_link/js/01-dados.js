@@ -119,7 +119,9 @@ const CRISE_AJUDA = ['112: emergência', 'SNS 24: 808 24 24 24 (aconselhamento p
 const RITMO = { msg: 3, post: 10 };
 /* ---------- Rede (0.13): publicações, ligações, grupos e vagas ---------- */
 // Reações a uma publicação (uma por pessoa; carregar outra vez tira).
-const REACOES = [['gosto', 'Gosto', '👍'], ['bravo', 'Bravo', '👏'], ['apoio', 'Apoio', '🤝'], ['ideia', 'Boa ideia', '💡'], ['curioso', 'Curioso', '🤔']];
+// [id guardado, nome, cor]; o desenho é o ícone com o mesmo nome (comum/icones.js)
+const REACOES = [['gosto', 'Gosto', '#3B82F6'], ['bravo', 'Bravo', '#16A36F'], ['apoio', 'Apoio', '#7C5CFF'], ['ideia', 'Boa ideia', '#D98A00'], ['curioso', 'Curioso', '#C2489B']];
+const selaReacao = r => '<span class="rc" style="--rc:' + r[2] + '" aria-hidden="true">' + pxIco(r[0], 0, 1) + '</span>';
 const REDE_COLS = ['posts', 'comentarios', 'reacoes', 'ligacoes', 'validacoes', 'testemunhos', 'visitas', 'grupos', 'membros', 'vagas', 'candidaturas', 'duvidas', 'respostas', 'votos', 'sessoes', 'inscricoes'];
 /* ---------- Estudo (0.14): dúvidas, sessões de estudo e conversas de grupo ---------- */
 // Exames nacionais do secundário (código do IAVE e nome), para marcar uma dúvida.

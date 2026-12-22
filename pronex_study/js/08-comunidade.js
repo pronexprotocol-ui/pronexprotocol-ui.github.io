@@ -204,8 +204,7 @@ const X12=(()=>{
   function bindAdminExtra(el){el.querySelectorAll('[data-x12sd]').forEach(b=>b.onclick=()=>{if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='confirmar?';return;}F().deleteDoc(fdoc(b.dataset.x12sd)).then(()=>{AD.st='idle';renderProfile();}).catch(()=>toast('Não foi possível apagar.'));});}
   /* ---------- época do ano ---------- */
   function season(){const d=new Date(),m=d.getMonth()+1,day=d.getDate();if(m===12)return'natal';if(m===10&&day>=20||m===11&&day<=2)return'halloween';if(m===2)return'carnaval';if(m>=6&&m<=8)return'verao';return'';}
-  function seasonDecor(){const s=season();document.body.dataset.x12season=s;const logo=document.querySelector('.brand, .logo, #brand');if(!s||document.querySelector('.x12sea'))return;const icons={natal:'🎄',halloween:'🎃',carnaval:'🎭',verao:'☀️'};
-    const bl=document.querySelectorAll('.side .brand, header .brand, .topbar .brand');(bl.length?bl:[]).forEach(b=>{if(!b.querySelector('.x12sea'))b.insertAdjacentHTML('beforeend','<span class="x12sea" title="Época especial" aria-hidden="true">'+icons[s]+'</span>');});}
+  function seasonDecor(){document.body.dataset.x12season=season();}
   return{decoratePost,afterFeed,composerExtra,getAsk:()=>askFlag,resetAsk:()=>{askFlag=false;},checkMentions,subGroups,groupsSheet,subDuels,duelsHTML,bindDuels,duelResult,roomsSheet,classChallengeHTML,chestHTML,openChest,shop,coins,applySkin,bindTop,topBadges,userExtra,suggestHTML,bindSuggest,adminExtraHTML,bindAdminExtra,seasonDecor,report,relatar:report,challenge,sfx};
 })();
 X12.applySkin();

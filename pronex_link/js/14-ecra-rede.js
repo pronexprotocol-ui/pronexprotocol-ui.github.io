@@ -29,7 +29,7 @@ function cabecaPost(p, q) {
 function cartaoPost(p, abrirComentarios) {
   const q = Loja.pessoa(p.uid), orig = p.partilhaDe ? Loja.post(p.partilhaDe) : null, r = Loja.reacoesDe(p.id), cs = Loja.comentariosDe(p.id);
   const aberto = abrirComentarios || COMENTARIOS_ABERTOS.has(p.id), minha = r.minha ? REACAO(r.minha) : null;
-  const topo = Object.entries(r.por).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => '<span aria-hidden="true">' + REACAO(x[0])[2] + '</span>').join('');
+  const topo = Object.entries(r.por).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => selaReacao(REACAO(x[0]))).join('');
   let h = '<article class="card post" id="post-' + esc(p.id) + '" aria-label="Publicação de ' + esc(nomeCurto(q)) + '">' + cabecaPost(p, q) + textoPost(p.texto, p.id)
     + (imgSegura(p.img) ? '<img loading="lazy" decoding="async" class="zoom post-img" tabindex="0" src="' + imgSegura(p.img) + '" alt="Imagem da publicação">' : '')
     + (p.video ? videoCartao(p.video) : '');
@@ -57,7 +57,7 @@ function blocoFeed() {
 }
 function cartaoMini() {
   const eu = Loja.eu(), n = Loja.ligados().length, v = Loja.visitas().length;
-  return '<div class="card mini-perfil">' + (imgSegura(eu.capa) ? '<img class="capa-m" src="' + imgSegura(eu.capa) + '" alt="">' : '<div class="capa-m" style="--ac:' + esc(AREA((eu.areas || [])[0] || 'outra').cor) + '"></div>') + avatar(eu, 'g')
+  return '<div class="card mini-perfil">' + (imgSegura(eu.capa) ? '<img class="capa-m" src="' + imgSegura(eu.capa) + '" alt="">' : '<div class="capa-m"' + ((eu.areas || []).length ? ' style="--ac:' + esc(AREA(eu.areas[0]).cor) + '"' : '') + '></div>') + avatar(eu, 'g')
     + '<button type="button" class="ligacao" data-a="ir" data-v="perfil"><b>' + esc(eu.nome) + '</b></button><span class="muted sm">' + esc(eu.destaque || rotuloTipo(eu)) + '</span>'
     + '<div class="mini-n"><button type="button" data-a="rede-seg" data-s="ligacoes"><span>Ligações</span><b>' + n + '</b></button><button type="button" data-a="ver-visitas"><span>Viram o teu perfil</span><b>' + v + '</b></button></div></div>';
 }
@@ -202,10 +202,10 @@ Object.assign(ACOES, {
   'ver-grupo': d => { fecharFolha(); abrir({ t: 'grupo', id: d.id }, 'freelancers'); },
   'ver-vaga': d => { fecharFolha(); abrir({ t: 'vaga', id: d.id }, 'pedidos'); },
   reagir: d => { const r = Loja.reagir(d.id, d.r); if (r.erro) toast(r.erro); else desenhar(); },
-  'escolher-reacao': d => folha('Reagir', '<div class="reacoes-esc">' + REACOES.map(r => '<button type="button" data-r="' + r[0] + '" aria-pressed="' + (Loja.reacoesDe(d.id).minha === r[0]) + '"><span aria-hidden="true">' + r[2] + '</span>' + r[1] + '</button>').join('') + '</div>', f => {
+  'escolher-reacao': d => folha('Reagir', '<div class="reacoes-esc">' + REACOES.map(r => '<button type="button" data-r="' + r[0] + '" aria-pressed="' + (Loja.reacoesDe(d.id).minha === r[0]) + '">' + selaReacao(r) + r[1] + '</button>').join('') + '</div>', f => {
     f.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = Loja.reagir(d.id, b.dataset.r); fecharFolha(); if (r.erro) toast(r.erro); else desenhar(); });
   }),
-  'ver-reacoes': d => { const r = DB.reacoes.filter(x => x.postId === d.id && Loja.pessoa(x.uid)); folha('Reações (' + r.length + ')', '<div class="lista">' + r.map(x => '<div class="prop fila">' + quemBtn(Loja.pessoa(x.uid), REACAO(x.tipo)[1]) + '<span aria-hidden="true" class="reac-g">' + REACAO(x.tipo)[2] + '</span></div>').join('') + '</div>'); },
+  'ver-reacoes': d => { const r = DB.reacoes.filter(x => x.postId === d.id && Loja.pessoa(x.uid)); folha('Reações (' + r.length + ')', '<div class="lista">' + r.map(x => '<div class="prop fila">' + quemBtn(Loja.pessoa(x.uid), REACAO(x.tipo)[1]) + selaReacao(REACAO(x.tipo)) + '</div>').join('') + '</div>'); },
   'abrir-comentarios': d => { if (COMENTARIOS_ABERTOS.has(d.id)) COMENTARIOS_ABERTOS.delete(d.id); else COMENTARIOS_ABERTOS.add(d.id); desenhar(); setTimeout(() => { const i = document.getElementById('com-' + d.id); if (i && COMENTARIOS_ABERTOS.has(d.id)) i.focus({ preventScroll: false }); }, 30); },
   'responder-com': d => { COMENTARIOS_ABERTOS.add(d.id); desenhar(); const i = document.getElementById('com-' + d.id); if (i) { i.dataset.resp = d.c; i.placeholder = 'Responder a ' + d.n; i.focus(); } },
   'apagar-com': d => confirmar('Apagar o comentário?', 'Não dá para desfazer.', 'Apagar', () => { if (resultado(Loja.apagarComentario(d.c), null, 'Comentário apagado')) desenhar(); }),

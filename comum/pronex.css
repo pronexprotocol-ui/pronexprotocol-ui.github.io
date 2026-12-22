@@ -136,7 +136,7 @@ html body .nvstat{flex-direction:row;align-items:center;gap:10px;padding:12px;mi
 html body .nvstat>span:last-child{display:flex;flex-direction:column;min-width:0;gap:1px}
 html body .nvstat b{font-size:18px}
 html body .nvstat small{font:500 12.5px/1.2 var(--f-body);color:var(--muted)}
-html body .nvstats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+html body .nvstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:1100px){html body .nvhero{padding:28px}}
 /* disciplinas: mosaicos com a peça em grande */
 .pxd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -222,7 +222,11 @@ html body .tag,html body .pill,html body .chap span,html body .xdtag,html body .
 html body .tag,html body .xdtag,html body .pill{font-size:13px!important;font-weight:600!important;padding:4px 10px!important}
 html body #calc-in,html body .key,html body .res,html body .hist,html body .x16sc,html body .num b,html body .kpi .v{font-variant-numeric:tabular-nums}
 /* faixa de cada tema do trilho: fundo escuro na cor da disciplina, para o título se ler */
-html body .xdchap{background-blend-mode:normal}
+html body .chap.crband{background:linear-gradient(100deg,rgba(9,11,28,.82),rgba(9,11,28,.52)),var(--crb) center/cover no-repeat!important;border:0;padding:18px 20px!important}
+html.x13light body .chap.crband{background:linear-gradient(100deg,rgba(255,255,255,.9),rgba(255,255,255,.6)),var(--crb) center/cover no-repeat!important}
+html body .xdchap{align-items:flex-start;text-align:left;max-width:none}
+html body .xdchap>span{font-size:13px!important;font-weight:600!important;opacity:1}
+html body .xdchap small{opacity:1;color:var(--muted);font-size:14px}
 html body .chip.exame{border:0;background:var(--surface2)}
 html body .x8mode .px3d{order:-1;margin:-2px 0 6px -4px}
 html body .x8modes.mm{margin-bottom:12px}
@@ -232,3 +236,25 @@ html[data-secao="study"] body .nums{display:grid;grid-template-columns:repeat(3,
 html[data-secao="study"] body .num{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:18px;background:var(--surface);min-width:0}
 html[data-secao="study"] body .num b{font:800 20px/1.1 var(--f-display)}
 html[data-secao="study"] body .num span{font:500 12.5px/1.25 var(--f-body);color:var(--muted)}
+html body .x8mode{justify-content:flex-start}
+
+html body .nxchat .kgreet{margin:0 0 4px}
+/* fundo igual nas duas apps */
+html body::after{background:radial-gradient(60rem 28rem at 88% -12%,rgba(111,79,242,.17),transparent 62%),radial-gradient(44rem 24rem at -8% -4%,rgba(59,130,246,.12),transparent 62%)!important}
+html.claro body::after,html.x13light body::after{background:radial-gradient(60rem 28rem at 88% -12%,rgba(91,61,245,.09),transparent 62%)!important}
+/* conquistas */
+.pxcq{display:block;margin:-4px 0 0 -4px}
+html body .badge{border:0;padding:16px}
+html body .badge.locked .pxcq .px3d{filter:grayscale(1) brightness(.8);opacity:.5}
+/* reações */
+.rc{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--rc);color:#fff;font-size:0;flex:none}
+.rc svg{width:12px;height:12px}
+.rc+.rc{margin-left:-5px;box-shadow:0 0 0 2px var(--surface)}
+.reacoes-esc .rc{width:40px;height:40px}.reacoes-esc .rc svg{width:22px;height:22px}
+html body .mini-perfil .capa-m{background:linear-gradient(110deg,#1F3BD6,#6A3DF0 62%,#1D8FE0)}
+
+@media (min-width:1024px){
+  html body .x16rank{max-width:none}
+  html body .x16rank>*{grid-column:1/-1!important}
+  html body .x16rank>.x16modes{max-width:none}
+}

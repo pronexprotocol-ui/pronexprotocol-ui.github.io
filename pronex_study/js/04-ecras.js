@@ -375,7 +375,7 @@ function renderComm(){
   if(f){if(chatState==='idle')subChat();renderMsgs();
     f.onsubmit=e=>{e.preventDefault();const i=el.querySelector('#msg-in');const text=i.value.trim().slice(0,500);if(!text)return;i.value='';
       (BACKEND==='firebase'?addRitmo('canais/'+chan+'/msgs',{uid,text,ts:Date.now()},'ultimaMsg'):db.collection('canais/'+chan+'/msgs').add({uid,text,ts:Date.now()})).then(()=>{logEv('msg',{c:chan,t:text});if(!ME.sent){ME.sent=true;syncProfile();}}).catch(x=>{i.value=text;toast(x&&x.code==='x-filtro'?x.message:x&&x.code==='permission-denied'?motivoRecusa('Não foi possível enviar. Espera uns segundos e tenta outra vez.'):'Não foi possível enviar. Tenta outra vez.');});};}
-  const tf=el.querySelector('#tu-f');if(tf){const box=el.querySelector('#tmsgs');if(box)box.scrollTop=box.scrollHeight;
+  const tf=el.querySelector('#tu-f');if(tf){const box=el.querySelector('#tmsgs');if(box)box.scrollTop=TUTOR.length?box.scrollHeight:0;
     tf.onsubmit=e=>{e.preventDefault();const i=el.querySelector('#tu-in');const q=i.value;i.value='';askTutor(q);};
     el.querySelectorAll('[data-sug]').forEach(b=>b.onclick=()=>askTutor(b.dataset.sug));
     const cl=el.querySelector('#tu-clear');if(cl)cl.onclick=()=>{TUTOR=[];saveTutor();renderComm();};}

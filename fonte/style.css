@@ -67,14 +67,6 @@
   font-style: normal;
   font-display: swap;
 }
-/* JetBrains Mono: fonte de largura fixa para o terminal, etiquetas e números "de código" */
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("fontes/jetbrains-mono-site.woff2") format("woff2");
-  font-weight: 400 500;
-  font-style: normal;
-  font-display: swap;
-}
 
 /* ---------- 01. TOKENS ---------- */
 /* :root é o elemento <html>. As variáveis CSS (custom properties, nomes começados
@@ -149,7 +141,7 @@
      se o ficheiro local falhar, o texto continua legível e parecido. */
   --font-display: "Exo 2", "Segoe UI", system-ui, sans-serif;     /* títulos, botões, menu */
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;        /* texto corrido */
-  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace; /* terminal, etiquetas, preços pequenos */
+  --font-mono: var(--font-body);   /* v5.0: o site deixou de usar letra de máquina; o nome fica para não mudar 50 regras */
 
   /* Escala tipográfica fluida (clamp = mínimo, ideal, máximo) */
   /* Os tamanhos pequenos são fixos (em rem, respeitam o zoom de texto do utilizador).
@@ -293,7 +285,6 @@ strong { color: var(--white); font-weight: 600; }
 .section--alt { background: var(--band-bg); border-block: 1px solid var(--line); }
 /* :is() agrupa vários seletores numa só regra: dentro da faixa alternada, estes cartões
    sobem um tom (navy-3) para não se confundirem com o fundo da faixa */
-.section--alt :is(.card, .step-item, .problem-card, .faq details, .channel, .stats, .case-result) { background-color: var(--navy-3); }
 
 /* Cabeçalho de secção (pré-título + título + texto): largura limitada para leitura fácil */
 .section-head { margin-bottom: var(--s-7); max-width: 46rem; }
@@ -564,8 +555,7 @@ a:hover { color: var(--white); }
 }
 /* Efeito scramble: cada letra baralhada aparece em mono e azul */
 /* .scr é o <span> que o script cria para cada letra provisória. -webkit-text-fill-color
-   sobrepõe-se ao texto transparente do .grad-text, senão a letra ficaria invisível. */
-.hero h1 .scr { color: var(--electric); -webkit-text-fill-color: var(--electric); opacity: 0.85; display: inline-block; width: 0.5em; text-align: center; }   /* largura fixa: a frase não estica enquanto baralha */
+   sobrepõe-se ao texto transparente do .grad-text, senão a letra ficaria invisível. */   /* largura fixa: a frase não estica enquanto baralha */
 /* A partir de 640px há largura para a frase que vai alternando (data-scramble, com várias
    frases separadas por "|") ficar numa só linha; assim o título não salta de 2 para 3
    linhas ao trocar de frase. No telemóvel pode partir, para não transbordar. */
@@ -582,150 +572,37 @@ a:hover { color: var(--white); }
    por baixo, um fio claro por dentro (inset) e um halo azul.
    O transform com perspective inclina a janela em 3D: o script.js muda --rx/--ry
    conforme a posição do rato (valor por defeito 0deg = sem inclinação). */
-.terminal {
-  position: relative;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, rgba(20, 27, 71, 0.9), rgba(10, 15, 43, 0.95));
-  box-shadow: 0 40px 80px -30px var(--shadow-deep), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
-  overflow: hidden;
-  transform: perspective(1200px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
-  transition: transform 0.4s var(--ease);
-}
-.terminal::before {           /* contorno em degradé */
-  /* Técnica do "contorno em degradé": o pseudo-elemento tem o degradé como fundo e
-     1px de padding. A máscara com duas camadas (só a caixa de conteúdo e a caixa toda)
-     combinadas em xor/exclude apaga o miolo e deixa visível apenas o anel de 1px. */
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(140deg, rgba(var(--accent-rgb), 0.6), transparent 40%, rgba(123, 44, 255, 0.6));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
 /* Barra de título da janela: três bolinhas e o nome do ficheiro à direita */
-.term-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--gray-dim);
-}
 /* As três bolinhas de janela (vermelho, amarelo, verde), como nos programas do macOS.
    São cores fixas de imitação, não cores da marca, por isso não vivem nos tokens. */
-.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2A315C; }
-.term-bar i:nth-child(1) { background: #FF5F57; }
-.term-bar i:nth-child(2) { background: #FEBC2E; }
-.term-bar i:nth-child(3) { background: #28C840; }
 /* margin-left: auto empurra o nome do ficheiro para a ponta direita da barra */
-.term-bar b { margin-left: auto; font-weight: 400; }
 /* Separadores de ficheiros, como num editor de código */
-.term-tabs { display: flex; gap: 2px; padding: 0 12px; border-bottom: 1px solid var(--line); }
 /* cada separador tem uma borda inferior transparente que acende quando está ativo */
-.term-tabs span {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  padding: 8px 12px;
-  color: var(--gray-dim);
-  border-bottom: 2px solid transparent;
-}
 /* separador ativo (classe "on"): texto branco e sublinhado azul */
-.term-tabs span.on { color: var(--white); border-color: var(--electric); }
 
 /* Corpo do terminal: código e pré-visualização empilhados (uma coluna) */
-.term-body { display: grid; grid-template-columns: 1fr; }
 /* Área onde o código vai sendo "escrito". min-height reserva o espaço desde o início,
    para a página não saltar enquanto o texto aparece. pre-wrap mantém os espaços e
    quebras do código mas deixa as linhas compridas partir; break-word parte palavras
    longas (ex.: URLs) em vez de alargar a janela. */
-.term-code {
-  margin: 0;
-  padding: 16px 20px;
-  min-height: 210px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.7;
-  color: #C9D1F5;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
 /* Realce de sintaxe do código: etiquetas HTML, atributos, textos entre aspas e comentários */
-.term-code .t-tag { color: #7AA2FF; }
-.term-code .t-attr { color: #C792EA; }
-.term-code .t-str { color: var(--success); }
-.term-code .t-com { color: var(--gray-dim); }
 /* Cursor de escrita a piscar. steps(1) faz a animação blink saltar entre visível e
    invisível sem desvanecer, como um cursor de texto verdadeiro. */
-.caret {
-  display: inline-block;
-  width: 8px; height: 1.05em;
-  vertical-align: text-bottom;
-  background: var(--electric);
-  animation: blink 1s steps(1) infinite;
-}
 
 /* Pré-visualização: o "site" que vai aparecendo bloco a bloco */
 /* Zona inferior do terminal, mais escura, que emoldura o mini-site */
-.term-preview {
-  border-top: 1px solid var(--line);
-  padding: 16px;
-  background: rgba(5, 8, 25, 0.6);
-}
 /* Mini-site desenhado só com caixas: menu, hero, (cartões) e mensagem final.
    grid-template-rows: o hero (1fr) estica e as outras linhas ficam do tamanho do conteúdo. */
-.mini {
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
-  background: #0B1030;
-  padding: 10px;
-  display: grid;
-  gap: 8px;
-  min-height: 150px;
-  /* a mesma forma da captura real que entra no fim da animação: o terminal não cresce nessa altura */
-  aspect-ratio: 16 / 10;
-  grid-template-rows: auto 1fr auto auto;
-}
 /* Cada bloco do mini-site começa invisível e um pouco mais abaixo e mais pequeno */
-.mini > * {
-  opacity: 0;
-  transform: translateY(8px) scale(0.98);
-  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
-}
 /* o script.js põe a classe "on" a cada bloco à medida que o código "escrito" chega a ele:
    o bloco aparece e encaixa no lugar */
-.mini > .on { opacity: 1; transform: none; }
 /* Menu do mini-site: quadradinho do logótipo, barra do nome e "links" à direita.
    As etiquetas <i>, <b>, <s>, <u> são usadas só como caixas de desenho (sem significado de texto). */
-.mini-nav { display: flex; align-items: center; gap: 6px; }
-.mini-nav i { width: 14px; height: 14px; border-radius: 4px; background: var(--grad-brand); }
-.mini-nav b, .mini-nav s { height: 5px; border-radius: 3px; background: var(--line-strong); }
-.mini-nav b { width: 40px; }
 /* margin-left: auto empurra os "links" para a direita */
-.mini-nav s { width: 22px; margin-left: auto; }
 /* só o primeiro link é empurrado; os seguintes ficam encostados a ele (com o gap) */
-.mini-nav s + s { margin-left: 0; }
-/* Hero do mini-site: caixa com degradé azul/roxo, linha de título, subtítulo e um "botão" */
-.mini-hero { padding: 10px; border-radius: var(--radius-sm); background: rgba(30, 58, 255, 0.3); }   /* azul liso, como o resto do site */
-.mini-hero b { display: block; height: 9px; width: 70%; border-radius: 4px; background: #fff; margin-bottom: 6px; }
-.mini-hero s { display: block; height: 5px; width: 50%; border-radius: 3px; background: rgba(255, 255, 255, 0.5); margin-bottom: 8px; }
-.mini-hero u { display: inline-block; height: 12px; width: 44px; border-radius: 6px; background: var(--electric); }
+/* Hero do mini-site: caixa com degradé azul/roxo, linha de título, subtítulo e um "botão" */   /* azul liso, como o resto do site */
 /* Três "cartões" iguais lado a lado (repeat(3, 1fr) = três colunas da mesma largura) */
-.mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.mini-cards i { height: 34px; border-radius: 6px; background: var(--navy-3); border: 1px solid var(--line); }
 /* Mensagem final em verde, mostrada quando o mini-site fica completo */
-.mini-done {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--success);
-  display: flex; align-items: center; gap: 6px;
-}
 
 /* indicação de scroll */
 /* Pequeno "rato" desenhado com borda arredondada no fundo do hero, a convidar a descer.
@@ -755,74 +632,22 @@ a:hover { color: var(--white); }
 
 /* Faixa de serviços. Até novembro de 2026 corria sem parar (marquee); agora está parada,
    centrada e parte em linhas quando não cabe. Cada item leva ao serviço correspondente. */
-.marquee {
-  border-block: 1px solid var(--line);
-  background: var(--band-bg);
-  padding-block: var(--s-4);
-}
 /* Fita com os itens: flexbox que parte em linhas (flex-wrap) e centra cada linha */
-.marquee-track {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--s-2) var(--s-5);
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: var(--s-5);
-}
 /* cada item: letra dos títulos, cinzento, sem partir a meio */
-.marquee-track a {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--fs-base);
-  color: var(--gray);
-  white-space: nowrap;
-  text-decoration: none;
-}
-.marquee-track a:hover { color: var(--electric); }
 /* No telemóvel: letra mais pequena e espaços menores, para caber em menos linhas */
-@media (max-width: 639px) {
-  .marquee-track { gap: var(--s-1) var(--s-4); }
-  .marquee-track a { font-size: var(--fs-sm); }
-}
 
 /* Problema → solução */
 /* Dois cartões: "hoje" (o problema) e "depois, com a PRONEX"; empilhados no telemóvel */
-.problem {
-  display: grid;
-  gap: var(--s-5);
-}
 /* cartão base de cada lado da comparação */
-.problem-card {
-  padding: var(--s-6);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  background: var(--navy-2);
-}
 /* título do cartão alinhado com a etiqueta de nível (.level) ao lado */
-.problem-card h3 { display: flex; align-items: center; gap: var(--s-3); }
 /* lista de pontos sem marcadores do navegador (os símbolos vêm do ::before) */
-.problem-card ul { list-style: none; display: grid; gap: var(--s-3); margin-top: var(--s-4); }
 /* flex põe o símbolo e o texto lado a lado; se o texto partir, fica alinhado à direita do símbolo */
-.problem-card li { display: flex; gap: var(--s-3); color: var(--gray); }
 /* lado "mau": cruz vermelha antes de cada ponto */
-.problem-card--bad li::before { content: "✕"; color: var(--danger); font-weight: 700; }
 /* lado "bom": contorno azul e fundo com um leve degradé da marca, para se destacar */
-.problem-card--good { border-color: var(--accent-line); background: linear-gradient(160deg, rgba(30, 58, 255, 0.12), rgba(123, 44, 255, 0.08)); }
 /* visto verde antes de cada ponto */
-.problem-card--good li::before { content: "✓"; color: var(--success); font-weight: 700; }
 /* Etiqueta pequena junto ao título; currentColor faz a borda ter a mesma cor do texto,
    por isso basta mudar "color" em cada variante */
-.level {
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  padding: 4px 8px;
-  border-radius: 6px;
-  border: 1px solid currentColor;
-}
 /* etiqueta vermelha no cartão mau, verde no bom */
-.problem-card--bad .level { color: var(--danger); }
-.problem-card--good .level { color: var(--success); }
 
 /* Estatísticas com contagem animada */
 /* Caixa única dividida numa grelha de 2 colunas no telemóvel. Os números contam
@@ -1956,10 +1781,8 @@ address { font-style: normal; }
 
 /* Entrada do hero ao carregar (CSS puro) */
 /* "both" aplica o estado inicial da animação antes de começar (evita um piscar) e mantém o final no fim */
-.hero .load-in { animation: loadIn 1s var(--ease) both; animation-delay: var(--d, 0s); }
 /* o título é o maior elemento do ecrã: aparece logo e só desliza (a página "fica pronta" mais cedo) */
 /* Isto ajuda a métrica LCP (Largest Contentful Paint) do Google: um título invisível contaria como ainda não pintado */
-.hero h1.load-in { animation-name: loadInMove; }
 
 /* Biblioteca de animações (@keyframes) usadas no site inteiro.
    Quando só se indica "from" ou "to", o outro extremo é o estado normal do elemento. */
@@ -2040,6 +1863,7 @@ address { font-style: normal; }
      para os seus 7 elementos; row-gap: 0 porque o espaço vertical já vem das margens de cada elemento. */
   @supports (grid-template-rows: subgrid) {
     .pricing > .price-card { display: grid; grid-template-rows: subgrid; grid-row: span 7; row-gap: 0; }
+    .pricing > .price-card:has(> .px3d) { grid-row: span 8; }   /* v5.0: mais uma linha para a peça do formato */
     /* a etiqueta (ex.: "Recomendado") fica do tamanho do texto, encostada à esquerda, em vez de esticar */
     .pricing > .price-card .tag { justify-self: start; }
   }
@@ -2047,7 +1871,6 @@ address { font-style: normal; }
   .price-card--featured { transform: translateY(-12px); }
   .price-card--featured:hover { transform: translateY(-16px); }
   /* Secção "o problema / a solução" em duas colunas iguais */
-  .problem { grid-template-columns: 1fr 1fr; }
   /* Números em destaque numa só linha de 4 */
   .stats { grid-template-columns: repeat(4, 1fr); }
   /* No telemóvel eram 2x2 com linhas entre eles; numa linha só, ficam só as divisórias verticais:
@@ -2104,7 +1927,6 @@ address { font-style: normal; }
   /* Mais espaço em cima e em baixo de cada secção, para o conteúdo respirar em ecrãs grandes */
   .section { padding-block: var(--s-10); }
   /* Letra do "terminal" do hero um pouco maior, já que há espaço */
-  .term-code { font-size: 0.82rem; }
 }
 
 /* ---------- 13. PREFERÊNCIAS DO UTILIZADOR: MOVIMENTO REDUZIDO ----------
@@ -2125,7 +1947,6 @@ address { font-style: normal; }
   /* Os elementos com revelação ao scroll aparecem logo, já no sítio */
   .js .reveal { opacity: 1; transform: none; }
   /* A faixa de texto em movimento fica parada (com 0,01 ms saltaria para o fim em vez de parar) */
-  .marquee-track { animation: none; }
 }
 /* O botão "Pausar animações" do rodapé (data-motion="off" no <html>) faz o mesmo que o pedido do sistema */
 /* O script guarda a escolha e o <head> volta a pôr o atributo ao carregar cada página, por isso a escolha mantém-se.
@@ -2138,7 +1959,6 @@ address { font-style: normal; }
   scroll-behavior: auto !important;
 }
 :root[data-motion="off"] .reveal { opacity: 1; transform: none; }
-:root[data-motion="off"] .marquee-track { animation: none; }
 
 /* ---------- Complementos (classes que substituem estilos inline) ---------- */
 /* Pequenas classes de apoio: em vez de style="..." no HTML, o estilo fica aqui (tudo num só sítio, mais fácil de manter) */
@@ -2243,16 +2063,6 @@ html:not(.js) .btn-next, html:not(.js) .progress { display: none; }
 .error-page .lead { margin-inline: auto; }
 .error-page .hero-actions { justify-content: center; }
 /* O número "404" gigante, a flutuar como o logótipo da página Sobre */
-.error-code {
-  font-family: var(--font-display);
-  /* clamp(mínimo, ideal, máximo): cresce com a largura do ecrã (14vw), nunca abaixo de 6rem nem acima de 12rem */
-  font-size: clamp(6rem, 3rem + 14vw, 12rem);
-  font-weight: 800;
-  line-height: 0.9;                 /* linha apertada: num número gigante, a altura normal deixaria demasiado espaço */
-  letter-spacing: -0.04em;          /* algarismos mais juntos, como é habitual em tamanhos grandes */
-  margin: 0 0 var(--s-4);
-  max-width: none;
-}
 
 /* Aviso de rascunho recuperado */
 /* O script guarda as respostas no navegador enquanto a pessoa preenche; ao voltar à página,
@@ -2354,7 +2164,6 @@ html:not(.js) .btn-next, html:not(.js) .progress { display: none; }
 :root[data-theme="light"] .step-item { box-shadow: 0 1px 2px rgba(10, 15, 43, 0.05), 0 8px 24px -12px rgba(10, 15, 43, 0.12); }
 /* Superfícies que ficam em Midnight Navy nos dois temas (terminal do topo e rodapé):
    lá dentro voltam a valer as cores do tema escuro */
-:root[data-theme="light"] .terminal,
 :root[data-theme="light"] .site-footer {
   /* As variáveis CSS herdam-se: redefinidas aqui, valem só para este elemento e para o que está dentro dele */
   --navy: #090B1A;
@@ -2379,7 +2188,6 @@ html:not(.js) .btn-next, html:not(.js) .progress { display: none; }
 /* Legenda da foto na página "Sobre": usa a cor do texto principal do tema atual */
 :root[data-theme="light"] .about-figure figcaption { color: var(--white); }
 /* sobre a página clara o terminal fica opaco (com transparência, o texto cinzento perdia contraste) */
-:root[data-theme="light"] .terminal { background: linear-gradient(180deg, #1A1E3A, #090B1A); }
 /* botões flutuantes: podem ficar por cima do rodapé escuro, por isso o anel de foco leva uma margem da cor da página */
 :root[data-theme="light"] .wa-float:focus-visible,
 :root[data-theme="light"] .to-top:focus-visible { box-shadow: 0 0 0 7px var(--navy); }
@@ -3080,8 +2888,7 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
   /* Botões principais a toda a largura, um por linha */
   .hero-actions .btn, .cta-actions .btn, .booking-actions .btn, .formats-more-link .btn { flex: 1 1 100%; width: 100%; }
   /* o terminal mostra só a mini-maqueta do site (sem código) */
-  .term-tabs, .term-code, .scroll-cue { display: none; }
-  .mini { min-height: 0; }
+  .scroll-cue { display: none; }
   /* Topo das páginas interiores (Serviços, Contacto...) com menos altura e título mais pequeno */
   .page-hero { padding-top: calc(calc(var(--header-h) + var(--pxt-h)) + var(--s-6)); padding-bottom: var(--s-6); }
   .page-hero h1 { font-size: var(--fs-3xl); }
@@ -3174,14 +2981,10 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
 
 /* Terminal: no fim da animação aparece um site real do portfólio (o script tira o hidden) */
 /* overflow: hidden corta a imagem pelos cantos arredondados da moldura */
-.term-real { position: relative; display: block; border-radius: var(--radius-sm); border: 1px solid var(--line); overflow: hidden; }
 /* Captura do site em proporção 16:10; object-fit: cover preenche sem deformar e
    object-position: top mostra o início da página (a parte mais reconhecível) */
-.term-real img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
 /* Etiqueta com o nome do site, por cima da imagem, no canto inferior esquerdo */
-.term-real span { position: absolute; left: 8px; bottom: 8px; padding: 4px 12px; border-radius: 999px; background: var(--navy-3); color: var(--white); font-family: var(--font-mono); font-size: var(--fs-xs); }
 /* Quando a animação acaba (classe .is-done), a mini-maqueta sai e fica só o site real */
-.terminal.is-done .mini { display: none; }
 
 /* --- Serviços: exemplos de orçamento já com as contas feitas, e nota dos extras --- */
 /* Lista de exemplos sem pontos, com espaço igual entre linhas */
@@ -3294,8 +3097,7 @@ html:not(.js) .estimate, html:not(.js) .nav-est { display: none; }
 @media (min-width: 960px) and (max-height: 740px) {
   /* o topo deixa de ter a altura do ecrã inteiro e passa a ter só a do conteúdo */
   .hero { min-height: auto; padding-bottom: var(--s-7); }
-  .hero h1 { font-size: 3.5rem; }
-  .mini, .term-real img { aspect-ratio: 2 / 1; }      /* o terminal também encolhe um pouco */
+  .hero h1 { font-size: 3.5rem; }      /* o terminal também encolhe um pouco */
 }
 /* Em inglês o título é mais comprido ("Websites that match"): encolhe mais cedo, para o topo caber no primeiro ecrã */
 @media (min-width: 960px) and (max-height: 940px) {
@@ -3368,12 +3170,12 @@ html:not(.js) .estimate, html:not(.js) .nav-est { display: none; }
 @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-display: swap; src: url("fontes/bricolage-latin-800.woff2") format("woff2"); font-weight: 800; }
 @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-display: swap; src: url("fontes/bricolage-latin-700.woff2") format("woff2"); font-weight: 500 700; }
 :root {
-  --navy: #090B1A; --navy-2: #12152B; --navy-3: #1A1E3A;
+  --navy: #080A18; --navy-2: #12162E; --navy-3: #1B2042;   /* v5.0: os mesmos tons de comum/pronex.css */
   --royal: #6F4FF2; --royal-d: #4A2FC4; --electric: #7FE0FF; --purple: #6F4FF2; --cyan: #7FE0FF;
   --white: #F2F4FF; --gray: #A9B0D6; --gray-dim: #8891BD;
   --success: #2DD4A0; --danger: #FF7A8C; --warn: #FFB23D;
   --line: rgba(169, 176, 214, 0.14); --line-strong: rgba(169, 176, 214, 0.30);
-  --glass: rgba(18, 21, 43, 0.78); --header-bg: rgba(9, 11, 26, 0.84); --menu-bg: #090B1A;
+  --glass: rgba(18, 21, 43, 0.78); --header-bg: rgba(9, 11, 26, 0.84); --menu-bg: #0C0F22;
   --field-bg: rgba(9, 11, 26, 0.7); --opt-bg: rgba(9, 11, 26, 0.5); --band-bg: rgba(18, 21, 43, 0.6);
   --footer-bg: rgba(5, 6, 16, 0.6); --img-fade: rgba(9, 11, 26, 0.85); --ink-dark: #090B1A;
   --on-electric: #090B1A; --accent-rgb: 127, 224, 255; --accent-line: rgba(127, 224, 255, 0.40); --accent-soft: rgba(127, 224, 255, 0.08);
@@ -3382,20 +3184,20 @@ html:not(.js) .estimate, html:not(.js) .nav-est { display: none; }
   --radius-sm: 12px; --radius: 18px; --radius-lg: 24px;
 }
 :root[data-theme="light"] {
-  --navy: #F4F5FA; --navy-2: #FFFFFF; --navy-3: #EEF0F8;
+  --navy: #F3F5FC; --navy-2: #FFFFFF; --navy-3: #EDF0FA;
   --royal: #5B3DF5; --royal-d: #3F27C4; --electric: #4A32D4; --purple: #5B3DF5;
   --white: #12143A; --gray: #474C76; --gray-dim: #5A5F85;
   --success: #0E6B4A; --danger: #B4233F; --warn: #8A5A00;
   --line: rgba(18, 20, 58, 0.10); --line-strong: rgba(18, 20, 58, 0.22);
-  --glass: rgba(255, 255, 255, 0.9); --header-bg: rgba(244, 245, 250, 0.88); --menu-bg: #F4F5FA;
+  --glass: rgba(255, 255, 255, 0.9); --header-bg: rgba(244, 245, 250, 0.88); --menu-bg: #F3F5FC;
   --band-bg: rgba(255, 255, 255, 0.7); --footer-bg: #12143A; --ink-dark: #12143A;
   --on-electric: #FFFFFF; --accent-rgb: 74, 50, 212; --accent-line: rgba(74, 50, 212, 0.45); --accent-soft: rgba(74, 50, 212, 0.06);
   --field-line: #7F86A3; --purple-text: #4A32D4; --shadow-deep: rgba(74, 50, 212, 0.22);
 }
-/* Botão principal como o da app: roxo, com a base mais escura por baixo; ao carregar desce 3 px */
-.btn-primary { box-shadow: 0 4px 0 var(--royal-d); }
-.btn-primary:hover { background: var(--royal); filter: brightness(1.08); }
-.btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--royal-d); }
+/* Botão principal como o da app (v5.0): degradé violeta suave e luz no topo; ao carregar encolhe um pouco */
+.btn-primary { background: linear-gradient(180deg, #7E5FFB, #6240EA); box-shadow: inset 0 1px 0 rgba(170, 185, 255, .25), 0 8px 20px -10px rgba(98, 64, 234, .9); }
+.btn-primary:hover { background: linear-gradient(180deg, #8B6FFF, #6D4CF3); }
+.btn-primary:active { transform: scale(.98); }
 /* Títulos com a letra da app: peso 800 e um pouco mais juntos */
 h1, h2 { font-weight: 800; letter-spacing: -0.02em; }
 h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
@@ -3501,11 +3303,11 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   /* Esconde tudo o que só serve no ecrã: navegação, barras e botões flutuantes, decorações do topo,
      controlos das faixas, atalhos e filtros. !important ganha a qualquer display definido antes. */
   .site-header, .site-footer, .wa-float, .to-top, .lang-note, .read-progress, .skip-link,
-  .hero-grid, .terminal, .scroll-cue, .marquee, .swipe-ctrl, .jump, .filters { display: none !important; }
+  .hero-grid, .scroll-cue, .swipe-ctrl, .jump, .filters { display: none !important; }
   body { background: #fff; color: #000; }
   body::before { display: none; }          /* sem os brilhos decorativos do fundo */
   /* o que só aparece ao descer a página (ou com animação) aparece logo no papel */
-  .reveal, .load-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
   /* os títulos em degradé passam a texto preto (os fundos não se imprimem) */
   .grad-text, .price b, .case-result strong { background: none !important; color: #000 !important; }
   /* Sem o cabeçalho fixo, o espaço que se lhe reservava no topo deixa de ser preciso; menos espaço entre secções */
@@ -3539,28 +3341,13 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 }
 
 /* Foco visível também nos elementos novos (70): o mesmo contorno do resto do site */
-.faq-link:focus-visible, .marquee-track a:focus-visible, .guide-search input:focus-visible {
+.faq-link:focus-visible, .guide-search input:focus-visible {
   outline: 2px solid var(--electric);
   outline-offset: 3px;
 }
 
 /* Topo: telemóvel por cima do canto do terminal, só em ecrãs largos (52) */
 .hero-visual { position: relative; }
-.hero-phone { display: none; }
-@media (min-width: 1100px) {
-  .hero-phone {
-    display: block;
-    position: absolute;
-    right: calc(-1 * var(--s-5));
-    bottom: calc(-1 * var(--s-6));
-    width: 132px;
-    padding: 6px;
-    border-radius: 24px;                              /* canto de fora = canto do ecrã (18px) + moldura (6px) */
-    background: var(--frame);
-    box-shadow: 0 24px 48px -16px var(--shadow-deep);
-  }
-  .hero-phone img { display: block; width: 100%; height: auto; border-radius: 18px; }
-}
 
 /* Telemóvel: o parágrafo do topo fica só com a primeira frase (71) */
 @media (max-width: 639px) { .lead-more { display: none; } }
@@ -3652,7 +3439,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   main:has(#quoteForm) .copy-link,
   main:has(#quoteForm) .est-bar { display: none !important; }
   main:has(#quoteForm) .estimate-col { position: static; width: 100%; }
-  .leave-note, .hero-phone { display: none !important; }
+  .leave-note { display: none !important; }
 }
 
 /* Tablet (640–959px): os cartões de preço e os planos de manutenção em 2 colunas, em vez de uma
@@ -3687,39 +3474,14 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
    (secção 01), por isso funcionam nos dois temas sem regras extra.
    ========================================================================== */
 /* Grelha: uma coluna no telemóvel, duas lado a lado a partir do tablet */
-.apps-grid { display: grid; gap: var(--s-5); }
-@media (min-width: 768px) { .apps-grid { grid-template-columns: 1fr 1fr; } }
 /* Cartão: coluna flex para o botão ficar sempre encostado ao fundo, com os dois cartões da mesma altura */
-.app-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-4);
-  padding: var(--s-6);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--navy-2);
-  transition: border-color 0.3s;
-}
-.app-card:hover { border-color: var(--accent-line); }
 /* Cabeçalho do cartão: ícone da app + etiqueta (Estudos/Freelancer) + nome */
-.app-card-head { display: flex; align-items: center; gap: var(--s-4); }
-.app-card-head img { width: 56px; height: 56px; border-radius: 14px; flex: 0 0 auto; }
-.app-tag { margin: 0 0 var(--s-1); font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--gray); }
-.app-tag::before { content: "// "; color: var(--electric); }
-.app-name { margin: 0; font-size: var(--fs-xl); }
-.app-card > p { margin: 0; color: var(--gray); }
 /* O que se faz na app: lista com um traço na cor de destaque em vez da bolinha */
-.app-list { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; font-size: var(--fs-sm); }
-.app-list li { display: flex; gap: var(--s-2); }
-.app-list li::before { content: "—"; color: var(--electric); }
 /* Botão de entrar: encostado ao fundo (margin-top: auto) e alinhado à esquerda */
 .app-enter { margin-top: auto; align-self: flex-start; }
 /* Nota da conta única e link "Ver as apps" por baixo dos cartões */
-.apps-note { margin: var(--s-5) 0 0; font-size: var(--fs-sm); color: var(--gray); }
 .apps-more { margin: var(--s-3) 0 0; }
 /* Na página das apps os cartões têm um pouco mais de ar */
-.apps-grid--page .app-card { padding: var(--s-7); }
-@media (max-width: 639px) { .app-card, .apps-grid--page .app-card { padding: var(--s-5); } }
 
 
 .nav-cta { white-space: nowrap; }
@@ -3729,17 +3491,11 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
    .app-ic: ícone de cada secção (o mesmo do topo da app e da entrada /app/): quadrado com a cor da secção e um desenho simples.
    .app-actions: o botão para entrar e o link «Saber mais» lado a lado, no fundo do cartão.
    Páginas study.html e freelancer.html: .sec-hero (topo com o ícone), .sec-feats (funções) e .sec-facts (ficha rápida). */
-.app-ic { width: 56px; height: 56px; border-radius: 14px; flex: 0 0 auto; display: grid; place-items: center; color: #fff; }
-.app-ic svg { width: 28px; height: 28px; }
-.app-ic--study { background: #6F4FF2; }
-.app-ic--free { background: #3B6BEA; }
 .app-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
 .app-actions .app-enter { margin-top: 0; }
 @media (max-width: 479px) { .app-actions .btn { flex: 1 1 100%; justify-content: center; } }
 
 /* Topo das páginas study.html e freelancer.html: ícone grande da secção por cima do título */
-.sec-hero .app-ic { width: 72px; height: 72px; border-radius: 18px; margin-bottom: var(--s-5); }
-.sec-hero .app-ic svg { width: 36px; height: 36px; }
 .sec-hero .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
 /* Funções da secção: nome em destaque e explicação curta, com uma linha da cor da secção à esquerda */
 .sec-detail { display: grid; gap: var(--s-7); align-items: start; }
@@ -3782,7 +3538,7 @@ picture { display: inline-block; line-height: 0; }
 /* Alvos com pelo menos 24 px de altura também com rato (WCAG 2.2, critério 2.5.8):
    contactos do rodapé, «ligação direta» das perguntas, links da faixa de serviços e
    o link «Manutenção» da lista de extras (Serviços). Nos ecrãs de toque crescem para 44 px. */
-.footer-links .with-icon, .faq-link, .marquee-track a, .extras li > a { min-height: 24px; display: inline-flex; align-items: center; }
+.footer-links .with-icon, .faq-link, .extras li > a { min-height: 24px; display: inline-flex; align-items: center; }
 
 /* =====================================================================
    O MENU DA PRONEX (v4.0) · o mesmo em toda a app
@@ -3866,30 +3622,6 @@ picture { display: inline-block; line-height: 0; }
 }
 @media print { .tabbar, .pxn, .site-header { display: none !important; } main, .site-footer { margin-left: 0; } }
 @media (max-width: 959px) { :root[data-theme="light"] .site-header, :root[data-theme="light"] .site-header.is-scrolled { background: var(--navy-2); } }
-/* ---- O teu dia (página inicial, só para quem usa a app neste aparelho) ---- */
-.dia { padding-block: var(--s-6) var(--s-5); }
-.dia[hidden] { display: none; }
-.dia h2 { font-size: var(--fs-2xl); margin-bottom: var(--s-4); }
-.dia-grid { display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-.dia-c {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 2px; align-items: center; align-content: center;
-  padding: 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--navy-2); color: var(--white); text-decoration: none;
-}
-.dia-c:hover { border-color: var(--line-strong); color: var(--white); }
-.dia-c:focus-visible { outline: 2px solid var(--electric); outline-offset: 2px; }
-.dia-c .ni { grid-row: span 2; width: 26px; height: 26px; color: var(--electric); }
-.dia-c b { font: 700 1.05rem/1.25 var(--font-display); }
-.dia-c span { font-size: var(--fs-sm); color: var(--gray); }
-.dia-b { grid-column: 1 / -1; height: 6px; margin-top: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--electric), var(--electric)) no-repeat left / calc(var(--p) * 100%) 100%, var(--line); }
-/* com «O teu dia», o topo da marca fica mais baixo, para o dia aparecer logo a seguir */
-.tem-dia .hero { min-height: 0; }
-.tem-dia .hero .scroll-cue { display: none; }
-@media (max-width: 959px) {
-  .tem-dia .hero .hero-visual { display: none; }
-  .tem-dia .hero { padding-bottom: var(--s-6); }
-  .tem-dia .hero-actions { margin-bottom: 0; }
-}
-
 /* Passar do site para o Study ou o Freelancer é mudar de página: a transição faz com que pareça mudar de ecrã, com o menu parado. */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
@@ -3932,3 +3664,172 @@ picture { display: inline-block; line-height: 0; }
   .steps--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1100px) and (max-width: 1399px) { .channels { grid-template-columns: repeat(3, 1fr); } }
+
+/* =====================================================================
+   28. PRONEX 5.0 (22-12-2026) · peças 3D e um só visual
+   As imagens são as de comum/pecas/ (as mesmas do Study e do Freelancer), sempre inteiras.
+   A profundidade faz-se com três tons de azul e uma linha de luz no topo de cada cartão.
+   ===================================================================== */
+:root { --luz: inset 0 1px 0 rgba(170, 185, 255, .09); --sombra: 0 14px 34px -18px rgba(2, 4, 18, .8); }
+:root[data-theme="light"] { --luz: inset 0 0 0 1px rgba(30, 45, 110, .07); --sombra: 0 14px 30px -20px rgba(30, 45, 110, .30); }
+.px3d { display: block; flex: none; max-width: none; height: auto; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(2, 4, 20, .45)); }
+:root[data-theme="light"] .px3d { filter: drop-shadow(0 10px 14px rgba(40, 55, 130, .24)); }
+
+/* Letras: títulos numa só cor e etiquetas na letra do texto (a letra de máquina fica para números de pedido) */
+.grad-text { background: none; -webkit-text-fill-color: currentColor; color: inherit; }
+.eyebrow { font: 600 var(--fs-sm)/1.3 var(--font-body); text-transform: none; letter-spacing: 0; color: var(--electric); }
+.eyebrow::before { content: none; }
+.price-meta, .chips li, .tag, .needs-label, .breadcrumb, .status-pill, .footer-bottom, .footer-grid h2, .sector .needs-label, .sec-facts dt, .compare caption, .scroll-hint,
+.stat span, .case-meta, .step-meta, .work-stat span, .cta-note, .link-btn, .extras span, .jump a, .filter { font-family: var(--font-body); letter-spacing: 0; text-transform: none; }
+
+/* Cartões: sem contorno, com linha de luz */
+.card, .price-card, .channel, .faq details, .work-card, .entry-band { border-color: transparent; box-shadow: var(--luz), var(--sombra); }
+.card, .price-card, .channel { border-radius: var(--radius-lg); }
+a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; background-color: var(--navy-3); }
+.icon { border: 0; border-radius: 14px; background: color-mix(in srgb, var(--royal) 24%, transparent); color: var(--electric); }
+.chips li, .jump a, .filter { border-color: transparent; background: var(--navy-3); }
+.section--line { border-top: 0; }
+.section { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+.section-head { margin-bottom: var(--s-6); }
+.section-head h2 { max-width: 22ch; }
+.section-head--center h2 { margin-inline: auto; }
+.btn-ghost { border-color: transparent; background: var(--navy-3); box-shadow: var(--luz); }
+.btn-ghost:hover { border-color: transparent; background: color-mix(in srgb, var(--navy-3) 80%, var(--electric)); color: var(--white); }
+.btn { border-radius: 14px; }
+
+/* Menu: o mesmo separador aberto que nas outras partes */
+.ni { fill: currentColor; stroke: none; }
+.nav-links .ni { width: 24px; height: 24px; }
+@media (min-width: 960px) {
+  .nav-links > li > a[aria-current] { box-shadow: var(--luz); background: var(--navy-2); }
+  .nav-sub { border-left: 0; margin-left: 34px; padding-left: 0; }
+  .nav-sub a[aria-current] { background: color-mix(in srgb, var(--electric) 14%, transparent); }
+  .nav-actions { border-color: transparent; background: var(--navy-2); box-shadow: var(--luz); }
+}
+@media (max-width: 959px) {
+  .tabbar { background: color-mix(in srgb, var(--menu-bg) 88%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-top: 0; box-shadow: 0 -1px 0 rgba(150, 165, 255, .12); }
+  .tabbar .ni { width: 26px; height: 26px; }
+  .tabbar a > * { position: relative; }
+  .tabbar .pxb { position: absolute; }
+  .tabbar a[aria-current]::before { top: 5px; width: 46px; height: 32px; margin-left: -23px; border-radius: 12px; background: color-mix(in srgb, var(--electric) 16%, transparent); }
+  .pxn { border-bottom: 0; }
+}
+
+/* Topo de cada página: uma peça à direita, sem linha nem contorno */
+.hero, .page-hero { border: 0; background: radial-gradient(70% 120% at 100% 0%, rgba(124, 92, 255, .55), transparent 62%), linear-gradient(120deg, #14206B 0%, #20189A 48%, #3B1C93 100%); color: #F2F4FF; }
+:root[data-theme="light"] .hero, :root[data-theme="light"] .page-hero { background: radial-gradient(70% 120% at 100% 0%, rgba(124, 92, 255, .28), transparent 62%), linear-gradient(120deg, #E2E8FF 0%, #E6E1FF 55%, #EFE4FF 100%); color: var(--white); }
+.hero::after, .page-hero::after { content: none; }
+.hero .lead, .page-hero .lead { color: #D3D9FF; }
+:root[data-theme="light"] .hero .lead, :root[data-theme="light"] .page-hero .lead { color: #3A406B; }
+.hero .btn-ghost, .page-hero .btn-ghost { background: rgba(255, 255, 255, .14); color: #fff; }
+.hero .btn-ghost:hover, .page-hero .btn-ghost:hover { background: rgba(255, 255, 255, .22); color: #fff; }
+:root[data-theme="light"] .hero .btn-ghost, :root[data-theme="light"] .page-hero .btn-ghost { background: #fff; color: var(--white); }
+.page-hero .jump a { background: rgba(255, 255, 255, .12); color: #EDEFFF; }
+:root[data-theme="light"] .page-hero .jump a { background: rgba(255, 255, 255, .75); color: var(--white); }
+.page-hero .breadcrumb, .page-hero .breadcrumb a { color: #C3CBFF; }
+:root[data-theme="light"] .page-hero .breadcrumb, :root[data-theme="light"] .page-hero .breadcrumb a { color: #4A5080; }
+.hero-grid, .hero .scroll-cue { display: none; }
+.hero { min-height: 0; padding-block: clamp(1.75rem, 4vw, 3.5rem); }
+.hero h1 { max-width: 13ch; }
+.hero-visual img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(4, 6, 40, .45)); }
+.page-hero .hero-peca { position: absolute; right: clamp(1rem, 4vw, 4rem); top: 50%; width: clamp(180px, 21vw, 280px); transform: translateY(-50%); }
+.page-hero h1, .page-hero .lead, .page-hero .jump { max-width: min(100%, 640px); }
+.error-page .hero-peca { width: 200px; margin: 0 auto var(--s-4); }
+.error-page { position: relative; z-index: 1; }
+@media (min-width: 960px) {
+  .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s-5); }
+}
+@media (max-width: 959px) {
+  .hero-visual { width: min(100%, 460px); margin-inline: auto; order: -1; }
+  .hero .lead-more { display: none; }
+  .hero-layout { gap: var(--s-4); }
+  .page-hero .hero-peca { right: 14px; top: 12px; transform: none; width: 116px; }
+  .page-hero { padding-top: var(--s-5); }
+  .page-hero .breadcrumb { margin-bottom: 72px; }
+}
+
+/* As três partes da app, com atalhos diretos para cada disciplina, área e ecrã */
+.partes { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+.parte { display: flex; flex-direction: column; gap: var(--s-4); padding: clamp(1.25rem, 2.4vw, 2rem); border-radius: 28px; background: var(--navy-2); box-shadow: var(--luz), var(--sombra); }
+.parte h3 { font-size: var(--fs-2xl); margin: 0; }
+.parte p { margin: 0; color: var(--gray); max-width: 58ch; }
+.parte .app-actions { margin-top: auto; }
+.parte-t { display: flex; flex-direction: column; gap: var(--s-4); }
+.atalhos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.atalhos a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; height: 100%; padding: 14px 6px 12px; border-radius: 18px; background: var(--navy-3); color: var(--white); text-align: center; font: 600 13px/1.25 var(--font-body); text-decoration: none; transition: background-color .15s; }
+.atalhos a:hover { background: color-mix(in srgb, var(--navy-3) 82%, var(--electric)); color: var(--white); }
+.atalhos a:focus-visible, .dia a:focus-visible { outline: 2px solid var(--electric); outline-offset: 2px; }
+.atalhos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.atalhos--2 a { flex-direction: row; gap: 12px; padding: 12px 14px; font-size: 15px; text-align: left; }
+@media (min-width: 760px) {
+  .partes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parte--estudar { grid-column: 1 / -1; }
+  .atalhos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .parte--estudar { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: var(--s-6); }
+  .parte--estudar .atalhos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 599px) {
+  .atalhos, .atalhos--4, .atalhos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .atalhos a { flex-direction: row; justify-content: flex-start; gap: 8px; padding: 9px 10px; font-size: 14px; text-align: left; }
+  .atalhos .px3d { width: 40px; }
+}
+
+/* Formatos e serviços: a peça de cada formato */
+.fmini .px3d { width: 88px; margin: -6px 0 var(--s-3) -6px; }
+.fmini--featured, .price-card--featured { border-color: transparent; background: linear-gradient(170deg, rgba(111, 79, 242, .34), rgba(30, 58, 255, .10) 70%), var(--navy-2); }
+.fmini--featured .price b { background: none; -webkit-text-fill-color: currentColor; color: var(--white); }
+.price-card .px3d { width: 112px; margin: 0 0 var(--s-3) -8px; }
+.entry-band > .px3d { width: 88px; }
+@media (max-width: 639px) { .fmini { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 16px; } .fmini .px3d { grid-row: 1 / span 5; width: 84px; margin: 0; align-self: start; } .fmini > :not(.px3d) { grid-column: 2; } }
+
+.sec-feats li { display: flex; align-items: center; gap: 18px; border: 0; padding-left: 0; }
+.sec-feats li::before { content: none; }
+.sec-feats .px3d { width: 72px; }
+@media (max-width: 599px) { .sec-feats li { align-items: flex-start; gap: 12px; } .sec-feats .px3d { width: 56px; } }
+
+/* ---- O teu dia: o painel de entrada de quem usa a app ---- */
+.dia { padding-top: calc(var(--header-h) + var(--pxt-h) + var(--s-5)); padding-bottom: var(--s-6); }
+.dia[hidden] { display: none; }
+.dia h2 { font-size: var(--fs-3xl); margin-bottom: var(--s-4); }
+.dia a { text-decoration: none; color: var(--white); }
+.dia-grid { display: grid; gap: var(--s-3); grid-template-columns: minmax(0, 1fr); }
+.dia-c { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 24px; background: var(--navy-2); box-shadow: var(--luz), var(--sombra); }
+.dia-c:hover { background: var(--navy-3); }
+.dia-t { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.dia-t b { font: 800 1.2rem/1.2 var(--font-display); letter-spacing: -.01em; }
+.dia-t > span { color: var(--gray); font-size: 15px; line-height: 1.4; }
+.dia .dia-c--estudar { color: #fff; background: radial-gradient(80% 130% at 100% 0%, rgba(124, 92, 255, .75), transparent 62%), linear-gradient(120deg, #1B37C9, #3A22B8 60%, #4C1FA8); }
+.dia-c--estudar { padding: 24px; }
+.dia-c--estudar .dia-t b { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
+.dia-c--estudar .dia-t > span { color: #DDE2FF; }
+.dia-c--estudar .dia-p { display: flex; justify-content: space-between; margin-top: 18px; font-weight: 600; }
+.dia-b { height: 8px; border-radius: 8px; background: linear-gradient(#fff, #fff) no-repeat left / calc(var(--p) * 100%) 100%, rgba(255, 255, 255, .24); }
+.dia-c--estudar .dia-t > .dia-go { align-self: flex-start; margin-top: 18px; padding: 13px 20px; border-radius: 14px; background: #fff; color: #1A2168; font-weight: 700; font-size: 16px; }
+.dia-n { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-3); }
+.dia-n a { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; background: var(--navy-2); box-shadow: var(--luz), var(--sombra); }
+.dia-n a:hover, .dia-d a:hover { background: var(--navy-3); }
+.dia-n b { display: block; font: 800 1.25rem/1.1 var(--font-display); }
+.dia-n small { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.25; color: var(--gray); }
+.dia-d { display: flex; gap: 10px; margin: var(--s-3) calc(var(--gutter, 20px) * -1) 0; padding: 4px var(--gutter, 20px) 14px; overflow-x: auto; scrollbar-width: none; }
+.dia-d::-webkit-scrollbar { display: none; }
+.dia-d a { flex: 0 0 104px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px 12px; border-radius: 20px; background: var(--navy-2); box-shadow: var(--luz); text-align: center; font: 600 13px/1.25 var(--font-body); }
+.tem-dia .hero { margin-top: var(--s-3); }
+@media (min-width: 760px) { .dia-n { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 960px) {
+  .dia { padding-top: var(--s-5); }
+  .dia .container { max-width: none; padding-inline: var(--s-5); }
+  .dia-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .dia-c--estudar { grid-row: span 2; }
+  .dia-d { margin-inline: 0; padding-inline: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); overflow: visible; }
+  .dia-d a { min-width: 0; }
+}
+@media (min-width: 960px) and (max-width: 1240px) { .dia-d { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .dia-c--estudar { align-items: flex-start; position: relative; } .dia-c--estudar .px3d { position: absolute; right: 8px; top: 12px; width: 108px; } .dia-c--estudar .dia-t b { max-width: 10ch; min-height: 2.4em; } }
+@media (max-width: 599px) { .hero-visual { width: 236px; margin-bottom: -6px; } .hero { padding-block: var(--s-4) var(--s-5); } }
+/* quem já usa a app não precisa da apresentação dela: fica o painel do dia e, a seguir, os Trabalhos, a Comunidade e o estúdio */
+.tem-dia main > .hero, .tem-dia .parte--estudar { display: none; }
+.tem-dia #apps { padding-top: var(--s-5); }
+.fmini .tag, .lang-switch, .estado-resultado, .rec-price { font-family: var(--font-body); letter-spacing: 0; }
+@media print { .px3d { filter: none; } }

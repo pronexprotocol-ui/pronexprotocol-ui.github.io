@@ -9,7 +9,7 @@
    02. Cabeçalho, menu móvel, tema claro/escuro, pausa das animações, progresso, voltar ao topo
    03. Revelação ao fazer scroll
    04. Contadores animados
-   05. Hero: spotlight, inclinação do terminal, scramble, código a escrever
+   05. Hero (sem código desde a v5.0)
    06. Brilho dos cartões
    07. Filtros do portfólio
    08. Envio para o FormSubmit (comum aos formulários)
@@ -494,274 +494,7 @@
   }
 
   /* ---------- 05. HERO ---------- */
-  const hero = $('.hero');          // secção de abertura da página inicial
-  const terminal = $('.terminal');  // janela de "terminal" com o código e a mini-maqueta do site
-  // As animações contínuas do hero só correm quando ele está no ecrã, o separador está ativo
-  // e as animações não estão em pausa. Um ciclo que fica à espera é retomado quando isso volta a ser verdade.
-  let heroOnScreen = true;      // começa em true: o hero está no topo da página
-  const heroWaiting = [];       // ciclos de animação parados à espera de poderem continuar
-  // heroActive(): true se as animações do hero podem correr agora
-  // (document.hidden é true quando o separador está escondido ou a janela minimizada)
-  const heroActive = () => heroOnScreen && !document.hidden && !noMotion();
-  // wakeHero(): se já se pode animar, esvazia a lista de espera e retoma cada ciclo.
-  // splice(0) tira todos os elementos da lista de uma vez, para nenhum ser retomado duas vezes.
-  const wakeHero = () => { if (heroActive()) heroWaiting.splice(0).forEach((fn) => fn()); };
-  if (hero && 'IntersectionObserver' in window) {
-    // Vigia se o hero está visível; quando volta ao ecrã, acorda os ciclos parados
-    new IntersectionObserver((entries) => { heroOnScreen = entries[0].isIntersecting; wakeHero(); }).observe(hero);
-  }
-  // Ao voltar a este separador do navegador, as animações retomam
-  document.addEventListener('visibilitychange', wakeHero);
-  // No telemóvel o terminal fica parado (já completo): poupa bateria e processador
-  // (960px é o mesmo ponto de quebra usado acima para fechar o menu móvel em ecrãs largos)
-  const bigScreen = window.matchMedia('(min-width: 960px)').matches;
-
-  // Spotlight que segue o rato + ligeira inclinação 3D do terminal
-  // Só com rato/trackpad: num ecrã tátil não há ponteiro a "pairar" sobre a página.
-  if (hero && finePointer) {
-    let raf = null;   // pedido de desenho pendente (limita a uma atualização por imagem)
-    // level(): endireita o terminal (inclinação zero) quando o rato sai ou as animações param
-    const level = () => {
-      if (terminal) { terminal.style.setProperty('--ry', '0deg'); terminal.style.setProperty('--rx', '0deg'); }
-    };
-    // pointermove: o ponteiro mexeu-se dentro do hero
-    hero.addEventListener('pointermove', (e) => {
-      // Já há uma atualização marcada, ou as animações estão desligadas: não faz nada
-      if (raf || noMotion()) return;
-      raf = requestAnimationFrame(() => {
-        // Posição do rato relativa ao canto superior esquerdo do hero
-        const r = hero.getBoundingClientRect();
-        const x = e.clientX - r.left;
-        const y = e.clientY - r.top;
-        // Variáveis CSS --mx e --my: o CSS usa-as para centrar o brilho (spotlight) no rato
-        hero.style.setProperty('--mx', x + 'px');
-        hero.style.setProperty('--my', y + 'px');
-        if (terminal) {
-          // nx e ny vão de -0.5 a 0.5 (o centro do hero é 0)
-          const nx = x / r.width - 0.5;
-          const ny = y / r.height - 0.5;
-          // Inclinação máxima de 4 graus na horizontal (--ry) e 3 graus na vertical (--rx).
-          // ny leva sinal negativo para o terminal "olhar" para o rato e não para o lado contrário.
-          terminal.style.setProperty('--ry', (nx * 8).toFixed(2) + 'deg');
-          terminal.style.setProperty('--rx', (-ny * 6).toFixed(2) + 'deg');
-        }
-        raf = null;
-      });
-    });
-    // O rato saiu do hero: o terminal volta a ficar direito
-    hero.addEventListener('pointerleave', level);
-    // Se alguém pausar as animações, o terminal também se endireita
-    motionWatchers.push(() => { if (noMotion()) level(); });
-  }
-
-  // Scramble: as letras baralham-se até formar a frase seguinte.
-  // Dá 2 voltas às frases e fica parado na primeira (ninguém precisa de um título sempre a mexer).
-  // scr: o <span> do título com data-scramble (lista de frases separadas por "|")
-  const scr = $('[data-scramble]');
-  if (scr) {
-    // phrases: as frases possíveis; a primeira é a que já está escrita no HTML
-    const phrases = scr.dataset.scramble.split('|');
-    const chars = 'abcdefghijlnoprstuvxz';        // sem letras largas (m, w): cada letra baralhada cabe no mesmo espaço
-    const title = scr.closest('h1');   // o título inteiro (recebe o aria-label com a frase fixa)
-    const ROUNDS = 2;                  // número de voltas completas às frases antes de parar
-    let index = 0;                     // frase mostrada neste momento
-    let run = 0;              // muda sempre que o ciclo arranca ou pára: um ciclo antigo percebe que já não é o dele
-    let running = false;      // true enquanto o ciclo de frases está a decorrer
-
-    // scrambleTo(next, mine): transforma o texto atual na frase next, letra a letra.
-    // mine é o número do ciclo que pediu a animação. Devolve uma Promise que se resolve
-    // quando a frase nova está completa (ou quando o ciclo foi cancelado).
-    const scrambleTo = (next, mine) => new Promise((resolve) => {
-      const from = scr.textContent;
-      // Percorre até ao comprimento da frase mais longa (a nova pode ser maior ou menor)
-      const len = Math.max(from.length, next.length);
-      // queue: para cada posição, a letra de partida, a de chegada e as imagens (frames)
-      // em que começa e acaba de baralhar
-      const queue = [];
-      for (let i = 0; i < len; i++) {
-        const same = from[i] === next[i];                 // letras iguais não baralham
-        // Início aleatório entre 0 e 13 frames: as letras não mudam todas ao mesmo tempo
-        const start = same ? 0 : Math.floor(Math.random() * 14);
-        // Cada letra baralha entre 8 e 21 frames; || '' cobre as posições que só existem numa das frases
-        queue.push({ from: from[i] || '', to: next[i] || '', start, end: same ? 0 : start + 8 + Math.floor(Math.random() * 14) });
-      }
-      let frame = 0;   // contador de imagens desenhadas desde o início desta troca
-      // update(): desenha um frame; repete-se com requestAnimationFrame até todas as letras chegarem
-      const update = () => {
-        if (mine !== run) { resolve(); return; }          // entretanto as animações foram paradas
-        let out = '';    // HTML do frame atual
-        let done = 0;    // quantas letras já chegaram ao destino
-        queue.forEach((q) => {
-          // Já acabou de baralhar: mostra a letra final (escapada, porque vai para innerHTML)
-          if (frame >= q.end) { done++; out += esc(q.to); }
-          else if (frame >= q.start) {
-            // A baralhar: letra aleatória dentro de um <span class="scr"> (o CSS dá-lhe outra cor)
-            const c = chars[Math.floor(Math.random() * chars.length)];
-            out += '<span class="scr">' + c + '</span>';
-          // Ainda não começou: mantém a letra antiga
-          } else { out += esc(q.from); }
-        });
-        scr.innerHTML = out;
-        // Todas no sítio: põe o texto limpo (sem os <span>) e termina a Promise
-        if (done === queue.length) { scr.textContent = next; resolve(); }
-        else { frame++; requestAnimationFrame(update); }
-      };
-      update();
-    });
-
-    // stop(): pára o ciclo (o run++ invalida o ciclo em curso) e repõe a primeira frase
-    const stop = () => { run++; running = false; index = 0; scr.textContent = phrases[0]; };
-    // start(): arranca o ciclo de frases, se ainda não estiver a correr, se houver movimento
-    // e se existirem pelo menos duas frases para alternar
-    const start = () => {
-      if (running || noMotion() || phrases.length < 2) return;
-      running = true;
-      const mine = ++run;   // número deste ciclo; se run mudar, este ciclo sabe que deve parar
-      let rounds = 0;       // voltas completas já dadas
-      // Quem usa leitor de ecrã ouve sempre a frase fixa, não as letras a baralhar
-      // (a expressão regular \s+ junta espaços e quebras de linha seguidos num só espaço)
-      if (title && !title.hasAttribute('aria-label')) title.setAttribute('aria-label', title.textContent.replace(/\s+/g, ' ').trim());
-      // loop(): passa à frase seguinte e, no fim da animação, marca a próxima troca
-      const loop = () => {
-        if (mine !== run) return;                                     // ciclo cancelado entretanto
-        if (!heroActive()) { heroWaiting.push(loop); return; }       // fora do ecrã: espera sem gastar nada
-        // Avança uma frase; o resto da divisão (%) faz voltar à primeira depois da última
-        index = (index + 1) % phrases.length;
-        scrambleTo(phrases[index], mine).then(() => {
-          if (mine !== run) return;
-          // Voltou à primeira frase: conta uma volta; ao fim de ROUNDS voltas pára de vez
-          if (index === 0 && ++rounds >= ROUNDS) { running = false; return; }
-          // Cada frase fica 2,8 segundos à vista antes da troca seguinte
-          setTimeout(loop, 2800);
-        });
-      };
-      // Primeira troca 2,6 segundos depois de abrir, para dar tempo de ler o título
-      setTimeout(loop, 2600);
-    };
-    // Pausar animações pára o efeito; retomá-las arranca-o de novo
-    motionWatchers.push(() => { if (noMotion()) stop(); else start(); });
-    start();
-  }
-
-  // Terminal: apaga o código estático e escreve-o caráter a caráter,
-  // acendendo os blocos do mini-site à medida que o HTML correspondente aparece.
-  // Escreve 2 vezes e pára; no fim, a mini-maqueta dá lugar a um site real do portfólio.
-  const codeEl = $('.term-code code');   // o código (com realce de sintaxe) dentro do terminal
-  const mini = $('.mini');               // a mini-maqueta de site que se vai "construindo"
-  // Só em ecrãs largos (bigScreen); no telemóvel trata-se no else if mais abaixo
-  if (codeEl && mini && bigScreen) {
-    // Guarda o código completo original, para o repor no fim
-    const fullCode = codeEl.innerHTML;
-    // Converte o HTML com realce em segmentos {classe, texto}
-    // nodeType 3 é um nó de texto simples (sem cor); os outros são <span> com classe de realce.
-    const segments = [];
-    codeEl.childNodes.forEach((node) => {
-      if (node.nodeType === 3) segments.push({ cls: '', text: node.textContent });
-      else segments.push({ cls: node.className, text: node.textContent });
-    });
-    // blocks: os filhos diretos da mini-maqueta (:scope > * significa "só o primeiro nível")
-    const blocks = $$(':scope > *', mini);
-    // Em que caráter acende cada bloco (nav, hero, cartões, "publicado")
-    // total: número de caracteres de todo o código
-    const total = segments.reduce((n, s) => n + s.text.length, 0);
-    // Cada bloco acende a 22%, 62%, 95% e 100% do código escrito
-    const triggers = [0.22, 0.62, 0.95, 1].map((f) => Math.floor(total * f));
-    const ROUNDS = 2;          // quantas vezes o código é escrito antes de parar
-    let run = 0;               // número do ciclo atual (o mesmo truque do scramble para cancelar ciclos antigos)
-    let running = false;
-
-    // render(count): mostra só os primeiros count caracteres do código, mantendo as cores,
-    // acrescenta o cursor a piscar e acende os blocos da maqueta que já foram "escritos"
-    const render = (count) => {
-      let html = '';
-      let left = count;          // caracteres que ainda faltam mostrar
-      for (const s of segments) {
-        if (left <= 0) break;
-        // Corta o segmento se só couber uma parte dele
-        const part = s.text.slice(0, left);
-        left -= part.length;
-        // Texto escapado com esc() porque vai para innerHTML
-        html += s.cls ? '<span class="' + s.cls + '">' + esc(part) + '</span>' : esc(part);
-      }
-      // Cursor de texto no fim do que já foi escrito
-      codeEl.innerHTML = html + '<span class="caret"></span>';
-      // A classe on acende o bloco i quando a contagem passa o respetivo ponto de disparo
-      blocks.forEach((b, i) => b.classList.toggle('on', count >= triggers[i]));
-    };
-
-    // Estado final: código completo (sem cursor a piscar) e, em vez da mini-maqueta, um site real
-    // real: link com a imagem de um projeto real do portfólio (começa com hidden no HTML)
-    const real = $('.term-real');
-    // finish(): pára a escrita (run++ cancela o ciclo), repõe o código completo,
-    // acende todos os blocos e troca a maqueta pelo site real
-    const finish = () => {
-      run++; running = false;
-      codeEl.innerHTML = fullCode;
-      blocks.forEach((b) => b.classList.add('on'));
-      const img = real && $('img', real);
-      // Sem imagem, sem terminal ou já trocado antes: não há mais nada a fazer
-      if (!img || !terminal || terminal.classList.contains('is-done')) return;
-      // show(): mostra o site real; is-done no terminal faz o CSS esconder a mini-maqueta
-      const show = () => {
-        real.hidden = false;
-        terminal.classList.add('is-done');
-        // Aparece com um fade de meio segundo (Web Animations API), exceto com movimento desligado
-        if (!noMotion() && real.animate) real.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
-      };
-      img.loading = 'eager';                                   // só agora se descarrega a imagem
-      // decode() espera que a imagem esteja descarregada e pronta a desenhar: evita mostrar um retângulo vazio
-      if (img.decode) img.decode().then(show, () => {});       // se a imagem falhar, fica a mini-maqueta
-      else show();
-    };
-
-    // start(): começa a escrever o código (se ainda não estiver a correr e houver movimento)
-    const start = () => {
-      if (running || noMotion()) return;
-      running = true;
-      const mine = ++run;
-      let rounds = 0;
-      // write(): uma escrita completa do código, desde o terminal vazio
-      const write = () => {
-        if (mine !== run) return;
-        let count = 0;
-        render(0);
-        // step(): escreve mais 2 caracteres e marca o passo seguinte
-        const step = () => {
-          if (mine !== run) return;
-          if (!heroActive()) { heroWaiting.push(step); return; }     // fora do ecrã: espera sem gastar nada
-          count += 2;
-          render(count);
-          // Intervalo aleatório entre 22 e 52 ms: o ritmo irregular parece alguém a escrever
-          if (count < total) setTimeout(step, 22 + Math.random() * 30);
-          else if (++rounds < ROUNDS) setTimeout(write, 5200);        // recomeça depois de uma pausa
-          // Última volta: deixa o código à vista 2,4 s e depois passa ao estado final
-          else setTimeout(() => { if (mine === run) finish(); }, 2400);
-        };
-        // Meio segundo de terminal vazio antes de começar a escrever
-        setTimeout(step, 500);
-      };
-      write();
-    };
-    // Pausar as animações (ou o sistema pedir menos movimento) leva logo ao estado final
-    motionWatchers.push(() => { if (noMotion() && running) finish(); });
-    // Ao abrir: com movimento desligado vai direto ao fim; senão começa a escrever
-    if (noMotion()) finish(); else start();
-  } else if (terminal && !bigScreen) {
-    // Telemóvel e tablet: não há animação do código, por isso mostramos logo o site real
-    // do portfólio (LifeCatch) em vez da mini-maqueta genérica. Se a imagem falhar, fica a maqueta.
-    const realMobile = $('.term-real');
-    const imgMobile = realMobile && $('img', realMobile);
-    if (imgMobile) {
-      // showReal(): mostra o site real e marca o terminal como concluído (o CSS esconde a maqueta)
-      const showReal = () => { realMobile.hidden = false; terminal.classList.add('is-done'); };
-      // A imagem já está carregada e tem tamanho real (naturalWidth > 0 quer dizer que não falhou)?
-      if (imgMobile.complete && imgMobile.naturalWidth) showReal();
-      // Senão, espera pelo evento load (uma só vez) e pede o download já, em vez de esperar pelo lazy loading
-      else { imgMobile.addEventListener('load', showReal, { once: true }); imgMobile.loading = 'eager'; }
-    }
-  }
-
-  // (A faixa de serviços deixou de se mexer no polimento de novembro de 2026: já não precisa de código para a parar.)
+  // (v5.0) O topo é uma imagem parada (comum/pecas/juntos.webp): o terminal que escrevia código e o título que trocava de frase saíram.
 
   /* ---------- 06. BRILHO DOS CARTÕES ---------- */
   // Um brilho suave segue o rato por cima de cada cartão (.card).
@@ -2462,33 +2195,43 @@
     }
     const sec = $('#teu-dia');
     if (!sec) return;                                        // só a página inicial tem «O teu dia»
+    // el(etiqueta, classe, texto ou filhos): textContent e createElement, nunca innerHTML, porque o nome é escrito por pessoas
+    const el = (tag, cls, c) => { const e = document.createElement(tag); if (cls) e.className = cls; if (typeof c === 'string') e.textContent = c; else if (c) e.append(...c.filter(Boolean)); return e; };
+    const peca = (nome, px, g) => { const i = el('img', 'px3d'); i.src = 'comum/pecas/' + nome + (g ? '-g' : '') + '.webp'; i.width = i.height = px; i.alt = ''; i.decoding = 'async'; return i; };
+    const liga = (href, cls, c) => { const a = el('a', cls, c); a.href = href; return a; };
     const cartoes = [];
-    if (st) {
-      // o dia guardado pode ser de ontem ou mais antigo: aí, hoje ainda não se fez nada
-      const dia = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      const agora = new Date(), ontem = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() - 1);
-      const meta = n(st.meta) || 15, feitos = st.dia === dia(agora) ? n(st.hoje) : 0, falta = Math.max(0, meta - feitos), notas = [];
-      if (n(st.seq) && (st.dia === dia(agora) || st.dia === dia(ontem))) notas.push(conta(n(st.seq), 'dia seguido', 'dias seguidos'));
-      if (n(st.rever)) notas.push(conta(n(st.rever), 'tema para rever', 'temas para rever'));
-      if (st.dia === dia(agora) && st.teste != null && st.teste <= 7) notas.push(st.teste === 0 ? 'teste hoje' : st.teste === 1 ? 'teste amanhã' : 'teste daqui a ' + st.teste + ' dias');
-      cartoes.push(['estudar', !falta ? 'Objetivo de hoje cumprido' : feitos ? (falta === 1 ? 'Falta 1 exercício' : 'Faltam ' + falta + ' exercícios') : 'Hoje são ' + conta(meta, 'exercício', 'exercícios'), notas.join(', ') || 'Escolhe a disciplina e começa pelo primeiro', 'pronex_study/', Math.min(1, feitos / meta)]);
-    }
-    if (fr) {
-      const espera = n(fr.aTratar), curso = n(fr.trabalhos), convites = n(pontos.trabalhos), msgs = n(pontos.conversas), avisos = n(fr.avisos);
-      cartoes.push(['trabalhos', espera ? conta(espera, 'trabalho à tua espera', 'trabalhos à tua espera') : curso ? conta(curso, 'trabalho a decorrer', 'trabalhos a decorrer') : 'Sem trabalhos a decorrer', convites ? conta(convites, 'convite por responder', 'convites por responder') : 'Vê os pedidos abertos', 'pronex_link/#trabalhos']);
-      if (msgs || avisos) cartoes.push(['comunidade', msgs ? conta(msgs, 'mensagem por ler', 'mensagens por ler') : conta(avisos, 'aviso por ler', 'avisos por ler'), msgs && avisos ? conta(avisos, 'aviso por ler', 'avisos por ler') : 'Abre para veres', msgs ? 'pronex_link/#conversas' : 'pronex_link/#inicio']);
-    }
-    const nome = String((st && st.nome) || (fr && fr.nome) || '').trim().split(' ')[0];
-    if (nome) $('#dia-titulo').textContent = 'O teu dia, ' + nome;
-    // textContent e createElement (nunca innerHTML): o nome é escrito por pessoas
-    $('.dia-grid', sec).append(...cartoes.map(([id, titulo, nota, href, parte]) => {
-      const a = document.createElement('a'), t = document.createElement('b'), p = document.createElement('span');
-      a.className = 'dia-c'; a.href = href; t.textContent = titulo; p.textContent = nota;
-      const ic = $('.tabbar [data-pxt="' + id + '"] .ni'); if (ic) a.append(ic.cloneNode(true));
-      a.append(t, p);
-      if (parte != null) { const b = document.createElement('i'); b.className = 'dia-b'; b.style.setProperty('--p', parte); a.append(b); }
-      return a;
-    }));
+    // 1. Estudar: quanto falta para o objetivo de hoje
+    // o dia guardado pode ser de ontem ou mais antigo: aí, hoje ainda não se fez nada
+    const dia = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const agora = new Date(), ontem = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() - 1);
+    const s0 = st || {}, meta = n(s0.meta) || 15, feitos = s0.dia === dia(agora) ? n(s0.hoje) : 0, falta = Math.max(0, meta - feitos), notas = [];
+    const seguidos = s0.dia === dia(agora) || s0.dia === dia(ontem) ? n(s0.seq) : 0;
+    if (s0.dia === dia(agora) && s0.teste != null && s0.teste <= 7) notas.push(s0.teste === 0 ? 'O teste é hoje' : s0.teste === 1 ? 'O teste é amanhã' : 'Teste daqui a ' + s0.teste + ' dias');
+    if (n(s0.rever)) notas.push(conta(n(s0.rever), 'tema para rever', 'temas para rever'));
+    const barra = el('i', 'dia-b'); barra.style.setProperty('--p', Math.min(1, feitos / meta));
+    cartoes.push(liga('pronex_study/', 'dia-c dia-c--estudar', [
+      el('span', 'dia-t', [el('b', '', !falta ? 'Objetivo de hoje cumprido' : feitos ? (falta === 1 ? 'Falta 1 exercício hoje' : 'Faltam ' + falta + ' exercícios hoje') : 'Hoje são ' + conta(meta, 'exercício', 'exercícios')),
+        el('span', '', notas.join(', ') || (feitos ? 'Continua onde ficaste' : 'Escolhe a disciplina e começa pelo primeiro')),
+        el('span', 'dia-p', [el('span', '', 'Hoje'), el('span', '', feitos + ' de ' + meta)]), barra, el('span', 'dia-go', falta ? (feitos ? 'Continuar a estudar' : 'Começar a estudar') : 'Praticar mais')]),
+      peca('estudar', 170, true)]));
+    // 2. Trabalhos  3. Comunidade
+    const f0 = fr || {}, espera = n(f0.aTratar), curso = n(f0.trabalhos), convites = n(pontos.trabalhos), msgs = n(pontos.conversas), avisos = n(f0.avisos);
+    const linha = (href, p, titulo, nota) => liga(href, 'dia-c', [peca(p, 72), el('span', 'dia-t', [el('b', '', titulo), el('span', '', nota)])]);
+    cartoes.push(linha('pronex_link/#trabalhos', 'trabalhos', espera ? conta(espera, 'trabalho à tua espera', 'trabalhos à tua espera') : curso ? conta(curso, 'trabalho a decorrer', 'trabalhos a decorrer') : 'Trabalhos', convites ? conta(convites, 'convite por responder', 'convites por responder') : espera || curso ? 'Vê o passo seguinte' : 'Vê os pedidos abertos ou publica o teu'));
+    cartoes.push(linha(msgs ? 'pronex_link/#conversas' : 'pronex_link/#inicio', 'comunidade', msgs ? conta(msgs, 'conversa por ler', 'conversas por ler') : 'Comunidade', avisos ? conta(avisos, 'aviso por ler', 'avisos por ler') : msgs ? 'Abre para responderes' : 'Publicações, turma e dúvidas'));
+    // 4. os números do perfil (os mesmos do cabeçalho do Perfil, nas duas partes)
+    const p1 = s0.perfil || {}, p2 = f0.perfil || {};
+    const nums = el('div', 'dia-n', [['ofensiva', String(seguidos), seguidos === 1 ? 'dia seguido' : 'dias seguidos', 'pronex_study/#perfil'], ['xp', n(p1.xp).toLocaleString('pt-PT'), 'XP no total', 'pronex_study/#ranking'],
+      ['trabalhos', String(n(p2.concluidos)), n(p2.concluidos) === 1 ? 'trabalho feito' : 'trabalhos feitos', 'pronex_link/#perfil'], ['trofeu', Number(p2.media) ? Number(p2.media).toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '–', 'avaliação média', 'pronex_link/#perfil']]
+      .map(([p, v, t, h]) => liga(h, '', [peca(p, 40), el('span', '', [el('b', '', v), el('small', '', t)])])));
+    // 5. abrir já uma disciplina (a lista vem de comum/pronex.js)
+    const D = window.PXD || {}, fila = el('div', 'dia-d', Object.keys(D).map((id) => liga('pronex_study/#disciplina/' + id, '', [peca(D[id][0], 56), el('span', '', D[id][1])])));
+    fila.setAttribute('role', 'group'); fila.setAttribute('aria-label', 'Disciplinas');
+    const nome = String(s0.nome || f0.nome || '').trim().split(' ')[0], h = agora.getHours();
+    $('#dia-titulo').textContent = (h >= 5 && h < 13 ? 'Bom dia' : h >= 13 && h < 20 ? 'Boa tarde' : 'Boa noite') + (nome ? ', ' + nome : '');
+    $('.dia-grid', sec).append(...cartoes); $('.container', sec).append(nums, fila);
+    // com o painel, a apresentação da app fica escondida: o título da página passa a ser a saudação
+    const tt = $('#dia-titulo'); tt.setAttribute('role', 'heading'); tt.setAttribute('aria-level', '1');
     sec.hidden = false; root.classList.add('tem-dia');
   }
 

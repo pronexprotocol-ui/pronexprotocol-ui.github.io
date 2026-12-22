@@ -10,7 +10,9 @@
 (function () {
   'use strict';
   var secao = document.documentElement.getAttribute('data-secao') || 'study';
-  var STUDY = '../pronex_study/', LINK = '../pronex_link/';
+  // de onde se chega à raiz: «../» no Study, no Freelancer e nas páginas em inglês; nada nas páginas do site; «/» na página 404
+  var BASE = ((document.currentScript || {}).getAttribute ? document.currentScript.getAttribute('src') || '' : '../comum/pronex.js').replace(/comum\/pronex\.js.*$/, '');
+  var STUDY = BASE + 'pronex_study/', LINK = BASE + 'pronex_link/';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var norm = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
 
@@ -18,7 +20,7 @@
      Imagens feitas em Blender (comum/_fabrico/). Cada uma existe em dois tamanhos: nome.webp (até 160 px no ecrã) e nome-g.webp (maior). */
   window.pxPeca = function (nome, px, classe) {
     var g = px > 150;
-    return '<img class="px3d' + (classe ? ' ' + classe : '') + '" src="../comum/pecas/' + nome + (g ? '-g' : '') + '.webp" width="' + px + '" height="' + px + '" alt=""' + (g ? '' : ' loading="lazy"') + ' decoding="async">';
+    return '<img class="px3d' + (classe ? ' ' + classe : '') + '" src="' + BASE + 'comum/pecas/' + nome + (g ? '-g' : '') + '.webp" width="' + px + '" height="' + px + '" alt=""' + (g ? '' : ' loading="lazy"') + ' decoding="async">';
   };
   // disciplina do Study → peça, nome curto e a área das Dúvidas onde se pergunta sobre ela
   window.PXD = {
