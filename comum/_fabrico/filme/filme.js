@@ -37,15 +37,15 @@
     const fx = (a, b) => (larga ? (a - .5) * HX : (b - .5) * HX); // posição no ecrã: [deitado, ao alto]
     // onde está o Nex e o que faz em cada cena
     const N = [
-      { x: [.72, .50], e: [.60, .52], y: -.4, yaw: -16, g: [[3.0, 'ola'], [5.6, 'sim']], f: [[3.4, 5.2], [5.5, 7.2]] },
-      { x: [.12, .22], e: [.44, .32], y: larga ? .5 : -2.6, yaw: 16, g: [[1.0, 'aponta', 1]], f: [[.7, 4.4]] },
-      { x: [.50, .13], e: [.42, .34], y: larga ? .3 : -.9, yaw: 14, g: [[1.0, 'aponta', 1], [4.1, 'festeja']], f: [[.7, 3.6], [4.3, 5.7]] },
-      { x: [.50, .87], e: [.42, .34], y: larga ? .3 : -.9, yaw: larga ? 14 : -20, g: [[.9, 'aponta', larga ? 1 : -1]], f: [[.6, 3.4]] },
-      { x: [.50, .13], e: [.42, .34], y: larga ? .3 : -.9, yaw: 14, g: [[1.2, 'aponta', 1], [4.9, 'pensa']], f: [[.6, 3.4], [4.8, 7.6]] },
-      { x: [.50, .87], e: [.48, .36], y: larga ? .1 : -.9, yaw: larga ? 12 : -20, g: [[.7, 'pensa'], [3.8, 'sim']], f: [[.6, 4.6]] },
-      { x: [.50, .13], e: [.42, .34], y: larga ? .3 : -.9, yaw: 14, g: [[1.0, 'aponta', 1], [5.2, 'festeja']], f: [[.6, 4.2], [4.9, 7.2]] },
-      { x: [.14, .50], e: [.46, .40], y: larga ? .2 : 1.4, yaw: larga ? 14 : 0, g: [[1.0, 'ola'], [3.4, 'festeja']], f: [[.6, 4.4]] },
-      { x: [.50, .50], e: [.66, .56], y: -.4, yaw: -8, g: [[.8, 'sobe'], [4.0, 'ola']], f: [[1.2, 4.2]] }];
+      { x: [.72, .50], e: [.60, .52], y: -.4, yaw: -16, g: [[3.0, 'ola'], [5.45, 'venia']], f: [[3.4, 5.2], [5.5, 7.2]] },
+      { x: [.12, .22], e: [.50, .36], y: larga ? .5 : -2.6, yaw: 16, g: [[.6, 'apresenta', 1], [3.4, 'polegar']], f: [[.7, 4.4]] },
+      { x: [.50, .15], e: [.49, .37], y: larga ? .3 : -.9, yaw: 14, g: [[.6, 'procura'], [4.0, 'consegui']], f: [[.7, 3.6], [4.3, 5.7]] },
+      { x: [.50, .85], e: [.49, .37], y: larga ? .3 : -.9, yaw: larga ? 14 : -20, g: [[.8, 'aponta', larga ? 1 : -1]], f: [[.6, 3.4]] },
+      { x: [.50, .15], e: [.49, .37], y: larga ? .3 : -.9, yaw: 14, g: [[.8, 'aponta', 1], [3.7, 'encolhe'], [5.9, 'ideia']], f: [[.6, 3.4], [4.8, 7.6]] },
+      { x: [.50, .85], e: [.52, .38], y: larga ? .1 : -.9, yaw: larga ? 12 : -20, g: [[.7, 'duvida'], [3.5, 'escuta']], f: [[.6, 4.6]] },
+      { x: [.50, .15], e: [.49, .37], y: larga ? .3 : -.9, yaw: 14, g: [[.8, 'aponta', 1], [4.7, 'orgulho']], f: [[.6, 4.2], [4.9, 7.2]] },
+      { x: [.14, .50], e: [.52, .44], y: larga ? .2 : 1.4, yaw: larga ? 14 : 0, g: [[.7, 'convida'], [3.2, 'festeja']], f: [[.6, 4.4]] },
+      { x: [.50, .50], e: [.66, .56], y: -.4, yaw: -8, g: [[.6, 'sobe'], [3.8, 'tu'], [6.0, 'ola']], f: [[1.2, 4.2]] }];
     const p1 = N[de === C[i] || !i ? C.indexOf(de) : C.indexOf(de)], p2 = N[C.indexOf(pa)], no = N[cen], pos = p => [C[N.indexOf(p)].x * DX + fx(p.x[0], p.x[1]), p.y], a1 = pos(p1), a2 = pos(p2), kn = E.suave(cl((kk - .02) / .96));
     let ge = null; no.g.forEach(q => { if (v >= q[0] && v < q[0] + (PXNEX.DUR[q[1]] || 2)) ge = q; }); const fala = no.f.some(q => v > q[0] && v < q[1]);
     let nx = mix(a1[0], a2[0], kn), ny = mix(a1[1], a2[1], kn), nz = -1.02 + voo * .85, ne = larga ? mix(p1.e[0], p2.e[0], kn) : mix(p1.e[1], p2.e[1], kn), ny2 = mix(p1.yaw, p2.yaw, kn), voa = Math.min(1, voo * 2.4);
@@ -63,7 +63,7 @@
     L.push(q.it); S.push(q.so); Q.ceu(t, { de: [xc * 1.4] }); S.push([X0 + (nx - X0), ny + .3, -1.005, 2.6, .34, hx(cfg.cor)]); Q.tres(t, cam, L, S); Q.sinais(t + 30, null, 16, cfg.cor);
     if (larga && cen >= 2 && cen <= 6) Q.veu(0, W * .52, .62); if (!larga && cen >= 1 && cen <= 7) { const q3 = g.createLinearGradient(0, 0, 0, H * .30); q3.addColorStop(0, 'rgba(5,7,26,.80)'); q3.addColorStop(1, 'rgba(5,7,26,0)'); g.fillStyle = q3; g.fillRect(0, 0, W, H * .3); }
     // os telemóveis
-    const F = (n, k) => IMG[n + '_' + String(Math.round(cl(k) * (n === 'escolher' ? 24 : n === 'errado' ? 8 : 16))).padStart(2, '0')], T = (cena, o) => { const tt = t - C[cena].t, prox = C[cena + 1] ? C[cena + 1].t - C[cena].t : 99, en = E.fora((tt - .25) / .7), sa = E.dentro((tt - prox + .62) / .45); if (en <= 0 || sa >= 1) return; const bal = Math.sin(t * .8) * 2.4; tel(g, Object.assign({ cx: (larga ? .735 : .56) * W + (1 - en) * W * .16 - sa * W * .22, cy: (larga ? .5 : .615) * H + (1 - en) * H * .10, h: (larga ? .885 : .60) * H * (.9 + .1 * en), yaw: (larga ? -17 : -11) + bal + (1 - en) * -34 + sa * 30, roll: (1 - en) * 5, alfa: en * (1 - sa) }, o(tt))); };
+    const F = (n, k) => IMG[n + '_' + String(Math.round(cl(k) * (n === 'escolher' ? 24 : n === 'errado' ? 8 : 16))).padStart(2, '0')], T = (cena, o) => { const tt = t - C[cena].t, prox = C[cena + 1] ? C[cena + 1].t - C[cena].t : 99, en = E.fora((tt - .25) / .7), sa = E.dentro((tt - prox + .62) / .45); if (en <= 0 || sa >= 1) return; const bal = Math.sin(t * .8) * 2.4; tel(g, Object.assign({ cx: (larga ? .735 : cena === 3 || cena === 5 ? .435 : .565) * W + (1 - en) * W * .16 - sa * W * .22, cy: (larga ? .5 : .615) * H + (1 - en) * H * .10, h: (larga ? .885 : .60) * H * (.9 + .1 * en), yaw: (larga ? -17 : -11) + bal + (1 - en) * -34 + sa * 30, roll: (1 - en) * 5, alfa: en * (1 - sa) }, o(tt))); };
     const de_ = (tt, a) => { const z = tt - a; return z < 0 || z > .55 ? 0 : Math.sin(z / .55 * Math.PI); };
     T(2, tt => tt < 4.25 ? { a: F('escolher', 1 - cl((tt - 1.0) / 2.4)), dedo: [.5, .935, de_(tt, 3.75)] } : { a: IMG.escolher_00, b: IMG.hoje, k: E.suave((tt - 4.25) / .5), modo: 'lado' });
     T(3, tt => ({ a: IMG.hoje, b: F('materias', (tt - 1.25) / 2.2), k: E.suave((tt - .75) / .45), modo: 'lado', dedo: [.42, .108, de_(tt, .35)] }));
@@ -88,6 +88,8 @@
   }
   /* ---------- ANÚNCIO DE UMA MATÉRIA (14 s) ---------- */
   const DUR_A = 14.4, MOV = { mat: 0, filosofia: 1, portugues: 2, ingles: 3, desenho: 4, teologia: 1, modelacao3d: 5, python: 3, psicologia: 4, hca: 2 };
+  // cada matéria acaba com um gesto do Nex só dela
+  const ACENO = { mat: 'ideia', filosofia: 'duvida', portugues: 'venia', ingles: 'ola', desenho: 'apresenta', teologia: 'orgulho', modelacao3d: 'capa', python: 'polegar', psicologia: 'convida', hca: 'coroa' };
   function anuncio(Q, id, t, alto) {
     const M = MATERIAS[id], g = Q.g, W = Q.W, H = Q.H, larga = !alto, u = larga ? W / 1280 : W / 720, mv = MOV[id], L = [], S = [], I0 = 3.3, ID = 2.45, F0 = I0 + ID * 3, he = M.heroi[0], tam = M.tam || 1;
     const fz = t < I0 ? 0 : t < F0 ? 1 + Math.floor((t - I0) / ID) : 4, v = fz === 0 ? t : fz === 4 ? t - F0 : (t - I0) % ID, hxx = larga ? 1.75 : 0;
@@ -99,7 +101,7 @@
     if (fz === 0) entra(he, .25, I0 - .25, 1.62 * tam, hxx, 0, larga ? M.alto || .52 : (M.alto || .52) - .35); M.ideias.forEach(([p], j) => { if (t > I0 + ID * j - .1 && t < I0 + ID * (j + 1) + .2) entra(p, I0 + ID * j, ID, (larga ? 1.42 : 1.24) * (p === he ? tam : .96), hxx, 0, larga ? .46 : .08); });
     const pos = larga ? [[-2.5, 1.7, -.08, .72], [3.25, 2.9, 1.15, .66], [.12, 3.2, 1.72, .60]] : [[-1.05, 1.0, .75, .52], [1.05, 1.2, .85, .52], [0, 3.4, 1.35, .60]];
     if (fz === 4) { entra(he, F0, 99, (larga ? 1.5 : 1.12) * tam, larga ? 2.05 : 0, .3, larga ? M.alto || .52 : .0); M.outras.forEach((k, i) => { const f = pop(t, F0 + .18 + i * .14), p = pos[i]; if (larga && i === 0) return; L.push(poe(k, p[0] + (larga ? .5 : 0), p[1], p[2] + Math.sin(t + i * 2) * .05, p[3] * f, -20 + Math.sin(t * .6 + i) * 14, 4)); S.push([p[0], p[1] + .2, -1, .9 * f, .5 * f]); });
-      const q = nex({ t: t + 20, acao: v > .9 && v < 3.2 ? 'ola' : null, desde: F0 + .9 + 20, yaw: larga ? 16 : 10, esc: larga ? .40 : .36, pos: [larga ? .22 : -.95, -.9, -1.02 + (1 - E.fora(v / .8)) * 3.4], voa: 1 - s01(v, .5, .85), asas: .4, semente: 2 }); L.push(q.it); S.push(q.so); } // o Nex chega a voar
+      const q = nex({ t: t + 20, acao: v > .9 && v < .9 + PXNEX.DUR[ACENO[id]] ? ACENO[id] : null, desde: F0 + .9 + 20, yaw: larga ? 16 : 10, esc: larga ? .40 : .36, pos: [larga ? .22 : -.95, -.9, -1.02 + (1 - E.fora(v / .8)) * 3.4], voa: 1 - s01(v, .5, .85), asas: .4, semente: 2 }); L.push(q.it); S.push(q.so); } // o Nex chega a voar
     Q.ceu(t, cam); Q.tres(t, cam, L, S); Q.sinais(t + 40, M.sinais, 18);
     if (larga) Q.veu(0, W * .60, .74); else { const q = g.createLinearGradient(0, 0, 0, H * .46); q.addColorStop(0, 'rgba(5,7,22,.82)'); q.addColorStop(1, 'rgba(5,7,22,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H * .46); }
     // risco de luz a cada troca
@@ -113,7 +115,7 @@
       const a = s01(v, 1.2, 1.6), l = IMG.logo, lh = 54 * u; g.globalAlpha = a; g.drawImage(l, x, (larga ? .84 : .93) * H - lh / 2, lh * l.width / l.height, lh); g.fillStyle = '#fff'; g.font = `800 ${26 * u}px Bricolage`; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText('PRONEX', x + lh * 1.14, (larga ? .84 : .93) * H + 1); g.globalAlpha = 1; }
     Q.vinheta(.46); Q.preto(1 - s01(t, 0, .35)); Q.preto(s01(t, DUR_A - .35, DUR_A));
   }
-  async function prepara() { ALTO = PX3.modelo(await (await fetch('m/nex_alto.json')).json()); await img('logo', 'logo3.png'); }
+  async function prepara() { ALTO = PX3.modelo(await (await fetch('m/g_alto.json')).json()); await img('logo', 'logo3.png'); }
   window.FILME = { FIM, DUR_A, C, prepara, IMG, img,
     async boas(W, H) { await prepara(); const l = ['hoje', 'exercicio', 'errado0', 'nex', 'nexperg', 'nexresp', 'trabalhos', 'pedidos', 'perfil', ...Array.from({ length: 25 }, (_, i) => 'escolher_' + String(i).padStart(2, '0')), ...Array.from({ length: 9 }, (_, i) => 'errado_0' + i), ...Array.from({ length: 17 }, (_, i) => 'materias_' + String(i).padStart(2, '0'))]; await Promise.all(l.map(n => img(n, 'ecras/' + n + '.png'))); await CENA.modelos(['estudar', 'trabalhos', 'comunidade', 'bau', 'design', 'video', 'alvo', 'liga_bronze', 'liga_prata', 'liga_ouro', 'liga_safira', 'liga_diamante']);
       const cfg = { ceu: AZ.ceu, cor: AZ.cor, cristal: ['#06137A', '#1450DC', '#22A6F7', '#A6F2FF', '#8A3FFC'], semente: 5, w: 118, nx: 190, ncr: 110, x0: -16, brilho: .14, noite: 1 }, Q = Quadro(W, H, cfg), alto = H > W; return { Q, dur: FIM, faz: t => boas(Q, cfg, t, alto) }; },

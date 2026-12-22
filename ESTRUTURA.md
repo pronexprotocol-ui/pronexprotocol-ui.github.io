@@ -32,7 +32,7 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 - **O cartão** (`pxCartao`, `.pxk`): imagem 16:9 em cima, nome, uma linha de texto. É o mesmo nas três partes. No site é escrito por `fonte/_nao-publicar/cartoes.js`, e o estilo é copiado de `comum/pronex.css` (entre `cartao:inicio` e `cartao:fim`) pelo `construir.js`.
 - **Capas** (`comum/capas/`): `nome.webp` (deitada), `nome-v.webp` (ao alto) e `nome-p.webp` (pequena).
 - **Vídeos** (`comum/videos/`): `boas-vindas` e `materia-<id>`, deitados e ao alto (`-v`), cada um com a sua imagem de capa. Abrem com `data-pxvideo="nome"` ou `pxVideo({...})`. O service worker nunca os guarda.
-- **O Nex** (`comum/nex/` imagens, `comum/nex3d.js` movimento, `comum/modelos/nex.json` modelo): `pxNex(pose, px, vivo)`.
+- **O Nex** (`comum/nex/guardiao/` imagens, `comum/nex3d.js` movimento, `comum/modelos/guardiao.json` modelo): `pxNex(pose, px, vivo, gesto)`. As 82 animações estão em `comum/_fabrico/ANIMACOES.md`.
 - **A abertura** (`comum/abertura.js`) e as imagens de arranque do iPhone (`comum/abertura/`).
 - **Como se fabrica:** `comum/_fabrico/filme/LEIA-ME.md`.
 

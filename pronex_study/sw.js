@@ -2,7 +2,7 @@
    Guarda a app no telemóvel para funcionar sem internet.
    Para publicar uma atualização: muda VERSION. A app mostra "Nova versão disponível"
    e só passa para a nova versão quando o utilizador carregar em "Atualizar". */
-const VERSION = 'pronex-study-6.0.0';
+const VERSION = 'pronex-study-6.1.0';
 const FILES = [
   './',
   './index.html',
@@ -17,11 +17,11 @@ const FILES = [
   '../comum/nex3d.js',
   '../comum/logo.webp',
   '../comum/abertura/fundo-v.webp',
-  '../comum/nex/normal.webp',
-  '../comum/nex/ola.webp',
-  '../comum/nex/festejar.webp',
-  '../comum/nex/pensar.webp',
-  '../comum/nex/incentivar.webp',
+  '../comum/nex/guardiao/normal.webp',
+  '../comum/nex/guardiao/ola.webp',
+  '../comum/nex/guardiao/festejar.webp',
+  '../comum/nex/guardiao/pensar.webp',
+  '../comum/nex/guardiao/incentivar.webp',
   './js/guarda.js',
   './icons/pronex-80.webp',
   './fontes/exo-2-latin.woff2',
@@ -93,6 +93,7 @@ function prefetchCapas() { return caches.open('pronex-pecas-1').then((c) => Prom
 function prefetchDisc() { return caches.open(DC).then((c) => Promise.all(DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json']).map((f) => { const u = new URL(f, self.registration.scope).href; return fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); }).catch(() => { }); }))); }
 self.addEventListener('activate', (e) => {
   prefetchCapas().catch(() => { });
+  caches.open('pronex-pecas-1').then((c) => c.keys().then((ks) => Promise.all(ks.filter((r) => /\/comum\/(nex\/\w+\.webp|modelos\/nex\.json)$/.test(new URL(r.url).pathname)).map((r) => c.delete(r))))).catch(() => { });   // 6.1: imagens e modelo da mascote anterior
   prefetchDisc().then(() => caches.keys()).then((keys) => Promise.all(keys.filter((k) => k.startsWith('pronex-disc') && k !== DC).map((k) => caches.delete(k)))).catch(() => { });
   e.waitUntil(
     caches.keys()

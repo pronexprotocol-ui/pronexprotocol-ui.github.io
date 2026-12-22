@@ -121,15 +121,16 @@
   };
 
   /* ---------- 7. O Nex ----------
-     O Nex é um grifo de cristal. pxNex(pose, px, vivo): imagem parada; em pequeno (até 64 px) mostra só a cara; com «vivo», passa a 3D a mexer assim que aparece no ecrã (comum/nex3d.js, só descarregado nessa altura). */
+     O Nex é o guardião de cristal. pxNex(pose, px, vivo, gesto): imagem parada; em pequeno (até 64 px) mostra só a cara; com «vivo», passa a 3D a mexer assim que aparece no ecrã (comum/nex3d.js, só descarregado nessa altura).
+     «gesto» é uma das 82 animações de comum/_fabrico/ANIMACOES.md, ou várias separadas por espaço, e nesse caso sai uma à sorte. */
   var POSES = { normal: 1, ola: 1, festejar: 1, incentivar: 1, pensar: 1, triste: 1, dormir: 1, aponta: 1, sobe: 1, voa: 1, cara: 1 }, GESTO = { ola: 'ola', festejar: 'festeja', sobe: 'sobe', incentivar: 'sim', pensar: 'pensa', triste: 'triste', dormir: 'dorme', aponta: 'aponta' };
-  window.pxNex = function (pose, px, vivo) { var p = POSES[pose] ? pose : pose === 'chama' ? 'sobe' : 'normal'; if (px <= 64 && !vivo) p = 'cara'; return '<span class="pxnex"' + (vivo ? ' data-nexvivo="' + p + '"' : '') + ' style="width:' + px + 'px"><img src="' + BASE + 'comum/nex/' + p + '.webp" width="480" height="480" alt="" decoding="async"></span>'; };
+  window.pxNex = function (pose, px, vivo, gesto) { var p = POSES[pose] ? pose : pose === 'chama' ? 'sobe' : 'normal'; if (px <= 64 && !vivo) p = 'cara'; return '<span class="pxnex"' + (vivo ? ' data-nexvivo="' + p + '"' + (gesto ? ' data-nexgesto="' + gesto + '"' : '') : '') + ' style="width:' + px + 'px"><img src="' + BASE + 'comum/nex/guardiao/' + p + '.webp" width="480" height="480" alt="" decoding="async"></span>'; };
   var guioes = {}; window.pxGuiao = function (f) { return guioes[f] || (guioes[f] = new Promise(function (ok, mal) { var e = document.createElement('script'); e.src = BASE + 'comum/' + f; e.onload = ok; e.onerror = function () { delete guioes[f]; mal(); }; document.head.appendChild(e); })); };
   var lento = false; // o aparelho não aguentou o 3D: até fechar a app, o Nex fica em imagem
   window.pxNexVivo = function (el, o) { // devolve uma promessa com o Nex a mexer (ou nada, se o aparelho não puder)
     if (el._nex) return Promise.resolve(el._nex); if (el._vai) return el._vai; var pouco = navigator.connection && navigator.connection.saveData; if (pouco || lento) return Promise.resolve(null);
     return (el._vai = pxGuiao('cristal3d.js').then(function () { return pxGuiao('nex3d.js'); }).then(function () { var c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); el.appendChild(c); var q = Object.assign({}, o); q.lento = function () { lento = true; el.classList.remove('vivo'); c.remove(); }; var n = el._nex = PXNEX.criar(c, q); return n.pronto.then(function () { el.classList.add('vivo'); return n; }); }).catch(function () { return null; })); };
-  var espreitaNex = window.IntersectionObserver ? new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { espreitaNex.unobserve(x.target); var g = GESTO[x.target.getAttribute('data-nexvivo')]; pxNexVivo(x.target, { gesto: g, fixo: g === 'dorme' }); } }); }, { rootMargin: '60px' }) : null;
+  var espreitaNex = window.IntersectionObserver ? new IntersectionObserver(function (l) { l.forEach(function (x) { if (x.isIntersecting) { espreitaNex.unobserve(x.target); var l = (x.target.getAttribute('data-nexgesto') || '').split(' '), g = l[Math.floor(Math.random() * l.length)] || GESTO[x.target.getAttribute('data-nexvivo')]; pxNexVivo(x.target, { gesto: g, fixo: g === 'dorme' }); } }); }, { rootMargin: '60px' }) : null;
 
   /* ---------- 8. Sons ----------
      Feitos no aparelho, sem ficheiros: sinos e estalos de cristal na mesma escala, por isso soam bem juntos. Ligam-se e desligam-se nas Definições (pronex-som). */

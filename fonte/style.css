@@ -3946,6 +3946,7 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .dia-grid { gap: 14px; } .dia-c { border-radius: 22px; }
 .dia-c .px3d { box-sizing: border-box; width: 72px; height: 72px; padding: 8px; border-radius: 18px; background: radial-gradient(90% 100% at 50% 0, rgba(111, 79, 242, .46), transparent 82%), var(--navy-3); filter: none; }
 @media (min-width: 960px) { .dia-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } .dia-foco { grid-row: span 3; min-height: 372px; } }
+@media (min-width: 960px) and (max-width: 1180px) { .dia-c { gap: 12px; padding: 14px; } .dia-c .px3d { width: 54px; height: 54px; padding: 6px; border-radius: 15px; } .dia-t b { font-size: 1.08rem; } }   /* janelas estreitas: «Comunidade» não sai do cartão */
 @media (max-width: 599px) { .dia-foco { min-height: 400px; } .dia-foco > img { height: 74%; object-position: 74% 50%; } .dia-foco::after { background: linear-gradient(180deg, transparent 26%, rgba(8, 10, 32, .86) 62%, #0B0D26 76%); } .dia-foco .dia-t { left: 20px; right: 20px; bottom: 20px; width: auto; } .dia .dia-foco .dia-go { align-self: stretch; text-align: center; } }
 /* abertura da app instalada: o fundo espera por ela */
 .abre body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; background: #0A0B22; }

@@ -64,6 +64,7 @@ def simples(nome,cor,emis=0,rug=.05,coat=1.0):
     if nome in _m: return _m[nome]
     m=bpy.data.materials.new(nome); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; c=hexc(cor); b.inputs['Base Color'].default_value=c; b.inputs['Emission Color'].default_value=c; b.inputs['Emission Strength'].default_value=emis; b.inputs['Roughness'].default_value=rug; b.inputs['Coat Weight'].default_value=coat; _m[nome]=m; return m
 OLHAR={}
+OPCIONAIS=set()   # peças escondidas em descanso (outras bocas, lágrimas, símbolos, objetos)
 def iris(nome,c,olhar,cima):
     """olho de ave: pupila, íris com raios, anel escuro à volta"""
     m=bpy.data.materials.new(nome); m.use_nodes=True; nt=m.node_tree
@@ -194,7 +195,7 @@ def placa(P,f,u0,u1,v0,v1,nu,nv,esp,cor,c,borda=0,lados='udlr',g=(0,1),corb='our
     for x in range(K): i,j=bd[x]; k,l=bd[(x+1)%K]; fs.append(t((j*W+i,n0+x,n0+(x+1)%K,l*W+k)))
     P.mete(vs,fs,cristal(cor,vidro),gs)
     if borda:
-        m=lambda a,b:[f(*S(a[0]+(b[0]-a[0])*i/12,a[1]+(b[1]-a[1])*i/12)) for i in range(0,13,3 if LV else 1)] if not LV else [f(*S(a[0]+(b[0]-a[0])*i/6,a[1]+(b[1]-a[1])*i/6)) for i in range(7)]
+        m=lambda a,b:[f(*S(a[0]+(b[0]-a[0])*i/12,a[1]+(b[1]-a[1])*i/12)) for i in range(0,13,3 if LV else 1)] if not LV else [f(*S(a[0]+(b[0]-a[0])*i/4,a[1]+(b[1]-a[1])*i/4)) for i in range(5)]
         cb=lambda p:(p-V(c_(*S(nu/2,nv/2)))).normalized()
         if lados=='udlr': friso(P,m((0,0),(nu,0))+m((nu,0),(nu,nv))[1:]+m((nu,nv),(0,nv))[1:]+m((0,nv),(0,0))[1:-1],borda,cima=cb,cor=corb,fechado=True)
         else:
@@ -308,10 +309,11 @@ def exporta(sai,ao=40,esc=7000):
         h=dict(n=P.nome,a=a,c=len(T)-a,e=[round(x,3) for x in P.eixo],p=P.pai)
         if P.nome in OLHAR: h['o']=[[round(x,4) for x in v] for v in OLHAR[P.nome]]
         H.append(h)
-    vs=[tuple(p) for t in T for p in t[0]]; bv=bvhtree.BVHTree.FromPolygons(vs,[(i*3,i*3+1,i*3+2) for i in range(len(T))]); q=random.Random(3); dirs=[V((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1))).normalized() for _ in range(ao)]; b=bytearray()
-    for v,n,p,r,fl,es,g in T:
-        c=(v[0]+v[1]+v[2])/3+n*.016; h=w=0
-        for d in dirs:
+    # peças que só aparecem em certos gestos não fazem sombra nas outras; as pálpebras nascem dentro da cabeça e não podem ficar escuras
+    so=lambda n:n in OPCIONAIS or n[:4] in('palp','palb'); de=[h['n'] for h in H for _ in range(h['c'])]; vs=[tuple(p) for t,n in zip(T,de) if not so(n) for p in t[0]]; bv=bvhtree.BVHTree.FromPolygons(vs,[(i*3,i*3+1,i*3+2) for i in range(len(vs)//3)]); q=random.Random(3); dirs=[V((q.gauss(0,1),q.gauss(0,1),q.gauss(0,1))).normalized() for _ in range(ao)]; b=bytearray()
+    for (v,n,p,r,fl,es,g),nome in zip(T,de):
+        c=(v[0]+v[1]+v[2])/3+n*.016; h=0; w=1e-6
+        for d in (() if nome[:4] in('palp','palb') or nome[:3]=='fx_' else dirs):
             k=d.dot(n)
             if k<0: d=-d; k=-k
             w+=k; x=bv.ray_cast(c,d,.7)

@@ -3,6 +3,15 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v6.1 · 22-12-2026 · o Nex é o guardião, com 82 animações (Study 6.1.0, Freelancer 6.1.0)
+- **A mascote:** o Nex passa a ser o guardião de cristal, com coroa, armadura e capa (`comum/_fabrico/guardiao.py`). O grifo sai.
+- **Animações:** 65 de corpo inteiro e 17 de cara, em `comum/nex3d.js`. A lista está em `comum/_fabrico/ANIMACOES.md`. Passa-se de uma para outra sem saltos e, quando ninguém lhe toca, o Nex distrai-se sozinho.
+- **Na app:** em Hoje, o gesto combina com o que ele diz; num exercício, muda conforme as respostas seguidas; no fim, conforme o resultado. No Freelancer aparece quando uma pesquisa não encontra nada, sem conversas, sem publicações, sem grupos e nos avisos em dia.
+- **Vídeos:** o de boas-vindas e os vinte das matérias filmados de novo com ele.
+- **Ficheiros novos em vez de trocados:** as imagens estão em `comum/nex/guardiao/` e o modelo em `comum/modelos/guardiao.json`, para nenhum aparelho misturar a mascote antiga com a nova. Os antigos ficam nesta versão para quem ainda tem a 6.0 aberta e podem sair na próxima.
+- **Início:** em janelas entre 960 e 1180 px, «Comunidade» já não sai do cartão.
+- **Registos:** nenhuma chave, campo ou coleção mudou. As regras do Firestore não mudaram.
+
 ## site-v6.0 · 22-12-2026 · uma matéria de cada vez, o grifo, capas e vídeos (Study 6.0.0, Freelancer 6.0.0)
 - **Estrutura do Estudar:** na primeira vez a pessoa vê o vídeo de boas-vindas e escolhe uma matéria. Só essa aparece em Hoje e em Praticar; as outras ficam guardadas em Matérias, com o progresso. Muda-se a qualquer momento. Ecrãs novos: Hoje (capa, exercício seguinte e caminho do tema), Praticar (todos os treinos em cartões) e Matérias.
 - **O Nex:** passa a ser um grifo de cristal, modelado em Blender (`comum/_fabrico/grifo.py`), com braços, asas, olhos, bico e orelhas articulados. Na app mexe-se em 3D (`comum/cristal3d.js`, `comum/nex3d.js`): acena, aponta, pensa, festeja, abre as asas e acompanha a barra do exercício. Em aparelhos sem WebGL, ou com «Reduzir movimento», mostra-se parado.

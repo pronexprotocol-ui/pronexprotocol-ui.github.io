@@ -26,7 +26,8 @@ Como se cumpre:
 - `comum/` é usada pelas três partes (ícones, peças 3D, perfil, pontes, pesquisa e estilo). `comum/_fabrico/gerar_blend.py` junta todas as peças num ficheiro do Blender. Mudar lá muda em todo o lado; ao mudar, sobe-se a versão do Study e do Freelancer (os ficheiros ficam guardados por versão).
 - O site, o Study e o Freelancer têm o mesmo número de versão desde a 5.0.
 - Design (pedido do Kaizer de 22-12-2026, substitui a regra de 6-12): o Claude pode criar elementos gráficos, desde que sejam peças 3D no estilo de cristal do logótipo (`comum/_fabrico/pecas.py`, em Blender) ou ícones da biblioteca Phosphor (`comum/_fabrico/icones.mjs`). Cada peça tem de querer dizer alguma coisa no sítio onde está. Não se inventam ilustrações em SVG ou CSS. O logótipo nunca se redesenha.
-- A mascote (22-12-2026, decidida com o Kaizer): o Nex é um grifo de cristal, feito em `comum/_fabrico/grifo.py`. Representa a marca (poder e ambição), não a cidade. O veado antigo não volta.
+- A mascote (22-12-2026, escolhida pelo Kaizer): o Nex é o guardião de cristal, com coroa, armadura e capa, feito em `comum/_fabrico/guardiao.py`. Representa a marca (poder e ambição), não a cidade. O veado e o grifo não voltam. Tem 82 animações (`comum/_fabrico/ANIMACOES.md`); as novas acrescentam-se em `comum/nex3d.js`, nunca à parte.
+- Ao mudar o aspeto do Nex, as imagens e o modelo mudam de pasta ou de nome (`comum/nex/guardiao/`, `comum/modelos/guardiao.json`), porque os aparelhos guardam os antigos.
 - Padrão único (6.0): informação em cartões `pxk` (`pxCartao` ou `fonte/_nao-publicar/cartoes.js`), sempre com capa; vídeo só pelo leitor `pxVideo`. Não se criam cartões nem leitores à parte.
 - Em Estudar mostra-se uma matéria de cada vez (`FOCO`); as outras ficam em Matérias.
 - Vídeos, capas, música e sons fazem-se com `comum/_fabrico/filme/` (ver `LEIA-ME.md`). Nada vem de bancos de imagens ou de som.

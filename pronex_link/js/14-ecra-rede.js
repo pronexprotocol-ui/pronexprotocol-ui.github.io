@@ -53,7 +53,7 @@ function compositor(gid) {
 }
 function blocoFeed() {
   const l = Loja.feed().slice(0, 40);
-  return '<div class="col feed">' + compositor('') + (l.length ? l.map(p => cartaoPost(p)).join('') : vazio('Ainda não há publicações', 'Conta o que estás a fazer: um trabalho acabado, uma dica, uma dúvida. Quem te segue e as tuas ligações veem primeiro.')) + '</div>';
+  return '<div class="col feed">' + compositor('') + (l.length ? l.map(p => cartaoPost(p)).join('') : vazio('Ainda não há publicações', 'Conta o que estás a fazer: um trabalho acabado, uma dica, uma dúvida. Quem te segue e as tuas ligações veem primeiro.', '', 'nex:convida')) + '</div>';
 }
 function cartaoMini() {
   const eu = Loja.eu(), n = Loja.ligados().length, v = Loja.visitas().length;
@@ -96,7 +96,7 @@ function ecraRede() {
     const g = Loja.grupos(), meus = g.filter(x => Loja.membro(x.id)), outros = g.filter(x => !Loja.membro(x.id));
     const cg = x => '<button type="button" class="card grupo-c" data-a="ver-grupo" data-id="' + esc(x.id) + '"><span class="grupo-i" style="--ac:' + esc(AREA(x.area || 'outra').cor) + '">' + ico(ICO_AREA[x.area] || 'pessoas') + '</span><span><b>' + esc(x.nome) + '</b><span class="muted sm">' + esc((TIPOS_GRUPO.find(t => t[0] === x.tipo) || ['', 'Grupo'])[1]) + ' · ' + Loja.membrosDe(x.id).length + (Loja.membrosDe(x.id).length === 1 ? ' membro' : ' membros') + '</span></span></button>';
     return topo + '<div class="acoes"><button type="button" class="btn pri" data-a="novo-grupo">' + ico('mais') + 'Criar um grupo</button></div>'
-      + '<div class="col"><h2 class="h2">Os teus grupos</h2>' + (meus.length ? '<div class="grelha">' + meus.map(cg).join('') + '</div>' : vazio('Ainda não estás em grupos', 'Entra no grupo do teu curso, da tua turma ou de um clube para veres o que lá se publica.')) + '</div>'
+      + '<div class="col"><h2 class="h2">Os teus grupos</h2>' + (meus.length ? '<div class="grelha">' + meus.map(cg).join('') + '</div>' : vazio('Ainda não estás em grupos', 'Entra no grupo do teu curso, da tua turma ou de um clube para veres o que lá se publica.', '', 'nex:ola')) + '</div>'
       + (outros.length ? '<div class="col"><h2 class="h2">Descobrir grupos</h2><div class="grelha">' + outros.map(cg).join('') + '</div></div>' : '');
   }
   return topo + blocoConvites() + ecraFreelancers().replace(pagina('Freelancers'), '');

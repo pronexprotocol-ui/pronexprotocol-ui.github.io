@@ -36,7 +36,8 @@ function irParaAlvo(alvo) { if (!alvo) return; if (alvo.t === 'post') abrir({ t:
 
 const pagina = (titulo, extra) => '<div class="pagehead"><h1>' + esc(titulo) + '</h1>' + (extra || '') + '</div>';
 const btnVoltar = () => '<button type="button" class="back" data-a="voltar">' + ico('voltar') + 'Voltar</button>';
-const vazio = (t, p, btn, peca) => '<div class="vazio">' + pxPeca(peca || 'caixa_vazia', 104) + '<b>' + esc(t) + '</b><p>' + esc(p) + '</p>' + (btn || '') + '</div>';
+// peca: uma peça 3D; com «nex:» e o nome de uma animação, aparece o Nex a fazê-la
+const vazio = (t, p, btn, peca) => '<div class="vazio">' + (/^nex:/.test(peca || '') ? pxNex('normal', 148, true, peca.slice(4)) : pxPeca(peca || 'caixa_vazia', 104)) + '<b>' + esc(t) + '</b><p>' + esc(p) + '</p>' + (btn || '') + '</div>';
 const tagExemplo = p => (p && p.exemplo ? ' <span class="chip">Exemplo</span>' : '');
 const btnGuardar = (t, id, nome) => { const on = Loja.guardado(t, id); return '<button type="button" class="guard" data-a="guardar" data-t="' + t + '" data-id="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Tirar dos guardados: ' : 'Guardar: ') + esc(nome) + '">' + ico('marcador') + '</button>'; };
 const filtrosArea = (acao, sel) => '<div class="filtros" role="group" aria-label="Área"><button type="button" data-a="' + acao + '" data-area="" aria-pressed="' + (!sel) + '">Todas</button>' + AREAS.map(a => '<button type="button" data-a="' + acao + '" data-area="' + a.id + '" aria-pressed="' + (sel === a.id) + '">' + esc(a.nome) + '</button>').join('') + '</div>';

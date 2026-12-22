@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '6.0.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
+const APP_VERSION = '6.1.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -192,6 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '6.1.0', d: 'dezembro de 2026', itens: ['O Nex mudou de forma: é o guardião de cristal da PRONEX, com coroa, armadura e capa.', 'Tem 82 animações: procura contigo quando uma pesquisa não encontra nada, chama-te quando ainda não há conversas e faz «fixe» quando está tudo em dia.', 'Os vídeos foram todos refeitos com ele.'] },
   { v: '6.0.0', d: 'dezembro de 2026', itens: ['Trabalhos abre com uma capa e os dois caminhos que importam: publicar um pedido ou ver os abertos.', 'As áreas passaram a cartões com imagem, iguais aos das matérias e aos do site.', 'Em Estudar escolhes uma matéria e só essa fica à tua frente; as outras estão guardadas.', 'O Nex mudou: agora é um grifo de cristal em 3D. Há um vídeo de boas-vindas em Perfil, Definições.', 'Sons e animações em toda a app. Desligam-se em Perfil, Definições.'] },
   { v: '5.0.0', d: 'dezembro de 2026', itens: ['A PRONEX tem um visual novo: cada área, disciplina e liga tem a sua peça 3D, e os ícones são os mesmos em toda a app.', 'Um só perfil: os dias seguidos, o XP, os trabalhos feitos e a avaliação aparecem juntos em Progresso e em Portefólio.', 'Um só sino: os avisos do estudo aparecem ao lado das propostas, dos convites e das respostas.', 'Escolhe a área pela imagem, no Resumo ou no Início, e vês logo os pedidos dela.', 'Numa dúvida ou num pedido de uma matéria, um toque abre a disciplina para estudar. A pesquisa encontra também disciplinas e ecrãs.'] },
   { v: '0.26.1', d: 'dezembro de 2026', itens: ['A PRONEX passa a ter um só menu em todo o lado: Início, Estudar, Trabalhos, Comunidade e Perfil.', 'O antigo Início do Freelancer foi repartido: o que tens para fazer está em Trabalhos › Resumo; o que os outros publicam está em Comunidade › Publicações.', 'Quem já estuda na PRONEX não volta a preencher o nome, a foto nem a idade: confirma o ano e curso e as regras dos trabalhos.', 'No Início da PRONEX, «O teu dia» mostra os exercícios que faltam, os trabalhos à tua espera e as mensagens por ler.', 'A app abre mais depressa: as leituras da conta passaram a sair todas ao mesmo tempo.'] },

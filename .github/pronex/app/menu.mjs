@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
@@ -29,6 +30,14 @@ ok(ler('pronex_study/css/marca.css') === ler('pronex_link/css/marca.css'), 'css/
   const pedidas = new Set([...['comum/pronex.js', 'pronex_study/js/07-cartoes-ferramentas.js', 'pronex_study/js/nova.js', 'pronex_link/js/04-pecas.js', 'pronex_link/js/05-ecra-inicio.js'].flatMap(f => [...ler(f).matchAll(/pxPeca\('([a-z0-9_]+)'|peca: '([a-z0-9_]+)'/g)].map(m => m[1] || m[2])), ...[...ler('comum/pronex.js').matchAll(/(?:: \[|Bronze: |Prata: |Ouro: |Safira: |Diamante: )'([a-z0-9_]+)'/g)].map(m => m[1])]);
   const faltam = [...pedidas].filter(n => !existsSync(path.join(RAIZ, 'comum/pecas', n + '.webp')) || !existsSync(path.join(RAIZ, 'comum/pecas', n + '-g.webp')));
   ok(pedidas.size > 25 && !faltam.length, pedidas.size + ' peças 3D pedidas pelo código, todas em comum/pecas/' + (faltam.length ? ': faltam ' + faltam.join(', ') : ''));
+  // 6.1: o Nex. As animações existem todas, dão sempre um corpo inteiro (sem contas partidas), e tudo o que o código lhe pede existe
+  const w = { document: {}, navigator: {}, performance }; w.window = w; vm.createContext(w); for (const f of ['comum/cristal3d.js', 'comum/nex3d.js']) vm.runInContext(ler(f), w);
+  const GE = w.PXNEX.GESTOS, nomes = Object.keys(GE), modelo = JSON.parse(ler('comum/modelos/guardiao.json')), partes = modelo.partes.map(q => q.n), tortas = nomes.filter(k => [0, .3, .5, .8, 1].some(u => { const q = w.PXNEX.pose({ t: u * GE[k].d * .999, acao: k, desde: 0 }); return !q.T.every(Number.isFinite) || Object.entries(q.pose).some(([z, m]) => !partes.includes(z) || (m && !Array.from(m).every(Number.isFinite))); }));
+  ok(nomes.length >= 50 && !tortas.length, 'o Nex tem ' + nomes.length + ' animações, todas com o corpo inteiro' + (tortas.length ? ': falham ' + tortas.join(', ') : ''));
+  const app = ['comum/pronex.js', 'pronex_study/js/foco.js', 'pronex_study/js/disciplinas.js', ...readdirSync(path.join(RAIZ, 'pronex_link/js')).filter(f => f.endsWith('.js')).map(f => 'pronex_link/js/' + f)].map(ler).join('\n');
+  const usos = [...app.matchAll(/(?:const gestoDeHoje = .*|comp\.nex\.fazer\(l.*|const c = s\.combo.*|vida: \[[^\]]*\]|pxNex\([^\n]*?, true, [^\n]*?\) ?[+:]|, GESTO = \{[^}]*\})/g)].flatMap(m => [...m[0].replace(/^pxNex\(.*?, true, /, '').replace(/^, GESTO = |\w+: (?=')/g, '').matchAll(/'([a-z_0-9 ]+)'/g)].flatMap(x => x[1].split(' '))).concat([...app.matchAll(/'nex:([a-z_0-9]+)'/g)].map(m => m[1]));
+  const semGesto = [...new Set(usos)].filter(k => !GE[k]); ok(new Set(usos).size > 25 && !semGesto.length, new Set(usos).size + ' animações pedidas pela app, todas em comum/nex3d.js' + (semGesto.length ? ': faltam ' + semGesto.join(', ') : ''));
+  const poses = [...ler('comum/pronex.js').match(/var POSES = \{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map(m => m[1]); ok(poses.length === 11 && poses.every(k => existsSync(path.join(RAIZ, 'comum/nex/guardiao', k + '.webp'))), 'as ' + poses.length + ' imagens do Nex existem');
   for (const f of readdirSync(path.join(RAIZ, 'fonte')).filter(x => x.endsWith('.html'))) { const h = ler('fonte/' + f); if (/site-header/.test(h)) ok(NOMES.every(n => h.includes('<span>' + n + '</span>')) && /class="pxn"/.test(h) && /class="tabbar"/.test(h), f + ' tem o menu'); }
 }
 

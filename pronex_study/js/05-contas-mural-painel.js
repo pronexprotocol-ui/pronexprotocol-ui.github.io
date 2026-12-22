@@ -351,9 +351,9 @@ function bindAiKey(){}
 
 var HISTSRV=false,SYNCWAIT=Date.now();
 /* ================= v1.8: entrada com conta, consentimento, turma, notificações, definições, PIN do painel ================= */
-/* Nex, a mascote. 6.0: um grifo de cristal feito em 3D (comum/_fabrico/grifo.py). Aqui só se pede a pose; as imagens e o 3D estão em comum/ (pxNex).
-   A partir de 110 px aparece a mexer; mais pequeno, é uma imagem parada. */
-const NEX=(pose,size)=>pxNex(pose,size||96,(size||96)>=110);
+/* Nex, a mascote. 6.1: o guardião de cristal feito em 3D (comum/_fabrico/guardiao.py). Aqui só se pede a pose; as imagens e o 3D estão em comum/ (pxNex).
+   A partir de 110 px aparece a mexer; mais pequeno, é uma imagem parada. gesto: uma das 82 animações (opcional). */
+const NEX=(pose,size,gesto)=>pxNex(pose,size||96,(size||96)>=110,gesto);
 
 
 const LEGAL={v:'1.4',data:'6 de novembro de 2026'};

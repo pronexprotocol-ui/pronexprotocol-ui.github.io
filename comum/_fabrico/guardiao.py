@@ -197,6 +197,37 @@ def cabeca():
     Ba=Parte('boca_a',tuple(h(0,-.35,-.160)),'cabeca'); yy=lambda x:-.362+.36*x*x*6.5*.38; top=[(-.108,-.150),(-.060,-.166),(0,-.171),(.060,-.166),(.108,-.150)]; bot=[(.092,-.196),(.058,-.238),(0,-.256),(-.058,-.238),(-.092,-.196)]; ct=V((0,0,-.198))
     an=lambda k,dy:[h(x*k,yy(x)+dy,ct.z+(z-ct.z)*k) for x,z in top+bot]; loft(Ba,[an(1.10,.030),an(1.11,-.008),an(1.0,-.010)],cristal('fundo'),[.3,.5,.2],fundo=False); Ba.mete(an(1.0,-.009),[tuple(range(10))],simples('boca','#3A0B3E',.05,.4,.3),.5)
     casco(Ba,[h(x*k,yy(x)-.004,z) for x,z,k in [(a,b,.95) for a,b in top]+[(a,b-.030+.012*abs(a)/.1,.93) for a,b in top]]+[h(x*.9,yy(x)-.016,z-.012) for x,z in top[1:-1]],simples('dente','#F4F7FF',.25,.1,1)); casco(Ba,[h(x,yy(x)-.005,z) for x,z in ((-.050,-.236),(.050,-.236),(0,-.250),(-.034,-.214),(.034,-.214),(0,-.208))]+[h(0,yy(0)-.018,-.228)],simples('lingua','#E0568F',.12,.3,.5))
+    # outras bocas: neutra, em «o», de dentes cerrados e com a língua de fora
+    tb=lambda P_,pts,r,cor='noite',g=.3:loft(P_,[anel(p,pts[min(i+1,len(pts)-1)]-pts[max(i-1,0)],(0,0,1),r*(.5+.8*sn(math.pi*(i+.5)/len(pts))),5,1,0) for i,p in enumerate(pts)],cristal(cor),[g]*len(pts)); k_=6 if LV else 12
+    Bn=Parte('boca_n',tuple(h(0,-.35,-.19)),'cabeca'); tb(Bn,curva([h(-.070,-.346,-.192),h(-.025,-.356,-.194),h(.025,-.356,-.193),h(.070,-.346,-.190)],k_),.0095); casco(Bn,[h(*q) for q in ((-.035,-.344,-.224),(.035,-.344,-.224),(0,-.355,-.232),(0,-.346,-.245),(0,-.341,-.214))],cristal('pele'),1)
+    Oo=Parte('boca_o',tuple(h(0,-.35,-.200)),'cabeca'); el=lambda k,dy,n_=(8 if LV else 14):[h(.050*k*cs(2*math.pi*i/n_),-.357+dy+.4*(.050*k*cs(2*math.pi*i/n_))**2*6,-.200+.058*k*sn(2*math.pi*i/n_)) for i in range(n_)]
+    loft(Oo,[el(1.16,.028),el(1.18,-.008),el(1.0,-.010)],cristal('fundo'),[.3,.5,.2],fundo=False); Oo.mete(el(1.0,-.009),[tuple(range(len(el(1,0))))],simples('boca','#3A0B3E',.05,.4,.3),.5); casco(Oo,[h(x,-.368,z) for x,z in ((-.030,-.236),(.030,-.236),(0,-.250),(-.022,-.220),(.022,-.220),(0,-.214))]+[h(0,-.376,-.230)],simples('lingua','#E0568F',.12,.3,.5))
+    Bd=Parte('boca_d',tuple(h(0,-.35,-.190)),'cabeca'); rt=[(-.100,-.160),(-.050,-.168),(0,-.170),(.050,-.168),(.100,-.160),(.108,-.190),(.092,-.216),(.046,-.226),(0,-.228),(-.046,-.226),(-.092,-.216),(-.108,-.190)]; rr=lambda k,dy:[h(x*k,yy(x)+dy,-.194+(z+.194)*k) for x,z in rt]
+    loft(Bd,[rr(1.12,.028),rr(1.13,-.008),rr(1.0,-.012)],cristal('fundo'),[.3,.5,.2],fundo=False); Bd.mete(rr(1.0,-.011),[tuple(range(12))],simples('dente','#F4F7FF',.25,.1,1),.8); tb(Bd,[h(x,yy(x)-.013,-.194) for x in (-.100,-.05,0,.05,.100)],.0042)
+    for x in (-.066,-.033,0,.033,.066): tb(Bd,[h(x,yy(x)-.013,-.171),h(x,yy(x)-.013,-.194),h(x,yy(x)-.013,-.221)],.0036)
+    Bl=Parte('boca_l',tuple(h(0,-.35,-.19)),'cabeca'); tb(Bl,pts,.0095); loft(Bl,[[h(x0+w*q,-.352-d_-(.010 if abs(q)<.5 else 0),z) for q in (-1,-.4,.4,1)]+[h(x0+w*q,-.345-d_*.5,z) for q in (1,-1)] for z,d_,w,x0 in ((-.198,.006,.034,.030),(-.222,.026,.036,.032),(-.246,.032,.032,.034),(-.262,.026,.020,.035))],simples('lingua','#E0568F',.12,.3,.5),[.5]*4)
+    # sinais: corar, lágrimas, gota de suor e símbolos de cristal ao lado da cabeça
+    for s,l in ((-1,'e'),(1,'d')):
+        Co=Parte('cora_'+l,tuple(h(s*.225,-.26,-.08)),'cabeca')
+        cc=h(s*.228,-.300,-.088); nn_=V((s*.52,-.85,-.02)).normalized(); z_,x_,y_=base3(nn_,(0,0,1)); [casco(Co,[cc+y_*(k*.040+a*.018-b*.010)*s+x_*b*.030+z_*c_ for a,b,c_ in ((1,.2,0),(-1,-.2,0),(0,1,0),(0,-1,0),(0,0,.016),(0,0,-.02))],cristal('rosa',True,.45),.75) for k in (-1,0,1)]
+        La=Parte('lag_'+l,tuple(h(s*.165,-.34,-.055)),'cabeca'); c=h(s*.168,-.352,-.075); loft(La,[anel(c+V((0,0,z)),(0,0,1),(0,-1,0),r,6,1,0) for z,r in ((-.040,.014),(-.022,.028),(.002,.024),(.030,.010))],cristal('ciano',True,.35),[.3,.5,.8,1],ponta=c+V((0,0,.062)))
+    Go=Parte('gota',tuple(h(.30,-.25,.26)),'cabeca'); c=h(.385,-.255,.235); loft(Go,[anel(c+V((0,0,z)),(0,0,1),(0,-1,0),r,6,1,0) for z,r in ((-.060,.022),(-.034,.044),(.004,.038),(.046,.016))],cristal('ciano',True,.35),[.3,.5,.8,1],ponta=c+V((0,0,.095)))
+    fx=V((.92,-.12,3.34)); grosso=lambda P_,pts,r,cor,g=.6:friso(P_,pts,r,cima=(0,-1,0),cor=cor,n=6,ach=1,gs=[g]*len(pts)); q8=5 if LV else 9
+    Q_=Parte('fx_q',tuple(fx),'corpo'); grosso(Q_,[fx+V((.115*cs(a)-.005,0,.115+.115*sn(a))) for a in [math.radians(170-250*i/(q8-1)) for i in range(q8)]]+[fx+V((.0,0,-.045)),fx+V((0,0,-.105))],.040,'ouro'); brilhante(Q_,'ouro',fx+V((0,-.0,-.215)),(0,-1,0),.046,engaste=False)
+    Ex=Parte('fx_e',tuple(fx),'corpo'); loft(Ex,[anel(fx+V((0,0,z)),(0,0,1),(0,-1,0),r,6,1,0) for z,r in ((-.105,.026),(.12,.062),(.215,.058),(.245,.030))],cristal('ouro'),[.5,.3,.1,0]); brilhante(Ex,'ouro',fx+V((0,0,-.215)),(0,-1,0),.050,engaste=False)
+    Id=Parte('fx_i',tuple(fx),'corpo'); est=[fx+V(((.20 if i%4==0 else .135 if i%2==0 else .050)*sn(math.pi*i/8*1),0,(.20 if i%4==0 else .135 if i%2==0 else .050)*cs(math.pi*i/8))) for i in range(16)]; m__=len(Id.v); Id.mete(est+[fx+V((0,-.060,0)),fx+V((0,.060,0))],[(i,(i+1)%16,16) for i in range(16)]+[((i+1)%16,i,17) for i in range(16)],cristal('ouro',True,.55),[.2]*16+[0,0])
+    Cc=Parte('fx_c',tuple(fx),'corpo'); co_=[(0,-.19),(.10,-.09),(.165,.02),(.150,.105),(.085,.140),(.025,.115),(0,.070)]; co_=co_+[(-x,z) for x,z in reversed(co_[1:-1])]; cr=lambda k,y:[fx+V((x*k,y,z*k)) for x,z in co_]; loft(Cc,[cr(.72,.050),cr(1,.0),cr(.74,-.055)],cristal('rosa',True,.45),[.1,.5,.9],ponta=fx+V((0,-.070,0)))
+    Zz=Parte('fx_z',tuple(fx),'corpo'); z4=[(-.10,.12),(.10,.12),(-.10,-.12),(.10,-.12)]
+    for a,b in zip(z4,z4[1:]): grosso(Zz,[fx+V((a[0],0,a[1])),fx+V((b[0],0,b[1]))],.034,'gelo',.9)
+    No=Parte('fx_n',tuple(fx),'corpo'); grosso(No,[fx+V((-.10,0,-.12)),fx+V((-.10,0,.14)),fx+V((.12,0,.19)),fx+V((.12,0,-.07))],.026,'ciano',.8); [casco(No,[fx+V((x+a*.062,c_*.045,z+b*.046)) for a,b,c_ in ((1,.3,0),(-1,-.3,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1),(.7,.8,0),(-.7,-.8,0))],cristal('ciano'),.6) for x,z in ((-.145,-.135),(.075,-.085))]
+    # objetos: escudo no antebraço, livro aberto e lápis
+    esc_=Parte('escudo',(-.905,-.02,1.40),'ante_e'); ce=V((-.905,-.02,1.40)); fe=V((-1,-.10,.02)).normalized(); xe=V((0,0,1)).cross(fe).normalized(); ES=[(0,-.47),(.17,-.33),(.29,-.10),(.315,.16),(.285,.27),(.15,.255),(0,.33)]; ES=ES+[(-x,y) for x,y in reversed(ES[1:-1])]; pe_=lambda k,h_:[ce+xe*x*k+V((0,0,y*k))+fe*h_ for x,y in ES]
+    loft(esc_,[pe_(1.0,-.030),pe_(1.02,.020),pe_(.93,.045),pe_(.88,.030)],cristal('ouro'),[.1,.2,.7,.4]); loft(esc_,[pe_(.89,.028),pe_(.62,.075),pe_(.30,.110)],cristal('ciano',True,.20),[.05,.55,1],ponta=ce+fe*.125,fundo=False); brilhante(esc_,'gelo',ce+fe*.115+V((0,0,.03)),fe,.075)
+    Li=Parte('livro',(0,-.62,1.70),'tronco'); bz=V((0,-.62,1.66)); ub=V((0,.42,.91)).normalized(); nb=V((0,.91,-.42)).normalized()   # as páginas olham para ele
+    for s in (-1,1):
+        pg=lambda u,v,o=0:bz+V((s*u*.255,0,0))+ub*(v*.36-.18)-nb*0+nb*(.050*sn(math.pi*min(1,u*1.15))-.035+.055*u*0+o)
+        placa(Li,lambda u,v:pg(u,v),0.02,1,0,1,5,1,.030,'gelo',lambda u,v:bz-nb*3,g=(.4,.9)); placa(Li,lambda u,v:pg(u*1.06,v*1.08-.04,-.040),0,1,0,1,4,1,.016,'violeta',lambda u,v:bz+nb*3,borda=.008,lados='udr',g=(.2,.8))
+    La_=Parte('lapis',(.80,-.075,1.215),'mao_d'); w0=V((.80,-.075,1.215)); dzz=(V((.80,-.075,1.215))-V((.710,.045,1.610))).normalized(); q0_=w0+dzz*.150+V((-.075,-.095,0)); dp=(dzz*.95+V((-.06,-.36,.05))).normalized(); loft(La_,[anel(q0_+dp*t,dp,(1,0,0),r,6,1,0) for t,r in ((-.24,.028),(-.20,.036),(.20,.036),(.215,.036))],cristal('ouro'),[.1,.2,.5,.6]); loft(La_,[anel(q0_+dp*t,dp,(1,0,0),r,6,1,0) for t,r in ((.212,.035),(.265,.016))],cristal('pele'),[.4,.8],ponta=q0_+dp*.305); loft(La_,[anel(q0_+dp*t,dp,(1,0,0),r,6,1,0) for t,r in ((-.31,.030),(-.24,.036))],cristal('rosa'),[.5,.7])
     # ---------------------------------------------------------------- cabelo
     fo=lambda p:(p-O); Cb=Parte('cabelo',tuple(h(0,.10,.10)),'cabeca'); t=bmesh.new(); bmesh.ops.create_icosphere(t,subdivisions=2 if LV else 3,radius=1); Cb.mete([h(v.co.x*.372,.045+v.co.y*.375,.125+v.co.z*.350) for v in t.verts],[[v.index for v in f.verts] for f in t.faces],cristal('cabelo'),[.15+.3*(v.co.z+1)/2 for v in t.verts]); t.free()
     crn=lambda w,z:V((.372*sn(w)*math.sqrt(max(.05,1-((z-.125)/.35)**2)),.045-.375*cs(w)*math.sqrt(max(.05,1-((z-.125)/.35)**2)),z)); q_=random.Random(21)
@@ -204,6 +235,7 @@ def cabeca():
         n=round(n*.72) if LV else n
         for i in range(n):
             w=w0+(2*math.pi-2*w0)*(i+q_.uniform(-.3,.3)*(0<i<n-1))/(n-1); a=crn(w,max(-.22,min(.33,z+q_.uniform(-.045,.045)))); o=V((a.x,a.y-.045,0)).normalized(); k=q_.uniform(.78,1.22); m=a+o*L_*.42*k+V((0,0,sobe*.10+.02)); b=a+o*L_*k*.92+V((q_.uniform(-.04,.04),0,sobe*1.25*k+q_.uniform(-.03,.03))); madeixa(Cb,[h(*a),h(*m),h(*b)],.100 if LV else .092,lambda p:(p-O)+V((0,0,.12)),cor='violeta' if (i%5==2 and z<.1) else 'cabelo',est=6,ach=.58)
+    for i in range(7 if LV else 11): w=2*math.pi*i/(7 if LV else 11)+.3; k=q_.uniform(.8,1.15); madeixa(Cb,[h(.05*sn(w),.03-.05*cs(w),.462),h(.17*k*sn(w),.03-.17*k*cs(w),.500),h(.30*k*sn(w+.35),.03-.30*k*cs(w+.35),.425)],.085,lambda p:(p-O)+V((0,0,.4)),cor='violeta' if i%4==1 else 'cabelo',est=5)   # remoinho no alto, dentro da coroa
     Fj=Parte('franja',tuple(h(.08,-.28,.36)),'cabeca')
     for s in (-1,1): madeixa(Fj,[h(s*.318,-.120,.300),h(s*.392,-.150,.110),h(s*.378,-.168,-.060),h(s*.318,-.205,-.205)],.050,fo,est=7); madeixa(Fj,[h(s*.330,-.060,.28),h(s*.415,-.070,.10),h(s*.425,-.075,-.05),h(s*.400,-.105,-.140)],.044,fo,cor='violeta',est=6)
     for a,m,b,w,cor in (((-.22,-.24,.37),(-.37,-.17,.25),(-.445,-.055,-.01),.080,'cabelo'),((.27,-.21,.37),(.395,-.13,.24),(.455,-.030,-.02),.078,'cabelo'),((-.12,-.30,.38),(-.30,-.30,.28),(-.405,-.185,.075),.086,'cabelo'),((.20,-.28,.375),(.335,-.27,.27),(.415,-.165,.070),.082,'cabelo'),((-.03,-.325,.385),(-.215,-.385,.300),(-.348,-.300,.165),.090,'cabelo'),((.13,-.32,.38),(.245,-.385,.290),(.338,-.312,.170),.082,'cabelo'),((.05,-.330,.39),(-.105,-.435,.300),(-.238,-.420,.215),.092,'cabelo'),((.10,-.330,.385),(.120,-.430,.285),(.200,-.420,.235),.062,'violeta'),((.085,-.330,.39),(.010,-.450,.290),(-.080,-.446,.225),.070,'cabelo')): madeixa(Fj,[h(*a),h(*m),h(*b)],w,lambda p:(p-O),cor=cor,est=8)
@@ -218,6 +250,7 @@ def cabeca():
     for i in range(len(PT)): # lascas entre as pontas
         w=[-2.38,-1.80,-1.24,-.74,-.25,.25,.74,1.24,1.80,2.38,math.pi][i]; a=aro(w,.040); o=hn(sn(w),-cs(w),0); gemas(Cr,'violeta',a,a+V((0,0,.135))+o*.02,.030,ombro=.5,torto=0)
     for w,r,cor in ((0,.050,'violeta'),(.50,.030,'ciano'),(-.50,.030,'ciano'),(.98,.026,'violeta'),(-.98,.026,'violeta'),(1.50,.022,'ciano'),(-1.50,.022,'ciano')): o=hn(sn(w),-cs(w),.05); brilhante(Cr,cor,aro(w,.012,.012),o,r,1.15 if not w else 1)
+OPCIONAIS.update(['boca_a','boca_n','boca_o','boca_d','boca_l','gota','escudo','livro','lapis','cora_e','cora_d','lag_e','lag_d']+['fx_'+k for k in 'qeiczn'])
 def monta(lv=0,base_=0):
     limpa(); E._m.clear(); OLHAR.clear(); Parte.T.clear(); R.seed(11); leve(lv); guardiao()
     if base_: chao()
@@ -230,6 +263,6 @@ if __name__=='__main__':
             t=time.time(); n,mt=x.split(':')[:2]
             for p in Parte.T.values(): p.o.hide_render=False; p.o.matrix_basis=Matrix()
             q=matrizes(mt) if mt else {}
-            if not mt: Parte.T['boca_a'].o.hide_render=True
+            if not mt: [setattr(Parte.T[k].o,'hide_render',True) for k in OPCIONAIS]
             VI=dict(c=((0,-12.6,3.5),(0,0,2.95),230),t=((0,-12.6,3.0),(0,0,1.80),190),p=((0,-12.6,2.6),(0,0,.62),190),k=((0,12.6,3.5),(0,0,1.94),82.4)); v=VI.get(n[0]) if not mt else None
             foto2(n,float(os.environ.get('YAW','-14')) if not mt else 0,v[0] if v else q.get('de',(0,-12.6,3.5)),v[1] if v else q.get('para',(0,0,1.94)),v[2] if v else q.get('lente',82.4),int(sys.argv[2])); print(n,round(time.time()-t,1),'s')

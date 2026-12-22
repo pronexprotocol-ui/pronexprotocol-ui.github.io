@@ -23,11 +23,11 @@ function ecraPedidos() {
   if (NAV.sub && NAV.sub.t === 'vaga') return ecraVaga(NAV.sub.id);
   if (F.pedSeg === 'vagas') return pagina('Pedidos e vagas') + '<div class="seg" role="group" aria-label="Que pedidos mostrar">' + SEGMENTOS.map(s => '<button type="button" data-a="ped-seg" data-s="' + s[0] + '" aria-pressed="' + (F.pedSeg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>' + blocoVagas();
   const l = listaPedidos(), filtrado = F.pedQ.trim() || F.pedArea, publicar = '<button type="button" class="btn pri" data-a="novo-pedido">Publicar um pedido</button>';
-  const vz = filtrado ? vazio('Nenhum pedido com esse filtro', 'Experimenta outra área ou apaga a pesquisa.', '', 'lupa')
+  const vz = filtrado ? vazio('Nenhum pedido com esse filtro', 'Experimenta outra área ou apaga a pesquisa.', '', 'nex:procura')
     : F.pedSeg === 'abertos' ? vazio('Não há pedidos abertos', 'Sê a primeira pessoa a publicar um.', publicar, 'trabalhos')
       : F.pedSeg === 'meus' ? vazio('Não tens pedidos a decorrer', 'Explica o que precisas e o que queres alcançar. Quem souber fazer responde-te.', publicar, 'ficha')
         : F.pedSeg === 'fazer' ? vazio('Não estás a fazer trabalhos', 'Responde a um pedido aberto. Se a tua proposta for escolhida, o trabalho aparece aqui.', '', 'foguetao')
-          : F.pedSeg === 'guardados' ? vazio('Ainda não guardaste pedidos', 'Carrega no marcador de um pedido para o encontrares aqui depois.')
+          : F.pedSeg === 'guardados' ? vazio('Ainda não guardaste pedidos', 'Carrega no marcador de um pedido para o encontrares aqui depois.', '', 'nex:encolhe')
             : vazio('Ainda sem histórico', 'Os teus trabalhos concluídos e cancelados ficam aqui.', '', 'trofeu');
   return pagina('Pedidos', '<button type="button" class="btn pri mini" data-a="novo-pedido">' + ico('mais') + 'Publicar pedido</button>')
     + '<div class="seg" role="group" aria-label="Que pedidos mostrar">' + SEGMENTOS.map(s => '<button type="button" data-a="ped-seg" data-s="' + s[0] + '" aria-pressed="' + (F.pedSeg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>'
