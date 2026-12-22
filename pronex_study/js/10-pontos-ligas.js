@@ -102,7 +102,7 @@ const X16=(()=>{
       else if(t<4&&me>=z){const tgt=lst[z-1],gap=Math.max(1,tgt.s-lst[me].s+1);line='Faltam <b>'+gap+' XP</b> para entrares na zona de subida.';}
       else if(t===4)line='Estás na liga mais alta. Mantém-te fora dos '+z+' últimos.';
       if(down)line='<b>Zona de descida</b> · ganha XP para saíres dos '+z+' últimos.';}
-    return'<div class="card x16lgc"><button type="button" class="x16embb" id="x16-lad" aria-label="Como funcionam as ligas">'+X10.emblem(TIERN[t],62)+'</button><div class="x16lgt"><div class="eyebrow">A tua liga · acaba daqui a '+endsIn()+'</div><b class="x16tc" style="--tc:'+TIERC[t]+'">Liga '+TIERN[t]+'</b><span>'+line+'</span></div><button type="button" class="x15more x16pts" id="x16-pts">Os teus pontos</button></div>';}
+    return'<div class="card x16lgc"><button type="button" class="x16embb" id="x16-lad" aria-label="Como funcionam as ligas">'+X10.emblem(TIERN[t],62)+'</button><div class="x16lgt"><div class="eyebrow">A tua liga · acaba daqui a '+endsIn()+'</div><b class="x16tc" style="--tc:'+TIERC[t]+'">Liga '+TIERN[t]+'</b><span>'+line+'</span></div><button type="button" class="x15more x16pts" id="x16-pts">Os teus pontos</button><div class="pxlg" role="img" aria-label="As cinco ligas, da mais baixa para a mais alta: '+TIERN.join(', ')+'. Estás na Liga '+TIERN[t]+'.">'+TIERN.map((n,i)=>'<span class="'+(i===t?'eu':i<t?'ja':'')+'">'+pxPeca(PXL[n],i===t?56:44)+n+'</span>').join('')+'</div></div>';}
   function syncLine(){const P=(typeof MYP!=='undefined'&&MYP)||PERFIS[uid],S=stats();
     /* 1.19: se o perfil não chegou ao servidor, a pessoa sabe porquê (antes via a sua linha e julgava que estava no ranking) */
     const why=c=>c==='permission-denied'?(fbUser&&!fbUser.emailVerified?'confirma o teu email':(!ME.ranking?'ativa «Aparecer no ranking» nas Definições':'confirma a hora do telemóvel (automática) e abre a app com internet')):'abre a app com internet';
@@ -214,7 +214,7 @@ setInterval(()=>{try{X16.subscribe();}catch(e){}},5000);
   if(!FB||!FB.Fs||!uid||!fbUser||typeof FB.Fs.getDocsFromServer!=='function'||tried>=3)return;tried++;
   FB.Fs.getDocsFromServer(fcol('data/users/'+uid)).then(()=>setTimeout(()=>{HISTSRV=true;lastSync='';syncProfile();},1500)).catch(()=>{});}catch(e){}},2500);}
 /* tocar no XP do topo ou do perfil abre "Os teus pontos" */
-document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#topstats .chipstat,.phead .chipstat');if(c){e.preventDefault();X16.points();}});
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#topstats .chipstat,#v-profile .pxc-n>div');if(c){e.preventDefault();X16.points();}});
 
 /* ===== 1.16.1 · correções do teste completo (gametest) ===== */
 const X17=(()=>{

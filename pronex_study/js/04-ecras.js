@@ -1,6 +1,12 @@
 /* Pronex_Study · 04-ecras.js
    Ecrãs: navegação, sessões de exercícios, Início, Estudar, módulo de Matemática, resultado, Comunidade, Perfil, calculadora e instalação.
    Os ficheiros js/01 a js/11 correm por esta ordem e partilham as mesmas variáveis globais (ver ESTRUTURA.md). */
+/* ================= Ícones =================
+   5.0: os ícones são os da biblioteca comum (comum/icones.js, Phosphor). IC continua a ter os mesmos nomes; «!» = versão cheia. */
+const PXIC={home:'inicio',study:'livro',comm:'conversas',profile:'perfil',flame:'chama!',bolt:'raio!',spark:'brilho',calc:'calculadora',code:'codigo',brain:'cerebro',owl:'estudar',book:'livro',pen:'lapis',col:'colunas',globe:'globo',trophy:'trofeu',target:'alvo',check:'certo',star:'estrela!',crown:'coroa!',info:'info',snow:'floco',img:'imagem',shield:'escudo',ideia:'ideia',download:'descarregar',cube:'cubo',learn:'estudar',heart:'coracao',bubble:'conversas',repeat:'repetir',cal:'calendario'};
+function iconesComuns(){Object.keys(PXIC).forEach(k=>{if(IC[k])IC[k]=pxIco(PXIC[k].replace('!',''),0,PXIC[k].endsWith('!'));});}
+iconesComuns();
+
 /* ================= Navegação ================= */
 /* 1.55: o menu é o mesmo em toda a app PRONEX e está em js/marca.js (pxMenu). Aqui só se diz qual é o ecrã aberto. */
 let lastSocial='chat';
@@ -10,6 +16,11 @@ function menuV(){return view==='comm'?(commTab==='rank'?'rank':commTab==='ai'?'n
 /* cada ecrã do menu tem um endereço (…/pronex_study/#ranking): serve para vir de fora, recarregar e partilhar */
 const MORADAS={home:'',study:'#disciplinas',nex:'#nex',rank:'#ranking',social:'#turma',profile:'#perfil'};
 const ecraDaMorada=h=>Object.keys(MORADAS).find(v=>MORADAS[v]&&MORADAS[v]===h)||'';
+/* 5.0: #disciplina/<id> abre o trilho de uma disciplina (vem do site, das Dúvidas e dos Trabalhos); #procurar abre a pesquisa com o texto que vem da outra parte */
+function abrirMorada(h){const m=/^#disciplina\/([a-z0-9]{2,20})$/.exec(h||'');
+  if(m){if(m[1]==='mat'){modTab='ex';go('module');}else if(window.XD&&XD.DISC.some(d=>d.id===m[1]))XD.open(m[1]);else go('study');return true;}
+  if(h==='#procurar'){go('study');const q=pxProcuraLer();X11.tool('find');const i=document.getElementById('x11-sq');if(i&&q){i.value=q;i.dispatchEvent(new Event('input'));}return true;}
+  return false;}
 function pintarMenu(){pxMenu.pintar({v:menuV(),pontos:{},avisos:typeof X8!=='undefined'?X8.unread():0});}
 pxMenu.procurar=()=>X11.tool('find');pxMenu.avisos=()=>X8.openNotifs();
 function renderChrome(){
@@ -24,7 +35,7 @@ function renderChrome(){
 }
 function go(v){view=v;document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);document.body.classList.toggle('playing',v==='play');if(v!=='play')closePanel();refresh();if(typeof appBar==='function')appBar();window.scrollTo(0,0);}
 pxMenu.abrir=v=>go(v);
-addEventListener('hashchange',()=>{const v=ecraDaMorada(location.hash);if(v&&v!==menuV())go(v);});
+addEventListener('hashchange',()=>{if(abrirMorada(location.hash))return;const v=ecraDaMorada(location.hash);if(v&&v!==menuV())go(v);});
 function refresh(){renderChrome();({home:renderHome,study:renderStudy,module:renderModule,comm:renderComm,profile:renderProfile,play:renderPlay})[view]();}
 function avatar(nick,cor,size,foto){const ini=String(nick||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';const f=typeof safeImg==='function'?safeImg(foto):'';return'<span class="avatar '+(size||'')+' g'+((cor|0)%12)+(f?' ph':'')+'">'+(f?'<img src="'+f+'" alt="">':esc(ini))+'</span>';}
 
@@ -52,10 +63,11 @@ function sessStep(d){const S=st.sess;S.i=Math.max(0,Math.min(S.list.length-1,S.i
 /* ================= Início ================= */
 
 function ringSVG(p){const r=52,c=2*Math.PI*r;return'<svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset=".5" stop-color="#1E3AFF"/><stop offset="1" stop-color="#7B2CFF"/></linearGradient></defs><circle cx="60" cy="60" r="'+r+'" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle cx="60" cy="60" r="'+r+'" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(c*Math.min(1,p)).toFixed(1)+' '+c.toFixed(1)+'"/></svg>';}
-function subjCard(s){const on=!!s.on;let meta='';
-  if(on){const agg=typeAgg(),ts=active(),dom=ts.filter(t=>agg[t]&&agg[t].d>=3&&agg[t].o/agg[t].d>=.8).length;meta='<span>'+dom+'/'+ts.length+' dominados</span><span class="pill new">Ativa</span>';}
-  else meta='<span>Conteúdos a caminho</span><span class="pill soon">Em breve</span>';
-  return'<button type="button" class="subj'+(on?' on1':' off')+'" '+(on?'data-subj="'+s.id+'"':'aria-disabled="true"')+'><span class="ic '+s.g+'">'+IC[s.ic]+'</span><b>'+esc(s.n)+'</b>'+(on?'<span class="dim" style="font-size:.8rem">'+esc(s.mods[0].n)+'</span>':'')+'<div class="meta">'+meta+'</div></button>';}
+/* 5.0: cada disciplina é um mosaico com a sua peça 3D, a barra do que já dominas e uma linha que diz o que fazer */
+function discMosaico(o){return'<button type="button" class="'+(o.cls||'pxdm')+'" '+o.attr+' style="--xd:'+o.cor+'">'+pxPeca(o.peca,112)+'<b>'+esc(o.nome)+'</b><small>'+o.linha+'</small>'+
+  (o.pct?'<span class="pb" role="img" aria-label="'+o.pct+'% dominado"><i style="--p:'+(o.pct/100)+'"></i>'+o.pct+'%</span>':'<span class="pb novo">'+(o.nota||'Começar')+'</span>')+'</button>';}
+function subjCard(s){const agg=typeAgg(),ts=active(),dom=ts.filter(t=>agg[t]&&agg[t].d>=3&&agg[t].o/agg[t].d>=.8).length;
+  return discMosaico({attr:'data-subj="'+s.id+'"',cor:'#7C5CFF',peca:'matematica',nome:s.n,linha:esc(s.mods[0].d),pct:Math.round(dom/Math.max(1,ts.length)*100),nota:Object.keys(agg).length?'A meio':'Começar'});}
 function bindCommon(el){
   el.querySelectorAll('[data-go2]').forEach(b=>b.onclick=()=>{if(b.dataset.go2==='profile')profTab=b.dataset.tab||'edit';go(b.dataset.go2);});
   el.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>startSess('tipo',+b.dataset.tt));
@@ -65,8 +77,8 @@ function bindCommon(el){
 
 /* ================= Estudar ================= */
 function renderStudy(){
-  let h='<div class="pagehead"><div class="eyebrow">Biblioteca</div><h1>Disciplinas</h1><p class="muted">Escolhe uma disciplina. Em cada uma há um trilho de conceitos, do mais simples ao mais exigente.</p></div>';
-  h+='<div class="sect"><div class="subjects">'+SUBJ.map(subjCard).join('')+'</div></div>';
+  let h='<div class="pagehead"><h1>Disciplinas</h1><p class="muted">Cada disciplina tem um trilho de conceitos, do mais simples ao mais exigente.</p></div>';
+  h+='<div class="pxd">'+SUBJ.filter(x=>x.on).map(subjCard).join('')+'</div>';
   const el=document.getElementById('v-study');el.innerHTML=h;bindCommon(el);
 }
 
@@ -139,18 +151,17 @@ function renderHome(){
 const ZIG=[0,70,100,70,0,-70,-100,-70];
 function renderModule(){
   const agg=typeAgg(),A=active(),dom=A.filter(t=>crownsOf(agg[t])>=2).length,nt=nextType(agg),crT=A.reduce((s,t)=>s+crownsOf(agg[t]),0);
-  let h='<button type="button" class="back" data-go2="study">← Disciplinas</button><div class="pagehead"><div class="eyebrow">// matemática · módulo P1</div><h1>Modelos matemáticos<br>para a cidadania</h1><p class="muted">Eleições, partilha, recibo de vencimento, IRS, juros e crédito.</p></div>';
-  h+='<div class="card" style="margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center"><div><b style="font:800 1.4rem var(--f-display)">'+Math.round(crT/Math.max(1,A.length*3)*100)+'<span class="dim" style="font-size:.9rem">%</span></b><div class="dim" style="font-size:.74rem">da matéria dominada</div></div><div><b style="font:800 1.4rem var(--f-display)">'+dom+'</b><div class="dim" style="font-size:.74rem">tipos quase dominados</div></div><div><b style="font:800 1.4rem var(--f-display)">'+(bestSim()!=null?bestSim()+'/14':'—')+'</b><div class="dim" style="font-size:.74rem">melhor simulação</div></div></div>';
-  h+='<div class="sect"><div class="modes">'+
-    '<button type="button" class="mode main" data-mode="sim"><b>Simulação do teste</b><span>14 exercícios pela ordem do teste</span></button>'+
-    '<button type="button" class="mode" data-mode="weak"><b>Pontos fracos</b><span>Onde acertas menos</span></button>'+
-    '<button type="button" class="mode" data-mode="recap"><b>Recapitulação</b><span>Números novos do que já fizeste</span></button>'+
-    '<button type="button" class="mode" data-mode="rev"><b>Revisão dos erros'+(reviewDue().length?' · '+reviewDue().length:'')+'</b><span>O que erraste, na altura certa</span></button></div></div>';
+  const pcm=Math.round(crT/Math.max(1,A.length*3)*100);
+  let h='<button type="button" class="back" data-go2="study">← Disciplinas</button><div class="xdhero" style="--xd:#7C5CFF">'+pxPeca('matematica',92)+'<div><div class="eyebrow">'+dom+' de '+A.length+' tipos dominados</div><h1>Matemática</h1><p>Módulo P1: eleições, partilha, recibo de vencimento, IRS, juros e crédito.</p></div></div>';
+  h+='<div class="nums mt10"><div class="num"><b>'+pcm+'%</b><span>da matéria dominada</span></div><div class="num"><b>'+dom+'</b><span>tipos quase dominados</span></div><div class="num"><b>'+(bestSim()!=null?bestSim()+'/14':'–')+'</b><span>melhor simulação</span></div></div>';
+  h+='<div class="sect"><div class="x8modes mm">'+[['sim','ficha','Simulação do teste','14 exercícios pela ordem do teste'],['weak','alvo','Pontos fracos','Onde acertas menos'],['recap','cartoes','Recapitulação','Números novos do que já fizeste'],['rev','renovar','Revisão dos erros',reviewDue().length?reviewDue().length+' para hoje':'O que erraste, na altura certa']]
+    .map(([k,p,t,d])=>'<button type="button" class="x8mode" data-mode="'+k+'">'+pxPeca(p,52)+'<b>'+t+'</b><span>'+d+'</span></button>').join('')+'</div>'+
+    pxPonte({peca:'comunidade',titulo:'Perguntar sobre Matemática',texto:'Alunos e professores respondem nas Dúvidas',href:'../pronex_link/#perguntar',disc:'mat'})+'</div>';
   h+='<div class="sect"><div class="sect-h"><div class="seg" role="group"><button type="button" data-mt="ex" aria-pressed="'+(modTab==='ex')+'">Trilho</button><button type="button" data-mt="form" aria-pressed="'+(modTab==='form')+'">Fórmulas</button></div>'+
     (modTab==='ex'?'<label class="toggle"><input type="checkbox" id="showall"'+(st.showAll?' checked':'')+'> Borda, Hondt e Sainte-Laguë</label>':'<div class="chips">'+['Eleições','Partilha','Finanças'].map(t=>'<button type="button" class="chip" data-ff="'+t+'" aria-pressed="'+(ff===t)+'">'+t+'</button>').join('')+'</div>')+'</div>';
   if(modTab==='ex'){let i=0;h+='<div class="chapjump">'+TEMAS.map((tm,ci)=>A.some(t=>TYPES[t].t===tm)?'<button type="button" class="chip" data-jump="'+ci+'">'+tm+'</button>':'').join('')+'<button type="button" class="chip" data-jump="boss">Teste final</button></div><div class="trail">';
     TEMAS.forEach((tm,ci)=>{const ts=A.filter(t=>TYPES[t].t===tm);if(!ts.length)return;
-      h+='<div class="chap" id="chap'+ci+'"><span>Capítulo 0'+(ci+1)+' · '+tm+'</span></div>';
+      h+='<div class="chap" id="chap'+ci+'"><span>'+tm+'</span></div>';
       ts.forEach(t=>{const a=agg[t],c=crownsOf(a),cls=c?'s'+c:a?'prog':'new';const x=Math.round(ZIG[i++%ZIG.length]*(innerWidth>900?1.7:1));
         h+='<div class="nrow"><button type="button" class="node '+cls+(t===nt?' rec':'')+'" data-node="'+t+'" style="transform:translateX('+x+'px)">'+(t===nt?'<span class="ring2"></span>':'')+'<span class="hex">'+hexIcon(t)+'</span>'+crownRow(c)+'<span class="lab">'+esc(TYPES[t].n)+'</span></button></div>';});});
     h+='<div class="nrow boss" id="chapboss"><button type="button" class="node boss" data-mode="sim"><span class="hex">'+IC.crown+'</span><span class="lab">Teste final</span><span class="dim" style="font-size:.74rem">Simulação de 14 exercícios</span></button></div></div>';
@@ -379,8 +390,11 @@ const hhmm=ts=>ts?new Date(ts).toLocaleTimeString('pt-PT',{hour:'2-digit',minute
 const MODE={sim:'Simulação do teste',recap:'Recapitulação',tipo:'Por tipo',weak:'Pontos fracos',mix:'Misturado',antes:'Anterior'};
 function renderProfile(){
   const S=stats(),agg=typeAgg();
-  let h='<div class="card phead">'+avatar(ME.nick||'?',ME.cor,'lg',ME.foto)+'<div style="flex:1;min-width:200px"><div class="eyebrow">Nível '+S.lv.n+' · '+S.lv.name+'</div><h1>'+esc(ME.nick||'Sem perfil')+'</h1><p class="muted" style="font-size:.9rem">'+esc([ME.curso,ME.escola].filter(Boolean).join(' · ')||'Completa o teu perfil')+'</p>'+(ME.bio?'<p style="margin-top:6px;font-size:.9rem">'+esc(ME.bio)+'</p>':'')+'</div>'+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chipstat"><span class="flame">'+IC.flame+'</span>'+pl(S.streak,'dia','dias')+'</span>'+(st.frz&&st.frz.have?'<span class="chipstat frz" title="Proteções de sequência: usam-se sozinhas se falhares um dia"><span>'+IC.snow+'</span>'+st.frz.have+'</span>':'')+'<span class="chipstat"><span class="bolt">'+IC.bolt+'</span>'+S.xp+' XP</span></div></div>';
+  /* 5.0: o cabeçalho do perfil é o mesmo aqui e em Trabalhos (comum/pronex.js): estudo e trabalhos lado a lado */
+  const tr=(pxResumoDe('freelancer')||{}).perfil||{},lg=typeof tierOf==='function'?tierOf(weekXP()).name:'Bronze';
+  let h=pxCabecalho({avatar:avatar(ME.nick||'?',ME.cor,'lg',ME.foto),nome:ME.nick||'Sem perfil',etiqueta:'Nível '+S.lv.n+' · '+S.lv.name,linha:esc([ME.curso,ME.escola].filter(Boolean).join(' · ')||'Completa o teu perfil'),bio:ME.bio||'',
+    fichas:'<button type="button" class="x10chip" aria-label="Ver as ligas">'+pxPeca(PXL[lg]||'liga_bronze',24)+'Liga '+esc(lg)+'</button>'+(st.frz&&st.frz.have?'<span class="chipstat frz" title="Proteções de sequência: usam-se sozinhas se falhares um dia"><span>'+IC.snow+'</span>'+st.frz.have+(st.frz.have===1?' proteção':' proteções')+'</span>':''),
+    nums:[[S.streak,S.streak===1?'dia seguido':'dias seguidos','ofensiva'],[pxNum(S.xp),'XP no total','xp'],[tr.concluidos||0,tr.concluidos===1?'trabalho feito':'trabalhos feitos','trabalhos','../pronex_link/#perfil'],[tr.media?String(tr.media).replace('.',','):'–','avaliação média','trofeu','../pronex_link/#perfil']]});
   h+='<div class="sect"><div class="seg" role="group">'+[['stats','Resumo'],['hist','Histórico'],['edit','Editar'],['defs','Definições'],['acc','Conta']].concat(isOwner&&BACKEND==='firebase'?[['adm','Painel']]:[]).map(([k,n])=>'<button type="button" data-pt="'+k+'" aria-pressed="'+(profTab===k)+'">'+n+'</button>').join('')+'</div>';
   if(profTab==='stats'){
     h+='<div class="kpis"><div class="kpi"><div class="v">'+S.total+'</div><div class="s">exercícios feitos</div></div><div class="kpi"><div class="v">'+(S.total?Math.round(S.ok/S.total*100)+'%':'—')+'</div><div class="s">acerto</div></div><div class="kpi"><div class="v">'+bestStreak()+'</div><div class="s">melhor sequência</div></div><div class="kpi"><div class="v">'+((st.frz&&st.frz.have)||0)+'/2</div><div class="s">proteções de sequência</div></div><div class="kpi"><div class="v">'+(bestSim()!=null?bestSim()+'/14':'—')+'</div><div class="s">melhor simulação</div></div></div>';
@@ -415,6 +429,7 @@ function renderProfile(){
   }
   h+='</div>';
   const el=document.getElementById('v-profile');el.innerHTML=h;bindCommon(el);
+  {const c=el.querySelector('.x10chip');if(c)c.onclick=()=>X10.ladder();}
   el.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{profTab=b.dataset.pt;renderProfile();});
   el.querySelectorAll('[data-hf]').forEach(b=>b.onclick=()=>{hf=b.dataset.hf;renderProfile();});
   el.querySelectorAll('[data-cor]').forEach(b=>b.onclick=()=>{el.querySelectorAll('[data-cor]').forEach(x=>x.setAttribute('aria-pressed',x===b));});

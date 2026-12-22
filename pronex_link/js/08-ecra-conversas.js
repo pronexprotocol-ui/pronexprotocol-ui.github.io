@@ -18,7 +18,7 @@ function listaConversas(ativa) {
       + '<div><b>' + esc(x.nome) + '</b><span>' + esc(x.sub) + '</span><span class="ult">' + esc(x.ult) + '</span></div>'
       + '<span class="conv-m">' + (x.em ? '<span class="muted sm">' + quandoCurto(x.em) + '</span>' : '') + (x.n ? '<span class="dot"' + (x.ponto ? ' aria-label="Por ler"' : '') + '>' + (x.ponto ? '' : x.n) + '</span>' : '') + '</span></button>').join('')
       : q ? '<p class="muted mvazio">Nenhuma conversa com esse nome.</p>'
-        : vazio('Ainda não tens conversas', 'Uma conversa abre-se quando um trabalho começa, quando te ligas a alguém ou quando entras num grupo.', '<button type="button" class="btn pri" data-a="ir" data-v="pedidos">Ver pedidos abertos</button>')) + '</div></aside>';
+        : vazio('Ainda não tens conversas', 'Uma conversa abre-se quando um trabalho começa, quando te ligas a alguém ou quando entras num grupo.', '<button type="button" class="btn pri" data-a="ir" data-v="pedidos">Ver pedidos abertos</button>', 'comunidade')) + '</div></aside>';
 }
 // Hora curta para a lista: a hora se foi hoje, «ontem», o dia da semana ou a data.
 function quandoCurto(ms) {

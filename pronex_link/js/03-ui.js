@@ -4,50 +4,9 @@
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const ICO = {
-  gosto: '<path d="M7 11v9H4v-9zM7 11l4-7c1.7 0 2.6 1.2 2.2 2.8L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/>',
-  repetir: '<path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/>',
-  pincel: '<path d="M14 4l6 6-8 8H6v-6zM4 20h4"/>',
-  codigo: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/>',
-  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',
-  camara: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
-  cubo: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12L4 7.5M12 12v9"/>',
-  nota: '<path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
-  lapis: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
-  texto: '<path d="M5 6h14M5 11h14M5 16h9"/>',
-  globo: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.5 3 13.5 0 17M12 3.5c-3 3.5-3 13.5 0 17"/>',
-  calendario: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
-  pino: '<path d="M9 3h6l-1 6 3 3H7l3-3zM12 12v9"/>',
-  chama: '<path d="M12 3c1 3 4 5 4 9a4 4 0 01-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/>',
-  raio: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
-  mais3: '<circle cx="5" cy="12" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="19" cy="12" r="1.600"/>',
-  cadeado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
-  sino: '<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 20a2 2 0 004 0"/>',
-  marcador: '<path d="M6 4h12v17l-6-4-6 4z"/>',
-  certo: '<path d="M5 12l5 5 9-10"/>',
-  partilhar: '<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/>',
-  escudo: '<path d="M12 3l8 3v6c0 4.500-3.200 8-8 9-4.800-1-8-4.500-8-9V6z"/>',
-  ajuda: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 114 2c-.900.700-1.500 1.200-1.500 2.500M12 17.500v.010"/>',
-  imagem: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="M21 16l-5-5-8 8"/>',
-  copiar: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
-  selo: '<circle cx="12" cy="9" r="6"/><path d="M8.500 14l-1.500 7 5-3 5 3-1.500-7"/>',
-  inicio: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
-  pedidos: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
-  pessoas: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.900 6.500 5.500M16 5a3.500 3.500 0 010 7M18 14.800c1.900.700 3.200 2.400 3.600 5.200"/>',
-  conversas: '<path d="M20 12a8 8 0 01-11.800 7L4 20l1.100-4A8 8 0 1120 12z"/>',
-  perfil: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.200 4-6.500 8-6.500s7.200 2.300 8 6.500"/>',
-  mais: '<path d="M12 5v14M5 12h14"/>',
-  voltar: '<path d="M15 5l-7 7 7 7"/>',
-  fechar: '<path d="M6 6l12 12M18 6L6 18"/>',
-  procurar: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/>',
-  enviar: '<path d="M4 12l16-8-6 16-3-6z"/>',
-  bandeira: '<path d="M5 21V4h11l-2 4 2 4H5"/>',
-  lixo: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
-  editar: '<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
-  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/>',
-  ligacao: '<path d="M10 14a4 4 0 005.700 0l3-3a4 4 0 00-5.700-5.700l-1 1M14 10a4 4 0 00-5.700 0l-3 3a4 4 0 005.700 5.700l1-1"/>'
-};
-const ico = n => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICO[n] || '') + '</svg>';
+// 5.0: os ícones vêm da biblioteca comum (comum/icones.js, Phosphor). Aqui só ficam os nomes que nesta secção são outros.
+const ICO = { sino: 'avisos', pedidos: 'documento', pessoas: 'comunidade', editar: 'lapis' };
+const ico = n => pxIco(ICO[n] || n);
 const ESTRELA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="FILL" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3.200l2.700 5.600 6.100.800-4.500 4.300 1.100 6.100L12 17.100 6.600 20l1.100-6.100L3.200 9.600l6.100-.800z"/></svg>';
 function estrelas(n) {
   n = Math.round(n);
@@ -95,7 +54,9 @@ function fichasStudy(uid) {
   const n = v => Number(v) || 0;
   return '<span class="fichas"><span class="ficha">Nível ' + Math.max(1, n(s.nivel)) + '</span><span class="ficha chama">' + ico('chama') + n(s.streak) + (n(s.streak) === 1 ? ' dia' : ' dias') + '</span><span class="ficha raio">' + ico('raio') + n(s.xp).toLocaleString('pt-PT') + ' XP</span></span>';
 }
-const chipArea = id => { const a = AREA(id); return '<span class="chip area" style="--ac:' + a.cor + '">' + (ICO[ICO_AREA[a.id]] ? ico(ICO_AREA[a.id]) : '') + esc(a.nome) + '</span>'; };
+// A peça 3D de uma área (comum/pecas/)
+const pecaArea = id => (PXA[id] || PXA.outra)[0];
+const chipArea = id => { const a = AREA(id); return '<span class="chip area" style="--ac:' + a.cor + '">' + ico(ICO_AREA[a.id]) + esc(a.nome) + '</span>'; };
 // Texto sem acentos e em minúsculas, para a pesquisa encontrar «musica» em «música».
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function chipPrazo(p) {

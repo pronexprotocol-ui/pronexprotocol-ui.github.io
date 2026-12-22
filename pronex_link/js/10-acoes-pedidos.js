@@ -106,6 +106,7 @@ const ACOES = {
   'fechar-folha': () => fecharFolha(),
   ir: d => { if (d.v === 'perfil' && (NAV.v !== 'perfil' || NAV.sub)) F.perfTab = 'resumo'; ir(d.v); },
   voltar: () => voltar(),
+  'ir-area': d => { F.pedArea = d.area; F.pedSeg = 'abertos'; ir('pedidos'); },
   renovar: d => { if (resultado(Loja.renovarPedido(d.id), null, 'O pedido fica aberto mais 30 dias')) desenhar(); },
   'fechar-parado': d => { if (resultado(Loja.cancelarPedido(d.id, 'Já não é preciso.'), null, 'Pedido fechado')) desenhar(); },
   'sem-resposta': () => { RESPOSTA = null; desenhar(); },

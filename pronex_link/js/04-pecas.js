@@ -36,10 +36,12 @@ function irParaAlvo(alvo) { if (!alvo) return; if (alvo.t === 'post') abrir({ t:
 
 const pagina = (titulo, extra) => '<div class="pagehead"><h1>' + esc(titulo) + '</h1>' + (extra || '') + '</div>';
 const btnVoltar = () => '<button type="button" class="back" data-a="voltar">' + ico('voltar') + 'Voltar</button>';
-const vazio = (t, p, btn) => '<div class="vazio"><b>' + esc(t) + '</b><p>' + esc(p) + '</p>' + (btn || '') + '</div>';
+const vazio = (t, p, btn, peca) => '<div class="vazio">' + pxPeca(peca || 'caixa_vazia', 104) + '<b>' + esc(t) + '</b><p>' + esc(p) + '</p>' + (btn || '') + '</div>';
 const tagExemplo = p => (p && p.exemplo ? ' <span class="chip">Exemplo</span>' : '');
 const btnGuardar = (t, id, nome) => { const on = Loja.guardado(t, id); return '<button type="button" class="guard" data-a="guardar" data-t="' + t + '" data-id="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Tirar dos guardados: ' : 'Guardar: ') + esc(nome) + '">' + ico('marcador') + '</button>'; };
 const filtrosArea = (acao, sel) => '<div class="filtros" role="group" aria-label="Área"><button type="button" data-a="' + acao + '" data-area="" aria-pressed="' + (!sel) + '">Todas</button>' + AREAS.map(a => '<button type="button" data-a="' + acao + '" data-area="' + a.id + '" aria-pressed="' + (sel === a.id) + '">' + esc(a.nome) + '</button>').join('') + '</div>';
+// 5.0: escolher a área pela imagem (Trabalhos > Resumo)
+const areasPecas = () => '<div class="pxar" role="group" aria-label="Pedidos por área">' + AREAS.filter(a => a.id !== 'outra').map(a => '<button type="button" data-a="ir-area" data-area="' + a.id + '" style="--ac:' + a.cor + '">' + pxPeca(pecaArea(a.id), 64) + esc(a.nome) + '</button>').join('') + '</div>';
 const quemBtn = (p, linha2) => '<button type="button" class="quem" data-a="ver-pessoa" data-uid="' + esc(p ? p.uid : '') + '">' + avatar(p) + '<div><b>' + esc(p ? p.nome : 'Conta apagada') + tagExemplo(p) + '</b><span>' + esc(linha2 != null ? linha2 : rotuloTipo(p)) + '</span></div></button>';
 
 // O que falta fazer num trabalho, visto por quem está a olhar.
@@ -53,7 +55,7 @@ function proximoPasso(p) {
 }
 function cartaoPedido(p, comPasso) {
   const a = Loja.pessoa(p.uid), passo = comPasso ? proximoPasso(p) : '', n = Loja.propostasDe(p.id).filter(x => x.estado === 'pendente' && x.origem === 'proposta').length;
-  return '<div class="ped">' + btnGuardar('pedidos', p.id, p.titulo) + '<button type="button" class="pedb" data-a="ver-pedido" data-id="' + esc(p.id) + '"><span class="chips">' + chipArea(p.area) + (p.estado !== 'aberto' || comPasso ? chipEstado(p.estado) : '') + (Loja.vagasLivres(p) > 0 && (p.vagas || 1) > 1 ? '<span class="chip ok">' + (Loja.vagasLivres(p) === 1 ? 'Falta 1 na equipa' : 'Faltam ' + Loja.vagasLivres(p) + ' na equipa') + '</span>' : '') + (p.tipo !== 'projeto' ? '<span class="chip">' + esc(TIPO(p.tipo).nome) + '</span>' : '') + chipPrazo(p) + (p.oculto ? '<span class="chip bad">Oculto pela moderação</span>' : '') + '</span><strong class="pedt">' + esc(p.titulo) + '</strong>'
+  return '<div class="ped">' + btnGuardar('pedidos', p.id, p.titulo) + '<button type="button" class="pedb" data-a="ver-pedido" data-id="' + esc(p.id) + '"><span class="pedl">' + pxPeca(pecaArea(p.area), 60) + '<span class="pedl-t"><span class="chips">' + chipArea(p.area) + (p.estado !== 'aberto' || comPasso ? chipEstado(p.estado) : '') + (Loja.vagasLivres(p) > 0 && (p.vagas || 1) > 1 ? '<span class="chip ok">' + (Loja.vagasLivres(p) === 1 ? 'Falta 1 na equipa' : 'Faltam ' + Loja.vagasLivres(p) + ' na equipa') + '</span>' : '') + (p.tipo !== 'projeto' ? '<span class="chip">' + esc(TIPO(p.tipo).nome) + '</span>' : '') + chipPrazo(p) + (p.oculto ? '<span class="chip bad">Oculto pela moderação</span>' : '') + '</span><strong class="pedt">' + esc(p.titulo) + '</strong></span></span>'
     + (passo ? '<p class="passo">' + esc(passo) + '</p>' : '<p>' + esc(p.precisa) + '</p>')
     + '<span class="pe">' + avatar(a, 'p') + '<b>' + esc(a ? a.nome : 'Conta apagada') + '</b>' + (a && a.tipo === 'professor' ? '<span class="chip pri">Professor</span>' : '') + '<span>' + (p.estado === 'aberto' && n ? (n === 1 ? '1 proposta · ' : n + ' propostas · ') : '') + quando(p.criadoEm) + '</span></span></button></div>';
 }

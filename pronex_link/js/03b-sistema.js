@@ -163,3 +163,11 @@ function verApagarAgendado() {
   const r = Loja.apagarConta(); if (r.erro) { toast(r.erro + ' O apagar fica em espera.'); return false; }
   window.pxResumo(null); PILHA.length = 0; NAV = { v: CASA, sub: null }; toast('Os teus dados foram apagados, como pediste há 7 dias.'); return true;
 }
+/* 5.0: os avisos do Study vistos daqui. Os lidos partilham a lista do Study neste aparelho (x8-lidas, até 300 identificadores). */
+const AvisosStudy = {
+  lidos() { try { return new Set(JSON.parse(localStorage.getItem('x8-lidas') || '[]')); } catch (e) { return new Set(); } },
+  lista() { if (!Nuvem.ativa()) return []; const l = this.lidos(); return Nuvem.notifsStudy().map(n => Object.assign({ novo: !l.has(n.id) }, n)).sort((a, b) => b.em - a.em).slice(0, 20); },
+  porLer() { return this.lista().filter(n => n.novo).length; },
+  ler() { const l = this.lidos(), novos = this.lista().filter(n => n.novo); if (!novos.length) return; novos.forEach(n => l.add(n.id)); try { localStorage.setItem('x8-lidas', JSON.stringify([...l].slice(-300))); } catch (e) { /* sem armazenamento */ } }
+};
+let PROCURA = '';   // texto de uma pesquisa que vem do Study (13-arranque.js)

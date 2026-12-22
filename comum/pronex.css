@@ -1,0 +1,234 @@
+/* PRONEX · comum/pronex.css
+   O sistema visual da app (versão 5, 22-12-2026). Um só ficheiro para o Study e o Freelancer; é o último a carregar nas duas partes.
+     1. cores e níveis de fundo         5. menu (barra de baixo, lateral e linha de ecrãs)
+     2. peças 3D                        6. perfil único, pontes e pesquisa cruzada
+     3. botões, cartões e campos        7. Study: Início, disciplinas, ligas, perfil
+     4. estados vazios                  8. Trabalhos e Comunidade
+   Regra de fundo: a profundidade faz-se com três tons de azul e uma linha de luz no topo de cada cartão, não com contornos.
+   As imagens mostram-se sempre inteiras (object-fit: contain), nunca cortadas. */
+
+/* ---------- 1. Cores ---------- */
+html:root{
+  --bg:#080A18;--bg2:#0C0F22;--surface:#12162E;--surface2:#1B2042;--raise:#262C55;--line:#1D2347;--line2:#343C74;
+  --x8-bg:#080A18;--x8-s1:#12162E;--x8-s2:#1B2042;--x8-line:#232A54;
+  --pc:#5B6BFF;--luz:inset 0 1px 0 rgba(170,185,255,.09);--sombra:0 10px 30px -12px rgba(2,4,18,.75);
+  --bt:linear-gradient(180deg,#7E5FFB,#6240EA);--bt-h:linear-gradient(180deg,#8B6FFF,#6D4CF3)
+}
+html.x13light:root,html.claro:root{
+  --bg:#F3F5FC;--bg2:#E9EDF8;--surface:#FFFFFF;--surface2:#EDF0FA;--raise:#DFE4F4;--line:#E0E5F3;--line2:#BFC7E0;
+  --x8-bg:#F3F5FC;--x8-s1:#FFFFFF;--x8-s2:#EDF0FA;--x8-line:#E0E5F3;
+  --luz:inset 0 0 0 1px rgba(30,45,110,.06);--sombra:0 12px 28px -16px rgba(30,45,110,.28);
+  --bt:linear-gradient(180deg,#6A4BFA,#5132DC);--bt-h:linear-gradient(180deg,#7759FF,#5B3BE8)
+}
+html body::after{background:radial-gradient(58rem 30rem at 92% -10%,rgba(98,64,234,.24),transparent 64%),radial-gradient(46rem 26rem at -12% 0,rgba(34,166,247,.13),transparent 62%)!important}
+html.x13light body::after,html.claro body::after{background:radial-gradient(58rem 30rem at 92% -10%,rgba(98,64,234,.10),transparent 64%),radial-gradient(46rem 26rem at -12% 0,rgba(34,166,247,.10),transparent 62%)!important}
+svg[data-pxi]{fill:currentColor!important;stroke:none!important}
+
+/* ---------- 2. Peças 3D ---------- */
+.px3d{display:block;flex:none;object-fit:contain;max-width:none;filter:drop-shadow(0 8px 12px rgba(2,4,20,.45))}
+html.x13light .px3d,html.claro .px3d{filter:drop-shadow(0 8px 12px rgba(40,55,130,.24))}
+@media (prefers-reduced-motion:no-preference){
+  .px3d.flutua{animation:pxFlutua 6s ease-in-out infinite}
+  @keyframes pxFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+}
+
+/* ---------- 3. Botões, cartões e campos ---------- */
+html body .btn.pri,html body .x8p.l,html body .x8p.pri,html body .nvgo,html body .btn.branco{box-shadow:var(--luz),0 6px 18px -8px rgba(98,64,234,.8);transition:transform .12s ease,filter .12s ease}
+html body .btn.pri{background:var(--bt);color:#fff;border:0}
+html body .btn.pri:hover{background:var(--bt-h)}
+html body .btn.pri:active,html body .btn.branco:active,html body .nvgo:active{transform:scale(.98);box-shadow:var(--luz)}
+html body .btn{border-radius:14px}
+html body .btn.branco,html body .nvgo{background:#fff;color:#1A2168;box-shadow:0 8px 20px -10px rgba(4,8,50,.7)}
+html body .btn:not(.pri):not(.branco):not(.vidro):not(.perigo):not(.ghost){border:0;background:var(--surface2);box-shadow:var(--luz)}
+html body .btn:not(.pri):not(.branco):not(.vidro):not(.perigo):not(.ghost):hover{background:var(--raise)}
+html body .card,html body .kpi,html body .x8card,html body .num,html body .nvstat,html body .ped,html body .pes,html body .x11tool,html body .subj,html body .mis{border-color:transparent;box-shadow:var(--luz),var(--sombra)}
+html body .card{border-radius:22px}
+html body .seg{border-color:transparent;background:var(--surface);box-shadow:var(--luz)}
+html body .seg button[aria-pressed="true"]{background:var(--bt);color:#fff}
+html body .filtros button{border-color:transparent;box-shadow:var(--luz)}
+html body .filtros button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+html body .chk input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border-radius:8px;border:2px solid var(--line2);background:var(--surface);display:grid;place-items:center;cursor:pointer}
+html body .chk input[type=checkbox]:checked{background:var(--bt);border-color:transparent}
+html body .chk input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+html body .chk{align-items:center}
+html body select{appearance:none;-webkit-appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-repeat:no-repeat}
+html body input[type=search],html body select{border-color:transparent;box-shadow:var(--luz)}
+html body input[type=search]:focus,html body select:focus{border-color:var(--px-ac)}
+
+/* ---------- 4. Estados vazios ---------- */
+html body .vazio{border:0;background:var(--surface);box-shadow:var(--luz);padding:26px 20px 24px;gap:8px}
+html body .vazio .px3d{margin-bottom:6px}
+html body .vazio b{font-size:19px;letter-spacing:-.01em}
+
+/* ---------- 5. Menu ---------- */
+@media (max-width:900px){
+  html body .tabbar{background:color-mix(in srgb,var(--bg2) 88%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-top:0;box-shadow:0 -1px 0 rgba(150,165,255,.12)}
+  html body .tabbar a{font-weight:600}
+  html body .tabbar a>svg{width:26px;height:26px}
+  html body .tabbar a[aria-current]::before{top:2px;width:46px;height:32px;margin-left:-23px;border-radius:12px;background:color-mix(in srgb,var(--px-ac) 16%,transparent)}
+  html body .tabbar a>*{position:relative}
+  html body .tabbar a .pxb{position:absolute}
+  html body .pxn{border-bottom:0;gap:6px;padding:0 16px;margin-bottom:14px}
+  html body .pxn a{min-height:44px;padding:0 2px;margin-right:14px;font-size:15px;border-top:0}
+  html body .pxn a:last-child{margin-right:0}
+  html body .topbar .icobtn,html body .x8bell{background:var(--surface);box-shadow:var(--luz)}
+}
+@media (min-width:901px){
+  html body .side{gap:14px}
+  html body .snav a>svg,html body .snav button>svg{width:23px;height:23px}
+  html body .snav a[aria-current]{background:var(--surface);box-shadow:var(--luz),var(--sombra)}
+  html body .snav .pxf{border-left:0;margin-left:34px;padding-left:0}
+  html body .snav .pxf a{min-height:38px}
+  html body .snav .pxf a[aria-current]{background:color-mix(in srgb,var(--px-ac) 12%,transparent);box-shadow:none}
+  html body .sidecard{border-color:transparent;box-shadow:var(--luz)}
+}
+
+/* ---------- 6. Perfil único, pontes e pesquisa ---------- */
+.pxc{position:relative;border-radius:26px;background:var(--surface);box-shadow:var(--luz),var(--sombra);overflow:hidden;display:flex;flex-direction:column}
+.pxc-capa{height:112px;background:radial-gradient(120% 160% at 100% 0,color-mix(in srgb,var(--pc) 85%,#fff 0%),transparent 60%),linear-gradient(120deg,#1A2BB8,#5A33DE 60%,#1B8FE0)}
+.pxc-capa:has(img){height:auto;background:var(--surface2)}
+.pxc-capa img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain}
+.pxc-q{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 20px 18px;margin-top:-44px;align-items:flex-start}
+.pxc-q>.av,.pxc-q>.avatar{width:96px!important;height:96px!important;border-radius:28px!important;font-size:36px!important;box-shadow:0 0 0 5px var(--surface);flex:none}
+.pxc-q>.av img,.pxc-q>.avatar img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.pxc-t{flex:1 1 230px;min-width:0;padding-top:56px}
+.pxc-e{font:600 13px/1.3 var(--f-body);color:var(--px-sec)}
+.pxc h1{margin:2px 0 0;font:800 clamp(26px,6.5vw,34px)/1.1 var(--f-display);letter-spacing:-.025em;overflow-wrap:anywhere}
+.pxc p{margin:4px 0 0;color:var(--muted);font-size:15px;line-height:1.45}
+.pxc .pxc-b{color:var(--ink);max-width:62ch}
+.pxc-f{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.pxc-a{display:flex;gap:8px;flex-wrap:wrap;margin:62px 0 0 auto}
+.pxc-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.pxc-n>*{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+.pxc-n>a:hover{background:var(--surface2)}
+.pxc-n>a:focus-visible{outline:2px solid var(--px-ac);outline-offset:-3px}
+.pxc-n span{min-width:0;display:flex;flex-direction:column}
+.pxc-n b{font:800 20px/1.1 var(--f-display);letter-spacing:-.02em;white-space:nowrap}
+.pxc-n small{font:500 12.5px/1.25 var(--f-body);color:var(--muted)}
+@media (max-width:700px){.pxc-n{grid-template-columns:repeat(2,minmax(0,1fr))}.pxc-t{padding-top:4px;flex-basis:100%}.pxc-a{margin:8px 0 0;width:100%}.pxc-a .btn{flex:1 1 140px}}
+.pxp{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:20px;background:var(--surface);box-shadow:var(--luz),var(--sombra);color:var(--ink);text-decoration:none;min-width:0}
+.pxp:hover{background:var(--surface2)}
+.pxp:focus-visible,.pxr a:focus-visible{outline:2px solid var(--px-ac);outline-offset:2px}
+.pxp span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pxp b{font:700 16px/1.25 var(--f-display)}
+.pxp small{font:400 13.5px/1.35 var(--f-body);color:var(--muted)}
+.pxp>svg{flex:none;color:var(--muted)}
+.pxpl{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.pxr{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.pxr a{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 10px;border-radius:14px;color:var(--ink);text-decoration:none}
+.pxr a:hover{background:var(--surface2)}
+.pxr span{display:flex;flex-direction:column;min-width:0}
+.pxr b{font:600 15px/1.3 var(--f-body);overflow-wrap:anywhere}
+.pxr small{font-size:13px;color:var(--muted)}
+
+/* ---------- 7. Study ---------- */
+/* Início: o cartão principal, com a peça da disciplina e o objetivo do dia */
+html body .nvhero{border-radius:26px;padding:22px 20px 20px;gap:18px;background:radial-gradient(90% 130% at 100% 0,color-mix(in srgb,var(--xd,#6F4FF2) 72%,#5A33DE),transparent 68%),linear-gradient(135deg,#1C3FD0,#3A2BB8 70%,#4A26B0);box-shadow:var(--sombra)}
+html body .nvhr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+html body .nvt{font-size:clamp(23px,6.4vw,30px);line-height:1.1;letter-spacing:-.02em}
+html body .nve{color:#DCE6FF}
+.nvmeta{display:flex;flex-direction:column;gap:7px}
+.nvmeta span{display:flex;justify-content:space-between;font:600 13.5px/1.2 var(--f-body);color:#E8EEFF}
+.nvmeta i{display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.22);overflow:hidden}
+.nvmeta i::after{content:"";display:block;height:100%;width:calc(var(--p)*100%);border-radius:8px;background:#fff}
+html body .nvgo{border-radius:14px;height:52px}
+html body .nvstat{flex-direction:row;align-items:center;gap:10px;padding:12px;min-height:66px}
+html body .nvstat>span:last-child{display:flex;flex-direction:column;min-width:0;gap:1px}
+html body .nvstat b{font-size:18px}
+html body .nvstat small{font:500 12.5px/1.2 var(--f-body);color:var(--muted)}
+html body .nvstats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+@media (min-width:1100px){html body .nvhero{padding:28px}}
+/* disciplinas: mosaicos com a peça em grande */
+.pxd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pxd button{--c:var(--xd,#6F4FF2);position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;padding:14px;border:0;border-radius:24px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;
+  background:radial-gradient(110% 80% at 50% 0,color-mix(in srgb,var(--c) 38%,transparent),transparent 72%),var(--surface);box-shadow:var(--luz),var(--sombra);transition:transform .16s ease}
+.pxd button .px3d{align-self:center;margin:4px 0 10px;width:min(112px,70%);height:auto;aspect-ratio:1;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.pxd button:focus-visible{outline:2px solid var(--px-ac);outline-offset:2px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.pxd button:hover{transform:translateY(-3px)}.pxd button:hover .px3d{transform:scale(1.07) rotate(-2deg)}}
+.pxd b{font:700 17px/1.2 var(--f-display);letter-spacing:-.01em}
+.pxd small{font:400 13.5px/1.35 var(--f-body);color:var(--muted)}
+.pxd .pb{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:8px;font:600 12.5px/1 var(--f-body);color:var(--muted)}
+.pxd .pb i{flex:1;height:6px;border-radius:6px;background:var(--surface2);overflow:hidden}
+.pxd .pb i::after{content:"";display:block;height:100%;width:calc(var(--p)*100%);border-radius:6px;background:var(--c)}
+.pxd .novo{color:var(--px-ac)}
+@media (min-width:620px){.pxd{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pxd button{padding:18px}}
+@media (min-width:1100px){.pxd{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.pxd.fila{display:flex;overflow-x:auto;scrollbar-width:none;gap:10px;margin-inline:-16px;padding:2px 16px 10px;scroll-snap-type:x proximity}
+.pxd.fila button{flex:0 0 128px;scroll-snap-align:start;padding:12px;border-radius:20px}
+.pxd.fila button .px3d{width:74px;margin:2px 0 8px}
+.pxd.fila b{font-size:15px}
+@media (min-width:901px){.pxd.fila{margin-inline:0;padding-inline:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));overflow:visible}.pxd.fila button{flex:none}}
+/* topo de uma disciplina */
+html body .xdhero{border:0;border-radius:26px;padding:18px 20px;background:radial-gradient(80% 140% at 0 0,color-mix(in srgb,var(--xd) 42%,transparent),transparent 74%),var(--surface);box-shadow:var(--luz),var(--sombra)}
+html body .xdhero .px3d{margin:-6px 0 -6px -6px}
+/* ferramentas e ligas */
+html body .x11tool .ti{background:transparent!important;width:52px!important;height:52px!important;padding:0!important}
+.pxlg{flex:1 1 100%;display:flex;justify-content:space-between;gap:4px;padding:6px 0 0}
+.pxlg span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 12px/1.2 var(--f-body);color:var(--muted);opacity:.55}
+.pxlg span.eu{opacity:1;color:var(--ink)}
+.pxlg span.ja{opacity:.9}
+
+/* ---------- 8. Trabalhos e Comunidade ---------- */
+html body .hero{border-radius:26px;background:radial-gradient(90% 130% at 100% 0,#7B3FF2,transparent 66%),linear-gradient(135deg,#1C3FD0,#3A2BB8 70%,#4A26B0);box-shadow:var(--sombra)}
+html body .hero::before{display:none}
+.hero-l{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+html body .hero h2{font-size:clamp(23px,6.2vw,30px);line-height:1.12}
+/* áreas: escolher por imagem */
+.pxar{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 10px;scroll-snap-type:x proximity}
+.pxar::-webkit-scrollbar,.pxd.fila::-webkit-scrollbar{display:none}
+.pxar button{flex:0 0 104px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border:0;border-radius:20px;background:radial-gradient(110% 80% at 50% 0,color-mix(in srgb,var(--ac) 30%,transparent),transparent 74%),var(--surface);box-shadow:var(--luz);color:var(--ink);font:600 13px/1.25 var(--f-body);text-align:center;cursor:pointer}
+.pxar button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--px-ac)}
+.pxar button:focus-visible{outline:2px solid var(--px-ac);outline-offset:2px}
+@media (min-width:901px){.pxar{margin-inline:0;padding-inline:0;flex-wrap:wrap;overflow:visible}.pxar button{flex:1 1 104px;max-width:150px}}
+/* pedido: a peça da área à esquerda */
+html body .ped .pedb{position:relative}
+html body .ped .pedp{float:left;margin:0 12px 4px -4px}
+html body .linhaf select{min-height:46px}
+.pedl{display:flex;align-items:flex-start;gap:12px;width:100%;min-width:0}
+.pedl>.px3d{margin:-2px 0 0 -4px}
+.pedl-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+html body .vaga-c{gap:14px;align-items:flex-start}
+html body .conv.av1{align-items:flex-start}
+html body .conv.av1 .wrap{white-space:normal}
+html body a.x8n{color:inherit;text-decoration:none}
+html body a.x8n:focus-visible{outline:2px solid var(--px-ac);outline-offset:2px}
+/* a frase, as ligações e o «aberto a» dentro do cabeçalho do perfil */
+.pxc .rede-cab{padding:16px 20px 18px;margin:0;border:0;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.pxc .rede-cab .destaque{color:var(--ink);font:600 16px/1.45 var(--f-body)}
+.pxc .rede-cab>.ligacao{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:var(--surface2);color:var(--ink);text-decoration:none;font:600 14px/1.3 var(--f-body);text-align:left}
+html body .nums.n1:empty{display:none}
+html body .chip .px3d{margin:-3px 0 -3px -3px;filter:none}
+html body .linhaf .chk{min-height:46px;padding:0 14px 0 11px;border-radius:14px;background:var(--surface);box-shadow:var(--luz);font-weight:600;font-size:14px}
+html body .linhaf .chk select{width:auto;border:0;box-shadow:none;background-color:transparent;min-height:44px;padding-left:4px;font-weight:600}
+
+.pxc .rede-cab span .ligacao{min-height:32px;text-decoration:none;font-weight:600}
+html body .topbar{background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 40%,transparent))!important}
+html body .linhaf{gap:8px}
+html body .linhaf>*{min-width:0}
+html body .linhaf select{max-width:100%}
+html body .x39rep{justify-content:center;margin-top:18px}
+html body .nvestb i{background:var(--surface2)!important;color:var(--ink)!important}
+@media (max-width:480px){html body .hero h2{font-size:23px}html body .hero-l{gap:4px}}
+
+html body .linhaf .chk select{flex:1 1 auto;min-width:0;max-width:100%}
+html body .linhaf>.chk{max-width:100%}
+html body .nvmeta em{font-style:normal}
+html body .x10chip{min-height:36px;padding:4px 14px 4px 8px;font:600 14px var(--f-body);border:0;background:var(--surface2);color:var(--ink);border-radius:999px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;box-shadow:none}
+html body .pagehead{margin-bottom:14px}
+
+/* letras: as etiquetas deixam de imitar código; só o código (Python), a calculadora e o rascunho usam letra de máquina */
+html[data-secao="study"]:root{--f-mono:"Inter","Segoe UI",system-ui,sans-serif}
+html body .tag,html body .pill,html body .chap span,html body .xdtag,html body .xdh3,html body .xdchap>span,html body .xdchap button,html body .help .h-theme,html body .h-formula .lbl,html body .steps-h,html body .goalopt em,html body .week span,html body .x8sec{text-transform:none!important;letter-spacing:0!important;font-family:var(--f-body)!important}
+html body .tag,html body .xdtag,html body .pill{font-size:13px!important;font-weight:600!important;padding:4px 10px!important}
+html body #calc-in,html body .key,html body .res,html body .hist,html body .x16sc,html body .num b,html body .kpi .v{font-variant-numeric:tabular-nums}
+/* faixa de cada tema do trilho: fundo escuro na cor da disciplina, para o título se ler */
+html body .xdchap{background-blend-mode:normal}
+html body .chip.exame{border:0;background:var(--surface2)}
+html body .x8mode .px3d{order:-1;margin:-2px 0 6px -4px}
+html body .x8modes.mm{margin-bottom:12px}
+html body .x11in{font:400 16px/1.4 var(--f-body)}
+.mt10{margin-top:12px}
+html[data-secao="study"] body .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html[data-secao="study"] body .num{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:18px;background:var(--surface);min-width:0}
+html[data-secao="study"] body .num b{font:800 20px/1.1 var(--f-display)}
+html[data-secao="study"] body .num span{font:500 12.5px/1.25 var(--f-body);color:var(--muted)}

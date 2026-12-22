@@ -48,16 +48,18 @@ function ecraEstudo() {
     return topo + '<div class="acoes"><button type="button" class="btn pri" data-a="nova-sessao">' + ico('mais') + 'Marcar uma sessão</button></div>'
       + '<p class="muted">Explicações e estudo em grupo, na escola ou online. Na app não há pagamentos: quem explica ganha experiência e reconhecimento no perfil.</p>'
       + (minhas.length ? '<div class="col"><h2 class="h2">As tuas sessões</h2><div class="lista">' + minhas.map(cartaoSessao).join('') + '</div></div>' : '')
-      + '<div class="col"><h2 class="h2">Próximas sessões</h2>' + filtrosArea('est-area', F.estArea) + (outras.length ? '<div class="lista">' + outras.map(cartaoSessao).join('') + '</div>' : vazio('Não há sessões marcadas', 'Marca uma: escolhe a matéria, o dia, onde é e quantos lugares há.')) + '</div>';
+      + '<div class="col"><h2 class="h2">Próximas sessões</h2>' + filtrosArea('est-area', F.estArea) + (outras.length ? '<div class="lista">' + outras.map(cartaoSessao).join('') + '</div>' : vazio('Não há sessões marcadas', 'Marca uma: escolhe a matéria, o dia, onde é e quantos lugares há.', '', 'calendario')) + '</div>';
   }
   const l = Loja.duvidas({ area: F.estArea, exame: F.estExame, estado: F.estEstado, q: F.estQ });
-  return topo + '<div class="acoes"><button type="button" class="btn pri" data-a="nova-duvida">' + ico('ajuda') + 'Fazer uma pergunta</button></div>'
+  return topo + '<div class="acoes"><button type="button" class="btn pri" data-a="nova-duvida">' + ico('ajuda') + 'Fazer uma pergunta</button></div>' + ponteMateria(F.estArea)
     + '<div class="linhaf"><label class="sr" for="dv-q">Procurar nas dúvidas</label><input type="search" id="dv-q" placeholder="Procurar nas dúvidas" value="' + esc(F.estQ) + '" autocomplete="off">'
     + '<label class="chk">Exame <select id="dv-exame"><option value="">Todos</option>' + EXAMES.map(e => '<option value="' + e[0] + '"' + (F.estExame === e[0] ? ' selected' : '') + '>' + e[0] + ' · ' + esc(e[1]) + '</option>').join('') + '</select></label>'
     + '<label class="chk">Mostrar <select id="dv-estado">' + ESTADOS_DUVIDA.map(e => '<option value="' + e[0] + '"' + (F.estEstado === e[0] ? ' selected' : '') + '>' + e[1] + '</option>').join('') + '</select></label></div>'
     + filtrosArea('est-area', F.estArea)
-    + '<div class="lista" id="duv-lista">' + (l.length ? l.slice(0, 80).map(cartaoDuvida).join('') : vazio(F.estQ || F.estExame || F.estArea || F.estEstado !== 'todas' ? 'Nenhuma dúvida com estes filtros' : 'Ainda não há dúvidas', 'Pergunta o que não percebeste numa aula ou num exame. Alunos e professores respondem.')) + '</div>';
+    + '<div class="lista" id="duv-lista">' + (l.length ? l.slice(0, 80).map(cartaoDuvida).join('') : vazio(F.estQ || F.estExame || F.estArea || F.estEstado !== 'todas' ? 'Nenhuma dúvida com estes filtros' : 'Ainda não há dúvidas', 'Pergunta o que não percebeste numa aula ou num exame. Alunos e professores respondem.', '', 'comunidade')) + '</div>';
 }
+// 5.0: da dúvida para a matéria. Se a área tem disciplina no Study, há um cartão que abre o trilho dela.
+const ponteMateria = area => { const d = (PXA[area] || [])[1]; return d ? pxPonte({ peca: PXD[d][0], titulo: 'Estudar ' + PXD[d][1], texto: 'Abre o trilho de conceitos e pratica', href: pxDisciplina(d) }) : ''; };
 function ecraDuvida(id) {
   const d = Loja.duvida(id);
   if (!d || !Loja.podeVerDuvida(d)) return btnVoltar() + vazio('Dúvida indisponível', 'Pode ter sido apagada ou ocultada.');
@@ -68,7 +70,7 @@ function ecraDuvida(id) {
     + (!minha && !d.oculto ? '<div class="acoes"><button type="button" class="btn pri" data-a="responder-duvida" data-id="' + esc(id) + '">' + (aMinha ? ico('editar') + 'Mudar a minha resposta' : ico('conversas') + 'Responder') + '</button></div>' : '')
     + (minha && !rs.length ? '<div class="aviso">Quando alguém responder, recebes um aviso. Se resolveres sozinho, junta a explicação ao texto: ajuda quem tiver a mesma dúvida.</div>' : '')
     + (minha && rs.length && !d.resolvida ? '<div class="aviso">Alguma resposta resolveu a tua dúvida? Carrega em «Resolveu a minha dúvida» para a marcar.</div>' : '') + '</article>';
-  h += '<h2 class="h2">' + nRespostas(rs.length) + '</h2>';
+  h += ponteMateria(d.area) + '<h2 class="h2">' + nRespostas(rs.length) + '</h2>';
   h += rs.length ? rs.map(r => {
     const a = Loja.pessoa(r.uid), prof = Loja.eProfessor(r.uid), esc1 = d.resolvida === r.id, v = Loja.votosDe(r.id), votei = Loja.votei(r.id);
     return '<article class="card dresp' + (esc1 ? ' escolhida' : '') + (prof ? ' prof' : '') + '" aria-label="Resposta de ' + esc(nomeCurto(a)) + '">'
@@ -99,10 +101,12 @@ function ecraSessao(id) {
   return h + '</div>';
 }
 /* ---------- ações ---------- */
+let PERG = null;   // 5.0: pergunta que vem do Study (disciplina e texto), por preencher no formulário
 function formDuvida(d) {
-  return '<form class="form" novalidate>' + campo('dv-t', 'A tua dúvida numa frase', '<input id="dv-t" maxlength="140" placeholder="Ex.: Como calculo a derivada de uma função composta?" value="' + esc(d ? d.titulo : '') + '">')
-    + campo('dv-x', 'Explica melhor (opcional)', '<textarea id="dv-x" rows="5" maxlength="1500" placeholder="O que já tentaste, em que exercício, onde ficaste parado.">' + esc(d ? d.texto : '') + '</textarea>', 'Não escrevas o teu nome completo, o telefone ou o email.')
-    + (d ? '' : '<div class="linhaf">' + campo('dv-a', 'Disciplina ou área', '<select id="dv-a">' + AREAS.map(a => '<option value="' + a.id + '"' + ((F.estArea || 'mat') === a.id ? ' selected' : '') + '>' + esc(a.nome) + '</option>').join('') + '</select>')
+  const pg = d ? null : PERG;
+  return '<form class="form" novalidate>' + campo('dv-t', 'A tua dúvida numa frase', '<input id="dv-t" maxlength="140" placeholder="Ex.: Como calculo a derivada de uma função composta?" value="' + esc(d ? d.titulo : pg ? pg.titulo : '') + '">')
+    + campo('dv-x', 'Explica melhor (opcional)', '<textarea id="dv-x" rows="5" maxlength="1500" placeholder="O que já tentaste, em que exercício, onde ficaste parado.">' + esc(d ? d.texto : pg ? pg.texto : '') + '</textarea>', 'Não escrevas o teu nome completo, o telefone ou o email.')
+    + (d ? '' : '<div class="linhaf">' + campo('dv-a', 'Disciplina ou área', '<select id="dv-a">' + AREAS.map(a => '<option value="' + a.id + '"' + (((pg && pg.area) || F.estArea || 'mat') === a.id ? ' selected' : '') + '>' + esc(a.nome) + '</option>').join('') + '</select>')
       + campo('dv-e', 'Exame nacional (opcional)', '<select id="dv-e"><option value="">Nenhum</option>' + EXAMES.map(e => '<option value="' + e[0] + '"' + (F.estExame === e[0] ? ' selected' : '') + '>' + e[0] + ' · ' + esc(e[1]) + '</option>').join('') + '</select>') + '</div>'
       + htmlImagem('dv-i', 'Imagem do exercício (opcional)', ''))
     + ERRO + '<button type="submit" class="btn pri w">' + (d ? 'Guardar' : 'Publicar a dúvida') + '</button></form>';
@@ -121,6 +125,7 @@ Object.assign(ACOES, {
   'ver-sessao': d => abrir({ t: 'sessao', id: d.id }, 'estudo'),
   'ver-sala': d => abrirNoMensageiro({ t: 'sala', id: d.id }),
   'nova-duvida': () => folha('Fazer uma pergunta', formDuvida(null), f => {
+    PERG = null;
     const img = campoImagem(f, 'dv-i', '', 900);
     $('form', f).addEventListener('submit', e => { e.preventDefault(); const t = $('#dv-t', f).value, x = $('#dv-x', f).value; verificarAntes([t, x], () => { const r = Loja.perguntarDuvida({ titulo: t, texto: x, area: $('#dv-a', f).value, exame: $('#dv-e', f).value, img: img() }); if (resultado(r, $('.erro', f), 'Dúvida publicada')) abrir({ t: 'duvida', id: r.id }, 'estudo'); }); });
   }),

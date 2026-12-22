@@ -46,15 +46,6 @@
      Cada secção chama pxMenu.pintar({ v, pontos, avisos }) sempre que muda de ecrã, e define pxMenu.abrir(v) (abre um ecrã seu
      sem recarregar a página), pxMenu.procurar e pxMenu.avisos. Os ecrãs da outra secção são ligações normais.
      Para juntar um ecrã ao menu: acrescenta-o em MENU. Os endereços que já existiam (#pedidos, #conversas…) não mudam. */
-  var ICO = {
-    inicio: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
-    estudar: '<path d="M12 3l9 4-9 4-9-4zM7 9v5c0 2 2.5 3 5 3s5-1 5-3V9"/>',
-    trabalhos: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',
-    comunidade: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.500-5.500s5.900 1.900 6.500 5.500M16 5a3.500 3.500 0 010 7M18 14.800c1.900.700 3.200 2.400 3.600 5.200"/>',
-    perfil: '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.200 4-6.500 8-6.500s7.200 2.300 8 6.500"/>',
-    procurar: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',
-    avisos: '<path d="M6 16v-5a6 6 0 1112 0v5l2 2H4zM10 21h4"/>'
-  };
   // cada ecrã: [nome, secção, ecrã dessa secção, endereço]
   var MENU = [
     { id: 'inicio', nome: 'Início', subs: [] },
@@ -64,7 +55,8 @@
     { id: 'perfil', nome: 'Perfil', subs: [['Progresso', 'study', 'profile', '#perfil'], ['Portefólio', 'freelancer', 'perfil', '#perfil']] }
   ];
   var PASTA = { study: '../pronex_study/', freelancer: '../pronex_link/' };
-  var svg = function (id) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[id] + '</svg>'; };
+  // os ícones são os da biblioteca comum (comum/icones.js); o separador aberto usa a versão cheia
+  var svg = function (id, cheio) { return pxIco(id, 0, cheio); };
   var morada = function (s) { return PASTA[s[1]] + s[3]; };
   // O ecrã que um separador abre: «Estudar» abre sempre em Hoje; os outros abrem no primeiro ecrã que já está carregado
   // (o da secção em que a pessoa está), para não recarregar a página sem necessidade.
@@ -82,7 +74,7 @@
       MENU.forEach(function (t) { t.subs.forEach(function (s) { if (s[1] === secao && s[2] === o.v) { tab = t; sub = s; } }); });
       var fora = pxResumoLer()[secao === 'study' ? 'freelancer' : 'study'] || {}, n = function (s) { return (s[1] === secao ? pontos : fora.pontos || {})[s[2]] || 0; };
       var cabeca = function (t) {
-        var soma = t.subs.reduce(function (a, s) { return a + n(s); }, 0), dentro = svg(t.id) + '<span>' + t.nome + '</span>' + ponto(soma);
+        var soma = t.subs.reduce(function (a, s) { return a + n(s); }, 0), dentro = svg(t.id, t === tab) + '<span>' + t.nome + '</span>' + ponto(soma);
         return t.subs.length ? liga(entrada(t), dentro, t === tab ? 'true' : '') : '<a href="../">' + dentro + '</a>';
       };
       var filhos = function (t) { return t.subs.map(function (s) { return liga(s, '<span>' + s[0] + '</span>' + ponto(n(s)), s === sub ? 'page' : ''); }).join(''); };

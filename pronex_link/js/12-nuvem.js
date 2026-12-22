@@ -61,7 +61,7 @@ const Nuvem = (function () {
     const r = lerLocal('rascunho'); if (r) DB.rascunhos[user.uid] = r;
     if (lerLocal('guia')) DB.guia[user.uid] = true;
     ativa = true; estado = 'carregar'; base = new Map(); dados = {}; primeira = {};
-    ouvir();
+    ouvir(); ouvirStudy();
     setTimeout(filaRepetir, 6000);   // 0.24: o que ficou por enviar noutra sessão deste aparelho
   }
   // Registo na Pronex_Study (utilizadores/{uid}): as regras usam-no para o ritmo entre mensagens e publicações.
@@ -189,6 +189,13 @@ const Nuvem = (function () {
     ouvintes.push(Fs.onSnapshot(Q(C('link_cotas'), W('uid', '==', me)), s => { const dia = diaUTC(); let n = 0; s.forEach(d => { const v = d.data(); if (v.dia === dia) n = v.n || 0; }); cota = { dia, n }; }, () => { /* sem cota */ }));
     ouvintes.push(Fs.onSnapshot(Fs.doc(fs, 'link_anuncios', 'atual'), s => { anuncioAtual = s.exists() ? s.data() : null; if (DB) desenhar(); }, () => { anuncioAtual = null; }));
     ouvintes.push(Fs.onSnapshot(Fs.doc(fs, 'link_privado', me), s => { dados.privado = s.exists() ? s.data() : {}; primeira.privado = true; montar('privado'); }, e => erroLeitura(e, 'privado')));
+  }
+  /* 5.0: um só sino. Os avisos do Study (coleção «notifs»: do professor, da turma e de versões) também se leem aqui, em tempo real.
+     Quais já foram lidos fica no aparelho, na mesma lista que o Study usa (x8-lidas): ler num sítio conta para os dois. */
+  let notifsStudy = {};
+  function ouvirStudy() {
+    notifsStudy = {};
+    [['todos', 'todos'], ['eu', user.uid]].forEach(([k, alvo]) => ouvintes.push(Fs.onSnapshot(Fs.query(Fs.collection(fs, 'notifs'), Fs.where('alvo', '==', alvo), Fs.limit(30)), s => { notifsStudy[k] = s.docs.map(d => { const v = d.data(); return { id: d.id, titulo: String(v.titulo || ''), texto: String(v.texto || ''), em: v.criadoEm && v.criadoEm.toMillis ? v.criadoEm.toMillis() : 0 }; }); if (DB) desenhar(); }, () => { notifsStudy[k] = []; })));
   }
   function ouvirMsgs() {
     const ids = new Set(DB.conversas.map(c => c.id));
@@ -547,7 +554,7 @@ const Nuvem = (function () {
   const apagarMsgAdmin = (cid, mid) => Fs.deleteDoc(Fs.doc(fs, 'link_conversas', cid, 'msgs', mid));
   const apagarMsgSala = (sid, mid) => Fs.deleteDoc(Fs.doc(fs, 'link_salas', sid, 'msgs', mid));
 
-  return { disponivel, modoDemo, escolherDemo, iniciar, ativa: () => ativa, estado: () => estado, uid: () => (user ? user.uid : ''), email: () => (user ? user.email : ''), admin: () => admin, professor: () => professor, suspensao: () => susp, identidadeStudy: () => !!perfilStudy, msgsLidas: id => !!dados['msgs#' + id],
+  return { notifsStudy: () => (notifsStudy.todos || []).concat(notifsStudy.eu || []), disponivel, modoDemo, escolherDemo, iniciar, ativa: () => ativa, estado: () => estado, uid: () => (user ? user.uid : ''), email: () => (user ? user.email : ''), admin: () => admin, professor: () => professor, suspensao: () => susp, identidadeStudy: () => !!perfilStudy, msgsLidas: id => !!dados['msgs#' + id],
     verPerguntas, marcarVisto, vistoEm: cid => vistos[cid] || 0, anuncio: () => anuncioAtual, moderador: () => moderador, cotaHoje: () => (cota.dia === diaUTC() ? cota.n : 0), stats: () => statsGeral,
     moderadores: async () => (await Fs.getDocs(Fs.collection(fs, 'link_moderadores'))).docs.map(d => d.id).sort(),
     juntarModerador: email => Fs.setDoc(Fs.doc(fs, 'link_moderadores', String(email).trim().toLowerCase()), { por: user.uid, em: Date.now() }),

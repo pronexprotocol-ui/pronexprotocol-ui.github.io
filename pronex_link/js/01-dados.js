@@ -103,7 +103,7 @@ const PRIORIDADE_DENUNCIA = { assedio: 0, dados_pessoais: 1, ofensivo: 2, improp
 const SUS = ['Gostava de usar esta app com frequência.', 'Achei a app mais complicada do que precisava de ser.', 'Achei a app fácil de usar.', 'Precisava da ajuda de alguém para conseguir usar a app.', 'As várias partes da app estão bem ligadas entre si.', 'Há coisas na app que não batem certo umas com as outras.', 'Acho que a maioria das pessoas aprende a usar a app depressa.', 'Achei a app muito trabalhosa de usar.', 'Senti-me confiante a usar a app.', 'Tive de aprender muita coisa antes de conseguir usar a app.'];
 const notaSUS = r => Array.isArray(r) && r.length === 10 && r.every(x => x >= 1 && x <= 5) ? Math.round(r.reduce((s, x, i) => s + (i % 2 === 0 ? x - 1 : 5 - x), 0) * 2.5) : null;
 // Ícone de cada área (desenhado nos cartões e chips).
-const ICO_AREA = { design: 'pincel', sites: 'codigo', video: 'video', foto: 'camara', '3d': 'cubo', som: 'nota', desenho: 'lapis', texto: 'texto', mat: 'mais', pt: 'texto', ing: 'globo', fq: 'raio', exames: 'selo', outra: 'mais3' };
+const ICO_AREA = { design: 'pincel', sites: 'codigo', video: 'video', foto: 'camara', '3d': 'cubo', som: 'nota', desenho: 'lapis', texto: 'texto', mat: 'calculadora', pt: 'livro', ing: 'globo', fq: 'frasco', exames: 'prova', outra: 'grelha' };
 const diaUTCISO = () => new Date().toISOString().slice(0, 10);
 const diaUTC = () => { const d = new Date(); return d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate(); };
 function pareceContacto(t) {

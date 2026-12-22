@@ -9,6 +9,9 @@ const FILES = [
   '../site.webmanifest',
   './css/marca.css',
   './js/marca.js',
+  '../comum/icones.js',
+  '../comum/pronex.js',
+  '../comum/pronex.css',
   './js/guarda.js',
   './icons/pronex-80.webp',
   './fontes/exo-2-latin.woff2',
@@ -108,6 +111,11 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.origin !== location.origin) return;
+  // 5.0: as peças 3D (comum/pecas/) ficam numa cache comum ao Study, ao Freelancer e ao site; guardam-se à medida que aparecem.
+  if (url.pathname.includes('/comum/pecas/')) {
+    e.respondWith(caches.open('pronex-pecas-1').then((c) => c.match(req).then((hit) => hit || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }))));
+    return;
+  }
   // Conteúdo das disciplinas (disc/*.json): usa o desta versão; sem rede, o de qualquer versão guardada.
   if (url.pathname.includes('/disc/') && url.pathname.endsWith('.json')) {
     e.respondWith(caches.open(DC).then((c) => c.match(req).then((hit) => hit || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; })

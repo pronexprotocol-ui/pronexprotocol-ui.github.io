@@ -500,6 +500,8 @@
     let r = null;
     try { r = determ(q, p, est); } catch (e) { try { console.warn('Nex', e); } catch (x) { } }
     if (!r || !r.text) r = { text: 'Não consegui tratar essa pergunta. Escreve-a de outra forma, com o nome da matéria.', conf: 0, sugestoes: ['O que sabes fazer?'] };
+    // 5.0: o que o Nex não sabe pode perguntar-se às pessoas: abre as Dúvidas com a pergunta já escrita
+    if (r.naoSei && !p.o) r.acoes = (r.acoes || []).concat([{ t: 'Perguntar à comunidade', a: 'com', q }]);
     if (r.modelo) {
       const e0 = await M.ver();
       if ((e0 === 'pronto' || e0 === 'instalado') && M.quota()) {
@@ -558,6 +560,7 @@
       else if (a.a === 'mat') startSess('tipo', a.v);
       else if (a.a === 'ir') go(a.v);
       else if (a.a === 'ferr') XD.load(a.did).then(j => XD.openTools(XD.DISC.find(d => d.id === a.did), j, a.mid || null)).catch(() => { });
+      else if (a.a === 'com') pxPerguntar('', a.q, '');
       else if (a.a === 'inst') IA8.install().then(() => M.ver()).then(() => { if (typeof view !== 'undefined' && view === 'comm' && commTab === 'ai') renderComm(); });
     } catch (e) { }
   };

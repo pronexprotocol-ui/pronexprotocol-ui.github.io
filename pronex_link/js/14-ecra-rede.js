@@ -89,7 +89,7 @@ function ecraRede() {
     const l = Loja.ligados().map(Loja.pessoa).sort((a, b) => a.nome.localeCompare(b.nome, 'pt')), sug = Loja.talvezConhecas(8);
     return topo + blocoConvites()
       + (sug.length ? '<div class="col"><h2 class="h2">Pessoas que talvez conheças</h2><div class="grelha sugs">' + sug.map(cartaoSugestao).join('') + '</div></div>' : '')
-      + '<div class="col"><h2 class="h2">As tuas ligações (' + l.length + ')</h2>' + (l.length ? '<div class="lista">' + l.map(p => '<div class="prop fila">' + quemBtn(p, p.destaque || rotuloTipo(p)) + botaoLigacao(p.uid) + '</div>').join('') + '</div>' : vazio('Ainda não tens ligações', 'Liga-te a colegas e professores: vês primeiro o que publicam e podem trocar mensagens.')) + '</div>'
+      + '<div class="col"><h2 class="h2">As tuas ligações (' + l.length + ')</h2>' + (l.length ? '<div class="lista">' + l.map(p => '<div class="prop fila">' + quemBtn(p, p.destaque || rotuloTipo(p)) + botaoLigacao(p.uid) + '</div>').join('') + '</div>' : vazio('Ainda não tens ligações', 'Liga-te a colegas e professores: vês primeiro o que publicam e podem trocar mensagens.', '', 'comunidade')) + '</div>'
       + (Loja.enviadas().length ? '<details class="recolher"><summary>Pedidos que enviaste (' + Loja.enviadas().length + ')</summary><div class="lista">' + Loja.enviadas().map(x => { const p = Loja.pessoa(x.para); return p ? '<div class="prop fila">' + quemBtn(p, 'Enviado ' + quando(x.em)) + '<button type="button" class="btn mini" data-a="tirar-ligacao" data-uid="' + esc(p.uid) + '">Cancelar</button></div>' : ''; }).join('') + '</div></details>' : '');
   }
   if (seg === 'grupos') {
@@ -118,7 +118,7 @@ function ecraPost(id) {
 /* ---------- Vagas (dentro de Pedidos) ---------- */
 function cartaoVaga(v) {
   const c = Loja.candidatura(v.id), n = v.uid === DB.eu ? Loja.candidaturasDe(v.id).length : 0, tipo = (TIPOS_VAGA.find(t => t[0] === v.tipo) || ['', 'Vaga'])[1];
-  return '<button type="button" class="card vaga-c" data-a="ver-vaga" data-id="' + esc(v.id) + '"><span class="grupo-i" style="--ac:' + esc(AREA(v.area).cor) + '">' + ico(ICO_AREA[v.area] || 'selo') + '</span><span class="vaga-t"><b>' + esc(v.titulo) + '</b><span>' + esc(v.entidade) + (v.local ? ' · ' + esc(v.local) : '') + '</span><span class="chips">' + '<span class="chip">' + esc(tipo) + '</span>' + chipArea(v.area)
+  return '<button type="button" class="card vaga-c" data-a="ver-vaga" data-id="' + esc(v.id) + '">' + pxPeca(pecaArea(v.area), 60) + '<span class="vaga-t"><b>' + esc(v.titulo) + '</b><span>' + esc(v.entidade) + (v.local ? ' · ' + esc(v.local) : '') + '</span><span class="chips">' + '<span class="chip">' + esc(tipo) + '</span>' + chipArea(v.area)
     + (!Loja.vagaAberta(v) ? '<span class="chip">Fechada</span>' : '<span class="chip">Até ' + esc(diaCurto(v.ate)) + '</span>') + (c ? '<span class="chip ok">' + esc(ESTADO_CAND[c.estado]) + '</span>' : '') + (v.uid === DB.eu ? '<span class="chip">' + n + (n === 1 ? ' candidatura' : ' candidaturas') + '</span>' : '') + '</span></span></button>';
 }
 const ESTADO_CAND = { enviada: 'Candidatura enviada', vista: 'Candidatura vista', aceite: 'Candidatura aceite', recusada: 'Não seguiu' };

@@ -14,7 +14,7 @@ function aplicarTema() {
 }
 function pintarBarras() {
   const eu = Loja.eu(); if (!eu) return;
-  const av = Loja.avisosPorLer(), pontos = { conversas: Loja.totalNaoLidas() + Loja.salasPorLer(), trabalhos: Loja.convites().length };
+  const av = Loja.avisosPorLer() + AvisosStudy.porLer(), pontos = { conversas: Loja.totalNaoLidas() + Loja.salasPorLer(), trabalhos: Loja.convites().length };
   const pq = $('#procurar'); if (pq && !pq.innerHTML) pq.innerHTML = ico('procurar');
   window.pxMenu.pintar({ v: NAV.v, pontos, avisos: av });
   guardarResumo(eu, pontos, av);
@@ -28,6 +28,15 @@ function pintarBarras() {
   const trocar = Nuvem.ativa() ? '' : '<button type="button" data-a="trocar">Trocar</button>';
   $('#demo').innerHTML = (sp ? '<span>' + esc(sp) + '</span>' : Nuvem.ativa() ? '' : '<span>Demonstração. Estás a usar a app como <b>' + esc(eu.nome) + '</b>' + (/[.!?]$/.test(eu.nome) ? '' : '.') + '</span>') + trocar;
 }
+// 5.0: passagens que vêm da outra parte: #perguntar abre «Fazer uma pergunta» já preenchida; #procurar abre a pesquisa com o texto
+let PASSAGEM = /^#(perguntar|procurar)$/.test(location.hash) ? location.hash : '';
+if (PASSAGEM === '#perguntar') NAV = { v: 'estudo', sub: null };
+function tratarPassagem() {
+  const p = PASSAGEM; if (!p) return; PASSAGEM = '';
+  if (p === '#perguntar') { PERG = pxPerguntaLer(); F.estSeg = 'duvidas'; if (NAV.v !== 'estudo') ir('estudo'); setTimeout(() => ACOES['nova-duvida'](), 60); }
+  else { PROCURA = pxProcuraLer() || ''; setTimeout(() => ACOES.procurar(), 60); }
+}
+window.addEventListener('hashchange', () => { if (/^#(perguntar|procurar)$/.test(location.hash)) { PASSAGEM = location.hash; if (DB && Loja.eu()) tratarPassagem(); } });
 window.pxMenu.abrir = v => ACOES.ir({ v });   // a mesma ação dos outros botões: fecha folhas e repõe os separadores do ecrã
 window.pxMenu.procurar = () => ACOES.procurar({});
 window.pxMenu.avisos = () => ACOES.avisos({});
@@ -37,7 +46,8 @@ const nomeEcra = v => { for (const t of window.pxMenu.menu) for (const s of t.su
 function guardarResumo(eu, pontos, avisos) {
   if (!Nuvem.ativa()) return;
   const emCurso = Loja.emCurso(), aTratar = emCurso.filter(p => /^(Tens |Falta |Confirma )/.test(proximoPasso(p))).length;
-  window.pxResumo({ nome: String(eu.nome || '').slice(0, 30), trabalhos: emCurso.length, aTratar, avisos, pontos });
+  const nAv = Loja.avaliacoes(DB.eu).length;
+  window.pxResumo({ nome: String(eu.nome || '').slice(0, 30), trabalhos: emCurso.length, aTratar, avisos, pontos, perfil: { concluidos: Loja.concluidos(DB.eu), media: nAv ? Math.round(Loja.media(DB.eu) * 10) / 10 : 0, portefolio: Loja.portefolio(DB.eu).length, ligacoes: Loja.ligados(DB.eu).length } });
 }
 // Ao mudar de ecrã para um que mostra a rede, pede ao servidor o que mudou (a rede não chega em tempo real).
 let ultimoEcraRede = '';
@@ -59,6 +69,7 @@ function desenhar(topo) {
   ent.hidden = true; ent.innerHTML = ''; ent.dataset.k = ''; app.hidden = false; $('#tabbar').hidden = false;
   if (verApagarAgendado()) { desenhar(true); return; }
   if (abrirLigacao()) topo = true;
+  if (PASSAGEM) tratarPassagem();
   // guarda o foco e o texto por enviar, para os repor depois de pintar
   const v = $('#vista'), ativo = document.activeElement, fid = ativo && ativo.id && v.contains(ativo) ? ativo.id : '', pos = fid && ativo.selectionStart != null ? ativo.selectionStart : null;
   // o que se está a escrever em qualquer caixa do ecrã sobrevive a uma nova pintura (por exemplo, quando chegam dados novos)
