@@ -14,6 +14,7 @@ A partir desta versão, o site, o Study e o Freelancer têm o mesmo número.
 - **Início:** topo novo; quem usa a app vê primeiro o seu dia (estudo, trabalhos, conversas, números do perfil e as dez disciplinas). Saem o terminal animado, a faixa de links e a secção «O problema».
 - **Site:** uma peça no topo de cada página, títulos numa só cor, sem etiquetas por cima dos títulos nem letra de máquina.
 - Matemática passa a ter o mesmo topo das outras disciplinas. Reações das publicações com ícones em vez de emojis.
+- Página inicial vista em 21 larguras, de 320 a 1920 px, sem texto cortado nem página mais larga do que o ecrã.
 - Nenhuma chave, campo ou coleção mudou de nome. As regras do Firestore não mudaram.
 - Ensaios: `menu.mjs` confirma as passagens entre partes e que todas as peças existem; `e2e.mjs` e `link-e2e.mjs` confirmam o sino único.
 

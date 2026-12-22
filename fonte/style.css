@@ -3766,7 +3766,7 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
   .parte--estudar { grid-column: 1 / -1; }
   .atalhos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (min-width: 1100px) {
+@media (min-width: 1280px) {
   .parte--estudar { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: var(--s-6); }
   .parte--estudar .atalhos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
@@ -3775,6 +3775,10 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
   .atalhos a { flex-direction: row; justify-content: flex-start; gap: 8px; padding: 9px 10px; font-size: 14px; text-align: left; }
   .atalhos .px3d { width: 40px; }
 }
+
+@media (min-width: 760px) and (max-width: 959px) { .atalhos { gap: 8px; } .atalhos a { padding-inline: 2px; font-size: 12px; } .atalhos--2 a { flex-direction: column; gap: 6px; padding: 14px 6px 12px; text-align: center; } }
+@media (max-width: 379px) { .atalhos a, .atalhos--2 a { gap: 6px; padding: 8px 6px; font-size: 12.5px; } .atalhos .px3d, .atalhos--2 .px3d { width: 32px; } .dia-n a { gap: 8px; padding: 12px 10px; } .dia-n .px3d { width: 32px; } .dia-n b { font-size: 1.1rem; } }
+@media (min-width: 960px) and (max-width: 1279px) { .parte--estudar .atalhos { grid-template-columns: repeat(5, minmax(0, 1fr)); } .fmini { padding: 16px; } .fmini h3 { font-size: 1rem; } .partes { grid-template-columns: minmax(0, 1fr); } .atalhos--2 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .atalhos--2 a { flex-direction: column; gap: 6px; padding: 14px 6px 12px; font-size: 13px; text-align: center; } }
 
 /* Formatos e serviços: a peça de cada formato */
 .fmini .px3d { width: 88px; margin: -6px 0 var(--s-3) -6px; }
@@ -3825,7 +3829,12 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
   .dia-d { margin-inline: 0; padding-inline: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); overflow: visible; }
   .dia-d a { min-width: 0; }
 }
-@media (min-width: 960px) and (max-width: 1240px) { .dia-d { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 960px) and (max-width: 1240px) {
+  .dia-d { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  /* janelas estreitas: o cartão de estudo ocupa a linha toda e os outros dois ficam lado a lado por baixo */
+  .dia-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dia-c--estudar { grid-column: 1 / -1; grid-row: auto; }
+}
 @media (max-width: 480px) { .dia-c--estudar { align-items: flex-start; position: relative; } .dia-c--estudar .px3d { position: absolute; right: 8px; top: 12px; width: 108px; } .dia-c--estudar .dia-t b { max-width: 10ch; min-height: 2.4em; } }
 @media (max-width: 599px) { .hero-visual { width: 236px; margin-bottom: -6px; } .hero { padding-block: var(--s-4) var(--s-5); } }
 /* quem já usa a app não precisa da apresentação dela: fica o painel do dia e, a seguir, os Trabalhos, a Comunidade e o estúdio */
@@ -3833,3 +3842,7 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .tem-dia #apps { padding-top: var(--s-5); }
 .fmini .tag, .lang-switch, .estado-resultado, .rec-price { font-family: var(--font-body); letter-spacing: 0; }
 @media print { .px3d { filter: none; } }
+@media (max-width: 339px) { .atalhos .px3d, .atalhos--2 .px3d { width: 26px; } .atalhos a, .atalhos--2 a { gap: 5px; padding-inline: 5px; font-size: 12px; } }
+/* o email do rodapé parte-se em vez de alargar a página (janelas à volta de 960 px) */
+.footer-grid > * { min-width: 0; }
+.footer-links a { overflow-wrap: anywhere; }
