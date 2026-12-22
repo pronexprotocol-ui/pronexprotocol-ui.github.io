@@ -2,7 +2,7 @@
    Guarda a app no telemóvel para funcionar sem internet.
    Para publicar uma atualização: muda VERSION. A app mostra "Nova versão disponível"
    e só passa para a nova versão quando o utilizador carregar em "Atualizar". */
-const VERSION = 'pronex-study-5.0.0';
+const VERSION = 'pronex-study-6.0.0';
 const FILES = [
   './',
   './index.html',
@@ -12,6 +12,16 @@ const FILES = [
   '../comum/icones.js',
   '../comum/pronex.js',
   '../comum/pronex.css',
+  '../comum/abertura.js',
+  '../comum/cristal3d.js',
+  '../comum/nex3d.js',
+  '../comum/logo.webp',
+  '../comum/abertura/fundo-v.webp',
+  '../comum/nex/normal.webp',
+  '../comum/nex/ola.webp',
+  '../comum/nex/festejar.webp',
+  '../comum/nex/pensar.webp',
+  '../comum/nex/incentivar.webp',
   './js/guarda.js',
   './icons/pronex-80.webp',
   './fontes/exo-2-latin.woff2',
@@ -36,15 +46,13 @@ const FILES = [
   './js/cristal.js',
   './js/nova.js',
   './js/painel.js',
+  './js/foco.js',
   './py-worker.js',
-  './anim/lottie_light.min.js',
   './js/lib/qrcode.min.js',
-  './anim/nex-repouso.json',
-  './anim/nex-festejar.json',
-  './icons/v2/icon-192.png',
-  './icons/v2/icon-512.png',
-  './icons/v2/maskable-512.png',
-  './icons/v2/apple-touch-icon.png','./icons/qr.png',
+  './icons/v3/icon-192.png',
+  './icons/v3/icon-512.png',
+  './icons/v3/maskable-512.png',
+  './icons/v3/apple-touch-icon.png','./icons/qr.png',
   './fontes/inter-latin.woff2',
   './fontes/jetbrains-mono-latin.woff2',
   './fontes/bricolage-latin-700.woff2',
@@ -80,8 +88,11 @@ self.addEventListener('message', (e) => {
 const DISC = ['filosofia', 'portugues', 'ingles', 'desenho', 'teologia', 'modelacao3d', 'python', 'psicologia', 'hca'];
 // 1.27: o conteúdo fica numa cache com a versão, para o código novo nunca correr com conteúdo antigo.
 const DC = 'pronex-disc-' + VERSION;
+// 6.0: as capas pequenas e altas das matérias também ficam guardadas, para a app ter imagem sem internet
+function prefetchCapas() { return caches.open('pronex-pecas-1').then((c) => Promise.all(['mat', ...DISC].flatMap((d) => ['p', 'v'].map((t) => { const u = new URL('../comum/capas/' + d + '-' + t + '.webp', self.registration.scope).href; return c.match(u).then((h) => h || fetch(u).then((r) => { if (r.ok) return c.put(u, r); })).catch(() => { }); })))); }
 function prefetchDisc() { return caches.open(DC).then((c) => Promise.all(DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json']).map((f) => { const u = new URL(f, self.registration.scope).href; return fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); }).catch(() => { }); }))); }
 self.addEventListener('activate', (e) => {
+  prefetchCapas().catch(() => { });
   prefetchDisc().then(() => caches.keys()).then((keys) => Promise.all(keys.filter((k) => k.startsWith('pronex-disc') && k !== DC).map((k) => caches.delete(k)))).catch(() => { });
   e.waitUntil(
     caches.keys()
@@ -112,7 +123,9 @@ self.addEventListener('fetch', (e) => {
   }
   if (url.origin !== location.origin) return;
   // 5.0: as peças 3D (comum/pecas/) ficam numa cache comum ao Study, ao Freelancer e ao site; guardam-se à medida que aparecem.
-  if (url.pathname.includes('/comum/pecas/')) {
+  // 6.0: também as capas, as poses e o modelo do Nex. Os vídeos passam sempre direto para a internet (são grandes e pedidos aos bocados).
+  if (url.pathname.includes('/comum/videos/')) return;
+  if (/\/comum\/(pecas|capas|nex|modelos)\//.test(url.pathname)) {
     e.respondWith(caches.open('pronex-pecas-1').then((c) => c.match(req).then((hit) => hit || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }))));
     return;
   }
@@ -140,7 +153,7 @@ self.addEventListener('push', (e) => {
   const title = String(d.titulo || (p.notification && p.notification.title) || 'Pronex_Study').slice(0, 80);
   const body = String(d.texto || (p.notification && p.notification.body) || '').slice(0, 300);
   e.waitUntil(self.registration.showNotification(title, {
-    body, icon: 'icons/v2/icon-192.png', badge: 'icons/v2/icon-192.png', tag: d.id || undefined, lang: 'pt-PT', data: { url: './' }
+    body, icon: 'icons/v3/icon-192.png', badge: 'icons/v3/icon-192.png', tag: d.id || undefined, lang: 'pt-PT', data: { url: './' }
   }));
 });
 

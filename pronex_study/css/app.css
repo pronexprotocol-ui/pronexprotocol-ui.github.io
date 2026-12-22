@@ -1143,8 +1143,6 @@ body.x11exam [data-tool="help"],body.x11exam #ai-btn,body.x11exam #v-play .ai,bo
 .x11msg .x8nex,.x11rn .x8nex{margin:0;flex:none}
 
 /* ===== 1.12: comunidade e motivação ===== */
-body.x12skin .nex [fill="#9178E6"],.x12sv .nex [fill="#9178E6"]{fill:var(--nex-b)}
-body.x12skin .nex [fill="#B3A2FF"],.x12sv .nex [fill="#B3A2FF"]{fill:var(--nex-l)}
 .x12rx{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}
 .x12r{border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:inherit;border-radius:999px;padding:4px 10px;display:inline-flex;gap:5px;align-items:center;cursor:pointer;font:700 13px inherit;transition:transform .12s}
 .x12r span{font-size:15px;line-height:1}.x12r.on{border-color:var(--x8-yel,#FFC93C);background:rgba(255,201,60,.14)}.x12r:active{transform:scale(.9)}

@@ -63,6 +63,7 @@ async function abrir(browser, nome) {
     ? { ...devices['iPhone 13'], serviceWorkers: 'block', locale: 'pt-PT' }
     : { viewport: { width: 360, height: 780 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: 'pt-PT' };
   const ctx = await browser.newContext(opcoes);
+  await ctx.addInitScript(() => { try { localStorage.setItem('x30-video', '1'); if (!localStorage.getItem('x30-foco')) localStorage.setItem('x30-foco', 'mat'); } catch (e) { /* sem acesso */ } }); // 6.0: sem o vídeo de boas-vindas nem a escolha da matéria por cima
   await ctx.addInitScript(() => {
     window.__T = [];
     const ligar = () => {

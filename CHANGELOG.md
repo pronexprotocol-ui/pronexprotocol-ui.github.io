@@ -3,6 +3,17 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v6.0 · 22-12-2026 · uma matéria de cada vez, o grifo, capas e vídeos (Study 6.0.0, Freelancer 6.0.0)
+- **Estrutura do Estudar:** na primeira vez a pessoa vê o vídeo de boas-vindas e escolhe uma matéria. Só essa aparece em Hoje e em Praticar; as outras ficam guardadas em Matérias, com o progresso. Muda-se a qualquer momento. Ecrãs novos: Hoje (capa, exercício seguinte e caminho do tema), Praticar (todos os treinos em cartões) e Matérias.
+- **O Nex:** passa a ser um grifo de cristal, modelado em Blender (`comum/_fabrico/grifo.py`), com braços, asas, olhos, bico e orelhas articulados. Na app mexe-se em 3D (`comum/cristal3d.js`, `comum/nex3d.js`): acena, aponta, pensa, festeja, abre as asas e acompanha a barra do exercício. Em aparelhos sem WebGL, ou com «Reduzir movimento», mostra-se parado.
+- **Capas:** uma por matéria, por parte da app e por página do site (`comum/capas/`).
+- **Vídeos:** boas-vindas (1 minuto) e um anúncio por matéria (14 segundos), deitados e ao alto (`comum/videos/`), com leitor próprio. Música e sons compostos de raiz em `comum/_fabrico/filme/musica.py`.
+- **Um só cartão** (`pxCartao`) no Study, no Freelancer e no site: imagem 16:9 em cima, nome e uma linha de texto.
+- **Abertura animada:** o logótipo parte-se em cristais e volta a juntar-se; ecrãs de arranque para iPhone e iPad; ícone novo com o logótipo verdadeiro.
+- **Sons:** cada tipo de botão tem o seu, feito no aparelho. Desligam-se em Perfil › Definições.
+- **Site:** topo com o vídeo, quatro caminhos, dez matérias com anúncio, «O que o teu negócio costuma precisar» num só cartão de cada vez, capas no topo das páginas. «O teu dia» mostra só a matéria em foco.
+- **Registos:** só se acrescentaram chaves (`x30-foco`, `x30-video`, `pronex-som`). As regras do Firestore não mudaram.
+
 ## site-v5.0 · 22-12-2026 · tudo ligado, com um visual novo (Study 5.0.0, Freelancer 5.0.0)
 A partir desta versão, o site, o Study e o Freelancer têm o mesmo número.
 - **Peças 3D próprias:** 49 imagens de cristal, feitas em Blender na linguagem do logótipo (`comum/pecas/`, fontes em `comum/_fabrico/`): uma por disciplina, por área de trabalho, por liga, por conquista e por formato de site, mais a cena de abertura. Substituem os quadrados com letras, as medalhas e os hexágonos cinzentos.

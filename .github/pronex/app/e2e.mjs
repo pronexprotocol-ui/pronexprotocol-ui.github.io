@@ -63,6 +63,7 @@ const passo = (t) => { passos.push(t); console.log('  ✓', t); };
 const erros = [];
 async function abrir(browser, tamanho, nome) {
   const ctx = await browser.newContext({ viewport: tamanho, serviceWorkers: 'block', locale: 'pt-PT' });
+  await ctx.addInitScript(() => { try { localStorage.setItem('x30-video', '1'); if (!localStorage.getItem('x30-foco')) localStorage.setItem('x30-foco', 'mat'); } catch (e) { /* sem acesso */ } }); // 6.0: sem o vídeo de boas-vindas nem a escolha da matéria por cima
   const page = await ctx.newPage();
   page.on('pageerror', e => erros.push(`[${nome}] ${e.message}`));
   page.on('console', m => {

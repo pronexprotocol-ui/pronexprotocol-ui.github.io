@@ -44,7 +44,7 @@ const servidor = createServer(async (req, res) => {
 await new Promise(r => servidor.listen(8798, '127.0.0.1', r));
 const BASE = 'http://127.0.0.1:8798';
 const semente = nome => JSON.parse(readFileSync(path.join(AQUI, 'dados-antigos', nome), 'utf8')).localStorage || JSON.parse(readFileSync(path.join(AQUI, 'dados-antigos', nome), 'utf8'));
-const DADOS = Object.assign({}, semente('study-1.48.0.json'), semente('freelancer-0.22.0.json'), { 'pronex-link-modo': 'demo', 'x8-inst': '1' });
+const DADOS = Object.assign({}, semente('study-1.48.0.json'), semente('freelancer-0.22.0.json'), { 'pronex-link-modo': 'demo', 'x8-inst': '1', 'x30-video': '1', 'x30-foco': 'psicologia' });
 const b = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE, headless: true } : { channel: 'chrome', headless: true });
 
 for (const [nome, W, H] of TAMANHOS) {
@@ -78,7 +78,7 @@ for (const [nome, W, H] of TAMANHOS) {
   // o que a pessoa fez no Study aparece no Início
   await p.goto(BASE + '/'); await p.waitForTimeout(300);
   ok(await p.isVisible('#teu-dia') && /^(Bom dia|Boa tarde|Boa noite), \S+/.test(await p.textContent('#dia-titulo')), '«O teu dia» aparece a quem usa a app: ' + (await p.textContent('#dia-titulo')));
-  ok(/exercício|Objetivo/.test(await p.textContent('.dia-grid')), '«O teu dia» diz o que falta estudar: ' + (await p.textContent('.dia-c b')));
+  ok(/exercício|Objetivo/.test(await p.textContent('.dia-grid')), '«O teu dia» diz o que falta estudar: ' + (await p.textContent('.dia-foco .dia-p')));
 
   // todos os ecrãs, a partir do Início, só com cliques no menu
   const MENU = await (async () => { await p.goto(BASE + '/pronex_study/'); await p.waitForTimeout(500); return p.evaluate(() => pxMenu.menu.map(t => ({ n: t.nome, subs: t.subs.map(s => s[0]) }))); })();
@@ -99,12 +99,14 @@ for (const [nome, W, H] of TAMANHOS) {
 
   // tudo ligado: do Início abre-se uma disciplina e uma área; do Study passa-se uma pergunta e uma pesquisa para o Freelancer, já escritas
   await p.goto(BASE + '/'); await p.waitForTimeout(300);
-  await p.click('.dia-d a[href$="#disciplina/psicologia"]'); await p.waitForFunction(() => /Psicologia/.test((document.querySelector('#v-disc .xdhero h1') || {}).textContent || ''), null, { timeout: 15000 }).catch(() => {});
-  ok(/Psicologia/.test(await p.evaluate(() => (document.querySelector('#v-disc .xdhero h1') || {}).textContent || '')), 'do Início, um toque abre a disciplina de Psicologia');
+  // 6.0: o Início mostra só a matéria em foco; o endereço de cada matéria continua a abrir a página dela
+  ok(await p.evaluate(() => document.querySelectorAll('.dia-foco').length === 1 && !document.querySelector('.dia-d')), '«O teu dia» mostra uma só matéria');
+  await p.goto(BASE + '/pronex_study/#disciplina/psicologia'); await p.waitForFunction(() => /Psicologia/.test((document.querySelector('#v-disc h1') || {}).textContent || ''), null, { timeout: 15000 }).catch(() => {});
+  ok(/Psicologia/.test(await p.evaluate(() => (document.querySelector('#v-disc h1') || {}).textContent || '')), 'o endereço da matéria abre a página de Psicologia');
   await limpo(p); await p.click('#v-disc [data-pxperg]'); await p.waitForSelector('.folha #nd-titulo, .folha input', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   ok(await p.evaluate(() => location.pathname.includes('pronex_link') && /Fazer uma pergunta/.test(document.querySelector('.folha').innerText)), 'da disciplina, «Perguntar» abre a pergunta nas Dúvidas');
-  await p.goto(BASE + '/#x'); await p.goto(BASE + '/'); await p.click('.atalhos a[href$="#area/video"]'); await p.waitForFunction(() => typeof F !== 'undefined' && F.pedArea === 'video', null, { timeout: 15000 }).catch(() => {});
-  ok(await p.evaluate(() => typeof F !== 'undefined' && F.pedArea === 'video' && NAV.v === 'pedidos'), 'do Início, «Vídeo» abre os pedidos dessa área');
+  await p.goto(BASE + '/#x'); await p.goto(BASE + '/pronex_link/#area/video'); await p.waitForFunction(() => typeof F !== 'undefined' && F.pedArea === 'video', null, { timeout: 15000 }).catch(() => {});
+  ok(await p.evaluate(() => typeof F !== 'undefined' && F.pedArea === 'video' && NAV.v === 'pedidos'), 'o endereço da área de vídeo abre os pedidos dessa área');
   await p.goto(BASE + '/pronex_study/'); await p.waitForTimeout(500); await limpo(p);
   await p.evaluate(() => X11.tool('find')); await p.fill('#x11-sq', 'video'); await p.click('.pxr a[data-pxq]'); await p.waitForSelector('#pg-q', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   ok(await p.evaluate(() => (document.querySelector('#pg-q') || {}).value) === 'video', 'uma pesquisa feita no Study continua no Freelancer, com o mesmo texto');

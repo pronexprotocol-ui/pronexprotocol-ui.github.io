@@ -42,7 +42,7 @@ await p.goto('http://127.0.0.1:8797/');
 await p.waitForSelector('#f-entrada', { timeout: 15000 });
 await p.fill('#en-nome', 'Kaizer'); await p.fill('#en-curso', '11.º, Multimédia'); await p.check('#en-idade'); await p.check('#en-regras'); await p.click('#f-entrada .btn.pri');
 ok(await p.isVisible('.folha .passosg'), 'cria o perfil e mostra as boas-vindas'); await p.click('.folha .btn.pri');
-await p.waitForSelector('#vista .hero, #vista .pxc, #tabbar', { timeout: 15000 });
+await p.waitForSelector('#vista .fc-trab, #vista .pxc, #tabbar', { timeout: 15000 });
 ok(await p.isVisible('#tabbar'), 'a app arranca e mostra a barra de baixo');
 for (const s of ['Início', 'Pedidos', 'Publicações', 'Rede', 'Conversas', 'Perfil']) {
   await tab(s); await p.waitForTimeout(150);

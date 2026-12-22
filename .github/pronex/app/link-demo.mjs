@@ -82,7 +82,8 @@ await p.goto(ENDERECO);
   // 0.25: 600 → 625 KB. Entraram «Apagados recentemente», «Anular», o aviso de pedido por acabar e o histórico do pedido (5 KB).
   // É tamanho sem compressão; próximo passo antes de voltar a subir: minificar na publicação.
   // 5.0: 625 → 700 KB. Entrou comum/ (ícones, peças, perfil, pontes e estilo), que o Study também usa: descarrega-se uma vez para as duas partes (67 KB; 20 KB comprimidos).
-  ok(r.js + r.css < 700, 'JS e CSS juntos abaixo de 700 KB (' + (r.js + r.css) + ' KB)');
+  // 6.0: 700 → 750 KB. Entraram a abertura, o cartão único, as capas, o som e o leitor de vídeo (comum/), que as três partes partilham; o motor 3D do Nex só chega depois de o ecrã estar pronto.
+  ok(r.js + r.css < 750, 'JS e CSS juntos abaixo de 750 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');
@@ -90,16 +91,16 @@ ok(await p.isVisible('#en-erro'), 'entrada recusa sem as confirmações');
 await p.fill('#en-curso', '11.º, Multimédia'); await p.check('#en-idade'); await p.check('#en-regras'); await p.click('#f-entrada .btn.pri');
 ok(await p.isVisible('.folha .passosg'), 'guia de boas-vindas aparece na primeira entrada'); await shot('guia');
 await p.click('.folha .btn.pri');
-ok(await p.isVisible('.hero') && await p.isVisible('.nums'), 'Início com números da comunidade'); await overflow('Início'); await shot('inicio');
+ok(await p.isVisible('#vista .fc-trab') && await p.isVisible('#vista .fc-trab [data-a="novo-pedido"]'), 'Resumo com a capa de Trabalhos e o botão para pedir'); await overflow('Início'); await shot('inicio');
 
 // ---------- publicar: modelo, rascunho, aviso de nota, prazo ----------
-await p.click('.hero [data-a="novo-pedido"]');
+await p.click('#vista .fc-trab [data-a="novo-pedido"]');
 await p.click('.folha [data-modelo="logo"]');
 ok((await p.inputValue('#np-titulo')).startsWith('Logótipo para') && (await p.inputValue('#np-precisa')).includes('Nome da marca'), 'modelo preenche o pedido');
 await p.fill('#np-titulo', T);
 await p.fill('#np-precisa', 'Preciso que façam o trabalho da disciplina de design, é para nota.');
 ok(await p.isVisible('#np-aviso'), 'aviso quando o texto parece trabalho para nota'); await shot('aviso-nota');
-await p.waitForTimeout(700); await p.keyboard.press('Escape'); await p.click('.hero [data-a="novo-pedido"]');
+await p.waitForTimeout(700); await p.keyboard.press('Escape'); await p.click('#vista .fc-trab [data-a="novo-pedido"]');
 ok(await p.inputValue('#np-titulo') === T, 'rascunho recuperado depois de fechar a folha');
 await p.fill('#np-precisa', 'Um logótipo com uma nota musical, em versão a cores e a uma cor.');
 ok(!(await p.isVisible('#np-aviso')), 'aviso de nota desaparece com texto normal');
@@ -226,7 +227,7 @@ await p.click('[data-a="pn-mod"][data-o="ocultar"]');
 await tab('Pedidos'); ok(!(await p.isVisible('.pedb:has-text("Dúvidas em funções")')), 'pedido ocultado pela moderação sai da lista');
 
 // ---------- segurança igual à Pronex_Study ----------
-await tab('Início'); await p.click('.hero [data-a="novo-pedido"]');
+await tab('Início'); await p.click('#vista .fc-trab [data-a="novo-pedido"]');
 await p.fill('#np-titulo', 'Isto é uma porcaria de puta de pedido'); await p.fill('#np-precisa', 'Texto com mais de quinze letras para passar.'); await p.fill('#np-objetivo', 'Um objetivo qualquer aqui.'); await p.check('#np-nota'); await enviar();
 ok(/insultos/.test(await erroFolha()), 'filtro de insultos da Pronex_Study');
 await p.fill('#np-titulo', 'Cartaz para a festa da turma'); await p.fill('#np-precisa', 'Liga-me para o 912 345 678 e combinamos o cartaz.'); await enviar();
@@ -269,7 +270,7 @@ await p.click('.pnrow:has-text("Inês F.") [data-a="pn-suspender"]'); await p.fi
 ok(await p.isVisible('.pnrow:has-text("Inês F.") .chip.bad'), 'painel suspende uma pessoa');
 await p.click('[data-a="pn-sep"][data-s="reg"]'); ok(await p.isVisible('.aval:has-text("suspender")'), 'registo das ações do administrador');
 await usarComo('Inês F.'); ok(await p.isVisible('#demo.susp'), 'quem está suspenso vê a faixa da suspensão');
-await tab('Início'); await p.click('.hero [data-a="novo-pedido"]'); await p.fill('#np-titulo', 'Pedido de quem está suspenso'); await p.fill('#np-precisa', 'Texto com mais de quinze letras.'); await p.fill('#np-objetivo', 'Um objetivo qualquer.'); await p.check('#np-nota'); await enviar();
+await tab('Início'); await p.click('#vista .fc-trab [data-a="novo-pedido"]'); await p.fill('#np-titulo', 'Pedido de quem está suspenso'); await p.fill('#np-precisa', 'Texto com mais de quinze letras.'); await p.fill('#np-objetivo', 'Um objetivo qualquer.'); await p.check('#np-nota'); await enviar();
 ok(/suspensa/.test(await erroFolha()), 'conta suspensa não publica'); await p.keyboard.press('Escape');
 await usarComo('Kaizer'); await perfTab('painel'); await p.click('[data-a="pn-sep"][data-s="uti"]'); await p.click('.pnrow:has-text("Inês F.") [data-a="pn-retirar"]');
 ok(!(await p.isVisible('.pnrow:has-text("Inês F.") .chip.bad')), 'retirar a suspensão');
@@ -350,11 +351,11 @@ await p.evaluate(id => { location.hash = '#conversa/' + id; }, cv); await p.wait
 ok(await p.isVisible('.mrow.eu .visto'), 'com as duas pessoas de acordo, aparece «Visto» na última mensagem');
 await perfTab('defs'); await p.click('[data-a="visto"]'); await p.evaluate(id => { location.hash = '#conversa/' + id; }, cv); await p.waitForTimeout(200);
 ok(!(await p.isVisible('.mrow.eu .visto')), 'sem o meu «visto» ligado, não vejo o dos outros');
-await tab('Início'); await p.click('.hero [data-a="novo-pedido"]');
+await tab('Início'); await p.click('#vista .fc-trab [data-a="novo-pedido"]');
 await p.fill('#np-titulo', 'Cartaz para o torneio de xadrez'); await p.fill('#np-precisa', 'Cartaz A3 com o horário e o local do torneio.');
 await p.click('#np-modelo'); ok(await p.isVisible('#toast:has-text("Modelo guardado")'), 'guardar um pedido como modelo');
 await p.click('#np-guardar'); ok(!(await p.isVisible('.folha')), 'guardar para mais tarde fecha o formulário');
-await p.click('.hero [data-a="novo-pedido"]'); ok(await p.isVisible('.folha [data-rascunho]') && await p.isVisible('.folha [data-meu]'), 'rascunhos e modelos próprios aparecem no formulário');
+await p.click('#vista .fc-trab [data-a="novo-pedido"]'); ok(await p.isVisible('.folha [data-rascunho]') && await p.isVisible('.folha [data-meu]'), 'rascunhos e modelos próprios aparecem no formulário');
 await p.fill('#np-titulo', ''); await p.click('.folha [data-rascunho] >> nth=0'); ok((await p.inputValue('#np-titulo')) === 'Cartaz para o torneio de xadrez', 'abrir um rascunho preenche o pedido');
 await p.keyboard.press('Escape');
 
@@ -362,7 +363,7 @@ await p.keyboard.press('Escape');
 await tab('Início'); ok(await p.isVisible('.passos1') || (await p.evaluate(() => Loja.primeirosPassos(alertasArea().length).every(x => x.feito))), 'primeiros passos no Início');
 await perfTab('defs'); await p.click('[data-a="glossario"]'); ok(await p.locator('.folha .glossario dt').count() >= 8, 'palavras da app explicadas'); await acess('glossário'); await p.keyboard.press('Escape');
 await p.click('[data-a="como-funciona"]'); ok(await p.isVisible('.folha .aviso.troca'), 'como funciona explica a troca (sem dinheiro, sem nota)'); await p.keyboard.press('Escape');
-await tab('Início'); await p.click('.hero [data-a="novo-pedido"]');
+await tab('Início'); await p.click('#vista .fc-trab [data-a="novo-pedido"]');
 ok(await p.isVisible('#np-q:has-text("Pouco claro")'), 'pedido vazio é «pouco claro»');
 await p.fill('#np-titulo', 'Logótipo para a banda da escola'); await p.fill('#np-precisa', 'Um logótipo com o nome da banda, que funcione a preto e a cores, para cartazes e redes sociais.');
 await p.fill('#np-objetivo', 'Ter uma imagem nossa nos concertos da escola.'); await p.fill('#np-finalidade', 'Banda da escola');
@@ -370,7 +371,7 @@ ok(await p.isVisible('#np-q:has-text("Claro")') && !(await p.isVisible('#np-q:ha
 await p.keyboard.press('Escape');
 
 // ---------- 0.10: pedidos de equipa ----------
-await tab('Início'); await p.click('.hero [data-a="novo-pedido"]');
+await tab('Início'); await p.click('#vista .fc-trab [data-a="novo-pedido"]');
 await p.click('.folha [data-tipo="equipa"]'); ok(await p.isVisible('#np-vagas'), 'pedido de equipa pergunta quantas pessoas');
 await p.selectOption('#np-vagas', '3'); await p.fill('#np-titulo', 'Equipa para a curta-metragem da escola');
 await p.fill('#np-precisa', 'Procuro quem trate do som e da montagem de uma curta de cinco minutos.'); await p.fill('#np-objetivo', 'Apresentar a curta no festival da escola.');
@@ -669,7 +670,7 @@ await p.evaluate(() => { F.estSeg = 'duvidas'; F.estEstado = 'todas'; desenhar()
 // ---------- definições, limites, dados e conta ----------
 await perfTab('defs'); await p.click('[data-a="texto"][data-t="grande"]'); ok(await p.evaluate(() => document.documentElement.classList.contains('grande')), 'texto maior'); await overflow('texto maior'); await p.click('[data-a="texto"][data-t="normal"]');
 await perfTab('defs'); await p.click('[data-a="tema"][data-t="claro"]'); await shot('perfil-claro'); await tab('Início'); await shot('inicio-claro');
-await p.reload(); ok(await p.isVisible('.hero') && await p.evaluate(() => document.documentElement.classList.contains('claro')), 'dados e tema ficam guardados');
+await p.reload(); ok(await p.isVisible('#vista .fc-trab') && await p.evaluate(() => document.documentElement.classList.contains('claro')), 'dados e tema ficam guardados');
 for (const a of ['como-funciona', 'instalar', 'novidades', 'regras']) { await perfTab('defs'); await p.click(`[data-a="${a}"]`); ok(await p.isVisible('.folha'), 'abre ' + a); await p.keyboard.press('Escape'); }
 await perfTab('conta'); await p.click('[data-a="exportar"]'); await p.waitForTimeout(300); ok(await p.isVisible('#toast') || await p.isVisible('.folha textarea'), 'copiar os meus dados'); await p.keyboard.press('Escape');
 const lim = await p.evaluate(() => { let r; for (let i = 0; i < 6; i++) r = Loja.publicarPedido({ tipo: 'projeto', area: 'video', titulo: 'Pedido de teste ' + i, precisa: 'Texto com mais de quinze letras.', objetivo: 'Um objetivo qualquer.', naoNota: true }); return r.erro || ''; });
@@ -684,7 +685,7 @@ ok(await p.evaluate(() => DB.pedidos.some(x => x.titulo.includes('clube de músi
 
 // ---------- dados gravados pela versão 0.1 continuam a abrir ----------
 await p.evaluate(() => { const d = JSON.parse(localStorage.getItem('pronex-link-v1')); d.v = 1; ['avisos', 'perguntas', 'recs', 'guardados', 'bloqueios', 'rascunhos', 'guia', 'texto'].forEach(k => delete d[k]); Object.values(d.pessoas).forEach(x => { delete x.foto; delete x.ferramentas; delete x.niveis; delete x.horas; }); d.pedidos.forEach(x => { delete x.tarefas; delete x.entregas; delete x.formato; delete x.img; }); d.eu = 'ex_rita'; localStorage.setItem('pronex-link-v1', JSON.stringify(d)); });
-await p.reload(); ok(await p.isVisible('#vista .pxc, #vista .hero') && await p.evaluate(() => DB.v === 2 && Array.isArray(DB.pedidos[0].tarefas)), 'dados da versão 0.1 são convertidos sem erros');
+await p.reload(); ok(await p.isVisible('#vista .pxc, #vista .fc-trab') && await p.evaluate(() => DB.v === 2 && Array.isArray(DB.pedidos[0].tarefas)), 'dados da versão 0.1 são convertidos sem erros');
 for (const s of ['Pedidos', 'Rede', 'Conversas', 'Perfil']) { await tab(s); await overflow(s + ' (dados antigos)'); }
 
 console.log(erros.length ? '\nPROBLEMAS:\n' + erros.join('\n') : '\nSem erros.');

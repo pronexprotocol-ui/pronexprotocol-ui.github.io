@@ -175,7 +175,9 @@
     const el = host(); const D = DISC.find(x => x.id === S.disc); if (!D) { go('study'); return; }
     if (S.sess) { renderSess(el); return; }
     el.innerHTML = '<div class="xdload"><span class="xdspin"></span>A abrir ' + E(D.n) + '…</div>';
-    load(D.id).then(j => { if (view !== 'disc' || S.disc !== D.id || S.sess) return; S.mod ? renderMod(el, D, j) : renderDisc(el, D, j); })
+    // um endereço de matéria abre-se logo ao arrancar: espera-se que os scripts todos da página (o último é foco.js) já tenham corrido
+    const pronta = document.readyState === 'loading' ? new Promise(r => addEventListener('DOMContentLoaded', r, { once: true })) : null;
+    Promise.all([load(D.id), pronta]).then(([j]) => { if (view !== 'disc' || S.disc !== D.id || S.sess) return; S.mod ? renderMod(el, D, j) : renderDisc(el, D, j); })
       .catch(() => { el.innerHTML = '<div class="xdwrap"><button type="button" class="xdback" data-xd="back">← Disciplinas</button><div class="card"><h2>' + E(D.n) + '</h2><p class="muted">Ainda não foi possível abrir os conteúdos desta disciplina. Liga-te à internet e tenta outra vez (depois fica disponível sem rede).</p></div></div>'; bind(el); });
   }
   function ring(pc, c) { const r = 26, C = 2 * Math.PI * r; return '<svg class="xdring" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="var(--x8-line,rgba(255,255,255,.12))" stroke-width="7"/><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="' + c + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - pc / 100)) + '" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">' + pc + '%</text></svg>'; }
@@ -253,14 +255,13 @@
     const st0 = stat(D.id), ns = trail(j), gs = groups(j); let g = S.grp && gs.some(x => x.k === S.grp) ? S.grp : 'a' + curAno(j, st0); S.grp = g;
     const main = ns.filter(nd => nd.grp[0] === 'a'), mainDone = main.filter(nd => nodeState(nd, st0).done).length, pc = main.length ? Math.round(mainDone / main.length * 100) : 0;
     const pool = ns.filter(nd => nd.grp === g), nx = pool.find(nd => !nodeState(nd, st0).done), dv = due(j, st0), title = j.titulo_app || D.n;
-    let h = '<div class="xdwrap"><button type="button" class="xdback" data-xd="back">← Disciplinas</button>';
-    h += '<div class="xdhero" style="--xd:' + D.cor + '">' + pxPeca((PXD[S.disc] || ['estudar'])[0], 92) + '<div><div class="eyebrow">' + mainDone + ' de ' + main.length + ' conceitos dominados</div><h1>' + E(title) + '</h1><p>' + E(D.d) + '</p></div>' + ring(pc, D.cor) + '</div>';
+    const emFoco = FOCO.id() === D.id;
+    let h = '<div class="xdwrap xdmapa">' + pxTopo({ id: D.id, cor: D.cor, nome: title, feitos: mainDone, total: main.length, voltar: 'data-xd="back"', volta: emFoco ? 'Hoje' : 'Matérias', foco: !emFoco });
     h += '<div class="xdyears" role="tablist" aria-label="Ano">' + gs.map(x => '<button type="button" role="tab" aria-selected="' + (x.k === g) + '" class="' + (x.k === g ? 'on' : '') + '" data-xd="grp" data-g="' + x.k + '">' + E(x.n) + '</button>').join('') + '</div>';
     if (g === 'e') h += '<p class="xdnote">' + E(j.mapa.extra.nota || 'Matéria que não faz parte do programa do secundário. Fica para quem quiser ir mais longe.') + '</p>';
     h += '<div class="xdacts">' + (nx ? '<button type="button" class="x8p l" data-xd="cpt" data-n="' + E(nx.id) + '">' + (pool.some(nd => nodeState(nd, st0).done) ? 'Continuar' : 'Começar') + ': ' + E(nx.lab) + '</button>' : '<button type="button" class="x8p l" data-xd="teste">Dominaste tudo! Faz um teste de 10 perguntas</button>') + '</div>';
     const nFade = main.filter(nd => { const m = memoria(nd, st0); return m && m.fade; }).length;
     h += '<div class="xdquick">' + (nFade ? '<button type="button" data-xd="mem" class="xdmem"><b>' + nFade + '</b><span>a desvanecer</span></button>' : '') + (dv.length ? '<button type="button" data-xd="rev"><b>' + dv.length + '</b><span>para rever</span></button>' : '') + '<button type="button" data-xd="cards"><b>' + Math.min(15, flashDue(D.id, j)) + '</b><span>cartões hoje</span></button>' + (D.id === 'ingles' ? '<button type="button" data-xd="ouvir"><b>' + IC2.ear + '</b><span>ouvir</span></button>' : '') + '<button type="button" data-xd="teste"><b>10</b><span>perguntas no teste</span></button><button type="button" data-xd="tools"><b>' + IC2.tool + '</b><span>fichas</span></button></div>';
-    h += pxPonte({ peca: 'comunidade', titulo: 'Perguntar sobre ' + D.n, texto: 'Alunos e professores respondem nas Dúvidas', href: '../pronex_link/#perguntar', disc: D.id });
     h += '<div class="trail xdtrail" style="--xd:' + D.cor + '">'; let z = 0, lastT = null, tn = 0;
     pool.forEach(nd => {
       if (nd.tema !== lastT) { lastT = nd.tema; tn++; const tp = pool.filter(x => x.tema === nd.tema), td = tp.filter(x => nodeState(x, st0).done).length;
@@ -269,7 +270,7 @@
       const cls = s0.done ? 's' + s0.stars : isNext ? 'prog' : part ? 'prog' : 'new', x = Math.round(ZIG[z++ % ZIG.length] * (innerWidth > 900 ? 1.7 : Math.min(1, Math.max(0.5, (innerWidth - 160) / 260))));
       h += '<div class="nrow"><button type="button" class="node ' + cls + (isNext ? ' rec' : '') + (mem && mem.fade ? ' fade' : '') + '" data-xd="cpt" data-n="' + E(nd.id) + '" aria-label="' + E(nd.lab + ', ' + (s0.done ? s0.stars + ' de 3 coroas' + (mem && mem.fade ? ', a desvanecer: revê para não esquecer' : '') : isNext ? 'a seguir' : 'por fazer') + ', ' + nd.items.length + ' exercícios') + '" style="transform:translateX(' + x + 'px)' + (mem ? ';--mem:' + memFrac(mem).toFixed(2) : '') + '">' + (isNext ? '<span class="ring2"></span>' : '') + '<span class="hex">' + (CIC[nd.c.icone] || CIC.ideia) + '</span>' + (mem && mem.fade ? '<span class="xdfade" aria-hidden="true">' + IC2.clock + '</span>' : '') + crownRow(s0.done ? s0.stars : 0) + '<span class="lab">' + E(nd.lab) + '</span></button></div>';
     });
-    h += '</div><p class="hint">' + kindsHint(D.id) + '</p></div>';
+    h += '</div>' + pxPonte({ peca: 'comunidade', titulo: 'Ficaste com uma dúvida?', texto: 'Pergunta sobre ' + D.n + ' a alunos e professores', href: '../pronex_link/#perguntar', disc: D.id }) + '<p class="hint">' + kindsHint(D.id) + '</p></div>';
     el.innerHTML = h; bind(el, j);
     setTimeout(() => { const r = el.querySelector('.node.rec'); /* 1.27: só desce se o conceito atual estiver abaixo do ecrã; o título e o «voltar» ficam à vista */ if (r && !S.noScroll) { const y = r.getBoundingClientRect().top; if (y > innerHeight - 120) r.scrollIntoView({ block: 'center' }); } S.noScroll = false; }, 30);
   }
@@ -351,7 +352,7 @@
   function bind(el, j) {
     el.querySelectorAll('[data-xd]').forEach(b => b.onclick = () => {
       const a = b.dataset.xd, D = S.disc;
-      if (a === 'back') { go('study'); return; }
+      if (a === 'back') { back(); return; }
       if (a === 'disc') { S.mod = null; render(); scrollTo(0, 0); return; }
       if (a === 'mod' || a === 'cont') { S.mod = b.dataset.m; render(); scrollTo(0, 0); return; }
       if (a === 'node' && b.dataset.lock) { T('Termina primeiro a lição assinalada com «aqui».'); return; }
@@ -424,8 +425,10 @@
   /* ---------- sessão de prática ---------- */
   function start(j, list, title, exam, opt) {
     if (!list.length) { T('Não há exercícios aqui por agora.'); return; }
-    hush(); S.sess = Object.assign({ j, list: list.slice(), i: 0, title, exam: !!exam, res: {}, att: {}, drafts: {}, shown: {}, combo: 0, best: 0, first: {}, xp0: xpNow() }, opt || {}); render(); scrollTo(0, 0);
+    hush(); S.sess = Object.assign({ j, list: list.slice(), i: 0, title, exam: !!exam, res: {}, att: {}, drafts: {}, shown: {}, combo: 0, best: 0, first: {}, xp0: xpNow(), volta: view === 'home' || view === 'pratica' ? view : '' }, opt || {}); render(); if (view !== 'disc') { host(); go('disc'); } scrollTo(0, 0);
   }
+  // sai da sessão para o sítio de onde ela começou
+  function sair(s) { S.sess = null; if (s && s.volta) go(s.volta); else render(); }
   const xpNow = () => { try { return X16.total(); } catch (e) { return 0; } };
   const hush = () => { try { speechSynthesis.cancel(); } catch (e) { } };
   // rascunhos (escrita e código) guardados no dispositivo até acertares
@@ -524,7 +527,7 @@
   function bindSess(el, it) {
     const s = S.sess, q = sel => el.querySelector(sel);
     el.querySelectorAll('[data-xs="quit"]').forEach(b => b.onclick = () => {
-      const quit = () => { hush(); if (s.duel && !s.sent) { s.sent = 1; duelSend(s); } S.sess = null; render(); };
+      const quit = () => { hush(); if (s.duel && !s.sent) { s.sent = 1; duelSend(s); } sair(s); };
       const busy = !s.done && (Object.keys(s.res).length || Object.values(s.drafts).some(v => v && (typeof v === 'string' ? v.trim() : v.img || v.drawn)));
       if (!busy || typeof X11 === 'undefined') { quit(); return; }
       const sh = X11.sheet('Sair da ' + (s.duel ? 'partida' : s.exam ? 'prova' : 'lição') + '?', '<p>' + (s.duel ? 'Se saíres agora, o duelo acaba com as respostas que já deste.' : 'O que já respondeste fica guardado. ' + (s.node ? 'A lição só fica feita quando chegares ao fim.' : '')) + '</p><div class="xdacts"><button type="button" class="x8p gh" id="xd-q-no">Continuar</button><button type="button" class="x8p l" id="xd-q-yes">Sair</button></div>');
@@ -539,10 +542,10 @@
     const sp = q('#xd-spk'); if (sp) sp.onclick = () => speak(it._excerto);
     const nx = q('#xd-next'); if (nx) nx.onclick = () => { hush(); if (s.i < s.list.length - 1) { s.i++; render(); scrollTo(0, 0); } else { s.done = true; render(); scrollTo(0, 0); } };
     const again = q('#xd-again'); if (again) again.onclick = () => start(s.j, shuffle(s.list.filter(x => !(s.res[KK(x)] && s.res[KK(x)].ok))), s.title);
-    const back = q('#xd-end'); if (back) back.onclick = () => { const home = s.from === 'home'; S.sess = null; S.noScroll = false; if (home) go('home'); else render(); };
+    const back = q('#xd-end'); if (back) back.onclick = () => { S.noScroll = false; if (s.from === 'home') { S.sess = null; go('home'); } else sair(s); };
     const cont = q('#xd-cont'); if (cont) cont.onclick = () => { if (s.j.mapa) { const nd = trail(s.j).find(x => x.id === cont.dataset.n); if (nd) startConcept(s.j, nd); } else startNode(s.j, cont.dataset.n); };
     const fr = q('#xd-frev'); if (fr) fr.onclick = () => { s.drafts[KK(it)] = 1; render(); };
-    const adv = () => { if (s.i < s.list.length - 1) { s.i++; render(); } else { S.sess = null; T('Cartões revistos. Voltam quando for altura de os rever.'); render(); } };
+    const adv = () => { if (s.i < s.list.length - 1) { s.i++; render(); } else { T('Cartões revistos. Voltam quando for altura de os rever.'); sair(s); } };
     const fy = q('#xd-fyes'); if (fy) fy.onclick = () => { flashRate(it, true); s.combo++; s.best = Math.max(s.best, s.combo); adv(); };
     const fn = q('#xd-fno'); if (fn) fn.onclick = () => { flashRate(it, false); s.combo = 0; adv(); };
     if (s.done) return;
@@ -628,12 +631,12 @@
     if (s.mem && s.j) { if (!s.memDone) { s.memDone = []; const st1 = stat(s.j.disc); s.mem.forEach(id => { const nd = trail(s.j).find(x => x.id === id); if (!nd) return; const its = ex.filter(x => nd.items.some(i => i.id === x.id)); if (its.length && its.every(x => s.first[x.id])) { saveNode(s.j.disc, id, nodeState(nd, st1).stars); s.memDone.push(nd.lab); } }); }
       memMsg = '<p class="muted xdmemmsg">' + (s.memDone.length ? 'Brilho recuperado: ' + E(s.memDone.join(', ')) + '. A próxima revisão destes conceitos fica mais afastada.' : 'Nenhum conceito ficou com tudo certo à primeira: voltam a aparecer para rever.') + '</p>'; }
     if (s.duel) return '<div class="xdwrap"><div class="card xdsum"><div class="eyebrow">' + E(s.title) + '</div><h1>' + Math.min(5, ok1) + ' de 5</h1><p class="muted">O resultado foi enviado. Vês quem ganhou na Comunidade, em Duelos, quando o teu colega jogar.</p>' + review(s, ex) + '<div class="xdacts"><button type="button" class="x8p l" id="xd-end">Fechar</button></div></div></div>';
-    return '<div class="xdwrap"><div class="card xdsum"><div class="eyebrow">' + E(s.title) + '</div>' +
+    return '<div class="xdwrap"><div class="card xdsum">' + pxNex(!passed || (n && ok1 / n < 0.5) ? 'triste' : 'festejar', 190, true) + '<div class="eyebrow">' + E(s.title) + '</div>' +
       (s.exam ? '<h1>' + ok1 + ' de ' + n + ' certas</h1><p class="xdnota">' + nota.toLocaleString('pt-PT') + ' valores</p>' : '<div class="xdstars">' + [1, 2, 3].map(k => '<span class="' + (k <= stars ? 'on' : '') + '">' + ((typeof IC !== 'undefined' && IC.crown) || '★') + '</span>').join('') + '</div><h1>' + (!passed ? 'Quase!' : stars === 3 ? 'Perfeito!' : stars === 2 ? 'Muito bem!' : (s.j && s.j.mapa ? 'Conceito dominado!' : 'Lição feita!')) + '</h1>' + (!passed ? '<p class="muted">' + (s.j && s.j.mapa ? 'Para dominar este conceito precisas de acertar pelo menos 60%. Treina outra vez: os exercícios voltam noutra ordem.' : 'Para passar à lição seguinte precisas de acertar pelo menos 60%. Repete esta lição: os exercícios voltam noutra ordem.') + '</p>' : '')) +
       '<div class="xdsg"><div><b>+' + xp + '</b><span>XP</span></div><div><b>' + (n ? Math.round(ok1 / n * 100) : 0) + '%</b><span>à primeira</span></div><div><b>' + s.best + '</b><span>seguidas</span></div></div>' +
       memMsg + (okAll < n ? '<p class="muted">Os que falhaste voltam na Revisão de hoje, daqui a umas horas.</p>' : (ex.some(x => s.res[KK(x)] && s.res[KK(x)].rt) ? '<p class="muted">Os exercícios em que já tinhas acertado não dão XP outra vez.</p>' : '')) +
       (n ? review(s, ex) : '') +
-      '<div class="xdacts">' + (s.node && !passed ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(s.node) + '">' + (s.j && s.j.mapa ? 'Treinar outra vez' : 'Repetir a lição') + '</button>' : nxt && s.node ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(nxt.id) + '">Continuar: ' + E(nxt.lab) + (nxt.m.id !== (nd0 || {}).m?.id ? ' · ' + E(short(nxt.m.titulo)) : '') + '</button>' : '') + (!s.node && okAll < n ? '<button type="button" class="x8p l" id="xd-again">Refazer os errados (' + (n - okAll) + ')</button>' : '') + '<button type="button" class="x8p gh" id="xd-end">' + (s.from === 'home' ? 'Voltar ao Início' : 'Voltar ao trilho') + '</button></div></div></div>';
+      '<div class="xdacts">' + (s.node && !passed ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(s.node) + '">' + (s.j && s.j.mapa ? 'Treinar outra vez' : 'Repetir a lição') + '</button>' : nxt && s.node ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(nxt.id) + '">Continuar: ' + E(nxt.lab) + (nxt.m.id !== (nd0 || {}).m?.id ? ' · ' + E(short(nxt.m.titulo)) : '') + '</button>' : '') + (!s.node && okAll < n ? '<button type="button" class="x8p l" id="xd-again">Refazer os errados (' + (n - okAll) + ')</button>' : '') + '<button type="button" class="x8p gh" id="xd-end">' + (s.volta === 'pratica' ? 'Voltar a Praticar' : s.volta === 'home' || s.from === 'home' ? 'Voltar a Hoje' : 'Voltar ao trilho') + '</button></div></div></div>';
   }
   // correção de cada pergunta no fim da prova (no teste e no duelo não se vê nada antes)
   function review(s, ex) { const bad = ex.filter(x => !(s.res[KK(x)] || {}).ok).length;
@@ -725,10 +728,10 @@
     else if (!j) setTimeout(() => load(s.disc).then(() => { const el = document.querySelector('.xdsubj[data-disc="' + s.disc + '"]'); if (el && el.isConnected) { const t = document.createElement('div'); t.innerHTML = subjCard(s); el.replaceWith(t.firstChild); } }).catch(() => { }), 400 + Math.random() * 800);
     return discMosaico({ cls: 'xdsubj', attr: 'data-disc="' + E(s.disc) + '"', cor: D.cor, peca: (PXD[s.disc] || ['estudar'])[0], nome: j && j.titulo_app || s.n, linha: line, pct: pc, nota: Object.keys(st0).length ? n + (n === 1 ? ' exercício certo' : ' exercícios certos') : 'Começar' }); };
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-disc],[data-subj^="d_"]'); if (!b) return; e.stopPropagation(); e.preventDefault(); open(b.dataset.disc || b.dataset.subj.slice(2)); }, true);
-  const _rf = refresh; refresh = function () { if (view !== 'disc') hush(); if (view === 'disc') { try { renderChrome(); } catch (e) { } if (!(S.sess && document.querySelector('#v-disc .xdcard,#v-disc .xdsum')) && !document.querySelector('#v-disc .xdhero') || S.forceR) { S.forceR = false; render(); } try { if (typeof appBar === 'function') appBar(); } catch (e) { } return; } return _rf.apply(this, arguments); };
+  const _rf = refresh; refresh = function () { if (view !== 'disc') hush(); if (view === 'disc') { try { renderChrome(); } catch (e) { } if (!(S.sess && document.querySelector('#v-disc .xdcard,#v-disc .xdsum')) && !document.querySelector('#v-disc .xdhero,#v-disc .xdmapa') || S.forceR) { S.forceR = false; render(); } try { if (typeof appBar === 'function') appBar(); } catch (e) { } return; } return _rf.apply(this, arguments); };
   // botão "voltar" do telemóvel dentro das disciplinas
   // botão «voltar» do telemóvel dentro das disciplinas (chamado pelo histórico da app, em index.html)
-  function back() { if (view !== 'disc') return false; hush(); if (S.sess) { const q = document.querySelector('#v-disc [data-xs="quit"]'); if (q && !S.sess.done) q.click(); else { S.sess = null; render(); } } else if (S.mod) { S.mod = null; S.noScroll = false; render(); } else go('study'); return true; }
+  function back() { if (view !== 'disc') return false; hush(); if (S.sess) { const q = document.querySelector('#v-disc [data-xs="quit"]'); if (q && !S.sess.done) q.click(); else sair(S.sess); } else if (S.mod) { S.mod = null; S.noScroll = false; render(); } else if (typeof FOCO !== 'undefined' && FOCO.id() === S.disc) go('home'); else go('study'); return true; }
   /* ---------- duelos nas disciplinas: 5 perguntas iguais para os dois (escolhidas pela semente do duelo) ---------- */
   function duelItems(j, seed) { const pool = allOf(j).filter(x => (x.tipo === 'mc' || x.tipo === 'vf') && !x._excerto).sort((a, b) => a.id < b.id ? -1 : 1); const r = seeded('duelo' + seed), a = pool.slice(); for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a.slice(0, 5); }
   function duel(d) {
@@ -833,18 +836,29 @@
       return { id, nome: j.titulo_app || D.n, cor: D.cor, done, total: main.length, pct: main.length ? Math.round(done / main.length * 100) : 0, mapa: !!j.mapa, fade,
         next: nx ? Object.assign(mini(nx), { tema: (nx.m && nx.m.titulo) || '', feitos: nx.items.filter(it => st0[it.id] && st0[it.id].n > 0).length }) : null,
         prev: i > 0 ? mini(pool[i - 1]) : null, after: i >= 0 ? mini(pool[i + 1]) : null }; }).catch(() => null); }
+  /* 6.0: a matéria em foco, já pronta a desenhar: temas do ano, conceitos de cada tema, o que vem a seguir e o que há para rever */
+  function modelo(id) { const D = DISC.find(d => d.id === id); if (!D) return Promise.resolve(null);
+    return load(id).then(j => { const st0 = stat(id), ns = trail(j), ano = j.mapa ? curAno(j, st0) : null, g = 'a' + ano, main = j.mapa ? ns.filter(x => x.grp[0] === 'a') : ns, pool = j.mapa ? ns.filter(x => x.grp === g) : ns, temas = [];
+      pool.forEach(nd => { const k = j.mapa ? nd.tema : nd.m; let tm = temas.find(x => x.k === k); if (!tm) temas.push(tm = { k, t: short(k.titulo), sub: k.sub || '', nos: [] }); const s0 = nodeState(nd, st0), m = memoria(nd, st0, s0);
+        tm.nos.push({ id: nd.id, lab: nd.lab || '', n: nd.items.length, feito: s0.done, coroas: s0.stars, meio: nd.items.some(i => st0[i.id]), apaga: !!(m && m.fade), ic: (nd.c && CIC[nd.c.icone]) || CIC.ideia }); });
+      const nx = pool.find(nd => !nodeState(nd, st0).done), feitos = main.filter(nd => nodeState(nd, st0).done).length;
+      return { id, nome: j.titulo_app || D.n, cor: D.cor, ano, anos: j.mapa ? (j.mapa.anos || []).map(a => a.ano) : [], rotulo: (j.mapa && j.mapa.rotulo) || 'Tema', temas: temas.map(x => ({ t: x.t, sub: x.sub, nos: x.nos })), seg: nx ? { id: nx.id, lab: nx.lab, n: nx.items.length, meio: nx.items.some(i => st0[i.id]) } : null, feitos, total: main.length,
+        rever: due(j, st0).length, apagar: main.filter(nd => { const m = memoria(nd, st0); return m && m.fade; }).length, cartoes: Math.min(15, flashDue(id, j)) }; }); }
+  // uma ação de treino sem passar primeiro pela página da disciplina: rev, mem, cards, teste, ouvir, tools; ou a ficha de um conceito
+  const semRede = () => T(navigator.onLine === false ? 'Sem ligação: esta disciplina ainda não foi descarregada neste dispositivo. Abre-a uma vez com internet.' : 'Não foi possível abrir. Tenta outra vez.');
+  function fazer(id, a) { return load(id).then(j => { host(); S.disc = id; S.mod = null; S.sess = null; S.grp = 'a' + curAno(j, stat(id)); const c = document.createElement('div'); c.innerHTML = '<button type="button" data-xd="' + a + '"></button>'; bind(c, j); c.firstChild.click(); }).catch(semRede); }
+  function ficha(id, n) { return load(id).then(j => { host(); S.disc = id; S.mod = null; S.sess = null; if (j.mapa) conceptSheet(j, n); else startNode(j, n); }).catch(semRede); }
+  function mudarAno(id, ano) { L.set(ANOK(id), String(ano)); S.grp = null; }
   function irPara(id, n) { open(id); if (!n) return; load(id).then(j => setTimeout(() => { try { if (S.disc === id && !S.sess) (j.mapa ? conceptSheet(j, n) : null); } catch (e) { } }, 450)).catch(() => { }); }
-  window.XD = { open, DISC, load, grade, stat, startToday, ptErr, duel, nexOpen, openTools, pyRun, back, resumo, irPara, cur: () => S.disc, memoria: id => load(id).then(j => { open(id); setTimeout(() => memStart(j), 80); }),
+  window.XD = { emSessao: () => S.sess ? { fim: !!S.sess.done, i: S.sess.i, n: S.sess.list.length, combo: S.sess.combo } : null, modelo, fazer, ficha, mudarAno, open, DISC, load, grade, stat, startToday, ptErr, duel, nexOpen, openTools, pyRun, back, resumo, irPara, cur: () => S.disc, memoria: id => load(id).then(j => { open(id); setTimeout(() => memStart(j), 80); }),
     ferr: loadFerr, conceitoDe, materia, itens: j => allOf(j), certTxt, ansTxt, treinar: (id, n) => load(id).then(j => { const nd = trail(j).find(x => x.id === n); if (nd) { open(id); setTimeout(() => startConcept(j, nd), 60); } }).catch(() => T(navigator.onLine === false ? 'Sem ligação: esta disciplina ainda não foi descarregada neste dispositivo. Abre-a uma vez com internet.' : 'Não foi possível abrir este conceito. Tenta outra vez.')) };
   // Início: «Revisão de hoje» com o que erraste em todas as disciplinas novas
   let todayN = null;
   function dueCount() { const now = Date.now(), per = {}; let n = 0; (typeof allItems === 'function' ? allItems() : []).forEach(i => { if (i && i.k && i.k.indexOf('d:') === 0) per[i.k.split(':')[1]] = 1; });
     let ds = 0; Object.keys(per).filter(d => DISC.some(x => x.id === d)).forEach(d => { const st0 = stat(d); const c = Object.values(st0).filter(a => isDue(a, now)).length; if (c) { n += c; ds++; } }); return { n, ds }; }
-  function homeCard() { const el = document.getElementById('v-home'); if (!el) return; const old = el.querySelector('#xd-today'); if (old) old.remove();
-    const c = dueCount(); todayN = c.n; todayDs = c.ds; if (!todayN) return; const b = document.createElement('button'); b.type = 'button'; b.id = 'xd-today'; b.className = 'xdtoday'; b.innerHTML = '<span class="xdti">' + IC2.book + '</span><span><b>Revisão de hoje</b><small>' + Math.min(10, todayN) + ' exercício' + (todayN > 1 ? 's' : '') + ' que falhaste' + (todayDs > 1 ? ', de ' + todayDs + ' disciplinas' : '') + '</small></span><i>›</i>'; b.onclick = startToday;
-    const anchor = el.querySelector('.x8goal,.goal,.card'); if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(b, anchor.nextSibling); else el.prepend(b); }
   let todayDs = 0;
-  if (typeof renderHome === 'function') { const _rh = renderHome; renderHome = function () { const r = _rh.apply(this, arguments); try { homeCard(); } catch (e) { } return r; }; }
+  function revHoje() { const c = dueCount(); todayN = c.n; todayDs = c.ds; return c; }
+  window.XD.revHoje = revHoje;
   try { if (view === 'home' || view === 'study') refresh(); } catch (e) { }
 
   /* ---------- estilos ---------- */

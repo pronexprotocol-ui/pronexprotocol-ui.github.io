@@ -11,10 +11,11 @@ iconesComuns();
 /* 1.55: o menu é o mesmo em toda a app PRONEX e está em js/marca.js (pxMenu). Aqui só se diz qual é o ecrã aberto. */
 let lastSocial='chat';
 let view='home',modTab='ex',profTab='stats';
-/* o ecrã aberto, com o nome que tem no menu: home, study, nex, rank, social ou profile */
-function menuV(){return view==='comm'?(commTab==='rank'?'rank':commTab==='ai'?'nex':'social'):view==='home'||view==='profile'?view:'study';}
+/* o ecrã aberto, com o nome do menu. Dentro da matéria em foco (trilho, exercício) o menu continua em «Hoje» */
+function menuV(){if(view==='comm')return commTab==='rank'?'rank':commTab==='ai'?'nex':'social';if(view==='home'||view==='profile'||view==='pratica')return view;
+  const d=view==='disc'&&window.XD?XD.cur():view==='module'||view==='play'?'mat':'';return d&&typeof FOCO!=='undefined'&&FOCO.id()===d?'home':'study';}
 /* cada ecrã do menu tem um endereço (…/pronex_study/#ranking): serve para vir de fora, recarregar e partilhar */
-const MORADAS={home:'',study:'#disciplinas',nex:'#nex',rank:'#ranking',social:'#turma',profile:'#perfil'};
+const MORADAS={home:'',pratica:'#praticar',study:'#disciplinas',nex:'#nex',rank:'#ranking',social:'#turma',profile:'#perfil'};
 const ecraDaMorada=h=>Object.keys(MORADAS).find(v=>MORADAS[v]&&MORADAS[v]===h)||'';
 /* 5.0: #disciplina/<id> abre o trilho de uma disciplina (vem do site, das Dúvidas e dos Trabalhos); #procurar abre a pesquisa com o texto que vem da outra parte */
 function abrirMorada(h){const m=/^#disciplina\/([a-z0-9]{2,20})$/.exec(h||'');
@@ -36,7 +37,7 @@ function renderChrome(){
 function go(v){view=v;document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);document.body.classList.toggle('playing',v==='play');if(v!=='play')closePanel();refresh();if(typeof appBar==='function')appBar();window.scrollTo(0,0);}
 pxMenu.abrir=v=>go(v);
 addEventListener('hashchange',()=>{if(abrirMorada(location.hash))return;const v=ecraDaMorada(location.hash);if(v&&v!==menuV())go(v);});
-function refresh(){renderChrome();({home:renderHome,study:renderStudy,module:renderModule,comm:renderComm,profile:renderProfile,play:renderPlay})[view]();}
+function refresh(){renderChrome();({home:renderHome,pratica:()=>{if(typeof renderPratica==='function')renderPratica();},study:renderStudy,module:renderModule,comm:renderComm,profile:renderProfile,play:renderPlay})[view]();}
 function avatar(nick,cor,size,foto){const ini=String(nick||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';const f=typeof safeImg==='function'?safeImg(foto):'';return'<span class="avatar '+(size||'')+' g'+((cor|0)%12)+(f?' ph':'')+'">'+(f?'<img src="'+f+'" alt="">':esc(ini))+'</span>';}
 
 /* ================= Sessões ================= */
@@ -75,12 +76,7 @@ function bindCommon(el){
   el.querySelectorAll('.subj.off').forEach(b=>b.onclick=()=>toast(b.querySelector('b').textContent+' chega em breve ao Study.'));
 }
 
-/* ================= Estudar ================= */
-function renderStudy(){
-  let h='<div class="pagehead"><h1>Disciplinas</h1><p class="muted">Cada disciplina tem um trilho de conceitos, do mais simples ao mais exigente.</p></div>';
-  h+='<div class="pxd">'+SUBJ.filter(x=>x.on).map(subjCard).join('')+'</div>';
-  const el=document.getElementById('v-study');el.innerHTML=h;bindCommon(el);
-}
+function renderStudy(){}
 
 /* ================= Módulo P1 ================= */
 let ff='Eleições';
@@ -100,10 +96,9 @@ function fxStep(){fxCtx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter
   if(parts.length)requestAnimationFrame(fxStep);else{fxRun=false;fxCtx.clearRect(0,0,innerWidth,innerHeight);}}
 function floatXP(x,y,txt){if(RM)return;const d=document.createElement('div');d.className='floatxp';d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1100);}
 function haptic(p){try{if(ME.haptic!==false&&navigator.vibrate)navigator.vibrate(p);}catch(e){}}
-let actx=null;
-function tone(seq){if(!ME.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const t0=actx.currentTime+.01;
-  seq.forEach(([f,d,s])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t0+s);g.gain.exponentialRampToValueAtTime(.09,t0+s+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+s+d);o.connect(g);g.connect(actx.destination);o.start(t0+s);o.stop(t0+s+d+.03);});}catch(e){}}
-const SND={ok:[[784,.12,0],[1175,.2,.08]],bad:[[247,.2,0],[196,.26,.09]],win:[[523,.14,0],[659,.14,.11],[784,.14,.22],[1047,.34,.33]],tap:[[880,.05,0]]};
+/* 6.0: os sons são os da app toda (comum/pronex.js, pxSom). Uma resposta certa ou errada também avisa o Nex, que reage (js/foco.js). */
+const SND={ok:'certo',bad:'errado',win:'vitoria',tap:'escolher'};
+function tone(n){pxSom(n);if(n==='certo'||n==='errado'||n==='vitoria')dispatchEvent(new CustomEvent('px-reage',{detail:n}));}
 
 /* ================= v2: coroas, missões, semana ================= */
 function crownsOf(a){if(!a)return 0;const p=a.o/a.d;return a.o>=10&&p>=.85?3:a.o>=6&&p>=.7?2:a.o>=3&&p>=.6?1:0;}
@@ -123,40 +118,16 @@ function weekData(){const out=[],d=new Date();d.setDate(d.getDate()-6);const L=[
 function nextType(agg){const A=active();let best=null,bs=1e9;A.forEach(t=>{const a=agg[t],c=crownsOf(a),p=a?a.o/a.d:0;const s=c*100+(a?p*50:-20)-(TYPES[t].pri?15:0)+t*.01;if(c<3&&s<bs){bs=s;best=t;}});return best==null?A[0]:best;}
 function crownRow(c){let h='';for(let i=0;i<3;i++)h+=IC.crown.replace('<svg','<svg class="'+(i<c?'on':'')+'"');return'<span class="crw" role="img" aria-label="'+c+' de 3 coroas">'+h+'</span>';}
 
-/* ================= v2: Início ================= */
-function renderHome(){
-  const S=stats(),goal=ME.goal||15,pct=S.today/goal,sess=st.sess,cont=sess&&sess.list.some(([t,n])=>st.ans[K(t,n)]===undefined);
-  const tday=HIST.find(d=>d.date===today()),todayItems=(tday||{items:[]}).items,M=missionsFor(todayItems,(tday&&tday.goal)||goal),DUE=reviewDue(),W=weekData(),wmax=Math.max(goal,...W.map(w=>w.n));
-  const hr=new Date().getHours(),sal=hr<6?'Boa noite':hr<12?'Bom dia':hr<20?'Boa tarde':'Boa noite';
-  const msg=S.today>=goal?'Objetivo de hoje cumprido. O que fizeres agora é avanço extra.':S.streak>0&&S.today===0?'Tens '+S.streak+' dia'+(S.streak>1?'s':'')+' seguidos. Um exercício hoje mantém a sequência.':'Escolhe o curso que queres praticar hoje.';
-  let h=installCardHTML();
-  let tipX=false;try{tipX=localStorage.getItem('ps-tip-link')===today();}catch(e){}
-  if(isAnon()&&S.total>=5&&!tipX)h+='<div class="tip" style="margin-bottom:14px">'+IC.info+'<div style="flex:1"><b>Liga a tua conta</b><p class="muted" style="font-size:.86rem;margin-top:2px">Já tens '+S.total+' exercícios e '+S.xp+' XP. Liga ao Google ou a um email para não perderes nada se trocares de telemóvel.</p></div><button type="button" class="btn sm cy" data-go2="profile" data-tab="acc">Ligar</button><button type="button" class="xbtn" id="tip-x" aria-label="Agora não">✕</button></div>';
-  h+='<div class="hero hero2"><div><div class="eyebrow">'+sal+(ME.nick?', '+esc(ME.nick):'')+'</div><h1 style="margin-top:6px">Estuda ao nível<br>do <span class="gt">teu objetivo.</span></h1><p class="sub">'+esc(msg)+'</p>'+
-    '<div class="hchips"><span class="chipstat"><span class="flame">'+IC.flame+'</span>'+pl(S.streak,'dia','dias')+'</span>'+(st.frz&&st.frz.have?'<span class="chipstat frz" title="Proteções de sequência: usam-se sozinhas se falhares um dia"><span>'+IC.snow+'</span>'+st.frz.have+'</span>':'')+'<span class="chipstat"><span class="bolt">'+IC.bolt+'</span>'+S.xp+' XP</span><span class="chipstat">Nível '+S.lv.n+' · '+S.lv.name+'</span></div></div>'+
-    '<div class="ring">'+ringSVG(pct)+'<div class="in"><div><b>'+S.today+'<span style="font-size:.9rem;color:var(--dim)">/'+goal+'</span></b><span>objetivo de hoje</span></div></div></div></div>';
-  if(cont)h+='<button type="button" class="card contcard" id="h-cont"><span class="hex s2" style="width:52px;height:58px">'+IC.bolt+'</span><div><div class="eyebrow">Continuar onde paraste</div><b>'+esc(sess.title)+'</b><span class="dim" style="font-size:.82rem;display:block">Exercício '+(sess.i+1)+' de '+sess.list.length+' · Matemática</span></div><span class="arr">→</span></button>';
-  h+=testCardHTML();
-  h+='<div class="sect"><div class="sect-h"><div><h2>O que vais praticar?</h2><p class="muted" style="font-size:.88rem;margin-top:4px">Escolhe um curso para começar.</p></div></div><div class="subjects big">'+SUBJ.filter(x=>x.on).map(subjCard).join('')+'</div><div class="soon"><span class="eyebrow" style="color:var(--dim)">A caminho</span><div class="soonl">'+SUBJ.filter(x=>!x.on).map(x=>'<span class="soonc"><span class="ic '+x.g+'">'+IC[x.ic]+'</span>'+esc(x.n)+'</span>').join('')+'</div></div></div>'+
-  (DUE.length?'<button type="button" class="card contcard" id="h-rev" style="margin-top:16px"><span class="hex s1" style="width:52px;height:58px">'+IC.repeat+'</span><div><div class="eyebrow">Revisão de hoje</div><b>'+DUE.length+' tipo'+(DUE.length>1?'s':'')+' para rever</b><span class="dim" style="font-size:.82rem;display:block">Exercícios onde erraste, no momento certo para não esquecer.</span></div><span class="arr">→</span></button>':'');
-  h+='<div class="home2"><div class="card"><div class="cardh"><h2>Missões de hoje</h2><span>'+M.filter(m=>m.done).length+'/3 · +20 XP cada</span></div><div class="missions">'+
-    M.map(m=>'<div class="mis'+(m.done?' done':'')+'"><span class="mi">'+(m.done?IC.check:IC[m.ic])+'</span><div><b>'+esc(m.n)+'</b><div class="bar"><i class="'+(m.done?'ok':'')+'" style="width:'+Math.round(m.p/m.m*100)+'%"></i></div></div><span class="rw">'+(m.done?'feito':m.p+'/'+m.m)+'</span></div>').join('')+'</div></div>';
-  h+='<div class="card"><div class="cardh"><h2>Esta semana</h2><span>'+W.reduce((s,w)=>s+w.n,0)+' exercícios</span></div><div class="week">'+
-    W.map(w=>'<div><em>'+(w.n||'')+'</em><i class="'+(w.n?'on':'')+(w.today?' today':'')+'" style="height:'+Math.max(4,Math.round(w.n/wmax*86))+'px"></i><span>'+w.lab+'</span></div>').join('')+'</div></div></div>';
-  const el=document.getElementById('v-home');el.innerHTML=h;bindCommon(el);
-  bindInstall(el);const tcs=el.querySelector('#tc-sim');if(tcs)tcs.onclick=()=>startSess(testDays()<=1&&weakTypes(1).length?'weak':'sim');const tx=el.querySelector('#tip-x');if(tx)tx.onclick=()=>{try{localStorage.setItem('ps-tip-link',today());}catch(e){}renderHome();};const c=el.querySelector('#h-cont');if(c)c.onclick=()=>{go('play');loadPad();};const rv=el.querySelector('#h-rev');if(rv)rv.onclick=()=>startSess('rev');
-}
+/* ================= Hoje, Praticar e Matérias ================= */
+/* 6.0: estes três ecrãs são desenhados em js/foco.js */
+function renderHome(){}
 
 /* ================= v2: Módulo com trilho ================= */
 const ZIG=[0,70,100,70,0,-70,-100,-70];
 function renderModule(){
-  const agg=typeAgg(),A=active(),dom=A.filter(t=>crownsOf(agg[t])>=2).length,nt=nextType(agg),crT=A.reduce((s,t)=>s+crownsOf(agg[t]),0);
-  const pcm=Math.round(crT/Math.max(1,A.length*3)*100);
-  let h='<button type="button" class="back" data-go2="study">← Disciplinas</button><div class="xdhero" style="--xd:#7C5CFF">'+pxPeca('matematica',92)+'<div><div class="eyebrow">'+dom+' de '+A.length+' tipos dominados</div><h1>Matemática</h1><p>Módulo P1: eleições, partilha, recibo de vencimento, IRS, juros e crédito.</p></div></div>';
-  h+='<div class="nums mt10"><div class="num"><b>'+pcm+'%</b><span>da matéria dominada</span></div><div class="num"><b>'+dom+'</b><span>tipos quase dominados</span></div><div class="num"><b>'+(bestSim()!=null?bestSim()+'/14':'–')+'</b><span>melhor simulação</span></div></div>';
-  h+='<div class="sect"><div class="x8modes mm">'+[['sim','ficha','Simulação do teste','14 exercícios pela ordem do teste'],['weak','alvo','Pontos fracos','Onde acertas menos'],['recap','cartoes','Recapitulação','Números novos do que já fizeste'],['rev','renovar','Revisão dos erros',reviewDue().length?reviewDue().length+' para hoje':'O que erraste, na altura certa']]
-    .map(([k,p,t,d])=>'<button type="button" class="x8mode" data-mode="'+k+'">'+pxPeca(p,52)+'<b>'+t+'</b><span>'+d+'</span></button>').join('')+'</div>'+
-    pxPonte({peca:'comunidade',titulo:'Perguntar sobre Matemática',texto:'Alunos e professores respondem nas Dúvidas',href:'../pronex_link/#perguntar',disc:'mat'})+'</div>';
+  const agg=typeAgg(),A=active(),nt=nextType(agg);
+  const emFoco=FOCO.id()==='mat';let h=pxTopo({id:'mat',cor:'#7C5CFF',nome:'Matemática',feitos:A.filter(t=>crownsOf(agg[t])>=1).length,total:A.length,voltar:'data-go2="'+(emFoco?'home':'study')+'"',volta:emFoco?'Hoje':'Matérias',foco:!emFoco});
+  const nr=reviewDue().length;h+='<div class="xdquick">'+(nr?'<button type="button" data-mode="rev"><b>'+nr+'</b><span>para rever</span></button>':'')+'<button type="button" data-mode="sim"><b>14</b><span>perguntas no teste</span></button><button type="button" data-mode="weak"><b>'+weakTypes(6).length+'</b><span>pontos fracos</span></button></div>';
   h+='<div class="sect"><div class="sect-h"><div class="seg" role="group"><button type="button" data-mt="ex" aria-pressed="'+(modTab==='ex')+'">Trilho</button><button type="button" data-mt="form" aria-pressed="'+(modTab==='form')+'">Fórmulas</button></div>'+
     (modTab==='ex'?'<label class="toggle"><input type="checkbox" id="showall"'+(st.showAll?' checked':'')+'> Borda, Hondt e Sainte-Laguë</label>':'<div class="chips">'+['Eleições','Partilha','Finanças'].map(t=>'<button type="button" class="chip" data-ff="'+t+'" aria-pressed="'+(ff===t)+'">'+t+'</button>').join('')+'</div>')+'</div>';
   if(modTab==='ex'){let i=0;h+='<div class="chapjump">'+TEMAS.map((tm,ci)=>A.some(t=>TYPES[t].t===tm)?'<button type="button" class="chip" data-jump="'+ci+'">'+tm+'</button>':'').join('')+'<button type="button" class="chip" data-jump="boss">Teste final</button></div><div class="trail">';
@@ -167,6 +138,7 @@ function renderModule(){
     h+='<div class="nrow boss" id="chapboss"><button type="button" class="node boss" data-mode="sim"><span class="hex">'+IC.crown+'</span><span class="lab">Teste final</span><span class="dim" style="font-size:.74rem">Simulação de 14 exercícios</span></button></div></div>';
   }else{const keys=Object.keys(HELP).filter(k=>HELP[k].t===ff);h+='<div class="form-grid">'+keys.map(helpCard).join('')+'</div>';}
   h+='</div>';
+  h+=pxPonte({peca:'comunidade',titulo:'Ficaste com uma dúvida?',texto:'Pergunta sobre Matemática a alunos e professores',href:'../pronex_link/#perguntar',disc:'mat'});
   const el=document.getElementById('v-module');el.innerHTML=h;bindCommon(el);
   el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>startSess(b.dataset.mode));
   el.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>openNode(+b.dataset.node));el.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const x=document.getElementById('chap'+b.dataset.jump);if(x)x.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});});
@@ -424,7 +396,7 @@ function renderProfile(){
       '<label class="f">Objetivo diário<select id="pf-goal">'+[5,10,15,20,30,40].map(n=>'<option value="'+n+'"'+(ME.goal===n?' selected':'')+'>'+n+' exercícios por dia</option>').join('')+'</select></label></div>'+
       '<label class="f">Sobre mim (aparece no teu perfil público)<textarea id="pf-bio" maxlength="160" style="height:80px">'+esc(ME.bio)+'</textarea></label>'+
       '<div class="f">Cor do avatar<div class="colors">'+[0,1,2,3,4,5].concat((()=>{try{return JSON.parse(localStorage.getItem('x21-cores')||'[]')||[];}catch(e){return[];}})()).map(i=>'<button type="button" class="g'+i+'" data-cor="'+i+'" aria-pressed="'+(ME.cor===i)+'" aria-label="Cor '+(i+1)+'"></button>').join('')+'</div><small class="hint">Mais cores na Loja do Nex (Início).</small></div>'+
-      '<div class="toggles"><label class="toggle"><input type="checkbox" id="pf-rank"'+(ME.ranking?' checked':'')+'> Aparecer no ranking da comunidade</label><label class="toggle"><input type="checkbox" id="pf-snd"'+(ME.sound?' checked':'')+'> Sons nas respostas</label><label class="toggle"><input type="checkbox" id="pf-hap"'+(ME.haptic!==false?' checked':'')+'> Vibração (telemóvel)</label></div>'+
+      '<div class="toggles"><label class="toggle"><input type="checkbox" id="pf-rank"'+(ME.ranking?' checked':'')+'> Aparecer no ranking da comunidade</label><label class="toggle"><input type="checkbox" id="pf-snd"'+(pxSomLigado()?' checked':'')+'> Sons da app</label><label class="toggle"><input type="checkbox" id="pf-hap"'+(ME.haptic!==false?' checked':'')+'> Vibração (telemóvel)</label></div>'+
       '<div style="display:flex;gap:8px;align-items:center"><button class="btn pri" type="submit">Guardar perfil</button><span class="hint" style="margin:0">'+(IS_APP?'Versão '+APP_VERSION+'. ':'')+'O nome, a foto, o curso, a escola, a bio, o nível e o XP ficam visíveis para a comunidade. O histórico não aparece aos outros estudantes.</span></div></form>';
   }
   h+='</div>';
@@ -441,7 +413,7 @@ function renderProfile(){
   const pf=el.querySelector('#pform');if(pf)pf.onsubmit=e=>{e.preventDefault();const v=id=>el.querySelector('#'+id).value.trim();
     const nick=v('pf-nick');if(!nick){toast('Escreve um nome para a app.');return;}
     const sel=el.querySelector('[data-cor][aria-pressed="true"]');
-    {const fb=[nick,v('pf-curso'),v('pf-escola'),v('pf-bio')].join(' ');const fl=filtroPublicacao(fb);if(fl||pareceContacto(v('pf-bio'))){toast(fl||'Por segurança, não ponhas contactos na bio.');return;}}ME=Object.assign(ME,{nick,curso:v('pf-curso'),escola:v('pf-escola'),escolaPub:!!(el.querySelector('#pf-escpub')||{}).checked,bio:v('pf-bio'),goal:+el.querySelector('#pf-goal').value,teste:(el.querySelector('#pf-teste')||{}).value||'',ranking:el.querySelector('#pf-rank').checked,sound:el.querySelector('#pf-snd').checked,haptic:el.querySelector('#pf-hap').checked,cor:sel?+sel.dataset.cor:ME.cor});
+    {const fb=[nick,v('pf-curso'),v('pf-escola'),v('pf-bio')].join(' ');const fl=filtroPublicacao(fb);if(fl||pareceContacto(v('pf-bio'))){toast(fl||'Por segurança, não ponhas contactos na bio.');return;}}ME=Object.assign(ME,{nick,curso:v('pf-curso'),escola:v('pf-escola'),escolaPub:!!(el.querySelector('#pf-escpub')||{}).checked,bio:v('pf-bio'),goal:+el.querySelector('#pf-goal').value,teste:(el.querySelector('#pf-teste')||{}).value||'',ranking:el.querySelector('#pf-rank').checked,sound:(pxSomMudar(el.querySelector('#pf-snd').checked),el.querySelector('#pf-snd').checked),haptic:el.querySelector('#pf-hap').checked,cor:sel?+sel.dataset.cor:ME.cor});
     hasProfile=true;lastSync='';syncProfile();logEv('perfil');if(isFB())registerUser();toast('Perfil guardado.');profTab='stats';refresh();};
   const pff=el.querySelector('#pf-foto');if(pff)pff.onchange=async()=>{const file=pff.files&&pff.files[0];if(!file)return;try{ME.foto=await readAvatarImg(file);saveMeLocal();lastSync='';syncProfile();logEv('foto');toast('Foto de perfil atualizada.');renderProfile();renderChrome();}catch(e){toast('Não foi possível abrir essa imagem.');}};
   const pfn=el.querySelector('#pf-nofoto');if(pfn)pfn.onclick=()=>{ME.foto='';saveMeLocal();lastSync='';syncProfile();renderProfile();renderChrome();};
@@ -531,7 +503,7 @@ dB.onclick=()=>{deg=true;dB.setAttribute('aria-pressed','true');rB.setAttribute(
 rB.onclick=()=>{deg=false;rB.setAttribute('aria-pressed','true');dB.setAttribute('aria-pressed','false');live();};
 
 /* ================= App instalável: instalação e atualizações ================= */
-const APP_VERSION='5.0.0';
+const APP_VERSION='6.0.0';
 let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];
@@ -579,7 +551,7 @@ function installCardHTML(){
   if(allItems().filter(i=>i.ts).length<6)return'';
   let dismissed=false;try{dismissed=localStorage.getItem('ps-inst-x')===today();}catch(e){}
   if(dismissed)return'';
-  return'<div class="instcard"><img src="icons/v2/icon-192.png" alt="" width="52" height="52"><div><b>Instala a PRONEX</b><span>Fica no ecrã principal como uma app, abre em ecrã inteiro e funciona sem internet.</span></div><div class="instb"><button type="button" class="btn pri sm" id="inst-go">Instalar</button><button type="button" class="xbtn" id="inst-x" aria-label="Agora não">✕</button></div></div>';
+  return'<div class="instcard"><img src="icons/v3/icon-192.png" alt="" width="52" height="52"><div><b>Instala a PRONEX</b><span>Fica no ecrã principal como uma app, abre em ecrã inteiro e funciona sem internet.</span></div><div class="instb"><button type="button" class="btn pri sm" id="inst-go">Instalar</button><button type="button" class="xbtn" id="inst-x" aria-label="Agora não">✕</button></div></div>';
 }
 function bindInstall(el){
   const g=el.querySelector('#inst-go');if(g)g.onclick=doInstall;

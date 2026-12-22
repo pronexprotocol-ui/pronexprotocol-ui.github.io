@@ -193,7 +193,7 @@ const X13A=(()=>{
   function bind(el){const sh=el.querySelector('#x13-a-sh');if(sh)sh.onclick=share;const cp=el.querySelector('#x13-a-cp');if(cp)cp.onclick=copy;const ins=el.querySelector('#x13-a-ins');if(ins)ins.onclick=()=>{try{doInstall();}catch(e){}};const n=el.querySelector('#x13-a-nw');if(n)n.onclick=()=>news(true);const i=el.querySelector('#x13-a-inv');if(i)i.onclick=invite;}
   return{news,invite,share,cardHTML,bind,clHTML};
 })();
-showNews=function(){let last=null;try{last=localStorage.getItem('ps-ver');localStorage.setItem('ps-ver',APP_VERSION);}catch(e){}if(!last||last===APP_VERSION)return;setTimeout(()=>{try{X13A.news(false);}catch(e){}},600);};
+showNews=function(){let last=null;try{last=localStorage.getItem('ps-ver');localStorage.setItem('ps-ver',APP_VERSION);}catch(e){}let v6='1';try{v6=localStorage.getItem('x30-video');}catch(e){}if(!last||last===APP_VERSION||v6!=='1')return;/* 6.0: quem ainda não viu o vídeo de boas-vindas fica a saber por ele; as novidades estão em Definições */setTimeout(()=>{try{X13A.news(false);}catch(e){}},600);};
 {const _rp6=renderProfile;renderProfile=function(){const r=_rp6.apply(this,arguments);try{const el=document.getElementById('v-profile');if(profTab==='defs'&&!el.querySelector('.x13app')){const out=el.querySelector('#x8-s-out');const card=out&&out.closest('.x8card');if(card){card.insertAdjacentHTML('beforebegin',X13A.cardHTML());X13A.bind(el);}}}catch(e){}return r;};}
 /* 1.14.0 · avisos com a app fechada (Firebase Cloud Messaging)
    O telemóvel regista-se no FCM com a chave pública VAPID e guarda o token em data/users/{uid}/push.
@@ -237,30 +237,6 @@ const X15=(()=>{
     if(!t.dataset.x15){t.dataset.x15='1';t.addEventListener('scroll',()=>t.classList.toggle('more',t.scrollLeft+t.clientWidth<t.scrollWidth-4),{passive:true});}
   });}
 
-  // 6, 7, 8, 9, 11 · Início
-  function home(){const el=document.getElementById('v-home');if(!el)return;const H=el.querySelector('.x8home');if(!H)return;
-    // missões e semana passam para a coluna do objetivo (no telemóvel ficam logo a seguir; no computador equilibram as colunas)
-    const kids=[...H.children].filter(c=>!c.classList.contains('full')&&c.tagName==='DIV');
-    const left=kids.find(c=>c.querySelector('.x8goalc')),h2=H.querySelector(':scope>.home2');
-    if(left&&h2){left.classList.add('x15left');h2.classList.remove('full');left.appendChild(h2);}
-    // 9 · semana vazia
-    const wk=el.querySelector('.week');if(wk){const tot=[...wk.querySelectorAll('em')].reduce((s,e)=>s+(+e.textContent||0),0);
-      if(!tot)wk.outerHTML='<div class="x15wk0"><span>Ainda não fizeste exercícios esta semana. Cada dia em que praticas aparece aqui como uma barra. <b>Faz 5 hoje para começar.</b></span></div>';}
-    // 6 · ferramentas: 4 à vista + "Ver todas"
-    const tl=el.querySelector('.x11tools');if(tl&&!el.querySelector('.x15more')){const n=tl.children.length;const open=L.get('x15-tools','0')==='1';tl.classList.toggle('x15all',open);
-      if(n>4){tl.insertAdjacentHTML('afterend','<button type="button" class="x15more" aria-expanded="'+open+'">'+(open?'Mostrar menos':'Ver todas as ferramentas ('+n+')')+'</button>');
-        const b=el.querySelector('.x15more');b.onclick=()=>{const o=!tl.classList.contains('x15all');tl.classList.toggle('x15all',o);L.set('x15-tools',o?'1':'0');b.setAttribute('aria-expanded',o);b.textContent=o?'Mostrar menos':'Ver todas as ferramentas ('+n+')';};}}
-    // 8 · disciplinas "em breve" juntas num só botão
-    const sj=el.querySelector('.x8subjs');if(sj&&!sj.querySelector('.x15soon')){const off=[...sj.querySelectorAll('.x8subj.off')];
-      if(off.length>1){const names=off.map(b=>b.dataset.soon).filter(Boolean);off.forEach(b=>b.remove());
-        sj.insertAdjacentHTML('beforeend','<button type="button" class="x8subj off x15soon"><span class="si">+'+names.length+'</span>Mais disciplinas<em>em breve</em></button>');
-        sj.querySelector('.x15soon').onclick=()=>go('study');}}
-  }
-
-  // 8 · Estudar: separador "Em breve"
-  function study(){const g=document.querySelector('#v-study .subjects');if(!g||g.querySelector('.x15soonh'))return;g.classList.add('big');
-    const first=g.querySelector('.subj.off');if(first)first.insertAdjacentHTML('beforebegin','<div class="x15soonh">Em breve</div>');}
-
   // 14 · conquistas
   function badges(){const b=document.querySelector('#v-profile .badges');if(!b||b.dataset.x15)return;b.dataset.x15='1';
     const locked=[...b.querySelectorAll('.badge.locked')];const hide=locked.slice(3);if(!hide.length)return;hide.forEach(x=>x.classList.add('x15hide'));
@@ -272,11 +248,10 @@ const X15=(()=>{
   function top(){document.querySelectorAll('#topstats .chipstat').forEach(c=>{if(c.querySelector('.flame')){const n=c.textContent.trim();c.title=n+' dias seguidos';c.setAttribute('aria-label',n+' dias seguidos');}
     else if(c.querySelector('.bolt')){const n=c.textContent.trim();c.title=n+' XP';c.setAttribute('aria-label',n+' pontos de experiência');}});}
 
-  return{tables,home,study,badges,top};
+  return{tables,badges,top};
 })();
-{const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);try{X15.home();}catch(e){}return r;};}
 {const _rp=renderProfile;renderProfile=function(){const r=_rp.apply(this,arguments);try{if(profTab==='stats')X15.badges();}catch(e){}return r;};}
-{const _rf=refresh;refresh=function(){const r=_rf.apply(this,arguments);try{X15.top();if(view==='study')X15.study();if(view==='play')requestAnimationFrame(()=>X15.tables());}catch(e){}return r;};}
+{const _rf=refresh;refresh=function(){const r=_rf.apply(this,arguments);try{X15.top();if(view==='play')requestAnimationFrame(()=>X15.tables());}catch(e){}return r;};}
 // O exercício muda sem passar por refresh(): observar o ecrã do exercício
 try{const vp=document.getElementById('v-play');if(vp)new MutationObserver(()=>requestAnimationFrame(()=>X15.tables(vp))).observe(vp,{childList:true,subtree:true});}catch(e){}
 addEventListener('resize',()=>{try{if(view==='play')X15.tables();}catch(e){}});

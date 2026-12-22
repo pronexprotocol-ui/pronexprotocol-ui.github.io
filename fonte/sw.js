@@ -19,12 +19,12 @@
 'use strict';
 
 // Mudar a versão (v2, v3...) obriga os navegadores a recomeçar a cache do zero
-const CACHE = 'pronex-site-v13';
+const CACHE = 'pronex-site-v14';
 
 // Primeira instalação: guarda já as páginas principais, para funcionarem sem rede
 // site-v2.3: também a entrada da app PRONEX (/app/), o escudo e o manifesto, para a app abrir sem internet.
 const ESSENCIAIS = ['/', '/index.html', '/servicos.html', '/orcamento.html', '/contacto.html', '/en/', '/style.css', '/script.js', '/extras.js',
-  '/site.webmanifest', '/comum/pronex.js', '/comum/pecas/juntos-m.webp'];
+  '/site.webmanifest', '/comum/pronex.js', '/comum/abertura.js', '/comum/logo.webp', '/comum/abertura/fundo-v.webp', '/comum/capas/estudar.webp'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -50,6 +50,8 @@ self.addEventListener('fetch', (event) => {
   // Fora do nosso alcance: outros sites, pedidos que não são GET e as apps
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
   if (/^\/pronex_(study|link)\//.test(url.pathname) || url.pathname.startsWith('/__/')) return;
+  // v6.0: os vídeos vão sempre direto à internet (o navegador pede-os aos bocados)
+  if (url.pathname.startsWith('/comum/videos/') && !url.pathname.endsWith('.webp')) return;
   // O estado dos projetos tem de vir sempre fresco da rede (nunca de uma cópia guardada)
   if (url.pathname.startsWith('/estado/')) return;
 

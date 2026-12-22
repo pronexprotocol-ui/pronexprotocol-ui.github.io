@@ -40,6 +40,7 @@ await escrever('perfis/' + g.localId, { nick: 'Aluno Google', xp: 48, total: 8 }
 const br = await chromium.launch({ channel: 'chrome', headless: true });
 const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', isMobile: true, hasTouch: true,
   userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1' });
+await ctx.addInitScript(() => { try { localStorage.setItem('x30-video', '1'); if (!localStorage.getItem('x30-foco')) localStorage.setItem('x30-foco', 'mat'); } catch (e) { /* sem acesso */ } }); // 6.0: sem o vídeo de boas-vindas nem a escolha da matéria por cima
 await ctx.addInitScript(() => { Object.defineProperty(navigator, 'standalone', { get: () => true }); });
 const page = await ctx.newPage();
 const erros = [];

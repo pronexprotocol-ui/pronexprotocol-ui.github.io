@@ -5,7 +5,7 @@
      · a letra da marca (Exo 2, a mesma do site) para o nome PRONEX;
      · o topo: escudo e «PRONEX», que levam ao Início (o site);
      · o menu único (criado por js/marca.js): barra de baixo, linha de ecrãs e barra lateral;
-     · o ecrã de arranque (.pxs) e a janela «Os meus registos e cópias» (.pxg).
+     · a janela «Os meus registos e cópias» (.pxg).
    Cores da marca: as do site (azul-noite #090B1A, ciano #7FE0FF, violeta #6F4FF2, lilás #B9A6FF).
    No tema claro (html.x13light no Study, html.claro no Freelancer) os destaques passam a azul, para se lerem em fundo branco. */
 
@@ -25,24 +25,6 @@ html body .topbar{margin-inline:-16px;padding-inline:16px}   /* o fundo do topo 
 @media (max-width:429px){.topbar .brand{gap:8px}.topbar .brand .px-marca{font-size:15px;letter-spacing:.1em}}
 @media (max-width:340px){.topbar .brand .px-marca{display:none}}
 
-/* ---------- Ecrã de arranque da marca ---------- */
-.pxs{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background-color:var(--px-noite);
-  background-image:radial-gradient(40rem 26rem at 50% 38%,rgba(74,50,212,.28),transparent 70%),
-    linear-gradient(rgba(127,224,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(127,224,255,.05) 1px,transparent 1px);
-  background-size:auto,44px 44px,44px 44px;transition:opacity .45s ease}
-html.x13light .pxs,html.claro .pxs{background-color:#F4F6FF;background-image:radial-gradient(40rem 26rem at 50% 38%,rgba(74,50,212,.12),transparent 70%),
-    linear-gradient(rgba(74,50,212,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(74,50,212,.06) 1px,transparent 1px)}
-.pxs.out{opacity:0;pointer-events:none}
-.pxs-in{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.pxs-in img{width:104px;height:auto;filter:drop-shadow(0 0 28px rgba(127,224,255,.35));animation:pxsLogo .8s cubic-bezier(.2,.8,.2,1) both}
-.pxs-marca{font:800 34px/1 var(--px-f);letter-spacing:.22em;margin-right:-.22em;color:#F2F5FF;animation:pxsSobe .6s .15s both}
-html.x13light .pxs-marca,html.claro .pxs-marca{color:#12143A}
-/* Linha de carregamento com as três cores do escudo */
-.pxs-linha{display:block;width:120px;height:3px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,var(--px-azul),var(--px-ciano),var(--px-roxo));transform-origin:left;animation:pxsLinha 1s .2s ease-out both}
-@keyframes pxsLogo{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
-@keyframes pxsSobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes pxsLinha{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.pxs-in img,.pxs-marca,.pxs-linha{animation:none}.pxs{transition:none}}
 
 /* Ecrã de entrada (sem sessão, a abrir, sem ligação): o nome da marca maior */
 .entrada .brand .px-marca{font-size:24px}

@@ -40,6 +40,7 @@ const jr = async u => (await fetch(u, { headers: { authorization: 'Bearer owner'
 const br = await chromium.launch({ channel: 'chrome', headless: true });
 const erros = [];
 const ctx = await br.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+await ctx.addInitScript(() => { try { localStorage.setItem('x30-video', '1'); if (!localStorage.getItem('x30-foco')) localStorage.setItem('x30-foco', 'mat'); } catch (e) { /* sem acesso */ } }); // 6.0: sem o vídeo de boas-vindas nem a escolha da matéria por cima
 const page = await ctx.newPage();
 page.on('pageerror', e => erros.push(e.message));
 let ok = 0;

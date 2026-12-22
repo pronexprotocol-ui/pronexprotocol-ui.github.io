@@ -186,12 +186,7 @@ const X16=(()=>{
     if((res.mov==='sobe'||pod>=0)&&X8.confetti)X8.confetti(80);s.sh.querySelector('#x16-wok').onclick=()=>{s.close();commTab='rank';R.mode='liga';go('comm');};}
 
   /* ---------- Início: a tua posição ---------- */
-  function homeHTML(){const lst=(()=>{const m=R.mode;R.mode='liga';const g=myGroup();const l=g?list():null;R.mode='week';const w=list();R.mode=m;return{l,w};})();
-    const t=myTier(),pos=(l,u)=>{const m=l?l.find(x=>x.u===u):null;return m?1+l.filter(y=>y.s>m.s).length:0;},lp=pos(lst.l,uid),wp=pos(lst.w,uid);
-    const wk0=week()<=0;const a=lp&&!wk0?lp+'.º no teu grupo da Liga '+TIERN[t]:'Liga '+TIERN[t];const b=wp&&!wk0?wp+'.º na semana da turma':'';
-    return'<button type="button" class="x8tst sf x16home" id="x16-hr">'+X10.emblem(TIERN[t],34)+'<div><b>'+a+'</b><span>'+(wk0?'Faz 1 exercício para entrares no ranking desta semana':(b?b+' · ':'')+week()+' XP esta semana')+'</span></div>'+X8ic('chev')+'</button>';}
-
-  return{V,T0,TIERN,ledger,total,week,month,monthId,tema,points,notices,rankHTML,bindRank,ladder,subscribe,myGroup,myTier,medalStr,homeHTML,R,zona,dayXP};
+  return{V,T0,TIERN,ledger,total,week,month,monthId,tema,points,notices,rankHTML,bindRank,ladder,subscribe,myGroup,myTier,medalStr,R,zona,dayXP};
 })();
 
 /* ranking novo no separador Ranking da Comunidade */
@@ -204,8 +199,7 @@ const X16=(()=>{
   const wrap=document.createElement('div');wrap.className='x16rank';wrap.innerHTML=X16.rankHTML();host.appendChild(wrap);
   const lgc=wrap.querySelector('.x16lgc');if(keep[0]&&lgc)lgc.after(keep[0]);if(keep[1])wrap.appendChild(keep[1]);
   X16.bindRank(wrap);if(typeof X12!=='undefined'&&X12.bindDuels)X12.bindDuels(el);}catch(e){console.error(e);}return r;};}
-{const _rh=renderHome;let done=false;renderHome=function(){const r=_rh.apply(this,arguments);try{X16.subscribe();const el=document.getElementById('v-home');const t=el&&el.querySelector('.x8tst');if(t&&!el.querySelector('#x16-hr')){t.insertAdjacentHTML('afterend',X16.homeHTML());el.querySelector('#x16-hr').onclick=()=>{commTab='rank';go('comm');};}}catch(e){}
-  if(!done){done=true;setTimeout(()=>{try{X16.notices();}catch(e){}},2500);}return r;};}
+setTimeout(()=>{try{X16.notices();}catch(e){}},4000);
 // a ligação ao servidor pode chegar depois do primeiro desenho
 setInterval(()=>{try{X16.subscribe();}catch(e){}},5000);
 // Confirma com o servidor que o histórico está atualizado (o primeiro retrato pode vir da cache do dispositivo);
@@ -251,6 +245,7 @@ const X17=(()=>{
     document.querySelectorAll('.x8sheet-bg,.sheet-bg,.x11sh-bg').forEach(b=>b.click());if(document.body.contains(o))o.remove();}
   function initHistory(){try{history.replaceState({x17:1,v:view},'');history.pushState({x17:1,v:view},'');}catch(e){}
     addEventListener('popstate',e=>{const o=openOverlay();
+      if(!e.state&&location.hash){if(o)closeOverlay(o);return;}/* 6.0: é um endereço novo (#ranking…), não o botão «voltar»: quem o abre é o hashchange */
       if(o){closeOverlay(o);}
       else if(view==='disc'&&window.XD&&XD.back&&XD.back()){}
       else if(view==='play'){go(st.sess&&st.sess.from?st.sess.from:'home');}
@@ -285,10 +280,6 @@ const X17=(()=>{
 {const _rp=renderPlay;renderPlay=function(){const r=_rp.apply(this,arguments);try{X17.fixPlayXP();X17.examView();}catch(e){}return r;};}
 {const _ss=startSess;startSess=function(){const from=view;const r=_ss.apply(this,arguments);try{if(st.sess&&!st.sess.from){st.sess.from=from==='play'?'home':from;save();}}catch(e){}return r;};}
 {const _rp2=renderProfile;renderProfile=function(){const r=_rp2.apply(this,arguments);try{X17.dangerLast();}catch(e){}return r;};}
-/* 1.20: convidar colegas também a partir do Início (código QR grande + Partilhar + Copiar link) */
-{const _rh20=renderHome;renderHome=function(){const r=_rh20.apply(this,arguments);try{const el=document.getElementById('v-home');if(el&&!el.querySelector('#x20-inv-h')){
-  const b=document.createElement('button');b.type='button';b.className='x20inv';b.id='x20-inv-h';b.innerHTML='<img src="icons/qr.png" alt="" width="56" height="56"><span><b>Partilhar a app</b><small>Código QR e link para os colegas da turma.</small></span><i aria-hidden="true">›</i>';
-  b.onclick=()=>{if(typeof X13!=='undefined'&&X13.invite)X13.invite();};const host=el.querySelector('.wrap,main,section')||el;host.appendChild(b);}}catch(e){}return r;};}
 /* 1.43: a ligação para o Freelancer que estava aqui saiu; muda-se de secção nas abas do topo (js/marca.js). */
 try{X17.initHistory();X17.focusSheets();}catch(e){}
 /* 1.21: canais ordenados pela última mensagem, com «há quanto tempo»; os parados há mais de 14 dias ficam no fim e mais apagados */

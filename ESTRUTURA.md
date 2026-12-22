@@ -6,12 +6,12 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 | Separador | Ecrãs | Onde está o código | Endereço |
 |---|---|---|---|
 | **Início** | a marca, «O teu dia», serviços e as páginas do estúdio | `fonte/` (o site; o GitHub constrói-o para a raiz) | `/` |
-| **Estudar** | Hoje · Disciplinas · Nex · Ranking | `pronex_study/` | `/pronex_study/` + `#disciplinas` `#nex` `#ranking` |
+| **Estudar** | Hoje · Praticar · Matérias · Nex | `pronex_study/` | `/pronex_study/` + `#praticar` `#disciplinas` `#nex` |
 | | Dúvidas | `pronex_link/` | `/pronex_link/#estudo` |
 | **Trabalhos** | Resumo · Pedidos | `pronex_link/` | `/pronex_link/#trabalhos` `#pedidos` |
 | **Comunidade** | Publicações · Pessoas · Conversas | `pronex_link/` | `/pronex_link/#inicio` `#freelancers` `#conversas` |
 | | Turma | `pronex_study/` | `/pronex_study/#turma` |
-| **Perfil** | Progresso | `pronex_study/` | `/pronex_study/#perfil` |
+| **Perfil** | Progresso · Ranking | `pronex_study/` | `/pronex_study/#perfil` `#ranking` |
 | | Portefólio | `pronex_link/` | `/pronex_link/#perfil` |
 
 ## O que é comum
@@ -26,6 +26,15 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 - **A conta:** a mesma (Firebase, projeto `pronex-study`). Quem já tem perfil no Study só confirma o ano e curso e as regras dos trabalhos.
 - **O tema:** `pronex-tema-comum`. **O arranque da marca:** `pxSplash`, uma vez por sessão.
 - **Abrir depressa:** uns segundos depois de abrir uma secção, o service worker da outra é instalado, para os separadores abrirem logo.
+
+## A versão 6: uma matéria de cada vez
+- **Matéria em foco** (`pronex_study/js/foco.js`, `FOCO`): a pessoa escolhe uma matéria e só essa aparece em Hoje e em Praticar. As outras estão em Matérias, com o progresso intacto. A escolha fica em `x30-foco`; o vídeo de boas-vindas já visto, em `x30-video`; o som desligado, em `pronex-som`.
+- **O cartão** (`pxCartao`, `.pxk`): imagem 16:9 em cima, nome, uma linha de texto. É o mesmo nas três partes. No site é escrito por `fonte/_nao-publicar/cartoes.js`, e o estilo é copiado de `comum/pronex.css` (entre `cartao:inicio` e `cartao:fim`) pelo `construir.js`.
+- **Capas** (`comum/capas/`): `nome.webp` (deitada), `nome-v.webp` (ao alto) e `nome-p.webp` (pequena).
+- **Vídeos** (`comum/videos/`): `boas-vindas` e `materia-<id>`, deitados e ao alto (`-v`), cada um com a sua imagem de capa. Abrem com `data-pxvideo="nome"` ou `pxVideo({...})`. O service worker nunca os guarda.
+- **O Nex** (`comum/nex/` imagens, `comum/nex3d.js` movimento, `comum/modelos/nex.json` modelo): `pxNex(pose, px, vivo)`.
+- **A abertura** (`comum/abertura.js`) e as imagens de arranque do iPhone (`comum/abertura/`).
+- **Como se fabrica:** `comum/_fabrico/filme/LEIA-ME.md`.
 
 ## O que ainda são duas coisas (próximas etapas)
 - Dois perfis na base de dados (`perfis` e `link_pessoas`), dois tipos de publicações e de grupos, e duas caixas de conversas.

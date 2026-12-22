@@ -41,7 +41,7 @@ const tagExemplo = p => (p && p.exemplo ? ' <span class="chip">Exemplo</span>' :
 const btnGuardar = (t, id, nome) => { const on = Loja.guardado(t, id); return '<button type="button" class="guard" data-a="guardar" data-t="' + t + '" data-id="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Tirar dos guardados: ' : 'Guardar: ') + esc(nome) + '">' + ico('marcador') + '</button>'; };
 const filtrosArea = (acao, sel) => '<div class="filtros" role="group" aria-label="Área"><button type="button" data-a="' + acao + '" data-area="" aria-pressed="' + (!sel) + '">Todas</button>' + AREAS.map(a => '<button type="button" data-a="' + acao + '" data-area="' + a.id + '" aria-pressed="' + (sel === a.id) + '">' + esc(a.nome) + '</button>').join('') + '</div>';
 // 5.0: escolher a área pela imagem (Trabalhos > Resumo)
-const areasPecas = () => '<div class="pxar" role="group" aria-label="Pedidos por área">' + AREAS.filter(a => a.id !== 'outra').map(a => '<button type="button" data-a="ir-area" data-area="' + a.id + '" style="--ac:' + a.cor + '">' + pxPeca(pecaArea(a.id), 64) + esc(a.nome) + '</button>').join('') + '</div>';
+const areasPecas = () => '<div class="pxar" role="group" aria-label="Pedidos por área">' + AREAS.filter(a => a.id !== 'outra').map(a => pxCartao({ peca: pecaArea(a.id), titulo: a.nome, cor: a.cor, attr: 'data-a="ir-area" data-area="' + a.id + '"' })).join('') + '</div>';
 const quemBtn = (p, linha2) => '<button type="button" class="quem" data-a="ver-pessoa" data-uid="' + esc(p ? p.uid : '') + '">' + avatar(p) + '<div><b>' + esc(p ? p.nome : 'Conta apagada') + tagExemplo(p) + '</b><span>' + esc(linha2 != null ? linha2 : rotuloTipo(p)) + '</span></div></button>';
 
 // O que falta fazer num trabalho, visto por quem está a olhar.

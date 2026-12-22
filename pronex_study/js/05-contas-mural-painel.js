@@ -351,44 +351,9 @@ function bindAiKey(){}
 
 var HISTSRV=false,SYNCWAIT=Date.now();
 /* ================= v1.8: entrada com conta, consentimento, turma, notificações, definições, PIN do painel ================= */
-/* Nex — mascote original da Pronex_Study (SVG, 6 poses + chama). viewBox 0 0 200 210 */
-const NEX=(()=>{
-  const D='#090C18',L='#9178E6',LB='#B3A2FF',Y='#FFC93C',P='#E879C0',W='#F4F2FF',C='#7FE7FF';
-  const SH='M100 34c34 0 62 9 62 9v66c0 40-28 66-62 77-34-11-62-37-62-77V43s28-9 62-9z';
-  const body=`<path d="${SH}" fill="${L}" stroke="${D}" stroke-width="6" stroke-linejoin="round"/>
-<path d="M100 150c22-6 42-20 50-44v8c0 32-22 54-50 64-28-10-50-32-50-64v-8c8 24 28 38 50 44z" fill="${LB}" opacity=".55"/>`;
-  const CR='M66 41l6-26 15 13 13-20 13 20 15-13 6 26z';
-  const rim=`<path d="${SH}" fill="${W}" stroke="${W}" stroke-width="16" stroke-linejoin="round"/><path d="${CR}" fill="${W}" stroke="${W}" stroke-width="14" stroke-linejoin="round"/>`;
-  const crown=`<path d="${CR}" fill="${Y}" stroke="${D}" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="10" r="3.5" fill="${D}"/>`;
-  const visor=`<rect x="54" y="70" width="92" height="46" rx="23" fill="${D}"/>`;
-  const feet=`<ellipse cx="78" cy="197" rx="16" ry="9" fill="${L}" stroke="${D}" stroke-width="5"/><ellipse cx="122" cy="197" rx="16" ry="9" fill="${L}" stroke="${D}" stroke-width="5"/>`;
-  const cheeks=`<ellipse cx="62" cy="126" rx="8" ry="5" fill="${P}" opacity=".85"/><ellipse cx="138" cy="126" rx="8" ry="5" fill="${P}" opacity=".85"/>`;
-  const eyesOpen=(dx=0,dy=0)=>`<ellipse cx="${80+dx}" cy="${93+dy}" rx="9" ry="12" fill="${W}"/><ellipse cx="${120+dx}" cy="${93+dy}" rx="9" ry="12" fill="${W}"/><circle cx="${83+dx}" cy="${88+dy}" r="3" fill="${C}"/><circle cx="${123+dx}" cy="${88+dy}" r="3" fill="${C}"/>`;
-  const eyesHappy=`<path d="M70 97q10-14 20 0M110 97q10-14 20 0" fill="none" stroke="${W}" stroke-width="6" stroke-linecap="round"/>`;
-  const eyesClosed=`<path d="M70 94q10 8 20 0M110 94q10 8 20 0" fill="none" stroke="${W}" stroke-width="5" stroke-linecap="round"/>`;
-  const eyesSad=`<ellipse cx="80" cy="97" rx="8" ry="9" fill="${W}"/><ellipse cx="120" cy="97" rx="8" ry="9" fill="${W}"/><path d="M68 89l18-6M132 89l-18-6" stroke="${W}" stroke-width="4" stroke-linecap="round"/>`;
-  const wink=`<ellipse cx="80" cy="93" rx="9" ry="12" fill="${W}"/><circle cx="83" cy="88" r="3" fill="${C}"/><path d="M110 95q10-10 20 0" fill="none" stroke="${W}" stroke-width="6" stroke-linecap="round"/>`;
-  const smile=`<path d="M88 128q12 12 24 0" fill="none" stroke="${D}" stroke-width="5" stroke-linecap="round"/>`;
-  const open=`<path d="M86 126h28q-2 18-14 18t-14-18z" fill="${D}"/><path d="M92 136q8 6 16 0" fill="${P}"/>`;
-  const flat=`<path d="M91 131h18" stroke="${D}" stroke-width="5" stroke-linecap="round"/>`;
-  const frown=`<path d="M89 135q11-9 22 0" fill="none" stroke="${D}" stroke-width="5" stroke-linecap="round"/>`;
-  const oh=`<ellipse cx="100" cy="132" rx="5" ry="6" fill="${D}"/>`;
-  const arm=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${W}" stroke-width="28" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${D}" stroke-width="20" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${L}" stroke-width="11" stroke-linecap="round"/>`;
-  const armsDown=arm(42,118,28,146)+arm(158,118,172,146);
-  const armsUp=arm(42,104,22,72)+arm(158,104,178,72);
-  const spark=(x,y,s=1,c=Y)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10z" fill="${c}" stroke="${D}" stroke-width="2.5" stroke-linejoin="round"/>`;
-  const base=(face,arms,extra='')=>`${arms}${feet}${rim}${body}${crown}${visor}${face}${cheeks}${extra}`;
-  const POSES={
-    normal:()=>base(eyesOpen()+smile,armsDown),
-    festejar:()=>base(eyesHappy+open,armsUp,spark(20,40,1.1)+spark(182,46,.9,C)+spark(170,12,.7,P)),
-    pensar:()=>base(eyesOpen(6,-4)+flat,arm(42,118,28,146)+arm(158,120,128,136),`<g transform="translate(160 28)"><circle r="18" fill="${W}" stroke="${D}" stroke-width="4"/><text y="8" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="24" fill="${D}">?</text></g>`),
-    dormir:()=>base(eyesClosed+oh,armsDown,`<text x="150" y="44" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="24" fill="${LB}">z</text><text x="166" y="24" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="16" fill="${LB}">z</text>`),
-    incentivar:()=>base(wink+smile,arm(42,118,28,146)+arm(158,108,176,78),`<circle cx="178" cy="72" r="9" fill="${L}" stroke="${D}" stroke-width="5"/>`+spark(30,50,.7,C)),
-    triste:()=>base(eyesSad+frown,arm(42,122,34,152)+arm(158,122,166,152),`<path d="M138 104q4 8 0 12q-4-4 0-12z" fill="${C}"/>`),
-    chama:()=>base(eyesHappy+smile,arm(42,118,28,146)+arm(158,108,174,82),`<path d="M176 30c10 12 14 22 8 34-4 8-14 12-22 8-10-4-12-16-6-26 2 6 6 8 8 6-4-8 2-16 12-22z" fill="#FF7A3D" stroke="${D}" stroke-width="4" stroke-linejoin="round"/><path d="M172 56c4 4 4 10 0 12-4 1-7-2-6-6z" fill="${Y}"/>`)
-  };
-  return function(pose,size,cls){const f=POSES[pose]||POSES.normal;return`<svg class="nex ${cls||''} nex-${pose}" viewBox="-8 -8 216 222" width="${size||96}" height="${Math.round((size||96)*1.03)}" role="img" aria-label="Nex, a mascote da PRONEX">${f()}</svg>`;};
-})();
+/* Nex, a mascote. 6.0: um grifo de cristal feito em 3D (comum/_fabrico/grifo.py). Aqui só se pede a pose; as imagens e o 3D estão em comum/ (pxNex).
+   A partir de 110 px aparece a mexer; mais pequeno, é uma imagem parada. */
+const NEX=(pose,size)=>pxNex(pose,size||96,(size||96)>=110);
 
 
 const LEGAL={v:'1.4',data:'6 de novembro de 2026'};

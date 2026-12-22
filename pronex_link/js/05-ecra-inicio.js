@@ -15,15 +15,15 @@ function blocoAnuncio() {
 }
 function ecraTrabalhos() {
   const eu = Loja.eu(), h = new Date().getHours(), ola = h < 12 ? 'Bom dia' : h < 20 ? 'Boa tarde' : 'Boa noite';
-  const meus = Loja.emCurso(), convs = Loja.convites(), paraTi = Loja.paraTi().slice(0, 3), comp = Loja.completo(DB.eu), nums = Loja.numeros();
+  const meus = Loja.emCurso(), convs = Loja.convites(), paraTi = Loja.paraTi().slice(0, 3), comp = Loja.completo(DB.eu);
   const porAvaliar = DB.pedidos.filter(p => p.freelancerUid === DB.eu && p.estado === 'concluido' && !p.avalDono);
   const abertos = DB.pedidos.filter(p => p.estado === 'aberto' && p.uid !== DB.eu && Loja.visivel(p) && !paraTi.includes(p)).slice(0, 3);
-  const livres = Loja.pessoasVisiveis().filter(p => p.disponivel).slice(0, 3);
 
   // 0.25: pedido por acabar (o rascunho guarda-se sozinho enquanto se escreve)
   const rasc = Loja.rascunho(), temRasc = rasc && (String(rasc.titulo || '').trim() || String(rasc.precisa || '').trim());
   const avisoRasc = temRasc ? '<div class="card rasc1"><div><b>Tens um pedido por acabar</b><span class="muted sm">' + esc(String(rasc.titulo || rasc.precisa || '').trim().slice(0, 70)) + '</span></div><div class="acoes"><button type="button" class="btn mini pri" data-a="novo-pedido">Continuar</button><button type="button" class="btn mini" data-a="descartar-rascunho">Descartar</button></div></div>' : '';
-  const hero = '<div class="hero"><div class="hero-l"><div class="col"><h2>Pede ajuda a quem sabe. Mostra o que sabes fazer.</h2><p>Cada trabalho feito conta para o portefólio.</p></div>' + pxPeca('trabalhos', innerWidth > 900 ? 168 : 116, 'flutua') + '</div><div class="acoes"><button type="button" class="btn branco" data-a="novo-pedido">Publicar um pedido</button><button type="button" class="btn vidro" data-a="ir" data-v="pedidos">Ver pedidos abertos</button></div></div>';
+  // 6.0: a mesma capa das matérias, com os dois caminhos desta parte da app
+  const hero = '<div class="fc-capa fc-trab" style="--xd:#22A6F7">' + pxCapa('trabalhos', { auto: true }) + '<div class="fc-txt"><h2>Pede ajuda a quem sabe. Mostra o que sabes fazer.</h2><p>Cada trabalho feito conta para o portefólio.</p><button type="button" class="fc-go" data-a="novo-pedido">Publicar um pedido</button><button type="button" class="fc-vidro" data-a="ir" data-v="pedidos">Ver pedidos abertos</button></div></div>';
   // Quem já tem convites ou trabalhos vê-os primeiro; quem ainda não tem começa pelo convite a publicar.
   const temTrabalho = convs.length || meus.length || porAvaliar.length;
   let esq = (temTrabalho ? '' : hero) + avisoRasc;
@@ -51,11 +51,9 @@ function ecraTrabalhos() {
 
   let dir = pxPonteEstudo() + lado;   // 5.0: o que falta estudar hoje, sem sair daqui
   { const vg = Loja.vagas().filter(v => v.uid !== DB.eu && !Loja.candidatura(v.id)).slice(0, 2); if (vg.length) dir += '<div class="col"><h2 class="h2">Vagas para ti<button type="button" data-a="ir-vagas">Ver todas</button></h2><div class="lista">' + vg.map(cartaoVaga).join('') + '</div></div>'; }
-  dir += '<div class="nums"><div class="num"><b>' + nums.abertos + '</b><span>' + (nums.abertos === 1 ? 'pedido aberto' : 'pedidos abertos') + '</span></div><div class="num"><b>' + nums.concluidos + '</b><span>' + (nums.concluidos === 1 ? 'trabalho concluído' : 'trabalhos concluídos') + '</span></div><div class="num"><b>' + nums.disponiveis + '</b><span>' + (nums.disponiveis === 1 ? 'pessoa disponível' : 'pessoas disponíveis') + '</span></div></div>';
   dir += '<div class="col"><h2 class="h2">Pedidos recentes<button type="button" data-a="ir" data-v="pedidos">Ver todos</button></h2>' + (abertos.length ? '<div class="lista">' + abertos.map(p => cartaoPedido(p)).join('') + '</div>' : vazio('Não há mais pedidos abertos', 'Quando alguém publicar um pedido, aparece aqui.', '', 'trabalhos')) + '</div>';
   const des = Loja.desafio();
   if (des) dir += '<div class="card desafio"><h2>Desafio do mês</h2><b class="quebra">' + esc(des.titulo) + '</b><p>' + ligacoes(esc(des.texto)) + '</p><span class="muted sm">' + (des.area ? esc(AREA(des.area).nome) + ' · ' : '') + 'Até ' + esc(diaCurto(des.ate)) + '</span><button type="button" class="btn mini" data-a="novo-pedido-desafio">Publicar um pedido para o desafio</button></div>';
-  dir += '<div class="col"><h2 class="h2">Disponíveis agora<button type="button" data-a="ir" data-v="freelancers">Ver todos</button></h2>' + (livres.length ? '<div class="lista">' + livres.map(cartaoPessoa).join('') + '</div>' : vazio('Ninguém disponível de momento', 'Quem marcar o perfil como disponível aparece aqui.', '', 'perfil')) + '</div>';
   return '<h1 class="ola">' + ola + ', ' + esc(eu.nome.replace(/^Prof\.\s*/i, '').split(' ')[0]) + '</h1><div class="two"><div class="col g22">' + esq + '</div><div class="col g22">' + dir + '</div></div>';
 }
 function ecraInicio() {

@@ -53,7 +53,9 @@ async function walk(dir) {
       data = stripHtmlComments(data.toString('utf8'));
     } else if (ext === '.css') {
       // restructure: false = não junta nem reordena regras (mais seguro)
-      data = csso.minify(data.toString('utf8'), { restructure: false }).css;
+      // v6.0: o cartão, o leitor de vídeo e o Nex são os mesmos da app: vêm de comum/pronex.css, das partes marcadas «cartao:inicio … cartao:fim»
+      const comum = name === 'style.css' ? (fs.readFileSync(path.join(__dirname, '..', '..', 'comum', 'pronex.css'), 'utf8').match(/cartao:inicio[^*]*\*\/[\s\S]*?\/\* cartao:fim/g) || []).map((x) => x.replace(/^cartao:inicio[^*]*\*\//, '').replace(/\/\* cartao:fim$/, '')).join('\n') : '';
+      data = csso.minify(comum + data.toString('utf8'), { restructure: false }).css;
     } else if (ext === '.js') {
       const r = await minifyJs(data.toString('utf8'), { compress: true, mangle: true, format: { comments: false } });
       data = r.code;
@@ -111,6 +113,7 @@ function csp(html) {
     "script-src 'self' 'unsafe-hashes' " + [...hashes].join(' '),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
+    "media-src 'self'",
     "font-src 'self'",
     "connect-src 'self' https://formsubmit.co",
     "form-action 'self' https://formsubmit.co",

@@ -167,7 +167,7 @@
     <section class="page-hero page-hero--short" aria-labelledby="guias-titulo">
       <!-- Grelha decorativa de fundo (aria-hidden: não tem conteúdo). -->
       <div class="hero-grid" aria-hidden="true"></div>
-      <img class="px3d hero-peca" src="comum/pecas/lupa-g.webp" width="260" height="260" alt="" fetchpriority="high" decoding="async">
+      <picture class="hero-capa"><source media="(max-width: 759px)" srcset="comum/capas/guias-p.webp 512w, comum/capas/guias.webp 1280w" sizes="100vw"><img src="comum/capas/guias.webp" width="1280" height="720" alt="" fetchpriority="high" decoding="async"></picture>
       <div class="container">
         <!-- Migalhas de pão (Início › Guias). O último item leva aria-current="page" por ser a página atual. Correspondem ao BreadcrumbList do JSON-LD. -->
         <ol class="breadcrumb">
@@ -190,41 +190,29 @@
              Os atrasos na variável CSS d fazem os cartões entrar em cascata. -->
         <div class="guide-list">
           <!-- Cartão 1 → guia #quanto-custa -->
-          <a class="card guide-link reveal" href="#quanto-custa">
-            <span class="read">Leitura de 3 minutos</span>
-            <p class="h3-size guide-link-title">Quanto custa um site em Portugal?</p>
-            <p>Os preços de cada opção, os custos que vêm depois e o que faz o preço subir.</p>
-          </a>
+          <a class="pxk guide-link reveal" href="#quanto-custa" style="--c:#FFC63A"><span class="pxk-m"><span class="pxk-p"><img class="px3d" src="comum/pecas/moeda-g.webp" width="151" height="151" alt="" loading="lazy" decoding="async"></span></span><span class="pxk-c"><span class="read">Leitura de 3 minutos</span>
+            <b>Quanto custa um site em Portugal?</b>
+            <small>Os preços de cada opção, os custos que vêm depois e o que faz o preço subir.</small></span></a>
           <!-- Cartão 2 → guia #instagram -->
-          <a class="card guide-link reveal" style="--d:.05s" href="#instagram">
-            <span class="read">Leitura de 2 minutos</span>
-            <p class="h3-size guide-link-title">Preciso de site se já tenho Instagram?</p>
-            <p>O que o site faz que as redes sociais não fazem, e quando ainda não precisas dele.</p>
-          </a>
+          <a class="pxk guide-link reveal" style="--d:.05s;--c:#FF82C6" href="#instagram"><span class="pxk-m"><span class="pxk-p"><img class="px3d" src="comum/pecas/comunidade-g.webp" width="151" height="151" alt="" loading="lazy" decoding="async"></span></span><span class="pxk-c"><span class="read">Leitura de 2 minutos</span>
+            <b>Preciso de site se já tenho Instagram?</b>
+            <small>O que o site faz que as redes sociais não fazem, e quando ainda não precisas dele.</small></span></a>
           <!-- Cartão 3 → guia #dominio -->
-          <a class="card guide-link reveal" style="--d:.1s" href="#dominio">
-            <span class="read">Leitura de 2 minutos</span>
-            <p class="h3-size guide-link-title">Como registar um domínio .pt</p>
-            <p>O endereço do teu site, passo a passo, e como escolher um bom nome.</p>
-          </a>
+          <a class="pxk guide-link reveal" style="--d:.1s;--c:#7C5CFF" href="#dominio"><span class="pxk-m"><span class="pxk-p"><img class="px3d" src="comum/pecas/site_pro-g.webp" width="151" height="151" alt="" loading="lazy" decoding="async"></span></span><span class="pxk-c"><span class="read">Leitura de 2 minutos</span>
+            <b>Como registar um domínio .pt</b>
+            <small>O endereço do teu site, passo a passo, e como escolher um bom nome.</small></span></a>
           <!-- Cartão 4 → guia #perguntas -->
-          <a class="card guide-link reveal" style="--d:.15s" href="#perguntas">
-            <span class="read">Leitura de 3 minutos</span>
-            <p class="h3-size guide-link-title">9 perguntas antes de contratar alguém</p>
-            <p>O que perguntar a quem te vai fazer o site, e os sinais de alarme.</p>
-          </a>
+          <a class="pxk guide-link reveal" style="--d:.15s;--c:#22A6F7" href="#perguntas"><span class="pxk-m"><span class="pxk-p"><img class="px3d" src="comum/pecas/ficha-g.webp" width="151" height="151" alt="" loading="lazy" decoding="async"></span></span><span class="pxk-c"><span class="read">Leitura de 3 minutos</span>
+            <b>9 perguntas antes de contratar alguém</b>
+            <small>O que perguntar a quem te vai fazer o site, e os sinais de alarme.</small></span></a>
           <!-- Cartão 5 → guia #palavras -->
-          <a class="card guide-link reveal" href="#palavras">
-            <span class="read">Leitura de 2 minutos</span>
-            <p class="h3-size guide-link-title">As palavras que vais ouvir</p>
-            <p>Domínio, alojamento, SEO… explicados em português simples.</p>
-          </a>
+          <a class="pxk guide-link reveal" href="#palavras" style="--c:#9B7CFF"><span class="pxk-m"><span class="pxk-p"><img class="px3d" src="comum/pecas/cartoes-g.webp" width="151" height="151" alt="" loading="lazy" decoding="async"></span></span><span class="pxk-c"><span class="read">Leitura de 2 minutos</span>
+            <b>As palavras que vais ouvir</b>
+            <small>Domínio, alojamento, SEO… explicados em português simples.</small></span></a>
           <!-- Cartão 6: não é um guia desta página. Leva ao pequeno questionário (#nao-sei) da página de serviços, que recomenda o formato de site. -->
-          <a class="card guide-link reveal" style="--d:.05s" href="servicos.html#nao-sei">
-            <span class="read">1 minuto</span>
-            <p class="h3-size guide-link-title">Não sei o que preciso</p>
-            <p>Responde a 4 perguntas e dizemos-te o formato certo para o teu caso.</p>
-          </a>
+          <a class="pxk guide-link reveal" style="--d:.05s;--c:#FF6673" href="servicos.html#nao-sei"><span class="pxk-m"><span class="pxk-p"><img class="px3d" src="comum/pecas/alvo-g.webp" width="151" height="151" alt="" loading="lazy" decoding="async"></span></span><span class="pxk-c"><span class="read">1 minuto</span>
+            <b>Não sei o que preciso</b>
+            <small>Responde a 4 perguntas e dizemos-te o formato certo para o teu caso.</small></span></a>
         </div>
       </div>
     </section>

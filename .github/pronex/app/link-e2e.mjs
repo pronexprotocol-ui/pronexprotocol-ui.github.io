@@ -58,6 +58,7 @@ const erros = [];
 const ok = (c, t) => { if (c) console.log('  ✓', t); else { console.log('  ✗', t); erros.push('FALHOU: ' + t); } };
 async function abrir(browser, tam, nome) {
   const ctx = await browser.newContext({ viewport: tam, serviceWorkers: 'block', locale: 'pt-PT' });
+  await ctx.addInitScript(() => { try { localStorage.setItem('x30-video', '1'); if (!localStorage.getItem('x30-foco')) localStorage.setItem('x30-foco', 'mat'); } catch (e) { /* sem acesso */ } }); // 6.0: sem o vídeo de boas-vindas nem a escolha da matéria por cima
   const page = await ctx.newPage();
   page.on('pageerror', e => erros.push(`[${nome}] ${e.message}`));
   const registo = []; page.on('console', m => { registo.push(new Date().toISOString().slice(11, 19) + ' ' + m.type() + ' ' + m.text().slice(0, 3200)); if (registo.length > 40) registo.shift(); }); page._registo = registo;
@@ -84,7 +85,7 @@ async function entrar(page, email, nome, tipo = 'aluno') {
   await page.fill('#en-curso', tipo === 'professor' ? 'Matemática' : '11.º, Multimédia');
   await page.check('#en-idade'); await page.check('#en-regras'); await page.click('#f-perfil .btn.pri');
   await page.waitForSelector('.folha .passosg', { timeout: 20000 }); await page.click('.folha .btn.pri');
-  await page.waitForSelector('.hero', { timeout: 20000 });
+  await page.waitForSelector('#vista .fc-trab', { timeout: 20000 });
 }
 const foto = async (page, nome) => page.screenshot({ path: path.join(SAIDA, `link-${nome}.png`) });
 
@@ -138,7 +139,7 @@ async function principal() {
     ok(await ve(rui.page, '.pxc .av'), 'o perfil mostra o avatar ao estilo da Pronex_Study');
 
     // ---------- Ana publica ----------
-    await ana.page.click('.hero [data-a="novo-pedido"]');
+    await ana.page.click('#vista .fc-trab [data-a="novo-pedido"]');
     await ana.page.fill('#np-titulo', T);
     await ana.page.fill('#np-precisa', 'Um logótipo com uma nota musical, a cores e a uma cor.');
     await ana.page.fill('#np-objetivo', 'Usar nos cartazes e nas redes sociais do clube.');
@@ -227,7 +228,7 @@ async function principal() {
     // ---------- denúncia e moderação ----------
     await nav(ana.page, 'Pedidos'); await ana.page.click('[data-a="ped-seg"][data-s="abertos"]');
     await nav(prof.page, 'Início');
-    await prof.page.click('.hero [data-a="novo-pedido"]'); await prof.page.fill('#np-titulo', 'Vídeo do clube de Matemática');
+    await prof.page.click('#vista .fc-trab [data-a="novo-pedido"]'); await prof.page.fill('#np-titulo', 'Vídeo do clube de Matemática');
     await prof.page.fill('#np-precisa', 'Um vídeo curto com imagens das sessões do clube.'); await prof.page.fill('#np-objetivo', 'Mostrar o clube aos alunos novos.'); await prof.page.check('#np-nota'); await prof.page.click('.folha form .btn.pri');
     ok(await ve(ana.page, '.pedb:has-text("Vídeo do clube")', 15000), 'o pedido do professor aparece à Ana');
     await ana.page.click('.pedb:has-text("Vídeo do clube")');
@@ -276,7 +277,7 @@ async function principal() {
     ok(await ve(adm.page, '.pnrow:has-text("Prof. Rui Gomes")', 15000), 'o pedido de professor aparece no painel');
     await adm.page.click('.pnrow:has-text("Prof. Rui Gomes") [data-a="pn-prof"][data-ok="1"]');
     ok(await ate(async () => !!(await lerDoc('link_professores/' + PROF2))), 'o administrador confirma o professor');
-    await p2.page.reload(); await p2.page.waitForSelector('.hero', { timeout: 20000 });
+    await p2.page.reload(); await p2.page.waitForSelector('#vista .fc-trab', { timeout: 20000 });
     await nav(p2.page, 'Perfil'); await p2.page.click('[data-a="perf-tab"][data-t="conta"]'); await p2.page.click('[data-a="passar-professor"]');
     ok(await ate(async () => { const d = await lerDoc('link_pessoas/' + uP2); return !!(d && d.fields.tipo.stringValue === 'professor'); }), 'depois de confirmado, passa a professor');
     await p2.ctx.close();
@@ -292,9 +293,9 @@ async function principal() {
     await adm.page.click('.pnrow:has-text("Rui Matos") [data-a="pn-suspender"]');
     await adm.page.click('.folha [data-dias="1"]'); await adm.page.fill('#sp-m', 'Ensaio de suspensão'); await adm.page.click('.folha .btn.perigo');
     ok(await ate(async () => !!(await lerDoc('bans/' + uRui))), 'a suspensão fica em bans/{uid}');
-    await rui.page.reload(); await rui.page.waitForSelector('#demo.susp, .hero', { timeout: 20000 });
+    await rui.page.reload(); await rui.page.waitForSelector('#demo.susp, #vista .fc-trab', { timeout: 20000 });
     ok(await ve(rui.page, '#demo.susp', 10000), 'o Rui vê o aviso de conta suspensa');
-    await nav(rui.page, 'Início', true); await rui.page.click('.hero [data-a="novo-pedido"]');
+    await nav(rui.page, 'Início', true); await rui.page.click('#vista .fc-trab [data-a="novo-pedido"]');
     await rui.page.fill('#np-titulo', 'Cartaz para a festa de Natal'); await rui.page.fill('#np-precisa', 'Um cartaz A3 com as horas e o local da festa.');
     await rui.page.fill('#np-objetivo', 'Afixar nos corredores da escola.'); await rui.page.check('#np-nota'); await rui.page.click('.folha form .btn.pri');
     ok(await ve(rui.page, '.folha .erro:has-text("suspensa")'), 'conta suspensa não publica');
@@ -303,8 +304,8 @@ async function principal() {
     ok(await ate(async () => !(await lerDoc('bans/' + uRui))), 'o administrador retira a suspensão');
 
     // ---------- equipa com contas: a Ana procura 2 pessoas, escolhe o Rui e junta a professora ----------
-    await rui.page.reload(); await rui.page.waitForSelector('.hero', { timeout: 20000 });
-    await nav(ana.page, 'Início'); await ana.page.click('.hero [data-a="novo-pedido"]'); await ana.page.click('.folha [data-tipo="equipa"]'); await ana.page.selectOption('#np-vagas', '2');
+    await rui.page.reload(); await rui.page.waitForSelector('#vista .fc-trab', { timeout: 20000 });
+    await nav(ana.page, 'Início'); await ana.page.click('#vista .fc-trab [data-a="novo-pedido"]'); await ana.page.click('.folha [data-tipo="equipa"]'); await ana.page.selectOption('#np-vagas', '2');
     await ana.page.fill('#np-titulo', 'Equipa para o jornal da escola'); await ana.page.fill('#np-precisa', 'Procuro quem escreva e quem paginar o jornal do período.');
     await ana.page.fill('#np-objetivo', 'Publicar o jornal no fim do período.'); await ana.page.check('#np-nota'); await ana.page.click('.folha form .btn.pri');
     // ritmo das publicações: se a app pedir para esperar, espera os segundos indicados e tenta outra vez
@@ -415,7 +416,7 @@ async function principal() {
     await ana.page.click('[data-a="sair"]');
     ok(await ve(ana.page, '#f-email', 15000), 'sair volta ao ecrã de entrada');
     await ana.page.fill('#en-email', ANA); await ana.page.fill('#en-pass', PASS); await ana.page.click('#f-email .btn.pri');
-    ok(await ve(ana.page, '.hero', 20000), 'voltar a entrar abre a app com o perfil guardado');
+    ok(await ve(ana.page, '#vista .fc-trab', 20000), 'voltar a entrar abre a app com o perfil guardado');
     await foto(ana.page, '04-inicio');
   } finally { await browser.close(); servidor.close(); }
   console.log(erros.length ? '\nPROBLEMAS:\n' + erros.join('\n') : '\nPronex_Link: ensaio sem erros.');

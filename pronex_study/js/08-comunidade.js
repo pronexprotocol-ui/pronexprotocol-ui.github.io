@@ -11,10 +11,7 @@ const X12=(()=>{
   /* 1.39: a explicação vem de explicarFalha (js/06), que diz a causa real da falha */
   const permMsg=e=>explicarFalha(e,'Não foi possível.');
   const comSessao=()=>typeof isFB==='function'&&isFB()&&FB&&FB.Fs&&uid;
-  /* ---------- sons sintetizados ---------- */
-  let AC=null;function sfx(kind){try{if(typeof ME!=='undefined'&&!ME.sound)return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();const now=AC.currentTime;
-    const seq={chest:[[523,0],[659,.08],[784,.16],[1047,.26]],buy:[[880,0],[1175,.07]],duel:[[392,0],[523,.1],[392,.2],[659,.3]],join:[[660,0],[880,.09]],ok:[[660,0],[990,.09]],bad:[[311,0],[233,.13]],page:[[523,0],[784,.06]]}[kind]||[[660,0]];
-    seq.forEach(([f,t])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,now+t);g.gain.linearRampToValueAtTime(.18,now+t+.01);g.gain.exponentialRampToValueAtTime(.001,now+t+.25);o.connect(g).connect(AC.destination);o.start(now+t);o.stop(now+t+.3);});}catch(e){}}
+  const sfx=k=>pxSom({chest:'vitoria',buy:'moeda',duel:'subir',join:'aviso',ok:'certo',bad:'errado',page:'menu'}[k]||'toque');
   /* ---------- reações, perguntas, fixar, melhor resposta, menções ---------- */
   const RE=[['gosto','👍'],['coracao','❤️'],['riso','😂'],['uau','🤯'],['fogo','🔥']];
   let askFlag=false;
@@ -49,7 +46,7 @@ const X12=(()=>{
   let seenMen=ls.get('x12-men',0);
   function checkMentions(){try{const nick=(ME.nick||'').split(' ')[0].toLowerCase();if(!nick||nick.length<2)return;const re=new RegExp('(^|\\s)@'+nick.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\b|$)','i');
     const fresh=posts.filter(p=>p.uid!==uid&&!BLOQ.has(p.uid)&&!p.oculto&&(p.ts||0)>seenMen&&re.test(p.text||''));if(!fresh.length)return;const first=!seenMen;seenMen=Math.max(...posts.map(p=>p.ts||0));ls.set('x12-men',seenMen);if(first)return;
-    fresh.forEach(p=>{const who=nickOf(p.uid);toast(who+' mencionou-te no mural.');try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification('PRONEX',{body:who+' mencionou-te no mural.',icon:'icons/v2/icon-192.png'});}catch(e){}});}catch(e){}}
+    fresh.forEach(p=>{const who=nickOf(p.uid);toast(who+' mencionou-te no mural.');try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden)new Notification('PRONEX',{body:who+' mencionou-te no mural.',icon:'icons/v3/icon-192.png'});}catch(e){}});}catch(e){}}
   /* ---------- grupos de estudo ---------- */
   let GR=[],grSub=null;
   function subGroups(){if(grSub||!ok())return;try{grSub=F().onSnapshot(F().query(fcol('grupos'),F().where('membros.'+uid,'==',true),F().limit(60)),s=>{GR=s.docs.map(d=>Object.assign({id:d.id},d.data())).filter(g=>!g.apagado);window.X26GR=GR;syncChans();try{if(saSub){saSub();saSub=null;}subRooms();}catch(e){}if(view==='comm'&&commTab==='chat')renderComm();},()=>{});}catch(e){}}
@@ -138,7 +135,9 @@ const X12=(()=>{
     const s=X11.sheet('Baú aberto','<div class="x11empty"><div class="x12open">'+chestSVG(true)+'</div><b>+'+prize+' moedas</b><p>Prémio pela sequência de '+m+' dias. Usa as moedas na loja do Nex.</p><div class="x10btns" style="width:100%"><button type="button" class="x8p w" id="x12-cs">Ir à loja</button><button type="button" class="x8p gh" id="x12-cx">Fechar</button></div></div>');
     sfx('chest');if(X8.confetti)X8.confetti(60);s.sh.querySelector('#x12-cs').onclick=()=>{s.close();shop();};s.sh.querySelector('#x12-cx').onclick=()=>{s.close();renderHome();};}
   const SK=[['lilas','Lilás','#9178E6','#B3A2FF',0],['menta','Menta','#2DD4A0','#8CF0CF',60],['coral','Coral','#FF7A3D','#FFB08A',60],['rosa','Rosa','#E879C0','#F5B3DD',80],['azul','Azul','#4F8CFF','#9DBFFF',80],['gelo','Gelo','#7FE7FF','#C5F5FF',120],['noite','Noite','#3A3F7A','#6F75C8',150],['ouro','Ouro','#E0A400','#FFD45C',250]];
-  function applySkin(){const k=ls.get('x12-skin','lilas'),s=SK.find(x=>x[0]===k)||SK[0];const r=document.documentElement.style;r.setProperty('--nex-b',s[2]);r.setProperty('--nex-l',s[3]);document.body.classList.toggle('x12skin',k!=='lilas');}
+  function applySkin(){const k=ls.get('x12-skin','lilas'),s=SK.find(x=>x[0]===k)||SK[0];const r=document.documentElement.style;r.setProperty('--nex-b',s[2]);r.setProperty('--nex-l',s[3]);r.setProperty('--nex-f',nexCor(k,s[2]));document.body.classList.toggle('x12skin',k!=='lilas');}
+  /* 6.0: o Nex novo é azul; as cores compradas na loja continuam a servir, agora como rotação da cor do cristal */
+  function nexCor(k,h){if(k==='lilas')return'none';const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),M=Math.max(...c),m=Math.min(...c),d=M-m||1,H=(M===c[0]?((c[1]-c[2])/d+6)%6:M===c[1]?(c[2]-c[0])/d+2:(c[0]-c[1])/d+4)*60;return'hue-rotate('+Math.round(H-212)+'deg)';}
   /* 1.21: a loja vende também proteções da sequência e cores do perfil (o avatar que a turma vê no ranking) */
   const PCOR=[[6,'Ametista',80],[7,'Oceano',80],[8,'Lima',80],[9,'Fogo',100],[10,'Galáxia',120],[11,'Dourado',200]];
   const FRZ_P=30,FRZ_MAX=3; /* 1.25: proteção de sequência mais barata (era 60) */
@@ -148,7 +147,7 @@ const X12=(()=>{
       '<h3 class="x21h">Cores do perfil</h3><p class="x8sub" style="margin:0 0 8px">A cor do teu avatar no ranking, no mural e na conversa.</p><div class="x21cores">'+
       PCOR.map(([k,n,pr])=>{const own=cores.includes(k),on=(ME.cor|0)===k;return'<button type="button" class="x21cor'+(on?' on':'')+'" data-pc="'+k+'"><span class="avatar g'+k+'">'+esc(String(ME.nick||'?').slice(0,1).toUpperCase())+'</span><b>'+n+'</b><em>'+(on?'A usar':own?'Usar':pr+' moedas')+'</em></button>';}).join('')+'</div>'+
       '<h3 class="x21h">Cor do Nex</h3><div class="x12skins">'+
-      SK.map(([k,n,b,l,p])=>{const own=owned.includes(k);return'<button type="button" class="x12sk'+(cur===k?' on':'')+'" data-sk="'+k+'" '+(!own&&c<p?'aria-disabled="true"':'')+'><span class="x12sv" style="--nex-b:'+b+';--nex-l:'+l+'">'+NEX('normal',64)+'</span><b>'+n+'</b><em>'+(cur===k?'A usar':own?'Usar':p+' moedas')+'</em></button>';}).join('')+'</div><p class="x8sub">A cor do Nex muda o Nex em toda a app.</p>');
+      SK.map(([k,n,b,l,p])=>{const own=owned.includes(k);return'<button type="button" class="x12sk'+(cur===k?' on':'')+'" data-sk="'+k+'" '+(!own&&c<p?'aria-disabled="true"':'')+'><span class="x12sv" style="--nex-f:'+nexCor(k,b)+'">'+NEX('normal',64)+'</span><b>'+n+'</b><em>'+(cur===k?'A usar':own?'Usar':p+' moedas')+'</em></button>';}).join('')+'</div><p class="x8sub">A cor do Nex muda o Nex em toda a app.</p>');
     const spend=v=>{ls.set('x12-spent',ls.get('x12-spent',0)+v);sfx('buy');};
     const bf=s.sh.querySelector('#x21-bf');if(bf)bf.onclick=()=>{if(((st.frz&&st.frz.have)|0)>=FRZ_MAX)return;if(coins()<FRZ_P){toast('Faltam '+(FRZ_P-coins())+' moedas.');return;}st.frz=st.frz||{have:0,used:[],lastKey:''};spend(FRZ_P);st.frz.have++;save();toast('Compraste uma proteção da sequência.');s.close();shop();};
     s.sh.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{const k=+b.dataset.pc,it=PCOR.find(x=>x[0]===k);let cs=ls.get('x21-cores',[]);
@@ -221,9 +220,6 @@ X12.applySkin();
     (nav.closest('.comm')||nav).insertAdjacentHTML('beforebegin','<div class="nvturma" role="group" aria-label="Grupos e salas de estudo"><button type="button" data-x12g="1">'+ic('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 2.8-5 6-5s5.400 1.600 6 5"/><path d="M16 5.200a3.200 3.200 0 0 1 0 5.600M18 15.300c1.700.7 2.700 2.200 3 4.700"/>')+'Grupos</button><button type="button" data-x12room="1">'+ic('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 2M9 2h6"/>')+'Estudar juntos</button></div>');
     el.querySelector('[data-x12g]').onclick=X12.groupsSheet;el.querySelector('[data-x12room]').onclick=X12.roomsSheet;}}
   if(commTab==='rank'&&!el.querySelector('.x12cc')){const lg=el.querySelector('.card.league')||el.querySelector('.chips');if(lg){lg.insertAdjacentHTML('afterend',X12.classChallengeHTML()+X12.duelsHTML());X12.bindDuels(el);}}}catch(e){}return r;};}
-{const _rh2=renderHome;renderHome=function(){const r=_rh2.apply(this,arguments);try{const el=document.getElementById('v-home');const top=el.querySelector('.x11top')||el.querySelector('h1.hi');const c=X12.chestHTML();if(c&&top&&!el.querySelector('.x12chest')){top.insertAdjacentHTML(top.classList.contains('x11top')?'afterbegin':'afterend',c);el.querySelector('.x12chest').onclick=e=>X12.openChest(+e.currentTarget.dataset.x12c);}
-  const tl=el.querySelector('.x11tools');if(tl&&!tl.querySelector('[data-x12shop]')){tl.insertAdjacentHTML('beforeend','<button type="button" class="x11tool" data-x12shop="1"><span class="ti" style="background:#FFC93C">'+IC.star+'</span><b>Loja do Nex</b><span>'+X12.coins()+' moedas</span></button>');tl.querySelector('[data-x12shop]').onclick=X12.shop;}
-  X12.seasonDecor();}catch(e){}return r;};}
 {const _rp4=renderProfile;renderProfile=function(){const r=_rp4.apply(this,arguments);try{const el=document.getElementById('v-profile');if(profTab==='stats')X12.bindTop(el);
   /* 1.39: as sugestões e problemas sobem para o topo das Definições (estavam no fim, a mais de 3000 px) */
   if(profTab==='defs'&&!el.querySelector('.x12sug')){const cs=[...el.querySelectorAll('.x8card')];const ref=cs.find(c=>/Notifica/.test(((c.querySelector('h2,h3')||{}).textContent)||''));

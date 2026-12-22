@@ -359,3 +359,73 @@ def marca_site():
     for i,c in enumerate(('rosa','laranja','amarelo','verde','ciano')): 
         o=chapa(c,arred(.42,1.5,.08,1),.08,bis=.02,poke=.03); o.matrix_basis=Matrix.Translation((.62,-.30-.05*i,-1.10))@Euler((0,math.radians(-34+22*i),0)).to_matrix().to_4x4()@Matrix.Translation((0,0,.70))
     return dict(yaw=-16,pitch=6)
+# ---------- 6.0: peças para as capas e os anúncios das matérias ----------
+@peca
+def urna():
+    caixa('azul',(1.5,1.0,1.15),(0,0,-.35),bis=.07); caixa('violeta',(1.66,1.16,.16),(0,0,.30),bis=.05); caixa('noite',(.74,.14,.05),(0,0,.40),bis=.01,poke=None)
+    caixa('gelo',(.62,.05,.78),(0,0,.76),rot=(0,-8,0),bis=.02,poke=.01); chapa('verde',[(-.17,.02),(-.10,.09),(-.03,.01),(.13,.19),(.20,.12),(-.03,-.13)],.05,loc=(-.06,-.05,.84),rot=(0,-8,0),bis=.01,poke=None)
+    chapa('dourado',circ(.26,6,90),.10,loc=(0,-.54,-.36),bis=.03)
+    return dict(yaw=-24,pitch=4)
+@peca
+def barras():
+    for i,(h,c) in enumerate(((.62,'ciano'),(1.02,'azul'),(.80,'violeta'),(1.55,'dourado'))): caixa(c,(.36,.40,h),(-.78+i*.52,0,-.9+h/2),bis=.045)
+    caixa('noite',(2.35,.62,.12),(0,0,-.97),bis=.03); tubo('gelo',[(-.80,-.28,-.02),(-.26,-.28,.38),(.26,-.28,.20),(.78,-.28,.92)],.045,6)
+    for x,z in ((-.80,-.02),(-.26,.38),(.26,.20),(.78,.92)): gema('gelo',.10,1,loc=(x,-.28,z))
+    return dict(yaw=-26,pitch=6)
+@peca
+def balanca():
+    torno('violeta',[(.52,-1.0),(.56,-.90),(.30,-.80),(.10,-.72)],8); prisma('prata',8,.085,.065,1.75,loc=(0,0,.10)); gema('dourado',.15,1,loc=(0,0,1.02))
+    tubo('dourado',[(-.95,0,.70),(-.45,0,.90),(0,0,.86),(.45,0,.78),(.95,0,.46)],.055,6)
+    for x,z,c in ((-.95,.70,'azul'),(.95,.46,'ciano')):
+        for a in (-.32,.32): tubo('prata',[(x,0,z),(x+a,0,z-.78)],.016,4)
+        torno(c,[(.02,z-1.02),(.26,z-.97),(.42,z-.80),(.45,z-.76)],9,loc=(x,0,0))
+    gema('rosa',.17,1,loc=(-.95,0,-.10+.10)); caixa('gelo',(.24,.24,.24),(.95,0,-.22),rot=(0,0,20),bis=.03)
+    return dict(yaw=-20,pitch=5)
+@peca
+def caravela():
+    chapa('laranja',[(-1.0,.10),(-.72,-.42),(.62,-.42),(1.02,.02),(1.12,.30),(.72,.20),(-.62,.12),(-.98,.34)],.62,loc=(0,0,-.35),bis=.09)
+    for x,h in ((-.30,1.55),(.42,1.25)): prisma('bronze',6,.045,.035,h,loc=(x,0,-.20+h/2))
+    chapa('gelo',[(-.62,0),(.30,-.02),(.18,.86),(-.40,.98)],.07,loc=(-.28,-.06,.22),bis=.02); chapa('gelo',[(-.30,0),(.46,-.02),(.32,.62),(-.18,.74)],.07,loc=(.46,-.06,.20),bis=.02)
+    chapa('vermelho',[(-.17,-.29),(.17,-.29),(.05,-.05),(.29,-.17),(.29,.17),(.05,.05),(.17,.29),(-.17,.29),(-.05,.05),(-.29,.17),(-.29,-.17),(-.05,-.05)],.05,loc=(-.34,-.12,.68),bis=.008,poke=None)
+    for w,h in ((.30,.035),(.035,.30)): caixa('gelo',(w,.03,h),(-.34,-.155,.68),bis=0,poke=None)
+    chapa('dourado',[(0,0),(.34,.07),(0,.17)],.04,loc=(-.30,0,1.32),bis=.01,poke=None)
+    torno('ciano',[(1.02,-.98),(1.28,-.84),(1.16,-.70),(.7,-.66)],11,torce=1)
+    return dict(yaw=-22,pitch=4)
+@peca
+def candeia():
+    torno('dourado',[(.42,-.95),(.46,-.86),(.16,-.76),(.12,-.44),(.34,-.30),(.60,-.10),(.62,.06),(.34,.16),(.10,.18)],9)
+    chapa('dourado',[(.40,-.16),(.98,.10),(1.08,.24),(.88,.22),(.42,.06)],.26,bis=.05); tubo('dourado',[(-.52,0,.04),(-.86,0,.20),(-.92,0,-.06),(-.62,0,-.22)],.055,6)
+    gema('laranja',.20,1,.04,loc=(1.04,0,.52),esc=(.85,.7,1.6),emis=1.0); gema('amarelo',.11,1,.04,loc=(1.04,-.06,.46),esc=(.85,.7,1.6),emis=1.6)
+    return dict(yaw=-20,pitch=6)
+@peca
+def comando():
+    chapa('violeta',[(-1.02,-.62),(-.72,-.66),(-.44,-.24),(.44,-.24),(.72,-.66),(1.02,-.62),(1.10,-.12),(.92,.36),(.56,.50),(-.56,.50),(-.92,.36),(-1.10,-.12)],.42,bis=.10)
+    for s in ((.34,.10),(.10,.34)): caixa('gelo',(s[0],.10,s[1]),(-.62,-.25,.14),bis=.02,poke=None)
+    for x,z,c in ((.62,.28,'amarelo'),(.76,.14,'vermelho'),(.62,0,'verde'),(.48,.14,'ciano')): prisma(c,8,.075,.06,.10,loc=(x,-.26,z),rot=(90,0,0))
+    for x in (-.26,.26): prisma('noite',9,.17,.13,.14,loc=(x,-.26,-.06),rot=(90,0,0)); prisma('azul',9,.11,.13,.10,loc=(x,-.36,-.06),rot=(90,0,0))
+    return dict(yaw=-24,pitch=16)
+@peca
+def robo():
+    caixa('azul',(1.30,.95,.95),(0,0,.42),bis=.16); caixa('noite',(1.04,.10,.60),(0,-.47,.42),bis=.05,poke=None)
+    for x in (-.25,.25): gema('ciano',.12,1,loc=(x,-.54,.46),esc=(1,.5,1.25),emis=1.2)
+    tubo('ciano',[(-.16,-.54,.24),(0,-.55,.19),(.16,-.54,.24)],.026,5,emis=1.0); prisma('prata',6,.03,.03,.34,loc=(0,0,1.06)); gema('dourado',.11,1,loc=(0,0,1.28),emis=.8)
+    for s in (-1,1): prisma('violeta',8,.17,.14,.16,loc=(s*.72,0,.42),rot=(0,90,0)); tubo('prata',[(s*.42,0,-.36),(s*.78,-.10,-.52),(s*.82,-.34,-.40)],.07,6); gema('violeta',.13,1,loc=(s*.82,-.38,-.38))
+    caixa('violeta',(.86,.66,.66),(0,0,-.46),bis=.12); letra('dourado','{ }',.34,.06,loc=(0,-.36,-.46),bis=.01,poke=None)
+    return dict(yaw=-24,pitch=4)
+@peca
+def neuronio():
+    gema('rosa',.50,2,.06); gema('dourado',.20,1,loc=(0,-.40,.05),emis=.9)
+    R=random.Random(4)
+    for a in (20,75,130,185,235):
+        x,z=math.cos(math.radians(a)),math.sin(math.radians(a)); y=R.uniform(-.25,.25); A=(x*.40,0,z*.40); B=(x*.78,y,z*.72); C=(x*1.12,y*1.6,z*1.02+.10); tubo('rosa',[A,B,C],.08,6,raios=[.14,.07,.04]); gema('violeta',.085,1,loc=C,emis=.6)
+        tubo('rosa',[B,(x*.92-z*.26,y+.1,z*.86+x*.26)],.04,5,raios=[.05,.025])
+    tubo('violeta',[(.30,0,-.34),(.62,.05,-.72),(1.02,0,-.92),(1.42,.05,-1.0)],.09,7,raios=[.15,.10,.09,.05])
+    for p in ((.70,.05,-.77),(1.02,0,-.92)): gema('ciano',.17,1,loc=p,esc=(1.25,.95,.95),emis=.5)
+    return dict(yaw=-14,pitch=4)
+@peca
+def templo():
+    for i,(w,z) in enumerate(((2.5,-.98),(2.3,-.84),(2.1,-.70))): caixa('prata',(w,1.35-i*.12,.14),(0,0,z),bis=.02,poke=.01)
+    for x in (-.84,-.28,.28,.84):
+        for y in (-.42,.42): torno('gelo',[(.15,-.62),(.12,-.50),(.105,.44),(.16,.54)],8,loc=(x,y,0))
+    caixa('prata',(2.15,1.2,.20),(0,0,.64),bis=.03); chapa('dourado',[(-1.16,.74),(1.16,.74),(0,1.26)],1.22,bis=.05); chapa('azul',[(-.70,.82),(.70,.82),(0,1.12)],.05,loc=(0,-.63,0),bis=.01,poke=None)
+    return dict(yaw=-24,pitch=5)

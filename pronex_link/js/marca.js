@@ -49,10 +49,10 @@
   // cada ecrã: [nome, secção, ecrã dessa secção, endereço]
   var MENU = [
     { id: 'inicio', nome: 'Início', subs: [] },
-    { id: 'estudar', nome: 'Estudar', subs: [['Hoje', 'study', 'home', ''], ['Disciplinas', 'study', 'study', '#disciplinas'], ['Nex', 'study', 'nex', '#nex'], ['Dúvidas', 'freelancer', 'estudo', '#estudo'], ['Ranking', 'study', 'rank', '#ranking']] },
+    { id: 'estudar', nome: 'Estudar', subs: [['Hoje', 'study', 'home', ''], ['Praticar', 'study', 'pratica', '#praticar'], ['Matérias', 'study', 'study', '#disciplinas'], ['Nex', 'study', 'nex', '#nex'], ['Dúvidas', 'freelancer', 'estudo', '#estudo']] },
     { id: 'trabalhos', nome: 'Trabalhos', subs: [['Resumo', 'freelancer', 'trabalhos', '#trabalhos'], ['Pedidos', 'freelancer', 'pedidos', '#pedidos']] },
     { id: 'comunidade', nome: 'Comunidade', subs: [['Publicações', 'freelancer', 'inicio', '#inicio'], ['Turma', 'study', 'social', '#turma'], ['Pessoas', 'freelancer', 'freelancers', '#freelancers'], ['Conversas', 'freelancer', 'conversas', '#conversas']] },
-    { id: 'perfil', nome: 'Perfil', subs: [['Progresso', 'study', 'profile', '#perfil'], ['Portefólio', 'freelancer', 'perfil', '#perfil']] }
+    { id: 'perfil', nome: 'Perfil', subs: [['Progresso', 'study', 'profile', '#perfil'], ['Ranking', 'study', 'rank', '#ranking'], ['Portefólio', 'freelancer', 'perfil', '#perfil']] }
   ];
   var PASTA = { study: '../pronex_study/', freelancer: '../pronex_link/' };
   // os ícones são os da biblioteca comum (comum/icones.js); o separador aberto usa a versão cheia
@@ -121,24 +121,10 @@
     setTimeout(function () { navigator.serviceWorker.register(PASTA[secao === 'study' ? 'freelancer' : 'study'] + 'sw.js').catch(function () { /* fica para a próxima */ }); }, 8000);
   });
 
+  /* 6. A abertura (comum/abertura.js): uma vez por sessão, seja qual for a parte da app por onde se entra. */
   window.pxSplash = function (fim) {
-    var feito = false;
-    var acabar = function () { if (!feito) { feito = true; if (typeof fim === 'function') fim(); } };
-    var visto = false;
-    try { visto = sessionStorage.getItem('pronex-splash') === '1'; sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* mostra na mesma */ }
-    if (visto) { acabar(); return; }
-    var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var logo = document.querySelector('.brand img');
-    var s = document.createElement('div');
-    s.className = 'pxs';
-    s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = '<div class="pxs-in"><img src="' + (logo ? logo.getAttribute('src') : '') + '" alt="" width="104" height="106">' +
-      '<b class="pxs-marca">PRONEX</b><i class="pxs-linha"></i></div>';
-    document.body.appendChild(s);
-    setTimeout(function () {
-      s.classList.add('out');
-      acabar();
-      setTimeout(function () { s.remove(); }, calmo ? 0 : 480);
-    }, calmo ? 650 : 1200);
+    var visto = false; try { visto = sessionStorage.getItem('pronex-splash') === '1'; sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* mostra na mesma */ }
+    if (visto || !window.pxAbertura) { if (typeof fim === 'function') fim(); return; }
+    window.pxAbertura(fim);
   };
 })();

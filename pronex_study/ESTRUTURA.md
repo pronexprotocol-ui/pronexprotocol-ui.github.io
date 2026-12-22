@@ -16,7 +16,7 @@ Por isso a ordem conta, e um ficheiro pode usar o que os anteriores definiram.
 | `config.js` | Ligação ao Firebase (chaves públicas da app web) |
 | `ia-worker.js`, `py-worker.js` | Trabalhadores do modelo opcional do Nex (WebLLM) e do Python (Pyodide) |
 | `js/lib/` | Bibliotecas de outros guardadas na própria app (1.38: QRCode.js, com a licença ao lado). Não passam pelo ESLint nem pela verificação de segurança |
-| `icons/`, `anim/`, `fontes/`, `legal/`, `sobre/`, `screens/` | Ícones, animações do Nex, tipos de letra, textos legais, página pública e capturas |
+| `icons/`, `fontes/`, `legal/`, `sobre/`, `screens/` | Ícones, tipos de letra, textos legais, página pública e capturas |
 
 ## Estilos (`css/`)
 
@@ -44,6 +44,7 @@ Regra prática: o que é novo vai para `nova.css`, numa secção numerada.
 | `10-pontos-ligas.js` | XP a partir do histórico, níveis, ligas, rankings, «Os teus pontos», carteira na conta (`X16`) |
 | `11-arranque.js` | Arranque: o último ficheiro do núcleo |
 | `disciplinas.js` | Todas as disciplinas além da Matemática: trilho de conceitos, sessão de exercícios, correção, explicações, fichas e glossário (`XD`) |
+| `foco.js` | 6.0: a matéria em foco (`FOCO`): Hoje, Praticar, Matérias, escolha da matéria, vídeo de boas-vindas e o Nex que acompanha o exercício. É o último script |
 | `nex.js` | O Nex: índice da matéria, pesquisa, respostas, exercícios na conversa, ecrã do Nex (`TNEX`) |
 | `cristal.js` | Elementos de cristal do visual: facetas, medalhas, fundos (`CR`) |
 | `nova.js` | Início reorganizado (próximo passo, aviso da memória, mini-trilho, números do dia), ações `data-foco`/`data-ir`/`data-recarregar` e conquistas guardadas para o fim da sessão |

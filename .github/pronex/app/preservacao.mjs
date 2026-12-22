@@ -21,7 +21,7 @@ const ok = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ ') + m); if (!c) falha
 console.log('\n== código ==');
 const ler = f => readFileSync(path.join(RAIZ, f), 'utf8');
 const js = d => readdirSync(path.join(RAIZ, d)).filter(f => f.endsWith('.js')).map(f => d + '/' + f);
-const codigo = { study: js('pronex_study/js').concat('pronex_study/index.html').map(ler).join('\n'), freelancer: js('pronex_link/js').concat('pronex_link/index.html').map(ler).join('\n') };
+const codigo = { study: js('pronex_study/js').concat('pronex_study/index.html', js('comum')).map(ler).join('\n'), freelancer: js('pronex_link/js').concat('pronex_link/index.html').map(ler).join('\n') };
 for (const s of ['study', 'freelancer']) for (const k of CONG.localStorage[s]) ok(codigo[s].includes("'" + k + "'") || codigo[s].includes('"' + k + '"'), s + ': a chave «' + k + '» continua a ser usada');
 const regras = ler('.github/pronex/regras/firestore.rules');
 for (const c of CONG.firestore) ok(new RegExp('match /' + c + '/\\{').test(regras), 'regras: a coleção «' + c + '» continua a existir');
@@ -81,6 +81,7 @@ for (const caso of CASOS) for (const fich of caso.ficheiros) {
   console.log('\n== ' + caso.nome + ' · dados de ' + fich.replace('.json', '') + ' ==');
   const antes = JSON.parse(readFileSync(path.join(AQUI, 'dados-antigos', fich), 'utf8'));
   const ctx = await b.newContext({ viewport: { width: 1280, height: 860 }, serviceWorkers: 'block' });
+  await ctx.addInitScript(() => { try { localStorage.setItem('x30-video', '1'); if (!localStorage.getItem('x30-foco')) localStorage.setItem('x30-foco', 'mat'); } catch (e) { /* sem acesso */ } }); // 6.0: sem o vídeo de boas-vindas nem a escolha da matéria por cima
   // sem servidor: o Firebase não carrega (como num aparelho sem internet) e os dados do aparelho são os únicos que há
   await ctx.route('https://www.gstatic.com/**', r => r.abort());
   await ctx.route('https://*.googleapis.com/**', r => r.abort());

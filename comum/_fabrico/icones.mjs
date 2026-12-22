@@ -13,7 +13,8 @@ const NOMES = {
   globo: 'globe', calendario: 'calendar-blank', pino: 'push-pin', '*chama': 'flame', '*raio': 'lightning', mais3: 'dots-three', cadeado: 'lock-simple', marcador: 'bookmark-simple', partilhar: 'export', escudo: 'shield-check',
   ajuda: 'question', info: 'info', imagem: 'image', copiar: 'copy', selo: 'medal', documento: 'file-text', conversas: 'chat-circle-dots', enviar: 'paper-plane-tilt', bandeira: 'flag', lixo: 'trash', sol: 'sun', lua: 'moon', ligacao: 'link',
   livro: 'book-open', calculadora: 'calculator', cerebro: 'brain', colunas: 'bank', trofeu: 'trophy', alvo: 'target', '*estrela': 'star', '*coroa': 'crown', brilho: 'sparkle', floco: 'snowflake', '*ideia': 'lightbulb', descarregar: 'download-simple', coracao: 'heart',
-  cartoes: 'cards', alerta: 'warning', olho: 'eye', correio: 'envelope-simple', atualizar: 'arrows-clockwise', sair: 'sign-out', telemovel: 'device-mobile', frasco: 'flask', prova: 'exam', grelha: 'squares-four', relogio: 'clock', aplicar: 'arrow-up-right', filtro: 'sliders-horizontal', local: 'map-pin'
+  cartoes: 'cards', alerta: 'warning', olho: 'eye', correio: 'envelope-simple', atualizar: 'arrows-clockwise', sair: 'sign-out', telemovel: 'device-mobile', frasco: 'flask', prova: 'exam', grelha: 'squares-four', relogio: 'clock', aplicar: 'arrow-up-right', filtro: 'sliders-horizontal', local: 'map-pin',
+  '*tocar': 'play', '*pausa': 'pause', som: 'speaker-high', semsom: 'speaker-slash', baixo: 'caret-down', avancar: 'skip-forward', guardado: 'archive', praticar: 'barbell', filme: 'film-slate', mapa: 'path', ecra: 'arrows-out'
 };
 // o menu usa o traço normal (aparece grande); os outros, o traço forte, para se lerem a 18 px
 const MENU = ['*inicio', '*estudar', '*trabalhos', '*comunidade', '*perfil'];

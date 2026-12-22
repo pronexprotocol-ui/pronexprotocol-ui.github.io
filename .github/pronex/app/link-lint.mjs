@@ -18,7 +18,7 @@ for (const f of ordem.concat('sw.js')) {
   inicio.push([linha, f]); partes.push(t); linha += t.split('\n').length;
 }
 // O que é comum às duas partes (comum/pronex.js e comum/icones.js) define globais com window.X = … ou var X
-const COMUM = Object.fromEntries([...readFileSync(path.join(APP, '../comum/pronex.js'), 'utf8').matchAll(/window\.(px\w+|PX\w+) =/g)].map(m => m[1]).concat('PXI', 'pxIco', 'pxMenu', 'module').map(k => [k, 'writable']));
+const COMUM = Object.fromEntries([...readFileSync(path.join(APP, '../comum/pronex.js'), 'utf8').matchAll(/window\.(px\w+|PX\w+) =/g)].map(m => m[1]).concat('PXNEX', 'pxAbertura', 'PXI', 'pxIco', 'pxMenu', 'module').map(k => [k, 'writable']));
 const regras = { 'no-undef': 'error', 'no-dupe-keys': 'error', 'no-redeclare': 'error', 'no-unreachable': 'error', 'no-self-assign': 'error', 'no-dupe-else-if': 'error', 'no-unsafe-finally': 'error', 'no-unused-vars': ['error', { vars: 'all', args: 'none', caughtErrors: 'none' }] };
 const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, ...COMUM } }, rules: regras }] });
 const sw = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.serviceworker } }, rules: regras }] });

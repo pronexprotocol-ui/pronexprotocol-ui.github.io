@@ -178,6 +178,7 @@
     <!-- Primeira secção que se vê: título, texto de apresentação, botões e a cena 3D.
          aria-labelledby dá à secção o nome do seu título (h1), para os leitores de ecrã -->
     <section class="hero" aria-labelledby="hero-titulo">
+      <picture class="hero-capa"><source media="(max-width: 759px)" srcset="../comum/abertura/fundo-v.webp"><img src="../comum/abertura/fundo-h.webp" width="1600" height="900" alt="" decoding="async"></picture>
       <!-- Camada decorativa do fundo: a grelha ténue (aria-hidden, porque não tem conteúdo). -->
       <div class="hero-grid" aria-hidden="true"></div>
 
@@ -197,7 +198,7 @@
         <!-- A cena do topo: os cinco separadores da app (portátil, livro, mala, balões e cartão) na mesma base de cristal.
              Feita em Blender (comum/_fabrico/cena_juntos.py). Decorativa: o texto ao lado diz o mesmo. -->
         <div class="hero-visual">
-          <img src="../comum/pecas/juntos.webp" srcset="../comum/pecas/juntos-m.webp 760w, ../comum/pecas/juntos.webp 1400w" sizes="(max-width: 959px) 88vw, 620px" alt="" width="1400" height="1120" fetchpriority="high" decoding="async">
+          <a class="pxk hero-v" href="../comum/videos/boas-vindas.mp4" data-pxvideo="boas-vindas" data-dois data-titulo="Welcome to PRONEX"><span class="pxk-m"><img src="../comum/videos/boas-vindas.webp" width="1280" height="720" alt="" fetchpriority="high" decoding="async"><em class="pxk-s">1 min</em><i class="pxk-v"><svg viewBox="0 0 256 256" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></i></span><span class="sr-only">Watch: PRONEX in one minute</span></a>
         </div>
         <!-- /fim da zona visual -->
       </div>
@@ -217,29 +218,19 @@
           <h2 id="apps-titulo">Everything inside PRONEX</h2>
           <p class="lead">One account, one profile and the same menu everywhere. What you do in one part counts in the others. The app is in Portuguese.</p>
         </div>
-        <div class="partes">
-          <article class="parte parte--estudar reveal">
-            <div class="parte-t">
-              <h3>Study</h3>
-              <p>Ten secondary-school subjects, with exercises that use new numbers every time, flashcards, a mock test and Nex, who explains things another way when you get them wrong.</p>
-              <div class="app-actions"><a class="btn btn-primary app-enter" href="../pronex_study/" hreflang="pt-PT">Start studying</a><a class="link-arrow" href="study.html">More about studying</a></div>
-            </div>
-            <ul class="atalhos" aria-label="Subjects"><li><a href="../pronex_study/#disciplina/mat" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/matematica.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><span>Maths</span></a></li><li><a href="../pronex_study/#disciplina/portugues" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/portugues.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><span>Portuguese</span></a></li><li><a href="../pronex_study/#disciplina/ingles" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/ingles.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><span>English</span></a></li><li><a href="../pronex_study/#disciplina/filosofia" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/filosofia.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><span>Philosophy</span></a></li><li><a href="../pronex_study/#disciplina/psicologia" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/psicologia.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><span>Psychology</span></a></li><li><a href="../pronex_study/#disciplina/hca" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/hca.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><span>Art history</span></a></li><li><a href="../pronex_study/#disciplina/desenho" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/desenho.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><span>Drawing</span></a></li><li><a href="../pronex_study/#disciplina/modelacao3d" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/modelacao3d.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><span>3D modelling</span></a></li><li><a href="../pronex_study/#disciplina/python" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/python.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><span>Python</span></a></li><li><a href="../pronex_study/#disciplina/teologia" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/teologia.webp" width="64" height="64" alt="" loading="lazy" decoding="async"><span>Theology</span></a></li></ul>
-          </article>
-          <article class="parte reveal">
-            <h3>Jobs</h3>
-            <p>People who need help post a request and people who know how reply. Every finished job goes into the portfolio.</p>
-            <ul class="atalhos atalhos--4" aria-label="Requests by area"><li><a href="../pronex_link/#area/design" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/design.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>Design</span></a></li><li><a href="../pronex_link/#area/sites" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/python.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>Websites</span></a></li><li><a href="../pronex_link/#area/video" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/video.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>Video</span></a></li><li><a href="../pronex_link/#area/foto" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/foto.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>Photography</span></a></li><li><a href="../pronex_link/#area/3d" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/modelacao3d.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>3D</span></a></li><li><a href="../pronex_link/#area/som" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/som.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>Sound</span></a></li><li><a href="../pronex_link/#area/desenho" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/desenho.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>Illustration</span></a></li><li><a href="../pronex_link/#area/texto" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/texto.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>Writing</span></a></li></ul>
-            <div class="app-actions"><a class="btn btn-primary app-enter" href="../pronex_link/#trabalhos" hreflang="pt-PT">See requests</a><a class="link-arrow" href="freelancer.html">How it works</a></div>
-          </article>
-          <article class="parte reveal">
-            <h3>Community</h3>
-            <p>Students and teachers from the school: posts, class, answered questions and chats.</p>
-            <ul class="atalhos atalhos--2" aria-label="Community screens"><li><a href="../pronex_link/#inicio" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/comunidade.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>Posts</span></a></li><li><a href="../pronex_study/#turma" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/trofeu.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>Class</span></a></li><li><a href="../pronex_link/#freelancers" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/perfil.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>People</span></a></li><li><a href="../pronex_link/#estudo" hreflang="pt-PT"><img class="px3d" src="../comum/pecas/lupa.webp" width="52" height="52" alt="" loading="lazy" decoding="async"><span>Questions</span></a></li></ul>
-            <div class="app-actions"><a class="btn btn-primary app-enter" href="../pronex_link/#inicio" hreflang="pt-PT">Join the community</a></div>
-          </article>
-        </div>
+        <!-- cartoes:caminhos --><div class="pxks quatro"><a class="pxk pxk--g reveal" style="--d:.00s" href="../pronex_study/"><span class="pxk-m"><img src="../comum/capas/estudar-p.webp" srcset="../comum/capas/estudar-p.webp 512w, ../comum/capas/estudar.webp 1280w" sizes="(max-width: 639px) 92vw, (max-width: 1099px) 46vw, 330px" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="pxk-c"><b>Study</b><small>Pick a subject and the app takes you to the right exercise.</small><span class="pxk-f">Start<svg data-pxi viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span></span></a><a class="pxk pxk--g reveal" style="--d:.06s" href="../pronex_link/#trabalhos"><span class="pxk-m"><img src="../comum/capas/trabalhos-p.webp" srcset="../comum/capas/trabalhos-p.webp 512w, ../comum/capas/trabalhos.webp 1280w" sizes="(max-width: 639px) 92vw, (max-width: 1099px) 46vw, 330px" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="pxk-c"><b>Jobs</b><small>Ask for help with a project or work on someone else’s.</small><span class="pxk-f">See requests<svg data-pxi viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span></span></a><a class="pxk pxk--g reveal" style="--d:.012s" href="../pronex_link/#inicio"><span class="pxk-m"><img src="../comum/capas/comunidade-p.webp" srcset="../comum/capas/comunidade-p.webp 512w, ../comum/capas/comunidade.webp 1280w" sizes="(max-width: 639px) 92vw, (max-width: 1099px) 46vw, 330px" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="pxk-c"><b>Community</b><small>Posts, your class, questions and chats.</small><span class="pxk-f">Join<svg data-pxi viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span></span></a><a class="pxk pxk--g reveal" style="--d:.018s" href="services.html"><span class="pxk-m"><img src="../comum/capas/servicos-p.webp" srcset="../comum/capas/servicos-p.webp 512w, ../comum/capas/servicos.webp 1280w" sizes="(max-width: 639px) 92vw, (max-width: 1099px) 46vw, 330px" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span class="pxk-c"><b>Your website</b><small>Websites and brands made from scratch, from €150.</small><span class="pxk-f">See formats<svg data-pxi viewBox="0 0 256 256" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></span></span></a></div><!-- /cartoes:caminhos -->
         <p class="apps-more reveal"><a class="link-arrow" href="study.html#instalar">How to install on your phone</a></p>
+      </div>
+    </section>
+
+    <!-- ===== AS MATÉRIAS: uma capa por cada uma, que abre o anúncio ===== -->
+    <section class="section section--line" id="materias" aria-labelledby="materias-titulo">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="materias-titulo">Every subject has its own world</h2>
+          <p class="lead">Tap a cover to see what is inside. In the app you choose one, and only that one stays in front.</p>
+        </div>
+        <!-- cartoes:materias --><div class="pxks fila" role="list"><div role="listitem"><a class="pxk" style="--c:#7C5CFF" href="../pronex_study/#disciplina/mat" data-pxvideo="materia-mat" data-dois data-titulo="Maths" data-ir="Study Maths"><span class="pxk-m"><img src="../comum/capas/mat-p.webp" srcset="../comum/capas/mat-p.webp 512w, ../comum/capas/mat.webp 1280w" sizes="(max-width: 639px) 74vw, 300px" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="pxk-v"><svg data-pxi viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></i></span><span class="pxk-c"><b>Maths</b><small>Elections, finance and statistics</small><span class="sr-only"> — Watch the video</span></span></a></div><div role="listitem"><a class="pxk" style="--c:#FF7A3D" href="../pronex_study/#disciplina/portugues" data-pxvideo="materia-portugues" data-dois data-titulo="Portuguese" data-ir="Study Portuguese"><span class="pxk-m"><img src="../comum/capas/portugues-p.webp" srcset="../comum/capas/portugues-p.webp 512w, ../comum/capas/portugues.webp 1280w" sizes="(max-width: 639px) 74vw, 300px" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="pxk-v"><svg data-pxi viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></i></span><span class="pxk-c"><b>Portuguese</b><small>Reading, grammar and writing</small><span class="sr-only"> — Watch the video</span></span></a></div><div role="listitem"><a class="pxk" style="--c:#FF6673" href="../pronex_study/#disciplina/ingles" data-pxvideo="materia-ingles" data-dois data-titulo="English" data-ir="Study English"><span class="pxk-m"><img src="../comum/capas/ingles-p.webp" srcset="../comum/capas/ingles-p.webp 512w, ../comum/capas/ingles.webp 1280w" sizes="(max-width: 639px) 74vw, 300px" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="pxk-v"><svg data-pxi viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></i></span><span class="pxk-c"><b>English</b><small>From B1 to B2, topic by topic</small><span class="sr-only"> — Watch the video</span></span></a></div><div role="listitem"><a class="pxk" style="--c:#9FA8FF" href="../pronex_study/#disciplina/filosofia" data-pxvideo="materia-filosofia" data-dois data-titulo="Philosophy" data-ir="Study Philosophy"><span class="pxk-m"><img src="../comum/capas/filosofia-p.webp" srcset="../comum/capas/filosofia-p.webp 512w, ../comum/capas/filosofia.webp 1280w" sizes="(max-width: 639px) 74vw, 300px" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="pxk-v"><svg data-pxi viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></i></span><span class="pxk-c"><b>Philosophy</b><small>Logic, ethics and knowledge</small><span class="sr-only"> — Watch the video</span></span></a></div><div role="listitem"><a class="pxk" style="--c:#FF8FB1" href="../pronex_study/#disciplina/psicologia" data-pxvideo="materia-psicologia" data-dois data-titulo="Psychology" data-ir="Study Psychology"><span class="pxk-m"><img src="../comum/capas/psicologia-p.webp" srcset="../comum/capas/psicologia-p.webp 512w, ../comum/capas/psicologia.webp 1280w" sizes="(max-width: 639px) 74vw, 300px" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="pxk-v"><svg data-pxi viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></i></span><span class="pxk-c"><b>Psychology</b><small>From year 12 to a degree</small><span class="sr-only"> — Watch the video</span></span></a></div><div role="listitem"><a class="pxk" style="--c:#F2B45A" href="../pronex_study/#disciplina/hca" data-pxvideo="materia-hca" data-dois data-titulo="Art history" data-ir="Study Art history"><span class="pxk-m"><img src="../comum/capas/hca-p.webp" srcset="../comum/capas/hca-p.webp 512w, ../comum/capas/hca.webp 1280w" sizes="(max-width: 639px) 74vw, 300px" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="pxk-v"><svg data-pxi viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></i></span><span class="pxk-c"><b>Art history</b><small>From Antiquity to digital art</small><span class="sr-only"> — Watch the video</span></span></a></div><div role="listitem"><a class="pxk" style="--c:#E879C0" href="../pronex_study/#disciplina/desenho" data-pxvideo="materia-desenho" data-dois data-titulo="Drawing" data-ir="Study Drawing"><span class="pxk-m"><img src="../comum/capas/desenho-p.webp" srcset="../comum/capas/desenho-p.webp 512w, ../comum/capas/desenho.webp 1280w" sizes="(max-width: 639px) 74vw, 300px" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="pxk-v"><svg data-pxi viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></i></span><span class="pxk-c"><b>Drawing</b><small>Light, colour and the figure</small><span class="sr-only"> — Watch the video</span></span></a></div><div role="listitem"><a class="pxk" style="--c:#2DD4A0" href="../pronex_study/#disciplina/modelacao3d" data-pxvideo="materia-modelacao3d" data-dois data-titulo="3D modelling" data-ir="Study 3D modelling"><span class="pxk-m"><img src="../comum/capas/modelacao3d-p.webp" srcset="../comum/capas/modelacao3d-p.webp 512w, ../comum/capas/modelacao3d.webp 1280w" sizes="(max-width: 639px) 74vw, 300px" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="pxk-v"><svg data-pxi viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></i></span><span class="pxk-c"><b>3D modelling</b><small>From the first cube to a game</small><span class="sr-only"> — Watch the video</span></span></a></div><div role="listitem"><a class="pxk" style="--c:#4F8CFF" href="../pronex_study/#disciplina/python" data-pxvideo="materia-python" data-dois data-titulo="Python" data-ir="Study Python"><span class="pxk-m"><img src="../comum/capas/python-p.webp" srcset="../comum/capas/python-p.webp 512w, ../comum/capas/python.webp 1280w" sizes="(max-width: 639px) 74vw, 300px" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="pxk-v"><svg data-pxi viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></i></span><span class="pxk-c"><b>Python</b><small>Code that runs in the app</small><span class="sr-only"> — Watch the video</span></span></a></div><div role="listitem"><a class="pxk" style="--c:#5FD6E8" href="../pronex_study/#disciplina/teologia" data-pxvideo="materia-teologia" data-dois data-titulo="Religious studies" data-ir="Study Religious studies"><span class="pxk-m"><img src="../comum/capas/teologia-p.webp" srcset="../comum/capas/teologia-p.webp 512w, ../comum/capas/teologia.webp 1280w" sizes="(max-width: 639px) 74vw, 300px" width="1280" height="720" alt="" loading="lazy" decoding="async"><i class="pxk-v"><svg data-pxi viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></i></span><span class="pxk-c"><b>Religious studies</b><small>Bible, ethics and society</small><span class="sr-only"> — Watch the video</span></span></a></div></div><!-- /cartoes:materias -->
       </div>
     </section>
     <!-- /fim das apps -->
@@ -262,50 +253,15 @@
              O <span class="sr-only"> " — get a price" só é lido pelo leitor de ecrã, para o link dizer o que faz -->
         <div class="formats-mini">
           <!-- Formato 1: Cartão Digital (tipo=cartao) -->
-          <a class="card fmini reveal" style="--d:0.00s" href="quote.html?tipo=cartao">
-            <img class="px3d" src="../comum/pecas/cartao_digital-g.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
-            <p class="price"><small>from</small><b>€150</b></p>
-            <h3>Digital Card</h3>
-            <p>One screen with the essentials: contact details, opening hours and map.</p>
-            <span class="price-meta">Ready in 3–5 days</span>
-            <span class="sr-only"> — get a price</span>
-          </a>
+          <a class="pxk reveal" style="--d:0.00s;--c:#22A6F7" href="quote.html?tipo=cartao"><span class="pxk-m"><span class="pxk-p"><img class="px3d" src="../comum/pecas/cartao_digital-g.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span></span><span class="pxk-c"><h3>Digital Card</h3><p>One screen with the essentials: contact details, opening hours and map.</p><p class="price"><small>from</small><b>€150</b></p><span class="pxk-f">Ready in 3–5 days</span></span><span class="sr-only"> — get a price</span></a>
           <!-- Formato 2: Página Única (tipo=landing) -->
-          <a class="card fmini reveal" style="--d:0.05s" href="quote.html?tipo=landing">
-            <img class="px3d" src="../comum/pecas/pagina_unica-g.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
-            <p class="price"><small>from</small><b>€350</b></p>
-            <h3>One-Page Site</h3>
-            <p>A single-page website: what you do, services or menu, opening hours and contact.</p>
-            <span class="price-meta">Ready in 7–14 days</span>
-            <span class="sr-only"> — get a price</span>
-          </a>
+          <a class="pxk reveal" style="--d:0.05s;--c:#9B7CFF" href="quote.html?tipo=landing"><span class="pxk-m"><span class="pxk-p"><img class="px3d" src="../comum/pecas/pagina_unica-g.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span></span><span class="pxk-c"><h3>One-Page Site</h3><p>A single-page website: what you do, services or menu, opening hours and contact.</p><p class="price"><small>from</small><b>€350</b></p><span class="pxk-f">Ready in 7–14 days</span></span><span class="sr-only"> — get a price</span></a>
           <!-- Formato 3: Renovar Site (tipo=redesign) -->
-          <a class="card fmini reveal" style="--d:0.10s" href="quote.html?tipo=redesign">
-            <img class="px3d" src="../comum/pecas/renovar-g.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
-            <p class="price"><small>from</small><b>€400</b></p>
-            <h3>Website Refresh</h3>
-            <p>A new design for the site you already have. Includes up to 3 pages.</p>
-            <span class="price-meta">Ready in 2–3 weeks</span>
-            <span class="sr-only"> — get a price</span>
-          </a>
+          <a class="pxk reveal" style="--d:0.10s;--c:#38E4B2" href="quote.html?tipo=redesign"><span class="pxk-m"><span class="pxk-p"><img class="px3d" src="../comum/pecas/renovar-g.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span></span><span class="pxk-c"><h3>Website Refresh</h3><p>A new design for the site you already have. Includes up to 3 pages.</p><p class="price"><small>from</small><b>€400</b></p><span class="pxk-f">Ready in 2–3 weeks</span></span><span class="sr-only"> — get a price</span></a>
           <!-- Formato 4: Site Profissional (tipo=site). A variante "featured" da classe fmini destaca-o como o recomendado, com a etiqueta "Recommended" -->
-          <a class="card fmini fmini--featured reveal" style="--d:0.15s" href="quote.html?tipo=site">
-            <img class="px3d" src="../comum/pecas/site_pro-g.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
-            <span class="tag">Recommended</span><p class="price"><small>from</small><b>€450</b></p>
-            <h3>Business Website</h3>
-            <p>Up to 5 pages to show services and work, and receive requests.</p>
-            <span class="price-meta">Ready in 2–4 weeks</span>
-            <span class="sr-only"> — get a price</span>
-          </a>
+          <a class="pxk reveal" style="--d:0.15s;--c:#7C5CFF" data-r href="quote.html?tipo=site"><span class="pxk-m"><span class="pxk-p"><img class="px3d" src="../comum/pecas/site_pro-g.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><em class="pxk-s">Recommended</em></span><span class="pxk-c"><h3>Business Website</h3><p>Up to 5 pages to show services and work, and receive requests.</p><p class="price"><small>from</small><b>€450</b></p><span class="pxk-f">Ready in 2–4 weeks</span></span><span class="sr-only"> — get a price</span></a>
           <!-- Formato 5: Marca + Site (tipo=pack) -->
-          <a class="card fmini reveal" style="--d:0.20s" href="quote.html?tipo=pack">
-            <img class="px3d" src="../comum/pecas/marca_site-g.webp" width="96" height="96" alt="" loading="lazy" decoding="async">
-            <p class="price"><small>from</small><b>€650</b></p>
-            <h3>Brand + Website</h3>
-            <p>Logo, colours and website, all matching from day one.</p>
-            <span class="price-meta">Ready in 4–6 weeks</span>
-            <span class="sr-only"> — get a price</span>
-          </a>
+          <a class="pxk reveal" style="--d:0.20s;--c:#FF82C6" href="quote.html?tipo=pack"><span class="pxk-m"><span class="pxk-p"><img class="px3d" src="../comum/pecas/marca_site-g.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span></span><span class="pxk-c"><h3>Brand + Website</h3><p>Logo, colours and website, all matching from day one.</p><p class="price"><small>from</small><b>€650</b></p><span class="pxk-f">Ready in 4–6 weeks</span></span><span class="sr-only"> — get a price</span></a>
         </div>
         <!-- Link para a página de serviços com o detalhe de cada formato -->
         <p class="formats-more-link reveal"><a class="btn btn-ghost" href="services.html">See what each format includes, extras and care plans <span class="arrow" aria-hidden="true">→</span></a></p>
@@ -336,7 +292,7 @@
             <p class="needs-label">Usually needs</p>
             <ul class="chips"><li>Portfolio</li><li>Social links</li><li>Collaboration requests</li></ul>
             <p class="sector-example">Real example: <a href="portfolio.html#lifecatch">LifeCatch</a></p>
-            <p class="rec"><span class="rec-what">Business Website + gallery</span><span class="rec-price">from €490</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=criadores&amp;extra=galeria" aria-label="Get a price: Creators and artists">Get a price</a></p>
+            <p class="rec"><img class="px3d" src="../comum/pecas/site_pro-g.webp" width="132" height="132" alt="" loading="lazy" decoding="async"><span class="rec-what">Business Website + gallery</span><span class="rec-price">from €490</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=criadores&amp;extra=galeria" aria-label="Get a price: Creators and artists">Get a price</a></p>
           </article>
           <!-- Setor: restauração (Página Única) -->
           <article class="card sector reveal" id="setor-restauracao" style="--d:0.05s">
@@ -346,7 +302,7 @@
             <p class="needs-label">Usually needs</p>
             <ul class="chips"><li>Menu with prices</li><li>Opening hours and map</li><li>Bookings by WhatsApp</li></ul>
             <p class="sector-example">Real example: <a href="portfolio.html#padaria">Panificadora Lousanense</a> (a 6-page website)</p>
-            <p class="rec"><span class="rec-what">One-Page Site</span><span class="rec-price">from €350</span><a class="link-arrow" href="quote.html?tipo=landing&amp;setor=restauracao" aria-label="Get a price: Restaurants and cafés">Get a price</a></p>
+            <p class="rec"><img class="px3d" src="../comum/pecas/pagina_unica-g.webp" width="132" height="132" alt="" loading="lazy" decoding="async"><span class="rec-what">One-Page Site</span><span class="rec-price">from €350</span><a class="link-arrow" href="quote.html?tipo=landing&amp;setor=restauracao" aria-label="Get a price: Restaurants and cafés">Get a price</a></p>
           </article>
           <!-- Setor: comércio local (Página Única) -->
           <article class="card sector reveal" id="setor-comercio" style="--d:0.1s">
@@ -356,7 +312,7 @@
             <p class="needs-label">Usually needs</p>
             <ul class="chips"><li>Featured products</li><li>How to find you</li><li>Orders by WhatsApp</li></ul>
             <p class="sector-example">Real example: <a href="portfolio.html#padaria">Panificadora Lousanense</a> (a 6-page website)</p>
-            <p class="rec"><span class="rec-what">One-Page Site</span><span class="rec-price">from €350</span><a class="link-arrow" href="quote.html?tipo=landing&amp;setor=comercio" aria-label="Get a price: Local shops">Get a price</a></p>
+            <p class="rec"><img class="px3d" src="../comum/pecas/pagina_unica-g.webp" width="132" height="132" alt="" loading="lazy" decoding="async"><span class="rec-what">One-Page Site</span><span class="rec-price">from €350</span><a class="link-arrow" href="quote.html?tipo=landing&amp;setor=comercio" aria-label="Get a price: Local shops">Get a price</a></p>
           </article>
           <!-- Setor: beleza e bem-estar (extras marcações e galeria, separados por vírgula no parâmetro extra) -->
           <article class="card sector reveal" id="setor-beleza" style="--d:0.15s">
@@ -365,7 +321,7 @@
             <p class="who">Hairdressers, beauty salons, barbers, gyms, yoga</p>
             <p class="needs-label">Usually needs</p>
             <ul class="chips"><li>Services and prices</li><li>Online booking</li><li>Photos of your work</li></ul>
-            <p class="rec"><span class="rec-what">Business Website + booking and gallery</span><span class="rec-price">from €530</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=beleza&amp;extra=marcacoes,galeria" aria-label="Get a price: Beauty and wellness">Get a price</a></p>
+            <p class="rec"><img class="px3d" src="../comum/pecas/site_pro-g.webp" width="132" height="132" alt="" loading="lazy" decoding="async"><span class="rec-what">Business Website + booking and gallery</span><span class="rec-price">from €530</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=beleza&amp;extra=marcacoes,galeria" aria-label="Get a price: Beauty and wellness">Get a price</a></p>
           </article>
           <!-- Setor: saúde e terapias (extra marcações). O atraso volta a 0 porque começa uma nova linha da grelha -->
           <article class="card sector reveal" id="setor-saude" style="--d:0s">
@@ -374,7 +330,7 @@
             <p class="who">Clinics, physiotherapy, psychology, nutrition</p>
             <p class="needs-label">Usually needs</p>
             <ul class="chips"><li>Services and team</li><li>Appointments</li><li>Trust and contact details</li></ul>
-            <p class="rec"><span class="rec-what">Business Website + booking</span><span class="rec-price">from €490</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=saude&amp;extra=marcacoes" aria-label="Get a price: Health and therapy">Get a price</a></p>
+            <p class="rec"><img class="px3d" src="../comum/pecas/site_pro-g.webp" width="132" height="132" alt="" loading="lazy" decoding="async"><span class="rec-what">Business Website + booking</span><span class="rec-price">from €490</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=saude&amp;extra=marcacoes" aria-label="Get a price: Health and therapy">Get a price</a></p>
           </article>
           <!-- Setor: serviços e profissionais independentes (Site Profissional sem extras) -->
           <article class="card sector reveal" id="setor-servicos" style="--d:0.05s">
@@ -383,7 +339,7 @@
             <p class="who">Tutors, accountants, lawyers, builders and repairs</p>
             <p class="needs-label">Usually needs</p>
             <ul class="chips"><li>Services and areas covered</li><li>Quote requests</li><li>Client reviews</li></ul>
-            <p class="rec"><span class="rec-what">Business Website</span><span class="rec-price">from €450</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=servicos" aria-label="Get a price: Services and freelancers">Get a price</a></p>
+            <p class="rec"><img class="px3d" src="../comum/pecas/site_pro-g.webp" width="132" height="132" alt="" loading="lazy" decoding="async"><span class="rec-what">Business Website</span><span class="rec-price">from €450</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=servicos" aria-label="Get a price: Services and freelancers">Get a price</a></p>
           </article>
           <!-- Setor: turismo e alojamento local (extras segunda língua e galeria) -->
           <article class="card sector reveal" id="setor-turismo" style="--d:0.1s">
@@ -392,7 +348,7 @@
             <p class="who">Holiday rentals, farm stays, guides, activities</p>
             <p class="needs-label">Usually needs</p>
             <ul class="chips"><li>Photos and amenities</li><li>A second language</li><li>Booking contact</li></ul>
-            <p class="rec"><span class="rec-what">Business Website + second language and gallery</span><span class="rec-price">from €610</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=turismo&amp;extra=ingles,galeria" aria-label="Get a price: Tourism and holiday rentals">Get a price</a></p>
+            <p class="rec"><img class="px3d" src="../comum/pecas/site_pro-g.webp" width="132" height="132" alt="" loading="lazy" decoding="async"><span class="rec-what">Business Website + second language and gallery</span><span class="rec-price">from €610</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=turismo&amp;extra=ingles,galeria" aria-label="Get a price: Tourism and holiday rentals">Get a price</a></p>
           </article>
           <!-- Setor: clubes, associações e eventos (extras notícias e galeria) -->
           <article class="card sector reveal" id="setor-associacoes" style="--d:0.15s">
@@ -401,7 +357,7 @@
             <p class="who">Clubs, associations, festivals, schools</p>
             <p class="needs-label">Usually needs</p>
             <ul class="chips"><li>News and calendar</li><li>Photo gallery</li><li>Sign-ups</li></ul>
-            <p class="rec"><span class="rec-what">Business Website + news and gallery</span><span class="rec-price">from €640</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=associacoes&amp;extra=noticias,galeria" aria-label="Get a price: Clubs, associations and events">Get a price</a></p>
+            <p class="rec"><img class="px3d" src="../comum/pecas/site_pro-g.webp" width="132" height="132" alt="" loading="lazy" decoding="async"><span class="rec-what">Business Website + news and gallery</span><span class="rec-price">from €640</span><a class="link-arrow" href="quote.html?tipo=site&amp;setor=associacoes&amp;extra=noticias,galeria" aria-label="Get a price: Clubs, associations and events">Get a price</a></p>
           </article>
         </div>
         <!-- Nota para quem não encontra o seu setor: contacto direto ou questionário de 4 perguntas na página de serviços (#not-sure) -->
