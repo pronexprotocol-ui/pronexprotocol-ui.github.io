@@ -1,5 +1,6 @@
 # PRONEX · peças 3D de cristal (Blender). Base: malhas, material facetado, luz e câmara iguais para todas.
-import bpy, bmesh, math, random
+import bpy, bmesh, math, random, os
+SAI=os.environ.get('SAI') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'out')   # onde ficam as imagens
 from mathutils import Vector, Matrix, Euler
 def hexc(h):
     h=h.lstrip('#'); c=[int(h[i:i+2],16)/255 for i in (0,2,4)]
@@ -185,5 +186,5 @@ def foto(nome,yaw=-24,pitch=0,zoom=1.0,px=640):
     for _ in range(6):
         l=[inv@(v-(c+dirv*dist)) for v in vs]; xs=[a.x/-a.z for a in l]; ys=[a.y/-a.z for a in l]
         m=max((max(xs)-min(xs))/2,(max(ys)-min(ys))/2); mid=q.to_matrix()@Vector(((max(xs)+min(xs))/2*dist,(max(ys)+min(ys))/2*dist,0)); c+=mid; dist*=m/(t*.93/zoom)
-    co.location=c+dirv*dist; co.rotation_euler=q.to_euler(); bpy.context.scene.render.filepath='/home/claude/blend/out/%s.png'%nome; bpy.context.scene.render.resolution_x=bpy.context.scene.render.resolution_y=px
+    co.location=c+dirv*dist; co.rotation_euler=q.to_euler(); bpy.context.scene.render.filepath=os.path.join(SAI,nome+'.png'); bpy.context.scene.render.resolution_x=bpy.context.scene.render.resolution_y=px
     bpy.ops.render.render(write_still=True)

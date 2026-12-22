@@ -23,6 +23,6 @@ Como se cumpre:
 - `css/marca.css` e `js/marca.js` têm de ser iguais byte a byte no Study e no Freelancer.
 - As regras do Firestore só são publicadas pelo Kaizer ou com a autorização dele.
 - Sem IA na nuvem dentro da app; sem segredos no código.
-- `comum/` é usada pelas três partes (ícones, peças 3D, perfil, pontes, pesquisa e estilo). Mudar lá muda em todo o lado; ao mudar, sobe-se a versão do Study e do Freelancer (os ficheiros ficam guardados por versão).
+- `comum/` é usada pelas três partes (ícones, peças 3D, perfil, pontes, pesquisa e estilo). `comum/_fabrico/gerar_blend.py` junta todas as peças num ficheiro do Blender. Mudar lá muda em todo o lado; ao mudar, sobe-se a versão do Study e do Freelancer (os ficheiros ficam guardados por versão).
 - O site, o Study e o Freelancer têm o mesmo número de versão desde a 5.0.
 - Design (pedido do Kaizer de 22-12-2026, substitui a regra de 6-12): o Claude pode criar elementos gráficos, desde que sejam peças 3D no estilo de cristal do logótipo (`comum/_fabrico/pecas.py`, em Blender) ou ícones da biblioteca Phosphor (`comum/_fabrico/icones.mjs`). Cada peça tem de querer dizer alguma coisa no sítio onde está. Não se inventam ilustrações em SVG ou CSS. O logótipo nunca se redesenha.

@@ -1,6 +1,6 @@
 # PRONEX · cena de abertura do site: as cinco partes da app (Início, Estudar, Trabalhos, Comunidade, Perfil) juntas na mesma base de cristal.
 # uso: v/bin/python cena_juntos.py largura altura amostras
-import sys,time; sys.path.insert(0,'/home/claude/blend')
+import sys,time,os; AQUI=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AQUI)
 from base import *; import base, pecas
 W=int(sys.argv[1]); H=int(sys.argv[2]); AM=int(sys.argv[3])
 limpa(); cena(W,AM); s=bpy.context.scene; s.render.resolution_x=W; s.render.resolution_y=H
@@ -31,4 +31,4 @@ co.location=c+dirv*dist; co.rotation_euler=q.to_euler()
 # a cena é maior do que uma peça: as luzes afastam-se na mesma medida
 for o in bpy.data.objects:
     if o.type=='LIGHT': o.location=o.location*2.6+Vector((0,0,.8)); o.data.energy*=5.4; o.data.size*=2.2
-s.render.filepath='/home/claude/blend/out/_juntos_%d.png'%W; t0=time.time(); bpy.ops.render.render(write_still=True); print('OK juntos',round(time.time()-t0,1))
+s.render.filepath=os.path.join(SAI,'_juntos_%d.png'%W); t0=time.time(); bpy.ops.render.render(write_still=True); print('OK juntos',round(time.time()-t0,1))
