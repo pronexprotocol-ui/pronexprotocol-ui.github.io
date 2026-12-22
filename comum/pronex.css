@@ -153,7 +153,7 @@ html body .nvstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .pxd .novo{color:var(--px-ac)}
 @media (min-width:620px){.pxd{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pxd button{padding:18px}}
 @media (min-width:1100px){.pxd{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.pxd.fila{display:flex;overflow-x:auto;scrollbar-width:none;gap:10px;margin-inline:-16px;padding:2px 16px 10px;scroll-snap-type:x proximity}
+.pxd.fila{display:flex;overflow-x:auto;scrollbar-width:none;gap:10px;margin-inline:-16px;padding:2px 16px 10px;scroll-padding-inline:16px;scroll-snap-type:x proximity}
 .pxd.fila button{flex:0 0 128px;scroll-snap-align:start;padding:12px;border-radius:20px}
 .pxd.fila button .px3d{width:74px;margin:2px 0 8px}
 .pxd.fila b{font-size:15px}
@@ -164,9 +164,10 @@ html body .xdhero .px3d{margin:-6px 0 -6px -6px}
 /* ferramentas e ligas */
 html body .x11tool .ti{background:transparent!important;width:52px!important;height:52px!important;padding:0!important}
 .pxlg{flex:1 1 100%;display:flex;justify-content:space-between;gap:4px;padding:6px 0 0}
-.pxlg span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 12px/1.2 var(--f-body);color:var(--muted);opacity:.55}
-.pxlg span.eu{opacity:1;color:var(--ink)}
-.pxlg span.ja{opacity:.9}
+.pxlg span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 12px/1.2 var(--f-body);color:var(--muted)}
+.pxlg .px3d{opacity:.5}
+.pxlg span.eu{color:var(--ink)}
+.pxlg span.eu .px3d,.pxlg span.ja .px3d{opacity:1}
 
 /* ---------- 8. Trabalhos e Comunidade ---------- */
 html body .hero{border-radius:26px;background:radial-gradient(90% 130% at 100% 0,#7B3FF2,transparent 66%),linear-gradient(135deg,#1C3FD0,#3A2BB8 70%,#4A26B0);box-shadow:var(--sombra)}
@@ -174,7 +175,7 @@ html body .hero::before{display:none}
 .hero-l{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
 html body .hero h2{font-size:clamp(23px,6.2vw,30px);line-height:1.12}
 /* áreas: escolher por imagem */
-.pxar{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 10px;scroll-snap-type:x proximity}
+.pxar{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 10px;scroll-padding-inline:16px;scroll-snap-type:x proximity}
 .pxar::-webkit-scrollbar,.pxd.fila::-webkit-scrollbar{display:none}
 .pxar button{flex:0 0 104px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border:0;border-radius:20px;background:radial-gradient(110% 80% at 50% 0,color-mix(in srgb,var(--ac) 30%,transparent),transparent 74%),var(--surface);box-shadow:var(--luz);color:var(--ink);font:600 13px/1.25 var(--f-body);text-align:center;cursor:pointer}
 .pxar button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--px-ac)}
@@ -258,3 +259,9 @@ html body .mini-perfil .capa-m{background:linear-gradient(110deg,#1F3BD6,#6A3DF0
   html body .x16rank>*{grid-column:1/-1!important}
   html body .x16rank>.x16modes{max-width:none}
 }
+
+/* segundo nível de filtros (dentro de um separador já escolhido): tom suave, para não competir com o primeiro */
+html body .x20sub button[aria-selected="true"]{background:color-mix(in srgb,var(--px-ac) 18%,var(--surface))!important;color:var(--ink)!important;border-color:transparent!important;box-shadow:var(--luz)!important}
+.post-n .rc:last-of-type{margin-right:6px}
+.pedl .chips{padding-right:34px}
+html body .x8home{max-width:none}

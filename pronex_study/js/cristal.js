@@ -30,13 +30,15 @@
 
   /* ---------- 1. Cristal hexagonal (nós dos conceitos e dos tipos de exercício) ---------- */
   // estado: 'done' (cor plena), 'prog' (meio), 'new' (apagado), 'boss' (âmbar → violeta)
+  // 'claro' é o «new» do tema claro: vidro claro em vez de pedra escura
   function hexFacets(seed, color, state) {
     return memo('h|' + seed + '|' + color + '|' + state, () => {
+      const claro = state === 'claro'; if (claro) state = 'new';
       const r = rng(seed), W = 100, H = 112, cx = 50 + (r() - 0.5) * 10, cy = 56 + (r() - 0.5) * 12;
       const O = [[50, 0], [100, 28], [100, 84], [50, 112], [0, 84], [0, 28]];
       const k = 0.42 + r() * 0.16, I = O.map(([x, y]) => [cx + (x - cx) * k + (r() - 0.5) * 6, cy + (y - cy) * k + (r() - 0.5) * 6]);
       let base = color, sat = 1;
-      if (state === 'new') { base = mix(color, '#2A2F55', 0.72); sat = 0.5; }
+      if (state === 'new') { base = claro ? mix(color, '#DCE3F7', 0.74) : mix(color, '#2A2F55', 0.72); sat = 0.5; }
       else if (state === 'prog') base = mix(color, '#24307A', 0.38);
       else if (state === 'boss') base = '#FFB21E';
       const tris = [];
@@ -164,7 +166,7 @@
     // nós dos trilhos (disciplinas e Matemática)
     root.querySelectorAll('.node .hex').forEach(hx => {
       const b = hx.closest('.node'); if (!b) return;
-      const seed = b.dataset.n || b.dataset.node || b.dataset.mode || hx.textContent || 'x', st = stateOf(b);
+      const seed = b.dataset.n || b.dataset.node || b.dataset.mode || hx.textContent || 'x', st = stateOf(b) === 'new' && !dk ? 'claro' : stateOf(b);
       let col = varColor(b) || MAT; if (b.classList.contains('s3')) col = mix(col, CY, 0.28); else if (b.classList.contains('s1')) col = mix(col, '#1a2a99', 0.25); const key = seed + st + col;
       if (hx.dataset.cr === key) return; hx.dataset.cr = key;
       hx.style.setProperty('--crg', hexFacets(seed, col, st)); hx.classList.add('crx');
@@ -209,7 +211,7 @@
 html body :is(#v-study,#v-home,#v-disc,#v-module,main) .subj .ic.crgem.crgem,html body :is(#v-study,#v-home,#v-disc,#v-module,main) .subj .ic.crgem.crgem svg{color:#fff!important}.hex.crx::after{display:none}
 .hex.crx svg{color:#fff!important;filter:drop-shadow(0 1px 2px rgba(5,8,30,.55))}
 .node.new .hex.crx svg,.node.lock .hex.crx svg{color:rgba(255,255,255,.55)!important}
-html.x13light .node.new .hex.crx svg{color:rgba(255,255,255,.8)!important}
+html.x13light .node.new .hex.crx svg,html.x13light .node.lock .hex.crx svg{color:color-mix(in srgb,var(--xd,#7C6CFF) 45%,#2A2F55)!important;filter:none}
 .node .hex.crx{box-shadow:none!important}
 .node:not(.new):not(.lock) .hex.crx{filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--xd,#7C6CFF) 35%,transparent))}
 .chap.crband{background:var(--crb) center/cover no-repeat!important;border-radius:18px;padding:14px 16px!important;border:1px solid color-mix(in srgb,var(--xd,#7C6CFF) 30%,transparent);overflow:hidden}
