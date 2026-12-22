@@ -163,14 +163,14 @@ async function principal() {
 
     console.log('Exercícios e pontos');
     await alice.page.evaluate(() => startSess('mix'));
-    await alice.page.waitForSelector('article button', { timeout: 8000 });
+    await alice.page.waitForSelector('#v-play article button', { timeout: 8000 });
     const acertou = await alice.page.evaluate(() => {
       const S = window.SESS || (typeof sess !== 'undefined' ? sess : null);
       return !!S;
     }).catch(() => false);
-    const opc = alice.page.locator('article .opt, article button.option, article [data-opt], article [data-o]');
+    const opc = alice.page.locator('#v-play article .opt, #v-play article button.option, #v-play article [data-opt], #v-play article [data-o]');
     if (await opc.count()) await opc.first().click();
-    else await alice.page.evaluate(() => { const b = [...document.querySelectorAll('article button')].find(x => /^[A-D]\s/.test(x.innerText.trim())); b && b.click(); });
+    else await alice.page.evaluate(() => { const b = [...document.querySelectorAll('#v-play article button')].find(x => /^[A-D]\s/.test(x.innerText.trim())); b && b.click(); });
     await alice.page.waitForTimeout(600);
     assert(await alice.page.getByText('Resolução passo a passo').first().isVisible(), 'depois de responder devia aparecer a resolução');
     passo('responder a um exercício mostra a resolução');

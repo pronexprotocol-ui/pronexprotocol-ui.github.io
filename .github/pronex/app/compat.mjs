@@ -72,7 +72,7 @@ try {
   for (let k = 0; k < 3; k++) {
     await page.evaluate(() => startSess('mix'));
     await page.waitForTimeout(400);
-    await page.evaluate(() => { const b = [...document.querySelectorAll('article button')].find(x => /^[A-D]\s/.test(x.innerText.trim())); b && b.click(); });
+    await page.evaluate(() => { const b = [...document.querySelectorAll('#v-play article button, article button')].find(x => /^[A-D]\s/.test(x.innerText.trim())); b && b.click(); });
     await page.waitForTimeout(400);
     await page.evaluate(() => go('home'));
   }
