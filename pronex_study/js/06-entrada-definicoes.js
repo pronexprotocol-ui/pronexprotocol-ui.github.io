@@ -171,7 +171,9 @@ function afterGate(){if(afterDone)return;afterDone=true;try{showNews();}catch(e)
 let NT=[],ntSubs=[],ntFirst=true;
 const readSet=()=>{try{return new Set(JSON.parse(LS.get('x8-lidas','[]')));}catch(e){return new Set();}};
 const markRead=ids=>{const s=readSet();ids.forEach(i=>s.add(i));LS.set('x8-lidas',JSON.stringify([...s].slice(-300)));};
-function ntStart(){if(!isFB()||ntSubs.length)return;const F=FB.Fs,got={};
+/* 5.0: se a conta mudar neste aparelho (sair e entrar com outra), os avisos passam a ser os da conta nova */
+let ntUid='';
+function ntStart(){if(!afterDone||!isFB()||ntUid===uid)return;ntSubs.forEach(f=>{try{f();}catch(e){}});ntSubs=[];if(ntUid){NT=[];NTL=[];ntFirst=true;renderBell();}ntUid=uid;const F=FB.Fs,got={};
   const onSnap=key=>snap=>{got[key]=snap.docs.map(d=>Object.assign({id:d.id},d.data()));const all=[].concat(got.t||[],got.u||[]).sort((a,b)=>tsOf(b.criadoEm)-tsOf(a.criadoEm)).slice(0,40);
     const last=+LS.get('x8-nt-last',0),rs=readSet();const fresh=all.filter(n=>tsOf(n.criadoEm)>last&&!rs.has(n.id));
     if(!ntFirst||last)fresh.forEach(sysNotify);ntFirst=false;
@@ -362,7 +364,7 @@ const AJUDA26='<div class="x26help"><b>Precisas de ajuda?</b><span>Se alguém te
 function motivo(){return new Promise(res=>{closeSheet8();const bg=document.createElement('div');bg.className='x8sheet-bg';const sh=document.createElement('div');sh.className='x8sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Denunciar');
   sh.innerHTML='<span class="grab"></span><div class="x8sh"><h2>Porque estás a denunciar?</h2></div><p class="x8sub" style="font-size:14px;margin-bottom:10px">O administrador vai rever. Quem publicou não fica a saber que foste tu.</p><div style="display:flex;flex-direction:column;gap:8px">'+MOTIVOS.map(([k,t])=>'<button type="button"class="x8p gh sm" style="justify-content:flex-start" data-mt="'+k+'">'+t+'</button>').join('')+'</div>'+AJUDA26+'<button type="button"class="x8lk" id="x8-mt-no" style="margin-top:8px">Cancelar</button>';
   document.body.appendChild(bg);document.body.appendChild(sh);const done=v=>{closeSheet8();res(v);};bg.onclick=()=>done(null);sh.querySelector('#x8-mt-no').onclick=()=>done(null);sh.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>done(b.dataset.mt));sh.querySelector('[data-mt]').focus();});}
-return{motivo,gate,settingsHTML,bindSettings,pinOpen,pinHTML,bindPin,adminExtraHTML,bindAdminExtra,bellHTML,renderBell,openNotifs,nex,needVerify,verifyLockHTML,bindVerifyLock,confetti,audit,loadCfg,unread};
+return{ntStart,motivo,gate,settingsHTML,bindSettings,pinOpen,pinHTML,bindPin,adminExtraHTML,bindAdminExtra,bellHTML,renderBell,openNotifs,nex,needVerify,verifyLockHTML,bindVerifyLock,confetti,audit,loadCfg,unread};
 })();
 
 /* ---------- escrita com carimbo de ritmo e perfil com limites (regras v2) ---------- */

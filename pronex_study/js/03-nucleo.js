@@ -214,7 +214,7 @@ async function connectFirebase(){
       if(!u.isAnonymous&&u.emailVerified){try{const t=await u.getIdTokenResult();if(t.claims.email_verified!==true)await u.getIdToken(true);}catch(e){}}
       if(await checkReset())return;
       loadAiKey();limparDadosAntigos();verSuspensao();lerBloqueios();
-      if(!ME.nick&&u.displayName)ME.nick=u.displayName.split(' ')[0];startDbSync();heartbeat();flushEv();if(!opened){opened=true;logEv('abriu',{v:APP_VERSION});}}
+      if(!ME.nick&&u.displayName)ME.nick=u.displayName.split(' ')[0];startDbSync();heartbeat();flushEv();if(typeof X8!=='undefined')X8.ntStart();if(!opened){opened=true;logEv('abriu',{v:APP_VERSION});}}
     else{stopSync();db=null;uid=null;isOwner=false;storeMode='local';Au.signInAnonymously(auth).catch(e=>{authErr=e&&e.code||'erro';refresh();});}
     refresh();
   });

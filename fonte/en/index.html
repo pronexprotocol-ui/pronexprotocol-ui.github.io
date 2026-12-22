@@ -17,7 +17,7 @@
     Como está organizada:
       1. <head>: metadados, SEO, partilha em redes sociais, ícones, fontes, CSS, JS e dados estruturados.
       2. Cabeçalho fixo com logótipo, menu principal (com versão para telemóvel), troca de língua e de tema.
-      3. <main>: hero com terminal animado · faixa em movimento · o problema · os cinco formatos (resumo)
+      3. <main>: hero com a cena 3D · as partes da app · os cinco formatos (resumo)
          · para quem fazemos sites (setores) · trabalho selecionado · perguntas frequentes · chamada final.
       4. Rodapé com páginas, serviços e contactos.
       5. Botões flutuantes (WhatsApp, voltar ao topo) e barra de ações rápidas para telemóvel.
@@ -175,13 +175,13 @@
   <main id="conteudo">
 
     <!-- ===== HERO ===== -->
-    <!-- Primeira secção que se vê: título, texto de apresentação, botões, factos rápidos, atalhos por setor e terminal animado.
+    <!-- Primeira secção que se vê: título, texto de apresentação, botões e a cena 3D.
          aria-labelledby dá à secção o nome do seu título (h1), para os leitores de ecrã -->
     <section class="hero" aria-labelledby="hero-titulo">
       <!-- Camada decorativa do fundo: a grelha ténue (aria-hidden, porque não tem conteúdo). -->
       <div class="hero-grid" aria-hidden="true"></div>
 
-      <!-- Grelha do hero: texto à esquerda e terminal à direita (no telemóvel ficam um por baixo do outro) -->
+      <!-- Grelha do hero: texto à esquerda e a cena à direita (no telemóvel fica por cima do texto) -->
       <div class="container hero-layout">
         <div class="hero-copy">
           <!-- Os elementos "load-in" aparecem em cascata ao abrir a página. A variável CSS d (style="...") é o atraso de cada um -->
