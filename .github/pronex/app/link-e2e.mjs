@@ -420,7 +420,8 @@ async function principal() {
     await foto(ana.page, '04-inicio');
   } finally { await browser.close(); servidor.close(); }
   console.log(erros.length ? '\nPROBLEMAS:\n' + erros.join('\n') : '\nPronex_Link: ensaio sem erros.');
+  if (erros.length && process.env.GITHUB_ACTIONS) console.log('::error title=Freelancer com contas::' + erros.join('%0A').replace(/\r?\n/g, '%0A').slice(0, 1500));
   process.exit(erros.length ? 1 : 0);
 }
 // Se um passo rebentar a meio, mostra na mesma os problemas já apanhados (escritas recusadas, erros da consola).
-principal().catch(e => { console.error(e); if (erros.length) console.log('\nPROBLEMAS:\n' + erros.join('\n')); process.exit(1); });
+principal().catch(e => { console.error(e); if (process.env.GITHUB_ACTIONS) console.log('::error title=Freelancer com contas::' + (e.message + ' | ' + erros.join(' | ')).slice(0, 1500).replace(/\r?\n/g, '%0A')); if (erros.length) console.log('\nPROBLEMAS:\n' + erros.join('\n')); process.exit(1); });

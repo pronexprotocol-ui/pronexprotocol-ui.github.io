@@ -294,7 +294,7 @@ html body .xdtop .xdback{background:var(--surface)}
 .pxk-b i{flex:1;height:6px;border-radius:6px;background:var(--surface2);overflow:hidden}
 .pxk-b i::after{content:"";display:block;height:100%;width:calc(var(--p)*100%);border-radius:6px;background:var(--c)}
 .pxk-f{margin-top:auto;padding-top:8px;font:600 13px/1.2 var(--f-body);color:var(--px-ac)}
-.pxk:focus-visible,.fc button:focus-visible,.pxt button:focus-visible{outline:3px solid var(--px-ac);outline-offset:3px}
+.pxk:focus-visible,.fc button:focus-visible,.pxt button:focus-visible{outline:3px solid var(--px-ac);outline-offset:3px}.pxt button:focus-visible,.pxt a:focus-visible,.pxt input:focus-visible,.fe button:focus-visible{outline:3px solid #7FDDFF;outline-offset:3px}
 .pxk:active{transform:scale(.975)}
 .pxk[aria-current=true]{box-shadow:0 0 0 2.5px var(--c),var(--sombra)}
 .pxks{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr))}
@@ -432,7 +432,7 @@ html body .instcard{background:var(--surface);color:var(--ink);box-shadow:var(--
 .fe-anos button:hover{background:rgba(255,255,255,.18)}.fe-anos button:active{transform:scale(.97)}
 @media (min-width:900px) and (min-height:620px){
   .fe-fila{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:center;gap:16px;padding:14px max(28px,calc(50vw - 620px));overflow:visible}
-  .fe-c{width:auto;max-height:36vh;height:36vh;aspect-ratio:auto;transform:none;opacity:1;display:grid;place-items:end center}
+  .fe-c{width:auto;height:min(36vh,calc((100vh - 262px)/2));aspect-ratio:auto;transform:none;opacity:1;display:grid;place-items:end center}
   .fe-c img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
   .fe-c span{font-size:20px;left:14px;right:12px;bottom:12px}.fe-c small{font-size:12.5px}
   .fe-c:hover{transform:translateY(-6px) scale(1.02)}.fe-c.on{box-shadow:0 0 0 3px #fff,0 24px 60px -20px rgba(0,0,0,.8)}
@@ -498,12 +498,12 @@ html body .x8p.l:active:not(:disabled){transform:translateY(5px);box-shadow:0 0 
 /* ---------- 14. Leitor de vídeo ---------- */
 .pxt{position:fixed;inset:0;z-index:2147482000;background:#05061A;display:flex;flex-direction:column;animation:feEntra .28s ease both}
 .pxt.fora{opacity:0;transition:opacity .25s ease}
-.pxt-q{position:relative;flex:1;min-height:0;display:grid;place-items:center}
-.pxt video{width:100%;height:100%;object-fit:contain;display:block;background:#05061A}
+.pxt-q{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+.pxt video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#05061A}
 .pxt-g{position:absolute;width:88px;height:88px;border:0;border-radius:50%;background:rgba(255,255,255,.95);color:#1A2168;display:none;place-items:center;cursor:pointer}
 .pxt.parado .pxt-g{display:grid}
 .pxt-q p{position:absolute;left:24px;right:24px;text-align:center;color:#fff;font:500 16px/1.5 var(--f-body,system-ui)}
-.pxt-b{display:flex;align-items:center;gap:8px;padding:8px 12px max(10px,env(safe-area-inset-bottom));background:#0A0C26}
+.pxt-b{position:relative;flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px max(10px,env(safe-area-inset-bottom));background:#0A0C26}
 .pxt-b button{min-width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.10);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 11px;font:600 14px/1 var(--f-body,system-ui);cursor:pointer}
 .pxt-b button:hover{background:rgba(255,255,255,.2)}
 .pxt-b .pxt-x{display:inline-flex;align-items:center;height:44px;border-radius:12px;background:#fff;color:#141A5A;padding:0 16px;font:700 14.5px/1 var(--f-body,system-ui);text-decoration:none;white-space:nowrap}

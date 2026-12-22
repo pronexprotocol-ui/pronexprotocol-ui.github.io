@@ -498,6 +498,8 @@ async function principal() {
     for (const c of browser.contexts()) for (const [i, p] of c.pages().entries()) await p.screenshot({ path: path.join(SAIDA, `falha-${n++}-${i}.png`) }).catch(() => {});
     console.error('\nFALHOU depois de', passos.length, 'verificações:', e.message);
     if (erros.length) console.error('Erros de JavaScript:\n' + erros.join('\n'));
+    // resumo na página do GitHub, para se ver o que falhou sem abrir o registo
+    if (process.env.GITHUB_ACTIONS) console.log('::error title=Ensaio completo::' + ('Depois de «' + (passos.at(-1) || 'nada') + '»: ' + e.message + (erros.length ? ' | JavaScript: ' + erros.join(' | ') : '')).slice(0, 1500).replace(/%/g, '%25').replace(/\r?\n/g, '%0A'));
     process.exitCode = 1;
   } finally {
     await browser.close();

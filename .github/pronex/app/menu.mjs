@@ -112,6 +112,15 @@ for (const [nome, W, H] of TAMANHOS) {
   ok(await p.evaluate(() => (document.querySelector('#pg-q') || {}).value) === 'video', 'uma pesquisa feita no Study continua no Freelancer, com o mesmo texto');
   await p.evaluate(() => { const x = document.querySelector('.folha .x'); if (x) x.click(); });
 
+  // 6.0: na primeira vez aparece o vídeo de boas-vindas, com os botões à vista, e depois a escolha da matéria; o que se escolhe fica à frente
+  await p.evaluate(() => { localStorage.removeItem('x30-video'); localStorage.removeItem('x30-foco'); }); await p.goto(BASE + '/pronex_link/'); await p.goto(BASE + '/pronex_study/'); await p.waitForSelector('.pxt video', { timeout: 15000 }).catch(() => {});
+  ok(await p.evaluate(() => [...document.querySelectorAll('.pxt-b button')].every(b => { const r = b.getBoundingClientRect(); return r.height >= 44 && r.right <= innerWidth && b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })), 'primeira vez: o vídeo de boas-vindas abre e não tapa os botões');
+  await p.click('.pxt [data-t=x]', { timeout: 5000 }).catch(() => {}); await p.waitForSelector('.fe', { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(500);
+  ok(await p.evaluate(() => document.querySelectorAll('.fe').length === 1), 'depois do vídeo, a pessoa escolhe a matéria');
+  await p.evaluate(() => [...document.querySelectorAll('.fe button')].find(b => /^Escolher/.test(b.textContent)).click()); await p.waitForTimeout(700);
+  ok(await p.evaluate(() => !!localStorage.getItem('x30-foco') && document.querySelectorAll('#v-home .fc-go').length === 1 && !document.querySelector('.fe,.pxt')), 'a matéria escolhida fica à frente em Hoje');
+  await p.evaluate(() => localStorage.setItem('x30-foco', 'psicologia'));
+
   // recarregar fica no mesmo ecrã; voltar atrás regressa ao ecrã anterior, também de uma parte para a outra
   await p.goto(BASE + '/pronex_study/#ranking'); await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(500);
   ok(await p.evaluate(() => menuV()) === 'rank', 'recarregar no Ranking fica no Ranking');
