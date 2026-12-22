@@ -1,7 +1,7 @@
 /* PRONEX · comum/nex3d.js — o Nex, a mascote, vivo.
    PXNEX.pose(o) devolve o corpo num instante (sem estado: serve para a app e para os vídeos).
    PXNEX.criar(canvas, o) põe-no a mexer: respira, pisca, segue o dedo ou o rato e reage com nex.fazer('salta').
-   O Nex é um grifo de cristal (comum/_fabrico/grifo.py). Gestos: ola, salta, festeja, sobe (abre as asas), pensa, triste, sim, nao, aponta, espreita, dorme. Com «Reduzir movimento» fica parado, na pose certa. */
+   O Nex é o guardião de cristal (comum/_fabrico/guardiao.py). Gestos: ola, salta, festeja, sobe (punho no ar), pensa, triste, sim, nao, aponta, espreita, dorme. Com «Reduzir movimento» fica parado, na pose certa. */
 (function () {
   'use strict';
   var X = window.PX3, m = X.mul, G = Math.PI / 180;
@@ -13,50 +13,56 @@
   function pisca(t, s) { // pestanejar de 2,4 em 2,4 s, mais ou menos, às vezes duas vezes
     var c = 2.4, n = Math.floor(t / c), at = ac(n + (s || 0) * 9.7) * 1.5 + .3, u = t - n * c - at, d = ac(n * 3.3 + 1) > .78 ? .24 : 9, f = function (q) { return q < 0 || q > .17 ? 1 : 1 - Math.sin(q / .17 * Math.PI) * .94; };
     return Math.min(f(u), f(u - d)); }
-  /* o corpo num instante. Asas: ab = 0 fechadas, 1 abertas. Braços: be/bd = 0 no chão, 1 erguido. Cara: so = sobrancelhas (0 decidido, 1 amigável, 2 triste), ol = pálpebras, bo = bico */
+  /* o corpo num instante. Braço: ab abre para o lado, fr leva à frente, ce e cf dobram o cotovelo (para o lado e para a frente), gi roda a mão, mf dobra o pulso, de fecha os dedos.
+     Cara: so = sobrancelhas (0 decidido, 1 amigável, 2 triste), ol = pálpebras, sor = sorriso, bo = boca aberta. ca = manto ao vento */
   function pose(o) {
     var t = o.t || 0, a = o.acao, u = a ? t - (o.desde || 0) : 0, lx = o.olhar ? o.olhar[0] : 0, ly = o.olhar ? o.olhar[1] : 0, S = o.semente || 0, D = o.dur || DUR[a] || 2; if (a && u > D) a = null;
-    var base = o.asas == null ? .22 : o.asas, resp = Math.sin(t * 1.9 + S);
-    var r = { z: 0, sq: 1 + resp * .008, yaw: 0, incl: 0, cx: 0, cy: 0, cz: Math.sin(t * .8 + S) * 1.6, or0: 0, or1: 0, ol: pisca(t, S), lar: 0, sor: .25, so: .8, rb: Math.sin(t * 1.5 + S) * 7, ab: base + resp * .035, ba: 0, be: 0, bd: 0, ac0: 0, lado: 0, dedos: 0, bo: 0, br: 0, pt: 0, vo: 0 };
-    r.cx = Math.sin(t * 1.9 + S - .5) * .9; var e = ac(Math.floor(t / 3.1) + S * 5), ue = (t % 3.1) - 1.2; if (ue > 0 && ue < .35) { var q = Math.sin(ue / .35 * Math.PI * 2) * 9; if (e > .5) r.or0 += q; else r.or1 += q; }
+    var resp = Math.sin(t * 1.9 + S), lento = Math.sin(t * .8 + S);
+    var r = { z: 0, sq: 1 + resp * .004, yaw: 0, incl: 0, cx: 0, cy: 0, cz: lento * 1.4, ol: pisca(t, S), lar: 0, sor: .2, so: .7, bo: 0, br: 0, vo: 0, ca: .25 + (o.asas == null ? .1 : o.asas * .6), tx: 0, ty: lento * 1.2, tz: lento * -.8, sad: 0, jo: 0 };
+    r.cx = Math.sin(t * 1.9 + S - .5) * .8;
+    /* em descanso: um braço solto e o outro com a mão na cintura */
+    var B = [{ ab: 3 + resp * .8, fr: 4, ce: -6, cf: 20, gi: 0, mf: 0, de: .30, ap: 0 }, { ab: 27 + resp * .8, fr: -16, ce: -96, cf: 6, gi: -20, mf: 24, de: .72, ap: 0 }], L = [{ fr: -2, ab: 5, jo: 4 }, { fr: 5, ab: 7, jo: 4 }];
+    var vai = function (i, w, q) { for (var n in q) B[i][n] += (q[n] - B[i][n]) * w; }, perna = function (i, w, q) { for (var n in q) L[i][n] += (q[n] - L[i][n]) * w; };
     var env = function (en, sa) { return k(u, [[0, 0], [en, 1], [D - sa, 1], [D, 0]]); }, w;
-    if (a === 'ola') { w = env(.34, .45); r.be = w; r.ac0 = u > .3 && u < D - .4 ? Math.sin((u - .3) * 12.5) * 17 : 0; r.cz += 9 * w; r.ab += .55 * w; r.so += .3 * w; r.sor += .55 * w; r.bo = k(u, [[0, 0], [.2, .55], [1.5, .55], [1.9, 0]]); r.rb = Math.sin(t * 9) * 14; }
-    if (a === 'salta' || a === 'festeja') { var n = a === 'salta' ? 1 : 2, d = 1.05, v = u % d, j = Math.floor(u / d); if (j < n) { r.z = v > .22 && v < .78 ? Math.sin((v - .22) / .56 * Math.PI) * (a === 'salta' ? .45 : .70) : 0; r.sq *= k(v, [[0, 1], [.17, .90], [.30, 1.06], [.62, 1.03], [.80, .89], [.93, 1.02], [1.05, 1]]); r.ba = v > .12 && v < .95 ? Math.sin((v - .12) / .83 * Math.PI * 4) * 30 : 0; r.cx += k(v, [[0, 0], [.17, 7], [.4, -13], [.78, 6], [1.05, 0]]); r.pt = r.z * 44; }
-      w = env(.28, .35); r.ab += (a === 'salta' ? .75 : 1.0) * w; if (a === 'festeja') r.be = r.bd = w; r.bo = .75 * w; r.sor += .75 * w; r.so += .3 * w; r.br = .16 * w; r.or0 = r.or1 = -7 * w; r.rb = Math.sin(t * 10) * 16; }
-    if (a === 'sobe') { w = k(u, [[0, 0], [.55, 0], [1.05, 1], [D - .5, 1], [D, 0]]); var ag = k(u, [[0, 0], [.35, 1], [.65, 1], [.95, 0]]); r.sq *= 1 - .07 * ag + .025 * w; r.ab += -.25 * ag + 1.15 * w; r.cx += 13 * ag - 15 * w; r.bo = .9 * w * k(u, [[.8, 0], [1.1, 1], [2.1, 1], [2.5, 0]]); r.so = .8 - .8 * w; r.br = .34 * k(u, [[.7, 0], [1.1, 1], [2.6, .25], [D, 0]]); r.ba = w * Math.sin(t * 5) * 5; r.be = r.bd = .0; }
-    if (a === 'pensa') { w = env(.5, .5); r.cx += -8 * w; r.cy += k(u, [[0, 0], [.5, 15], [1.5, 15], [1.9, -13], [2.7, -13], [3.2, 0]]); r.cz += 9 * w; r.or1 = -14 * w; r.so1 = 1.1 * w; ly += .6 * w; lx += .5 * w; r.bd = w; r.pens = w; r.dedos = .55 * w; r.lar -= .12 * w; }
-    if (a === 'triste') { w = env(.4, .5); r.cx += 15 * w; r.or0 = r.or1 = 30 * w; r.ol = Math.min(r.ol, 1 - .36 * w); r.so = .8 + 1.35 * w; r.sq *= 1 - .025 * w; r.ab -= .16 * w; r.rb = 0; r.cz += Math.sin(u * 4) * 2.4 * w; r.sor = 0; }
-    if (a === 'sim') { r.cx += Math.sin(cl(u / 1.1, 0, 1) * Math.PI * 4) * 9 * k(u, [[0, 1], [.8, 1], [1.1, 0]]); r.sor += .4 * env(.2, .3); r.ab += .15 * env(.2, .4); }
+    if (a === 'ola') { w = env(.34, .45); var on = u > .3 && u < D - .4 ? Math.sin((u - .3) * 11) : 0; vai(0, w, { ab: 38, fr: 14, ce: 108 + on * 15, cf: 12, gi: 84, mf: 0, de: .06 }); r.cz += 7 * w; r.ty += 5 * w; r.so += .3 * w; r.sor += .4 * w; r.bo = k(u, [[0, 0], [.2, .8], [1.6, .8], [2.0, 0]]); r.ca += .15 * w; }
+    if (a === 'salta' || a === 'festeja') { var n = a === 'salta' ? 1 : 2, d = 1.05, v = u % d, j = Math.floor(u / d), ag = 0; if (j < n) { r.z = v > .22 && v < .78 ? Math.sin((v - .22) / .56 * Math.PI) * (a === 'salta' ? .36 : .50) : 0; ag = k(v, [[0, 0], [.17, 1], [.27, 0], [.74, 0], [.84, .9], [1.02, 0]]); r.ca += k(v, [[0, 0], [.2, -.1], [.45, .9], [.8, 1.1], [1.05, .3]]); }
+      w = env(.26, .32); r.jo = ag * 46; var up = { ab: 112, fr: 16, ce: 30, cf: 18, gi: 60, mf: 0, de: .95 }; if (a === 'festeja') { vai(0, w, up); vai(1, w, up); } else { vai(0, w, { ab: 34, fr: 40, ce: 0, cf: 108, gi: 20, mf: 0, de: .98 }); vai(1, w, { ab: 34, fr: 40, ce: 0, cf: 108, gi: 20, mf: 0, de: .98 }); }
+      var no = r.z / .4; perna(0, Math.min(1, no), { fr: 34, ab: 6, jo: 66 }); perna(1, Math.min(1, no), { fr: -12, ab: 6, jo: 40 }); r.cx += k(v, [[0, 0], [.17, 7], [.4, -9], [.78, 5], [1.05, 0]]); r.bo = .95 * w; r.sor += .6 * w; r.so += .3 * w; r.br = .12 * w; }
+    if (a === 'sobe') { w = k(u, [[0, 0], [.50, 0], [.85, 1], [D - .5, 1], [D, 0]]); var gg = k(u, [[0, 0], [.35, 1], [.55, 1], [.80, 0]]); r.jo = 38 * gg; r.tx += 12 * gg - 5 * w; vai(0, gg, { ab: 20, fr: -20, ce: 0, cf: 80, de: 1 }); vai(0, w, { ab: 138, fr: 14, ce: 22, cf: 0, gi: 70, mf: 0, de: 1 }); r.ty += 9 * w; r.cx += 10 * gg - 13 * w; r.bo = .8 * w * k(u, [[.8, 0], [1.1, 1], [2.1, 1], [2.5, 0]]); r.so = .7 - .7 * w; r.br = .30 * k(u, [[.6, 0], [1.0, 1], [2.6, .25], [D, 0]]); r.ca += 1.0 * w; perna(0, w, { fr: -4, ab: 11, jo: 3 }); perna(1, w, { fr: 6, ab: 11, jo: 3 }); }
+    if (a === 'pensa') { w = env(.5, .5); vai(1, w, { ab: -8, fr: 40, ce: -44, cf: 112, gi: 0, mf: 10, de: .70 }); vai(0, w, { ab: -10, fr: 26, ce: -72, cf: 62, gi: 0, mf: 0, de: .5 }); r.cx += -3 * w; r.cy += k(u, [[0, 0], [.5, 12], [1.5, 12], [1.9, -10], [2.7, -10], [3.2, 0]]); r.cz += 8 * w; r.so1 = 1.0 * w; ly += .5 * w; lx += .4 * w; r.lar -= .1 * w; }
+    if (a === 'triste') { w = env(.4, .5); vai(0, w, { ab: -3, fr: 9, ce: 0, cf: 10, de: .25, mf: 0, gi: 0 }); vai(1, w, { ab: -3, fr: 9, ce: 0, cf: 10, de: .25, mf: 0, gi: 0 }); r.tx += 8 * w; r.cx += 15 * w; r.ol = Math.min(r.ol, 1 - .34 * w); r.so = .7 + 1.4 * w; r.sad = w; r.ca *= 1 - w; r.sor = 0; r.cz += Math.sin(u * 4) * 2 * w; }
+    if (a === 'sim') { r.cx += Math.sin(cl(u / 1.1, 0, 1) * Math.PI * 4) * 9 * k(u, [[0, 1], [.8, 1], [1.1, 0]]); w = env(.2, .3); r.sor += .4 * w; vai(0, w, { ab: 10, fr: 34, ce: 0, cf: 82, gi: 0, mf: 0, de: 1, ap: 1 }); }
     if (a === 'nao') r.cy += Math.sin(cl(u / 1.2, 0, 1) * Math.PI * 5) * 15 * k(u, [[0, 1], [.8, 1], [1.2, 0]]);
-    if (a === 'aponta') { w = env(.34, .5); var ld = o.lado || 1; r.lado = ld * w; r.cy += ld * 24 * w; lx += ld * .5 * w; r.ab += .35 * w; r.sor += .3 * w; r.bo = k(u, [[0, 0], [.2, .45], [1.6, .45], [1.9, 0]]); r.dedos = w; }
-    if (a === 'espreita') { r.cy += k(u, [[0, -20], [.8, 14], [1.6, 0]]); r.cz += k(u, [[0, 16], [.8, -6], [1.6, 0]]); r.lar += .3; }
-    if (a === 'dorme') { var y = k(u, [[0, 0], [1.2, 1]]); r.cx += 17 * y; r.ol = 1 - .97 * y; r.or0 = r.or1 = 20 * y; r.sq = 1 + Math.sin(t * 1.2) * .016; r.rb = 0; r.ab = .05; r.so = 1; r.sor = .3 * y; }
-    if (o.voa) { w = o.voa === true ? 1 : o.voa; r.vo = w; r.z += (.42 + Math.sin(t * 9.5) * .06) * w; r.ab = r.ab * (1 - w) + 1.02 * w; r.ba = Math.sin(t * 9.5 + 1.2) * 34 * w; r.incl = 9 * w; r.pt = 30 * w; }
-    if (o.anda) { var h = o.anda * 7.5; r.vo = Math.max(r.vo, .9); r.z += .34 + Math.sin(t * 9.5) * .06; r.ab = 1.0; r.ba = Math.sin(t * 9.5 + 1.2) * 34; r.incl = 10; r.pt = 30; r.cx -= 4 + Math.sin(h) * 2; }
-    if (o.fala) r.bo = Math.max(r.bo, o.fala === true ? cl(.30 + Math.sin(t * 19) * .30 + Math.sin(t * 11.3) * .26, 0, 1) : o.fala);
+    if (a === 'aponta') { w = env(.34, .5); var ld = o.lado || 1, ia = ld > 0 ? 1 : 0; vai(ia, w, { ab: 58, fr: 22, ce: 12, cf: 4, gi: 0, mf: 0, de: 1, ap: 0 }); r['in' + ia] = w; if (!ia) vai(1, w * .0, {}); r.cy += ld * 20 * w; r.ty += ld * 9 * w; lx += ld * .4 * w; r.sor += .3 * w; r.bo = k(u, [[0, 0], [.2, .6], [1.7, .6], [2.0, 0]]); }
+    if (a === 'espreita') { r.cy += k(u, [[0, -20], [.8, 14], [1.6, 0]]); r.cz += k(u, [[0, 14], [.8, -6], [1.6, 0]]); r.lar += .3; }
+    if (a === 'dorme') { var y = k(u, [[0, 0], [1.2, 1]]); vai(0, y, { ab: -6, fr: 28, ce: -66, cf: 74, de: .7 }); vai(1, y, { ab: -6, fr: 32, ce: -66, cf: 78, gi: 0, mf: 0, de: .7 }); r.cx += 17 * y; r.ol = 1 - .97 * y; r.sq = 1 + Math.sin(t * 1.2) * .008; r.so = 1; r.sor = .2 * y; r.ca = .1; }
+    var voo = o.voa ? (o.voa === true ? 1 : o.voa) : 0; if (o.anda) voo = Math.max(voo, .85);
+    if (voo) { w = voo; r.vo = w; r.z += (.40 + Math.sin(t * 5) * .05) * w; r.incl = 17 * w; r.cx -= 13 * w; r.ca = r.ca * (1 - w) + (1.35 + Math.sin(t * 9) * .12) * w; vai(0, w, { ab: 10, fr: 118, ce: 0, cf: 6, gi: 0, mf: 0, de: 1 }); vai(1, w, { ab: 20, fr: -22, ce: 0, cf: 14, gi: 0, mf: 0, de: .9 }); perna(0, w, { fr: -22, ab: 3, jo: 16 }); perna(1, w, { fr: 14, ab: 3, jo: 62 }); }
+    if (o.fala) r.bo = Math.max(r.bo, o.fala === true ? cl(.34 + Math.sin(t * 19) * .30 + Math.sin(t * 11.3) * .26, 0, 1) : o.fala);
     if (o.cara) for (var c_ in o.cara) r[c_] = o.cara[c_];
-    r.cy += lx * 26; r.cx += -ly * 14; r.cz += lx * 3;
-    var R = function (x, y, z) { return m(X.rz(z * G), m(X.rx(x * G), X.ry(y * G))); }, P = {};
-    P.cabeca = R(r.cx, r.cz, r.cy); P.cauda = R(0, r.rb * .35, r.rb * .7);
-    [['e', -1], ['d', 1]].forEach(function (p) {
-      var l = p[0], s = p[1], so = r.so + (s > 0 ? r.so1 || 0 : 0), b = s < 0 ? r.be : r.bd, f = 1 - r.ab, bt = r.ba;
-      P['orelha_' + l] = R(0, s * (s < 0 ? r.or0 : r.or1), 0); P['olho_' + l] = R(-ly * 11, 0, lx * 15);
-      P['palp_' + l] = X.rx((-(r.lar || 0) * 30 - 5 + (1 - r.ol) * 74) * G); P['palb_' + l] = X.rx((-r.sor * 17 - (1 - r.ol) * 24) * G);
-      P['sobr_' + l] = m(X.tr(0, 0, Math.max(0, so - .4) * .035), X.ry(s * so * 13 * G));
-      /* asas: dobram para trás e para baixo, em dois lances; bater é rodar para cima e para baixo */
-      P['asa_' + l] = m(X.rz(s * Math.max(0, f) * 58 * G), X.ry(s * (Math.max(0, f) * 30 + Math.max(0, -f) * 46 - bt) * G)); P['asap_' + l] = m(X.rz(s * Math.max(0, f) * 20 * G), X.ry(s * (Math.max(0, f) * 66 + Math.max(0, -f) * 26 + bt * .55 * Math.cos(t * 9.5)) * G));
-      /* braços: ombro, cotovelo, pulso */
-      var pl = r.lado * s > 0 ? Math.abs(r.lado) : 0, bb = b * (1 - pl), pe = s > 0 && r.pens ? r.pens : 0, dob = r.pt * .9 * (1 - bb);
-      P['braco_' + l] = m(X.ry(-s * (bb * (34 - 30 * pe) + pl * 80) * G), X.rx((-bb * (36 + 2 * pe) - pl * 18 + dob * .5) * G));
-      P['ante_' + l] = m(X.ry((s * bb * (76 - 80 * pe) + (s < 0 ? r.ac0 : 0) - s * pl * 14) * G), X.rx((-bb * (106 + 16 * pe) - pl * 22 - dob) * G)); P['mao_' + l] = X.rx((bb * 78 + pl * 80 + dob * .7) * G);
-      for (var i = 0; i < 4; i++) P['dedo' + i + '_' + l] = X.rx((i === 3 ? -1 : 1) * ((pl * r.dedos * (i === 1 ? 0 : 74)) + pe * r.dedos * (i === 1 ? 10 : 60) + dob * .5) * G);
-      P['perna_' + l] = X.rx(r.pt * .7 * G);
+    r.cy += lx * 24; r.cx += -ly * 13; r.cz += lx * 3;
+    var R = function (x, y, z) { return m(X.rz(z * G), m(X.rx(x * G), X.ry(y * G))); }, P = {}, vt = Math.sin(t * 2.1 + S), vt2 = Math.sin(t * 2.1 + S - .8), vt3 = Math.sin(t * 2.1 + S - 1.6);
+    P.tronco = R(r.tx, r.tz, r.ty); P.cabeca = R(r.cx - r.tx * .6, r.cz, r.cy - r.ty * .6); P.franja = X.rx((vt * .8 + r.ca * 1.5) * G); P.cabelo = X.rx((vt2 * .8 + r.ca * 1.2) * G);
+    P.capa1 = m(X.ry(vt * 1.2 * G), X.rx((r.ca * 13 + vt * 1.4 - r.tx) * G)); P.capa2 = m(X.ry(vt2 * 1.6 * G), X.rx((r.ca * 10 + vt2 * 2.2) * G)); P.capa3 = m(X.ry(vt3 * 2 * G), X.rx((r.ca * 8 + vt3 * 3) * G));
+    var jo = r.jo, des = 0;
+    [['e', -1, 0], ['d', 1, 1]].forEach(function (p) {
+      var l = p[0], s = p[1], b = B[p[2]], q = L[p[2]], so = r.so + (s > 0 ? r.so1 || 0 : 0), ind = r['in' + p[2]] || 0, i, c;
+      P['olho_' + l] = R(-ly * 9, 0, lx * 13); P['palp_' + l] = X.rx((-(r.lar || 0) * 26 - 3 + (1 - r.ol) * 50) * G); P['palb_' + l] = X.rx((-r.sor * 11 - (1 - r.ol) * 10) * G);
+      P['sobr_' + l] = m(X.tr(0, 0, Math.max(0, so - .7) * .016), X.ry(s * so * 12 * G));
+      P['ombro_' + l] = m(X.ry(-s * b.ab * .42 * G), X.rx(-b.fr * .22 * G));
+      P['braco_' + l] = m(X.ry(-s * b.ab * G), X.rx(-b.fr * G)); P['ante_' + l] = m(X.ry(-s * b.ce * G), X.rx(-b.cf * G)); P['mao_' + l] = m(X.rz(s * b.gi * G), X.ry(s * b.mf * G));
+      for (i = 0; i < 4; i++) { c = b.de * (i === 0 ? 1 - ind : 1) * (.92 + i * .04); P['dedo' + i + '_' + l] = X.ry(s * c * 80 * G); P['dedo' + i + 'b_' + l] = X.ry(s * c * 92 * G); }
+      c = b.de * (1 - b.ap); P['dedo4_' + l] = m(X.ry(s * c * 46 * G), X.rx((c * 22 - b.ap * 40) * G)); P['dedo4b_' + l] = m(X.ry(s * c * 34 * G), X.rx(c * 26 * G));
+      P['coxa_' + l] = m(X.ry(-s * q.ab * .5 * G), X.rx((-q.fr - jo) * G)); P['canela_' + l] = X.rx((q.jo + jo * 1.9) * G); P['pe_' + l] = X.rx((q.fr - q.jo - jo * .9 + (r.z > .05 || r.vo ? Math.min(1, r.z * 4 + r.vo) * 34 : 0)) * G);
+      des = Math.max(des, 0);
     });
-    P.bico_b = X.rx(r.bo * 21 * G);
-    var e0 = o.esc || 1, sq = r.sq, pos = o.pos || [0, 0, 0], T = m(X.tr(pos[0], pos[1], pos[2] + r.z * e0), m(X.rz(((o.yaw == null ? -14 : o.yaw) + r.yaw) * G), m(X.rx(r.incl * G), X.es(e0 / Math.sqrt(sq), e0 / Math.sqrt(sq), e0 * sq))));
-    return { T: T, pose: P, brilho: r.br, sombra: [pos[0], pos[1] + .2 * e0, pos[2], (1.35 - r.z * .4) * e0, .62 - r.z * .45], z: r.z };
+    P.tanga = X.rx((-jo * .5 - Math.max(0, L[0].fr, L[1].fr) * .5 + vt2 * 1.2) * G);
+    if (r.bo < .1) { P.boca_a = null; if (r.sad > .5) P.boca = X.es(1, 1, -.8); } else { P.boca = null; P.boca_a = X.es(.92 + r.sor * .08, 1, .30 + .70 * r.bo); }
+    var e0 = o.esc || 1, sq = r.sq, pos = o.pos || [0, 0, 0], ag_ = jo * G, desce = .47 * (1 - Math.cos(ag_)) + .52 * (1 - Math.cos(ag_ * .9)), z = r.z - desce;
+    var T = m(X.tr(pos[0], pos[1], pos[2] + z * e0), m(X.rz(((o.yaw == null ? -14 : o.yaw) + r.yaw) * G), m(X.rx(r.incl * G), X.es(e0 / Math.sqrt(sq), e0 / Math.sqrt(sq), e0 * sq))));
+    return { T: T, pose: P, brilho: r.br, sombra: [pos[0], pos[1] + .06 * e0, pos[2], (1.0 - r.z * .3) * e0, .62 - r.z * .45], z: r.z };
   }
-  var CAM = function (z) { return { de: [0, -12.6, 3.5], para: [0, 0, 1.94], fov: z || .43 }; }, MOD = null, espera = null;
+  var CAM = function (z) { return { de: [0, -12.6, 3.5], para: [0, 0, 1.98], fov: z || .385 }; }, MOD = null, espera = null;
   var base = ((document.currentScript || {}).src || '').replace(/nex3d\.js.*$/, '');
   function carregar() { if (MOD) return Promise.resolve(MOD); return espera || (espera = fetch(base + 'modelos/nex.json').then(function (r) { return r.json(); }).then(function (d) { return (MOD = X.modelo(d)); }).catch(function (e) { espera = null; throw e; })); }
   function criar(cv, o) {

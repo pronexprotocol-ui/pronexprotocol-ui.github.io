@@ -30,8 +30,9 @@
     'vec3 K=normalize(vec3(-.42,-.62,.66)),Rr=normalize(vec3(.94,-.24,.24)),L=normalize(vec3(-.95,.26,.20)),T=normalize(vec3(.12,.78,.61));' +
     'float s1=max(dot(n,normalize(K+v)),0.),s2=max(dot(n,normalize(Rr+v)),0.),s3=max(dot(n,normalize(T+v)),0.),s4=max(dot(n,normalize(L+v)),0.),nv=max(dot(n,v),0.);' +
     'if(vk.z>1.5&&vk.z<2.5){vec3 q=normalize(vs),x=normalize(cross(gc,gz)),y=cross(gz,x);float X=dot(q,x),Y=dot(q,y),Z=dot(q,gz),a=atan(Y,X),r=acos(clamp(Z,-1.,1.));' +
-      'float ra=.5+.5*sin(a*19.+sin(a*7.+1.)*2.2+r*3.);ra*=.6+.4*sin(a*43.+sin(a*11.)*1.7);vec3 c=r<.42?mix(vec3(1.,.90,.40),vec3(1.,.56,.024),smoothstep(.27,.42,r)):mix(vec3(1.,.56,.024),vec3(.45,.045,0.),smoothstep(.42,.90,r));' +
-      'c=mix(c,vec3(.55,.065,0.),ra*.50*smoothstep(.26,.40,r));c=mix(c,vec3(.19,.02,0.),smoothstep(.06,.62,Y)*.62);c=mix(vec3(.001,.0015,.010),c,smoothstep(.245,.285,r));c=mix(c,vec3(.001,.0015,.010),smoothstep(.80,.92,r));' +
+      'float ra=.5+.5*sin(a*19.+sin(a*7.+1.)*2.2+r*3.);ra*=.6+.4*sin(a*43.+sin(a*11.)*1.7);vec3 c=r<.32?mix(vec3(.48,.93,1.),vec3(.040,.60,1.),smoothstep(.20,.32,r)):mix(vec3(.040,.60,1.),vec3(.004,.035,.58),smoothstep(.32,.52,r));' +
+      'c=mix(c,vec3(.003,.05,.68),ra*.45*smoothstep(.21,.30,r));c=mix(c,vec3(.003,.010,.20),smoothstep(.02,.40,Y)*.60);c=mix(vec3(.001,.0015,.011),c,smoothstep(.205,.240,r));c=mix(c,vec3(.002,.003,.045),smoothstep(.470,.520,r));' +
+      'vec3 br=mix(vec3(.90,.93,1.),vec3(.22,.27,.72),smoothstep(.12,.62,Y)*.75);c=mix(c,br,smoothstep(.545,.585,r));' +
       'o=c*(.62+.62*max(dot(n,K),0.)+brilho*.5)*mix(.55,1.,ao);o+=vec3(1.)*(smoothstep(.9905,.9935,s1)*.95+smoothstep(.9945,.9965,s2)*.55)+vec3(.30,.55,1.)*pow(1.-nv,3.)*.35;}' +
     'else{float s=dot(n,normalize(vec3(-.42,-.45,.79)))+.55*vk.x;vec3 a=vb;a=mix(a,vs,(1.-smoothstep(-.45,.62,s))*.95);a=mix(a,vl,smoothstep(.92,1.5,s)*.55);a=mix(a,vt,smoothstep(.45,1.,dot(n,normalize(vec3(.93,-.25,-.25))))*.65);' +
       'float dm=min(vd.x,min(vd.y,vd.z)),fw=fwidth(dm);float ar=(1.-smoothstep(.002,.008+fw,dm))*min(1.,.012/max(fw,.0001));a=mix(a,vl,ar*.24);a=mix(a,vl,smoothstep(.60,1.,1.-nv)*.20);if(tom!=0.)a=max(hue(a,tom),0.);' +
