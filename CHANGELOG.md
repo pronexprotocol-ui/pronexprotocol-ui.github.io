@@ -10,6 +10,7 @@ Feito a partir da gravação do Kaizer de 22-12.
 - **Desenho mais leve:** as cores de cada face escolhem-se uma vez por vértice e não em cada ponto do ecrã; a imagem é a mesma.
 - **Ecrã do Nex:** o índice das matérias faz-se aos bocadinhos. As tarefas que prendiam o ecrã ao abri-lo desceram de 1233 para 100 ms, no mesmo telemóvel simulado.
 - **Cartões:** a entrada ao deslizar já não obriga a página a calcular posições a meio do trabalho.
+- **Sem vidro fosco:** as barras do menu, os topos fixos e os fundos das janelas passam a cores quase sólidas. O desfoque obrigava a placa gráfica a refazer o que está por trás em cada imagem.
 - **Escolha da matéria:** a luz do fundo muda de cor aos poucos em vez de saltar.
 - **Vídeo de boas-vindas refeito:** 60 imagens por segundo; arrasto de câmara nas viagens; o Nex ocupa a altura do ecrã, aponta para o que se fala e diz o texto, com a boca a acompanhar; as peças que ficavam atrás do telemóvel estão inteiras e à vista; «Agora é contigo.» entra letra a letra com o Nex ao meio; no fim, o logótipo com volume e PRONEX em grande, em Exo 2.
 - **Voz:** gerada por computador (Piper, voz portuguesa «tugão», dados em domínio público), provisória até haver a gravação do Kaizer. `comum/_fabrico/filme/labios.py` transforma qualquer gravação na boca do Nex.

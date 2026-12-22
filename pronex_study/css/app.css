@@ -40,7 +40,7 @@ p{margin:0}
   .shell{grid-template-columns:minmax(0,1fr);gap:0}
   .side{display:none}
   .main{padding-top:0}
-  .topbar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(10,15,43,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  .topbar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(10,15,43,.96);
     align-items:center;justify-content:space-between;padding-block:10px;margin-bottom:14px;border-bottom:1px solid var(--line)}
   .topbar .brand img{width:32px;height:32px}
         }
@@ -433,7 +433,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 .nrow.boss{height:190px;margin-top:6px}
 
 /* folha de detalhe */
-.sheet-bg{position:fixed;inset:0;z-index:100;background:rgba(5,8,25,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:fadeIn .25s}
+.sheet-bg{position:fixed;inset:0;z-index:100;background:rgba(5,8,25,.74);animation:fadeIn .25s}
 .nsheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(560px,100%);z-index:101;background:var(--surface);border:1px solid var(--line2);border-bottom:0;border-radius:24px 24px 0 0;
   padding:22px max(20px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));animation:sheetUp .38s var(--ease);display:flex;flex-direction:column;gap:14px;max-height:88vh;overflow-y:auto}
 .nsheet .grab{width:42px;height:4px;border-radius:99px;background:var(--line2);align-self:center;margin-top:-8px}
@@ -488,7 +488,7 @@ input[type=password]:focus{border-color:var(--cyan-line);outline:none}
 .node.new .hex{background:var(--bg2);box-shadow:inset 0 0 0 2px var(--line2)}
 .node.new .hex::after{opacity:.4}
 .node.new .hex svg{color:var(--dim)}
-.chapjump{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;padding:8px;background:rgba(10,15,43,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:14px;margin-top:6px}
+.chapjump{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;padding:8px;background:rgba(10,15,43,.95);border-radius:14px;margin-top:6px}
 @media (max-width:900px){.chapjump{top:calc(env(safe-area-inset-top,0px) + 60px)}}
 .chap{scroll-margin-top:120px}
 .soon{display:flex;flex-direction:column;gap:8px;margin-top:4px}

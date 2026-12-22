@@ -26,6 +26,6 @@ Ordem para refazer um vídeo, com um servidor na raiz do repositório (`python3 
 2. `node ecras.mjs 390 escuro psicologia` (só para o de boas-vindas);
 3. voz: um ficheiro por frase em `som/voz/` e `som/voz.json` com o segundo em que cada uma começa; `python labios.py som/voz.json som/labios.json`;
 4. `python musica.py boas som/boas_voz.wav som/voz.json` ou `python musica.py filosofia som/filosofia.wav`;
-5. `node filma.mjs boas 1920 1080 som/boas_voz.wav mestre.mp4 60 17` e, ao alto, `720 1280`. Para a app, reduz-se o mestre para 1280 × 720.
+5. tudo de uma vez: `bash fila.sh` e, ao mesmo tempo, `TRAS=1 bash fila.sh` (filma aos bocados de 5 segundos para `v62/`; se parar a meio, corre-se outra vez e continua). Um só: `node filma.mjs boas 1920 1080 som/boas_voz.wav mestre.mp4 60 17` e, ao alto, `720 1280`. Para a app, reduz-se o mestre para 1280 × 720.
 
 As pastas `m/`, `som/`, `ecras/` e `mt/` são geradas e não ficam no repositório.
