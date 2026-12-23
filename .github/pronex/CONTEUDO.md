@@ -106,3 +106,29 @@ Cada tópico com exercícios tem uma aula em `pronex_study/_aulas/<disciplina>.t
 Depois de mudar um texto corre-se `node pronex_study/_aulas/gerar.mjs`, que escreve `disc/aulas_<disciplina>.json` e o índice da pesquisa.
 O ensaio `app/aulas.mjs` falha se um tópico não tiver aula ou se os ficheiros gerados não corresponderem aos textos.
 As aulas foram escritas a partir das fichas e fontes de cada disciplina e ainda não foram revistas por professores.
+
+## Perguntas e casos (desde 8.0.0)
+
+Pedido do Kaizer de 23-12-2026: as perguntas ficavam confusas. O que se encontrou nos 4294 exercícios e o que mudou:
+
+| Causa | Quantos | O que se fez |
+|---|---|---|
+| Tratavam por «você» («Explique», «Escreva») | mais de 330 | passaram a «tu» |
+| Falavam de um manual que o aluno não tem | 209 enunciados e mais de 260 explicações | reescritos com a informação toda; a validação recusa novos |
+| Só faziam sentido depois de outro exercício («Que atalho usaste?») | 110 | cada um passou a contar a sua situação |
+| Perguntas pela negativa («Qual NÃO é…») | 18 | «Três destas são… Qual é a intrusa?» |
+| Começavam pela numeração do exame ou do manual | 121 | a numeração saiu |
+
+Os identificadores e as respostas certas não mudaram, por isso o progresso de cada pessoa ficou igual. No total mudaram 1111 enunciados. Só duas perguntas de Modelação 3D (`m12-09-v2` e `m25-11-v1`) mudaram também de opções.
+
+Os 142 casos foram escritos de raiz. Antes de os escrever viram-se fichas e exames de universidades, para perceber **como** perguntam (dão uma situação, dados e um exemplo; pedem uma decisão; cada resposta errada é um engano conhecido). Não se copiou nenhum exercício. O que se consultou:
+
+- Fundamentos da Programação, Instituto Superior Técnico: fichas de aulas práticas (dicionários, listas). fenix.tecnico.ulisboa.pt e neeti.tecnico.ulisboa.pt
+- Introdução à Programação, Faculdade de Ciências da Universidade do Porto: folhas práticas. dcc.fc.up.pt
+- Métodos dos divisores (Hondt e Sainte-Laguë), Susana Fernandes, Universidade do Algarve. sapientia.ualg.pt
+- Introduction to Psychology (9.00SC), MIT OpenCourseWare: exames com soluções. ocw.mit.edu
+- Manual de Introdução aos Estudos Linguísticos, Paulo Nunes da Silva, Universidade Aberta. repositorioaberto.uab.pt
+- História da Arte Comparada, Faculdade de Letras da Universidade de Lisboa: programa e guião das aulas. fenix.letras.ulisboa.pt
+- Modelação de Ambientes Virtuais (ISEL) e Modelação e Animação 3D I (Universidade Lusófona): programas.
+
+Falta a revisão por professores de cada área. Enquanto não a houver, a app não diz que o conteúdo está validado.

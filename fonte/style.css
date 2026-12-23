@@ -2123,27 +2123,6 @@ html:not(.js) .btn-next, html:not(.js) .progress { display: none; }
    (duas camadas: uma fina e próxima, outra larga e difusa) para não parecerem colados ao fundo */
 /* Superfícies que ficam em Midnight Navy nos dois temas (terminal do topo e rodapé):
    lá dentro voltam a valer as cores do tema escuro */
-:root[data-theme="light"] .site-footer {
-  /* As variáveis CSS herdam-se: redefinidas aqui, valem só para este elemento e para o que está dentro dele */
-  --navy: #090B1A;
-  --navy-2: #12152B;
-  --navy-3: #1A1E3A;
-  --white: #F2F4FF;
-  --gray: #A9B0D6;
-  --gray-dim: #8891BD;
-  --electric: #7FE0FF;                     /* volta o Electric Blue (ciano), que sobre navy se lê bem */
-  --success: #2EE6A6;
-  --danger: #FF5C7A;
-  --line: rgba(177, 182, 195, 0.14);
-  --line-strong: rgba(177, 182, 195, 0.28);
-  --on-electric: #090B1A;
-  --accent-rgb: 127, 224, 255;
-  --accent-line: rgba(127, 224, 255, 0.35);
-  --accent-soft: rgba(127, 224, 255, 0.07);
-  --wa: #25D366;
-  color: #FFFFFF;                          /* texto herdado pelos filhos fica branco */
-  color-scheme: dark;                      /* controlos nativos lá dentro em versão escura */
-}
 /* Legenda da foto na página "Sobre": usa a cor do texto principal do tema atual */
 :root[data-theme="light"] .about-figure figcaption { color: var(--white); }
 /* sobre a página clara o terminal fica opaco (com transparência, o texto cinzento perdia contraste) */
@@ -3125,7 +3104,7 @@ html:not(.js) .estimate, html:not(.js) .nav-est { display: none; }
 :root {
   --navy: #080A18; --navy-2: #12162E; --navy-3: #1B2042;   /* v5.0: os mesmos tons de comum/pronex.css */
   --royal: #6F4FF2; --royal-d: #4A2FC4; --electric: #7FE0FF; --purple: #6F4FF2; --cyan: #7FE0FF;
-  --white: #F2F4FF; --gray: #A9B0D6; --gray-dim: #8891BD;
+  
   --success: #2DD4A0; --danger: #FF7A8C; --warn: #FFB23D;
   --line: rgba(169, 176, 214, 0.14); --line-strong: rgba(169, 176, 214, 0.30);
   --glass: rgba(18, 21, 43, 0.78); --header-bg: rgba(9, 11, 26, 0.84); --menu-bg: #0C0F22;

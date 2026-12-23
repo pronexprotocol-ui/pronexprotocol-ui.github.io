@@ -373,10 +373,10 @@ async function principal() {
     assert(caixa[0] <= caixa[1] + 1, 'na Turma, a caixa de escrever fica por baixo da barra de navegação: ' + caixa);
     passo('na Turma, a caixa de escrever fica à vista, acima da barra de navegação');
 
-    const nova = await readFile(path.join(APP, 'css/nova.css'), 'utf8');
-    const dimNova = { escuro: /html:root\{[\s\S]*?--dim:(#[0-9A-Fa-f]{6})/.exec(nova)[1], claro: /html\.x13light:root\{[\s\S]*?--dim:(#[0-9A-Fa-f]{6})/.exec(nova)[1] };
+    const nova = await readFile(path.join(APP, '../comum/pronex.css'), 'utf8');
+    const dimNova = { escuro: /html:root\{[\s\S]*?--dim:(#[0-9A-Fa-f]{6})/.exec(nova)[1], claro: /html\.x13light:root[^{]*\{[\s\S]*?--dim:(#[0-9A-Fa-f]{6})/.exec(nova)[1] };
     const dimApp = await alice.page.evaluate(() => [document.documentElement.classList.contains('x13light') ? 'claro' : 'escuro', getComputedStyle(document.documentElement).getPropertyValue('--dim').trim()]);
-    assert.equal(dimApp[1].toLowerCase(), dimNova[dimApp[0]].toLowerCase(), 'as cores de css/nova.css têm de ganhar às de css/app.css (tema ' + dimApp[0] + ')');
+    assert.equal(dimApp[1].toLowerCase(), dimNova[dimApp[0]].toLowerCase(), 'as cores de comum/pronex.css têm de ganhar às outras (tema ' + dimApp[0] + ')');
     passo('as cores do sistema visual atual são as que ficam aplicadas');
 
     const nex = await alice.page.evaluate(async () => {

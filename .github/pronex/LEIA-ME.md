@@ -5,6 +5,7 @@ Esta pasta não faz parte do site. São tarefas que o GitHub corre sozinho para 
 | Tarefa | Quando | O que faz |
 |---|---|---|
 | `pronex-avisos.yml` | de 10 em 10 minutos | Envia para os telemóveis os avisos novos da coleção `notifs` (mesmo com a app fechada). |
+| `pronex-lembretes.yml` | às 8, 13, 17 e 20 h de Lisboa | Envia uma ideia a quem ligou os lembretes e ainda não estudou nesse dia (`lembretes.mjs`; textos em `comum/sugestoes.js`). |
 | `pronex-copia.yml` | todos os dias às 03:17 UTC | Copia a base de dados toda, cifra a cópia com `BACKUP_PASS` e guarda-a 30 dias. |
 | `pronex-ligas.yml` | todos os dias às 00:07 UTC | Fecha a semana das ligas (subidas, descidas, medalhas e moedas do pódio) e faz os grupos. Escreve `config/ligas` e `premios/{uid}`. |
 | `pronex-limpeza.yml` | todos os dias às 02:37 UTC | Apaga as cópias antigas do tutor, o registo de atividade e os dados de dispositivos de todas as contas, as mensagens de grupos apagados, as imagens enviadas aos grupos com mais de 30 dias, os duelos com mais de 30 dias, as salas acabadas, as suspensões terminadas há mais de 12 meses e as sugestões e relatórios de erros com mais de 12 meses. Desde a 1.38 cumpre também os prazos da política: registo de auditoria e denúncias com mais de 12 meses, aviso às contas paradas há 12 meses e eliminação 6 meses depois (ver [OPERACOES.md](OPERACOES.md)). |
