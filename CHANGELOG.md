@@ -3,6 +3,9 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v8.0.1 · 23-12-2026 · sete casos mais claros (Study 8.0.1, Freelancer 8.0.1)
+- **Corrigido:** «A mesma eleição, outra regra» só se percebia depois de responder ao caso anterior, e podia sair como pergunta do dia. Reli os 142 casos à procura do mesmo: sete passaram a dizer tudo o que é preciso (eleição, escalões do IRS, Sé Velha, três amigos e o mar, o colega do sorriso, o horóscopo e a data em Python). As respostas não mudaram.
+
 ## site-v8.0 · 23-12-2026 · menos coisas, melhor feitas (Study 8.0.0, Freelancer 8.0.0)
 Pedido do Kaizer de 23-12: a app estava confusa e parecia artificial; as perguntas também se percebiam mal.
 - **Desenho novo:** letras próprias para ler, um só azul para as ações, linhas em vez de cartões, uma cor e um sinal por matéria. Saíram os degradés, os brilhos, as peças 3D, as capas, os filmes e a mascote. O tema segue o do aparelho.

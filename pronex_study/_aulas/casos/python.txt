@@ -145,9 +145,9 @@ Aparece False.
 
 @py-12 c-fatias 1
 # O ano de nascimento
+Tens uma data guardada como texto e queres ficar só com a parte "2009":
   data = "2009-05-17"
-? O que escreves para ficar só com o ano?
-Queres a parte "2009".
+? O que escreves?
 + data[:4] :: As posições 0, 1, 2 e 3. O fim da fatia não entra.
 - data[1:4] :: Começa na segunda letra e dá "009".
 - data[:3] :: Para antes da posição 3 e dá "200".

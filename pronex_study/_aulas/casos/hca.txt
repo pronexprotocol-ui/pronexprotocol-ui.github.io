@@ -41,7 +41,7 @@ Entras numa igreja. Os muros quase desapareceram: há vitrais enormes e tudo pux
 @hca-05 c-hc-romanarq 2
 # Sé Velha ou Mosteiro da Batalha?
 Uma amiga manda-te uma fotografia sem legenda: muros grossos, poucas janelas, arcos redondos e ameias no topo. Parece uma fortaleza.
-? Onde está ela?
+? Em que edifício foi tirada a fotografia?
 + Na Sé Velha de Coimbra, românica. :: Arco de volta perfeita, paredes maciças e pouca luz. As ameias lembram o tempo da Reconquista.
 - No Mosteiro da Batalha, gótico. :: Lá encontrava arcos quebrados, arcobotantes e pináculos.
 - No Mosteiro dos Jerónimos, manuelino. :: Lá encontrava cordas, esferas armilares e motivos do mar.

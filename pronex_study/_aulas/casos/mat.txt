@@ -58,8 +58,8 @@ Há 5 lugares para distribuir. Votos: A 1250, B 800, C 300. Usa-se o método de 
 
 @mat-06 m-sl 3 Partilha
 # A mesma eleição, outra regra
-Os votos são os mesmos: A 1250, B 800, C 300, para 5 lugares. Agora divide-se por 1, 3, 5… (Sainte-Laguë).
-? O que muda em relação a Hondt, que deu A 3, B 2, C 0?
+Numa eleição para 5 lugares, a lista A tem 1250 votos, a B 800 e a C 300. Pelo método de Hondt, a A fica com 3 lugares, a B com 2 e a C com nenhum. Alguém propõe outro método, o de Sainte-Laguë, que divide os votos por 1, 3, 5…
+? O que muda na distribuição dos lugares?
 + C ganha um lugar, que era de A. :: Os maiores quocientes são 1250, 800, 416,7, 300 e 266,7: A, B, A, C, B. Fica 2, 2, 1.
 - B ganha um lugar, que era de A. :: B continua com 2: 800 e 266,7.
 - C ganha um lugar, que era de B. :: B mantém os dois. Quem perde um é A.
@@ -79,7 +79,7 @@ Com o método de Hondt e 5 lugares, A teve 1250 votos, B 800 e C 300. O último 
 @mat-08 m-irs 1 Finanças
 # O medo de subir de escalão
 Imagina dois escalões: até 8000 € paga-se 13%; o que passa daí paga 16%. O Luís ganhava 8000 € e vai passar a ganhar 9000 €.
-? Quanto imposto paga agora?
+? Quanto imposto passa a pagar?
 + 1200 € :: 13% de 8000 € são 1040 €. Só os 1000 € a mais pagam 16%: 160 €. Total: 1200 €.
 - 1440 € :: Aplicaste 16% a tudo. A taxa nova só vale para a parte que passou.
 - 1170 € :: Aplicaste 13% a tudo. Falta a taxa do segundo escalão nos 1000 € a mais.

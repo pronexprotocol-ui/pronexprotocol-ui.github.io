@@ -40,8 +40,8 @@ Carlos da Maia forma-se em Medicina, monta um consultório luxuoso no Rossio e u
 
 @pt-05 c-pt-caeiro-reis 2
 # Três amigos em frente ao mar
-Um diz: «É o mar. É azul. Chega.»
-Outro diz: «Olha-o com calma e não lhe peças nada, que o dia acaba.»
+Três amigos olham para o mar. O primeiro diz: «É o mar. É azul. Chega.»
+O segundo diz: «Olha-o com calma e não lhe peças nada, que o dia acaba.»
 O terceiro grita: «Quero ser todos os barcos, todas as máquinas, todas as viagens ao mesmo tempo!»
 ? Se fossem heterónimos de Pessoa, quem seriam, por esta ordem?
 + Caeiro, Reis e Campos :: Caeiro vê sem pensar. Reis aceita com serenidade. Campos quer sentir tudo de todas as maneiras.
@@ -52,7 +52,7 @@ O terceiro grita: «Quero ser todos os barcos, todas as máquinas, todas as viag
 
 @pt-06 c-pt-peixes 1
 # O colega do sorriso
-À tua frente elogia-te, abraça-te e pede-te os apontamentos. Pelas costas, conta os teus segredos. Só percebeste tarde demais, porque muda de cor conforme a companhia.
+Tens um colega que, à tua frente, te elogia, te abraça e te pede os apontamentos. Pelas costas, conta os teus segredos. Só percebeste tarde demais, porque ele muda de cor conforme a companhia.
 ? A que peixe do Sermão de Santo António o comparava Vieira?
 + Ao polvo :: Tem ar manso, disfarça-se com a cor do sítio e ataca à traição. Vieira chama-lhe o maior traidor do mar.
 - Aos pegadores :: Esses vivem agarrados aos grandes, à espera das sobras. São os parasitas.

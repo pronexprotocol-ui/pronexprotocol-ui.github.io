@@ -81,9 +81,9 @@ Todas as manhãs, durante um ano, o agricultor trouxe milho à galinha. Ela conc
 
 @fil-09 c-fil-falsificabilidade 1
 # O horóscopo de hoje
-«Hoje podes ter uma surpresa. Confia em ti, mas ouve quem te quer bem.»
-? Porque é que Popper não chamaria científica a esta frase?
-+ Porque nada do que aconteça hoje a pode desmentir. :: Haja surpresa ou não, a frase continua de pé. Não se arrisca.
+O teu horóscopo diz: «Hoje podes ter uma surpresa. Confia em ti, mas ouve quem te quer bem.»
+? Porque é que Popper não chamaria científica a esta previsão?
++ Porque nada do que aconteça hoje a pode desmentir. :: Haja surpresa ou não, a previsão continua de pé. Não se arrisca.
 - Porque foi escrita por alguém que não é cientista. :: Quem a escreve não interessa. Interessa se pode ser posta à prova.
 - Porque os horóscopos estão sempre errados. :: O problema é o contrário: escrita assim, nunca pode estar errada.
 - Porque ainda ninguém a conseguiu confirmar. :: Popper não pede confirmação. Pede que se saiba o que a deitaria abaixo.
