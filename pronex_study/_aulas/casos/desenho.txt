@@ -1,0 +1,139 @@
+@des-01 c-lh 1
+# O amigo à tua altura
+Desenhas uma rua plana. Estás de pé. Ao fundo vem um amigo com a tua altura e, bem mais perto, outro também com a tua altura.
+? Onde ficam os olhos dos dois no desenho?
++ Os dois na linha do horizonte. :: A linha do horizonte está à altura dos teus olhos. Quem tem a tua altura tem lá os olhos, perto ou longe.
+- Os do mais perto acima, os do mais longe abaixo. :: O que muda é o tamanho e o sítio dos pés, não a altura dos olhos.
+- Os do mais longe acima, porque está mais ao fundo. :: Os pés dele é que sobem na folha. A cabeça continua na linha.
+- Depende da distância a que cada um está de ti. :: Num chão plano, não depende. Experimenta com uma fotografia tirada na rua.
+= É a forma mais rápida de pôr pessoas numa perspetiva sem erros.
+
+@des-02 c-claroescuro 1
+# A bola que não sai do papel
+Desenhaste uma bola com contorno forte e sombra cinzenta igual por todo o lado. Parece um círculo pintado.
+? O que lhe falta para parecer redonda?
++ Valores diferentes: luz, meio-tom, sombra e luz refletida. :: O volume vem da passagem gradual entre tons. Um cinzento só achata a forma.
+- Um contorno ainda mais escuro, para a destacar do fundo. :: O contorno forte é uma das coisas que a achatam.
+- Mais pormenores na superfície, como riscos e manchas. :: A textura vem depois. Sem luz, os riscos ficam colados a um círculo.
+- Um fundo todo preto, para criar mais contraste. :: Destaca a silhueta, mas a bola continua lisa.
+= Semicerra os olhos diante de uma laranja ao pé da janela. Quantos tons vês?
+
+@des-03 c-visada 1
+# A garrafa que cresceu
+Desenhas uma garrafa e, no fim, ficou alta e magra. Na mesa, ela é baixa e larga.
+? O que devias ter feito logo no início?
++ Medir com o lápis quantas larguras cabem na altura. :: É a visada: uma medida curta serve de unidade e compara tudo com ela.
+- Começar pelo rótulo e ir acrescentando o resto. :: Partir do pormenor é a causa mais comum deste erro.
+- Desenhar o contorno devagar, sem levantar o lápis. :: Ajuda a observar, mas não garante a proporção.
+- Usar uma régua para traçar os lados direitos. :: Os lados ficavam direitos, mas a proporção continuava errada.
+= Braço esticado, um olho fechado, sempre à mesma distância. Se o braço dobra, a medida muda.
+
+@des-04 c-contrastes 1
+# O cartaz que ninguém lê
+Um cartaz tem letras vermelhas sobre fundo verde, com a mesma luminosidade. Ao longe, as letras parecem tremer.
+? Qual é a melhor correção?
++ Escurecer muito uma das cores e clarear a outra. :: Para ler, conta sobretudo a diferença de claro e escuro. Sem ela, duas complementares vibram.
+- Trocar as cores: letras verdes sobre fundo vermelho. :: O contraste de luminosidade era o mesmo. Continuava a vibrar.
+- Tornar as duas cores mais vivas e saturadas. :: Vibravam ainda mais.
+- Pôr as letras em itálico, para chamarem a atenção. :: O problema é de cor. Com itálico, ainda se lia pior.
+= Teste rápido: tira uma fotografia e põe-na a preto e branco. Se as letras desaparecem, falta contraste.
+
+@des-05 c-elipses 2
+# A chávena torta
+Desenhaste uma chávena vista um pouco de cima. A boca é uma elipse e a base é uma linha reta.
+? O que está errado?
++ A base também é uma elipse, até mais aberta do que a boca. :: Quanto mais abaixo da linha do horizonte está um círculo, mais aberto o vemos.
+- A boca devia ser um círculo perfeito, porque é redonda. :: Só a verias assim se olhasses mesmo de cima.
+- Nada: a mesa é plana, por isso a base é reta. :: A mesa é plana, mas o bordo da base continua a ser um círculo visto de lado.
+- A base devia ser uma elipse mais fechada do que a boca. :: Só seria assim se a chávena estivesse acima dos teus olhos.
+= Uma elipse nunca tem bicos nas pontas. Se tem, volta a rodar a mão.
+
+@des-06 c-atmosferica 1
+# As montanhas todas iguais
+Pintaste três filas de montanhas com o mesmo verde-escuro. Parecem três recortes colados uns aos outros.
+? Como dás distância à última fila?
++ Mais clara, mais azulada e com menos contraste. :: O ar entre ti e o que está longe apaga as diferenças e puxa para o azul.
+- Mais escura e com mais pormenor nas árvores. :: Escuro e pormenor aproximam. Ficava à frente das outras.
+- Maior do que as outras, porque está mais ao fundo. :: O que está longe parece mais pequeno.
+- Com um contorno preto, para a separar das outras. :: O contorno forte traz para a frente.
+= Longe: claro, frio e desfocado. Perto: escuro, quente e nítido.
+
+@des-07 c-gesto 1
+# Trinta segundos
+O modelo muda de pose de trinta em trinta segundos. O teu colega ainda está a desenhar o olho.
+? O que devias ter no papel ao fim de cada pose?
++ A linha da ação e o peso do corpo, sem pormenores. :: O desenho de gesto regista o que o corpo faz, não como ele é.
+- Um contorno rigoroso de um dos lados do corpo. :: Não há tempo, e perde-se o movimento todo.
+- A cabeça bem feita, para a pessoa ser reconhecida. :: Não é um retrato. Aqui a cabeça é só uma massa.
+- As sombras principais, para dar volume ao corpo. :: Vêm depois. Primeiro vê-se para onde vai a força.
+= Trinta segundos chegam para saber se uma pessoa corre, cai ou espera.
+
+@des-08 c-canone 2
+# A criança que parece um adulto pequeno
+Desenhaste uma criança de quatro anos com 7,5 cabeças de altura. A cara está ótima, mas parece um adulto encolhido.
+? O que tens de mudar?
++ A altura do corpo: uma criança dessa idade tem cerca de 5 cabeças. :: A cabeça das crianças é grande em relação ao corpo. O cânone de 7,5 é de adulto.
+- O tamanho dos olhos, que deviam ser muito maiores. :: Ajuda um pouco, mas o corpo continuava a ser de adulto.
+- A largura dos ombros, que deviam ser mais largos. :: Ombros largos ainda a faziam parecer mais velha.
+- Nada: o cânone é igual para todas as idades. :: As proporções mudam muito até à idade adulta.
+= Mede em cabeças. É a mesma ideia da visada, com a cabeça como unidade.
+
+@des-09 c-enquadramento 1
+# O retrato cortado
+Tens uma fotografia de uma ciclista a pedalar para a direita. Vais recortá-la para um cartaz.
+? Onde a pões para a imagem ter mais movimento?
++ À esquerda, com espaço livre à frente dela. :: O olhar vai para onde ela vai. O espaço à frente dá-lhe caminho.
+- À direita, com espaço livre atrás dela. :: Parece que vai bater na moldura.
+- Mesmo ao centro, com igual espaço dos dois lados. :: Fica estável, e uma ciclista em corrida não é estável.
+- Encostada ao lado de baixo, com espaço por cima. :: Esmaga-a contra o chão. O movimento é para a frente.
+= Com um rosto é igual: deixa espaço para onde ele olha.
+
+@des-10 c-pixel 2
+# O logótipo desfocado
+Fizeste um logótipo com 200 píxeis de largura. A gráfica quer imprimi-lo numa faixa com 3 metros.
+? O que lhe deves mandar?
++ O logótipo refeito em vetor, como SVG ou PDF. :: Um vetor guarda as formas em fórmulas. Aumenta-se sem perder nitidez.
+- O mesmo ficheiro aumentado para 20 000 píxeis. :: O programa inventa os píxeis que faltam. Fica grande e desfocado.
+- O mesmo ficheiro guardado em PNG em vez de JPG. :: Muda a compressão, não o número de píxeis.
+- Uma fotografia do ecrã com muita resolução. :: Ficavas com uma fotografia nítida de um logótipo com poucos píxeis.
+= Logótipos fazem-se em vetor desde o primeiro dia.
+
+@des-11 c-rgb 1
+# O azul que mudou na impressão
+No ecrã, o azul do teu cartaz era elétrico. Impresso, saiu mais baço.
+? Porque aconteceu isto?
++ O ecrã soma luz (RGB) e a tinta tira-a (CMYK). :: Há cores luminosas que as tintas não conseguem fazer. O azul vivo é o caso mais conhecido.
+- A impressora estava com pouca tinta azul. :: Pode acontecer, mas este azul sai sempre mais baço em tinta.
+- O papel branco reflete luz a mais. :: O papel branco ajuda as cores a ficarem mais vivas, não menos.
+- O ficheiro tinha resolução a menos. :: A resolução mexe na nitidez, não na cor.
+= Se é para imprimir, trabalha em CMYK desde o início e pede uma prova.
+
+@des-12 c-gestalt 2
+# O ecrã confuso
+Um formulário tem oito linhas à mesma distância. As pessoas trocam as etiquetas dos campos: não sabem se «Nome» pertence à caixa de cima ou à de baixo.
+? Que mudança pequena resolve o problema?
++ Aproximar cada etiqueta da sua caixa e afastar os grupos. :: É a lei da proximidade: o que está perto parece pertencer ao mesmo conjunto.
+- Pôr uma cor diferente em cada uma das oito linhas. :: Oito cores criam oito coisas novas para perceber.
+- Aumentar o tamanho das letras de todas as etiquetas. :: Lia-se melhor, mas a dúvida continuava.
+- Desenhar uma moldura à volta do formulário inteiro. :: Junta tudo no mesmo grupo, e o problema é separar.
+= O espaço vazio também é desenho: diz o que vai com o quê.
+
+@des-13 c-metodo 1
+# A primeira ideia
+Pedem-te um cartaz para a feira do livro. Ao fim de dois minutos tens uma ideia: um livro aberto com asas. Começas logo a arte-final.
+? O que recomenda o método de projeto?
++ Fazer muitos esquissos pequenos antes de escolher. :: As primeiras ideias são as que toda a gente tem. As boas costumam vir depois da décima.
+- Pesquisar cartazes premiados e adaptar o melhor. :: Ver referências é útil. Adaptar uma é copiar.
+- Escolher já as cores, para poupar tempo no fim. :: A cor não salva uma ideia gasta.
+- Perguntar ao cliente se gosta de livros com asas. :: Pergunta-lhe antes o que o cartaz tem de conseguir.
+= Vinte retângulos do tamanho de um selo. Dez minutos. Só depois escolhes.
+
+@des-14 c-signos 2
+# O sinal da casa de banho
+Um boneco com saia e um boneco com calças, na porta de um café.
+? Porque percebemos o sinal, se quase ninguém se veste exatamente assim?
++ Porque aprendemos uma convenção, para além da semelhança. :: Parece-se com uma pessoa (ícone), mas «saia = mulheres» é um código aprendido (símbolo).
+- Porque os bonecos são retratos rigorosos das pessoas. :: São muito simplificados. Não descrevem ninguém.
+- Porque estão ligados à causa, como o fumo ao fogo. :: Isso seria um índice. Aqui não há relação de causa.
+- Porque todas as culturas do mundo os leem assim. :: Os símbolos mudam de sítio para sítio. Por isso há quem acrescente texto.
+= Boa pergunta para um projeto teu: que sinal fazias, se não pudesses usar roupa?

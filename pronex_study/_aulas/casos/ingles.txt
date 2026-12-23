@@ -1,0 +1,139 @@
+@en-01 c-10-2-3 1
+# Lost keys
+You're standing outside your house at midnight. You can't get in. You ring your brother and say: '____ my keys!'
+? What do you say?
++ I've lost :: O que interessa é o resultado agora: não consegues entrar. Isso pede present perfect.
+- I lost :: Só ficava bem com um momento passado: I lost my keys yesterday.
+- I was losing :: Seria uma ação em curso no passado. As chaves já desapareceram.
+- I lose :: O present simple descreve um hábito: I always lose my keys.
+= If the result matters now, use the present perfect. If you say when, use the past simple.
+
+@en-02 c-x3-4 1
+# A false friend at the interview
+A Portuguese student writes in a job application: 'I pretend to work in Dublin next summer.'
+? What does the Irish manager understand?
++ That the student is only going to act as if he works there. :: Pretend é fingir. Para «pretender» usa-se intend, plan ou would like.
+- That the student hopes to find a job in Dublin. :: Era o que ele queria dizer. Precisava de hope ou intend.
+- That the student has already worked in Dublin before. :: Nada na frase fala do passado.
+- That the student is asking for permission to go there. :: Isso seria Could I ou I would like permission to.
+= Watch out for: actually (na verdade), eventually (por fim), assist (ajudar), pretend (fingir).
+
+@en-03 c-10-4-2 1
+# The museum guard
+You're about to take a photo with flash. The guard points at a sign: NO FLASH PHOTOGRAPHY.
+? Which sentence explains the sign to a friend?
++ You mustn't use flash here. :: Mustn't quer dizer que é proibido.
+- You don't have to use flash here. :: Don't have to quer dizer que não é preciso, mas podes.
+- You shouldn't have used flash here. :: Isso é uma crítica a uma coisa que já aconteceu.
+- You needn't use flash here. :: É o mesmo que don't have to: não é obrigatório.
+= Mustn't = it's forbidden. Don't have to = it's your choice.
+
+@en-04 c-11-1-2 2
+# The train you missed
+You left home late. You ran. You saw the train leave without you. Now you're waiting for the next one.
+? Which sentence is true for this story?
++ If I had left earlier, I would have caught the train. :: Situação que já passou e não se pode mudar: if + past perfect, would have + particípio.
+- If I left earlier, I would catch the train. :: Fala de uma situação imaginária no presente ou em geral, não deste comboio.
+- If I leave earlier, I will catch the train. :: Ainda dava para apanhar. Mas o comboio já partiu.
+- If I had left earlier, I would catch the train. :: A primeira parte está bem, mas o resultado também já passou: would have caught.
+= Third conditional: it's too late to change it.
+
+@en-05 c-12-2-3 1
+# The lights are on
+It's 11 p.m. Your neighbours' car is outside, the lights are on and you can hear music.
+? What can you say about your neighbours?
++ They must be at home. :: Tens provas fortes. Must exprime uma dedução quase certa.
+- They can't be at home. :: Can't é o contrário: tens a certeza de que não estão.
+- They might be at home. :: É possível, mas fraco para tantas provas.
+- They should be at home. :: Seria uma expectativa ou um conselho, não uma dedução pelo que vês.
+= Strong evidence: must. No evidence: might. Evidence against: can't.
+
+@en-06 c-11-6-2 2
+# An email to the headteacher
+You need two more days to hand in a form. You're writing to the headteacher, Mrs Collins, for the first time.
+? Which opening works best?
++ Dear Mrs Collins, I am writing to ask for two more days. :: Tratamento certo, tom formal e o motivo logo na primeira frase.
+- Hi Mrs Collins! Hope you're good! I need two more days. :: O tom é de amigos, e «I need» soa a exigência.
+- Dear Headteacher, Give me two more days, please. :: O imperativo é uma ordem, mesmo com please.
+- To whom it may concern, I want two more days. :: Tu sabes o nome dela. E «I want» é direto demais.
+= Greeting, reason, request. In that order.
+
+@en-07 c-11-5-3 2
+# Passing it on
+Yesterday a tourist stopped you and asked: 'Where is the nearest pharmacy?' You're telling a friend.
+? What did the tourist ask?
++ She asked me where the nearest pharmacy was. :: Na pergunta indireta, a ordem volta a ser a de uma afirmação e o verbo recua para o passado.
+- She asked me where was the nearest pharmacy. :: Mantém a ordem de pergunta (was + sujeito). Na indireta não se inverte.
+- She asked me where is the nearest pharmacy. :: Dois problemas: a ordem e o tempo do verbo.
+- She said me where the nearest pharmacy was. :: Ela perguntou, não disse. E «said me» não existe: é told me.
+= Reported questions aren't questions any more: no inversion, no question mark.
+
+@en-08 c-10-3-4 1
+# The headline
+'Scientists say chocolate makes you smarter!' Below, in small print: a study with 12 people, paid for by a chocolate company.
+? What's the best reason to doubt this headline?
++ The study is tiny, and the sponsor wants this result. :: Doze pessoas são poucas, e quem pagou ganha com a conclusão. São duas razões que se podem verificar.
+- Chocolate has too much sugar to be healthy. :: Pode ser verdade, mas não diz nada sobre a qualidade do estudo.
+- Scientists are often wrong about food. :: Isto rejeita todos os estudos sem olhar para este.
+- The headline has an exclamation mark. :: É um sinal de sensacionalismo, mas não prova nada.
+= Before you share: who says it, how do they know, and who paid?
+
+@en-09 c-10-1-3 1
+# At the travel desk
+You want help before your trip. You go to the travel desk in the station.
+? What do you ask for?
++ Could you give me some information about trains? :: Information não se conta em inglês: não leva -s nem an.
+- Could you give me some informations about trains? :: Em português há «informações». Em inglês o plural não existe.
+- Could you give me an information about trains? :: Não se usa a/an. Para uma só: a piece of information.
+- Could you give me few information about trains? :: Few é para o que se conta. E quer dizer «poucas».
+= Same family: advice, homework, furniture, news. No -s for plural, no a/an.
+
+@en-10 c-12-4-2 1
+# The three-hour film
+The film lasted three hours. Nothing happened. Half the audience fell asleep.
+? What do you tell your friends?
++ The film was boring and I was bored. :: -ing descreve o que causa; -ed descreve quem sente.
+- The film was bored and I was boring. :: Dizes que o filme sentiu tédio e que tu és uma pessoa maçadora.
+- The film was boring and I was boring. :: A segunda parte diz que tu és maçador.
+- The film was bored and I was bored. :: Um filme não sente nada.
+= -ing: the thing. -ed: the feeling.
+
+@en-11 c-11-2-3 2
+# New haircut
+Your friend looks great. A hairdresser cut her hair this morning.
+? What did she do?
++ She had her hair cut this morning. :: Have + coisa + particípio: outra pessoa fez o trabalho por ela.
+- She cut her hair this morning. :: Diz que foi ela que cortou, com as próprias mãos.
+- She had cut her hair this morning. :: É past perfect: ela cortou antes de outra coisa. Muda tudo por causa da ordem.
+- She was cut her hair this morning. :: Esta construção não existe em inglês.
+= Have your hair cut, have your car repaired, have your photo taken. Word order is everything.
+
+@en-12 c-12-1-1 1
+# Lost in London
+An American tourist in London asks a taxi driver: 'Can you put my suitcase in the trunk? I'm staying on the first floor.'
+? What might confuse a British driver?
++ Trunk is boot, and first floor is one floor up. :: Nos EUA, first floor é o rés do chão. No Reino Unido, é o andar acima.
+- Trunk is lorry, and first floor is the top floor. :: Lorry é o truck americano. E o último andar é the top floor nos dois lados.
+- Suitcase is luggage, and staying is living. :: Suitcase usa-se nos dois lados do Atlântico.
+- Trunk is lift, and first floor is the basement. :: Lift é o elevator americano. A cave é basement nos dois.
+= Pick one variety and stick to it: colour with boot, color with trunk.
+
+@en-13 c-x8-1 3
+# Three words for the same person
+Someone spends very little money. A friend calls her thrifty. A neighbour calls her careful. A cousin calls her stingy.
+? Who doesn't like how she spends?
++ The cousin :: Stingy é negativo: forreta. Os factos são os mesmos; a palavra é que julga.
+- The friend :: Thrifty é um elogio: gasta com cabeça.
+- The neighbour :: Careful é neutro ou positivo.
+- All three of them :: Só uma das palavras critica. As outras duas são neutras ou elogiam.
+= Slim or skinny? Curious or nosy? Choose the word, choose the opinion.
+
+@en-14 c-11-6-1 2
+# Rain and football
+It was raining hard. The match went ahead anyway.
+? Which sentence is correct?
++ Although it was raining hard, the match went ahead. :: Although liga-se a uma frase com sujeito e verbo.
+- Despite it was raining hard, the match went ahead. :: Despite pede um nome ou -ing: despite the rain, despite raining.
+- Although the hard rain, the match went ahead. :: Falta o verbo. Com um nome, usa despite.
+- In spite it was raining hard, the match went ahead. :: É in spite of, e também pede um nome.
+= Although + sentence. Despite + noun.

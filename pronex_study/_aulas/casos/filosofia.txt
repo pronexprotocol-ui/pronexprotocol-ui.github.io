@@ -1,0 +1,150 @@
+@fil-01 c-fil-kant-ic 2
+# A promessa ao avô
+Prometeste ao teu avô que almoçavas com ele no sábado. Na sexta à noite, um amigo convida-te para um concerto à mesma hora. O teu avô nem ficaria muito triste.
+? Qual destas respostas segue o raciocínio de Kant?
++ Vais almoçar: quebrar promessas quando convém não pode ser regra para todos. :: Kant pergunta se a regra que segues podia valer para toda a gente. Esta não podia: ninguém acreditaria em promessas.
+- Vais ao concerto: tu e o teu amigo ganham mais do que o teu avô perde. :: Isto é somar consequências. É o raciocínio de Mill, não o de Kant.
+- Vais almoçar: assim a família fica contente e tu ficas bem visto. :: O resultado é o mesmo, mas o motivo é o interesse. Para Kant, essa ação não tem valor moral.
+- Vais ao concerto: qualquer pessoa da tua idade faria o mesmo. :: O que a maioria faz não diz o que se deve fazer.
+= Kant olha para a regra e para o motivo, não para o resultado.
+
+@fil-02 c-fil-mill-objecoes 3
+# Cinco doentes e um visitante
+Num hospital, cinco pessoas vão morrer se não receberem um órgão. Entra um visitante saudável que serviria para as cinco. Ninguém daria pela falta dele.
+? Porque é este caso usado contra o utilitarismo?
++ Porque contar só o bem total parece justificar matar um inocente. :: Se só conta o saldo, cinco vidas valem mais do que uma. Quase todos sentimos que falta aqui alguma coisa: os direitos de quem é sacrificado.
+- Porque mostra que Mill achava errado salvar vidas em hospitais. :: Nenhum utilitarista defende isso. O caso é uma objeção de quem o critica.
+- Porque prova que as consequências nunca contam para decidir. :: O caso mostra que talvez não bastem. Não prova que não contam.
+- Porque o visitante teria de dar o consentimento por escrito. :: O problema não é o papel. É saber se o bem de muitos pode passar por cima de um.
+= Um defensor de Mill responde que uma regra destas acabaria por fazer mais mal: ninguém voltaria a entrar num hospital.
+
+@fil-03 c-fil-validade 1
+# A sardinha voadora
+Todos os peixes voam. A sardinha é um peixe. Logo, a sardinha voa.
+? O que se pode dizer deste argumento?
++ É válido, mas uma das premissas é falsa. :: Se as premissas fossem verdadeiras, a conclusão teria de ser. Isso é ser válido. A falsidade está na primeira premissa.
+- É inválido, porque a conclusão é falsa. :: Uma conclusão falsa não torna o argumento inválido. Vê primeiro se ela sai das premissas.
+- É sólido, porque está bem construído. :: Para ser sólido, além de válido, precisava de premissas verdadeiras.
+- Não é um argumento, porque diz disparates. :: Tem premissas e uma conclusão. É um argumento, mesmo com conteúdo absurdo.
+= A validade é da forma. A verdade é das frases.
+
+@fil-04 c-fil-falacias 1
+# O telemóvel ao jantar
+— Gostava que guardasses o telemóvel durante o jantar.
+— Então queres que eu nunca mais fale com os meus amigos?
+? O que correu mal nesta resposta?
++ Trocou o pedido por outro mais fácil de atacar. :: Pediram-lhe meia hora sem telemóvel. Respondeu a uma proibição total que ninguém fez. Chama-se boneco de palha.
+- Atacou a pessoa em vez de responder ao que ela disse. :: Isso seria um ataque à pessoa, como «tu também passas o dia ao telemóvel».
+- Usou como prova aquilo que queria provar. :: Isso seria uma petição de princípio. Aqui o que mudou foi o pedido.
+- Apresentou só duas saídas quando havia mais. :: Num falso dilema aparecem as duas opções. Aqui há só uma, e exagerada.
+= Antes de responderes, repete a ideia do outro de forma que ele diga «sim, é isso».
+
+@fil-05 c-fil-la-posicoes 2
+# O café de todas as manhãs
+Um cientista consegue prever, pelo teu cérebro, que daqui a dez segundos vais escolher café e não chá. Tu escolhes café, porque gostas de café e ninguém te obrigou.
+? Quem diria que, mesmo assim, a escolha foi livre?
++ Um compatibilista :: Para ele, ser livre é agir segundo os próprios desejos, sem ser forçado. A previsão não tira isso.
+- Um determinista radical :: Diria que, se a escolha estava determinada, não foi livre.
+- Um libertista :: Diria que só é livre quem podia mesmo ter escolhido outra coisa. A previsão certa põe isso em causa.
+- Qualquer um dos três :: Não estão de acordo sobre o que é preciso para haver liberdade. É aí que está o problema.
+= A pergunta não é só «está determinado?». É «o que queremos dizer com livre?».
+
+@fil-06 c-fil-cvj 2
+# O relógio parado
+Olhas para o relógio da estação: 10h15. Acreditas que são 10h15, e são mesmo. Mas o relógio está parado desde ontem. Olhaste na hora certa por acaso.
+? Porque é que este caso preocupa os filósofos?
++ Porque tens uma crença verdadeira e justificada que não parece conhecimento. :: Acreditas, é verdade e tinhas razões. Mesmo assim, foi sorte. Falta alguma coisa na definição.
+- Porque mostra que os sentidos nos enganam sempre. :: Aqui viste bem o relógio. O que falhou foi a ligação entre ele e a hora.
+- Porque prova que ninguém pode saber que horas são. :: Isso seria ceticismo. O caso só mostra que esta crença não chega.
+- Porque a crença era falsa, e uma crença falsa não é conhecimento. :: Eram mesmo 10h15. A crença era verdadeira, e é isso que torna o caso interessante.
+= São casos do tipo dos que Gettier publicou em 1963: três páginas que obrigaram a rever uma definição muito antiga.
+
+@fil-07 c-fil-cogito 1
+# E se estiveres a sonhar?
+Imagina que duvidas de tudo: do quarto, do teu corpo, até de 2 + 3 serem 5. Um génio poderoso podia estar a enganar-te em cada pensamento.
+? Segundo Descartes, o que resiste a esta dúvida?
++ Que existes enquanto pensas, mesmo que estejas enganado. :: Para ser enganado é preciso existir. Duvidar já é pensar.
+- Que os outros existem, porque falas com eles. :: As conversas também podiam ser sonhadas. Caem com a dúvida.
+- Que a matemática é certa, porque não vem dos sentidos. :: É mais resistente do que os sentidos, mas cai com a hipótese do génio.
+- Que o mundo existe, porque o vês todos os dias. :: É a primeira coisa a cair: também vês coisas nos sonhos.
+= O cogito é a primeira certeza. Descartes ainda tem de reconstruir tudo o resto.
+
+@fil-08 c-fil-inducao-hume 2
+# A galinha e o agricultor
+Todas as manhãs, durante um ano, o agricultor trouxe milho à galinha. Ela concluiu que seria sempre assim. No dia de Natal, o agricultor veio sem milho.
+? Que ideia de Hume ilustra esta história de Bertrand Russell?
++ Repetir-se muitas vezes não garante que se repita amanhã. :: Passamos do passado para o futuro por hábito. Não há uma prova lógica por trás.
+- A galinha devia ter contado mais dias antes de concluir. :: Mais dias davam mais confiança, mas não uma garantia. O problema é o salto, não o número.
+- Os sentidos da galinha enganaram-na durante um ano. :: Ela viu bem todos os dias. O erro estava na conclusão sobre o futuro.
+- Só os seres humanos conseguem prever o futuro. :: Hume diria que fazemos o mesmo que a galinha, com o mesmo hábito.
+= Hume não diz que deves deixar de confiar na experiência. Diz que essa confiança não é uma demonstração.
+
+@fil-09 c-fil-falsificabilidade 1
+# O horóscopo de hoje
+«Hoje podes ter uma surpresa. Confia em ti, mas ouve quem te quer bem.»
+? Porque é que Popper não chamaria científica a esta frase?
++ Porque nada do que aconteça hoje a pode desmentir. :: Haja surpresa ou não, a frase continua de pé. Não se arrisca.
+- Porque foi escrita por alguém que não é cientista. :: Quem a escreve não interessa. Interessa se pode ser posta à prova.
+- Porque os horóscopos estão sempre errados. :: O problema é o contrário: escrita assim, nunca pode estar errada.
+- Porque ainda ninguém a conseguiu confirmar. :: Popper não pede confirmação. Pede que se saiba o que a deitaria abaixo.
+= Compara com «hoje chove em Coimbra antes das 18h». Esta pode falhar, e é por isso que diz alguma coisa.
+
+@fil-10 c-fil-kuhn 3
+# O planeta que não obedecia
+Durante décadas, a órbita de Mercúrio não batia certo com as contas de Newton. Os astrónomos continuaram a usar Newton e procuraram um planeta escondido que explicasse o desvio. Só em 1915, com Einstein, o desvio ficou explicado.
+? Como descreve Kuhn o que os astrónomos fizeram antes de 1915?
++ Ciência normal: tentaram resolver a anomalia sem largar o paradigma. :: Para Kuhn, uma anomalia não derruba logo uma teoria. Trata-se como um enigma por resolver.
+- Má ciência: deviam ter abandonado Newton ao primeiro desvio. :: Seria a leitura mais dura de Popper. Kuhn mostra que quase nunca é assim que acontece.
+- Revolução científica: já tinham mudado de paradigma. :: A mudança veio depois, quando outra teoria tomou o lugar da antiga.
+- Pré-ciência: ainda não havia um modelo partilhado. :: Havia, e muito forte: o de Newton.
+= Procurar o planeta escondido não era teimosia. Neptuno tinha sido descoberto exatamente assim.
+
+@fil-11 c-fil-posicao-original 1
+# As regras da turma nova
+A tua turma vai escrever as regras do ano. Mas há uma condição: ninguém sabe se vai ser o melhor aluno, o que tem mais dificuldades, o que mora longe ou o que trabalha à noite.
+? O que consegue esta condição, segundo Rawls?
++ Que cada um escolha regras justas para quem ficar pior. :: Como podes ser tu o que fica pior, tens razões para o proteger. É o véu de ignorância.
+- Que todos escolham regras iguais para toda a gente. :: Rawls aceita diferenças, se melhorarem a vida de quem está pior.
+- Que ganhem as regras preferidas pela maioria. :: A maioria pode esquecer a minoria. O véu serve para evitar isso.
+- Que cada um vote pensando nas suas vantagens reais. :: É o contrário: com o véu, não sabes quais são as tuas vantagens.
+= É o truque de quem corta o bolo e escolhe a fatia em último lugar.
+
+@fil-12 c-fil-subj-rel 2
+# «Lá é normal»
+Numa certa sociedade, há duzentos anos, quase toda a gente aprovava a escravatura. Alguém diz: «Não podemos criticar. Para eles era certo.»
+? Que problema tem esta posição, levada até ao fim?
++ Quem lutou contra a escravatura estaria errado, por ser minoria. :: Se certo é o que a sociedade aprova, quem a quer mudar está sempre errado. É difícil aceitar isso.
+- Deixaria de haver diferenças entre culturas. :: O relativismo parte dessas diferenças. Não as apaga.
+- Obrigaria todas as sociedades a pensar da mesma maneira. :: Isso seria o contrário: impor um padrão único.
+- Mostraria que a escravatura era aprovada por engano. :: Para dizer que era um engano, é preciso um critério fora da sociedade. O relativista não o tem.
+= Compreender porque se pensava assim é uma coisa. Dizer que estava certo é outra.
+
+@fil-13 c-fil-nao-essencialistas 1
+# O urinol no museu
+Em 1917, Marcel Duchamp comprou um urinol, assinou-o com um nome falso e enviou-o para uma exposição. Hoje há cópias em grandes museus.
+? Que teoria explica melhor que isto seja arte?
++ A institucional: foi proposto como obra dentro do mundo da arte. :: Para Dickie, o que conta é o estatuto dado por alguém que age em nome desse mundo.
+- A da representação: imita um urinol verdadeiro. :: Não imita: é um urinol verdadeiro.
+- A expressivista: transmite uma emoção que o artista viveu. :: Duchamp escolheu-o por não lhe despertar emoção nenhuma.
+- A formalista: as linhas e as curvas são o que importa. :: Há quem as ache bonitas, mas então todos os urinóis seriam arte.
+= A teoria institucional explica este caso, mas deixa outra pergunta: dizer que é arte chega para ser boa arte?
+
+@fil-14 c-fil-mal 2
+# Lisboa, 1 de novembro de 1755
+Na manhã de Todos os Santos, com as igrejas cheias, um terramoto destrói Lisboa. Morrem milhares de pessoas, entre elas muitas crianças.
+? Porque é que «Deus deu-nos liberdade» não chega para responder a este mal?
++ Porque ninguém escolheu o terramoto: é um mal natural. :: A resposta da liberdade explica o mal que as pessoas fazem. Um sismo não é escolha de ninguém.
+- Porque quem morreu não acreditava em Deus. :: Muitos estavam na missa. E o argumento não depende da fé das vítimas.
+- Porque os terramotos já tinham explicação científica completa. :: Mesmo com explicação, fica a pergunta de quem acredita: porque é permitido?
+- Porque a liberdade humana não existe. :: Não é preciso negar a liberdade. Basta ver que ela não causou o sismo.
+= Voltaire escreveu sobre este terramoto. Quem defende Deus procura outras respostas, como a do crescimento pela dificuldade.
+
+@fil-15 c-fil-inferencias 1
+# Ele não respondeu
+«Se está zangado comigo, não responde às mensagens. Ele não respondeu. Logo, está zangado comigo.»
+? O que há de errado neste raciocínio?
++ Pode não ter respondido por outra razão qualquer. :: Estar zangado leva a não responder, mas não é o único caminho. Chama-se afirmar o consequente.
+- A primeira frase é falsa, por isso não conta. :: Mesmo que seja verdadeira, a conclusão não sai daí. O erro é de forma.
+- Falta dizer se ele viu a mensagem. :: Ajudava a perceber o caso, mas a forma do raciocínio continuava errada.
+- Nada: é um modus ponens. :: No modus ponens partes de «está zangado» e concluis «não responde». Aqui foi ao contrário.
+= Troca as palavras e vê-se logo: «Se chove, o chão fica molhado. O chão está molhado. Logo, choveu.» E se lavaram a rua?

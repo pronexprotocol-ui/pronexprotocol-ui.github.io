@@ -16,7 +16,7 @@ async function tokensPorAluno() {
   docs.forEach((d, i) => {
     if (!d.exists) return;
     const toks = d.get('toks') || {};
-    const l = Object.entries(toks).filter(([, t]) => typeof t === 'string' && t.length > 20).map(([dev, tok]) => ({ dev, tok }));
+    const l = Object.entries(toks).filter(([dev, t]) => dev !== 'lembrete' && typeof t === 'string' && t.length > 20).map(([dev, tok]) => ({ dev, tok }));
     if (l.length) out.set(cols[i].id, l);
   });
   return out;

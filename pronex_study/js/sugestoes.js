@@ -10,11 +10,12 @@ const SUG = (() => {
   const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } };
   const guardar = o => { try { localStorage.setItem(CHAVE, JSON.stringify(Object.assign(ler(), o, { em: Date.now() }))); } catch (e) { /* sem espaço */ } };
   const quer = () => (ler().quer || []).filter(q => P.OBJETIVOS.some(o => o.id === q));
-  let salto = 0, atual = null;
+  let salto = 0, atual = null, fixa = null;
 
   /* ---------- a ideia do dia ---------- */
   function ideia(M) {
     const o = ler(), L = P.ordenar({ quer: quer(), vistas: o.vistas, tem: { rever: M && M.rever || 0 } }); if (!L.length) return null;
+    if (fixa && !salto) return (atual = fixa); fixa = null;
     if (!atual || salto) { atual = L[salto % L.length]; } else if (!L.includes(atual)) atual = L[0];
     return atual;
   }
@@ -25,7 +26,7 @@ const SUG = (() => {
     return '<section class="sug" aria-labelledby="sug-t">' + pxPeca('ideia', 56) + '<div><h2 id="sug-t">' + E(P.texto(i.t, m)) + '</h2><p>' + E(P.texto(i.p, m)) + '</p><div class="sug-a"><button type="button" class="liga" data-sug="ir">' + E(i.b) + '</button><button type="button" class="liga" data-sug="outra">Outra ideia</button></div></div></section>';
   }
   function fazer(i, M) {
-    vista(i); salto = 0; atual = null; const x = M ? M.id : FOCO.id(), mat = x === 'mat';
+    vista(i); salto = 0; atual = null; fixa = null; const x = M ? M.id : FOCO.id(), mat = x === 'mat';
     if (i.vai) { const h = i.vai.replace(/^pronex_study\//, ''); if (h !== i.vai) location.hash = h; else location.href = '../' + i.vai; return; }
     ({ teste: () => mat ? startSess('sim') : XD.fazer(x, 'teste'), rever: () => mat ? startSess('rev') : XD.fazer(x, 'rev'), cartoes: () => mat ? X10.open() : XD.fazer(x, 'cards'), desafios: () => DESAFIOS.abrir(x), aula: () => FOCO.aulaSeguinte(), aprender: () => AULAS.abrirIndice(x), materias: () => go('study'), ideia: escrever })[i.faz]();
   }
@@ -72,5 +73,8 @@ const SUG = (() => {
     };
     q('#sq-h').onchange = q('#sq-f').onchange = () => { muda(); enviarLembrete(); };
   }
-  return { quer, definir, objetivos, lista, ligarLista, html, ligar, cartao, ligarCartao, atualizar, ler };
+  // um lembrete abre o Início com a ideia que dizia o aviso
+  function mostrar(id) { const i = P.IDEIAS.find(x => x.id === id); if (!i) return; atual = i; salto = 0; fixa = i; if (view === 'home') refresh(); else go('home'); scrollTo(0, 0); }
+  { const h = () => { const m = /^#ideia\/([a-z0-9-]+)$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname + location.search); mostrar(m[1]); }; addEventListener('hashchange', h); addEventListener('load', () => setTimeout(h, 400)); if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.tipo === 'ideia') mostrar(e.data.id); }); }
+  return { mostrar, quer, definir, objetivos, lista, ligarLista, html, ligar, cartao, ligarCartao, atualizar, ler };
 })();

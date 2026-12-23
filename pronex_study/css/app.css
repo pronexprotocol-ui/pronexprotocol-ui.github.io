@@ -1162,7 +1162,6 @@ html.x13light .x11fmode button.on,html.x13light .x11seg button.on{background:var
 .x13k{color:var(--bad)}
 .x8subj.off{opacity:.62}.x8subj em{font-size:13px;color:var(--x8-ink2)}
 html.x13light{--c1:#00737E;--c1b:rgba(0,131,143,.10);--c2:#00744F;--c2b:rgba(0,135,90,.10);--c3:#8A5600;--c3b:rgba(168,106,0,.12);--c4:#7A22B0;--c4b:rgba(142,43,201,.10)}
-html.x13light .flame{color:var(--bad)}
 .x13cl{padding:14px 0;border-top:1px solid var(--x8-line)}.x13cl:first-of-type{border-top:0}
 .x13clh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.x13clh b{font:600 18px var(--f-body)}.x13clh span{font:12px var(--f-mono);color:var(--x8-ink2)}
 .x13cl ul{margin:8px 0 0;padding-left:18px;color:var(--x8-ink2);font-size:16px;line-height:1.45;display:flex;flex-direction:column;gap:5px}

@@ -158,16 +158,18 @@ self.addEventListener('push', (e) => {
   const d = p.data || p;
   const title = String(d.titulo || (p.notification && p.notification.title) || 'Pronex_Study').slice(0, 80);
   const body = String(d.texto || (p.notification && p.notification.body) || '').slice(0, 300);
+  const ideia = /^lembrete-([a-z0-9-]+)$/.exec(d.id || ''); // um lembrete abre o Início com essa ideia
   e.waitUntil(self.registration.showNotification(title, {
-    body, icon: 'icons/v3/icon-192.png', badge: 'icons/v3/icon-192.png', tag: d.id || undefined, lang: 'pt-PT', data: { url: './' }
+    body, icon: 'icons/v3/icon-192.png', badge: 'icons/v3/icon-192.png', tag: ideia ? 'lembrete' : d.id || undefined, lang: 'pt-PT', data: { url: ideia ? './#ideia/' + ideia[1] : './', ideia: ideia ? ideia[1] : '' }
   }));
 });
 
 // Tocar num aviso abre (ou traz para a frente) a app.
 self.addEventListener('notificationclick', (e) => {
+  const d = e.notification.data || {};
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
-    for (const c of list) { if ('focus' in c) return c.focus(); }
-    return self.clients.openWindow('./');
+    for (const c of list) { if ('focus' in c) { if (d.ideia) c.postMessage({ tipo: 'ideia', id: d.ideia }); return c.focus(); } }
+    return self.clients.openWindow(d.url || './');
   }));
 });

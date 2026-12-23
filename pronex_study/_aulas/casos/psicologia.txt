@@ -1,0 +1,139 @@
+@psi-01 c-ps-condic 1
+# O toque do despertador
+Usas como despertador uma música de que gostavas muito. Dois meses depois, ouves essa música num café e sentes logo um aperto no estômago.
+? O que explica esta reação?
++ Condicionamento clássico: a música ficou ligada ao acordar. :: A música era neutra ou agradável. Repetida com o acordar forçado, passou a provocar o mal-estar.
+- Condicionamento operante: a música foi um castigo. :: No operante, a consequência vem depois de uma ação tua. Aqui não fizeste nada.
+- Aprendizagem por observação de quem acorda mal. :: Não imitaste ninguém. Aconteceu contigo.
+- Memória muscular criada pelo movimento de a desligar. :: O aperto surge só com o som, sem gesto nenhum.
+= Usa um som qualquer como despertador e guarda as tuas músicas.
+
+@psi-02 c-ps-memoria 1
+# O estudo da véspera
+A Marta estudou cinco horas seguidas na véspera. O Tiago estudou uma hora por dia durante cinco dias. Um mês depois, fazem o mesmo teste sem aviso.
+? Quem se lembra de mais, e porquê?
++ O Tiago, porque espaçar o estudo fixa melhor a longo prazo. :: Cada vez que voltas à matéria e a recuperas, ela fica mais forte. É o efeito de espaçamento.
+- A Marta, porque esteve concentrada mais tempo seguido. :: Pode ajudar no dia seguinte. Um mês depois, perde-se quase tudo.
+- Os dois o mesmo, porque estudaram cinco horas. :: O tempo é igual. A distribuição faz a diferença.
+- A Marta, porque a matéria estava mais fresca na véspera. :: Fresca na véspera, sim. O teste é um mês depois.
+= É por isso que esta app te volta a mostrar as perguntas dias depois.
+
+@psi-03 c-ps-ajuda 1
+# A mochila no chão
+Um rapaz cai na escada da estação à hora de ponta. Passam dezenas de pessoas. Ninguém para. Mais tarde, numa rua vazia, uma senhora cai e a única pessoa presente corre logo.
+? O que explica a diferença?
++ Com muita gente, cada um acha que outro vai ajudar. :: É a difusão da responsabilidade. Quanto mais testemunhas, menos cada uma se sente chamada.
+- As pessoas da estação eram menos simpáticas. :: É a explicação mais fácil, e quase sempre a errada: olha para a pessoa e esquece a situação.
+- Os rapazes recebem sempre menos ajuda. :: O que mudou de mais importante foi o número de pessoas a ver.
+- À hora de ponta ninguém vê o que acontece. :: Viram, e desviaram-se. O problema foi decidir quem agia.
+= Se precisares de ajuda no meio de muita gente, aponta para uma pessoa: «Tu, de casaco azul, liga para o 112.»
+
+@psi-04 c-ps-impress 2
+# «Ele é que é mal-educado»
+Um condutor corta-te o caminho e pensas: «Que mal-educado!» No dia seguinte, cortas o caminho a alguém e pensas: «Estou atrasado, não tive culpa.»
+? Que nome tem esta diferença?
++ Viés ator-observador :: Nos outros vemos o carácter. Em nós vemos a situação, porque a conhecemos.
+- Efeito de halo :: Seria achar que, por ser bonito ou simpático, também conduz bem.
+- Profecia autorrealizada :: Seria a tua expectativa a fazer acontecer aquilo que esperavas.
+- Conformidade :: Seria fazeres como o grupo, para não destoares.
+= Antes de julgar alguém, inventa uma razão da situação que explicasse o mesmo.
+
+@psi-05 c-ps-met-correl 2
+# Gelados e afogamentos
+Nos meses em que se vendem mais gelados, há mais afogamentos. Um jornal escreve: «Gelados podem causar afogamentos.»
+? Qual é o erro?
++ Há uma terceira variável, o calor, que faz subir as duas. :: Correlação não é causa. No verão come-se mais gelado e nada-se mais.
+- Os dados devem estar errados, porque a ideia é absurda. :: Os dados podem estar certos. A conclusão é que não sai deles.
+- A causa é ao contrário: os afogamentos fazem vender gelados. :: Também é uma relação de causa, e não há razão para ela.
+- Falta perguntar às pessoas se comeram gelado. :: Mesmo com essa resposta, faltava controlar o calor.
+= Sempre que leres «está associado a», pergunta: o que mais mudou ao mesmo tempo?
+
+@psi-06 c-ps-edu-motiv 2
+# Pagar para ler
+O Duarte, de 9 anos, lia todas as noites por gosto. Os pais começaram a dar-lhe 1 € por livro. Meses depois, deixaram de pagar. O Duarte deixou de ler.
+? O que aconteceu à motivação dele?
++ A recompensa tomou o lugar do gosto de ler. :: É o efeito de sobrejustificação: passou a ler pelo dinheiro. Sem dinheiro, acabou a razão.
+- Perdeu capacidades de leitura por falta de treino. :: Nada mostra que lesse pior. Deixou foi de querer.
+- Um euro era pouco para uma criança dessa idade. :: Antes lia por zero euros.
+- Foi castigado, e o castigo extinguiu a leitura. :: Ninguém o castigou. Retirou-se uma recompensa que não fazia falta.
+= As recompensas ajudam a começar o que não apetece. No que já se gosta, é melhor não mexer.
+
+@psi-07 c-ps-tcc-distor 1
+# «Correu mal, sou um falhado»
+A Leonor teve 9 num teste depois de vários 15. Pensa: «Nunca vou conseguir nada. Sou uma falhada.»
+? Que distorção é esta, e que pergunta ajuda?
++ Generalização: «um teste prova tudo sobre mim?» :: Parte de um caso e conclui para sempre e para tudo. A pergunta obriga a olhar para as provas.
+- Leitura da mente: «o que pensam os outros de mim?» :: Seria adivinhar o que os outros pensam. Ela fala de si própria.
+- Personalização: «de quem é a culpa disto?» :: Seria assumir a culpa de uma coisa que não depende dela.
+- Raciocínio emocional: «estou triste ou zangada?» :: Seria «sinto-me falhada, logo sou». Aqui ela parte da nota.
+= Na terapia cognitivo-comportamental não se troca um pensamento negativo por um positivo. Troca-se por um mais exato.
+
+@psi-08 c-ps-for-testemunho 2
+# A palavra que muda a memória
+Dois grupos veem o mesmo vídeo de um acidente. A um perguntam: «A que velocidade iam os carros quando se tocaram?» Ao outro: «… quando se esmagaram?»
+? O que encontraram Loftus e Palmer?
++ Quem ouviu «esmagaram» disse velocidades mais altas. :: E uma semana depois, mais pessoas desse grupo disseram ter visto vidros partidos. Não havia nenhuns.
+- Os dois grupos disseram a mesma velocidade. :: Se fosse assim, as perguntas à polícia não precisavam de cuidado nenhum.
+- Quem ouviu «tocaram» recusou-se a responder. :: Responderam, com valores mais baixos.
+- Quem ouviu «esmagaram» lembrou-se melhor do vídeo. :: Lembrou-se pior: acrescentou o que não estava lá.
+= A memória não é um filme que se volta a ver. É uma história que se volta a contar.
+
+@psi-09 c-ps-ainsw 2
+# A sala, a mãe e a estranha
+Uma criança de um ano brinca numa sala com a mãe por perto. A mãe sai: a criança chora. A mãe volta: a criança procura colo, acalma e volta a brincar.
+? O que sugere este comportamento?
++ Vinculação segura: usa a mãe como base e consola-se. :: O sinal mais importante não é o choro. É o que faz quando a mãe volta.
+- Vinculação ansiosa: chorou quando a mãe saiu. :: Chorar é esperado. Na ansiosa, procura a mãe e não se consegue acalmar.
+- Vinculação evitante: voltou a brincar depressa. :: Na evitante, quase não procura a mãe quando ela volta.
+- Vinculação desorganizada: mudou várias vezes de atitude. :: Seriam comportamentos contraditórios, como aproximar-se a olhar para o lado.
+= Uma observação não chega para avaliar uma criança. É uma pista, não um diagnóstico.
+
+@psi-10 c-ps-cli-normal 2
+# Triste há dez dias
+O Miguel terminou um namoro há dez dias. Dorme pior, chora às vezes e não lhe apetece sair. Vai às aulas e almoça com os amigos.
+? O que pensaria um psicólogo antes de falar em depressão?
++ Se a duração, a intensidade e o impacto na vida vão além do esperado. :: A tristeza depois de uma perda é normal. O DSM pede pelo menos duas semanas, vários sintomas e prejuízo no dia a dia.
+- Que tem depressão, porque dorme mal e chora. :: Dois sinais em dez dias, com uma razão clara, não fazem um diagnóstico.
+- Que não tem nada, porque ainda vai às aulas. :: Está a sofrer, e isso merece atenção, mesmo sem ser doença.
+- Que só um exame ao cérebro pode responder. :: Não há exame ao cérebro que diagnostique uma depressão.
+= Se for contigo e não passar, fala com alguém de confiança ou com o psicólogo da escola. Não precisas de esperar que piore.
+
+@psi-11 c-ps-obed 2
+# «Eu só cumpri ordens»
+Numa empresa, um chefe manda apagar queixas de clientes. O funcionário sabe que está errado. Apaga-as e diz: «Quem decide é ele.»
+? Que ideia de Milgram ajuda a perceber isto?
++ O estado de agente: sente-se instrumento de quem manda. :: A responsabilidade passa para a autoridade, e fazem-se coisas que sozinho não se faziam.
+- O efeito do espectador: havia muita gente a ver. :: Aqui há uma ordem direta, não uma multidão.
+- A dissonância: mudou de opinião para se sentir melhor. :: Ele continua a achar errado. O que faz é entregar a culpa.
+- A identificação: quer ser parecido com o chefe. :: Nada mostra admiração. Mostra obediência.
+= Quando Milgram pôs dois colegas a recusar, quase toda a gente recusou também. Podes ser tu esse colega.
+
+@psi-12 c-ps-neu-lesoes 3
+# O homem que não fazia memórias novas
+Em 1953, H.M. foi operado à epilepsia e ficou sem grande parte dos hipocampos. Lembrava-se da infância, mas não de quem conhecera há cinco minutos. Treinou um desenho ao espelho vários dias: melhorava sempre, embora jurasse que nunca o tinha feito.
+? O que ensinou este caso?
++ Que há memórias diferentes, guardadas de formas diferentes. :: Perdeu a memória dos acontecimentos, mas manteve a de saber fazer.
+- Que a memória está toda guardada no hipocampo. :: Se estivesse, tinha perdido a infância e não melhorava no desenho.
+- Que a memória não depende do cérebro. :: Depende tanto que uma operação a mudou para sempre.
+- Que repetir muitas vezes cura a amnésia. :: Melhorou a tarefa. Nunca se lembrou de a ter treinado.
+= H.M. chamava-se Henry Molaison. Só se soube o nome depois de morrer, em 2008.
+
+@psi-13 c-ps-cultura 1
+# O silêncio do colega novo
+Chega à turma um aluno de outro país. Não olha os professores nos olhos. Alguns colegas dizem que está a esconder alguma coisa.
+? Que outra explicação deves considerar primeiro?
++ Na cultura dele, baixar os olhos pode ser sinal de respeito. :: Os gestos aprendem-se. O mesmo gesto pode querer dizer coisas opostas em dois sítios.
+- É tímido por natureza, e isso não muda. :: Pode ser, mas é um salto para a personalidade sem olhar para o contexto.
+- Tem um problema de visão que deve ser tratado. :: Não é impossível, mas nada aponta para aí.
+- Está mesmo a mentir, porque os olhos nunca enganam. :: Desviar o olhar não prova uma mentira. É um dos mitos mais repetidos.
+= Quando um gesto te parecer estranho, pergunta de onde vem antes de dizer o que é.
+
+@psi-14 c-ps-met-experimental 2
+# A música que ajuda a estudar
+Queres saber se a música ajuda a decorar palavras. Um grupo estuda com música e outro em silêncio. Os que quiseram foram para o grupo da música.
+? O que tens de mudar?
++ Sortear quem vai para cada grupo. :: Quem escolheu a música já gosta de estudar assim. Os grupos eram diferentes antes de começar.
+- Pôr música nos dois grupos, para ser justo. :: Ficavas sem comparação.
+- Dar mais tempo ao grupo que estuda em silêncio. :: Mudavas duas coisas ao mesmo tempo. Não sabias qual contou.
+- Perguntar no fim quem acha que decorou mais. :: A opinião deles não é a medida. Conta as palavras certas.
+= Podes fazer esta experiência na tua turma, amanhã.

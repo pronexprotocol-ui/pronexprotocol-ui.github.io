@@ -1,0 +1,139 @@
+@hca-01 c-hc-ordens 1
+# O detetive das colunas
+Estás em frente a um templo. As colunas não têm base, são largas e o capitel é uma almofada lisa.
+? Que ordem é, e que efeito dá ao edifício?
++ Dórica: sóbria e robusta. :: Sem base e com capitel liso, é a mais severa das três. É a do Parténon por fora.
+- Jónica: leve e elegante. :: A jónica tem base e duas volutas enroladas no capitel.
+- Coríntia: rica e decorada. :: A coríntia tem folhas de acanto no capitel.
+- Compósita: solene e romana. :: Junta volutas e folhas. Foi criada pelos Romanos.
+= Olha primeiro para o capitel. Depois procura a base.
+
+@hca-02 c-hc-escgrega 2
+# A estátua que respira
+Uma estátua tem o peso numa perna só. Uma anca sobe, o ombro do mesmo lado desce e a outra perna fica solta.
+? Como se chama esta solução, e o que trouxe de novo?
++ Contraposto: o corpo parece vivo e em repouso ao mesmo tempo. :: Os kouroi arcaicos tinham o peso nas duas pernas e pareciam blocos. Policleto resolveu-o no Doríforo.
+- Escorço: o corpo parece avançar para quem o vê. :: O escorço é uma questão de perspetiva, no desenho e na pintura.
+- Frontalidade: o corpo olha em frente, com solenidade. :: É o que o contraposto veio quebrar.
+- Isocefalia: todas as cabeças ficam à mesma altura. :: Isso aplica-se a relevos com várias figuras.
+= Põe-te de pé e descansa numa perna. Acabaste de o fazer.
+
+@hca-03 c-hc-romarq 1
+# Dois mil anos sem uma viga
+O Panteão de Roma tem uma cúpula com mais de 43 metros de diâmetro e um buraco no topo. Está de pé há quase 1900 anos.
+? O que permitiu aos Romanos cobrir um espaço tão grande?
++ O betão romano e a cúpula, que leva o peso para as paredes. :: E fizeram a cúpula mais fina e mais leve à medida que sobe.
+- Colunas gregas muito altas no meio da sala. :: A sala não tem colunas no centro. É isso que espanta.
+- Vigas de madeira compridas escondidas na cobertura. :: Nenhuma viga de madeira cobria 43 metros.
+- Arcobotantes de pedra encostados por fora. :: Os arcobotantes são góticos, mil anos depois.
+= O buraco chama-se óculo. É a única entrada de luz, e a chuva sai por furos no chão.
+
+@hca-04 c-hc-gotarq 1
+# A parede de vidro
+Entras numa igreja. Os muros quase desapareceram: há vitrais enormes e tudo puxa o olhar para cima.
+? Quem segura o edifício, se as paredes são de vidro?
++ Os arcobotantes, que levam o peso para fora. :: Com a abóbada de ogivas e os arcobotantes, a parede deixa de suportar. Pode ser janela.
+- Os vitrais, que têm uma estrutura de chumbo muito forte. :: O chumbo só junta os vidros. Não aguenta a abóbada.
+- As paredes, que por dentro são mais grossas do que parecem. :: Isso é o Românico: paredes grossas e janelas pequenas.
+- Uma estrutura de ferro escondida nas colunas. :: Isso só aparece no século XIX.
+= Vai ao Mosteiro da Batalha e dá a volta por fora. É lá que está a resposta.
+
+@hca-05 c-hc-romanarq 2
+# Sé Velha ou Mosteiro da Batalha?
+Uma amiga manda-te uma fotografia sem legenda: muros grossos, poucas janelas, arcos redondos e ameias no topo. Parece uma fortaleza.
+? Onde está ela?
++ Na Sé Velha de Coimbra, românica. :: Arco de volta perfeita, paredes maciças e pouca luz. As ameias lembram o tempo da Reconquista.
+- No Mosteiro da Batalha, gótico. :: Lá encontrava arcos quebrados, arcobotantes e pináculos.
+- No Mosteiro dos Jerónimos, manuelino. :: Lá encontrava cordas, esferas armilares e motivos do mar.
+- No Palácio de Mafra, barroco. :: Lá encontrava uma fachada enorme, torres e uma cúpula.
+= Três pistas chegam quase sempre: o arco, a parede e a luz.
+
+@hca-06 c-hc-renasc 2
+# Um quadro com um ponto
+N'A Última Ceia, Leonardo faz todas as linhas da sala convergir para a cabeça de Cristo.
+? Para que serve esta escolha?
++ Para a matemática levar o olhar ao centro da história. :: A perspetiva linear dá profundidade e, ao mesmo tempo, diz quem é importante.
+- Para mostrar que a sala existia mesmo em Milão. :: A sala é inventada, mas pensada para prolongar o refeitório onde está pintada.
+- Para as figuras mais importantes ficarem maiores. :: Isso é a hierarquia medieval. Aqui quem destaca Cristo é a geometria.
+- Para o quadro parecer mais cheio de movimento. :: O movimento vem dos gestos dos apóstolos. As linhas dão ordem.
+= Põe uma régua em cima de uma reprodução e segue as linhas do teto.
+
+@hca-07 c-hc-barroco 1
+# Uma luz no escuro
+Numa taberna escura, um raio de luz entra pela direita e bate na cara de um homem sentado à mesa. O resto quase não se vê.
+? Quem pintou assim, e porquê?
++ Caravaggio, para dar drama a uma cena comum. :: Em «A Vocação de São Mateus», a luz faz de personagem. Chama-se tenebrismo.
+- Monet, para captar a luz de um instante. :: Monet pintava ao ar livre, com cores claras e sombras coloridas.
+- Rafael, para dar equilíbrio e serenidade. :: Rafael usa uma luz calma, espalhada por toda a cena.
+- Mondrian, para reduzir a pintura ao essencial. :: Mondrian deixou as figuras de lado: linhas, retângulos e cores primárias.
+= O Barroco quer que sintas antes de pensares. Repara quantos filmes usam a mesma luz.
+
+@hca-08 c-hc-manuel 1
+# A janela de Tomar
+No Convento de Cristo há uma janela coberta de cordas, corais, algas, correntes e a esfera armilar.
+? O que diz esta decoração sobre o seu tempo?
++ Que o rei celebrava as viagens e o poder que trouxeram. :: O Manuelino junta estrutura do gótico final a símbolos do mar e do rei D. Manuel.
+- Que os pescadores de Tomar pagaram a obra. :: Tomar fica longe do mar. As cordas são símbolo, não ofício.
+- Que os artistas copiavam os templos gregos. :: Isso é o Classicismo. Aqui não há ordem nem simetria antigas.
+- Que a Igreja proibia figuras humanas nas janelas. :: Não havia essa proibição, e até há uma figura na base da janela.
+= A decoração é a propaganda daquele tempo, em pedra.
+
+@hca-09 c-hc-impress 1
+# «Isto nem está acabado!»
+Paris, 1874. Um crítico vê «Impressão, Sol Nascente», de Monet, e troça: diz que papel de parede está mais acabado.
+? Porque parecia o quadro por acabar?
++ Porque Monet queria o instante da luz, não o pormenor. :: Pinceladas rápidas e visíveis. O nome «impressionistas» nasceu dessa troça.
+- Porque Monet ficou sem tempo antes da exposição. :: Foi uma escolha. Continuou a pintar assim toda a vida.
+- Porque Monet não tinha aprendido a desenhar. :: Começou por ganhar dinheiro a fazer caricaturas.
+- Porque o quadro se estragou durante a viagem. :: Está como ele o deixou. Vê-se hoje no Museu Marmottan, em Paris.
+= Afasta-te três passos de um quadro impressionista. As manchas juntam-se nos teus olhos.
+
+@hca-10 c-hc-vang1 2
+# Cinco mulheres e muitos ângulos
+Em 1907, Picasso pinta «As Meninas de Avinhão». Uma figura tem a cara de frente e o nariz de lado. Outra está de costas e olha para nós.
+? O que anuncia esta pintura?
++ O Cubismo: vários pontos de vista na mesma imagem. :: Desde o Renascimento, pintava-se a partir de um só olhar. Picasso parte essa regra.
+- O Surrealismo: as imagens vindas dos sonhos. :: Só aparece nos anos 20, com Breton, Dalí e Magritte.
+- O Impressionismo: a luz de cada momento. :: É anterior, e a luz aqui não interessa.
+- O Futurismo: a velocidade das máquinas. :: Começa em 1909, em Itália, com automóveis e multidões.
+= Desenha uma caneca vista de lado e de cima no mesmo desenho. É mais difícil do que parece.
+
+@hca-11 c-hc-neoclass 2
+# Dois quadros, o mesmo século
+Num quadro, uma rapariga anda de baloiço num jardim, com folhos cor-de-rosa. No outro, três irmãos juram, de braço esticado, morrer por Roma.
+? O que mudou entre um e outro?
++ Do prazer da corte passou-se ao dever e à Antiguidade. :: Fragonard (cerca de 1767) é Rococó. David (1784) é Neoclássico, poucos anos antes da Revolução Francesa.
+- Da pintura religiosa passou-se à pintura popular. :: Nenhum dos dois é religioso nem mostra o povo.
+- Da pintura ao ar livre passou-se ao estúdio. :: Os dois foram feitos em estúdio.
+- Do realismo passou-se à abstração. :: Nos dois se reconhece tudo. A abstração só chega no século XX.
+= O estilo muda quando muda quem manda e o que se admira.
+
+@hca-12 c-hc-pop 1
+# Trinta e duas latas
+Em 1962, Andy Warhol expõe 32 quadros quase iguais: latas de sopa que havia em qualquer supermercado.
+? O que queria pôr em causa?
++ A fronteira entre arte e produto de consumo. :: Se a lata está em todo o lado e se repete, porque não pode ser o tema de um quadro?
+- A qualidade da comida enlatada nos EUA. :: Warhol dizia que almoçava sopa quase todos os dias. Não era uma queixa.
+- A técnica difícil da pintura a óleo. :: Ele até queria apagar a marca da mão, com processos quase de fábrica.
+- A falta de museus nas cidades americanas. :: Não é esse o tema. O que interessa é o que entra no museu.
+= Escolhe um objeto que tens agora à tua frente. O que muda se o repetires 32 vezes?
+
+@hca-13 c-hc-barpt 2
+# Ouro por todo o lado
+Entras numa igreja portuguesa do século XVIII. Por fora é simples. Por dentro, o altar é de madeira esculpida e coberta de ouro, e as paredes têm azulejos azuis e brancos.
+? Porque combinam tão bem estes dois materiais?
++ O ouro brilha com a luz das velas e o azulejo conta histórias. :: A talha dourada deslumbra; o azulejo ensina, com cenas, a quem não sabia ler. É a marca do Barroco português.
+- Os dois eram os materiais mais baratos que havia. :: O ouro vinha do Brasil e era caro. O azulejo, sim, cobria muito por menos.
+- Os dois vinham já prontos de Roma. :: A talha e o azulejo faziam-se em oficinas portuguesas.
+- Os dois serviam para esconder paredes em ruína. :: Tapavam a parede, mas para a transformar em espetáculo.
+= Igreja de São Francisco, no Porto. Se puderes, entra.
+
+@hca-14 c-hc-contemp 2
+# O monte de rebuçados
+Num museu há um monte de rebuçados num canto. Podes tirar um e comer. O artista pediu que o monte pesasse o mesmo que o companheiro dele quando tinha saúde. Ele morreu de sida.
+? Porque faz parte da obra tirares um rebuçado?
++ Porque o monte diminui, como o corpo de quem adoeceu. :: É uma obra de Félix González-Torres, de 1991. Ao participar, tornas-te parte da história.
+- Porque o museu quer que os visitantes se divirtam. :: Pode ser agradável, até se saber o que significa.
+- Porque os rebuçados se estragam se ninguém os comer. :: O museu volta a encher o monte. A obra recomeça.
+- Porque o artista quis criticar o excesso de açúcar. :: Nada na obra aponta para aí. O peso é que é a chave.
+= Na arte contemporânea, a pergunta útil não é «é bonito?». É «o que me fazem fazer, e porquê?».
