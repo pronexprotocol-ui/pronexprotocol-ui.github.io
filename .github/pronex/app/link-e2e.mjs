@@ -70,7 +70,7 @@ async function abrir(browser, tam, nome) {
 }
 const ve = (page, sel, t = 8000) => page.locator(sel).first().waitFor({ state: 'visible', timeout: t }).then(() => true).catch(() => false);
 // O menu da PRONEX (js/marca.js): cada ecrã abre-se pelo separador e, dentro dele, pela linha de ecrãs (telemóvel) ou pela barra lateral (computador).
-const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Conversas'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
+const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Mural'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Conversas'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
 const nav = async (page, nome, pc) => {
   const [t, e] = ECRAS[nome];
   if (nome === 'Estudo') return page.evaluate(() => ir('estudo'));   // «Estudar» abre no Study; as Dúvidas são o único ecrã dele que vive aqui
@@ -207,7 +207,7 @@ async function principal() {
     await nav(rui.page, 'Perfil', true);
     ok(await ve(rui.page, `.peca:has-text("${T}")`, 15000), 'o trabalho entra no portefólio do Rui');
     ok(await ve(rui.page, '.selos:has-text("Primeiro trabalho")'), 'Rui ganha o selo do primeiro trabalho');
-    await nav(rui.page, 'Início', true); await rui.page.click('.passo:has-text("Falta avaliares quem pediu")');
+    await nav(rui.page, 'Início', true); await rui.page.click('.ped-passo:has-text("Falta avaliares quem pediu")');
     await rui.page.click('[data-a="avaliar-dono"]'); await rui.page.click('.folha [data-n="5"]'); await rui.page.click('.folha form .btn.pri');
     ok(await ve(rui.page, '.card:has-text("Avaliação de quem pediu")'), 'Rui avalia quem pediu'); await foto(rui.page, '03-perfil');
 

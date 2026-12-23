@@ -12,7 +12,7 @@ Por isso a ordem conta, e um ficheiro pode usar o que os anteriores definiram.
 | `css/` | Estilos (ver abaixo) |
 | `js/` | Código da app (ver abaixo) |
 | `disc/` | Conteúdo das disciplinas: `<id>.json` (mapa de conceitos e exercícios), `ferr_<id>.json` (fichas e glossário), `aulas_<id>.json` (a explicação de cada tópico) e `aulas_indice.json` (o que a pesquisa lê). Os das aulas são gerados: não se editam à mão. Para acrescentar uma disciplina: os ficheiros, uma entrada em `DISC` (`js/disciplinas.js`), na lista `DISC` do `sw.js` e em `AREA`/`DNOME` do `js/nex.js` |
-| `_aulas/` | 7.0: os textos das aulas, um ficheiro por disciplina, e `gerar.mjs`, que os passa para `disc/`. Como se escreve uma aula: `_aulas/LEIA-ME.md`. A app não carrega estes ficheiros |
+| `_aulas/` | 7.0: os textos das aulas, um ficheiro por disciplina, `gerar.mjs`, que os passa para `disc/`, `casos/` e `casos.mjs` (8.0: os casos, que vão para `disc/desafios_<id>.json`) e `videos.json` (as aulas gravadas). Como se escreve uma aula: `_aulas/LEIA-ME.md`. A app não carrega estes ficheiros |
 | `sw.js` | *Service worker*: guarda a app para funcionar sem internet; a lista `FILES` tem de incluir todos os ficheiros de `css/` e `js/` |
 | `config.js` | Ligação ao Firebase (chaves públicas da app web) |
 | `ia-worker.js`, `py-worker.js` | Trabalhadores do modelo opcional do Nex (WebLLM) e do Python (Pyodide) |
@@ -26,8 +26,9 @@ Por isso a ordem conta, e um ficheiro pode usar o que os anteriores definiram.
 | `base.css` | Tipos de letra e a primeira camada de estilos |
 | `nova.css` | Sistema visual atual (1.31+): cores, botões, superfícies, Início, disciplina, exercício, ranking, Nex, painel |
 | `disciplinas.css` | Trilho, sessão de exercícios e correção das disciplinas (até à 7.0 estes estilos eram postos na página por `js/disciplinas.js`) |
-| `aulas.css` | 7.0: Aprender, a página da aula, o cartão do tópico, as pistas e o arranque do Nex |
-| `app.css` | Estilos históricos de todos os ecrãs. Está ligado no início do `<body>` de propósito: tem de vir depois dos estilos que `js/cristal.js` injeta no `<head>` |
+| `aulas.css` | Aprender, a página da aula, o cartão do tópico, as pistas e o ecrã Perguntar |
+| `app.css` | Estilos históricos de todos os ecrãs. Está ligado no início do `<body>` de propósito: vem depois dos outros |
+| `../comum/pronex.css` | 8.0: o sistema visual. É o último a carregar e manda nos outros |
 
 Regra prática: cada área nova tem a sua folha de estilos. Na 7.0 saíram 105 classes que nenhum ecrã usava.
 Os ícones vêm todos de `../comum/icones.js` (`pxIco`, ou `IC.<nome>` em `03-nucleo.js`): não se escrevem desenhos em SVG no código.
@@ -50,9 +51,10 @@ Os ícones vêm todos de `../comum/icones.js` (`pxIco`, ou `IC.<nome>` em `03-nu
 | `disciplinas.js` | Todas as disciplinas além da Matemática: trilho de conceitos, sessão de exercícios, correção, explicações, fichas e glossário (`XD`) |
 | `aulas.js` | 7.0: Aprender (`AULAS`): o índice dos tópicos de uma matéria, a página da aula, o cartão do tópico (Aprender, Praticar, Rever), o que já foi lido (`x70-aulas`) e a pesquisa em todas as matérias |
 | `ajuda.js` | 7.0: a ajuda durante um exercício (`AJUDA`): três pistas, uma de cada vez, e «Matéria», que abre a aula na parte que serve para a pergunta |
-| `foco.js` | 6.0: a matéria em foco (`FOCO`): Hoje, Praticar, Matérias, escolha da matéria, vídeo de boas-vindas e o Nex que acompanha o exercício. É o último script |
+| `desafios.js` | 8.0: os casos (`DESAFIOS`): a pergunta do dia, a sessão de cinco e a partilha |
+| `sugestoes.js` | 8.0: objetivos, sugestão do dia e lembretes (`SUG`); os textos estão em `../comum/sugestoes.js` |
+| `foco.js` | A matéria em foco (`FOCO`): Início, Praticar, Matérias, a primeira vez e a escolha da matéria. É o último script |
 | `nex.js` | O Nex: índice da matéria, pesquisa, respostas, exercícios na conversa, ecrã do Nex (`TNEX`) |
-| `cristal.js` | Elementos de cristal do visual: facetas, medalhas, fundos (`CR`) |
 | `nova.js` | Início reorganizado (próximo passo, aviso da memória, mini-trilho, números do dia), ações `data-foco`/`data-ir`/`data-recarregar` e conquistas guardadas para o fim da sessão |
 | `painel.js` | Painel de controlo por separadores, contas duplicadas e nome em uso (`PN`) |
 

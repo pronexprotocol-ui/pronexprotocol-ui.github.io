@@ -1,0 +1,139 @@
+@m3d-01 c-transf 1
+# O bisel torto
+Esticaste um cubo em X até ficar uma prateleira. Aplicas um Bevel e as arestas ficam mais largas de um lado do que do outro.
+? O que te esqueceste de fazer antes?
++ Aplicar a escala: Ctrl A › Scale. :: O objeto ainda tem escala 5, 1, 1. O Bevel trabalha com ela e sai deformado.
+- Recalcular as normais: Shift N. :: Corrige faces viradas ao contrário. Não muda a largura do bisel.
+- Aplicar a localização: Ctrl A › Location. :: Só muda o sítio da origem.
+- Acrescentar cortes: Ctrl R no meio da peça. :: Dá mais geometria, e o bisel continua torto.
+= Tecla N, vê Scale. Se não estiver tudo a 1, aplica antes de Bevel, UV ou exportação.
+
+@m3d-02 c-normais 1
+# As faces invisíveis no jogo
+No Blender, a casa parece perfeita. No motor de jogo, faltam duas paredes: vê-se através delas.
+? Qual é a causa mais provável?
++ As normais dessas faces apontam para dentro. :: Os motores só desenham a frente de cada face. No Blender, vês os dois lados.
+- As paredes têm triângulos a mais para o motor. :: Ficava lento, mas as paredes apareciam.
+- A textura das paredes não foi exportada. :: Apareciam cinzentas ou cor-de-rosa, mas apareciam.
+- As paredes estão num objeto diferente. :: Vários objetos exportam-se sem problema.
+= Overlays › Face Orientation: azul está certo, vermelho está ao contrário. Shift N resolve.
+
+@m3d-03 c-topologia 2
+# O cotovelo que amarrota
+Dobras o braço da personagem e o cotovelo esmaga-se, como uma palhinha.
+? O que deve mudar na malha?
++ Ter três anéis de arestas à volta do cotovelo. :: Um no centro e um de cada lado dão material para dobrar sem perder volume.
+- Ter muito mais faces em todo o braço. :: Pesa mais e é mais difícil de pintar. O importante é onde estão.
+- Trocar os quads por triângulos no cotovelo. :: Os triângulos dobram pior, porque interrompem o fluxo dos anéis.
+- Tirar os anéis todos dessa zona. :: É o que cria o efeito de palhinha.
+= Olha para a manga da tua camisola quando dobras o braço. As pregas mostram onde pôr os anéis.
+
+@m3d-04 c-uv 1
+# O logótipo esticado
+Puseste um logótipo redondo numa caixa. Numa das faces, aparece oval.
+? Como confirmas e corriges?
++ Pões uma grelha de quadrados e corriges a ilha dessa face. :: Se os quadrados aparecem como retângulos, as coordenadas UV estão esticadas.
+- Fazes o logótipo oval ao contrário, para compensar. :: Resolve uma face e estraga todas as outras.
+- Aumentas a resolução da imagem do logótipo. :: Ficava um oval mais nítido.
+- Juntas mais faces à malha da caixa. :: A deformação está no mapa, não na malha.
+= A grelha de teste (UV Grid) é a primeira textura de qualquer peça.
+
+@m3d-05 c-tres-pontos 1
+# A escultura sem forma
+Pões uma luz mesmo ao lado da câmara. A escultura fica clara, mas parece lisa, sem volume.
+? O que mudas primeiro?
++ Levas a luz para o lado, a uns 45 graus. :: O volume vê-se pelas sombras. Luz de frente apaga-as.
+- Aumentas a potência da mesma luz. :: Ficava mais clara e ainda mais lisa.
+- Pões três luzes iguais, todas de frente. :: Apagavas as poucas sombras que restam.
+- Tiras o fundo, para destacar a peça. :: Ajuda a silhueta, não o volume.
+= É o que faz um fotógrafo de retrato: a luz principal nunca está colada à máquina.
+
+@m3d-06 c-principled 1
+# O ouro que parece plástico
+Escolheste amarelo e baixaste a Roughness. Parece plástico amarelo brilhante.
+? O que falta para ser ouro?
++ Metallic a 1 e alguma coisa à volta para refletir. :: Num metal, a cor está nos reflexos. Sem ambiente, reflete o vazio.
+- Uma cor amarela mais escura e mais saturada. :: Ficava plástico de outra cor.
+- Roughness a 0, para ficar um espelho perfeito. :: Muito polido e com Metallic a 0, continuava plástico.
+- Uma textura com a fotografia de uma barra de ouro. :: Os reflexos da fotografia não mudavam com a tua luz.
+= Metallic é quase sempre 0 ou 1. No meio, só na passagem entre tinta e metal.
+
+@m3d-07 c-motores 2
+# O prazo é amanhã
+Tens uma animação de 20 segundos a 25 fps. No Cycles, cada fotograma demora 2 minutos. São 18h e entregas às 9h.
+? Dá tempo?
++ Não: são 500 fotogramas, quase 17 horas. :: 20 × 25 = 500. 500 × 2 = 1000 minutos, que são 16 h 40. Tens 15 horas.
+- Sim: são 20 segundos, cerca de 40 minutos. :: Contaste segundos em vez de fotogramas.
+- Sim: são 500 minutos, pouco mais de 8 horas. :: Os 500 são fotogramas. Falta multiplicar por 2.
+- Não: são 1000 fotogramas, mais de 33 horas. :: A 25 fps são 500. Os 1000 são minutos.
+= Saídas possíveis: menos amostras com denoise, EEVEE, ou metade da resolução. Decide antes de carregar no botão.
+
+@m3d-08 c-saida 2
+# A luz foi abaixo
+A meio de um render de 300 fotogramas, o computador desliga-se. Estavas a gravar diretamente em MP4.
+? O que devias ter feito?
++ Gravar uma sequência de PNG e montar o vídeo no fim. :: Os fotogramas prontos ficavam no disco. Continuavas de onde parou.
+- Gravar em MP4 com mais qualidade. :: O ficheiro de vídeo a meio fica quase sempre inutilizado.
+- Gravar o .blend antes de começar o render. :: Faz sempre isso, mas não recuperavas os fotogramas.
+- Fazer o render em EEVEE, que é mais rápido. :: Reduzia o risco, mas não o eliminava.
+= PNG para trabalhar, MP4 para entregar.
+
+@m3d-09 c-12-principios 1
+# A bola de ferro e o balão
+Animaste duas bolas a cair: uma de ferro, outra de praia. Têm o mesmo tempo e o mesmo ressalto. Ninguém as distingue.
+? O que as distingue, sem mudar a cor?
++ O tempo da queda e a altura do ressalto. :: O ferro quase não salta. A bola de praia desce devagar e volta a subir. O peso vê-se no tempo.
+- O tamanho: a de ferro deve ser maior. :: Há balões maiores do que bolas de ferro.
+- O motion blur, mais forte na de ferro. :: Diz que vai depressa, não que é pesada.
+- A câmara, mais próxima da de ferro. :: Mudava a importância, não o peso.
+= Antes de animar, atira os objetos de verdade e filma com o telemóvel.
+
+@m3d-10 c-imp-unidades 2
+# A peça que saiu minúscula
+Modelaste um porta-chaves com 50 mm. No programa de impressão aparece com 0,05 mm.
+? O que aconteceu?
++ O STL não guarda unidades: 0,05 m foi lido como 0,05 mm. :: O Blender trabalha em metros. O programa de impressão assume milímetros.
+- A malha tinha buracos e encolheu ao ser reparada. :: Reparar uma malha não muda o tamanho.
+- O porta-chaves estava longe da origem do mundo. :: Aparecia fora da mesa, mas com o tamanho certo.
+- A escala não foi aplicada antes de exportar. :: O STL já leva os vértices com a escala. O erro é de 1000 vezes, e isso são unidades.
+= Exporta com Scale 1000, ou trabalha com a cena em milímetros. E mede antes de imprimir.
+
+@m3d-11 c-lod 2
+# A cidade a 12 fps
+O teu jogo mostra 200 candeeiros. Cada um tem 40 000 triângulos, e os do fundo ocupam 10 píxeis no ecrã.
+? Qual é a melhor solução?
++ Criar versões mais simples para quando estão longe (LOD). :: A 10 píxeis ninguém vê a diferença, e poupas milhões de triângulos.
+- Baixar a resolução das texturas do jogo inteiro. :: Poupa memória e estraga o que está perto.
+- Apagar metade dos candeeiros da cidade. :: Muda o jogo para esconder um problema técnico.
+- Juntar todos os candeeiros num só objeto. :: Ficavam sempre todos no ecrã, com os triângulos todos.
+= Pergunta para cada objeto: quantos píxeis vai ocupar?
+
+@m3d-12 c-licencas 1
+# O modelo «grátis»
+Encontraste um carro 3D com licença CC BY-NC. Queres usá-lo num anúncio pago para uma oficina.
+? Podes?
++ Não: NC proíbe usos comerciais. :: Um anúncio pago é comercial. Só com autorização de quem fez o modelo.
+- Sim, se escreveres o nome do autor. :: Isso é o BY. Falta respeitar o NC.
+- Sim, porque o descarregaste sem pagar. :: Grátis para descarregar não quer dizer livre para vender.
+- Sim, se mudares a cor do carro. :: Mudar a cor não muda a licença.
+= CC0 dá para tudo. CC BY pede o nome. Com NC, nada de trabalhos pagos.
+
+@m3d-13 c-gn-instancias 3
+# Dez mil árvores
+Precisas de uma floresta com 10 000 árvores iguais. Com cópias normais, o ficheiro passa dos 6 GB.
+? O que usas em Geometry Nodes?
++ Instance on Points, sem Realize Instances. :: O Blender guarda uma árvore e 10 000 posições. A memória quase não sobe.
+- Instance on Points com Realize Instances no fim. :: Transforma cada árvore em malha própria. Voltas aos 6 GB.
+- Join Geometry com 10 000 árvores. :: Junta malhas verdadeiras. É o que tinhas antes.
+- Subdivision Surface no terreno. :: Dá mais faces ao chão, e nenhuma árvore.
+= Varia a rotação e a escala de cada instância. Ninguém repara que é a mesma árvore.
+
+@m3d-14 c-portefolio 1
+# Oito segundos
+Quem vê portefólios decide em poucos segundos. Tens 25 trabalhos: 5 muito bons, 10 razoáveis e 10 dos primeiros tempos.
+? O que mostras?
++ Só os 5 melhores, com um bom render e a malha à vista. :: Julgam-te pelo pior trabalho que mostras. A malha prova que foste tu e que sabes o que fazes.
+- Os 25, para provares que trabalhas muito. :: Os 5 bons perdem-se no meio dos outros.
+- Os 15 melhores, sem dizer quais são os razoáveis. :: Quem vê percebe a diferença na mesma.
+- Os 10 primeiros, para mostrares a evolução. :: Interessa a quem te conhece. Quem contrata quer saber o que fazes agora.
+= Escolhe hoje o teu trabalho mais fraco do portefólio e tira-o.

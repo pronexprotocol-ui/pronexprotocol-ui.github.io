@@ -4,8 +4,7 @@
    Faz cinco coisas (o menu, o resumo do dia e a abertura rápida estão explicados mais abaixo):
      1. guarda no navegador a última secção aberta ("pronex-secao": "study" ou "freelancer"). A entrada da app (/app/)
         usa isto para abrir logo a secção em que estavas;
-     2. pxSplash(fim): mostra o ecrã de arranque da marca (escudo e PRONEX) uma vez por sessão.
-        A chave "pronex-splash" é comum às duas secções: ao mudar de Study para Freelancer não volta a aparecer.
+     2. o menu único da app (pxMenu).
    A secção vem do atributo data-secao do <html> (study / freelancer). O escudo vem da imagem do topo (.brand img). */
 (function () {
   'use strict';
@@ -15,6 +14,8 @@
      que a secção tinha guardada; quando se muda o tema numa secção, ela chama window.pxTema(valor). */
   try {
     var comum = localStorage.getItem('pronex-tema-comum');
+    // 8.0: quem nunca escolheu um tema segue o do aparelho
+    if (!comum && !localStorage.getItem('x13-theme')) { comum = 'auto'; localStorage.setItem('pronex-tema-comum', comum); }
     if (comum === 'claro' || comum === 'escuro' || comum === 'auto') {
       var claro = comum === 'claro' || (comum === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
       var raiz = document.documentElement;
@@ -26,21 +27,9 @@
   window.pxTemaComum = function () { try { var t = localStorage.getItem('pronex-tema-comum'); return t === 'claro' || t === 'escuro' || t === 'auto' ? t : null; } catch (e) { return null; } };
   try { localStorage.setItem('pronex-secao', secao); } catch (e) { /* sem armazenamento: a entrada mostra a escolha */ }
 
-  /* A app instalada abre sempre a PRONEX (o site). Quem instalou antes o Study ou o Freelancer como app à parte tem um
-     ícone que abre direto aqui: na primeira página dessa janela (sem página anterior, sem atalho na morada), passa para o início.
-     Os atalhos (?a=…, #pedidos…) e quem vem do site entram na secção normalmente. */
-  try {
-    var instalada = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-    if (instalada && !document.referrer && !location.search && !location.hash && !sessionStorage.getItem('pronex-dentro')) {
-      sessionStorage.setItem('pronex-dentro', '1');
-      location.replace('../');
-      return;
-    }
-    sessionStorage.setItem('pronex-dentro', '1');
-  } catch (e) { /* sem armazenamento: fica na secção */ }
-
   /* 3. O menu da PRONEX (1.55 / 0.26). É UM só, igual no site, no Study e no Freelancer: Início, Estudar, Trabalhos,
-     Comunidade e Perfil. Cada separador tem os seus ecrãs («subs»), venham eles do Study ou do Freelancer.
+     Comunidade e Perfil. Desde a 8.0 o Início é o da pessoa (o que tem para fazer hoje); o site da PRONEX abre-se pelo nome, no topo.
+     Cada separador tem os seus ecrãs («subs»), venham eles do Study ou do Freelancer. Um separador com um só ecrã não mostra a linha.
      Onde aparece: telemóvel e tablet = barra de baixo (#tabbar) e uma linha com os ecrãs do separador aberto (.pxn, criada aqui);
      computador = barra lateral (#snav), com os ecrãs do separador aberto por baixo dele.
      Cada secção chama pxMenu.pintar({ v, pontos, avisos }) sempre que muda de ecrã, e define pxMenu.abrir(v) (abre um ecrã seu
@@ -48,19 +37,19 @@
      Para juntar um ecrã ao menu: acrescenta-o em MENU. Os endereços que já existiam (#pedidos, #conversas…) não mudam. */
   // cada ecrã: [nome, secção, ecrã dessa secção, endereço]
   var MENU = [
-    { id: 'inicio', nome: 'Início', subs: [] },
-    { id: 'estudar', nome: 'Estudar', subs: [['Hoje', 'study', 'home', ''], ['Aprender', 'study', 'aprender', '#aprender'], ['Praticar', 'study', 'pratica', '#praticar'], ['Matérias', 'study', 'study', '#disciplinas'], ['Nex', 'study', 'nex', '#nex'], ['Dúvidas', 'freelancer', 'estudo', '#estudo']] },
+    { id: 'inicio', nome: 'Início', subs: [['Início', 'study', 'home', '']] },
+    { id: 'estudar', nome: 'Estudar', subs: [['Aprender', 'study', 'aprender', '#aprender'], ['Praticar', 'study', 'pratica', '#praticar'], ['Matérias', 'study', 'study', '#disciplinas'], ['Perguntar', 'study', 'nex', '#nex']] },
     { id: 'trabalhos', nome: 'Trabalhos', subs: [['Resumo', 'freelancer', 'trabalhos', '#trabalhos'], ['Pedidos', 'freelancer', 'pedidos', '#pedidos']] },
-    { id: 'comunidade', nome: 'Comunidade', subs: [['Publicações', 'freelancer', 'inicio', '#inicio'], ['Turma', 'study', 'social', '#turma'], ['Pessoas', 'freelancer', 'freelancers', '#freelancers'], ['Conversas', 'freelancer', 'conversas', '#conversas']] },
+    { id: 'comunidade', nome: 'Comunidade', subs: [['Mural', 'freelancer', 'inicio', '#inicio'], ['Dúvidas', 'freelancer', 'estudo', '#estudo'], ['Pessoas', 'freelancer', 'freelancers', '#freelancers'], ['Conversas', 'freelancer', 'conversas', '#conversas'], ['Turma', 'study', 'social', '#turma']] },
     { id: 'perfil', nome: 'Perfil', subs: [['Progresso', 'study', 'profile', '#perfil'], ['Ranking', 'study', 'rank', '#ranking'], ['Portefólio', 'freelancer', 'perfil', '#perfil']] }
   ];
   var PASTA = { study: '../pronex_study/', freelancer: '../pronex_link/' };
   // os ícones são os da biblioteca comum (comum/icones.js); o separador aberto usa a versão cheia
   var svg = function (id, cheio) { return pxIco(id, 0, cheio); };
   var morada = function (s) { return PASTA[s[1]] + s[3]; };
-  // O ecrã que um separador abre: «Estudar» abre sempre em Hoje; os outros abrem no primeiro ecrã que já está carregado
+  // O ecrã que um separador abre: o primeiro que já está carregado
   // (o da secção em que a pessoa está), para não recarregar a página sem necessidade.
-  var entrada = function (t) { return t.id === 'estudar' ? t.subs[0] : t.subs.filter(function (s) { return s[1] === secao; })[0] || t.subs[0]; };
+  var entrada = function (t) { return t.subs.filter(function (s) { return s[1] === secao; })[0] || t.subs[0]; };
   var ponto = function (n) { return n ? '<span class="pxb">' + (n > 99 ? '99+' : n) + '<span class="pxsr"> por ver</span></span>' : ''; };
   var liga = function (s, dentro, atual) { return '<a href="' + morada(s) + '"' + (s[1] === secao ? ' data-px="' + s[2] + '"' : '') + (atual ? ' aria-current="' + atual + '"' : '') + '>' + dentro + '</a>'; };
   var ultimo = {};
@@ -75,18 +64,18 @@
       var fora = pxResumoLer()[secao === 'study' ? 'freelancer' : 'study'] || {}, n = function (s) { return (s[1] === secao ? pontos : fora.pontos || {})[s[2]] || 0; };
       var cabeca = function (t) {
         var soma = t.subs.reduce(function (a, s) { return a + n(s); }, 0), dentro = svg(t.id, t === tab) + '<span>' + t.nome + '</span>' + ponto(soma);
-        return t.subs.length ? liga(entrada(t), dentro, t === tab ? 'true' : '') : '<a href="../">' + dentro + '</a>';
+        return liga(entrada(t), dentro, t === tab ? (t.subs.length > 1 ? 'true' : 'page') : '');
       };
       var filhos = function (t) { return t.subs.map(function (s) { return liga(s, '<span>' + s[0] + '</span>' + ponto(n(s)), s === sub ? 'page' : ''); }).join(''); };
       por('tabbar', MENU.map(cabeca).join(''));
       // na barra lateral, procurar e os avisos ficam por baixo do menu (no telemóvel estão no topo)
       var extra = function (id, nome, dentro) { return '<button type="button" data-pxa="' + id + '">' + svg(id) + '<span>' + nome + '</span>' + dentro + '</button>'; };
-      por('snav', MENU.map(function (t) { return cabeca(t) + (t === tab ? '<div class="pxf" role="group" aria-label="' + t.nome + '">' + filhos(t) + '</div>' : ''); }).join('') + '<hr>' + extra('procurar', 'Procurar', '<kbd>/</kbd>') + extra('avisos', 'Avisos', ponto(o.avisos || 0)));
+      por('snav', MENU.map(function (t) { return cabeca(t) + (t === tab && t.subs.length > 1 ? '<div class="pxf" role="group" aria-label="' + t.nome + '">' + filhos(t) + '</div>' : ''); }).join('') + '<hr>' + extra('procurar', 'Procurar', '<kbd>/</kbd>') + extra('avisos', 'Avisos', ponto(o.avisos || 0)));
       var linha = document.getElementById('pxn'), topo = document.querySelector('.main > .topbar');
       if (!linha && topo) { linha = document.createElement('nav'); linha.id = 'pxn'; linha.className = 'pxn'; topo.after(linha); }
       if (linha) {
-        linha.setAttribute('aria-label', tab ? 'Ecrãs de ' + tab.nome : 'Ecrãs'); linha.hidden = !tab;
-        por('pxn', tab ? filhos(tab) : '');
+        linha.setAttribute('aria-label', tab ? 'Ecrãs de ' + tab.nome : 'Ecrãs'); linha.hidden = !tab || tab.subs.length < 2;
+        por('pxn', linha.hidden ? '' : filhos(tab));
         // o ecrã aberto fica à vista, também quando a linha não cabe toda (ecrãs estreitos ou texto maior)
         var at = linha.querySelector('[aria-current]'); if (at && linha.scrollWidth > linha.clientWidth) linha.scrollLeft = Math.max(0, at.offsetLeft - linha.offsetLeft - 24);
       }
@@ -121,10 +110,6 @@
     setTimeout(function () { navigator.serviceWorker.register(PASTA[secao === 'study' ? 'freelancer' : 'study'] + 'sw.js').catch(function () { /* fica para a próxima */ }); }, 8000);
   });
 
-  /* 6. A abertura (comum/abertura.js): uma vez por sessão, seja qual for a parte da app por onde se entra. */
-  window.pxSplash = function (fim) {
-    var visto = false; try { visto = sessionStorage.getItem('pronex-splash') === '1'; sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* mostra na mesma */ }
-    if (visto || !window.pxAbertura) { if (typeof fim === 'function') fim(); return; }
-    window.pxAbertura(fim);
-  };
+  /* 6. Até à 7.0 havia aqui uma abertura animada. A app passou a abrir logo no ecrã certo; a função fica porque outros ficheiros a chamam. */
+  window.pxSplash = function (fim) { if (typeof fim === 'function') fim(); };
 })();

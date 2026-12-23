@@ -62,6 +62,30 @@ assert.equal((await db.collection('notifs').get()).size, 2);
 assert.equal((await db.doc('config/pushEstado').get()).data().ate.toMillis(), estado.ate.toMillis());
 console.log('Restauro: a cópia repõe os dados, incluindo subcoleções e datas.');
 
+// ---------- lembretes: só a quem pediu, à hora pedida, e nunca a quem já estudou hoje ----------
+{
+  const T = (n) => String(n).repeat(40), qua17 = Date.parse('2026-12-23T17:06:00Z'); // quarta-feira, hora de inverno
+  await db.doc('data/users/lemA/push').set({ toks: { d1: T('a'), d2: T('b'), lembrete: 'd17.exames.portugues' } });
+  await db.doc('data/users/lemB/push').set({ toks: { d1: T('c'), lembrete: 's17.trabalhos.modelacao3d' } });
+  await db.doc('data/users/lemC/push').set({ toks: { d1: T('d'), lembrete: 'd17.notas.mat' } });
+  await db.doc('data/users/lemC/dia_2026-12-23').set({ date: '2026-12-23', items: [{ t: 1 }] });
+  await db.doc('data/users/lemD/push').set({ toks: { d1: T('e'), lembrete: 'd20.gosto.hca' } });
+  await db.doc('data/users/lemE/push').set({ toks: { d1: T('f'), lembrete: 'x99.nada.nada' } });
+  const runLe = (agora) => execFileSync('node', ['lembretes.mjs'], { env: { ...process.env, PUSH_SECO: '1', MOSTRAR: '1', AGORA: String(agora) } }).toString();
+  let l = runLe(qua17);
+  assert.match(l, /Lembretes das 17 h: 3 pedidos · já tinham estudado: 1 · enviados: 3 /, l);
+  assert.match(l, /Português/, l); assert.ok(!l.includes('{m}'), l);
+  assert.match(runLe(qua17 + 35 * 6e4), /já foram enviados/);
+  assert.match(runLe(Date.parse('2026-12-23T15:30:00Z')), /Fora das horas/);
+  assert.match(runLe(Date.parse('2026-12-24T17:06:00Z')), /Lembretes das 17 h: 2 pedidos/, 'à quinta não se envia a quem pediu três dias por semana');
+  assert.match(runLe(Date.parse('2026-07-01T16:06:00Z')), /Lembretes das 17 h/, 'no verão, 16 h UTC são 17 h em Lisboa');
+  // o pedido de lembrete não é um telemóvel: os avisos normais não o contam
+  await db.collection('notifs').add({ titulo: 'Teste', texto: 'Só para a A', alvo: 'lemA', tipo: 'aviso', criadoEm: Timestamp.now(), por: 'admin' });
+  assert.match(run('avisos.mjs'), /enviados: 2 /);
+  for (const u of ['lemA', 'lemB', 'lemC', 'lemD', 'lemE']) { await db.doc('data/users/' + u + '/push').delete(); await db.doc('data/users/' + u + '/dia_2026-12-23').delete(); }
+  console.log('Lembretes: hora, dias, quem já estudou e repetição, tudo certo.');
+}
+
 // ---------- ligas ----------
 const runL = (agora) => execFileSync('node', ['ligas.mjs'], { env: { ...process.env, AGORA: String(agora) } }).toString();
 const sem1 = '2026-11-02', sem2 = '2026-11-09';

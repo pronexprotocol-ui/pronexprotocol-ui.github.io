@@ -1,0 +1,175 @@
+@py-01 c-es 1
+# A soma que deu 57
+O programa pergunta duas idades e soma-as:
+  a = input("Idade: ")
+  b = input("Idade: ")
+  print(a + b)
+Escreves 5 e 7. Aparece 57.
+? O que tens de mudar?
++ Converter as respostas: int(input("Idade: ")) :: input() devolve sempre texto. "5" + "7" junta os textos; com int() soma os números.
+- Trocar o + por uma vírgula dentro do print. :: Mostrava 5 7, separados. Continuava a não somar.
+- Pôr a soma dentro de uma f-string. :: f"{a + b}" fazia a mesma junção de textos.
+- Escrever 05 e 07 em vez de 5 e 7. :: Aparecia 0507. O problema não é o que escreves, é o tipo.
+= Quando um número se porta de forma estranha, pergunta: type(a)?
+
+@py-02 c-for 1
+# O último aluno fica de fora
+Queres mostrar os números de 1 a 10:
+  for i in range(1, 10):
+      print(i)
+Falta o 10.
+? Qual é a correção certa?
++ range(1, 11) :: O fim de range() nunca entra. Para chegar ao 10, para no 11.
+- range(0, 10) :: Começa no 0 e continua a acabar no 9.
+- range(1, 10, 1) :: O passo 1 já é o que acontece sem o escreveres.
+- range(10) :: Vai de 0 a 9.
+= range(a, b) dá b − a números. Aqui queres dez: 11 − 1.
+
+@py-03 c-copias 2
+# A lista que mudou sozinha
+Queres guardar uma cópia da lista de convidados antes de mexer nela:
+  convidados = ["Ana", "Rui"]
+  copia = convidados
+  convidados.append("Zé")
+  print(copia)
+Aparece ['Ana', 'Rui', 'Zé'].
+? Porque mudou a cópia?
++ Porque as duas variáveis apontam para a mesma lista. :: copia = convidados dá um segundo nome à lista, não faz outra. Usa convidados.copy().
+- Porque append() acrescenta a todas as listas do programa. :: Só acrescenta àquela lista. Acontece que ela tem dois nomes.
+- Porque o print() mostra sempre a versão mais recente. :: Mostra o que está na variável. Não vai procurar versões.
+- Porque as listas em Python não se podem copiar. :: Podem: .copy(), list(x) ou x[:].
+= Com números e textos não dás por isto, porque não se alteram por dentro.
+
+@py-04 c-if 1
+# Ninguém tem distinção
+  def avalia(nota):
+      if nota >= 10:
+          return "Aprovado"
+      elif nota >= 16:
+          return "Aprovado com distinção"
+      return "Reprovado"
+avalia(18) devolve "Aprovado".
+? O que está errado?
++ A ordem: a condição mais exigente tem de vir primeiro. :: 18 já cumpre nota >= 10, por isso o Python nem chega ao elif.
+- O elif devia ser um if, para ser sempre testado. :: O return do primeiro ramo já saiu da função. Não mudava nada.
+- Falta um else antes do último return. :: Sem else, o último return funciona na mesma.
+- O sinal >= devia ser > nas duas condições. :: Só mudava o caso das notas 10 e 16.
+= Lê os ramos de cima para baixo, como o Python: o primeiro que servir ganha.
+
+@py-05 c-dict 1
+# A Zita não está na agenda
+  agenda = {"Ana": "912", "Rui": "934"}
+  print(agenda["Zita"])
+O programa para com KeyError.
+? Como mostras «sem número» em vez de um erro?
++ agenda.get("Zita", "sem número") :: get() devolve o segundo valor quando a chave não existe.
+- agenda["Zita"] or "sem número" :: O erro acontece em agenda["Zita"], antes de chegar ao or.
+- agenda.find("Zita") :: find() é dos textos. Os dicionários não o têm.
+- if agenda["Zita"]: print(agenda["Zita"]) :: Já está a ler a chave que não existe. Dá o mesmo erro.
+= Para saber só se existe: "Zita" in agenda.
+
+@py-06 c-contagens 2
+# A palavra mais repetida
+Tens uma lista com as palavras de uma canção e queres saber quantas vezes aparece cada uma.
+? Que estrutura serve melhor?
++ Um dicionário: cada palavra é uma chave e o valor é a contagem. :: Encontras cada palavra logo e somas 1. É o que o Counter faz por ti.
+- Uma lista com as palavras sem repetições. :: Ficavas a saber que palavras há, mas não quantas vezes.
+- Um conjunto, porque não guarda repetições. :: Deita fora a informação que querias.
+- Um tuplo com a palavra e a contagem. :: Serve para uma palavra. E os tuplos não se alteram, por isso não dá para ir somando.
+= Exercício clássico das fichas de Fundamentos da Programação: agora tenta escrevê-lo em cinco linhas.
+
+@py-07 c-while 1
+# O programa que não acaba
+  n = 5
+  while n > 0:
+      print(n)
+Devia contar de 5 até 1. Está há um minuto a escrever 5.
+? O que falta?
++ n = n - 1, dentro do ciclo. :: Nada muda n, por isso n > 0 é sempre verdade.
+- n = n - 1, depois do ciclo. :: O programa nunca lá chega: está preso no ciclo.
+- Um break logo a seguir ao print. :: Parava, mas depois de escrever um único 5.
+- while n >= 0 em vez de while n > 0. :: Continuava sem parar. A condição nunca deixa de ser verdade.
+= Em cada while, procura a linha que o faz acabar. Se não a encontras, Ctrl + C.
+
+@py-08 c-ambito 2
+# Os pontos que não sobem
+  pontos = 0
+  def ganhar():
+      pontos = 10
+  ganhar()
+  print(pontos)
+Aparece 0.
+? Porque não mudou o valor?
++ Porque dentro da função nasceu outra variável com o mesmo nome. :: Uma atribuição dentro da função cria uma variável local, que desaparece no fim.
+- Porque a função foi chamada antes do print. :: Tinha de ser antes. A ordem está certa.
+- Porque falta um print dentro da função. :: Mostrava 10 lá dentro, mas cá fora continuava 0.
+- Porque 10 devia ir entre parênteses: ganhar(10). :: A função não recebe nada. Dava TypeError.
+= O caminho mais limpo: a função devolve o valor, e tu escreves pontos = ganhar().
+
+@py-09 c-try 2
+# O erro engolido
+  try:
+      total = int(texto) / pessoas
+  except:
+      total = 0
+Às vezes o total dá 0, e ninguém sabe porquê.
+? Que problema tem este except?
++ Apanha todos os erros e esconde qual foi. :: Texto inválido, divisão por zero ou um nome mal escrito: tudo dá 0, sem aviso.
+- Corre sempre, mesmo quando não há erro. :: Só corre se houver um erro no try.
+- Impede o programa de continuar depois dele. :: É ao contrário: continua como se nada fosse.
+- Devia vir antes do try para funcionar. :: Primeiro tenta-se, depois trata-se o erro.
+= Diz que erros esperas: except ValueError, except ZeroDivisionError. Os outros devem aparecer.
+
+@py-10 c-injecao 3
+# O aluno chamado '; DROP TABLE
+Um site procura alunos assim:
+  bd.execute(f"SELECT * FROM alunos WHERE nome = '{nome}'")
+Alguém escreve no campo do nome:  ' OR '1'='1
+? O que acontece?
++ A base de dados devolve todos os alunos. :: O texto entrou no comando e mudou-o: a condição passou a ser sempre verdadeira.
+- A base de dados procura um aluno com esse nome estranho. :: Era o que acontecia com um marcador: execute("… nome = ?", (nome,)).
+- O Python dá erro, porque o texto tem aspas. :: Para o Python é um texto normal. O perigo está no que chega ao SQL.
+- O campo fica vazio, porque o SQL ignora as aspas. :: Não ignora: as aspas é que fecham o texto e abrem a porta.
+= Regra sem exceções: o que vem do utilizador nunca entra com f-string num comando SQL.
+
+@py-11 c-tipos 2
+# Os dez cêntimos que faltam
+  print(0.1 + 0.2 == 0.3)
+Aparece False.
+? Porquê?
++ Porque 0,1 e 0,2 não têm escrita exata em binário. :: A soma dá 0.30000000000000004. Acontece em quase todas as linguagens.
+- Porque o Python tem um erro que ainda não corrigiram. :: É assim que os números decimais funcionam no processador.
+- Porque == só serve para comparar textos. :: Serve para tudo. 1 + 2 == 3 dá True.
+- Porque falta arredondar o 0.3 antes de comparar. :: Arredondar ajuda, mas a causa é a forma como os decimais se guardam.
+= Para dinheiro, conta em cêntimos (inteiros) ou usa Decimal.
+
+@py-12 c-fatias 1
+# O ano de nascimento
+  data = "2009-05-17"
+? O que escreves para ficar só com o ano?
+Queres a parte "2009".
++ data[:4] :: As posições 0, 1, 2 e 3. O fim da fatia não entra.
+- data[1:4] :: Começa na segunda letra e dá "009".
+- data[:3] :: Para antes da posição 3 e dá "200".
+- data[4] :: Dá uma só letra: o "-".
+= Podias também usar data.split("-")[0]. Qual das duas aguenta melhor se a data vier noutro formato?
+
+@py-13 c-testes 2
+# «No meu computador funciona»
+A função media(notas) funciona com [12, 15, 18]. Entregas o trabalho. O professor experimenta media([]) e o programa rebenta.
+? Que hábito tinha evitado isto?
++ Testar os casos extremos: vazio, um só valor, valores iguais. :: A lista vazia divide por zero. Os erros vivem nos extremos.
+- Testar mais listas com três notas diferentes. :: São todas o mesmo caso. Não aprendias nada de novo.
+- Escrever um comentário a dizer que a lista não pode vir vazia. :: Avisa, mas não impede. E ninguém o lê a tempo.
+- Trocar o nome da função para media_das_notas. :: Fica mais claro, mas rebenta na mesma.
+= Antes de entregar, tenta partir o teu próprio programa. É a parte mais divertida.
+
+@py-14 c-pesquisa 3
+# À procura numa lista enorme
+Tens um milhão de nomes por ordem alfabética. Queres saber se «Tomás» lá está.
+? Quantas comparações faz a pesquisa binária, mais ou menos?
++ 20 :: Cada comparação corta a lista a meio. 2 elevado a 20 já passa de um milhão.
+- 1 000 000 :: É o pior caso de ir um a um, do princípio ao fim.
+- 500 000 :: É a média de ir um a um.
+- 1000 :: É a raiz quadrada de um milhão. Cortar a meio é muito mais rápido.
+= Só funciona porque a lista está ordenada. É assim que procuras num dicionário de papel.

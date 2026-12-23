@@ -2,14 +2,14 @@
   "id": "/",
   "name": "PRONEX",
   "short_name": "PRONEX",
-  "description": "PRONEX: estuda, pede e oferece trabalho e fala com a tua turma, com uma só conta. O início é o estúdio PRONEX.",
+  "description": "Estuda, pede e oferece trabalho e fala com a tua turma, com uma só conta.",
   "lang": "pt-PT",
   "dir": "ltr",
-  "start_url": "/",
+  "start_url": "/pronex_study/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#090B1A",
-  "background_color": "#090B1A",
+  "theme_color": "#15181E",
+  "background_color": "#15181E",
   "categories": [
     "education",
     "productivity"

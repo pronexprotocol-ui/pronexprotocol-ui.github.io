@@ -1,0 +1,141 @@
+@pt-01 c-gr-relativas 1
+# Duas vírgulas, duas turmas
+A professora escreveu no quadro: «Os alunos que estudaram passaram.» O delegado copiou: «Os alunos, que estudaram, passaram.»
+? O que muda da primeira frase para a segunda?
++ Na segunda, todos os alunos estudaram e todos passaram. :: Entre vírgulas, a oração é explicativa: acrescenta uma informação sobre todos.
+- Na segunda, só passaram alguns alunos da turma. :: Isso é a primeira: sem vírgulas, a oração restringe o grupo aos que estudaram.
+- Nada: as vírgulas só marcam as pausas da leitura. :: As vírgulas mudam o sentido, não só a respiração.
+- Na segunda, ninguém sabe quem é que estudou. :: Sabe-se: todos. É isso que a oração explicativa diz.
+= Sem vírgulas, escolhe alguns. Com vírgulas, fala de todos.
+
+@pt-02 c-gr-ci 1
+# A mensagem para a Inês
+«Ontem vi ___ no cinema e telefonei ___ à saída.»
+? Como fica a frase, se estiveres a falar da Inês?
++ vi-a / telefonei-lhe :: Vês alguém (complemento direto: a). Telefonas a alguém (complemento indireto: lhe).
+- vi-lhe / telefonei-lhe :: «Ver» pede complemento direto: vês a Inês, não vês «à» Inês.
+- vi-a / telefonei-a :: «Telefonar» pede «a»: telefonas à Inês, por isso é «lhe».
+- vi-lhe / telefonei-a :: Estão trocados. Experimenta com o nome: vi a Inês, telefonei à Inês.
+= Põe o nome no lugar do pronome. Se aparecer «à» ou «ao», usa «lhe».
+
+@pt-03 c-pt-atos-indiretos 1
+# A janela aberta
+É janeiro. A janela da sala está aberta. A professora entra, olha para o aluno sentado ao lado da janela e diz: «Está frio aqui, não está?»
+? O que está a professora a fazer com esta frase?
++ A pedir que feche a janela, sem o dizer. :: Tem forma de pergunta, mas o que se espera é uma ação. É um ato diretivo indireto.
+- A informar os alunos sobre a temperatura. :: Eles já sentem o frio. A frase quer outra coisa.
+- A pedir a opinião do aluno sobre o tempo. :: Se ele responder só «está» e não se mexer, percebeu mal.
+- A prometer que vai resolver o problema. :: Uma promessa compromete quem fala. Aqui quem deve agir é o aluno.
+= O que se diz e o que se quer fazer com o que se diz podem ser coisas diferentes.
+
+@pt-04 c-pt-maias 2
+# O consultório de Carlos
+Carlos da Maia forma-se em Medicina, monta um consultório luxuoso no Rossio e um laboratório caro. Tem talento, dinheiro e planos. Passam os meses: quase não há doentes, e o livro que ia escrever não avança.
+? O que critica Eça com este percurso?
++ Uma geração com meios e ideias, mas sem persistência. :: É o diletantismo: começa-se tudo com entusiasmo e não se acaba nada. Carlos representa uma elite inteira.
+- A falta de médicos competentes na Lisboa de então. :: Carlos é competente. O problema não é o que sabe, é o que não faz.
+- A pobreza, que impedia os jovens de trabalhar. :: Aos Maias não falta dinheiro. É isso que torna a crítica mais dura.
+- O pessimismo de Afonso, que o proíbe de trabalhar. :: É o contrário: o avô quer vê-lo útil e fica desiludido.
+= Repara como o espaço conta a história: o consultório é bonito demais para quem quer mesmo trabalhar.
+
+@pt-05 c-pt-caeiro-reis 2
+# Três amigos em frente ao mar
+Um diz: «É o mar. É azul. Chega.»
+Outro diz: «Olha-o com calma e não lhe peças nada, que o dia acaba.»
+O terceiro grita: «Quero ser todos os barcos, todas as máquinas, todas as viagens ao mesmo tempo!»
+? Se fossem heterónimos de Pessoa, quem seriam, por esta ordem?
++ Caeiro, Reis e Campos :: Caeiro vê sem pensar. Reis aceita com serenidade. Campos quer sentir tudo de todas as maneiras.
+- Reis, Caeiro e Campos :: O primeiro não aconselha nada nem pensa no fim: só vê. Isso é Caeiro.
+- Caeiro, Campos e Reis :: O terceiro grita e quer tudo. Reis nunca perderia a calma.
+- Campos, Reis e Caeiro :: O primeiro é o oposto de Campos: não há excesso nem velocidade.
+= As falas são inventadas para este caso. Vai ler os poemas e procura lá as mesmas três atitudes.
+
+@pt-06 c-pt-peixes 1
+# O colega do sorriso
+À tua frente elogia-te, abraça-te e pede-te os apontamentos. Pelas costas, conta os teus segredos. Só percebeste tarde demais, porque muda de cor conforme a companhia.
+? A que peixe do Sermão de Santo António o comparava Vieira?
++ Ao polvo :: Tem ar manso, disfarça-se com a cor do sítio e ataca à traição. Vieira chama-lhe o maior traidor do mar.
+- Aos pegadores :: Esses vivem agarrados aos grandes, à espera das sobras. São os parasitas.
+- Aos roncadores :: São pequenos e fazem muito barulho. Representam a arrogância.
+- Aos voadores :: Querem ser mais do que são e acabam por cair. Representam a ambição.
+= O sermão fala aos peixes para que os homens oiçam. Continua a funcionar.
+
+@pt-07 c-pt-lusiadas-estrutura 2
+# Uma voz na praia do Restelo
+As naus estão prontas. Há festa, há lágrimas. Um velho levanta a voz e pergunta de que servem a fama e a glória, se custam vidas e deixam famílias sozinhas.
+? Porque é estranho encontrar esta fala numa epopeia?
++ Porque uma epopeia celebra o feito, e o Velho põe-no em causa. :: Camões deixa a dúvida dentro do próprio poema. É uma das razões por que ele não é só propaganda.
+- Porque numa epopeia só podem falar os deuses. :: As personagens humanas falam muito. Vasco da Gama é narrador durante vários cantos.
+- Porque o Velho era contra Camões e contra o rei. :: O Velho é uma personagem criada por Camões. É ele quem lhe dá a palavra.
+- Porque a epopeia não admite cenas passadas em Portugal. :: Admite: a partida, a História de Portugal e Inês de Castro passam-se cá.
+= Experimenta passar a pergunta do Velho para uma viagem a Marte.
+
+@pt-08 c-pt-frei-luis 1
+# O retrato que arde
+No fim do Ato I, Manuel de Sousa Coutinho incendeia o próprio palácio. O retrato dele arde. A família muda-se para a casa onde está o retrato de D. João de Portugal, o primeiro marido.
+? Que efeito tem esta troca de retratos?
++ Anuncia a desgraça: o passado vai tomar o lugar do presente. :: É um indício trágico. O marido de agora desaparece em imagem antes de perder tudo.
+- Mostra que Manuel de Sousa queria ficar com o palácio de D. João. :: Ele queima a casa por patriotismo, para não receber os governadores.
+- Dá informação sobre a pintura portuguesa da época. :: Os retratos estão lá pelo que significam para as personagens.
+- Alivia o ambiente antes das cenas mais tristes. :: O efeito é o contrário: Madalena fica aterrada.
+= Numa tragédia, os objetos sabem antes das personagens.
+
+@pt-09 c-pt-deixis 1
+# «Volto já»
+Na porta de uma loja há um papel escrito à mão: «Volto já.» São 11h. Não sabes quando o papel foi posto ali.
+? Porque não consegues saber a que horas abre a loja?
++ Porque «já» só faz sentido se souberes quando foi escrito. :: É um deítico temporal: aponta para o momento de quem escreveu. Sem ele, a informação perde-se.
+- Porque falta o sujeito da frase. :: Percebe-se que é o dono da loja: «volto» traz o «eu» lá dentro.
+- Porque «volto» está no presente e devia estar no futuro. :: O presente com valor de futuro é normal em português.
+- Porque «já» é um advérbio de lugar. :: É de tempo. O problema é não saberes de que tempo.
+= «Eu», «aqui», «amanhã», «já»: palavras que mudam de sentido conforme quem fala, onde e quando.
+
+@pt-10 c-pt-conectores 1
+# O comunicado da associação
+«A associação de estudantes recolheu 300 assinaturas. ____, a direção recusou o pedido. ____, vamos pedir uma reunião.»
+? Que conectores ligam bem estas três frases?
++ No entanto / Por isso :: A recusa contraria o que se esperava (contraste). O pedido de reunião é o resultado (consequência).
+- Por isso / No entanto :: As assinaturas não são a causa da recusa. Ficou ao contrário.
+- Além disso / Por exemplo :: Nem se está a somar uma ideia, nem a dar um exemplo.
+- Ou seja / Em primeiro lugar :: «Ou seja» repete por outras palavras; aqui há uma ideia nova.
+= Antes do conector, pergunta: esta frase contraria, explica, soma ou conclui?
+
+@pt-11 c-gr-homofonas 1
+# A mensagem que vais enviar
+Queres escrever a uma empresa a pedir estágio. Tens quatro versões da primeira frase.
+? Qual podes enviar sem erros?
++ Terminei o curso há dois meses e gostava de trabalhar convosco. :: «Há» marca o tempo que passou. E «há dois meses» já diz «atrás».
+- Terminei o curso à dois meses e gostava de trabalhar convosco. :: «À» junta a preposição ao artigo: vou à escola. Para o tempo que passou, é «há».
+- Terminei o curso há dois meses atrás e gostava de trabalhar convosco. :: «Há» e «atrás» dizem a mesma coisa. Basta uma.
+- Terminei o curso á dois meses e gostava de trabalhar convosco. :: «Á» com acento agudo não existe sozinho em português.
+= Se podes trocar por «faz» (faz dois meses), escreve «há».
+
+@pt-12 c-pt-tese-argumentos 2
+# O melhor argumento
+Vais defender que a escola devia começar às 9h30. Só tens espaço para um argumento.
+? Qual convence mais um leitor que discorda de ti?
++ Os adolescentes adormecem mais tarde, e dormir pouco piora a atenção. :: Dá uma razão que vale para qualquer pessoa e que se pode verificar.
+- Toda a gente da minha turma acha que era muito melhor. :: É a opinião de quem já concorda. Não dá uma razão ao outro.
+- Quem não concorda nunca deve ter andado numa escola. :: Ataca o leitor em vez de lhe dar um motivo. Vai deixar de te ler.
+- Seria melhor porque começar mais tarde é preferível. :: Diz a tese outra vez com outras palavras. Não é um argumento.
+= Escreve para quem ainda não concorda contigo. Os outros já estão convencidos.
+
+@pt-13 c-gr-discurso 2
+# O recado
+A Rita disse-te ontem, na escola: «Amanhã trago-te o livro aqui.» Hoje, em casa, contas isto à tua mãe.
+? Como fica no discurso indireto?
++ A Rita disse que hoje me levava o livro à escola. :: Mudou quem fala, quando e onde: amanhã passou a hoje, «te» a «me», «trazer aqui» a «levar à escola».
+- A Rita disse que amanhã te traz o livro aqui. :: É a frase dela sem mudar nada. A tua mãe ia perceber tudo ao contrário.
+- A Rita disse que no dia seguinte lhe trazia o livro ali. :: «Lhe» seria outra pessoa. O livro é para ti.
+- A Rita disse que hoje me trazia o livro aqui. :: «Aqui» seria a tua casa. Ela falava da escola.
+= Não decores uma tabela. Pergunta: quem conta, onde está e em que dia?
+
+@pt-14 c-pt-ortonimo 2
+# O ator que chora
+Um ator perdeu o pai há um mês. Hoje, no palco, faz de um filho que perde o pai. Chora de verdade, mas controla a voz, a luz e a pausa. O público chora também.
+? Que ideia de Pessoa ortónimo ajuda a perceber este caso?
++ A arte parte da emoção, mas é a inteligência que a constrói. :: Fingir, em Pessoa, não é mentir. É transformar o que se sentiu numa coisa pensada, que o público pode sentir à sua maneira.
+- O artista só deve criar no momento em que sente a emoção. :: Pessoa afasta-se desta ideia romântica. A emoção é recordada e trabalhada.
+- O artista mente ao público para o conseguir comover. :: A dor existiu. O que mudou foi a forma dela.
+- A emoção do público tem de ser igual à do artista. :: Em Pessoa, quem lê sente uma dor que é só sua.
+= Lê «Autopsicografia» a pensar neste ator: a dor vivida, a dor construída e a dor de quem lê.

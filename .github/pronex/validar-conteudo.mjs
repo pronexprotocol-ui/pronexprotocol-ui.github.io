@@ -67,6 +67,12 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
   }
 }
 
+// 8.0: os casos (_aulas/casos/) têm de estar certos e passados para disc/desafios_*.json
+import { execFileSync } from 'node:child_process';
+try { execFileSync('node', [new URL('../../pronex_study/_aulas/casos.mjs', import.meta.url).pathname, '--ver'], { stdio: ['ignore', 'ignore', 'pipe'] }); } catch (e) { erros.push(...String(e.stderr || e.message).trim().split('\n').map((x) => 'casos: ' + x)); }
+// 8.0: as perguntas dizem tudo o que é preciso; o aluno não tem o manual de onde vieram
+{ const RX = /\b([Oo]|[Dd]o|[Nn]o|[Pp]elo|[Aa]o) manual\b/; for (const f of readdirSync(DIR).filter((x) => /^(desenho|filosofia|hca|modelacao3d|portugues|psicologia|python|teologia)\.json$/.test(x))) { const vai = (o) => { if (Array.isArray(o)) o.forEach(vai); else if (o && typeof o === 'object') { if (typeof o.enunciado === 'string' && RX.test(o.enunciado)) erros.push(f + ' ' + o.id + ': o enunciado fala de um manual'); Object.values(o).forEach(vai); } }; vai(JSON.parse(readFileSync(path.join(DIR, f), 'utf8'))); } }
+
 if (erros.length) {
   console.log(erros.slice(0, 80).join('\n'));
   console.log(`\nConteúdo: ${erros.length} erro(s) em ${total} itens.`);

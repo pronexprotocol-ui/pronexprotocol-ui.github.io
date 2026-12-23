@@ -3,6 +3,20 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v8.0 · 23-12-2026 · menos coisas, melhor feitas (Study 8.0.0, Freelancer 8.0.0)
+Pedido do Kaizer de 23-12: a app estava confusa e parecia artificial; as perguntas também se percebiam mal.
+- **Desenho novo:** letras próprias para ler, um só azul para as ações, linhas em vez de cartões, uma cor e um sinal por matéria. Saíram os degradés, os brilhos, as peças 3D, as capas, os filmes e a mascote. O tema segue o do aparelho.
+- **Menu:** Início é o que fazer agora; Estudar tem Aprender, Praticar, Matérias e Perguntar; as Dúvidas passaram para Comunidade; Publicações chama-se Mural.
+- **Início:** um passo seguinte, a pergunta do dia, uma sugestão e o que falta hoje.
+- **Casos:** 142 situações reais nas dez matérias, com o porquê de cada resposta. Partilham-se sem a resposta, por endereço próprio.
+- **Perguntas revistas:** 1111 enunciados reescritos: por tu, com tudo o que é preciso, sem falar de um manual. As respostas certas e o progresso não mudaram. Detalhe em `.github/pronex/CONTEUDO.md`.
+- **Objetivos, sugestões e lembretes:** a pessoa diz o que quer conseguir; a app sugere uma coisa por dia e, se ela quiser, envia-a ao telemóvel à hora escolhida.
+- **Aulas gravadas:** o lugar do vídeo está pronto no topo de cada aula, com capítulos.
+- **Site:** mostra a app com ecrãs verdadeiros; a app instalada abre logo no Início.
+- **Corrigido:** as cores compradas para o avatar não batiam certo com o nome.
+- **Mais leve:** a app deixou de pedir as imagens 3D, a mascote e dois tipos de letra.
+- **Registos:** só se acrescentaram duas chaves no aparelho, `x80-objetivos` e `x80-desafios`, e a entrada `lembrete` no documento dos avisos. As regras do Firestore não mudaram.
+
 ## site-v7.0.1 · 23-12-2026 · tocar num tópico abre a aula (Study 7.0.1, Freelancer 7.0.1)
 - **Corrigido:** em Aprender, tocar num tópico, em «Ler a aula» ou em «A seguir» deixava o ecrã em branco. O atributo do botão (`data-ir`) já era usado pela navegação geral da app. Passa a `data-topico`.
 - **Rede de segurança:** se alguma parte da app pedir um ecrã que não existe, abre-se Hoje e o erro segue para o relatório, em vez de ficar tudo vazio.
