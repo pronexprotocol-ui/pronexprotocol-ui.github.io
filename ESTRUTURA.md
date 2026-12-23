@@ -5,18 +5,17 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 
 | Separador | Ecrãs | Onde está o código | Endereço |
 |---|---|---|---|
-| **Início** | o passo seguinte, a pergunta do dia, uma sugestão e «Para hoje» | `pronex_study/` | `/pronex_study/`; um caso: `#caso/<matéria>/<id>`; uma ideia: `#ideia/<id>` |
-| **Estudar** | Aprender · Praticar · Matérias · Perguntar | `pronex_study/` | `#aprender` `#praticar` `#disciplinas` `#nex`; uma aula: `#aula/<matéria>/<tópico>` |
+| **Início** | a marca, «O teu dia», serviços e as páginas do estúdio | `fonte/` (o site; o GitHub constrói-o para a raiz) | `/` |
+| **Estudar** | Hoje · Aprender · Praticar · Matérias · Nex | `pronex_study/` | `/pronex_study/` + `#aprender` `#praticar` `#disciplinas` `#nex`; uma aula: `#aula/<matéria>/<tópico>` |
+| | Dúvidas | `pronex_link/` | `/pronex_link/#estudo` |
 | **Trabalhos** | Resumo · Pedidos | `pronex_link/` | `/pronex_link/#trabalhos` `#pedidos` |
-| **Comunidade** | Mural · Dúvidas · Pessoas · Conversas | `pronex_link/` | `/pronex_link/#inicio` `#estudo` `#freelancers` `#conversas` |
+| **Comunidade** | Publicações · Pessoas · Conversas | `pronex_link/` | `/pronex_link/#inicio` `#freelancers` `#conversas` |
 | | Turma | `pronex_study/` | `/pronex_study/#turma` |
 | **Perfil** | Progresso · Ranking | `pronex_study/` | `/pronex_study/#perfil` `#ranking` |
 | | Portefólio | `pronex_link/` | `/pronex_link/#perfil` |
 
-O site (`fonte/`, que o GitHub constrói para a raiz) é a montra: apresenta a app e o estúdio, e tem o seu próprio menu («O estúdio»). A app instalada abre em `/pronex_study/`.
-
 ## O que é comum
-- **A pasta `comum/`:** `pronex.css` (o sistema visual, último a carregar no Study e no Freelancer), `pronex.js` (sinais, cabeçalho do perfil, pontes, pesquisa cruzada, sons), `sugestoes.js` (objetivos e ideias), `icones.js` (gerado por `_fabrico/icones.mjs`) e `letras/`.
+- **A pasta `comum/`:** `pronex.js` (peças, cabeçalho do perfil, pontes, pesquisa cruzada e passagens), `icones.js` (gerado por `_fabrico/icones.mjs`), `pronex.css` (o estilo, último a carregar no Study e no Freelancer) e `pecas/` (imagens 3D: `nome.webp` até 160 px, `nome-g.webp` acima disso). Para refazer uma peça: `_fabrico/pecas.py` (Blender) e `_fabrico/exportar.py`.
 - **O perfil:** um só cabeçalho (`pxCabecalho`) em Progresso (Study) e Portefólio (Freelancer), com os mesmos quatro números.
 - **O sino:** cada parte junta os seus avisos e os da outra (`notifs` do Study, `link_avisos` do Freelancer).
 - **As passagens:** `#perguntar` e `#procurar` levam o texto por `sessionStorage` (`pronex-pergunta`, `pronex-procura`), que se apaga ao ler; `#disciplina/<id>` e `#area/<id>` abrem logo no sítio certo.
@@ -25,18 +24,17 @@ O site (`fonte/`, que o GitHub constrói para a raiz) é a montra: apresenta a a
 - **O resumo do dia:** cada secção guarda no aparelho só números (`pronex-resumo`: exercícios de hoje, trabalhos, mensagens por ler).
   O Início mostra-os no painel do dia e nos números do menu. É derivado de outros dados e sai quando a pessoa termina a sessão.
 - **A conta:** a mesma (Firebase, projeto `pronex-study`). Quem já tem perfil no Study só confirma o ano e curso e as regras dos trabalhos.
-- **O tema:** `pronex-tema-comum`. Sem escolha feita, segue o do aparelho.
+- **O tema:** `pronex-tema-comum`. **O arranque da marca:** `pxSplash`, uma vez por sessão.
 - **Abrir depressa:** uns segundos depois de abrir uma secção, o service worker da outra é instalado, para os separadores abrirem logo.
 
-## A versão 8: menos coisas, melhor feitas
-- **Desenho «caderno»** (`comum/pronex.css`): duas letras, um azul para as ações, linhas em vez de cartões, uma cor lisa por matéria. Os sinais das matérias (φ, Σ, ã, th…) são letras desenhadas a partir da própria fonte (`comum/_fabrico/sinais.py`).
-- **Início** (`pronex_study/js/foco.js`): um só passo seguinte, a pergunta do dia, uma sugestão e o que falta hoje.
-- **Casos** (`pronex_study/js/desafios.js`; textos em `_aulas/casos/`): situações reais com quatro respostas e o porquê de cada uma. Partilham-se sem a resposta. Ficam em `x80-desafios`.
-- **Objetivos e sugestões** (`comum/sugestoes.js` e `pronex_study/js/sugestoes.js`): a pessoa diz o que quer e a app propõe uma coisa por dia. Ficam em `x80-objetivos`.
-- **Lembretes** (`.github/pronex/lembretes.mjs`, às 8, 13, 17 e 20 h de Lisboa): só para quem os liga. O pedido vai no mapa `toks` de `data/users/{uid}/push`, na entrada `lembrete`, para não mudar as regras do Firestore.
-- **Aulas gravadas:** `pronex_study/_aulas/videos.json` liga um vídeo a um tópico; aparece no topo da aula, com capítulos.
-- **Uma matéria de cada vez** (desde a 6.0): a escolha fica em `x30-foco`. As outras estão em Matérias, com tudo o que já se fez.
-- **Arquivo:** `comum/pecas/`, `capas/`, `nex/`, `modelos/`, `videos/`, `abertura.js`, `cristal3d.js`, `nex3d.js` e `nex-fio.js` já não são pedidos por ninguém. Ficam uma versão, para quem ainda não atualizou, e saem na seguinte (continuam na história do Git).
+## A versão 6: uma matéria de cada vez
+- **Matéria em foco** (`pronex_study/js/foco.js`, `FOCO`): a pessoa escolhe uma matéria e só essa aparece em Hoje e em Praticar. As outras estão em Matérias, com o progresso intacto. A escolha fica em `x30-foco`; o vídeo de boas-vindas já visto, em `x30-video`; o som desligado, em `pronex-som`.
+- **O cartão** (`pxCartao`, `.pxk`): imagem 16:9 em cima, nome, uma linha de texto. É o mesmo nas três partes. No site é escrito por `fonte/_nao-publicar/cartoes.js`, e o estilo é copiado de `comum/pronex.css` (entre `cartao:inicio` e `cartao:fim`) pelo `construir.js`.
+- **Capas** (`comum/capas/`): `nome.webp` (deitada), `nome-v.webp` (ao alto) e `nome-p.webp` (pequena).
+- **Vídeos** (`comum/videos/`): `boas-vindas` e `materia-<id>`, deitados e ao alto (`-v`), cada um com a sua imagem de capa. Abrem com `data-pxvideo="nome"` ou `pxVideo({...})`. O service worker nunca os guarda.
+- **O Nex** (`comum/nex/guardiao/` imagens, `comum/nex3d.js` movimento, `comum/nex-fio.js` o desenho fora da página, `comum/modelos/guardiao.json` modelo): `pxNex(pose, px, vivo, gesto)`. As 82 animações estão em `comum/_fabrico/ANIMACOES.md`.
+- **A abertura** (`comum/abertura.js`) e as imagens de arranque do iPhone (`comum/abertura/`).
+- **Como se fabrica:** `comum/_fabrico/filme/LEIA-ME.md`.
 
 ## A versão 7: aprender antes de praticar
 - **Aprender** (`pronex_study/js/aulas.js`, textos em `pronex_study/_aulas/`): cada tópico com exercícios tem a sua explicação. Tocar num tópico abre um cartão com três caminhos: Aprender, Praticar e Rever.

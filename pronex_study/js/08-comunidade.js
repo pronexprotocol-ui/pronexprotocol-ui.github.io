@@ -141,18 +141,21 @@ const X12=(()=>{
   /* 1.21: a loja vende também proteções da sequência e cores do perfil (o avatar que a turma vê no ranking) */
   const PCOR=[[6,'Ametista',80],[7,'Oceano',80],[8,'Lima',80],[9,'Fogo',100],[10,'Galáxia',120],[11,'Dourado',200]];
   const FRZ_P=30,FRZ_MAX=3; /* 1.25: proteção de sequência mais barata (era 60) */
-  /* 8.0: as cores do Nex saíram com a figura; o que cada pessoa comprou continua guardado em x12-own */
-  function shop(){const c=coins(),cores=ls.get('x21-cores',[]),fz=(st.frz&&st.frz.have)|0;
-    const s=X11.sheet('Loja de cores','<div class="x12coins"><span class="x12coin">'+pxIco('carteira',26)+'</span><b>'+c+'</b> moedas<em>Ganhas 10 por cada dia com o objetivo cumprido, 3 por cada dia com 5 exercícios, 20 por duelo ganho, os prémios das ligas e os baús das sequências. Ficam guardadas na tua conta.</em></div>'+
+  function shop(){const owned=ls.get('x12-own',['lilas']),cur=ls.get('x12-skin','lilas'),c=coins(),cores=ls.get('x21-cores',[]),fz=(st.frz&&st.frz.have)|0;
+    const s=X11.sheet('Loja do Nex','<div class="x12coins"><span class="x12coin">●</span><b>'+c+'</b> moedas<em>Ganhas 10 por cada dia com o objetivo cumprido, 3 por cada dia com 5 exercícios, 20 por duelo ganho, os prémios das ligas e os baús das sequências. Ficam guardadas na tua conta.</em></div>'+
       '<h3 class="x21h">Proteção da sequência</h3><div class="x21frz"><span class="x21ic">'+IC.snow+'</span><div><b>Tens '+fz+' de '+FRZ_MAX+'</b><span>Usa-se sozinha se falhares um dia, e a sequência continua.</span></div><button type="button" class="x8p '+(fz>=FRZ_MAX?'gh':'l')+' sm" id="x21-bf" '+(fz>=FRZ_MAX?'disabled':'')+'>'+(fz>=FRZ_MAX?'Cheio':FRZ_P+' moedas')+'</button></div>'+
       '<h3 class="x21h">Cores do perfil</h3><p class="x8sub" style="margin:0 0 8px">A cor do teu avatar no ranking, no mural e na conversa.</p><div class="x21cores">'+
-      PCOR.map(([k,n,pr])=>{const own=cores.includes(k),on=(ME.cor|0)===k;return'<button type="button" class="x21cor'+(on?' on':'')+'" data-pc="'+k+'"><span class="avatar g'+k+'">'+esc(String(ME.nick||'?').slice(0,1).toUpperCase())+'</span><b>'+n+'</b><em>'+(on?'A usar':own?'Usar':pr+' moedas')+'</em></button>';}).join('')+'</div>');
+      PCOR.map(([k,n,pr])=>{const own=cores.includes(k),on=(ME.cor|0)===k;return'<button type="button" class="x21cor'+(on?' on':'')+'" data-pc="'+k+'"><span class="avatar g'+k+'">'+esc(String(ME.nick||'?').slice(0,1).toUpperCase())+'</span><b>'+n+'</b><em>'+(on?'A usar':own?'Usar':pr+' moedas')+'</em></button>';}).join('')+'</div>'+
+      '<h3 class="x21h">Cor do Nex</h3><div class="x12skins">'+
+      SK.map(([k,n,b,l,p])=>{const own=owned.includes(k);return'<button type="button" class="x12sk'+(cur===k?' on':'')+'" data-sk="'+k+'" '+(!own&&c<p?'aria-disabled="true"':'')+'><span class="x12sv" style="--nex-f:'+nexCor(k,b)+'">'+NEX('normal',64)+'</span><b>'+n+'</b><em>'+(cur===k?'A usar':own?'Usar':p+' moedas')+'</em></button>';}).join('')+'</div><p class="x8sub">A cor do Nex muda o Nex em toda a app.</p>');
     const spend=v=>{ls.set('x12-spent',ls.get('x12-spent',0)+v);sfx('buy');};
     const bf=s.sh.querySelector('#x21-bf');if(bf)bf.onclick=()=>{if(((st.frz&&st.frz.have)|0)>=FRZ_MAX)return;if(coins()<FRZ_P){toast('Faltam '+(FRZ_P-coins())+' moedas.');return;}st.frz=st.frz||{have:0,used:[],lastKey:''};spend(FRZ_P);st.frz.have++;save();toast('Compraste uma proteção da sequência.');s.close();shop();};
     s.sh.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{const k=+b.dataset.pc,it=PCOR.find(x=>x[0]===k);let cs=ls.get('x21-cores',[]);
       if(!cs.includes(k)){if(coins()<it[2]){toast('Faltam '+(it[2]-coins())+' moedas.');return;}spend(it[2]);cs.push(k);ls.set('x21-cores',cs);toast('Compraste a cor '+it[1]+'!');}
       ME.cor=k;saveMeLocal();lastSync='';syncProfile();s.close();shop();});
-  }
+    s.sh.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const k=b.dataset.sk,it=SK.find(x=>x[0]===k);let own=ls.get('x12-own',['lilas']);
+      if(!own.includes(k)){if(coins()<it[4]){toast('Faltam '+(it[4]-coins())+' moedas.');return;}spend(it[4]);own.push(k);ls.set('x12-own',own);toast('Compraste o Nex '+it[1]+'!');}
+      ls.set('x12-skin',k);applySkin();s.close();shop();});}
     /* ---------- conquistas em destaque ---------- */
   function topBadges(){return ls.get('x12-top',[]).filter(id=>BADGES.some(b=>b.id===id&&b.ok()));}
   function bindTop(el){el.querySelectorAll('.badges .badge').forEach((b,i)=>{const B=BADGES[i];if(!B||b.classList.contains('locked')||b.dataset.x12t)return;b.dataset.x12t='1';const on=topBadges().includes(B.id);b.classList.toggle('x12top',on);b.setAttribute('role','button');b.setAttribute('tabindex','0');b.title=on?'Tirar dos destaques':'Pôr em destaque no perfil';

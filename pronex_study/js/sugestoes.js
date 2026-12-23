@@ -1,8 +1,7 @@
-/* Pronex_Study · sugestoes.js (8.0)
-   O que a pessoa quer da app e a ideia que lhe aparece no Início (os textos estão em comum/sugestoes.js).
+/* Pronex_Study · sugestoes.js (8.1)
+   O que a pessoa quer da app e os lembretes (os textos estão em comum/sugestoes.js). Está tudo num cartão de Perfil → Definições.
      objetivos  a pessoa escolhe um ou mais: exames, notas, universidade, trabalhos, portefólio, gosto;
-     ideia      uma por dia, escolhida pelos objetivos, pelo que tem por rever e pelo que ainda não viu. Pode pedir outra;
-     lembrete   um aviso no telemóvel à hora que a pessoa escolher. Está desligado até ela o ligar.
+     lembrete   um aviso no telemóvel à hora que a pessoa escolher. Está desligado até ela o ligar. Tocar no aviso abre logo o que ele sugere.
    Fica em «x80-objetivos»: { quer: [ids], vistas: { ideia: data }, lemb: { on, h, f }, em }. Só se acrescenta. */
 const SUG = (() => {
   'use strict';
@@ -10,39 +9,23 @@ const SUG = (() => {
   const ler = () => { try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch (e) { return {}; } };
   const guardar = o => { try { localStorage.setItem(CHAVE, JSON.stringify(Object.assign(ler(), o, { em: Date.now() }))); } catch (e) { /* sem espaço */ } };
   const quer = () => (ler().quer || []).filter(q => P.OBJETIVOS.some(o => o.id === q));
-  let salto = 0, atual = null, fixa = null;
 
-  /* ---------- a ideia do dia ---------- */
-  function ideia(M) {
-    const o = ler(), L = P.ordenar({ quer: quer(), vistas: o.vistas, tem: { rever: M && M.rever || 0 } }); if (!L.length) return null;
-    if (fixa && !salto) return (atual = fixa); fixa = null;
-    if (!atual || salto) { atual = L[salto % L.length]; } else if (!L.includes(atual)) atual = L[0];
-    return atual;
-  }
-  const vista = i => { const o = ler(), v = Object.assign({}, o.vistas); v[i.id] = Date.now(); guardar({ vistas: v }); };
-  function html(M) {
-    if (!quer().length) return '<section class="sug" aria-labelledby="sug-t">' + pxPeca('alvo', 56) + '<div><h2 id="sug-t">O que queres conseguir com a PRONEX?</h2><p>Diz-nos e passamos a sugerir-te o que fazer a seguir: um exame, um logótipo, um projeto teu.</p><div class="sug-a"><button type="button" class="liga" data-sug="quer">Escolher objetivos</button></div></div></section>';
-    const i = ideia(M); if (!i) return ''; const m = FOCO.curto(M ? M.id : FOCO.id());
-    return '<section class="sug" aria-labelledby="sug-t">' + pxPeca('ideia', 56) + '<div><h2 id="sug-t">' + E(P.texto(i.t, m)) + '</h2><p>' + E(P.texto(i.p, m)) + '</p><div class="sug-a"><button type="button" class="liga" data-sug="ir">' + E(i.b) + '</button><button type="button" class="liga" data-sug="outra">Outra ideia</button></div></div></section>';
-  }
-  function fazer(i, M) {
-    vista(i); salto = 0; atual = null; fixa = null; const x = M ? M.id : FOCO.id(), mat = x === 'mat';
+  /* ---------- fazer o que o lembrete sugere ---------- */
+  function fazer(i) {
+    const o = ler(), v = Object.assign({}, o.vistas), x = FOCO.id(), mat = x === 'mat'; v[i.id] = Date.now(); guardar({ vistas: v });
     if (i.vai) { const h = i.vai.replace(/^pronex_study\//, ''); if (h !== i.vai) location.hash = h; else location.href = '../' + i.vai; return; }
-    ({ teste: () => mat ? startSess('sim') : XD.fazer(x, 'teste'), rever: () => mat ? startSess('rev') : XD.fazer(x, 'rev'), cartoes: () => mat ? X10.open() : XD.fazer(x, 'cards'), desafios: () => DESAFIOS.abrir(x), aula: () => FOCO.aulaSeguinte(), aprender: () => AULAS.abrirIndice(x), materias: () => go('study'), ideia: escrever })[i.faz]();
+    ({ teste: () => mat ? startSess('sim') : XD.fazer(x, 'teste'), rever: () => mat ? startSess('rev') : XD.fazer(x, 'rev'), cartoes: () => mat ? X10.open() : XD.fazer(x, 'cards'), desafios: () => DESAFIOS.abrir(x), aula: () => AULAS.abrirIndice(x), aprender: () => AULAS.abrirIndice(x), materias: () => go('study'), ideia: escrever })[i.faz]();
   }
   const escrever = () => { profTab = 'defs'; go('profile'); const t = document.querySelector('#x12-st'); if (t) t.focus(); else location.href = '../contacto.html'; };
-  function ligar(el, M, redesenha) {
-    el.querySelectorAll('[data-sug]').forEach(b => b.onclick = () => { const a = b.dataset.sug; if (a === 'quer') objetivos(redesenha); else if (a === 'ir') fazer(ideia(M), M); else { salto++; redesenha(); } });
-  }
 
   /* ---------- escolher os objetivos ---------- */
-  const lista = sel => '<div class="fe-l" role="group" aria-label="Objetivos">' + P.OBJETIVOS.map(o => '<button type="button" role="checkbox" aria-checked="' + sel.has(o.id) + '" data-q="' + o.id + '">' + pxPeca({ prova: 'ficha', subida: 'foguetao', livro: 'aula', trabalhos: 'trabalhos', imagem: 'design', curioso: 'ideia' }[o.ic], 56) + '<span>' + E(o.n) + '<small>' + E(o.d) + '</small></span></button>').join('') + '</div>';
+  const lista = sel => '<div class="sq-l" role="group" aria-label="Objetivos">' + P.OBJETIVOS.map(o => '<button type="button" role="checkbox" aria-checked="' + sel.has(o.id) + '" data-q="' + o.id + '">' + pxPeca({ prova: 'ficha', subida: 'foguetao', livro: 'aula', trabalhos: 'trabalhos', imagem: 'design', curioso: 'ideia' }[o.ic], 56) + '<span>' + E(o.n) + '<small>' + E(o.d) + '</small></span></button>').join('') + '</div>';
   const ligarLista = (el, sel, mudou) => el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const q = b.dataset.q; if (sel.has(q)) sel.delete(q); else sel.add(q); b.setAttribute('aria-checked', String(sel.has(q))); if (mudou) mudou(); });
   function objetivos(fim) {
     const sel = new Set(quer()), s = X11.sheet('O que queres conseguir?', '<p class="muted">Escolhe um ou mais. Podes mudar quando quiseres.</p>' + lista(sel) + '<div class="fm-acts" style="margin-top:20px"><button type="button" class="btn pri" id="sq-ok">Guardar</button></div>');
     ligarLista(s.sh, sel); s.sh.querySelector('#sq-ok').onclick = () => { definir([...sel]); s.close(); if (fim) fim(); };
   }
-  const definir = q => { salto = 0; atual = null; guardar({ quer: q }); enviarLembrete(); };
+  const definir = q => { guardar({ quer: q }); enviarLembrete(); };
 
   /* ---------- lembretes no telemóvel ----------
      As regras publicadas só aceitam «toks» no documento data/users/{uid}/push; por isso o pedido de lembrete é uma entrada curta desse mapa
@@ -73,8 +56,8 @@ const SUG = (() => {
     };
     q('#sq-h').onchange = q('#sq-f').onchange = () => { muda(); enviarLembrete(); };
   }
-  // um lembrete abre o Início com a ideia que dizia o aviso
-  function mostrar(id) { const i = P.IDEIAS.find(x => x.id === id); if (!i) return; atual = i; salto = 0; fixa = i; if (view === 'home') refresh(); else go('home'); scrollTo(0, 0); }
+  // tocar num lembrete abre o que ele sugere
+  const mostrar = id => { const i = P.IDEIAS.find(x => x.id === id); if (i) fazer(i); };
   { const h = () => { const m = /^#ideia\/([a-z0-9-]+)$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname + location.search); mostrar(m[1]); }; addEventListener('hashchange', h); addEventListener('load', () => setTimeout(h, 400)); if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.tipo === 'ideia') mostrar(e.data.id); }); }
-  return { mostrar, quer, definir, objetivos, lista, ligarLista, html, ligar, cartao, ligarCartao, atualizar, ler };
+  return { quer, definir, objetivos, cartao, ligarCartao, atualizar };
 })();

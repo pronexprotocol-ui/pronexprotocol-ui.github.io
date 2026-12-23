@@ -81,7 +81,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- Cor da barra do navegador no telemóvel (azul-escuro do tema escuro).
        O script inline mais abaixo troca-a para a cor clara se o tema claro estiver ativo. -->
-  <meta name="theme-color" content="#15181E">
+  <meta name="theme-color" content="#090B1A">
   <!-- Diz ao navegador que a página suporta os dois temas: barras de scroll e campos
        nativos acompanham o tema escolhido. -->
   <meta name="color-scheme" content="dark light">
@@ -95,11 +95,11 @@
   <link rel="apple-touch-icon" href="../imagens/icone-180.png">
   <!-- Manifesto da aplicação web: nome, cores e ícones do site quando instalado. -->
   <link rel="manifest" href="../site.webmanifest">
-  <!-- Pré-carregamento das duas fontes do site (Source Serif 4 para títulos, Source Sans 3 para texto).
+  <!-- Pré-carregamento das duas fontes do site (Exo 2 para títulos, Inter para texto).
        O navegador começa a descarregá-las já, antes de ler o CSS: o texto aparece mais cedo
        e com menos "saltos". crossorigin é obrigatório para fontes, mesmo do próprio site. -->
-  <link rel="preload" href="../comum/letras/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../comum/letras/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fontes/exo-2-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fontes/inter-site.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Folha de estilos única do site. O "?v=6e8868b8" é a versão: quando o CSS muda,
        muda este código e o navegador descarrega a nova versão em vez de usar a antiga em cache. -->
   <link rel="stylesheet" href="../style.css?v=6e8868b8">
@@ -119,7 +119,7 @@
        4. no tema claro, troca também a cor do theme-color;
        5. se o script principal falhar (window.PRONEX_OK não fica definido), tira a classe "js"
           quando o HTML acaba de carregar e a página volta a funcionar como se não houvesse JS. -->
-  <script>(function(d){d.classList.add('js');var t=null,m=null;try{var c=localStorage.getItem('pronex-tema-comum');if(c==='claro')localStorage.setItem('pronex-tema','light');else if(c==='escuro')localStorage.setItem('pronex-tema','dark');else if(c==='auto')localStorage.removeItem('pronex-tema');t=localStorage.getItem('pronex-tema')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');m=localStorage.getItem('pronex-movimento')}catch(e){}if(t==='light'){d.setAttribute('data-theme','light');var c=document.querySelector('meta[name=theme-color]');if(c)c.content='#FFFFFF'}if(m==='off')d.setAttribute('data-motion','off');addEventListener('DOMContentLoaded',function(){if(!window.PRONEX_OK)d.classList.remove('js')});})(document.documentElement)</script>
+  <script>(function(d){d.classList.add('js');var t=null,m=null;try{var c=localStorage.getItem('pronex-tema-comum');if(c==='claro')localStorage.setItem('pronex-tema','light');else if(c==='escuro')localStorage.setItem('pronex-tema','dark');else if(c==='auto')localStorage.removeItem('pronex-tema');t=localStorage.getItem('pronex-tema');m=localStorage.getItem('pronex-movimento')}catch(e){}if(t==='light'){d.setAttribute('data-theme','light');var c=document.querySelector('meta[name=theme-color]');if(c)c.content='#F4F5FA'}if(m==='off')d.setAttribute('data-motion','off');addEventListener('DOMContentLoaded',function(){if(!window.PRONEX_OK)d.classList.remove('js')});})(document.documentElement)</script>
   <!-- Script principal do site (menu, tema, animações, contadores...).
        defer: descarrega em paralelo e só corre depois de o HTML estar lido, sem bloquear o desenho.
        onerror: se o ficheiro não carregar, tira a classe "js" e a página fica usável sem ele.
@@ -158,21 +158,19 @@
       <!-- menu: (escrito por _nao-publicar/menu.js) -->
       <nav class="nav-menu" aria-label="PRONEX menu">
         <ul class="nav-links">
-          <li><a href="../pronex_study/" data-pxt="inicio"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span>Home</span></a></li>
-          <li><a href="../pronex_study/#aprender" data-pxt="estudar"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></svg><span>Study</span></a></li>
+          <li><a href="index.html" aria-current="true"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></svg><span>Home</span></a>
+            <ul class="nav-sub">
+              <li><a href="services.html">Services</a></li>
+              <li><a href="portfolio.html">Portfolio</a></li>
+              <li><a href="quote.html">Get a price</a></li>
+              <li><a href="about.html" aria-current="page">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul></li>
+          <li><a href="../pronex_study/" data-pxt="estudar"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></svg><span>Study</span></a></li>
           <li><a href="../pronex_link/#trabalhos" data-pxt="trabalhos"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z"/></svg><span>Jobs</span></a></li>
           <li><a href="../pronex_link/#inicio" data-pxt="comunidade"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg><span>Community</span></a></li>
           <li><a href="../pronex_study/#perfil" data-pxt="perfil"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg><span>Profile</span></a></li>
         </ul>
-        <div class="nav-site"><span id="nav-site">The studio</span>
-        <ul class="nav-links" aria-labelledby="nav-site">
-          <li><a href="index.html">PRONEX</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li><a href="quote.html">Get a price</a></li>
-          <li><a href="about.html" aria-current="page">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul></div>
       </nav>
       <!-- /menu: -->
       <!-- Ações do cabeçalho: estado, troca de língua, tema e botão de orçamento. -->
@@ -192,8 +190,8 @@
     </div>
   </header>
   <!-- menu: (escrito por _nao-publicar/menu.js) -->
-  <nav class="pxn" aria-label="The studio"><a href="index.html">PRONEX</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="quote.html">Get a price</a><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a></nav>
-  <nav class="tabbar" aria-label="PRONEX menu"><a href="../pronex_study/" data-pxt="inicio"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span>Home</span></a><a href="../pronex_study/#aprender" data-pxt="estudar"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></svg><span>Study</span></a><a href="../pronex_link/#trabalhos" data-pxt="trabalhos"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z"/></svg><span>Jobs</span></a><a href="../pronex_link/#inicio" data-pxt="comunidade"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg><span>Community</span></a><a href="../pronex_study/#perfil" data-pxt="perfil"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg><span>Profile</span></a></nav>
+  <nav class="pxn" aria-label="Site pages"><a href="index.html">Home</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="quote.html">Get a price</a><a href="about.html" aria-current="page">About</a><a href="contact.html">Contact</a></nav>
+  <nav class="tabbar" aria-label="PRONEX menu"><a href="index.html" aria-current="true"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/></svg><span>Home</span></a><a href="../pronex_study/" data-pxt="estudar"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z"/></svg><span>Study</span></a><a href="../pronex_link/#trabalhos" data-pxt="trabalhos"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z"/></svg><span>Jobs</span></a><a href="../pronex_link/#inicio" data-pxt="comunidade"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg><span>Community</span></a><a href="../pronex_study/#perfil" data-pxt="perfil"><svg class="ni" data-pxi viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></svg><span>Profile</span></a></nav>
   <!-- /menu: -->
   <!-- /fim do cabeçalho do site -->
 
@@ -206,6 +204,8 @@
          aria-labelledby dá à secção o nome do h1 (id "sobre-titulo"). -->
     <section class="page-hero" aria-labelledby="sobre-titulo">
       <!-- Grelha de fundo decorativa (aria-hidden: os leitores de ecrã ignoram-na). -->
+      <div class="hero-grid" aria-hidden="true"></div>
+      <picture class="hero-capa"><source media="(max-width: 759px)" srcset="../comum/capas/sobre-p.webp 512w, ../comum/capas/sobre.webp 1280w" sizes="100vw"><img src="../comum/capas/sobre.webp" width="1280" height="720" alt="" fetchpriority="high" decoding="async"></picture>
       <div class="container">
         <!-- Migalhas de pão (Home > About): mostram onde a pessoa está no site.
              O último item tem aria-current="page" e não é link, porque é a página atual.

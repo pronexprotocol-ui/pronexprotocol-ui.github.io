@@ -3,6 +3,14 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v8.1 · 23-12-2026 · volta o desenho anterior (Study 8.1.0, Freelancer 8.1.0)
+Pedido do Kaizer: «volta ao antigo». O desenho da 8.0 (letras Source, linhas, cores lisas, sem peças 3D nem mascote) saiu.
+- **Desenho:** site, Study e Freelancer voltam a ser os da 7.0.1: cores, letras, peças 3D, capas, vídeos, guardião, menu e Início.
+- **Fica da 8.0:** os 1111 enunciados reescritos, os 142 casos (agora em Praticar → Casos), os objetivos e lembretes (Perfil → Definições) e o lugar das aulas gravadas no topo de cada aula.
+- **Dois acertos no desenho antigo:** o título da capa de Trabalhos já não sai por cima em janelas de computador estreitas, e a fotografia de perfil enche o círculo no Mural.
+- **Registos:** nada se perdeu. `x80-desafios` e `x80-objetivos` continuam a ser usados.
+- O desenho da 8.0 está guardado na etiqueta `site-v8.0.3`.
+
 ## site-v8.0.3 · 23-12-2026 · a fotografia de perfil enche o círculo (Study 8.0.3, Freelancer 8.0.3)
 - **Corrigido:** no Mural, uma fotografia de perfil ao alto ficava com duas faixas escuras dos lados.
 

@@ -1,5 +1,5 @@
 /* Pronex_Link · 03-ui.js
-   Peças comuns aos ecrãs: texto seguro, ícones, capas, avatar, estrelas, datas, aviso e folha. */
+   Peças comuns aos ecrãs: texto seguro, ícones, facetas de cristal, avatar, estrelas, datas, aviso e folha. */
 'use strict';
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -15,14 +15,31 @@ function estrelas(n) {
   return h + '</span>';
 }
 
-// Imagem de uma peça do portefólio: a fotografia, se houver; se não, a cor da área com o ícone dela.
-const capaLisa = area => {
-  const a = AREA(area), d = (PXI[ICO_AREA[a.id]] || PXI.outra || [''])[0];
-  return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><path fill="' + a.cor + '" d="M0 0h400v250H0z"/><g transform="translate(152 77) scale(.375)" fill="#fff"><path d="' + d + '"/></g></svg>') + '")';
-};
+/* Facetas de cristal, na linguagem do logótipo PRONEX. O mesmo texto (semente) dá sempre o mesmo desenho. */
+const Facetas = (function () {
+  const cache = new Map();
+  function hash(s) { let h = 2166136261; s = String(s); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed) { let a = hash(seed) || 1; return () => { a ^= a << 13; a ^= a >>> 17; a ^= a << 5; return ((a >>> 0) % 100000) / 100000; }; }
+  const hx = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const mix = (a, b, t) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  function svg(seed, cor, cols, rows) {
+    const k = seed + '|' + cor + '|' + cols + '|' + rows;
+    if (cache.has(k)) return cache.get(k);
+    const r = rng(seed), W = 400, H = 250, P = [];
+    for (let j = 0; j <= rows; j++) { P.push([]); for (let i = 0; i <= cols; i++) P[j].push([i * W / cols + (i > 0 && i < cols ? (r() - .5) * W / cols * .7 : 0), j * H / rows + (j > 0 && j < rows ? (r() - .5) * H / rows * .7 : 0)]); }
+    let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice">';
+    const tri = (a, b, c) => { const cy = (a[1] + b[1] + c[1]) / 3, cx = (a[0] + b[0] + c[0]) / 3; const l = (.5 - cy / H) * .5 + (.4 - cx / W) * .25 + (r() - .5) * .32; const f = l >= 0 ? mix(cor, '#ffffff', Math.min(.55, l)) : mix(cor, '#0B0D1A', Math.min(.6, -l)); s += '<path fill="' + f + '" stroke="' + f + '" stroke-width=".6" d="M' + a.map(v => v.toFixed(1)).join(' ') + 'L' + b.map(v => v.toFixed(1)).join(' ') + 'L' + c.map(v => v.toFixed(1)).join(' ') + 'Z"/>'; };
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i + 1], d = P[j + 1][i]; if (r() > .5) { tri(a, b, c); tri(a, c, d); } else { tri(a, b, d); tri(b, c, d); } }
+    s += '</svg>';
+    const u = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s) + '")';
+    cache.set(k, u); return u;
+  }
+  return { svg };
+})();
+// Imagem de uma peça do portefólio: a fotografia, se houver; se não, facetas na cor da área.
 // Só entram imagens criadas pela própria app (data:image). Qualquer outro valor é ignorado.
 const imgSegura = v => (typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) ? v : '';
-const capaDe = peca => imgSegura(peca.img) ? 'url(' + imgSegura(peca.img) + ')' : capaLisa(peca.area);
+const capaDe = peca => imgSegura(peca.img) ? 'url(' + imgSegura(peca.img) + ')' : Facetas.svg(peca.id + peca.titulo, AREA(peca.area).cor, 5, 4);
 
 /* Avatar igual ao da Pronex_Study: redondo, com a cor escolhida (g0 a g11) e as iniciais, ou a fotografia. */
 function avatar(p, cls) {
@@ -31,7 +48,7 @@ function avatar(p, cls) {
   const ini = String(p.nome || '?').replace(/^Prof\.\s*/i, '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
   return '<span class="av ' + (cls || '') + ' g' + cor + (foto ? ' ph' : '') + '" aria-hidden="true">' + (foto ? '<img loading="lazy" decoding="async" src="' + foto + '" alt="">' : esc(ini)) + '</span>';
 }
-// O sinal de uma área
+// A peça 3D de uma área (comum/pecas/)
 const pecaArea = id => (PXA[id] || PXA.outra)[0];
 const chipArea = id => { const a = AREA(id); return '<span class="chip area" style="--ac:' + a.cor + '">' + ico(ICO_AREA[a.id]) + esc(a.nome) + '</span>'; };
 // Texto sem acentos e em minúsculas, para a pesquisa encontrar «musica» em «música».

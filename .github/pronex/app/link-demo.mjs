@@ -41,7 +41,7 @@ const shot = async () => {};
 const ok = (c, msg) => { if (!c) { erros.push('FALHOU: ' + msg); console.log('  ✗ ' + msg); } else console.log('  ✓ ' + msg); };
 const nav = W > 900 ? '#snav' : '#tabbar';
 // O menu da PRONEX (js/marca.js): cada ecrã abre-se pelo separador e, dentro dele, pela linha de ecrãs (telemóvel) ou pela barra lateral (computador).
-const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Mural'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Conversas'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
+const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Conversas'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
 const tab = async nome => {
   const [t, e] = ECRAS[nome];
   if (nome === 'Estudo') return p.evaluate(() => ir('estudo'));   // «Estudar» abre no Study; as Dúvidas são o único ecrã dele que vive aqui
@@ -197,7 +197,7 @@ ok(await p.isVisible('.hbar.crit:has-text("Qualidade do trabalho")'), 'o perfil 
 await p.evaluate(() => { const x = DB.pedidos.find(q => q.titulo.includes('clube de música')); location.hash = '#pedido/' + x.id; }); await p.waitForTimeout(150);
 await p.click('[data-a="comprovativo"]'); ok(await p.isVisible('.comprov:has-text("Tiago S.")'), 'comprovativo do trabalho'); await shot('comprovativo'); await p.keyboard.press('Escape');
 await usarComo('Tiago S.');
-ok(await p.isVisible('.ped-passo:has-text("Falta avaliares quem pediu")'), 'Início lembra de avaliar quem pediu');
+ok(await p.isVisible('.passo:has-text("Falta avaliares quem pediu")'), 'Início lembra de avaliar quem pediu');
 await p.click(`.pedb:has-text("${T}")`); await p.click('[data-a="avaliar-dono"]'); await p.click('.folha [data-n="5"]'); await enviar();
 ok(await p.isVisible('.card:has-text("Avaliação de quem pediu")'), 'quem fez avalia quem pediu');
 await tab('Perfil'); ok(await p.isVisible('.peca:has-text("clube de música")') && await p.isVisible('.selos:has-text("Primeiro trabalho")'), 'trabalho no portefólio e selo no perfil'); await overflow('perfil'); await shot('perfil-tiago');

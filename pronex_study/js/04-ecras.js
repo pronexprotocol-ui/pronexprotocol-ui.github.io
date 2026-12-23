@@ -5,8 +5,9 @@
 /* 1.55: o menu é o mesmo em toda a app PRONEX e está em js/marca.js (pxMenu). Aqui só se diz qual é o ecrã aberto. */
 let lastSocial='chat';
 let view='home',modTab='ex',profTab='stats';
-/* o ecrã aberto, com o nome do menu. Dentro de uma matéria (tópicos, exercício) o menu fica em «Matérias» */
-function menuV(){if(view==='comm')return commTab==='rank'?'rank':commTab==='ai'?'nex':'social';return ['home','profile','pratica','aprender'].includes(view)?view:'study';}
+/* o ecrã aberto, com o nome do menu. Dentro da matéria em foco (trilho, exercício) o menu continua em «Hoje» */
+function menuV(){if(view==='comm')return commTab==='rank'?'rank':commTab==='ai'?'nex':'social';if(['home','profile','pratica','aprender'].includes(view))return view;
+  const d=view==='disc'&&window.XD?XD.cur():view==='module'||view==='play'?'mat':'';return d&&typeof FOCO!=='undefined'&&FOCO.id()===d?'home':'study';}
 /* cada ecrã do menu tem um endereço (…/pronex_study/#ranking): serve para vir de fora, recarregar e partilhar */
 const MORADAS={home:'',aprender:'#aprender',pratica:'#praticar',study:'#disciplinas',nex:'#nex',rank:'#ranking',social:'#turma',profile:'#perfil'};
 const ecraDaMorada=h=>Object.keys(MORADAS).find(v=>MORADAS[v]&&MORADAS[v]===h)||'';
@@ -319,7 +320,7 @@ function renderProfile(){
     nums:[[S.streak,S.streak===1?'dia seguido':'dias seguidos','ofensiva'],[pxNum(S.xp),'XP no total','xp'],[tr.concluidos||0,tr.concluidos===1?'trabalho feito':'trabalhos feitos','trabalhos','../pronex_link/#perfil'],[tr.media?String(tr.media).replace('.',','):'–','avaliação média','trofeu','../pronex_link/#perfil']]});
   h+='<div class="sect"><div class="seg" role="group">'+[['stats','Resumo'],['hist','Histórico'],['edit','Editar'],['defs','Definições'],['acc','Conta']].concat(isOwner&&BACKEND==='firebase'?[['adm','Painel']]:[]).map(([k,n])=>'<button type="button" data-pt="'+k+'" aria-pressed="'+(profTab===k)+'">'+n+'</button>').join('')+'</div>';
   if(profTab==='stats'){
-    h+='<div class="kpis"><div class="kpi"><div class="v">'+S.total+'</div><div class="s">exercícios feitos</div></div><div class="kpi"><div class="v">'+(S.total?Math.round(S.ok/S.total*100)+'%':'—')+'</div><div class="s">acerto</div></div><div class="kpi"><div class="v">'+bestStreak()+'</div><div class="s">melhor sequência</div></div><div class="kpi"><div class="v">'+(bestSim()!=null?bestSim()+'/14':'—')+'</div><div class="s">melhor simulação</div></div></div>';
+    h+='<div class="kpis"><div class="kpi"><div class="v">'+S.total+'</div><div class="s">exercícios feitos</div></div><div class="kpi"><div class="v">'+(S.total?Math.round(S.ok/S.total*100)+'%':'—')+'</div><div class="s">acerto</div></div><div class="kpi"><div class="v">'+bestStreak()+'</div><div class="s">melhor sequência</div></div><div class="kpi"><div class="v">'+((st.frz&&st.frz.have)||0)+'/2</div><div class="s">proteções de sequência</div></div><div class="kpi"><div class="v">'+(bestSim()!=null?bestSim()+'/14':'—')+'</div><div class="s">melhor simulação</div></div></div>';
     h+='<h2 style="font-size:1.15rem;margin-top:8px">Conquistas</h2><div class="badges">'+BADGES.map(b=>{const ok=b.ok();return'<div class="badge'+(ok?'':' locked')+'"><span class="bi">'+IC[b.ic]+'</span><b>'+b.n+'</b><span>'+b.d+'</span></div>';}).join('')+'</div>';
   }else if(profTab==='hist'){
     const items=S.it;
@@ -345,7 +346,7 @@ function renderProfile(){
       '<label class="f">Data do próximo teste<input type="date" id="pf-teste" value="'+esc(ME.teste||'')+'"></label>'+
       '<label class="f">Objetivo diário<select id="pf-goal">'+[5,10,15,20,30,40].map(n=>'<option value="'+n+'"'+(ME.goal===n?' selected':'')+'>'+n+' exercícios por dia</option>').join('')+'</select></label></div>'+
       '<label class="f">Sobre mim (aparece no teu perfil público)<textarea id="pf-bio" maxlength="160" style="height:80px">'+esc(ME.bio)+'</textarea></label>'+
-      '<div class="f">Cor do avatar<div class="colors">'+[0,1,2,3,4,5].concat((()=>{try{return JSON.parse(localStorage.getItem('x21-cores')||'[]')||[];}catch(e){return[];}})()).map(i=>'<button type="button" class="g'+i+'" data-cor="'+i+'" aria-pressed="'+(ME.cor===i)+'" aria-label="Cor '+(i+1)+'"></button>').join('')+'</div><small class="hint">Há mais cores na Loja de cores, em Progresso.</small></div>'+
+      '<div class="f">Cor do avatar<div class="colors">'+[0,1,2,3,4,5].concat((()=>{try{return JSON.parse(localStorage.getItem('x21-cores')||'[]')||[];}catch(e){return[];}})()).map(i=>'<button type="button" class="g'+i+'" data-cor="'+i+'" aria-pressed="'+(ME.cor===i)+'" aria-label="Cor '+(i+1)+'"></button>').join('')+'</div><small class="hint">Mais cores na Loja do Nex (Início).</small></div>'+
       '<div class="toggles"><label class="toggle"><input type="checkbox" id="pf-rank"'+(ME.ranking?' checked':'')+'> Aparecer no ranking da comunidade</label><label class="toggle"><input type="checkbox" id="pf-snd"'+(pxSomLigado()?' checked':'')+'> Sons da app</label><label class="toggle"><input type="checkbox" id="pf-hap"'+(ME.haptic!==false?' checked':'')+'> Vibração (telemóvel)</label></div>'+
       '<div style="display:flex;gap:8px;align-items:center"><button class="btn pri" type="submit">Guardar perfil</button><span class="hint" style="margin:0">'+(IS_APP?'Versão '+APP_VERSION+'. ':'')+'O nome, a foto, o curso, a escola, a bio, o nível e o XP ficam visíveis para a comunidade. O histórico não aparece aos outros estudantes.</span></div></form>';
   }
@@ -453,7 +454,7 @@ dB.onclick=()=>{deg=true;dB.setAttribute('aria-pressed','true');rB.setAttribute(
 rB.onclick=()=>{deg=false;rB.setAttribute('aria-pressed','true');dB.setAttribute('aria-pressed','false');live();};
 
 /* ================= App instalável: instalação e atualizações ================= */
-const APP_VERSION='8.0.3';
+const APP_VERSION='8.1.0';
 let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];

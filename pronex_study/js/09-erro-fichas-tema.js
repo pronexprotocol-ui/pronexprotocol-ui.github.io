@@ -9,9 +9,9 @@ const X13=(()=>{
 
   /* ---------- tema ---------- */
   const mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
-  function themePref(){return ls.get('x13-theme','auto');}
+  function themePref(){return ls.get('x13-theme','escuro');}
   function applyTheme(){const p=themePref(),light=p==='claro'||(p==='auto'&&mq&&mq.matches);document.documentElement.classList.toggle('x13light',light);
-    document.documentElement.style.colorScheme=light?'light':'dark';const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',light?'#FFFFFF':'#15181E');}
+    document.documentElement.style.colorScheme=light?'light':'dark';const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',light?'#F6F5FB':'#090C18');}
   if(mq&&mq.addEventListener)mq.addEventListener('change',applyTheme);
   function themeHTML(){const p=themePref();return'<div class="x8card x13theme"><h3 aria-level="2">Aparência</h3><div class="x8row"><div><b>Tema</b><span>'+(p==='auto'?'Segue o tema do dispositivo':p==='claro'?'Fundo claro':'Fundo escuro')+'</span></div><div class="x11seg" role="group" aria-label="Tema">'+
     [['escuro','Escuro'],['claro','Claro'],['auto','Auto']].map(([k,n])=>'<button type="button" data-x13th="'+k+'" class="'+(p===k?'on':'')+'" aria-pressed="'+(p===k)+'">'+n+'</button>').join('')+'</div></div></div>';}

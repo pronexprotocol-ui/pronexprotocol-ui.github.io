@@ -254,6 +254,7 @@ const needLogin=()=>BACKEND==='firebase'&&!fbUser;
 
 /* ================= Atualizações e novidades ================= */
 const CHANGELOG=[
+ {v:'8.1.0',d:'23 dez 2026',items:['O desenho da app voltou a ser o anterior, com as cores, as peças e o Nex de sempre.','Os casos estão em Praticar, e os objetivos e lembretes em Perfil, Definições.']},
  {v:'8.0.3',d:'23 dez 2026',items:['A fotografia de perfil passa a encher o círculo.']},
  {v:'8.0.2',d:'23 dez 2026',items:['Acertos de alinhamento em Aprender, Praticar e Perfil.','No computador, o menu já não sobe quando chegas ao fundo da página.']},
  {v:'8.0.1',d:'23 dez 2026',items:['Sete casos passaram a dizer logo tudo o que é preciso para responder.']},

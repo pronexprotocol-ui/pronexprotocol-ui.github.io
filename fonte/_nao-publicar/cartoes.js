@@ -1,7 +1,7 @@
 /* ==========================================================================
    PRONEX · cartoes.js
    Escreve os cartões que se repetem no site, a partir de um só sítio: os caminhos da app e as capas das matérias.
-   As linhas (.pxk) e os cadernos (.cad) são os mesmos do Study e do Freelancer. O estilo está em comum/pronex.css
+   O cartão (.pxk) é o mesmo do Study e do Freelancer: imagem 16:9 em cima, nome e uma linha de texto. O estilo está em comum/pronex.css
    (entre «cartao:inicio» e «cartao:fim») e o construir.js junta-o ao style.css do site.
 
    Em cada página, o que está entre «cartoes:NOME» e «/cartoes:NOME» é escrito por este ficheiro (não editar à mão).
@@ -11,8 +11,7 @@
 const fs = require('fs'), path = require('path');
 const SRC = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const { pxIco } = require(path.join(__dirname, '..', '..', 'comum', 'icones.js'));
-// os sinais e as cores das matérias vêm de comum/pronex.js, para serem sempre os mesmos da app
-const PX = fs.readFileSync(path.join(__dirname, '..', '..', 'comum', 'pronex.js'), 'utf8'), SINAL = JSON.parse(/var SINAL = (\{.*?\});/.exec(PX)[1]), COR = JSON.parse(/window\.PXCOR = (\{.*?\});/.exec(PX)[1]);
+const COR = { mat: '#7C5CFF', filosofia: '#9FA8FF', portugues: '#FF7A3D', ingles: '#FF6673', desenho: '#E879C0', teologia: '#5FD6E8', modelacao3d: '#2DD4A0', python: '#4F8CFF', psicologia: '#FF8FB1', hca: '#F2B45A' };
 const L = {
   pt: {
     caminhos: [['estudar', 'pronex_study/', 'Estudar', 'Escolhes uma matéria e a app leva-te ao exercício certo.', 'Começar'], ['trabalhos', 'pronex_link/#trabalhos', 'Trabalhos', 'Pede ajuda num projeto ou faz o de outra pessoa.', 'Ver pedidos'], ['comunidade', 'pronex_link/#inicio', 'Comunidade', 'Publicações, turma, dúvidas e conversas.', 'Entrar'], ['servicos', 'servicos.html', 'O teu site', 'Sites e marcas feitos de raiz, desde 150 €.', 'Ver formatos']],
@@ -25,10 +24,11 @@ const L = {
     ver: 'Watch the video', estudar: 'Study'
   }
 };
-const IC = { estudar: 'livro', trabalhos: 'trabalhos', comunidade: 'comunidade', servicos: 'globo' };
+const capa = (r, id, tam) => `<img src="${r}comum/capas/${id}-p.webp" srcset="${r}comum/capas/${id}-p.webp 512w, ${r}comum/capas/${id}.webp 1280w" sizes="${tam}" width="1280" height="720" alt="" loading="lazy" decoding="async">`;
+const seta = pxIco('seta', 15) || '';
 const F = {
-  caminhos: (t, r) => `<div class="pxks dois">${t.caminhos.map(([id, h, n, d]) => `<a class="pxk" href="${/^pronex_/.test(h) ? r + h : h}"><span class="pxq" style="--q:28px" aria-hidden="true">${pxIco(IC[id], 28)}</span><span class="pxk-c"><b>${n}</b><small>${d}</small></span>${pxIco('seguinte', 18)}</a>`).join('')}</div>`,
-  materias: (t, r) => `<div class="cads">${Object.entries(t.materias).map(([id, [n, d]]) => `<a class="cad" style="--xd:${COR[id]}" href="${r}pronex_study/#disciplina/${id}"><span class="cad-c"><span class="pxs1" style="--q:90px" aria-hidden="true"><svg viewBox="18 16 64 68" preserveAspectRatio="xMinYMid meet"><path d="${SINAL[id]}"/></svg></span></span><span><b>${n}</b><small>${d}</small></span></a>`).join('')}</div>`
+  caminhos: (t, r) => `<div class="pxks quatro">${t.caminhos.map(([id, h, n, d, b], i) => `<a class="pxk pxk--g reveal" style="--d:.0${i * 6}s" href="${/^pronex_/.test(h) ? r + h : h}"><span class="pxk-m">${capa(r, id, '(max-width: 639px) 92vw, (max-width: 1099px) 46vw, 330px')}</span><span class="pxk-c"><b>${n}</b><small>${d}</small><span class="pxk-f">${b}${seta}</span></span></a>`).join('')}</div>`,
+  materias: (t, r) => `<div class="pxks fila" role="list">${Object.entries(t.materias).map(([id, [n, d]]) => `<div role="listitem"><a class="pxk" style="--c:${COR[id]}" href="${r}pronex_study/#disciplina/${id}" data-pxvideo="materia-${id}" data-dois data-titulo="${n}" data-ir="${t.estudar} ${n}"><span class="pxk-m">${capa(r, id, '(max-width: 639px) 74vw, 300px')}<i class="pxk-v">${pxIco('tocar', 20, true)}</i></span><span class="pxk-c"><b>${n}</b><small>${d}</small><span class="sr-only"> — ${t.ver}</span></span></a></div>`).join('')}</div>`
 };
 let n = 0;
 for (const [dir, lg, r] of [[SRC, 'pt', ''], [path.join(SRC, 'en'), 'en', '../']]) for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.html'))) {

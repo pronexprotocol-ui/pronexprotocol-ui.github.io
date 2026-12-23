@@ -348,7 +348,7 @@
     if (theme === 'light') root.setAttribute('data-theme', 'light');
     else root.removeAttribute('data-theme');
     // Cores iguais ao fundo de cada tema, para a barra do navegador combinar com a página
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#15181E');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#F4F5FA' : '#090B1A');
     if (themeBtn) {
       // o nome do botão diz o que ele faz a seguir (por isso não leva aria-pressed)
       themeBtn.setAttribute('aria-label', theme === 'light' ? T.toDark : T.toLight);
@@ -2194,20 +2194,54 @@
       window.addEventListener('load', () => setTimeout(() => ['/pronex_study/sw.js', '/pronex_link/sw.js'].forEach((f) => navigator.serviceWorker.register(f).catch(() => {})), 5000));
     }
     const sec = $('#teu-dia');
-    if (!sec) return;                                        // só a página inicial tem este bloco
+    if (!sec) return;                                        // só a página inicial tem «O teu dia»
     // el(etiqueta, classe, texto ou filhos): textContent e createElement, nunca innerHTML, porque o nome é escrito por pessoas
     const el = (tag, cls, c) => { const e = document.createElement(tag); if (cls) e.className = cls; if (typeof c === 'string') e.textContent = c; else if (c) e.append(...c.filter(Boolean)); return e; };
-    // 8.0: o dia da pessoa está no Início da app; aqui fica só a saudação e o caminho para continuar
-    const s0 = st || {}, f0 = fr || {}, foco = s0.foco && typeof s0.foco === 'object' ? s0.foco : {}, espera = n(f0.aTratar);
-    const nome = String(s0.nome || f0.nome || '').trim().split(' ')[0], h = new Date().getHours();
-    const tt = $('#dia-titulo'); tt.textContent = (h >= 5 && h < 13 ? 'Bom dia' : h >= 13 && h < 20 ? 'Boa tarde' : 'Boa noite') + (nome ? ', ' + nome : '');
-    const txt = foco.seg ? (foco.ja ? 'A seguir em ' : 'Começa ') + (foco.ja ? String(foco.nome || '') + ': ' : 'por ') + foco.seg : 'O que tens para hoje está na app';
-    const a = el('a', 'btn btn-primary', foco.ja ? 'Continuar' : 'Abrir a app'); a.href = 'pronex_study/';
-    const cx = el('div', 'dia-1', [tt, el('p', '', txt + '.' + (espera ? ' Tens também ' + conta(espera, 'trabalho à tua espera', 'trabalhos à tua espera') + '.' : '')), a]);
-    $('.container', sec).replaceChildren(cx);
-    // com este bloco, a apresentação da app fica escondida: a saudação passa a ser o título da página
-    tt.setAttribute('role', 'heading'); tt.setAttribute('aria-level', '1');
+    const peca = (nome, px, g) => { const i = el('img', 'px3d'); i.src = 'comum/pecas/' + nome + (g ? '-g' : '') + '.webp'; i.width = i.height = px; i.alt = ''; i.decoding = 'async'; return i; };
+    const liga = (href, cls, c) => { const a = el('a', cls, c); a.href = href; return a; };
+    const cartoes = [];
+    // 1. Estudar: quanto falta para o objetivo de hoje
+    // o dia guardado pode ser de ontem ou mais antigo: aí, hoje ainda não se fez nada
+    const dia = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const agora = new Date(), ontem = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() - 1);
+    const s0 = st || {}, meta = n(s0.meta) || 15, feitos = s0.dia === dia(agora) ? n(s0.hoje) : 0, falta = Math.max(0, meta - feitos), notas = [];
+    const seguidos = s0.dia === dia(agora) || s0.dia === dia(ontem) ? n(s0.seq) : 0;
+    if (s0.dia === dia(agora) && s0.teste != null && s0.teste <= 7) notas.push(s0.teste === 0 ? 'O teste é hoje' : s0.teste === 1 ? 'O teste é amanhã' : 'Teste daqui a ' + s0.teste + ' dias');
+    if (n(s0.rever)) notas.push(conta(n(s0.rever), 'tema para rever', 'temas para rever'));
+    // v6.0: só a matéria que a pessoa pôs à frente, com a capa dela; as outras estão guardadas em Matérias
+    const foco = s0.foco && typeof s0.foco === 'object' ? s0.foco : {}, cid = /^[a-z0-9]{2,14}$/.test(foco.id || '') && window.PXD && window.PXD[foco.id] ? foco.id : 'estudar';
+    const temFoco = cid !== 'estudar', total = n(foco.total), ja = n(foco.feitos), capa = el('img'); capa.src = 'comum/capas/' + cid + '.webp'; capa.alt = ''; capa.width = 1280; capa.height = 720; capa.decoding = 'async';
+    const barra = el('i', 'dia-b'); barra.style.setProperty('--p', total ? Math.min(1, ja / total) : Math.min(1, feitos / meta));
+    const hojeTxt = !falta ? 'Objetivo de hoje cumprido' : feitos ? (falta === 1 ? 'Falta 1 exercício hoje' : 'Faltam ' + falta + ' exercícios hoje') : 'Hoje são ' + conta(meta, 'exercício', 'exercícios');
+    cartoes.push(liga('pronex_study/', 'dia-foco', [capa,
+      el('span', 'dia-t', [el('b', '', temFoco ? String(foco.nome || '') : 'Estudar'), el('span', '', temFoco && foco.seg ? (foco.ja ? 'A seguir: ' : 'Começa por ') + foco.seg : hojeTxt),
+        el('span', 'dia-p', [el('span', '', temFoco && foco.seg ? hojeTxt : 'Hoje'), el('span', '', total ? ja + ' de ' + total : feitos + ' de ' + meta)]), barra, el('span', 'dia-go', foco.ja || feitos ? 'Continuar' : 'Começar')])]));
+    // 2. Trabalhos  3. Comunidade
+    const f0 = fr || {}, espera = n(f0.aTratar), curso = n(f0.trabalhos), convites = n(pontos.trabalhos), msgs = n(pontos.conversas), avisos = n(f0.avisos);
+    const linha = (href, p, titulo, nota) => liga(href, 'dia-c', [peca(p, 72), el('span', 'dia-t', [el('b', '', titulo), el('span', '', nota)])]);
+    cartoes.push(linha('pronex_link/#trabalhos', 'trabalhos', espera ? conta(espera, 'trabalho à tua espera', 'trabalhos à tua espera') : curso ? conta(curso, 'trabalho a decorrer', 'trabalhos a decorrer') : 'Trabalhos', convites ? conta(convites, 'convite por responder', 'convites por responder') : espera || curso ? 'Vê o passo seguinte' : 'Vê os pedidos abertos ou publica o teu'));
+    cartoes.push(linha(msgs ? 'pronex_link/#conversas' : 'pronex_link/#inicio', 'comunidade', msgs ? conta(msgs, 'conversa por ler', 'conversas por ler') : 'Comunidade', avisos ? conta(avisos, 'aviso por ler', 'avisos por ler') : msgs ? 'Abre para responderes' : 'Publicações, turma e dúvidas'));
+    // 4. os números do perfil (os mesmos do cabeçalho do Perfil, nas duas partes)
+    const p1 = s0.perfil || {}, p2 = f0.perfil || {};
+    const nums = el('div', 'dia-n', [['ofensiva', String(seguidos), seguidos === 1 ? 'dia seguido' : 'dias seguidos', 'pronex_study/#perfil'], ['xp', n(p1.xp).toLocaleString('pt-PT'), 'XP no total', 'pronex_study/#ranking'],
+      ['trabalhos', String(n(p2.concluidos)), n(p2.concluidos) === 1 ? 'trabalho feito' : 'trabalhos feitos', 'pronex_link/#perfil'], ['trofeu', Number(p2.media) ? Number(p2.media).toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '–', 'avaliação média', 'pronex_link/#perfil']]
+      .map(([p, v, t, h]) => liga(h, '', [peca(p, 40), el('span', '', [el('b', '', v), el('small', '', t)])])));
+    // 5. o que falta rever, ou o caminho para as matérias guardadas
+    const nRever = n(s0.rever); cartoes.push(linha(nRever ? 'pronex_study/#praticar' : 'pronex_study/#estudar', nRever ? 'alvo' : 'estudar', nRever ? conta(nRever, 'tema para rever', 'temas para rever') : 'As outras matérias', nRever ? notas[0] && /este/.test(notas[0]) ? notas[0] : 'Uns minutos e fica feito' : 'Estão guardadas em Estudar'));
+    const nome = String(s0.nome || f0.nome || '').trim().split(' ')[0], h = agora.getHours();
+    $('#dia-titulo').textContent = (h >= 5 && h < 13 ? 'Bom dia' : h >= 13 && h < 20 ? 'Boa tarde' : 'Boa noite') + (nome ? ', ' + nome : '');
+    $('.dia-grid', sec).append(...cartoes); $('.container', sec).append(nums);
+    // com o painel, a apresentação da app fica escondida: o título da página passa a ser a saudação
+    const tt = $('#dia-titulo'); tt.setAttribute('role', 'heading'); tt.setAttribute('aria-level', '1');
     sec.hidden = false; root.classList.add('tem-dia');
+  }
+
+  // App instalada: a abertura animada da PRONEX, uma vez por sessão (o <head> pôs a classe «abre», que tapa a página até ela começar).
+  function initAbertura() {
+    if (!root.classList.contains('abre')) return;
+    const tira = () => root.classList.remove('abre'), e = document.createElement('script');
+    try { sessionStorage.setItem('pronex-splash', '1'); } catch (x) { /* mostra na mesma */ }
+    e.src = 'comum/abertura.js'; e.onload = () => { window.pxAbertura(tira); requestAnimationFrame(tira); }; e.onerror = tira; document.head.append(e); setTimeout(tira, 6000);
   }
 
   // «O que o teu negócio costuma precisar»: em vez de oito cartões de uma vez, escolhe-se um e aparece só esse.
@@ -2289,7 +2323,7 @@
   initBooking();                  // agenda de conversas (secção 11)
   // Os extras não são essenciais: se um falhar, o resto do site continua a funcionar
   // Cada um corre no seu próprio try/catch, por esta ordem (initPresetStart tem de vir depois de initLangNote)
-  [initOpenNow, initSwipe, initSetores, initTeuDia, initLangNote, initPresetStart].forEach((fn) => {
+  [initAbertura, initOpenNow, initSwipe, initSetores, initTeuDia, initLangNote, initPresetStart].forEach((fn) => {
     try { fn(); } catch (e) { /* segue sem este extra */ }
   });
 

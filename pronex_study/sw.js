@@ -2,7 +2,7 @@
    Guarda a app no telemóvel para funcionar sem internet.
    Para publicar uma atualização: muda VERSION. A app mostra "Nova versão disponível"
    e só passa para a nova versão quando o utilizador carregar em "Atualizar". */
-const VERSION = 'pronex-study-8.0.3';
+const VERSION = 'pronex-study-8.1.0';
 const FILES = [
   './',
   './index.html',
@@ -12,13 +12,21 @@ const FILES = [
   '../comum/icones.js',
   '../comum/pronex.js',
   '../comum/pronex.css',
+  '../comum/abertura.js',
   '../comum/sugestoes.js',
+  '../comum/cristal3d.js',
+  '../comum/nex3d.js',
+  '../comum/nex-fio.js',
   '../comum/logo.webp',
-  '../comum/letras/source-sans-3.woff2',
-  '../comum/letras/source-serif-4.woff2',
-  '../comum/letras/exo-2-nome.woff2',
+  '../comum/abertura/fundo-v.webp',
+  '../comum/nex/guardiao/normal.webp',
+  '../comum/nex/guardiao/ola.webp',
+  '../comum/nex/guardiao/festejar.webp',
+  '../comum/nex/guardiao/pensar.webp',
+  '../comum/nex/guardiao/incentivar.webp',
   './js/guarda.js',
   './icons/pronex-80.webp',
+  './fontes/exo-2-latin.woff2',
   './config.js',
   './ia-worker.js',
   './css/base.css',
@@ -41,6 +49,7 @@ const FILES = [
   './js/aulas.js',
   './js/ajuda.js',
   './js/nex.js',
+  './js/cristal.js',
   './js/nova.js',
   './js/painel.js',
   './js/desafios.js',
@@ -52,7 +61,11 @@ const FILES = [
   './icons/v3/icon-512.png',
   './icons/v3/maskable-512.png',
   './icons/v3/apple-touch-icon.png','./icons/qr.png',
+  './fontes/inter-latin.woff2',
   './fontes/jetbrains-mono-latin.woff2',
+  './fontes/bricolage-latin-700.woff2',
+  './fontes/bricolage-latin-800.woff2',
+  './fontes/bricolage-latin-ext-800.woff2',
   './legal/termos.html',
   './legal/privacidade.html',
   './legal/regras.html',
@@ -83,9 +96,12 @@ self.addEventListener('message', (e) => {
 const DISC = ['filosofia', 'portugues', 'ingles', 'desenho', 'teologia', 'modelacao3d', 'python', 'psicologia', 'hca'];
 // 1.27: o conteúdo fica numa cache com a versão, para o código novo nunca correr com conteúdo antigo.
 const DC = 'pronex-disc-' + VERSION;
+// 6.0: as capas pequenas e altas das matérias também ficam guardadas, para a app ter imagem sem internet
+function prefetchCapas() { return caches.open('pronex-pecas-1').then((c) => Promise.all(['mat', ...DISC].flatMap((d) => ['p', 'v'].map((t) => { const u = new URL('../comum/capas/' + d + '-' + t + '.webp', self.registration.scope).href; return c.match(u).then((h) => h || fetch(u).then((r) => { if (r.ok) return c.put(u, r); })).catch(() => { }); })))); }
 function prefetchDisc() { return caches.open(DC).then((c) => Promise.all(['disc/aulas_mat.json', 'disc/aulas_indice.json', 'disc/desafios_mat.json', '_aulas/videos.json', ...DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json', 'disc/aulas_' + d + '.json', 'disc/desafios_' + d + '.json'])].map((f) => { const u = new URL(f, self.registration.scope).href; return fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); }).catch(() => { }); }))); }
 self.addEventListener('activate', (e) => {
-  caches.delete('pronex-pecas-1').catch(() => { });   // 8.0: as peças 3D, as capas e a mascote saíram da app (são só imagens; os dados não estão aqui)
+  prefetchCapas().catch(() => { });
+  caches.open('pronex-pecas-1').then((c) => c.keys().then((ks) => Promise.all(ks.filter((r) => /\/comum\/(nex\/\w+\.webp|modelos\/nex\.json)$/.test(new URL(r.url).pathname)).map((r) => c.delete(r))))).catch(() => { });   // 6.1: imagens e modelo da mascote anterior
   prefetchDisc().then(() => caches.keys()).then((keys) => Promise.all(keys.filter((k) => k.startsWith('pronex-disc') && k !== DC).map((k) => caches.delete(k)))).catch(() => { });
   e.waitUntil(
     caches.keys()
@@ -115,8 +131,13 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.origin !== location.origin) return;
-  // 6.0: os vídeos passam sempre direto para a internet (são grandes e pedidos aos bocados)
-  if (/\/(videos|aulas-video)\//.test(url.pathname)) return;
+  // 5.0: as peças 3D (comum/pecas/) ficam numa cache comum ao Study, ao Freelancer e ao site; guardam-se à medida que aparecem.
+  // 6.0: também as capas, as poses e o modelo do Nex. Os vídeos passam sempre direto para a internet (são grandes e pedidos aos bocados).
+  if (url.pathname.includes('/comum/videos/')) return;
+  if (/\/comum\/(pecas|capas|nex|modelos)\//.test(url.pathname)) {
+    e.respondWith(caches.open('pronex-pecas-1').then((c) => c.match(req).then((hit) => hit || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }))));
+    return;
+  }
   // Conteúdo das disciplinas (disc/*.json): usa o desta versão; sem rede, o de qualquer versão guardada.
   if (url.pathname.includes('/disc/') && url.pathname.endsWith('.json')) {
     e.respondWith(caches.open(DC).then((c) => c.match(req).then((hit) => hit || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; })
@@ -140,7 +161,7 @@ self.addEventListener('push', (e) => {
   const d = p.data || p;
   const title = String(d.titulo || (p.notification && p.notification.title) || 'Pronex_Study').slice(0, 80);
   const body = String(d.texto || (p.notification && p.notification.body) || '').slice(0, 300);
-  const ideia = /^lembrete-([a-z0-9-]+)$/.exec(d.id || ''); // um lembrete abre o Início com essa ideia
+  const ideia = /^lembrete-([a-z0-9-]+)$/.exec(d.id || ''); // um lembrete abre o que sugere
   e.waitUntil(self.registration.showNotification(title, {
     body, icon: 'icons/v3/icon-192.png', badge: 'icons/v3/icon-192.png', tag: ideia ? 'lembrete' : d.id || undefined, lang: 'pt-PT', data: { url: ideia ? './#ideia/' + ideia[1] : './', ideia: ideia ? ideia[1] : '' }
   }));
