@@ -1,7 +1,7 @@
 /* Pronex_Link · 05-ecra-inicio.js
    Dois ecrãs que até à 0.25 estavam juntos no «Início» do Freelancer (o Início passou a ser um só, o da PRONEX):
      · ecraTrabalhos (Trabalhos > Resumo): o que tenho para fazer, convites, prazos, reuniões e pedidos para mim;
-     · ecraInicio (Comunidade > Publicações): o que os outros publicam, sugestões de pessoas e o mural.
+     · ecraInicio (Comunidade > Mural): o que os outros publicam, sugestões de pessoas e o mural.
    O endereço das publicações continua a ser #inicio, para as ligações antigas funcionarem. */
 'use strict';
 /* 0.22: «Os teus primeiros passos» fica numa linha (título, progresso e o passo seguinte) e abre ao tocar.
@@ -14,7 +14,7 @@ function blocoAnuncio() {
   return an && anVisto !== String(an.em) ? '<div class="aviso anuncio" role="status"><div><b>Da administração</b><p>' + ligacoes(esc(an.texto)) + '</p></div><button type="button" class="x" data-a="fechar-anuncio" data-em="' + an.em + '" aria-label="Fechar o anúncio">' + ico('fechar') + '</button></div>' : '';
 }
 function ecraTrabalhos() {
-  const eu = Loja.eu(), h = new Date().getHours(), ola = h < 12 ? 'Bom dia' : h < 20 ? 'Boa tarde' : 'Boa noite';
+  const eu = Loja.eu();
   const meus = Loja.emCurso(), convs = Loja.convites(), paraTi = Loja.paraTi().slice(0, 3), comp = Loja.completo(DB.eu);
   const porAvaliar = DB.pedidos.filter(p => p.freelancerUid === DB.eu && p.estado === 'concluido' && !p.avalDono);
   const abertos = DB.pedidos.filter(p => p.estado === 'aberto' && p.uid !== DB.eu && Loja.visivel(p) && !paraTi.includes(p)).slice(0, 3);
@@ -22,8 +22,8 @@ function ecraTrabalhos() {
   // 0.25: pedido por acabar (o rascunho guarda-se sozinho enquanto se escreve)
   const rasc = Loja.rascunho(), temRasc = rasc && (String(rasc.titulo || '').trim() || String(rasc.precisa || '').trim());
   const avisoRasc = temRasc ? '<div class="card rasc1"><div><b>Tens um pedido por acabar</b><span class="muted sm">' + esc(String(rasc.titulo || rasc.precisa || '').trim().slice(0, 70)) + '</span></div><div class="acoes"><button type="button" class="btn mini pri" data-a="novo-pedido">Continuar</button><button type="button" class="btn mini" data-a="descartar-rascunho">Descartar</button></div></div>' : '';
-  // 6.0: a mesma capa das matérias, com os dois caminhos desta parte da app
-  const hero = '<div class="fc-capa fc-trab" style="--xd:#22A6F7">' + pxCapa('trabalhos', { auto: true }) + '<div class="fc-txt"><h2>Pede ajuda a quem sabe. Mostra o que sabes fazer.</h2><p>Cada trabalho feito conta para o portefólio.</p><button type="button" class="fc-go" data-a="novo-pedido">Publicar um pedido</button><button type="button" class="fc-vidro" data-a="ir" data-v="pedidos">Ver pedidos abertos</button></div></div>';
+  // 8.0: o mesmo bloco do «passo seguinte» do Início, com os dois caminhos desta parte da app
+  const hero = '<section class="passo fc-trab"><div class="passo-t"><div><h2>Pede ajuda a quem sabe. Mostra o que sabes fazer.</h2></div><p>Cada trabalho feito fica no teu portefólio.</p><button type="button" class="btn pri" data-a="novo-pedido">Publicar um pedido</button><button type="button" class="liga" data-a="ir" data-v="pedidos">Ver pedidos abertos</button></div></section>';
   // Quem já tem convites ou trabalhos vê-os primeiro; quem ainda não tem começa pelo convite a publicar.
   const temTrabalho = convs.length || meus.length || porAvaliar.length;
   let esq = (temTrabalho ? '' : hero) + avisoRasc;
@@ -54,7 +54,7 @@ function ecraTrabalhos() {
   dir += '<div class="col"><h2 class="h2">Pedidos recentes<button type="button" data-a="ir" data-v="pedidos">Ver todos</button></h2>' + (abertos.length ? '<div class="lista">' + abertos.map(p => cartaoPedido(p)).join('') + '</div>' : vazio('Não há mais pedidos abertos', 'Quando alguém publicar um pedido, aparece aqui.', '', 'trabalhos')) + '</div>';
   const des = Loja.desafio();
   if (des) dir += '<div class="card desafio"><h2>Desafio do mês</h2><b class="quebra">' + esc(des.titulo) + '</b><p>' + ligacoes(esc(des.texto)) + '</p><span class="muted sm">' + (des.area ? esc(AREA(des.area).nome) + ' · ' : '') + 'Até ' + esc(diaCurto(des.ate)) + '</span><button type="button" class="btn mini" data-a="novo-pedido-desafio">Publicar um pedido para o desafio</button></div>';
-  return '<h1 class="ola">' + ola + ', ' + esc(eu.nome.replace(/^Prof\.\s*/i, '').split(' ')[0]) + '</h1><div class="two"><div class="col g22">' + esq + '</div><div class="col g22">' + dir + '</div></div>';
+  return '<div class="pagehead"><h1>Trabalhos</h1></div><div class="two"><div class="col g22">' + esq + '</div><div class="col g22">' + dir + '</div></div>';
 }
 function ecraInicio() {
   if (NAV.sub && NAV.sub.t === 'post') return ecraPost(NAV.sub.id);
@@ -64,5 +64,5 @@ function ecraInicio() {
   const mural = Loja.mural();
   if (mural.length) dir += '<div class="col"><h2 class="h2">Mural da comunidade</h2><div class="mural">' + mural.map(p => '<button type="button" class="mural-i" data-a="ver-pedido" data-id="' + esc(p.id) + '"><img loading="lazy" decoding="async" src="' + imgSegura(p.entrega.img) + '" alt=""><span>' + esc(p.titulo) + '</span></button>').join('') + '</div></div>';
   if (dest.length) dir += '<div class="card"><h2>Quem mais ajudou este mês</h2>' + dest.map((d, i) => '<div class="exp"><span class="lugar">' + (i + 1) + '</span>' + quemBtn(d.p, d.n === 1 ? '1 trabalho concluído' : d.n + ' trabalhos concluídos') + '</div>').join('') + '</div>';
-  return pagina('Publicações') + '<div class="two"><div class="col g22">' + blocoAnuncio() + blocoFeed() + '</div><div class="col g22">' + dir + '</div></div>';
+  return pagina('Mural') + '<div class="two"><div class="col g22">' + blocoAnuncio() + blocoFeed() + '</div><div class="col g22">' + dir + '</div></div>';
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- 0.20: política de segurança do conteúdo (como no Study): só corre código desta pasta, do Firebase e do login Google. O sha256 é o do script do tema logo abaixo; muda-o se mudares esse script. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tmoe6LixUwldg0Ikow2ueMduYmI5xW4We3L1UNpldJ0=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com wss://*.firebaseio.com http://localhost:* http://127.0.0.1:*; frame-src 'self' https://pronex-study.firebaseapp.com https://*.google.com https://apis.google.com http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lBo4RdXahtNw9cmL4zf9ga7/HzbcaSOTsxKvMP0ZWmk=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com wss://*.firebaseio.com http://localhost:* http://127.0.0.1:*; frame-src 'self' https://pronex-study.firebaseapp.com https://*.google.com https://apis.google.com http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Trabalhos e Comunidade · PRONEX</title>
 <meta name="description" content="PRONEX, trabalhos e comunidade: pede ajuda a quem sabe e mostra o que sabes fazer. Pedidos, freelancers e portefólio para alunos e professores.">
@@ -32,7 +32,7 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/comum/abertura/arranque-2048x2732.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script>/* tema aplicado antes da primeira pintura */try{if(JSON.parse(localStorage.getItem('pronex-link-v1')||'{}').tema==='claro')document.documentElement.classList.add('claro');}catch(e){}</script>
+<script>/* tema aplicado antes da primeira pintura: o que a pessoa escolheu (é o mesmo em toda a app) ou o do aparelho */try{var _t=localStorage.getItem('pronex-tema-comum')||JSON.parse(localStorage.getItem('x13-theme')||'"auto"');if(_t==='claro'||(_t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.classList.add('claro');}catch(e){}</script>
 <link rel="stylesheet" href="css/app.css">
 <!-- 0.16: o que é igual em toda a app PRONEX (topo, menu e ecrã de arranque). Igual em pronex_study/css/marca.css. -->
 <link rel="stylesheet" href="css/marca.css">

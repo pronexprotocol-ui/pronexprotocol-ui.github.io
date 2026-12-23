@@ -1,8 +1,9 @@
-/* Pronex_Study · aulas.js (7.0)
+/* Pronex_Study · aulas.js (8.0)
    O separador «Aprender»: a explicação de cada tópico que tem exercícios.
      índice   os temas da matéria em foco e, em cada um, os tópicos: por ler, lida ou praticada;
+     vídeo    se houver uma aula gravada desse tópico (_aulas/videos.json), aparece no topo da página;
      aula     uma página por tópico: pergunta, definição, partes, exemplo por passos, erro comum e uma pergunta rápida;
-     folha    o cartão de um tópico, com os três passos: Aprender, Praticar e Rever (abre-se ao tocar num cristal);
+     folha    o cartão de um tópico, com os três passos: Aprender, Praticar e Rever (abre-se ao tocar num tópico);
      parte    a parte da aula que explica um exercício (usada por js/ajuda.js e pelo Nex).
    Os textos vêm de disc/aulas_<matéria>.json, feitos a partir de _aulas/*.txt (ver _aulas/LEIA-ME.md).
    O que já foi lido fica em «x70-aulas»: { matéria: { tópico: data } }. Só se acrescenta; nunca se apaga. */
@@ -88,9 +89,9 @@ const AULAS = (() => {
       + (parte ? '<div class="au-mais1"><button type="button" class="btn" data-passo>Ver o passo seguinte</button><button type="button" class="au-liga" data-passos>Ver todos</button></div>' : '');
   }
   const bloco = (b, i, aberto) => '<section class="au-b' + (b.x ? ' ex' : '') + '" data-b="' + i + '"' + (b.h ? ' id="au-b' + i + '"' : '') + '>'
-    + (b.x ? '<header>' + pxPeca('degraus', 44) + '<div><small>Exemplo resolvido</small><h2>' + linha(b.h) + '</h2></div></header>' : b.h ? '<h2>' + linha(b.h) + '</h2>' : '')
+    + (b.x ? '<header><small>Exemplo resolvido</small><h2>' + linha(b.h) + '</h2></header>' : b.h ? '<h2>' + linha(b.h) + '</h2>' : '')
     + b.c.map(c => conteudo(c, aberto)).join('') + '</section>';
-  const aviso = (peca, titulo, texto, classe) => '<section class="au-av ' + classe + '">' + pxPeca(peca, 56) + '<div><h2>' + titulo + '</h2>' + texto + '</div></section>';
+  const aviso = (peca, titulo, texto, classe) => '<section class="au-av ' + classe + '"><h2>' + pxPeca(peca, 48) + titulo + '</h2>' + texto + '</section>';
   const definicao = (d, n) => n.formula ? '<div class="au-form">' + helpCard(n.formula) + '</div>'
     : n.ficha && n.ficha.texto ? '<section class="au-def" data-b="-1"><h2>Em poucas palavras</h2><p>' + E(n.ficha.texto) + '</p>' + (n.ficha.exemplo ? '<div class="au-ex1"><b>Exemplo</b>' + (d === 'python' ? '<pre class="au-cod"><code>' + E(n.ficha.exemplo) + '</code></pre>' : '<p>' + E(n.ficha.exemplo) + '</p>') + '</div>' : '') + '</section>' : '';
   // o corpo da aula é igual na página e na folha que se abre a meio de um exercício
@@ -101,7 +102,7 @@ const AULAS = (() => {
   function ligarPassos(el) {
     el.querySelectorAll('[data-passo],[data-passos]').forEach(b => b.onclick = () => {
       const c = b.parentNode, L = [...c.previousElementSibling.children], esc1 = L.filter(x => x.hidden);
-      (b.hasAttribute('data-passos') ? esc1 : esc1.slice(0, 1)).forEach(x => { x.hidden = false; x.classList.add('novo'); }); pxSom('toque');
+      (b.hasAttribute('data-passos') ? esc1 : esc1.slice(0, 1)).forEach(x => { x.hidden = false; x.classList.add('novo'); });
       if (!L.some(x => x.hidden)) c.remove();
     });
   }
@@ -124,7 +125,7 @@ const AULAS = (() => {
       const p = P[+c.dataset.p], i = +b.dataset.o, ok = i === p.a, L = [...c.querySelectorAll('[data-o]')], limpa = s => E(String(s).replace(/^(Certo|Errado):\s*/i, ''));
       L.forEach((x, k) => { x.disabled = true; if (k === p.a) x.classList.add('ok'); else if (k === i) x.classList.add('mal'); });
       c.querySelector('.au-re').innerHTML = '<b>' + (ok ? 'Certo.' : 'Ainda não.') + '</b> ' + (p.html ? '<ol>' + p.ex + '</ol>' : (!ok && p.pq && p.pq[i] ? limpa(p.pq[i]) + ' ' : '') + limpa(p.ex || (p.pq || [])[p.a] || ''));
-      pxSom(ok ? 'certo' : 'errado'); if (ok) pxEstilhacosDe(b, 14, ['#38E4B2', '#FFFFFF', '#7FDDFF']);
+      pxSom(ok ? 'certo' : 'errado');
     }));
   }
 
@@ -169,31 +170,42 @@ const AULAS = (() => {
   /* ================= 8. A página de uma aula ================= */
   function pagina(el, d, I, X, a) {
     const n = X.n; S.ultima = { d, id: n.id, nome: n.lab }; const L = todos({ grupos: [X.g] }), i = L.findIndex(x => x.n.id === n.id), seg = L[i + 1], ant = L[i - 1], p = passoCerto(n);
-    const estado = [['aula', 'Aprender', lida(d, n.id) || n.feito, true], ['alvo', 'Praticar', n.feito, false], ['ampulheta', 'Rever', n.feito && !n.apaga, false]];
     el.innerHTML = '<article class="au" style="--xd:' + cor(d) + '"><div class="au-barra" aria-hidden="true"><i></i></div>'
-      + '<header class="au-topo"><div class="au-nav"><button type="button" class="fc-vidro" id="au-volta">' + pxIco('voltar', 16) + ({ home: 'Hoje', disc: 'Trilho', module: 'Trilho', nex: 'Nex' }[S.volta] || 'Aulas') + '</button>' + ('speechSynthesis' in window && d !== 'ingles' ? '<button type="button" class="fc-vidro" id="au-ouvir">' + pxIco('som', 16) + '<span>Ouvir</span></button>' : '') + '</div>'
-      + '<div class="au-tit"><div><p>' + E(X.t.t) + '</p><h1>' + E(n.lab) + '</h1><p class="au-min">' + a.min + ' min de leitura · ' + pl(n.n, 'exercício', 'exercícios') + '</p></div>' + pxPeca((PXD[d] || ['estudar'])[0], 124) + '</div>'
-      + '<ol class="au-tres">' + estado.map(x => '<li class="' + (x[2] ? 'ja' : '') + (x[3] ? ' aqui' : '') + '">' + (x[2] ? pxIco('certo', 15) : '') + x[1] + '</li>').join('') + '</ol></header>'
+      + '<header class="au-topo"><div class="au-nav"><button type="button" class="volta" id="au-volta">' + pxIco('voltar', 18) + ({ home: 'Início', disc: 'Tópicos', module: 'Tópicos', nex: 'Perguntar' }[S.volta] || 'Aulas') + '</button>' + ('speechSynthesis' in window && d !== 'ingles' ? '<button type="button" class="volta" id="au-ouvir">' + pxIco('som', 18) + '<span>Ouvir</span></button>' : '') + '</div>'
+      + '<div class="au-tit">' + pxSinal(d, 56) + '<div><h1>' + E(n.lab) + '</h1><p class="au-min">' + E(X.t.t) + '. ' + a.min + ' min de leitura' + (lida(d, n.id) ? ', já lida' : '') + '.</p></div></div></header>'
       + '<div class="au-col"><div class="au-txt">'
-      + '<section class="au-q">' + pxPeca('pergunta', 72) + '<div><h2>' + E(a.q) + '</h2><p>Pensa numa resposta antes de continuares.</p></div></section>'
+      + '<div id="au-video"></div><section class="au-q"><h2>' + E(a.q) + '</h2><p>Pensa numa resposta antes de continuares.</p></section>'
       + corpo(d, n, a, false) + '<div id="au-termos"></div><div id="au-pergs"></div><div class="au-fim" aria-hidden="true"></div>'
-      + '<section class="au-seg"><div class="au-fez">' + pxPeca('marcador', 64) + '<div><h2>Agora põe à prova</h2><p>' + (n.feito ? 'Já praticaste este tópico. Podes repetir com outra ordem.' : 'Quem pratica logo a seguir lembra-se mais tempo.') + '</p></div></div>'
-      + n.passos.map((x, k) => '<button type="button" class="btn ' + (x === p ? 'pri' : '') + '" data-pr="' + k + '">' + (x.kind === 'p' ? 'Fazer o projeto' : n.passos.length > 1 && x.nome ? E(x.nome) : 'Praticar este tópico') + ' · ' + (x.kind === 'p' ? pl(x.n, 'tarefa', 'tarefas') : pl(x.n, 'exercício', 'exercícios')) + '</button>').join('')
-      + '<button type="button" class="btn" id="au-nex">' + pxNex('cara', 30) + 'Tenho uma dúvida</button></section>'
+      + '<section class="au-seg"><div class="au-fez"><h2>Agora põe à prova</h2><p>' + (n.feito ? 'Já praticaste este tópico. Podes repetir com outra ordem.' : 'Quem pratica logo a seguir lembra-se mais tempo.') + '</p></div>'
+      + n.passos.map((x, k) => '<button type="button" class="btn ' + (x === p ? 'pri' : '') + '" data-pr="' + k + '">' + (x.kind === 'p' ? 'Fazer o projeto' : n.passos.length > 1 && x.nome ? E(x.nome) : 'Praticar') + ': ' + (x.kind === 'p' ? pl(x.n, 'tarefa', 'tarefas') : pl(x.n, 'exercício', 'exercícios')) + '</button>').join('')
+      + '<button type="button" class="btn ghost" id="au-nex">Tenho uma dúvida</button></section>'
       + (seg || ant ? '<nav class="au-vz" aria-label="Outras aulas">' + (ant ? '<button type="button" data-topico="' + E(ant.n.id) + '"><small>Antes desta</small><b>' + E(ant.n.lab) + '</b></button>' : '<span></span>') + (seg ? '<button type="button" class="d" data-topico="' + E(seg.n.id) + '"><small>A seguir</small><b>' + E(seg.n.lab) + '</b></button>' : '') + '</nav>' : '')
       + '<p class="au-font">Baseado em: ' + E(n.ficha && n.ficha.pag ? I.fonte + ', pág. ' + n.ficha.pag : I.fonte) + '. Encontraste um erro? <button type="button" class="au-liga" data-xdrep="aula ' + E(n.id) + '" data-disc-rep="' + d + '">Avisa-nos</button></p></div>'
       + '<aside class="au-lado"><nav aria-label="Partes desta aula"><b>Nesta aula</b>' + a.b.filter(b => b.h).map(b => '<button type="button" data-p="' + a.b.indexOf(b) + '">' + linha(b.h) + '</button>').join('') + '</nav></aside></div></article>';
     const q = s => el.querySelector(s), art = q('.au');
     q('#au-volta').onclick = voltar; const ov = q('#au-ouvir'); if (ov) ov.onclick = () => ouvir(ov, art);
     ligarPassos(art);
-    el.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => { marcar(d, n.id); calar(); pxEstilhacosDe(b, 16); praticar(d, n.passos[+b.dataset.pr]); });
+    el.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => { marcar(d, n.id); calar(); praticar(d, n.passos[+b.dataset.pr]); });
     el.querySelectorAll('[data-topico]').forEach(b => b.onclick = () => abrir(d, b.dataset.topico));
     el.querySelectorAll('.au-lado [data-p]').forEach(b => b.onclick = () => { const s = q('#au-b' + b.dataset.p); if (s) s.scrollIntoView({ block: 'start', behavior: pxCalmo() ? 'auto' : 'smooth' }); });
     q('#au-nex').onclick = () => perguntarAoNex(d, n);
     
     termos(d, n, a).then(T => { const c = q('#au-termos'); if (!c || !T.length) return; c.innerHTML = '<section class="au-gl"><h2>Palavras desta aula</h2>' + T.map(g => '<details><summary>' + E(g.termo) + '</summary><p>' + E(g.def) + '</p></details>').join('') + '</section>'; });
     perguntas(d, n).then(P => { const c = q('#au-pergs'); if (!c || !P.length) return; c.innerHTML = '<section class="au-ps"><h2>Confirma se percebeste</h2>' + P.map(perguntaHTML).join('') + '</section>'; ligarPerguntas(c, P); }).catch(() => { });
-    seguirLeitura(art, () => { if (marcar(d, n.id)) { const li = q('.au-tres li'); if (li) { li.classList.add('ja'); li.innerHTML = pxIco('certo', 15) + 'Aprender'; } } });
+    video(d, n.id).then(v => { const c = q('#au-video'); if (c && v) mostrarVideo(c, v, n.lab); });
+    seguirLeitura(art, () => { marcar(d, n.id); });
+  }
+  /* A aula gravada. _aulas/videos.json diz que tópicos têm vídeo: { "matéria": { "tópico": { fonte: "youtube" | "ficheiro", id | src, capa, min, partes: [[segundos, nome]] } } }.
+     Do YouTube só se carrega alguma coisa depois de se tocar no botão (youtube-nocookie.com). */
+  let VID = null; const video = (d, id) => (VID = VID || fetch('_aulas/videos.json').then(r => r.ok ? r.json() : {}).catch(() => { VID = null; return {}; })).then(V => (V[d] || {})[id] || null);
+  function mostrarVideo(c, v, nome) {
+    const tempo = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    c.innerHTML = '<section class="vaula"><div class="vaula-q"><button type="button" aria-label="Ver a aula em vídeo: ' + E(nome) + '">' + (v.capa ? '<img src="' + E(v.capa) + '" alt="">' : '') + '<i>' + pxIco('tocar', 28, true) + '</i></button></div>' + (v.partes ? '<div class="vaula-c">' + v.partes.map(p => '<button type="button" data-s="' + (+p[0]) + '"><span>' + tempo(+p[0]) + '</span><span>' + E(p[1]) + '</span></button>').join('') + '</div>' : '') + '</section>';
+    const q = c.querySelector('.vaula-q'); const tocar = s => {
+      if (v.fonte === 'youtube') { if (!/^[\w-]{6,20}$/.test(v.id)) return; q.innerHTML = '<iframe title="' + E(nome) + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&cc_lang_pref=pt&start=' + (s | 0) + '"></iframe>'; }
+      else { let e = q.querySelector('video'); if (!e) { q.innerHTML = '<video controls playsinline preload="metadata"' + (v.capa ? ' poster="' + E(v.capa) + '"' : '') + ' src="' + E(v.src) + '">' + (v.legendas ? '<track kind="captions" srclang="pt" label="Português" default src="' + E(v.legendas) + '">' : '') + '</video>'; e = q.querySelector('video'); } e.currentTime = s | 0; e.play().catch(() => { }); }
+    };
+    c.querySelector('.vaula-q>button').onclick = () => tocar(0); c.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { tocar(+b.dataset.s); q.scrollIntoView({ block: 'nearest' }); });
   }
   // a barra de leitura no topo e o momento em que se chega ao fim
   let fimLeitura = null;
@@ -212,27 +224,27 @@ const AULAS = (() => {
 
   /* ================= 9. O índice ================= */
   // um tema que se abre e fecha; é o mesmo no índice das aulas e no trilho de cada matéria
-  const tema = (o, dentro) => '<details class="tm" data-tm="' + E(o.k) + '"' + (o.aberto ? ' open' : '') + '><summary><span class="tm-n">' + o.n + '</span><span><b>' + E(o.t) + '</b>' + (o.sub ? '<small>' + E(o.sub) + '</small>' : '') + '</span><em class="' + (o.feitos === o.total ? 'ja' : '') + '">' + o.feitos + ' de ' + o.total + '</em></summary>' + dentro + '</details>';
+  const tema = (o, dentro) => '<details class="tm" data-tm="' + E(o.k) + '"' + (o.aberto ? ' open' : '') + '><summary><span><b>' + E(o.t) + '</b>' + (o.sub ? '<small>' + E(o.sub) + '</small>' : '') + '</span><em class="' + (o.feitos === o.total ? 'ja' : '') + '">' + o.feitos + ' de ' + o.total + '</em>' + pxIco('baixo', 18) + '</summary>' + dentro + '</details>';
   // o convite para ler as aulas, no topo do trilho de cada matéria
-  const convite = d => '<button type="button" class="fc-guard" data-aulas="' + d + '">' + pxPeca('aula', 52) + '<span><b>Ler as aulas</b><small>A explicação de cada tópico, com exemplos</small></span>' + pxIco('seguinte', 18) + '</button>';
+  const convite = d => '<button type="button" class="lin" data-aulas="' + d + '">' + pxPeca('aula', 56) + '<span><b>Ler as aulas</b><small>A explicação de cada tópico, com exemplos</small></span>' + pxIco('seguinte', 18) + '</button>';
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-aulas]'); if (b) abrirIndice(b.dataset.aulas); });
-  const cristal = (d, n) => { const m = n.feito ? 'done' : lida(d, n.id) || n.meio ? 'prog' : document.documentElement.classList.contains('x13light') ? 'claro' : 'new'; return '<i class="apr-c' + (m === 'done' || m === 'prog' ? ' on' : '') + (n.apaga ? ' apaga' : '') + '" style="--g:' + (window.CR ? CR.hexFacets(n.id, cor(d), m).replace(/"/g, "'") : cor(d)) + '" aria-hidden="true">' + n.ic + '</i>'; };
-  const estadoTxt = (d, n) => n.apaga ? 'Está na altura de rever' : n.feito ? 'Praticado · ' + n.coroas + ' de 3 coroas' : lida(d, n.id) ? 'Lida · falta praticar' : n.meio ? 'Prática a meio' : minutos(d, n.id) + ' min · ' + pl(n.n, 'exercício', 'exercícios');
-  const linhaTopico = (d, x) => '<li data-busca="' + E((x.n.lab + ' ' + x.t.t + ' ' + ((de(d, x.n.id) || {}).q || '')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')) + '"><button type="button" data-topico="' + E(x.n.id) + '">' + cristal(d, x.n) + '<span><b>' + E(x.n.lab) + '</b><small>' + estadoTxt(d, x.n) + '</small></span>' + pxIco('seguinte', 18) + '</button></li>';
+  // o ponto de cada tópico: vazio por ver, meio cheio depois de lido, com o visto depois de praticado
+  const ponto = (d, n) => '<i class="pt' + (n.feito ? ' ja' : lida(d, n.id) || n.meio ? ' meio' : '') + '" aria-hidden="true">' + (n.feito ? pxIco('certo', 14) : '') + '</i>';
+  const estadoTxt = (d, n) => n.apaga ? 'Está na altura de rever' : n.feito ? 'Praticado, ' + n.coroas + ' de 3 coroas' : lida(d, n.id) ? 'Lida, falta praticar' : n.meio ? 'Prática a meio' : minutos(d, n.id) + ' min, ' + pl(n.n, 'exercício', 'exercícios');
+  const linhaTopico = (d, x) => '<li data-busca="' + E((x.n.lab + ' ' + x.t.t + ' ' + ((de(d, x.n.id) || {}).q || '')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')) + '"><button type="button" data-topico="' + E(x.n.id) + '">' + ponto(d, x.n) + '<span><b>' + E(x.n.lab) + '</b><small>' + estadoTxt(d, x.n) + '</small></span></button></li>';
   function paginaIndice(el, d, I) {
     const g = I.grupos.find(x => x.k === (S.grupo || I.atual)) || I.grupos[0], L = todos({ grupos: [g] }), feitas = L.filter(x => lida(d, x.n.id) || x.n.feito).length, seg = aSeguir(I, g), aberto = seg ? seg.t.k : g.temas[0] && g.temas[0].k;
-    el.innerHTML = '<div class="apr" style="--xd:' + cor(d) + '"><div class="pagehead"><h1>Aprender ' + E(FOCO.curto(d)) + '</h1><p class="muted">Primeiro percebes a matéria, depois praticas. Cada tópico tem a sua explicação.</p></div>'
-      + (seg ? '<button type="button" class="apr-seg" data-topico="' + E(seg.n.id) + '">' + pxPeca('aula', 116) + '<span><small>' + (feitas ? 'A seguir' : 'Começa aqui') + ' · ' + minutos(d, seg.n.id) + ' min</small><b>' + E(seg.n.lab) + '</b><em>' + E((de(d, seg.n.id) || {}).q || seg.t.t) + '</em><span class="apr-go">Ler a aula ' + pxIco('seta', 18) + '</span></span></button>'
-        : '<div class="apr-seg feito">' + pxPeca('marcador', 116) + '<span><b>Já leste ou praticaste tudo aqui</b><em>Volta aos tópicos que estão na altura de rever, ou escolhe outra matéria.</em></span></div>')
-      + '<div class="apr-bar"><label class="apr-pq">' + pxIco('procurar', 18) + '<input type="search" id="apr-q" placeholder="Procurar um tópico" aria-label="Procurar um tópico" value="' + E(S.filtro) + '"></label><button type="button" class="btn" id="apr-mud" aria-label="Mudar matéria">' + pxIco('baixo', 16) + 'Mudar</button></div>'
+    el.innerHTML = '<div class="apr" style="--xd:' + cor(d) + '"><header class="mt"><div class="mt-q">' + pxSinal(d, 64) + '<div><h1>' + E(FOCO.nome(d)) + '</h1><div class="prog" role="img" aria-label="' + feitas + ' de ' + L.length + ' aulas"><i style="--p:' + (L.length ? feitas / L.length : 0).toFixed(3) + '"></i></div><p>' + feitas + ' de ' + L.length + ' aulas vistas</p></div></div></header>'
+      + (seg ? '<button type="button" class="lin apr-seg" data-topico="' + E(seg.n.id) + '"><span><small>' + (feitas ? 'A seguir' : 'Começa aqui') + ', ' + minutos(d, seg.n.id) + ' min</small><b>' + E(seg.n.lab) + '</b><small>' + E((de(d, seg.n.id) || {}).q || seg.t.t) + '</small></span>' + pxIco('seta', 20) + '</button>'
+        : '<p class="apr-seg feito">Já viste tudo o que há aqui. Volta aos tópicos que estão na altura de rever, ou escolhe outra matéria.</p>')
+      + '<div class="apr-bar"><label class="apr-pq">' + pxIco('procurar', 18) + '<input type="search" id="apr-q" placeholder="Procurar um tópico" aria-label="Procurar um tópico" value="' + E(S.filtro) + '"></label><button type="button" class="btn ghost" id="apr-mud">Mudar matéria</button></div>'
       + (I.grupos.length > 1 ? '<div class="xdyears" role="tablist" aria-label="Ano">' + I.grupos.map(x => '<button type="button" role="tab" aria-selected="' + (x === g) + '" class="' + (x === g ? 'on' : '') + '" data-g="' + x.k + '">' + E(x.n) + '</button>').join('') + '</div>' : '')
       + (g.nota ? '<p class="xdnote">' + E(g.nota) + '</p>' : '')
-      + '<p class="apr-prog"><span role="img" aria-label="' + feitas + ' de ' + L.length + ' aulas"><i style="--p:' + (L.length ? feitas / L.length : 0).toFixed(3) + '"></i></span>' + feitas + ' de ' + L.length + ' aulas</p>'
       + '<div class="apr-temas">' + g.temas.map((t, i) => { const f = t.nos.filter(n => lida(d, n.id) || n.feito).length; return tema({ n: i + 1, t: t.t, sub: t.sub, feitos: f, total: t.nos.length, aberto: t.k === aberto, k: t.k }, '<ul>' + t.nos.map(n => linhaTopico(d, { t, n })).join('') + '</ul>'); }).join('') + '</div>'
-      + '<div class="apr-con"><h2>Para consultar</h2><div class="fp-t">' + (d === 'mat' ? [['form', 'matematica', 'Fórmulas'], ['calc', 'alvo', 'Calculadora']] : [['tools', 'texto', 'Fichas e glossário']]).concat([['nex', 'lupa', 'Pergunta ao Nex']]).map(x => '<button type="button" data-con="' + x[0] + '">' + pxPeca(x[1], 44) + '<span>' + x[2] + '</span></button>').join('') + '</div></div>'
+      + '<div class="apr-con"><h2>Para consultar</h2><div class="fp-t">' + (d === 'mat' ? [['form', 'texto', 'Fórmulas'], ['calc', 'degraus', 'Calculadora']] : [['tools', 'texto', 'Fichas e glossário']]).concat([['nex', 'juntos', 'Perguntar ao Nex']]).map(x => '<button type="button" data-con="' + x[0] + '">' + pxPeca(x[1], 44) + '<span>' + x[2] + '</span></button>').join('') + '</div></div>'
       + '<p class="apr-nada" hidden>Nenhum tópico com esse nome neste ano. Experimenta outra palavra ou pergunta ao Nex.</p></div>';
     const q = s => el.querySelector(s);
-    el.querySelectorAll('[data-topico]').forEach(b => b.onclick = () => { pxSom('abrir'); abrir(d, b.dataset.topico); });
+    el.querySelectorAll('[data-topico]').forEach(b => b.onclick = () => abrir(d, b.dataset.topico));
     el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.grupo = b.dataset.g; desenhar(); });
     el.querySelectorAll('[data-con]').forEach(b => b.onclick = () => { const k = b.dataset.con; if (k === 'nex') pxMenu.abrir('nex'); else if (k === 'form') { modTab = 'form'; go('module'); } else if (k === 'calc') X11.tool('calc'); else XD.fazer(d, 'tools'); });
     q('#apr-mud').onclick = () => FOCO.escolher({ fica: 'aprender' });
@@ -266,13 +278,13 @@ const AULAS = (() => {
   function folha(d, id, passoId) {
     return Promise.all([indice(d), carregar(d).catch(() => null)]).then(([I]) => {
       const X = topico(I, String(id).replace(/~p$/, '')); if (!X) return; const n = X.n, a = de(d, n.id), jaLeu = lida(d, n.id), passo = n.passos.find(p => p.id === (passoId == null ? id : passoId)) || passoCerto(n), rec = n.apaga ? 2 : !jaLeu && !n.feito && !n.meio && a ? 0 : 1;
-      const linhaP = (k, peca, tit, txt, attr, off) => '<li class="' + (k === rec ? 'rec' : '') + '"><button type="button" ' + attr + (off ? ' disabled' : '') + '>' + pxPeca(peca, 52) + '<span><b>' + tit + '</b><small>' + txt + '</small></span>' + (off ? '' : pxIco(k === rec ? 'seta' : 'seguinte', 18)) + '</button></li>';
+      const linhaP = (k, peca, tit, txt, attr, off) => '<li class="' + (k === rec ? 'rec' : '') + '"><button type="button" ' + attr + (off ? ' disabled' : '') + '>' + pxPeca(peca, 56) + '<span><b>' + tit + '</b><small>' + txt + '</small></span>' + (off ? '' : pxIco(k === rec ? 'seta' : 'seguinte', 18)) + '</button></li>';
       const s = X11.sheet(n.lab, '<div class="at" style="--xd:' + cor(d) + '"><p class="at-t">' + E(X.t.t) + (n.feito ? crownRow(n.coroas) : '') + '</p>' + (n.ficha.texto ? '<p class="at-d">' + E(n.ficha.texto) + '</p>' : a ? '<p class="at-d">' + E(a.q) + '</p>' : '')
         + '<ol class="at-p">' + (a ? linhaP(0, 'aula', 'Aprender', (jaLeu ? 'Já leste. ' : '') + 'Explicação com exemplo, ' + a.min + ' min', 'id="at-ler"') : '')
-        + linhaP(1, passo.kind === 'p' ? 'desenho' : 'alvo', n.feito ? 'Praticar outra vez' : 'Praticar', (passo.nome && n.passos.length > 1 ? E(passo.nome) + ', ' : '') + (passo.kind === 'p' ? pl(passo.n, 'tarefa', 'tarefas') : pl(passo.n, 'exercício', 'exercícios')) + ', ' + passo.min + ' min', 'id="xd-cgo"')
+        + linhaP(1, passo.kind === 'p' ? 'design' : 'alvo', n.feito ? 'Praticar outra vez' : 'Praticar', (passo.nome && n.passos.length > 1 ? E(passo.nome) + ', ' : '') + (passo.kind === 'p' ? pl(passo.n, 'tarefa', 'tarefas') : pl(passo.n, 'exercício', 'exercícios')) + ', ' + passo.min + ' min', 'id="xd-cgo"')
         + linhaP(2, 'ampulheta', 'Rever', n.apaga ? 'Está a desvanecer: é hoje' : n.feito ? (n.dias ? 'Volta daqui a ' + pl(n.dias, 'dia', 'dias') + ' para não esqueceres' : 'Ainda está fresco') : 'Abre depois de praticares', 'id="at-rev"', !n.apaga) + '</ol>'
         + (n.passos.length > 1 ? '<div class="at-o">' + n.passos.map((p, k) => '<button type="button" class="btn" data-pp="' + k + '">' + (p.kind === 'p' ? 'Projeto · ' + pl(p.n, 'tarefa', 'tarefas') : p.nome ? E(p.nome) : 'Exercícios · ' + p.n) + (p.feito ? ' ' + pxIco('certo', 14) : '') + '</button>').join('') + '</div>' : '')
-        + '<button type="button" class="au-liga" id="at-nex">Pergunta ao Nex sobre isto</button></div>');
+        + '<button type="button" class="liga" id="at-nex">Perguntar ao Nex sobre isto</button></div>');
       const q = x => s.sh.querySelector(x), vai = p => { s.close(); praticar(d, p); };
       if (q('#at-ler')) q('#at-ler').onclick = () => { s.close(); abrir(d, n.id, view === 'home' ? 'home' : view === 'disc' || view === 'module' ? view : null); };
       q('#xd-cgo').onclick = () => vai(passo); q('#at-rev').onclick = () => vai(passo); s.sh.querySelectorAll('[data-pp]').forEach(b => b.onclick = () => vai(n.passos[+b.dataset.pp])); q('#at-nex').onclick = () => { s.close(); perguntarAoNex(d, n); };

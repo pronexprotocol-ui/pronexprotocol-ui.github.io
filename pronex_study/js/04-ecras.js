@@ -5,9 +5,8 @@
 /* 1.55: o menu é o mesmo em toda a app PRONEX e está em js/marca.js (pxMenu). Aqui só se diz qual é o ecrã aberto. */
 let lastSocial='chat';
 let view='home',modTab='ex',profTab='stats';
-/* o ecrã aberto, com o nome do menu. Dentro da matéria em foco (trilho, exercício) o menu continua em «Hoje» */
-function menuV(){if(view==='comm')return commTab==='rank'?'rank':commTab==='ai'?'nex':'social';if(['home','profile','pratica','aprender'].includes(view))return view;
-  const d=view==='disc'&&window.XD?XD.cur():view==='module'||view==='play'?'mat':'';return d&&typeof FOCO!=='undefined'&&FOCO.id()===d?'home':'study';}
+/* o ecrã aberto, com o nome do menu. Dentro de uma matéria (tópicos, exercício) o menu fica em «Matérias» */
+function menuV(){if(view==='comm')return commTab==='rank'?'rank':commTab==='ai'?'nex':'social';return ['home','profile','pratica','aprender'].includes(view)?view:'study';}
 /* cada ecrã do menu tem um endereço (…/pronex_study/#ranking): serve para vir de fora, recarregar e partilhar */
 const MORADAS={home:'',aprender:'#aprender',pratica:'#praticar',study:'#disciplinas',nex:'#nex',rank:'#ranking',social:'#turma',profile:'#perfil'};
 const ecraDaMorada=h=>Object.keys(MORADAS).find(v=>MORADAS[v]&&MORADAS[v]===h)||'';
