@@ -340,8 +340,8 @@ html body .x8fb>div:nth-child(2){flex:1;text-align:left}
 /* Com três ou quatro erradas, a revisão empurrava «Treinar outra vez» e «Continuar» para fora do ecrã. */
 html body .xdsum .xdacts{position:sticky;bottom:12px;z-index:6;padding:10px;margin:14px -6px 0;border-radius:20px;border:1px solid var(--line2);background:var(--bg);}
 @media (max-width:760px){html body .xdsum .xdacts{bottom:calc(72px + env(safe-area-inset-bottom))}}
-body:has(.xdsum .xdacts) .toast{bottom:calc(250px + env(safe-area-inset-bottom,0px))}
-@media (min-width:761px){body:has(.xdsum .xdacts) .toast{bottom:164px}}
+/* No fim de uma sessão os botões estão em baixo: o aviso aparece em cima, sem os tapar. */
+body:has(.xdsum .xdacts) .toast,body:has(.result) .toast{top:calc(66px + env(safe-area-inset-top,0px));bottom:auto}
 /* memória: o cristal de um conceito dominado perde o brilho com o tempo (--mem de 0, acabado de rever, a 1, a desvanecer) */
 html body .xdtrail .node:not(.new):not(.lock) .hex.crx{filter:saturate(calc(1 - var(--mem, 0) * .75)) brightness(calc(1 - var(--mem, 0) * .3)) drop-shadow(0 6px 10px color-mix(in srgb,var(--xd,#7C6CFF) 35%,transparent))}
 html body .xdtrail .node.fade .xdfade{position:absolute;top:0;left:calc(50% + 22px);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFB23D;color:#241500;box-shadow:0 0 0 3px var(--bg);z-index:2}

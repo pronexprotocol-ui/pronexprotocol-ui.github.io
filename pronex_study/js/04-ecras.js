@@ -31,7 +31,8 @@ function renderChrome(){
   document.getElementById('sidecard').innerHTML='<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">'+avatar(ME.nick||'?',ME.cor,'sm',ME.foto)+'<div style="min-width:0"><b style="display:block;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(ME.nick||'Sem perfil')+'</b><span class="dim" style="font-size:.74rem">Nível '+S.lv.n+' · '+S.lv.name+'</span></div></div>'+
     '<div class="bar"><i style="width:'+Math.round(S.lv.into/S.lv.need*100)+'%"></i></div><div style="display:flex;justify-content:space-between;margin-top:8px;font:.74rem var(--f-mono);color:var(--dim)"><span class="flame">'+pl(S.streak,'dia','dias')+'</span><span>'+S.xp+' XP</span></div>';
 }
-function go(v){view=v;document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);document.body.classList.toggle('playing',v==='play');if(v!=='play')closePanel();refresh();if(typeof appBar==='function')appBar();window.scrollTo(0,0);}
+// um ecrã que não existe nunca deixa a página vazia: volta-se a Hoje e o erro segue para o relatório
+function go(v){if(!document.querySelector('[data-view="'+v+'"]')){const e=new Error('ecrã desconhecido: '+v);setTimeout(()=>{throw e;});v='study';}view=v;document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);document.body.classList.toggle('playing',v==='play');if(v!=='play')closePanel();refresh();if(typeof appBar==='function')appBar();window.scrollTo(0,0);}
 pxMenu.abrir=v=>{if(v==='aprender')AULAS.doMenu();go(v);};
 addEventListener('hashchange',()=>{if(abrirMorada(location.hash))return;const v=ecraDaMorada(location.hash);if(v&&v!==menuV())go(v);});
 function refresh(){renderChrome();({home:renderHome,aprender:()=>{if(typeof AULAS!=='undefined')AULAS.desenhar();},pratica:()=>{if(typeof renderPratica==='function')renderPratica();},study:renderStudy,module:renderModule,comm:renderComm,profile:renderProfile,play:renderPlay})[view]();}
@@ -453,7 +454,7 @@ dB.onclick=()=>{deg=true;dB.setAttribute('aria-pressed','true');rB.setAttribute(
 rB.onclick=()=>{deg=false;rB.setAttribute('aria-pressed','true');dB.setAttribute('aria-pressed','false');live();};
 
 /* ================= App instalável: instalação e atualizações ================= */
-const APP_VERSION='7.0.0';
+const APP_VERSION='7.0.1';
 let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];

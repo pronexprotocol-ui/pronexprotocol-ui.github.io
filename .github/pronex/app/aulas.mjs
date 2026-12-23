@@ -29,7 +29,7 @@ const browser = await chromium.launch({ executablePath: process.env.PW_EXE || un
 const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, serviceWorkers: 'block', reducedMotion: 'reduce', locale: 'pt-PT' });
 await ctx.addInitScript(() => { try { sessionStorage.setItem('pronex-splash', '1'); localStorage.setItem('x30-video', '1'); if (!localStorage.getItem('x30-foco')) localStorage.setItem('x30-foco', 'filosofia'); } catch (e) { /* sem armazenamento */ } });
 const page = await ctx.newPage(), erros = []; page.on('pageerror', e => erros.push(e.message));
-const entrar = async (h) => { await page.goto(`http://127.0.0.1:${PORTA}/pronex_study/${h || ''}`); await page.waitForFunction(() => window.XD && typeof AULAS !== 'undefined' && typeof FOCO !== 'undefined'); await page.evaluate(() => { document.querySelectorAll('#x8onb').forEach(e => e.remove()); ME.nick = 'Rita'; hasProfile = true; st.onb = true; saveMeLocal(); save(); }); };
+const entrar = async (h) => { await page.goto(`http://127.0.0.1:${PORTA}/pronex_study/${h || ''}`); await page.waitForFunction(() => window.XD && typeof AULAS !== 'undefined' && typeof FOCO !== 'undefined'); await page.waitForSelector('#x8onb', { timeout: 4000 }).catch(() => { }); /* a visita guiada da primeira vez não é o que se ensaia aqui */ await page.evaluate(() => { document.querySelectorAll('#x8onb').forEach(e => e.remove()); ME.nick = 'Rita'; hasProfile = true; st.onb = true; saveMeLocal(); save(); }); };
 const passo = t => console.log('  ✓', t);
 try {
   await entrar();
@@ -56,12 +56,23 @@ try {
   });
   assert.deepEqual(P.mal, [], P.mal.slice(0, 8).join('; ')); passo(P.total + ' exercícios com três pistas que não dizem a resposta');
 
+  // o caminho de quem usa a app, sempre a tocar: separador Aprender, um tópico, a aula seguinte, a anterior e praticar
+  for (const d of ['filosofia', 'mat']) {
+    await entrar(); await page.evaluate(d => { localStorage.setItem('x30-foco', d); }, d); await entrar('#aprender'); const visivel = async (q, o) => { await page.locator(q).first().waitFor({ state: 'visible', timeout: 8000 }).catch(() => { throw new Error(d + ': ' + o + ' não mostrou ' + q); }); };
+    await visivel('.apr-temas', 'o separador Aprender'); await page.locator('.apr-temas details[open] li button').first().click(); await page.waitForTimeout(350); await visivel('#v-aprender .au-tit h1', 'tocar num tópico'); const a1 = await page.textContent('.au-tit h1');
+    await page.locator('.au-vz button').last().click(); await page.waitForTimeout(350); await visivel('#v-aprender .au-tit h1', 'a aula seguinte'); assert.notEqual(await page.textContent('.au-tit h1'), a1, 'a aula seguinte é a mesma');
+    await page.locator('.au-vz button').first().click(); await page.waitForTimeout(350); assert.equal(await page.textContent('.au-tit h1'), a1, 'a aula anterior não voltou à primeira');
+    await page.locator('.au-seg .btn').first().click(); await visivel(d === 'mat' ? '#qcard .opt' : '.xdopt,.xdta,.xdq', 'praticar a partir da aula');
+    await page.evaluate(() => { document.querySelectorAll('.x8sheet,.x8sheet-bg').forEach(e => e.remove()); go('aprender'); AULAS.doMenu(); go('aprender'); }); await page.waitForTimeout(300); await page.locator('button.apr-seg').first().click(); await page.waitForTimeout(350); await visivel('#v-aprender h1', 'a aula sugerida');
+  }
+  passo('tocar num tópico, passar à aula seguinte e praticar: nada fica em branco');
+
   await entrar('#aula/filosofia/c-fil-validade'); await page.waitForSelector('.au-tit h1'); assert.match(await page.textContent('.au-tit h1'), /Validade/); passo('o endereço de uma aula abre-a');
   await page.waitForTimeout(2700); await page.evaluate(() => document.querySelector('.au-fim').scrollIntoView()); await page.waitForFunction(() => (JSON.parse(localStorage.getItem('x70-aulas') || '{}').filosofia || {})['c-fil-validade']); passo('chegar ao fim marca a aula como lida');
   await page.click('#au-volta'); await page.waitForSelector('.apr-temas'); assert.equal(await page.evaluate(() => location.hash), '#aprender');
   await page.fill('#apr-q', 'cogência'); assert.equal(await page.locator('.apr-temas li:visible').count(), 1); await page.fill('#apr-q', ''); passo('o índice procura um tópico');
   await page.evaluate(() => AULAS.folha('filosofia', 'c-fil-validade')); await page.waitForSelector('.at-p'); assert.match(await page.textContent('#at-ler'), /Já leste/); assert(await page.locator('#at-rev').isDisabled());
-  await page.click('#xd-cgo'); await page.waitForSelector('.xdopt,.xdta'); for (let i = 0; i < 3; i++) { await page.click('[data-pista]'); await page.waitForSelector(i ? 'details.aj-t >> nth=' + (i - 1) : '.aj-t'); } assert(await page.locator('[data-pista]').isDisabled()); passo('as pistas aparecem uma a uma durante o exercício');
+  await page.click('#xd-cgo'); await page.waitForSelector('.xdopt,.xdta'); for (let i = 0; i < 3; i++) { await page.click('[data-pista]:visible'); await page.waitForSelector(i ? 'details.aj-t >> nth=' + (i - 1) : '.aj-t'); } assert(await page.locator('[data-pista]:visible').isDisabled()); passo('as pistas aparecem uma a uma durante o exercício');
   await page.click('[data-xs="mat"]'); await page.waitForSelector('.au-f .serve'); passo('«Matéria» abre a aula na parte certa');
   const pes = await page.evaluate(async () => (await AULAS.procurar('hondt')).concat(await AULAS.procurar('modus')).map(x => x.d + ' ' + x.nome)); assert(pes.some(x => /^mat .*Hondt/.test(x)) && pes.some(x => /^filosofia /.test(x)), 'a pesquisa não encontrou as aulas: ' + pes.join('; '));
   await page.evaluate(() => X11.tool('find')); await page.fill('#x11-sq', 'past perfect'); await page.waitForSelector('[data-r^="aingles/"]'); await page.click('[data-r^="aingles/"]'); await page.waitForSelector('.au-tit h1'); passo('a pesquisa geral abre aulas de qualquer matéria');

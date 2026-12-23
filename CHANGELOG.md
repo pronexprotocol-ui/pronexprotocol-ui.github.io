@@ -3,6 +3,13 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v7.0.1 · 23-12-2026 · tocar num tópico abre a aula (Study 7.0.1, Freelancer 7.0.1)
+- **Corrigido:** em Aprender, tocar num tópico, em «Ler a aula» ou em «A seguir» deixava o ecrã em branco. O atributo do botão (`data-ir`) já era usado pela navegação geral da app. Passa a `data-topico`.
+- **Rede de segurança:** se alguma parte da app pedir um ecrã que não existe, abre-se Hoje e o erro segue para o relatório, em vez de ficar tudo vazio.
+- **Avisos:** têm o estilo dos cartões da app e, no fim de uma sessão, aparecem em cima para não taparem os botões.
+- **Fim da sessão:** quem veio de uma aula já não vê dois botões para o mesmo sítio.
+- **Ensaio:** `aulas.mjs` passa a fazer o caminho a tocar (tópico, aula seguinte, anterior, praticar), em Filosofia e em Matemática. Antes abria as aulas pelo código e por isso não apanhou a falha.
+
 ## site-v7.0 · 23-12-2026 · aprender antes de praticar (Study 7.0.0, Freelancer 7.0.0)
 Pedido do Kaizer de 23-12: nem toda a gente sabe a matéria de cor, por isso cada tópico com exercícios passa a ter a explicação ao lado.
 - **Aulas:** 747, uma por tópico, em dez disciplinas (cerca de 102 mil palavras). Cada uma tem uma pergunta de arranque, a ideia em poucas palavras, uma imagem para a fixar, secções, um exemplo resolvido passo a passo, o erro mais comum, as palavras do glossário e duas perguntas rápidas. Os textos estão em `pronex_study/_aulas/`.
