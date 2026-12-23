@@ -1,0 +1,717 @@
+@c-esquisso
+? Porque é que um desenho de 40 segundos pode ser melhor do que um de duas horas?
+# Três origens
+Observação: o modelo está à frente. Memória: já o viste, mas não está lá. Imaginação: não existe ou combinas coisas.
+# Quatro funções
+| Tipo | Para quê | Como se reconhece
+| Esquisso | Captar a impressão geral | Poucas linhas, rápido
+| Esboço | Fixar estrutura e composição | Eixos, proporções, linhas leves
+| Estudo | Resolver um problema | Várias versões de um pormenor
+| Desenho final | Comunicar | Tudo decidido, valores completos
+= Que tipo é?
+1. Garrafa reduzida a eixo e retângulos: fixa a estrutura. Esboço.
+2. Ciclista em 40 segundos: apanha o movimento. Esquisso.
+3. Cinco versões ampliadas de uma mão: resolve um problema. Estudo.
+! A diferença está na função, não na qualidade. Um esquisso não é um desenho final mal acabado.
+~ Esquisso é o primeiro olhar; esboço, a planta; estudo, o ensaio; final, a estreia.
+
+@c-contorno
+? Porque é que desenhamos um olho em forma de amêndoa, mesmo quando não é isso que vemos?
+# Ver em vez de saber
+O cérebro guarda símbolos: olho, árvore, casa. Desenhar de observação é ignorá-los e seguir o que está lá.
+# Três contornos
+Puro: linha única e atenta, sem sombra. Cego: olha-se só para o modelo, nunca para a folha. Modulado: a linha engrossa e afina para sugerir peso e luz.
+= Ordem de trabalho com um sapato
+1. O todo: que espaço ocupa? Marca os quatro limites.
+2. Eixos e inclinações principais.
+3. Grandes formas: gáspea, sola, abertura.
+4. Só no fim: atacadores, costuras.
+! O contorno cego sai torto e não faz mal: treina a ligação entre olho e mão. Na prova, começar pelo pormenor quase sempre estraga as proporções.
+~ Primeiro a floresta, depois as árvores, por fim as folhas.
+
+@c-visada
+? Como medes uma garrafa a três metros sem lhe tocar?
+# Preparar
+Braço esticado, cotovelo travado, lápis na vertical ou na horizontal, um olho fechado. Se dobras o braço, a unidade muda e as medidas deixam de bater. Fecha-se um olho porque os dois veem imagens diferentes.
+# Unidades e ângulos
+Escolhe-se algo curto, por exemplo a largura. Conta-se quantas vezes cabe na altura. Para uma inclinação, alinha-se o lápis com a aresta e leva-se o ângulo para o papel, comparando com a vertical.
+= Uma garrafa em A4
+1. Unidade: a largura do corpo.
+2. A altura tem 3,5 larguras.
+3. No papel decides a altura: 21 cm.
+4. Largura: 21 ÷ 3,5 = 6 cm.
+5. Confirma: onde começa o gargalo? A que fração da altura?
+! A visada dá relações, não centímetros do objeto real. Num objeto feito à máquina o eixo é direito; numa fruta, não precisa de ser.
+~ O lápis é uma régua sem números: só diz «cabe tantas vezes».
+
+@c-meios-secos
+? O que quer dizer «2B» no teu lápis?
+# Escala da grafite
+H de duro, B de escuro. 2H: linhas de construção, claras. HB e 2B: desenho corrente. 4B a 8B: escuros profundos. Mais argila, mais dura; mais grafite, mais macia.
+# Outros meios secos
+Carvão: escuros grandes, apaga-se bem, precisa de fixador. Sanguínea e giz: tons quentes. Lápis de cor: camadas leves. O esfuminho espalha; a borracha moldável levanta luz.
+= Uma pinha com luz lateral
+1. 2H: eixo, contorno geral, espiral das escamas.
+2. HB: separar luz e sombra.
+3. 4B: vazios entre escamas.
+4. Borracha moldável: abrir as luzes mais fortes.
+! Com a folha deitada, o topo fica mais longe e o desenho tende a esticar. Inclina a prancheta.
+~ H para pensar, B para afirmar.
+
+@c-formatos
+? Porque é que um A4 enche exatamente um A3 quando ampliado?
+# Série A
+A razão entre os lados é 1 : √2 (cerca de 1,414). Dobra-se ao meio e a razão mantém-se. A3 = 29,7 × 42 cm; A4 = 21 × 29,7 cm. A folha da prova, 48 × 32 cm, tem razão 1,5: não é da série A.
+# Ampliar
+Todas as medidas multiplicam pelo mesmo k. A área multiplica por k².
+= Ampliar 9 × 12 cm para caber em 48 × 32 cm
+1. Largura: 48 ÷ 9 = 5,3.
+2. Altura: 32 ÷ 12 = 2,7.
+3. Usa-se o menor, 2,67, para caber nas duas direções.
+4. Resultado: 24 × 32 cm. A área ficou 7,1 vezes maior.
+! À mão livre não se usa quadrícula, decalque nem projeção. Se o enunciado diz «à mão livre», nem régua.
+~ k mexe no lado; k² mexe na tinta que vais gastar.
+
+@c-aguarela
+? Como se pinta de branco sem tinta branca?
+# Transparência
+A luz atravessa a tinta, bate no papel e volta. Por isso o branco é o papel: reserva-se desde o início. Trabalha-se do claro para o escuro, porque não se pode voltar atrás.
+# Técnicas
+Aguada lisa: tom igual. Graduada: vai clareando com mais água. Húmido sobre húmido: funde. Húmido sobre seco: borda nítida. Velatura: camada fina sobre outra já seca. Pincel seco: textura.
+= Uma aguada graduada
+1. Inclina o papel.
+2. Faixa horizontal com tinta forte.
+3. Faixa seguinte com um pouco mais de água, apanhando a gota da anterior.
+4. Repete até ser quase só água.
+5. Não voltes atrás: deixa secar.
+! Auréola: pôr água numa zona meio seca empurra o pigmento para a borda. Ou tudo molhado, ou tudo seco.
+~ Aguarela é xadrez: pensa três jogadas à frente, porque não há borracha.
+
+@c-mista
+? Porque é que a aguarela foge da cera?
+# A ordem
+Aquosos antes dos secos: não se faz aguada sobre lápis de cor sem o estragar. Exceção: a cera vem antes, porque repele a água e serve de reserva.
+# Na prova
+Se pedem dois meios, os dois têm de se notar e ter função. A grafite da construção não conta. Um risco de pastel num canto não chega.
+= Planear uma composição a dois meios
+1. Recolha: que elementos são pedidos?
+2. Seleção: o que é principal?
+3. Ensaio: três miniaturas, com dois meios.
+4. Decisão: aguarela para o fundo e a luz; pastel para texturas e primeiro plano.
+5. Execução e verificação.
+! Mais meios não quer dizer melhor. Conta a relação entre eles.
+~ Cada meio é um ator: só entra em palco se tiver um papel.
+
+@c-linha
+? Como pode uma linha estar parada e outra a cair?
+# Tendências
+Horizontal: repouso. Vertical: firmeza. Oblíqua: movimento, instabilidade. Curva: suavidade. Quebrada: tensão. São tendências, não regras: o contexto decide.
+# Linha e traço
+Linha é o elemento visual (reta, curva). Traço é a marca do material (fino, áspero, seco). Uma linha reta pode ter um traço trémulo de carvão.
+# Ponto
+Mais pontos por área, mais escuro. É assim que o pontilhado faz volume.
+= Descrever com rigor
+1. Vago: «linhas bonitas e fortes».
+2. Melhor: «linhas curvas, moduladas, mais grossas na zona de sombra».
+3. Traço: «feito a carvão, com a lateral, áspero».
+! Linha uniforme tem sempre a mesma espessura; linha modulada muda e, por isso, sugere volume.
+~ A linha é a palavra; o traço, o tom de voz.
+
+@c-mancha
+? Dá para desenhar uma maçã sem lhe fazer a linha à volta?
+# Limite e contorno
+O limite existe: é onde um valor acaba e outro começa. O contorno é a linha que desenhamos para o indicar. Na natureza há limites, não contornos.
+# Textura
+Tátil: sente-se. Visual: só se vê. Pode registar-se por frottage (papel sobre a superfície e lápis por cima), traduzir-se com traços ou inventar-se.
+= Uma maçã só com mancha
+1. Semicerra os olhos: onde está a sombra?
+2. Mancha geral do lado escuro.
+3. Escurece o fundo atrás do lado claro: a maçã aparece por contraste.
+4. Escurece o contacto com a mesa.
+! A textura vê-se melhor nos meios-tons. Na luz forte desaparece e na sombra funda também.
+~ Não desenhes a maçã; desenha a sombra dela e o escuro atrás dela.
+
+@c-enquadramento
+? A mesma bicicleta: herói ou lixo no canto?
+# Três decisões
+Ponto de vista (de cima, de frente, de baixo), distância e recorte. Escalas de plano: geral (lugar), médio, aproximado, grande plano (rosto), pormenor (uma parte).
+# Ocupar a folha
+Na prova, o registo ocupa pelo menos um terço da área livre. Um terço da área corresponde a cerca de 58% da largura e da altura, porque 0,58 × 0,58 ≈ 0,33.
+= Folha de 48 × 32 cm
+1. 58% de 48 = 28 cm.
+2. 58% de 32 = 18,5 cm.
+3. Marca essa caixa ao centro, leve.
+4. O desenho deve pelo menos enchê-la.
+! «De acordo com os meios» quer dizer que um lápis fino aguenta um desenho mais pequeno; um pastel grosso pede maior.
+~ Enquadrar é escolher o que fica de fora.
+
+@c-equilibrio
+? Como se equilibra um elefante com um rato?
+# Peso visual
+Aumenta com o tamanho, o contraste, a cor saturada e a distância ao centro. Uma mancha pequena e muito escura na margem equilibra uma grande e clara perto do meio.
+# Esquemas
+Simétrico: calma. Assimétrico: tensão equilibrada. Radial: tudo parte de um centro. Triângulo: estabilidade. Diagonal: movimento.
+= Um centro de interesse
+1. Escolhe o objeto principal.
+2. Dá-lhe o maior contraste.
+3. Baixa o contraste dos outros.
+4. Afasta coincidências: o topo da garrafa não deve tocar na linha da mesa.
+! A regra dos terços ajuda, mas não proíbe centrar. Centrar é forte em retratos e simetrias.
+~ Se tudo grita, ninguém se ouve. Escolhe uma voz.
+
+@c-claroescuro
+? Uma maçã vermelha pode ser mais clara do que um prato branco?
+# Valor
+É o claro ou escuro, sem olhar à cor. A maçã iluminada pode ser mais clara do que a sombra do prato. Compara sempre com o vizinho.
+# As oito zonas da esfera
+Brilho, luz, meio-tom, separatriz (onde a sombra começa e é mais escura), sombra própria, luz refletida, sombra projetada, sombra de contacto.
+= Uma esfera com luz a 45°
+1. Desenha o círculo e marca a direção da luz.
+2. Traça a separatriz como curva, não como reta.
+3. Mancha toda a sombra com um tom só.
+4. Escurece a separatriz e o contacto.
+5. Deixa a luz refletida um pouco mais clara, mas nunca tanto como um meio-tom.
+! A luz refletida pertence à sombra. Se ficar tão clara como a luz, a esfera parece de vidro ou desfaz-se. E contornar tudo a escuro achata o volume.
+~ Primeiro separa dia e noite; só depois procura as horas.
+
+@c-sombra
+? Porque são as sombras dos postes paralelas ao sol e abertas em leque debaixo de um candeeiro?
+# Construir
+Luz pontual: uma reta da lâmpada (L) pelo topo do objeto e outra do pé da lâmpada (L′), no chão, pela base. Onde se cruzam acaba a sombra. Sol: raios paralelos, todas as sombras na mesma direção.
+# Aspeto
+Mais escura e nítida junto ao objeto. A penumbra alarga quanto maior a fonte e mais longe a superfície.
+= Uma caneca em contraluz
+1. A luz vem de trás: vê-se quase uma silhueta.
+2. Fina linha de luz no bordo.
+3. A sombra vem para a frente, na nossa direção.
+4. Pouco pormenor no interior.
+! A sombra segue a superfície: se bate na parede, dobra. E não é preta: tem a cor de onde cai, mais escura.
+~ A sombra é a âncora: sem ela, o objeto flutua.
+
+@c-lh
+? Porque é que na praia o horizonte está sempre à altura dos teus olhos, estejas de pé ou sentado?
+# A regra
+A linha do horizonte (LH) sobe e desce contigo. O que está abaixo mostra a face de cima; o que está acima mostra a de baixo; o que está à altura mostra só uma linha.
+= Pessoas num chão plano
+1. Estás de pé: a tua LH passa pelos teus olhos.
+2. Outra pessoa da tua altura tem os olhos à mesma altura.
+3. Logo, perto ou longe, os olhos dela ficam sobre a LH.
+4. Só os pés sobem na folha quando ela se afasta.
+5. Se estás sentado, a LH corta-as pela cintura ou pelo peito.
+! A LH pode estar tapada por casas ou montes. Continua lá: procura-a pela direção das linhas que fogem.
+~ É um nível de água que trazes nos olhos.
+
+@c-1pf
+? Porque se juntam ao longe os carris que nunca se tocam?
+# Quando se usa
+Uma face está de frente para ti. As linhas da largura ficam horizontais, as da altura verticais, e as que se afastam correm para um só ponto de fuga (PF), na LH.
+# Alturas ao longe
+Mede-se na frente e leva-se para trás com duas linhas para o PF: da base e do topo. A distância entre elas, em cada sítio, é a altura aparente.
+= Um corredor à mão livre
+1. LH à altura dos olhos e PF.
+2. Retângulo do fundo, pequeno.
+3. Dos quatro cantos, linhas que saem do PF.
+4. Portas: verticais entre a linha do chão e a do topo, cada vez mais juntas.
+! O ponto de distância muito perto do PF deforma tudo: os quadrados parecem compridos. Em Desenho A, conta o espaço convincente à mão, não a construção a régua.
+~ Um PF: estás de frente para a sala.
+
+@c-gestalt
+? Porque desenhas redondo um prato que vês achatado?
+# Constâncias
+O cérebro corrige: o prato continua redondo, o amigo ao longe continua do mesmo tamanho, o papel à sombra continua branco. Para desenhar, é preciso desligar a correção e medir.
+# Agrupar
+Proximidade, semelhança, continuidade, fecho, pregnância (a forma mais simples ganha). Por isso um esboço de linhas interrompidas se lê inteiro.
+= Aproveitar no desenho
+1. Fecho: não precisas de fechar todos os contornos.
+2. Semelhança: repete uma cor para ligar objetos distantes.
+3. Proximidade: junta o que pertence ao mesmo grupo.
+4. Figura-fundo: desenha o vazio entre as coisas.
+! No vaso de Rubin não se veem as duas imagens ao mesmo tempo: alternam. Em Müller-Lyer, as setas enganam mesmo depois de medir.
+~ O olho recebe; o cérebro arruma. Tu tens de ver antes de ele arrumar.
+
+@c-olho
+? Porque perdem as cores a força ao anoitecer?
+# Dentro do olho
+A luz entra pela pupila, o cristalino foca-a e a imagem cai na retina.
+| Recetor | Onde | Serve para
+| Cones | Fóvea, ao centro | Cor e pormenor, com luz
+| Bastonetes | Periferia | Pouca luz, movimento, sem cor
+= Ao anoitecer
+1. Há pouca luz: os cones deixam de responder.
+2. Ficam os bastonetes, que não distinguem cores.
+3. Os vermelhos escurecem primeiro; os azuis aguentam mais.
+4. Num desenho noturno, baixa a saturação.
+! Na fóvea quase só há cones. Por isso uma estrela fraca vê-se melhor olhando um pouco ao lado. No ponto cego, onde sai o nervo ótico, não há recetores; o cérebro preenche.
+~ Cones trabalham de dia e a cores; bastonetes fazem o turno da noite a preto e branco.
+
+@c-cerebro
+? Se a imagem na retina está de pernas para o ar, porque vês direito?
+# Do olho ao córtex
+O nervo ótico leva sinais elétricos, não fotografias. O córtex visual, na parte de trás da cabeça (lobo occipital), constrói o que vês.
+# Dois olhos
+Cada olho vê um pouco diferente. O cérebro junta e tira a profundidade. A folha é plana: por isso fechas um olho para medir.
+= Pós-imagem
+1. Fixa um quadrado vermelho 30 segundos.
+2. Os cones do vermelho cansam-se.
+3. Olha para o branco: respondem mais os outros.
+4. Vês um quadrado azul-esverdeado, a cor complementar.
+! Ver não é filmar. Atenção, memória e expectativas mudam o que se vê.
+~ O olho é a caixa do correio; quem lê as cartas é o cérebro.
+
+@c-dimensoes
+? Como descreves uma cor ao telefone?
+# Três perguntas
+Cambiante: que família? (azul). Luminosidade: clara ou escura? Saturação: viva ou acinzentada? «Azul, escuro, muito saturado.»
+# Círculo cromático
+Três primárias, três secundárias, seis terciárias. Complementares: frente a frente.
+# Quente e frio
+Vermelhos e laranjas avançam; azuis e verdes recuam.
+= Sombrear com lápis de cor
+1. Não uses só preto: mata a cor.
+2. Para um vermelho em sombra, junta a complementar (verde) e um azul.
+3. A cor escurece e perde saturação, mas continua viva.
+! Escuro não é o mesmo que pouco saturado. Um azul-marinho puro é escuro e muito saturado.
+~ Cambiante é o nome; luminosidade, a hora do dia; saturação, o volume do som.
+
+@c-misturas
+? Porque é que misturar todas as tintas dá castanho e não preto nem branco?
+# Subtrativa
+Cada pigmento absorve parte da luz. Juntas dois, absorvem mais: fica mais escuro e mais baço. As três primárias absorvem quase tudo: castanho-escuro.
+# Ótica
+Pontos de cor lado a lado. À distância, o olho junta-os. Como não se misturam na folha, não escurecem tanto. Usada pelos pontilhistas e nos ecrãs.
+# Pigmento e corante
+Pigmento: pó que não se dissolve e fica colado por um aglutinante. Corante: dissolve-se e tinge por dentro.
+= Um violeta vivo
+1. Com vermelho-alaranjado e azul-esverdeado: há um pouco de amarelo escondido, sai baço.
+2. Com magenta e azul-ultramar: não há amarelo, sai limpo.
+3. É para isto que serve ter duas versões de cada primária.
+! Misturar mais de três tintas quase sempre dá lama.
+~ Tinta tira luz; pontos somam-na no olho.
+
+@c-cor-meios
+? Porque não se pinta com pastel como se pinta com lápis?
+# Cada meio, a sua ordem
+Lápis de cor: transparente, do claro para o escuro, em camadas leves. Pastel de óleo: opaco, do escuro e médio para o claro. Pastel seco: opaco, mistura-se com o dedo. Marcadores: claro primeiro. Guache: opaco, corrige-se por cima.
+= Ler o enunciado
+1. «Aguarelas»: tinta em pastilha ou tubo, com pincel.
+2. «Lápis aguareláveis»: outro material da lista.
+3. Trocar um pelo outro: zero no parâmetro A.
+4. Antes de começar, sublinha o meio pedido.
+! O enunciado manda mais do que o hábito. Leva para a prova só o que já experimentaste.
+~ Lápis acumula véus; pastel cobre com uma manta.
+
+@c-2pf
+? O que muda quando vês a esquina em vez da fachada?
+# Quando se usa
+Nenhuma face está de frente. Há duas direções horizontais: cada uma foge para o seu PF, os dois na LH. As verticais continuam verticais. A aresta mais próxima é a mais alta e serve para medir.
+# Vários objetos
+Cada objeto rodado tem os seus dois PF, mas todos na mesma LH.
+= Uma caixa à mão levantada
+1. LH e aresta próxima, vertical.
+2. Mede a inclinação das duas arestas de cima e das duas de baixo.
+3. Confirma: prolongadas, cada par encontra-se na LH.
+4. Verticais de trás, mais curtas.
+5. Para achar o meio de uma face, cruza as diagonais.
+! Se os PF ficam muito juntos, a caixa parece esticada. Afasta-os, mesmo para fora da folha.
+~ Um PF: estás de frente. Dois: estás na esquina.
+
+@c-3pf
+? Porque é que as torres parecem cair para trás nas fotografias?
+# Retas inclinadas
+Um telhado sobe enquanto se afasta: foge para um ponto acima da LH, na vertical do PF dessa parede. Uma rampa que desce, para um ponto abaixo.
+# Terceiro ponto
+Só aparece quando inclinas a cabeça. Contrapicado (para cima): as verticais juntam-se em cima. Picado (para baixo): juntam-se em baixo.
+= Um telhado de duas águas
+1. Desenha a parede com o seu PF.
+2. Diagonais da parede: dão o meio.
+3. Sobe uma vertical por esse meio: a cumeeira está lá.
+4. Liga aos cantos.
+! Os três pontos de fuga não são exigidos em Desenho A. Olhar quase horizontal, verticais direitas.
+~ Quando levantas a cabeça, até as paredes ganham pressa para fugir.
+
+@c-elipses
+? Porque é que tantos copos desenhados parecem ter bicos?
+# Como se comporta
+À altura dos olhos: uma linha. Mais longe da LH, para cima ou para baixo: mais aberta. Os extremos são sempre redondos.
+# Desenhar
+Move o braço todo, dá voltas leves e só depois reforça a boa. Verifica os dois eixos: metades iguais.
+= Um copo abaixo dos olhos
+1. Eixo vertical.
+2. Boca: elipse estreita.
+3. Base: mais longe da LH, logo mais aberta.
+4. Lados tangentes às duas elipses.
+5. A base nunca é uma reta.
+! Numa circunferência dentro de um quadrado em perspetiva, o centro da elipse não coincide com o centro do círculo real. É normal.
+~ Uma elipse é um círculo visto de lado, não um olho com pontas.
+
+@c-solidos
+? Como se desenha uma garrafa que não pareça amassada?
+# Eixo primeiro
+Num copo, garrafa ou jarra, tudo roda à volta de um eixo. O eixo menor de cada elipse segue-o. Se o objeto está de pé, as elipses estão deitadas; se está deitado, ficam de pé.
+= Uma garrafa
+1. Eixo vertical.
+2. Marca as alturas onde muda: base, ombro, gargalo, boca.
+3. Larguras iguais dos dois lados.
+4. Elipse em cada altura, mais aberta quanto mais longe da LH.
+5. Silhueta tangente às elipses.
+6. Asa ou rótulo no fim, seguindo a curva.
+! A asa de uma chávena está num plano que passa pelo eixo. Se não apontar para lá, parece colada ao lado.
+~ Pensa num espeto com rodelas: o espeto é o eixo; as rodelas, as elipses.
+
+@c-atmosferica
+? Porque são azuis as montanhas ao longe?
+# O que muda com a distância
+Menos contraste, menos saturação, menos pormenor, bordas mais suaves, cor a caminho do azul-claro. A preto e branco, basta o valor.
+= Três planos
+1. Primeiro plano: escuros fortes, textura, linha grossa.
+2. Intermédio: valores médios, algum pormenor.
+3. Fundo: tons claros e próximos, quase sem linha.
+4. Céu: mais escuro no alto, mais claro junto ao horizonte.
+! Um objeto escuro e nítido no fundo salta para a frente. Um tecido fino à frente de algo faz o mesmo que o ar: baixa o contraste.
+~ O ar é uma cortina muito fina. Quilómetros de ar são muitas cortinas.
+
+@c-ambientes
+? Como dás a entender que uma rua é larga sem escrever as medidas?
+# Escala conhecida
+Porta: 2 m. Andar: 3 m. Carro: 1,5 m de altura. Pessoa: 1,7 m. Se conheces um, calculas os outros.
+# Reflexos
+Em água calma: na vertical, por baixo do objeto, invertidos, um pouco mais escuros e menos nítidos.
+= Altura de um prédio na fotografia
+1. A porta mede 4 mm e tem 2 m reais: 1 mm vale 0,5 m.
+2. O prédio, à mesma distância, mede 30 mm.
+3. 30 × 0,5 = 15 m: cerca de cinco andares.
+! Só podes comparar o que está à mesma distância de ti. Uma porta ao fundo da rua não mede um prédio próximo.
+~ Uma figura humana é a melhor régua: toda a gente sabe quanto mede.
+
+@c-canone
+? Quantas cabeças tens de altura?
+# Medir com a cabeça
+Adulto médio: 7,5. Cânone académico: 8, com o meio na púbis. Criança pequena: 4 a 5. A envergadura dos braços é quase igual à altura.
+# Cânone de 8
+1 queixo; 2 mamilos; 3 umbigo; 4 púbis; 5 meio da coxa; 6 joelho, por baixo; 7 meio da perna; 8 chão.
+= Usar sem cair na receita
+1. Mede o modelo por visada.
+2. Compara com o cânone.
+3. Se a diferença é pequena, confia no modelo.
+4. Se deu 6 cabeças num adulto, mede outra vez.
+! O cânone verifica, não substitui a observação. As pessoas reais variam.
+~ Vitrúvio meteu o homem no quadrado e no círculo: braços abertos, tão largo como alto.
+
+@c-estrutura
+? O que impede uma figura desenhada de cair?
+# Três massas
+Cabeça, tórax e bacia, ligadas pela coluna, que é flexível. Primeiro coloca-se a inclinação de cada uma.
+# Linha de gravidade
+Desce da fossa jugular (a cova entre as clavículas). Peso numa perna: cai sobre esse pé. Peso nas duas: cai entre elas. Fora dos pés: a figura está a cair ou a andar.
+= Construir por ordem
+1. Gesto. 2. Proporção. 3. Estrutura (massas). 4. Volume (cilindros). 5. Contorno. 6. Anatomia de superfície. 7. Roupa. 8. Luz.
+2. Verifica os pulsos: com os braços caídos, chegam à altura da púbis.
+3. Verifica o apoio com a vertical.
+! Começar pela cara e descer é a forma mais segura de não caberem os pés.
+~ Três caixas num elástico: inclina-as e a pose aparece.
+
+@c-gesto
+? Consegues desenhar uma pessoa em 30 segundos?
+# O que apanhar
+A ação, o peso e a direção. Não a cara nem os dedos. O lápis não sai do papel. Começa pela linha de ação, a curva que vai da cabeça ao pé.
+# Contrapposto
+Peso numa perna: a anca desse lado sobe, o ombro desse lado desce. A coluna faz um S.
+= Vinte gestos
+1. Modelo ou vídeo parado, 30 segundos por pose.
+2. Uma curva para o corpo todo.
+3. Inclinação dos ombros e das ancas.
+4. Braços e pernas numa linha cada.
+5. Para. Vira a folha. Não corrijas.
+! Copiar fotografias achata: já perderam a profundidade. Servem de apoio, não de modelo principal.
+~ Desenha o que a pessoa está a fazer, não como ela é.
+
+@c-contrastes
+? Porque parece esverdeado um cinzento em cima de vermelho?
+# Os sete
+De cor em si: cores puras juntas. Claro-escuro. Quente-frio. Complementares. Simultâneo: o olho inventa a complementar. Qualidade: saturado contra baço. Quantidade: áreas diferentes.
+# Simultâneo e sucessivo
+Simultâneo: ao mesmo tempo, na cor vizinha. Sucessivo: depois de olhar, a pós-imagem.
+= Equilibrar amarelo e violeta
+1. O amarelo é muito mais luminoso: força 9 para 3.
+2. As áreas são inversas: 1 de amarelo para 3 de violeta.
+3. Em 50 × 30 cm (1500 cm²): 375 cm² de amarelo, 1125 de violeta.
+4. Áreas iguais: o amarelo domina.
+! Duas cores com a mesma luminosidade não têm contraste claro-escuro, mesmo sendo muito diferentes. Fotografa a preto e branco para testar.
+~ Uma cor nunca chega sozinha à festa: os vizinhos mudam-lhe a cara.
+
+@c-harmonias
+? Como escolhes quatro cores que se deem bem?
+# Esquemas
+Monocromático: uma cor, várias luminosidades. Análogo: vizinhas (azul, azul-verde, verde). Complementar: opostas. Complementares divididas: uma e as duas vizinhas da oposta. Tríade: três à mesma distância. Tétrade: quatro.
+= Escolher para uma cena calma
+1. Base análoga: azuis e verdes.
+2. Baixar a saturação de tudo.
+3. Um só ponto laranja no centro de interesse.
+4. Harmonia na área grande, contraste no sítio certo.
+! Na justificação, «porque ficam bem» não chega. Nomeia o esquema e diz o efeito que procuravas.
+~ Harmonia é o coro; contraste, o solista.
+
+@c-aurea
+? Há mesmo um número escondido nas coisas bonitas?
+# O que é
+O todo está para a parte maior como a maior está para a menor: φ ≈ 1,618. Um segmento de 10 cm divide-se em 6,18 e 3,82.
+# Retângulo de ouro
+Tiras-lhe um quadrado e o que sobra é outro retângulo de ouro. Repetindo, nasce uma espiral.
+= Dividir 21 cm pela secção áurea
+1. 21 ÷ 1,618 = 12,98.
+2. Parte maior: 13 cm. Menor: 8 cm.
+3. 13 ÷ 8 = 1,625, muito perto de φ.
+4. Coloca o centro de interesse nessa linha.
+! Não digas que uma obra «segue a secção áurea» sem a medir. Muitas atribuições populares não resistem à régua.
+~ É uma boa ferramenta de caixa, não uma lei da beleza.
+
+@c-tracados
+? O que há por baixo de uma composição que parece natural?
+# Estruturas
+Terços, diagonais, retângulo √2, φ, razões musicais (1:2, 2:3, 3:4). Desenham-se antes, leves, e desaparecem no fim.
+# Modulor
+Le Corbusier partiu de um homem de 1,83 m, com o braço levantado a 2,26 m, e tirou daí medidas para casas e móveis.
+= Usar um traçado
+1. A folha 48 × 32 tem razão 1,5, igual a 2:3 invertido.
+2. Divide-se em seis quadrados de 16 cm.
+3. Traça as diagonais.
+4. Põe os elementos principais nos cruzamentos.
+5. Apaga a estrutura.
+! Para fazer um retângulo √2 a partir de um quadrado: a diagonal do quadrado passa a ser o lado maior. Quadrado de 6 cm: 6 × 1,414 = 8,5 cm.
+~ É a grelha da pauta: ninguém a ouve, mas a música assenta nela.
+
+@c-dinamica
+? Em que instante se fotografa um salto?
+# Vetores
+Olhares, braços, estradas e pontas apontam. Se convergem, levam a atenção a um ponto. Se saem da folha, levam o olhar com eles.
+# Tempo numa imagem parada
+Ritmo: repetição com variação. Sequência: fases lado a lado. Intervalo: o vazio entre elas. Rasto: linhas ou desfoque.
+= Um lançamento
+1. Fases: preparar, armar o braço, largar, acompanhar.
+2. Antes de largar: o corpo está todo dobrado, tensão máxima.
+3. É essa que sugere o antes e o depois.
+4. Deixa espaço livre à frente, para onde vai a bola.
+! O instante final, já parado, é quase sempre o menos dinâmico.
+~ Desenha a mola comprimida, não a mola solta.
+
+@c-cabeca
+? Onde ficam os olhos: em cima, ou a meio da cabeça?
+# Medidas do adulto
+Olhos: a meio da altura. Face: três terços iguais, do cabelo às sobrancelhas, das sobrancelhas à base do nariz, daí ao queixo. Largura: cinco olhos. Entre os olhos: um olho. Orelhas: entre sobrancelha e base do nariz.
+= Construir de frente
+1. Esfera cortada dos lados, mais mandíbula.
+2. Eixo vertical e linha dos olhos a meio.
+3. Terços.
+4. Cinco larguras de olho.
+5. Canto da boca por baixo da pupila.
+! O contorno do olho não é uma amêndoa simétrica: o canto de dentro é mais baixo e tem a carúncula. Numa criança, os olhos ficam abaixo do meio e a testa é grande.
+~ Quase toda a gente desenha os olhos alto de mais e rouba espaço ao cérebro.
+
+@c-retrato
+? O que muda na cara quando alguém olha para baixo?
+# Cabeça inclinada
+As linhas dos olhos, do nariz e da boca são anéis à volta de uma esfera. Vista de cima: curvam para baixo, vê-se mais crânio e as orelhas sobem em relação aos olhos. Vista de baixo: o contrário.
+# Três quartos
+O lado afastado estreita: o olho de lá é mais curto e o nariz pode tapá-lo.
+# Expressão
+Alegria: cantos da boca sobem, bochechas empurram as pálpebras, rugas ao lado dos olhos. Medo: sobrancelhas sobem e juntam-se, olhos abertos. A boca sozinha não chega.
+= O cabelo
+1. Massa única com volume.
+2. Zona de luz, zona de sombra.
+3. Direção do penteado.
+4. Alguns fios só nas bordas.
+! Luz de baixo inverte as sombras e dá um ar inquietante. Usa só de propósito.
+~ Não desenhes traços; desenha planos que recebem luz.
+
+@c-escorco
+? Como se desenha um braço que aponta para ti?
+# O que acontece
+O comprimento encolhe, as partes próximas crescem, os contornos sobrepõem-se em T. O cérebro protesta: «um braço é comprido». Mede.
+# Cilindros
+Um braço é um cilindro. Quanto mais aponta para ti, mais as elipses abrem e mais curto fica.
+= Uma mão estendida
+1. Visada: a mão mede tanto como o braço inteiro. Acredita.
+2. Elipses do punho, do cotovelo e do ombro, a abrir.
+3. Sobreposições: a mão tapa o punho, o punho tapa o braço.
+4. Linha mais forte à frente e mais leve atrás.
+! O exemplo clássico é o Cristo Morto, de Mantegna. O pintor até reduziu os pés, que a rigor seriam maiores.
+~ Desenha o que vês, por mais absurdo que pareça. É por isso que resulta.
+
+@c-transf
+? Em quantas coisas se transforma uma tesoura?
+# Processos
+Ampliação: muito maior. Sobreposição: formas por cima umas das outras. Rotação: à volta de um ponto. Nivelamento: tirar pormenor e unificar. Simplificação: reduzir ao essencial. Acentuação: exagerar uma parte. Repetição: módulo.
+= Dar o nome
+1. Maçã com três manchas: simplificação.
+2. Chave do tamanho da folha: ampliação.
+3. Nariz enorme numa figura: acentuação.
+4. Seis tesouras em estrela: rotação com repetição.
+# Padrões
+O módulo repete-se por translação, rotação, reflexão ou alternância. Só três polígonos regulares cobrem o plano sozinhos: triângulo equilátero, quadrado e hexágono, porque os seus ângulos somam 360° à volta de um ponto.
+! Pentágono regular: 108° não divide 360°. Ficam buracos.
+~ A síntese é cozinhar com os ingredientes que a análise trouxe.
+
+@c-distorcao
+? O que é aquela mancha estranha aos pés dos Embaixadores?
+# Distorção
+Deforma por uma regra: passa-se o motivo de uma grelha normal para outra esticada, curva ou em leque.
+# Anamorfose
+Também deforma, mas para se ver certa de um ponto preciso ou num espelho curvo. Em Os Embaixadores, de Holbein (1533), a mancha é uma caveira, visível de lado.
+# Inventar
+Combinar (peixe com relógio), metamorfose (uma forma vira outra), mudar de escala, de função ou de contexto.
+= Anamorfose simples
+1. Desenha numa grelha de quadrados.
+2. Faz outra grelha muito comprida e em trapézio.
+3. Copia casa a casa.
+4. Olha a folha quase de lado: a figura endireita.
+! Toda a anamorfose é distorção; nem toda a distorção é anamorfose.
+~ Distorção é o espelho da feira; anamorfose, um segredo para quem está no sítio certo.
+
+@c-ilustracao
+? A imagem deve repetir o que o texto já diz?
+# Três relações
+Redundância: mostra o mesmo. Complementaridade: acrescenta o que falta. Contraponto: diz o contrário (texto alegre, imagem triste).
+# O momento
+Escolhe o de maior tensão ou o que resume, não o que já está resolvido.
+= Ilustrar um excerto na prova
+1. Lê e sublinha o que é obrigatório.
+2. Três miniaturas com momentos diferentes.
+3. Escolhe a que se percebe sem ler.
+4. Personagem: testa a silhueta.
+5. Antes do fim, confirma cada elemento pedido.
+! Ideia excelente mal desenhada perde em B2; desenho perfeito sem ideia perde em B1. Precisas das duas.
+~ Se tapares o texto e a imagem ainda contar algo, a ilustração vive.
+
+@c-metodo
+? Porque é que «ter uma ideia» não é o primeiro passo?
+# Sete fases
+| Análise | Síntese
+| 1. Briefing: o que é pedido | 4. Ideias
+| 2. Recolha de informação | 5. Desenvolvimento
+| 3. Análise do problema | 6. Verificação
+| (compreender) | 7. Arte final
+Se a verificação falha, volta-se às ideias, não à folha em branco.
+# Vistas de um objeto
+Método europeu (primeiro diedro): a planta fica por baixo do alçado principal; a vista da esquerda fica à direita.
+= Um cartaz para a escola
+1. Briefing: quem, onde, quando, medidas.
+2. Recolha: cartazes anteriores, fotografias.
+3. Análise: tem de se ler a três metros.
+4. Ideias: dez miniaturas.
+5. Verificação: colar na parede e testar.
+! A memória descritiva diz o que fizeste e porquê. «Ficou muito criativo» não é um facto.
+~ Portefólio: poucos e bons. Dez a vinte trabalhos, com legenda.
+
+@c-comunicacao
+? O que lês primeiro num cartaz?
+# Quatro princípios
+Hierarquia: um elemento manda. Contraste: diferenças claras. Economia: tirar o que não faz falta. Coerência: a mesma família de formas e letras.
+# Pictogramas em família
+Mesma grelha, mesma espessura, mesmo grau de simplificação, mesmos cantos.
+= Corrigir um cartaz confuso
+1. Seis tipos de letra: reduz a um ou dois. Coerência.
+2. Tudo do mesmo tamanho: aumenta o título três vezes. Hierarquia.
+3. Texto cinzento em fundo cinzento: escurece. Contraste.
+4. Cinco imagens: escolhe uma. Economia.
+! Cor até ao bordo precisa de sangria: prolonga 3 mm para fora do corte, senão aparece um fio branco.
+~ Semicerra os olhos: o que sobra é o que o teu cartaz diz.
+
+@c-rgb
+? Porque é que o verde do ecrã sai morto do papel?
+# Luz e tinta
+Ecrã: RGB, soma luzes; as três juntas dão branco. Papel: CMYK, tintas que tiram luz; juntas dão quase preto. Vermelho + verde (luz) = amarelo. Ciano + amarelo (tinta) = verde.
+# Hexadecimal
+#RRGGBB, de 00 a FF (0 a 255). #FF0000 é vermelho; #FFFF00, amarelo; #000000, preto.
+= Complementar no ecrã
+1. Azul é #0000FF.
+2. A complementar é a soma das outras duas: vermelho + verde.
+3. #FFFF00: amarelo.
+! O ecrã mostra cores que a tinta não consegue. Converte para CMYK antes de decidir as cores de um cartaz.
+~ Ecrã acende lâmpadas; impressora pinta óculos escuros no papel branco.
+
+@c-pixel
+? Porque fica aos quadrados uma fotografia muito ampliada?
+# Dois mundos
+| | Matricial | Vetorial
+| Feita de | Píxeis | Formas descritas por contas
+| Ampliar | Perde qualidade | Não perde
+| Serve para | Fotografia, pintura | Logótipo, pictograma, letra
+# Resolução
+ppp: píxeis por polegada (2,54 cm). Impressão: 300. Ecrã: contam os píxeis totais.
+= Digitalizar um A4 para imprimir ao mesmo tamanho
+1. 210 mm ÷ 25,4 = 8,27 polegadas; 297 ÷ 25,4 = 11,69.
+2. 8,27 × 300 = 2480 px; 11,69 × 300 = 3508 px.
+3. Imagem de 2480 × 3508 píxeis.
+! Subir de 72 para 300 ppp no editor não cria pormenor: inventa píxeis no meio.
+~ Matricial é mosaico; vetorial é receita: refaz-se em qualquer tamanho.
+
+@c-edicao
+? Como apagas uma coisa sem a perder?
+# Camadas e máscaras
+Camada: uma folha transparente por elemento. Máscara: branco mostra, preto esconde, cinzento mostra em parte. Nada se apaga.
+# Formatos
+| Formato | Perdas | Transparência | Uso
+| JPEG | Sim | Não | Fotografias
+| PNG | Não | Sim | Pictogramas, ecrã
+| TIFF ou PSD | Não | Sim | Trabalho e gráfica
+= Clarear só o rosto
+1. Camada de ajuste de luminosidade, por cima.
+2. A máscara fica toda preta: o efeito desaparece.
+3. Pinta de branco só no rosto.
+4. Exagerou? Baixa a opacidade. O original está intacto.
+! Guardar em JPEG vinte vezes degrada vinte vezes. Trabalha no formato do programa e exporta só no fim.
+~ Edição não destrutiva é escrever a lápis em papel vegetal por cima do original.
+
+@c-signos
+? Uma pegada, uma fotografia e a palavra «perigo»: que têm em comum?
+# As três relações de Peirce
+Ícone: parece-se (retrato). Índice: está ligado fisicamente ou é consequência (fumo, pegada). Símbolo: é por acordo (palavras, bandeira).
+# Significante e significado
+Significante: o que está na folha, linhas e cores. Significado: o que se entende. Um coração vermelho: forma e «amor».
+= Fotografia de passaporte
+1. Parece-se com a pessoa: ícone.
+2. Foi feita pela luz que ela refletiu: índice.
+3. Num documento, vale como identidade por lei: também símbolo.
+! A mesma imagem pode ser as três coisas. Diz qual domina naquele contexto.
+~ Descer na escala de iconicidade, da fotografia ao pictograma, perde pormenor e ganha rapidez: lê-se num instante e serve para muitos casos.
+
+@c-leitura
+? Porque é que «gosto» não é análise?
+# Quatro etapas de Feldman
+Descrição: o que está lá, sem opinião. Análise formal: como está organizado (linha, cor, luz, composição). Interpretação: o que quer dizer, com provas. Juízo: se resulta, com critérios.
+# Contexto
+Quem fez, quando, com que meios, para quem.
+# Apropriação
+Usar o modo de fazer de um artista num tema teu. Helena Almeida, em Desenho habitado, junta fotografia, corpo e linha de crina: podias usar essa ideia para falar do teu quarto.
+= Justificar sem certezas
+1. Em vez de «o autor quis dizer»: «a composição sugere».
+2. Aponta a prova: «pela diagonal que corta a figura».
+3. Conclui com critério: «o que cria a tensão pedida».
+! Copiar uma obra não é apropriação. Muda o tema e mantém o modo de desenhar.
+~ Primeiro sou testemunha, depois detetive e só no fim juiz.
+
+@c-hist1
+? Há 20 mil anos já se desenhava em Portugal?
+# Duas maneiras de ver
+Sincrónica: a obra no seu tempo (quem, para quê, com que ideias). Diacrónica: a obra comparada com outras épocas.
+# Do Côa ao Renascimento
+Vale do Côa: gravuras ao ar livre, sobretudo do Paleolítico, com cavalos, auroques e cabras; há animais com várias cabeças, talvez para sugerir movimento. Renascimento: o disegno é ideia e desenho ao mesmo tempo, base da pintura, da escultura e da arquitetura. Usam-se ponta de prata, pena, sanguínea e carvão.
+= Comparar um cavalo do Côa e um estudo de Leonardo
+1. Sincrónica: um é gesto coletivo e talvez ritual; o outro, estudo científico.
+2. Diacrónica: ambos observam o animal e reduzem-no à linha.
+3. Muda a função; fica o olhar atento.
+! As gravuras do Côa são feitas por picotagem e incisão na rocha. Não são pinturas.
+~ Sincrónica é a fotografia da época; diacrónica, o filme.
+
+@c-hist2
+? Que linguagem inventou cada movimento para desenhar o seu tempo?
+# Três respostas
+Cubismo: vários pontos de vista num só desenho. Futurismo: linhas de força e fases repetidas, para mostrar velocidade. Surrealismo: desenho automático, a mão corre sem plano, para deixar falar o inconsciente.
+# Em Portugal
+Almada Negreiros: figura simplificada, geometria e linha firme, no grupo da revista Orpheu (1915). Amadeo de Souza-Cardoso: mistura cubismo, futurismo e cor popular.
+= Um cão a correr, três vezes
+1. Cubista: focinho de perfil, olho de frente, corpo em planos.
+2. Futurista: dez patas em leque.
+3. Surrealista: rabiscos livres onde aparece o cão.
+! O futurismo não recusa o movimento: vive dele. E o desenho automático não é «desenhar mal»; é um método.
+~ Cubismo roda à volta do objeto; futurismo corre com ele; surrealismo fecha os olhos.

@@ -1,0 +1,751 @@
+@c-ps-genes
+? Se dois gémeos têm exatamente os mesmos genes, porque não são a mesma pessoa?
+# Como se separa o efeito dos genes do efeito do meio
+Os investigadores comparam pessoas com graus diferentes de parentesco e de convivência. Se gémeos monozigóticos criados em famílias diferentes continuam parecidos numa característica, isso aponta para os genes. As diferenças que têm entre si só podem vir do meio, porque o genótipo é o mesmo.
+Os estudos de adoção fazem o contrário: comparam a criança com os pais biológicos (genes em comum) e com os pais adotivos (meio em comum).
+# Epigénese: a interação ao longo do tempo
+A epigénese é a construção progressiva do organismo pela interação entre o programa genético e o meio. Os genes abrem possibilidades; as experiências decidem quais se concretizam e em que grau.
+= Uma criança com predisposição para ser alta
+1. O genótipo dá-lhe um intervalo de alturas possíveis.
+2. Passa fome durante a infância: o meio impede que chegue ao valor mais alto.
+3. O fenótipo final é mais baixo do que o genótipo permitia. O genótipo não mudou.
+! Dizer que uma característica é «genética» não quer dizer que seja fixa. Genótipo igual não garante fenótipo igual.
+~ O genótipo é a receita e o fenótipo é o bolo. A mesma receita, com outro forno e outros ingredientes, dá um bolo diferente.
+
+@c-ps-inacab
+? Um potro anda horas depois de nascer. Um bebé humano demora cerca de um ano. Porque é que isso é uma vantagem?
+# Uma fragilidade e uma vantagem
+Nascer inacabado torna-nos frágeis: precisamos de anos de cuidados para sobreviver. Mas o cérebro ainda está a formar as suas ligações e forma-as em contacto com o mundo. Um animal que nasce quase pronto traz comportamentos já definidos; o ser humano traz sobretudo a capacidade de aprender.
+# O lugar da cultura
+Como quase nada vem determinado, é a cultura que completa o ser humano: a língua, as regras, as técnicas e os valores aprendem-se com os outros. A longa infância é o tempo dessa aprendizagem.
+= Potro e bebé
+1. O potro levanta-se e corre poucas horas depois de nascer: o essencial já vem programado.
+2. O bebé não anda nem se alimenta sozinho: depende dos adultos.
+3. Anos depois, o cavalo continua a fazer o mesmo; a pessoa aprendeu uma língua, uma profissão e formas de viver muito diferentes de grupo para grupo.
+! O inacabamento não limita a aprendizagem. É ele que a torna possível.
+~ Nascemos como uma casa com as paredes de pé e o interior por fazer. Dá trabalho, mas cada família mobila-a à sua maneira.
+
+@c-ps-neuro
+? Como passa uma ordem do cérebro até à mão em menos de um piscar de olhos?
+# Sistema nervoso central e periférico
+O sistema nervoso central é formado pelo encéfalo e pela medula espinal: recebe a informação, trata-a e decide. O periférico é formado pelos nervos, que levam a informação dos sentidos ao centro e as ordens do centro aos músculos e às glândulas.
+# A mielina
+Muitos axónios estão envolvidos por uma bainha de mielina, uma camada isolante. Faz o impulso nervoso avançar muito mais depressa.
+= De um neurónio ao seguinte
+1. As dendrites recebem os sinais e o corpo celular integra-os.
+2. Se o estímulo chega para isso, o impulso elétrico percorre o axónio até aos terminais.
+3. Os terminais libertam neurotransmissores na sinapse, o pequeno espaço entre os dois neurónios.
+4. Os neurotransmissores ligam-se aos recetores do neurónio seguinte, que fica ativado ou inibido.
+! A medula faz parte do sistema nervoso central, não do periférico. E os neurónios não se tocam: na sinapse a mensagem é química.
+~ O impulso é um carro numa estrada que acaba num rio. Na margem, a mensagem passa para um barco (o neurotransmissor), que a leva à estrada do outro lado.
+
+@c-ps-cortex
+? O que acontece a uma pessoa quando se perde a parte do cérebro que planeia e controla?
+# Cada lado controla o lado oposto
+O hemisfério esquerdo comanda os movimentos do lado direito do corpo e o direito, os do lado esquerdo. Na maioria das pessoas a linguagem depende mais do hemisfério esquerdo: a área de Broca, no lobo frontal, serve para produzir a fala; a de Wernicke, no temporal, para a compreender.
+# O que é a plasticidade
+É a capacidade de o cérebro se modificar com a experiência ou depois de uma lesão. É maior na infância, mas mantém-se toda a vida. É por isso que a reabilitação resulta.
+= O caso de Phineas Gage (1848)
+1. Uma barra de ferro atravessou-lhe a parte da frente do crânio, atingindo o lobo frontal.
+2. Sobreviveu, falava e andava.
+3. Segundo os relatos, tornou-se impulsivo e incapaz de cumprir planos.
+4. Conclusão: o lobo frontal é importante para planear, decidir e controlar o comportamento.
+! Os lobos têm funções predominantes, não exclusivas. Quase tudo o que fazemos usa várias zonas ao mesmo tempo.
+~ O cérebro é uma equipa: cada jogador tem uma posição em que é melhor, mas ninguém ganha o jogo sozinho.
+
+@c-ps-percec
+? Porque vemos um círculo quando o desenho tem falhas no traço?
+# Sensação e perceção
+A sensação é a receção do estímulo pelos sentidos: a luz chega à retina. A perceção é a interpretação que o cérebro faz: «é um rosto». Por isso, duas pessoas com os mesmos olhos podem ver coisas diferentes na mesma imagem; a experiência, as expectativas e os interesses contam.
+# Constância percetiva
+Uma porta a abrir-se projeta na retina formas muito diferentes, mas continuamos a ver uma porta retangular. O cérebro mantém estáveis a forma, o tamanho e a cor dos objetos conhecidos.
+= Que lei da Gestalt está a atuar?
+1. Seis pontos dispostos dois a dois parecem três pares: proximidade.
+2. Os adeptos de camisola vermelha parecem um grupo: semelhança.
+3. Um círculo com falhas no traço parece completo: fecho.
+4. No vaso de Rubin vemos o vaso ou os dois rostos, nunca ambos ao mesmo tempo: figura-fundo.
+! A perceção não é uma cópia da realidade. É uma construção, e por isso existem ilusões.
+~ Os olhos entregam as peças; o cérebro monta o puzzle e inventa as que faltam.
+
+@c-ps-memoria
+? Porque te lembras melhor de um número de telemóvel dividido em grupos de três?
+# Os três processos
+Toda a memória passa por três momentos, por esta ordem: codificação (transformar a informação de modo a poder ser guardada), armazenamento (conservá-la) e recuperação (ir buscá-la quando é precisa).
+# Porque esquecemos
+Ebbinghaus mostrou que o esquecimento é muito rápido nas primeiras horas e depois abranda: é a curva do esquecimento. Outra explicação é a interferência: o que se aprendeu antes atrapalha o que é novo, ou o contrário. Quem sabe espanhol e começa italiano mistura palavras.
+= Decorar 912345678
+1. São nove elementos: está no limite da memória de curto prazo (7 mais ou menos 2).
+2. Agrupa-se em 912 345 678: passam a ser três blocos.
+3. Repete-se durante alguns segundos para não se perder.
+4. Usa-se o número várias vezes em dias diferentes: passa para a memória de longo prazo.
+! Repetir muitas vezes de seguida mantém a informação uns segundos, mas não garante que fique. O que a fixa é dar-lhe sentido e voltar a recuperá-la mais tarde.
+~ A memória de curto prazo é a secretária: cabe pouca coisa e arruma-se ao fim de instantes. A de longo prazo é o arquivo.
+
+@c-ps-condic
+? Porque salivas só de ouvir o barulho do pacote de batatas fritas?
+# As peças do condicionamento clássico
+Antes, a comida é o estímulo incondicionado: provoca salivação sem aprendizagem. A campainha é um estímulo neutro. Depois de se associarem várias vezes, a campainha passa a estímulo condicionado e a salivação que provoca é a resposta condicionada. Se o cão também saliva com sons parecidos, há generalização; se só responde ao som exato, há discriminação.
+# As quatro consequências do operante
+Reforço positivo: recebe-se algo agradável e o comportamento aumenta. Reforço negativo: retira-se algo desagradável e o comportamento também aumenta. Punição: segue-se uma consequência desagradável, ou perde-se algo agradável, e o comportamento diminui. Extinção: deixa de haver consequência e o comportamento desaparece aos poucos.
+= Que consequência é esta?
+1. Estuda mais para deixar de ouvir queixas: algo desagradável é retirado e o estudo aumenta. Reforço negativo.
+2. Os pais deixam de reagir às birras e elas acabam. Extinção.
+3. Recebe um elogio por arrumar o quarto e volta a arrumar. Reforço positivo.
+! Reforço negativo não é castigo. «Negativo» quer dizer que se retira algo; o comportamento aumenta. O castigo faz diminuir.
+~ No clássico aprendes o que vem a seguir a um sinal. No operante aprendes o que acontece depois do que fazes.
+
+@c-ps-social-ap
+? É preciso queimares-te para aprenderes que o fogão queima?
+# Aprender com o que acontece aos outros
+A aprendizagem vicariante faz-se ao observar o comportamento de um modelo e as consequências que ele tem. Se o irmão é elogiado por partilhar, a criança tende a partilhar também: é reforço vicariante. Se o modelo é castigado, a imitação diminui.
+# Autoeficácia
+É a crença que a pessoa tem na sua capacidade para realizar uma tarefa. Quem se julga capaz tenta mais, esforça-se mais e desiste menos. Ver alguém parecido connosco ter êxito aumenta-a.
+= Aprender um passo de dança por um vídeo
+1. Atenção: reparar nos movimentos do modelo.
+2. Retenção: guardar a sequência na memória.
+3. Reprodução: ter capacidade física para a executar.
+4. Motivação: ter uma razão para o fazer, por exemplo a festa de sábado.
+! Aprender e fazer não são a mesma coisa. No estudo do boneco Bobo, as crianças que viram o modelo castigado imitaram menos, mas tinham aprendido: quando receberam uma recompensa para mostrar, reproduziram os atos.
+~ Skinner diz: aprendes com o que te acontece. Bandura acrescenta: aprendes também com o que vês acontecer.
+
+@c-ps-emocao
+? Tremes porque tens medo, ou tens medo porque reparas que estás a tremer?
+# Emoção e humor
+A emoção é breve, intensa e tem uma causa clara. O humor é mais fraco, dura mais tempo e muitas vezes não se sabe de onde vem.
+# As três componentes
+Fisiológica: o coração acelera. Cognitiva: a pessoa avalia a situação como perigosa. Comportamental: a cara, a voz e o gesto mostram medo, ou a pessoa foge. A amígdala é a estrutura do cérebro mais ligada à reação de medo. Paul Ekman encontrou expressões faciais reconhecidas em culturas muito diferentes.
+= Um cão a rosnar, visto por três teorias
+1. James-Lange: vejo o cão, o corpo reage, e sinto medo porque noto essa reação.
+2. Cannon-Bard: vejo o cão, e o corpo e a sensação de medo aparecem ao mesmo tempo.
+3. Schachter-Singer: vejo o cão, o corpo reage, procuro uma explicação («é o cão») e só então é medo.
+! Schachter-Singer não é igual a James-Lange. Ambas partem do corpo, mas a de Schachter e Singer exige uma interpretação.
+~ James-Lange: primeiro o corpo. Cannon-Bard: os dois juntos. Schachter-Singer: corpo mais etiqueta.
+
+@c-ps-motiv
+? Porque deixou de apetecer desenhar às crianças que passaram a ser pagas para o fazer?
+# O ciclo motivacional
+Começa com uma necessidade, por exemplo falta de água. Ela cria um impulso, a sede, que leva a uma ação, beber. Satisfeita a necessidade, a tensão baixa.
+# A pirâmide de Maslow, da base ao topo
+Fisiológicas (comer, dormir), segurança (casa, estabilidade), pertença (amigos, família, grupo), estima (reconhecimento, confiança em si) e autorrealização (desenvolver o próprio potencial). Em geral, a pessoa procura um nível quando os anteriores estão minimamente satisfeitos.
+= Efeito de sobrejustificação
+1. Crianças que gostavam de desenhar passaram a receber um prémio combinado para desenhar.
+2. A motivação, que era intrínseca, ganhou uma razão extrínseca.
+3. Quando o prémio acabou, desenharam menos do que antes.
+4. Conclusão: uma recompensa esperada pode enfraquecer um interesse que já existia.
+! A ordem de Maslow não é rígida. Há quem passe fome por um ideal ou por um filho; é uma das críticas mais feitas à teoria.
+~ Motivação intrínseca: jogas porque gostas. Extrínseca: jogas porque te pagam.
+
+@c-ps-vinc
+? Um bebé procura a mãe porque ela o alimenta, ou porque ela o protege?
+# Base segura e modelos internos
+A figura de vinculação é uma base segura: a criança afasta-se para explorar porque sabe que pode voltar. Com a repetição, forma modelos internos dinâmicos, ideias sobre si («mereço cuidados») e sobre os outros («posso contar com eles») que influenciam relações futuras.
+# Hospitalismo
+Spitz observou bebés em instituições com alimentação e higiene, mas quase sem contacto afetivo. Tinham atrasos físicos e psicológicos graves. A falta de afeto, por si só, prejudica o desenvolvimento.
+= As duas mães de Harlow
+1. Uma «mãe» de arame dava leite; outra, coberta de pano, não dava nada.
+2. Os macacos bebés passavam quase todo o tempo agarrados à de pano.
+3. Quando se assustavam, era para ela que fugiam.
+4. Conclusão: o conforto do contacto pesa mais do que o alimento na criação do laço.
+! Vinculação não é o mesmo que dependência. Uma criança com vinculação segura explora mais, não menos.
+~ A figura de vinculação é o porto: é por haver porto que o barco se atreve a sair.
+
+@c-ps-ainsw
+? O que diz mais sobre o laço entre um bebé e a mãe: a despedida ou o reencontro?
+# O que está por trás de cada estilo
+A vinculação segura está associada a cuidadores sensíveis, que reparam nos sinais da criança e respondem de forma adequada. A evitante, a cuidadores que rejeitam ou ignoram o pedido de conforto. A ambivalente, a cuidadores imprevisíveis, que umas vezes respondem e outras não. Nas amostras de Ainsworth, o estilo seguro foi o mais frequente.
+= Reconhecer o estilo pelo reencontro
+1. Chora na saída, procura a mãe no regresso e acalma-se depressa: segura.
+2. Quase não reage e, no regresso, continua a brincar e evita a mãe: insegura-evitante.
+3. Fica muito aflita e, no regresso, agarra-se e empurra ao mesmo tempo: insegura-ambivalente.
+! A criança evitante não está tranquila. Mostra pouca aflição, mas as medidas do corpo revelam stress.
+~ Segura: «sei que voltas». Evitante: «faço de conta que não preciso». Ambivalente: «preciso, mas não confio».
+
+@c-ps-dev-piaget
+? Porque acha uma criança de 5 anos que há mais moedas quando a fila está mais comprida?
+# Os quatro estádios
+Sensório-motor (0–2 anos): conhece pela ação e adquire a permanência do objeto, isto é, sabe que o objeto existe mesmo tapado. Pré-operatório (2–7): usa símbolos e linguagem, mas é egocêntrico e não tem conservação. Operações concretas (7–11): raciocina com lógica sobre situações reais. Operações formais (a partir dos 11–12): pensa em hipóteses e ideias abstratas.
+A ordem é sempre a mesma; a idade pode variar.
+= A tarefa das moedas
+1. Mostram-se duas filas com 6 moedas e a criança diz que são iguais.
+2. Afastam-se as moedas de uma fila, à frente dela.
+3. Aos 5 anos diz que a fila comprida tem mais: falta-lhe a conservação do número.
+4. Aos 8 anos responde: «são as mesmas, só estão mais longe».
+! Assimilar é encaixar o novo num esquema que já existe; acomodar é mudar o esquema. Chamar «cão» a um cavalo é assimilação; criar a ideia de cavalo é acomodação.
+~ Assimilar é guardar uma camisola na gaveta. Acomodar é ter de comprar outra gaveta.
+
+@c-ps-dev-erikson
+? Quem és tu quando deixas de ser só «o filho de»?
+# A crise da adolescência
+O jovem experimenta papéis, ideias e grupos até chegar a uma definição própria. Erikson chama moratória psicossocial a este tempo de ensaio, em que a sociedade adia os compromissos definitivos. Se não o consegue, fica em confusão de identidade.
+# Os quatro estatutos de Marcia
+Marcia cruza duas perguntas: explorou alternativas? Assumiu um compromisso? Identidade adquirida: explorou e escolheu. Moratória: está a explorar. Adoção (identidade outorgada): comprometeu-se sem explorar. Difusão: nem explora nem se compromete.
+= Que estatuto é este?
+1. O Rui vai para Medicina «porque na família são todos médicos» e nunca pensou noutra coisa.
+2. Tem compromisso: escolheu um curso.
+3. Não explorou alternativas.
+4. É adoção, não identidade adquirida.
+! Crise não quer dizer doença. É um ponto de viragem, com um risco e uma oportunidade.
+~ Freud dá peso às pulsões e aos primeiros anos. Erikson dá peso às relações e à vida toda.
+
+@c-ps-per-freud
+? Porque diz «aquilo também não servia para nada» quem acabou de falhar?
+# Mecanismos de defesa mais pedidos
+Recalcamento: afastar da consciência o que perturba. Racionalização: dar uma razão aceitável para o que magoa. Projeção: atribuir a outros o que não aceitamos em nós. Sublimação: canalizar um impulso para algo valorizado, como a arte ou a cirurgia. Negação: recusar reconhecer a realidade. Deslocamento: descarregar noutro alvo. São todos inconscientes.
+= Identificar a defesa
+1. «Aquela disciplina também não serve para nada», diz quem chumbou: racionalização.
+2. Uma pessoa agressiva acusa toda a gente de ser agressiva: projeção.
+3. Quem tinha impulsos agressivos em criança torna-se cirurgião: sublimação.
+4. Depois do diagnóstico, age durante semanas como se nada fosse: negação.
+! O ego não é orgulho. É a instância que gere a realidade entre o que o id quer e o que o superego proíbe.
+~ Id: «quero já». Superego: «não deves». Ego: «vamos ver como se pode».
+
+@c-ps-dev-bronf
+? Como é que um despedimento numa empresa pode mudar as notas de um aluno?
+# Os cinco sistemas, de dentro para fora
+Microssistema: onde a pessoa participa (família, escola, amigos). Mesossistema: ligações entre microssistemas (reuniões de pais). Exossistema: contextos em que não participa, mas que a afetam (o trabalho dos pais). Macrossistema: a cultura, as leis e os valores. Cronossistema: o tempo, com as mudanças da vida e da época.
+A influência tem dois sentidos: a pessoa também muda os contextos em que vive.
+= A Sofia, 15 anos, mudou de país
+1. Micro: nova escola e nova turma.
+2. Meso: os pais ainda não conseguem falar com os professores.
+3. Exo: os horários do novo emprego da mãe.
+4. Macro: outra língua e outros costumes. Crono: aconteceu na adolescência, não na infância.
+! Para distinguir micro de exossistema, pergunta: a pessoa está lá? Se não está, mas é afetada, é exossistema.
+~ É como uma matriosca: a pessoa no centro e um contexto à volta de outro.
+
+@c-ps-social
+? Como sabias, no primeiro dia de aulas, que se levanta a mão para falar?
+# Estatuto e papel
+O estatuto é a posição que alguém ocupa (aluna, filha, enfermeiro). O papel social é o conjunto de comportamentos que os outros esperam de quem está nessa posição. Aprender papéis é uma parte importante da socialização.
+# Agentes de socialização
+Família, sobretudo na primária. Escola, grupos de pares, trabalho, meios de comunicação e redes sociais, na secundária.
+= Primária ou secundária?
+1. O bebé aprende a falar e a dizer «obrigado» com os pais: primária.
+2. O enfermeiro novo aprende a linguagem e as regras do hospital: secundária.
+3. Quem emigra em adulto aprende hábitos do país novo: secundária.
+! A socialização não acaba na adolescência. Sempre que entras num grupo novo, continua.
+~ A primária dá-te as fundações da casa; a secundária acrescenta divisões ao longo da vida.
+
+@c-ps-cultura
+? O que nos torna humanos: os genes ou os outros?
+# Elementos da cultura
+Materiais: objetos, casas, utensílios. Imateriais: língua, crenças, valores, normas. Tudo isto se aprende e se transmite; não está nos genes.
+# As crianças selvagens
+Victor de Aveyron, encontrado em França por volta de 1800, tinha crescido isolado. Não falava e mal reconhecia regras sociais, e a educação posterior recuperou só uma parte. Sem contacto humano na infância, capacidades que julgamos naturais não se desenvolvem.
+= A mesma situação, dois olhares
+1. Um turista vê pessoas a comer com as mãos e diz: «que falta de educação». Etnocentrismo.
+2. Um antropólogo pergunta que regras e que sentido tem esse modo de comer. Relativismo cultural.
+! Compreender não é aprovar tudo. Levado ao extremo, o relativismo deixaria sem crítica práticas que violam direitos humanos.
+~ Etnocentrismo é medir o mundo inteiro com a régua lá de casa.
+
+@c-ps-impress
+? Porque é que a primeira impressão custa tanto a mudar?
+# Efeitos na formação de impressões
+Primazia: a primeira informação pesa mais do que a seguinte. Traços centrais: trocar «caloroso» por «frio» na mesma lista muda toda a impressão (Asch). Halo: uma qualidade visível, como a beleza, faz supor outras.
+# Atribuições
+Causa interna: está na pessoa («não estudei»). Causa externa: está na situação («o teste era fácil»). Pelo viés de autocomplacência, explicamos os nossos êxitos por causas internas e os fracassos por externas.
+= O efeito Pigmalião (Rosenthal e Jacobson)
+1. Disseram aos professores que certos alunos iam progredir muito. Tinham sido escolhidos ao acaso.
+2. Os professores deram-lhes mais atenção e mais oportunidades.
+3. No fim do ano, vários progrediram mais, sobretudo os mais novos.
+4. A expectativa criou as condições para se cumprir.
+! No erro fundamental de atribuição, exageramos a pessoa e esquecemos a situação: «é mal-educado», quando talvez viesse de uma urgência.
+~ A primeira impressão é a lente: tudo o que vem depois é visto através dela.
+
+@c-ps-atitude
+? O que faz um fumador que sabe que o tabaco mata?
+# Três palavras que se confundem
+Estereótipo é uma crença («os adolescentes são irresponsáveis»). Preconceito é uma atitude, com uma emoção associada («não gosto deles»). Discriminação é um comportamento («não lhes arrendo a casa»). Correspondem às componentes cognitiva, afetiva e comportamental.
+# Festinger e Carlsmith (1959)
+Depois de uma tarefa aborrecida, pediram aos participantes que dissessem a outra pessoa que tinha sido interessante. Uns receberam 20 dólares; outros, 1 dólar. Quem recebeu 1 dólar passou a achar a tarefa mais interessante: sem dinheiro que justificasse a mentira, mudou a atitude.
+= Reduzir a dissonância
+1. O fumador tem duas ideias em conflito: «fumo» e «fumar faz mal».
+2. Pode mudar o comportamento: deixa de fumar.
+3. Ou muda a crença: «o meu avô fumou e viveu até aos 90».
+! Preconceito não é o mesmo que discriminação. Pode haver preconceito que não chega a ato.
+~ Dissonância é o desconforto de dizer uma coisa e fazer outra. Alguma das duas tem de ceder.
+
+@c-ps-confor
+? Dirias uma resposta errada em voz alta só porque os outros seis a disseram?
+# Dois estudos, duas situações
+Sherif usou uma situação ambígua: um ponto de luz parado que, no escuro, parece mexer-se (efeito autocinético). Não havia resposta certa e o grupo criou uma norma. Asch usou uma situação clara: comparar o comprimento de linhas. Cerca de um terço das respostas críticas seguiram a maioria errada, e cerca de três quartos dos participantes cederam pelo menos uma vez.
+# Porque cedemos
+Influência informativa: achamos que os outros sabem mais, sobretudo em situações ambíguas. Influência normativa: queremos ser aceites e não ficar de parte.
+= O que faz baixar o conformismo
+1. Haver um aliado: basta uma pessoa quebrar a unanimidade.
+2. Responder por escrito, sem os outros ouvirem.
+3. Conclusão: em Asch pesava sobretudo a influência normativa.
+! Na normalização o grupo cria uma norma que não existia. No conformismo cede-se a uma norma que já lá está.
+~ Sherif: «não sei, deixa ver o que dizem». Asch: «eu sei, mas não quero ser o único».
+
+@c-ps-obed
+? Até onde irias porque alguém de bata te mandou continuar?
+# Obediência e conformismo
+Na obediência, segue-se uma ordem de alguém com autoridade. No conformismo, segue-se um grupo de iguais que não ordena nada. A primeira é explícita; o segundo, quase nunca é reconhecido.
+# O estado agêntico
+Milgram chamou assim ao estado em que a pessoa se vê como instrumento da vontade de outra e sente que a responsabilidade não é sua.
+= O que faz variar a obediência
+1. Vítima na mesma sala: a obediência desce.
+2. Experimentador a dar ordens por telefone: desce.
+3. Escritório modesto em vez da universidade: desce para perto de metade.
+4. Outros participantes que se recusam: desce muito.
+! Os choques eram falsos e o «aluno» era um ator. O sofrimento dos participantes é que foi real, e por isso o estudo é criticado eticamente.
+~ Uma minoria muda a maioria quando não hesita: é a consistência, mostrou Moscovici, que faz os outros pensar duas vezes.
+
+@c-ps-ajuda
+? Porque é mais provável alguém ajudar-te numa rua com uma pessoa do que com trinta?
+# Duas explicações do efeito espectador
+Difusão da responsabilidade: com mais gente, cada um sente que cabe a outro agir. Ignorância pluralista: cada um olha para os outros, vê-os parados e conclui que não é grave.
+# De onde vem o estudo
+O assassinato de Kitty Genovese, em 1964, levou Darley e Latané a investigar. Numa experiência, os participantes ouviam pelo intercomunicador alguém a ter um ataque. Quem julgava ser o único a ouvir ajudava mais vezes e mais depressa.
+= Pedir ajuda no meio da multidão
+1. Não grites para todos: a responsabilidade dilui-se.
+2. Aponta para uma pessoa: «o senhor de casaco azul».
+3. Diz o que é preciso: «ligue para o 112».
+4. A responsabilidade passa a ter dono e a situação deixa de ser ambígua.
+! O efeito espectador não prova que as pessoas são indiferentes. Mostra que a situação trava quem até queria ajudar.
+~ Mera exposição (Zajonc): quanto mais vezes vemos algo ou alguém, mais tendemos a gostar.
+
+@c-ps-confl
+? Como se transformam dois grupos de amigos em inimigos em poucos dias?
+# De onde vem a agressão
+Agressão é um comportamento com intenção de causar dano. Para Dollard, nasce da frustração. Muitas vezes desloca-se: quem é repreendido pelo chefe descarrega em casa. Para Bandura, aprende-se observando modelos.
+# Categorizar já basta
+Tajfel dividiu pessoas em grupos por critérios sem importância (grupos mínimos). Mesmo assim, favoreciam o próprio grupo.
+= Robbers Cave, em três fases (Sherif)
+1. Dois grupos de rapazes criam identidade em separado.
+2. Competem por prémios: surgem insultos e hostilidade.
+3. Põem-nos a ver um filme juntos: não resulta.
+4. Dão-lhes problemas que só os dois grupos juntos resolvem: a hostilidade desce.
+! O simples contacto não chega. Allport defende que só reduz o preconceito com igualdade de estatuto, objetivos comuns, cooperação e apoio das autoridades.
+~ Rivais num jogo, aliados quando o autocarro avaria e é preciso empurrar.
+
+@c-ps-his-escolas
+? Se a psicologia estuda a mente, porque houve psicólogos que proibiram falar dela?
+# Quem reagiu a quem
+O estruturalismo pedia à pessoa que descrevesse as suas sensações (introspeção). Watson recusou-a porque não se pode verificar por outros observadores, e propôs estudar só o comportamento observável. A Gestalt respondeu que o todo não se reduz às partes. O humanismo, a «terceira força», opôs-se ao determinismo da psicanálise e do behaviorismo. Nos anos 1950 e 1960 a revolução cognitiva trouxe de volta os processos mentais, estudados com métodos objetivos.
+= De que escola é esta frase?
+1. «Não falo de coragem; digo o que a criança faz e em que situação»: behaviorismo.
+2. «Para que serve ter consciência?»: funcionalismo.
+3. «Que processamento há entre o estímulo e a resposta?»: cognitivismo.
+4. «A pessoa é livre e tende a crescer»: humanismo.
+! O cognitivismo não voltou à introspeção. Infere o que se passa na mente a partir de respostas medidas, como tempos de reação e erros.
+~ Behaviorismo: caixa fechada, só vejo o que entra e o que sai. Cognitivismo: quero saber como funciona a caixa.
+
+@c-ps-met-experimental
+? «Quem tem explicações tira melhores notas.» Isto prova que as explicações resultam?
+# Controlar para concluir
+O grupo de controlo mostra o que aconteceria sem a intervenção. A distribuição ao acaso torna os grupos equivalentes à partida: as diferenças entre pessoas repartem-se por igual. No duplo cego, nem participantes nem quem avalia sabem quem recebeu o quê, para as expectativas não influenciarem.
+# Validade interna e externa
+Interna: até que ponto o efeito se deve mesmo à variável manipulada. Externa: até que ponto o resultado se aplica fora do estudo. Um laboratório muito controlado ganha na primeira e pode perder na segunda.
+= Testar um método de estudo
+1. Variável independente: o método (novo ou habitual).
+2. Variável dependente: a nota no teste final.
+3. Distribuem-se os alunos ao acaso pelos dois grupos.
+4. Mantém-se igual o resto: professor, tempo e matéria.
+5. Se as notas diferem, a causa provável é o método.
+! Comparar duas turmas que já existiam não chega. Podiam ser diferentes à partida.
+~ Independente é a que o investigador mexe. Dependente é a que ele espera para ver.
+
+@c-ps-met-correl
+? Quando se vendem mais gelados há mais afogamentos. Os gelados são perigosos?
+# Ler o coeficiente
+O sinal diz o sentido: positivo, sobem juntas; negativo, uma sobe e a outra desce. O valor sem sinal diz a força: −0,80 é uma relação mais forte do que +0,50.
+# Amostra e ética
+Uma amostra é representativa quando reproduz as características da população. A dimensão, só por si, não chega. O consentimento informado exige que a pessoa saiba em que participa e possa desistir. Enganar os participantes só se aceita com forte justificação e com explicação no fim.
+= Três explicações para uma correlação
+1. Crianças que veem mais televisão são mais agressivas.
+2. A televisão causa a agressividade?
+3. Ou crianças mais agressivas escolhem ver mais televisão?
+4. Ou uma terceira variável, como menos supervisão, aumenta as duas?
+! Correlação não é causa. Só um estudo experimental permite separar as três hipóteses.
+~ Gelados e afogamentos sobem os dois por causa do verão.
+
+@c-ps-est-descritiva
+? Num bairro em que quase todos ganham 1000 €, muda-se um milionário. O que acontece à média?
+# Que medida central usar
+A média usa todos os valores e é puxada pelos extremos. A mediana é o valor do meio depois de ordenar. A moda é o mais frequente. Com valores extremos, a mediana representa melhor o grupo.
+# Significativo não é importante
+p < 0,05 quer dizer que, se não houvesse efeito, um resultado assim ou mais extremo seria pouco provável. Não mede o tamanho do efeito: com uma amostra enorme, uma diferença minúscula pode ser significativa.
+= As notas 10, 11, 12, 13 e 19
+1. Média: 65 ÷ 5 = 13.
+2. Mediana: o valor do meio é 12.
+3. O 19 puxou a média para cima; quatro dos cinco alunos têm 13 ou menos.
+4. A mediana descreve melhor este grupo.
+! Um p baixo não «prova» a teoria nem diz que o efeito é grande.
+~ Desvio-padrão baixo: a turma toda perto da média. Alto: notas muito espalhadas, mesmo com média igual.
+
+@c-ps-neu-exec
+? Como é possível não ver um gorila a passar à frente dos olhos?
+# Tipos de atenção
+Seletiva: escolher um estímulo e ignorar os outros, como a voz de um amigo numa festa. Sustentada: manter a atenção durante muito tempo. Dividida: repartir por duas tarefas, com perda de rendimento em ambas.
+# Funções executivas
+Planear, inibir respostas automáticas, mudar de estratégia e manter informação ativa enquanto se usa (memória de trabalho). Dependem sobretudo do córtex pré-frontal. O teste de Stroop avalia a inibição: dizer a cor da tinta quando a palavra escrita é outra cor.
+= Dois casos clínicos
+1. O Sr. Jorge fala e recorda bem, mas não consegue organizar uma ida às compras: funções executivas, lesão frontal.
+2. Uma doente come só a comida do lado direito do prato: negligência do lado esquerdo, lesão parietal direita. Não é cegueira.
+! Fazer duas tarefas exigentes ao mesmo tempo é, quase sempre, saltar rapidamente entre elas.
+~ As funções executivas são o maestro: não tocam nenhum instrumento, mas sem elas a orquestra desafina.
+
+@c-ps-per-humanista
+? O que acontece a quem só se sente valorizado quando ganha?
+# Congruência e incongruência
+Self real é a ideia que a pessoa tem de como é; self ideal, a de como gostaria de ser. Quando a experiência e a imagem de si batem certo, há congruência. Quando se afastam muito, há incongruência, com ansiedade e baixa autoestima.
+# As condições de valor
+A consideração positiva incondicional é ser aceite como pessoa, sem ter de merecer. Se o afeto depende de resultados, a pessoa aprende a esconder o que sente para agradar.
+= O caso do Miguel
+1. Os pais só o elogiam quando ganha competições: consideração condicional.
+2. Aprende que vale pelo que ganha.
+3. Quando perde, esconde a tristeza: afasta-se do que sente.
+4. Cresce a distância entre o que é e o que acha que deve ser.
+! Aceitar incondicionalmente a pessoa não é aprovar tudo o que ela faz.
+~ Psicanálise: somos movidos por conflitos inconscientes. Humanismo: tendemos a crescer, se o ambiente ajudar. A crítica: conceitos difíceis de testar.
+
+@c-ps-per-tracos
+? «Às vezes és sociável, outras reservado.» Porque parece que este teste te conhece?
+# Os cinco grandes fatores
+Abertura à experiência, conscienciosidade (organização e persistência), extroversão, amabilidade e neuroticismo (tendência para emoções negativas). Cada pessoa tem um grau em todos; não se encaixa num tipo.
+# Fidelidade e validade
+Fidelidade: o teste dá resultados consistentes. Validade: mede o que diz medir. Uma balança que marca sempre dois quilos a mais é fiel, mas não é válida.
+= Avaliar um teste da internet
+1. Faço-o duas vezes na mesma semana e o resultado muda: não é fiel.
+2. Não há estudos que mostrem o que mede: não se conhece a validade.
+3. As frases servem a quase toda a gente: efeito Barnum.
+4. Conclusão: pode divertir, não avalia.
+! Um teste pode ser fiel sem ser válido. O contrário não acontece: sem fidelidade não há validade.
+~ Mischel lembrou que a situação pesa: a mesma pessoa pode ser faladora com amigos e calada numa entrevista.
+
+@c-ps-ava-inteligencia
+? Ter um QI de 130 quer dizer que se é 30% mais inteligente?
+# O que o número diz
+O QI compara a pessoa com as da mesma idade. Nas escalas de Wechsler a média é 100 e o desvio-padrão, 15. Entre 85 e 115 estão cerca de 68% das pessoas. Não é uma percentagem nem uma quantidade de inteligência.
+# Fator g e inteligências múltiplas
+Spearman notou que quem é bom numa prova tende a ser bom nas outras e chamou fator g a essa capacidade geral. Gardner propôs várias inteligências independentes; a principal crítica é a falta de provas dessa independência.
+= Ler um QI de 130
+1. Distância à média: 130 − 100 = 30.
+2. Em desvios-padrão: 30 ÷ 15 = 2.
+3. Acima de dois desvios-padrão ficam cerca de 2% das pessoas.
+4. A pessoa está, nesse teste, acima de cerca de 98% das da sua idade.
+! Um teste em português aplicado a quem ainda mal fala a língua mede a língua, não a inteligência.
+~ O efeito Flynn, a subida dos resultados de geração em geração, é rápido demais para se dever aos genes: o ambiente conta.
+
+@c-ps-pat-semiologia
+? Ver um casaco e julgar que é um homem é uma alucinação?
+# Ler os sinais
+Sintoma é o que a pessoa relata («sinto-me vazio»). Sinal é o que se observa (fala lentificada). Síndrome é um conjunto que costuma aparecer junto. Humor é o estado emocional de fundo; afeto é a expressão emocional do momento. Insight é a consciência de que se está doente.
+= Ilusão ou alucinação? Delírio ou obsessão?
+1. Há um casaco e a pessoa vê um homem: ilusão, porque existe um estímulo mal interpretado.
+2. Ouve vozes num quarto em silêncio: alucinação, sem estímulo.
+3. Tem a certeza de que os vizinhos o vigiam e nenhuma prova o demove: delírio.
+4. Não afasta a ideia do gás aberto, mas reconhece que é exagerada: obsessão.
+! Um sintoma isolado não faz um diagnóstico. Uma viúva que, nas primeiras semanas, por instantes ouve o marido pode estar a viver um luto normal.
+~ O humor é o clima; o afeto é o tempo que faz agora.
+
+@c-ps-cli-normal
+? Ser diferente da maioria é ser doente?
+# Os critérios e as suas falhas
+Estatístico: é raro. Mas um génio também é raro. Normas sociais: foge às regras. Mas as regras mudam com a época e a cultura. Sofrimento: a pessoa sofre. Mas há perturbações em que não sofre. Prejuízo no funcionamento: atrapalha a vida, os estudos ou as relações. Por isso usam-se em conjunto.
+# Os dois manuais
+DSM: publicado pela Associação Americana de Psiquiatria. CID: publicado pela Organização Mundial da Saúde, abrange todas as doenças.
+= Lavar as mãos dezenas de vezes
+1. É raro? Sim.
+2. Causa sofrimento? Já não consegue parar e tem as mãos feridas.
+3. Prejudica a vida? Falta ao trabalho.
+4. Vários critérios juntos: justifica uma avaliação por um profissional.
+! Excêntrico não é doente. Sem sofrimento nem prejuízo, um comportamento invulgar é só invulgar.
+~ O estigma é a etiqueta que tapa a pessoa: leva a esconder o problema e a adiar o pedido de ajuda.
+
+@c-ps-cli-ansdep
+? Quando é que o nervosismo antes de um exame deixa de ser normal?
+# Reconhecer cada quadro
+Fobia específica: medo intenso de um objeto ou situação concreta. Ataque de pânico: onda súbita de medo com sintomas físicos fortes, que atinge o pico em minutos. Ansiedade generalizada: preocupação excessiva com muitos assuntos, quase todos os dias, durante meses. Depressão major: humor deprimido ou perda de interesse (anedonia), quase todos os dias, durante pelo menos duas semanas, com outros sintomas.
+# Tristeza e depressão
+A tristeza tem um motivo, varia ao longo do dia e deixa espaço para bons momentos. A depressão persiste, tira o prazer e prejudica o sono, a energia e a concentração.
+= O ciclo do evitamento
+1. Tenho medo de falar em público e falto à apresentação.
+2. Sinto alívio imediato: reforço negativo.
+3. Não chego a descobrir que correria bem.
+4. Da próxima vez o medo está igual ou maior.
+! A depressão não é fraqueza e não passa só com força de vontade. Tem tratamento eficaz. Se te reconheces aqui, fala com alguém de confiança ou com um profissional.
+~ O evitamento acalma hoje e cobra amanhã.
+
+@c-ps-cli-trauma
+? Porque é que duas pessoas no mesmo acidente ficam tão diferentes?
+# Os quatro grupos de sintomas
+Reviver: pesadelos, flashbacks. Evitar: lugares, conversas, recordações. Alterações negativas do pensamento e do humor: culpa, afastamento, falta de interesse. Hiperativação: sobressalto, irritabilidade, insónia. Para o diagnóstico têm de durar mais de um mês.
+# O que protege
+O fator mais ligado a uma boa recuperação é o apoio social. As terapias focadas no trauma têm em comum ajudar a pessoa a abordar a recordação, em segurança, em vez de a evitar.
+= A Rita, seis meses depois de um assalto
+1. Evita sair à noite: evitamento.
+2. Tem pesadelos com o assalto: reviver.
+3. Afastou-se dos amigos: alterações do humor.
+4. Assusta-se com qualquer barulho: hiperativação. Passou mais de um mês: justifica uma avaliação.
+! Obrigar toda a gente a falar do que viveu logo a seguir não previne o problema e pode prejudicar. A maioria recupera com apoio e tempo.
+~ É um alarme que ficou ligado depois de o perigo passar.
+
+@c-ps-cli-psicose
+? «Esquizofrénico» quer dizer ter duas personalidades?
+# Positivos e negativos
+Sintomas positivos são experiências a mais: alucinações (sobretudo ouvir vozes), delírios, discurso desorganizado. Negativos são capacidades que faltam: pouca expressão emocional, pouca iniciativa, isolamento. Começa mais vezes no fim da adolescência e no início da idade adulta.
+# Vulnerabilidade e stress
+A pessoa pode ter uma predisposição, em parte genética. A perturbação surge quando a isso se juntam fatores do meio, como stress intenso ou consumo de canábis.
+= Um gémeo tem, o outro não
+1. Os genes são os mesmos, logo a vulnerabilidade é semelhante.
+2. O risco do irmão é muito maior do que o da população, mas está longe de 100%.
+3. A diferença está nas experiências de cada um.
+! Não é dupla personalidade nem sinónimo de perigo. A maioria das pessoas com esquizofrenia não é violenta e é mais vezes vítima do que agressora.
+~ Vulnerabilidade é o copo já meio cheio; o stress é a água que o pode fazer transbordar.
+
+@c-ps-cli-terap
+? A quem se pede ajuda: a um psicólogo ou a um psiquiatra?
+# Abordagens
+Psicodinâmica: procura conflitos inconscientes e o peso do passado. Cognitivo-comportamental: trabalha os pensamentos e comportamentos atuais. Centrada no cliente (Rogers): empatia, autenticidade e aceitação incondicional. Sistémica: vê o problema de um membro no funcionamento da família.
+# Aliança terapêutica
+É a relação de confiança e o acordo sobre objetivos e tarefas. É um dos fatores que melhor preveem o resultado, seja qual for a abordagem.
+= Quem faz o quê
+1. Avaliação psicológica e psicoterapia: psicólogo, inscrito na Ordem dos Psicólogos.
+2. Receitar medicamentos: psiquiatra, que é médico.
+3. Depressão grave: muitas vezes os dois em conjunto.
+! O sigilo tem limites: pode ser quebrado quando há perigo sério para a própria pessoa ou para outras, e só no que for necessário.
+~ A abordagem é o mapa; a aliança é confiar em quem vai ao volante.
+
+@c-ps-tcc-modelo
+? Dois alunos têm a mesma negativa. Porque desanima um e o outro vai estudar?
+# Do acontecimento à emoção
+No modelo ABC de Ellis: A é o acontecimento, B a crença (belief) e C a consequência, emocional e comportamental. É B, e não A, que explica C.
+# Níveis de pensamento
+Pensamentos automáticos: rápidos, surgem sem os procurarmos («vou falhar»). Crenças nucleares: profundas e gerais, sobre si, os outros e o mundo («não presto»). Na depressão, Beck descreve a tríade cognitiva: visão negativa de si, do mundo e do futuro.
+= A mesma nota, duas histórias
+1. A: 7 no teste, para os dois.
+2. B do primeiro: «sou incapaz». C: desânimo, não estuda.
+3. B do segundo: «preparei-me mal». C: frustração, muda o método.
+4. Muda-se C trabalhando B.
+! O modelo não diz para pensar positivo. Diz para pensar de forma realista, com base em provas.
+~ Não reages ao filme; reages às legendas que lhe pões.
+
+@c-ps-tcc-distor
+? «Se não tiver 20, sou um fracasso.» O que está errado nesta conta?
+# As mais pedidas
+Tudo-ou-nada: só há extremos. Generalização: de um caso conclui-se sempre ou nunca. Leitura da mente: adivinhar o que pensam de nós. Filtro mental: ver só o lado mau. Catastrofização: contar com o pior. Personalização: achar que é por nossa causa.
+= Dar nome à distorção
+1. «Se não tiver 20, sou um fracasso»: tudo-ou-nada.
+2. «Correu mal, nunca vou conseguir emprego»: generalização.
+3. «Não respondeu, acha-me aborrecido»: leitura da mente.
+4. Nove elogios e só pensa na crítica: filtro mental.
+5. Pergunta de saída: que provas tenho a favor e contra?
+! Toda a gente tem distorções. São um problema quando são frequentes, rígidas e fazem sofrer.
+~ É como ver o mundo com óculos sujos: o problema não está na paisagem.
+
+@c-ps-tcc-tecnicas
+? Como se perde o medo de elevadores: a fugir deles ou a entrar neles?
+# Técnicas
+Registo de pensamentos: anotar situação, pensamento, emoção e uma alternativa mais realista. Reestruturação cognitiva: identificar pensamentos distorcidos e avaliá-los com provas. Exposição: enfrentar o que se teme, de forma gradual e sem fugir. Dessensibilização sistemática (Wolpe): exposição por etapas associada ao relaxamento. Ativação comportamental: voltar a atividades com sentido, sobretudo na depressão.
+= Exposição a um elevador
+1. Faz-se uma escada de situações, da menos à mais temida.
+2. Ficar em frente ao elevador; entrar com a porta aberta; subir um andar acompanhado; subir sozinho.
+3. Fica-se em cada degrau até a ansiedade descer.
+4. A pessoa aprende que o que temia não acontece e que aguenta.
+! Sair a meio, no auge do medo, reforça-o: o alívio premeia a fuga.
+~ Terapeuta e cliente são dois investigadores a testar hipóteses, não um chefe e um aluno.
+
+@c-ps-cli-stress
+? Porque é que o mesmo exame é um desafio para uns e uma ameaça para outros?
+# Duas avaliações
+Na avaliação primária pergunto: isto é uma ameaça, um dano ou um desafio? Na secundária: que recursos tenho para lidar com isto? Para Lazarus e Folkman, o stress nasce desta comparação, não do acontecimento em si.
+# As três fases de Selye
+Alarme: o corpo prepara-se para lutar ou fugir. Resistência: adapta-se e aguenta. Exaustão: se o stress se prolonga, os recursos acabam e a saúde ressente-se.
+= Que coping é este?
+1. Fazer um plano de estudo para o exame: focado no problema.
+2. Falar com um amigo depois de uma notícia que não se pode mudar: focado na emoção.
+3. Regra prática: se a situação se pode mudar, atua sobre ela; se não, cuida da forma como a vives.
+! Nem todo o stress é mau. Em doses moderadas e curtas, ajuda a render.
+~ Stress é o que sentes quando o peso parece maior do que a força. Podes tirar peso ou ganhar força.
+
+@c-ps-neu-lesoes
+? É possível aprender uma coisa e não saber que se aprendeu?
+# Amnésias
+Anterógrada: a pessoa não forma memórias novas depois da lesão. Retrógrada: perde recordações de antes da lesão.
+# Afasias
+Broca: percebe bem, mas fala com esforço, em frases curtas. Wernicke: fala com fluência, mas as frases têm pouco sentido e compreende mal.
+= O que ensinou H.M.
+1. Para tratar a epilepsia, retiraram-lhe grande parte dos hipocampos, nos dois lados.
+2. Deixou de formar recordações novas de acontecimentos.
+3. Mas melhorava, de dia para dia, a desenhar vendo a mão num espelho, sem se lembrar de o ter feito.
+4. Conclusão: a memória declarativa depende do hipocampo; a procedimental, não. A isto chama-se dissociação.
+! Afasia não é falta de inteligência nem problema na boca. É uma perturbação da linguagem causada por lesão cerebral.
+~ Broca: sabe o que quer dizer e não lhe sai. Wernicke: sai-lhe tudo, mas não faz sentido.
+
+@c-ps-edu-estudo
+? Porque é que reler o caderno cinco vezes parece estudar e quase não resulta?
+# O que resulta
+Prática de recuperação: tentar lembrar sem olhar. Espaçamento: dividir o estudo por vários dias. Intercalação: misturar tipos de exercício. Metacognição: saber o que se sabe e o que falta.
+# Porque reler engana
+Ao reler, o texto fica familiar e julgamos sabê-lo: é a ilusão de fluência. No estudo de Roediger e Karpicke, uma semana depois, quem se testou lembrava-se de mais do que quem releu.
+= Plano para um teste daqui a dez dias
+1. Dias 1 a 4: um tema por dia. Ler, fechar o caderno e escrever o que se lembra.
+2. Dias 5 a 8: perguntas misturadas dos quatro temas, insistindo no que falhou.
+3. Dia 9: teste completo com tempo.
+4. Dia 10: rever só os erros e dormir bem.
+! Estudar bloco a bloco dá melhores resultados no próprio dia e piores no teste, onde ninguém diz que tipo de exercício é.
+~ Estudar é como treinar: ver vídeos de corrida não dá pernas.
+
+@c-ps-edu-motiv
+? «Sou burro a Matemática.» O que muda se disser «ainda não encontrei o método»?
+# As três dimensões de Weiner
+Local: a causa está em mim ou fora de mim. Estabilidade: mantém-se ou pode mudar. Controlo: depende de mim ou não. A capacidade é vista como interna, estável e incontrolável; o esforço, como interno, instável e controlável; a sorte, como externa e incontrolável.
+# Mentalidades
+Na mentalidade fixa, a inteligência é um dado; o erro prova falta dela. Na de crescimento, desenvolve-se; o erro mostra o que falta aprender.
+= Responder ao Duarte, que teve 7
+1. Ele diz: «sou burro». Causa interna, estável e incontrolável: desiste.
+2. Pergunta-lhe como estudou. Só releu os apontamentos.
+3. Reformula: «o método não serviu». Causa interna, mas instável e controlável.
+4. Combinam uma mudança concreta para o próximo teste.
+! Elogiar a inteligência («és tão esperto») pode fazer evitar desafios. Elogia a estratégia e a persistência.
+~ O desânimo aprendido nasce de muitas tentativas sem controlo: a pessoa deixa de tentar mesmo quando já podia conseguir.
+
+@c-ps-org-motiv
+? Porque é que subir o salário acabou com as queixas, mas não trouxe entusiasmo?
+# Herzberg: dois fatores
+Higiénicos (salário, condições, chefia): se faltam, há insatisfação; se existem, só a evitam. Motivadores (realização, reconhecimento, responsabilidade, o próprio trabalho): são eles que criam satisfação.
+# Locke e Latham: objetivos
+Objetivos específicos e difíceis, mas aceites e com informação sobre o progresso, dão melhor desempenho do que «faz o melhor que puderes».
+= Melhorar uma equipa de vendas
+1. Condições resolvidas: fatores higiénicos tratados.
+2. Mais autonomia e reconhecimento: motivadores.
+3. Objetivo: «responder a 90% dos pedidos em 24 horas até março», em vez de «sejam mais rápidos».
+4. Mostrar os resultados todas as semanas.
+! O efeito Hawthorne é mudar o comportamento por se saber observado. Lança dúvidas sobre qualquer melhoria medida logo a seguir a uma mudança.
+~ Higiénicos tiram a pedra do sapato. Motivadores dão vontade de correr.
+
+@c-ps-org-lider
+? O que acontece a um grupo autoritário quando o chefe sai da sala?
+# Os três estilos no estudo de Lewin
+Autoritário: produz muito com o líder presente, mas com tensão, e o trabalho cai quando ele sai. Democrático: bom rendimento, mais satisfação e o trabalho continua sem o líder. Permissivo: pouco rendimento e desorganização. Foi feito com rapazes de cerca de 10 anos, em clubes, nos anos 1930: convém não generalizar sem cuidado.
+# Burnout
+Três dimensões, segundo Maslach: exaustão emocional, despersonalização (distância e cinismo) e baixa realização profissional. A OMS classifica-o como fenómeno ligado ao trabalho, não como doença.
+= Porque se esgota uma equipa de um hospital
+1. Exigências altas: muitos doentes, turnos longos.
+2. Pouco controlo: não decidem horários nem prioridades.
+3. Segundo Karasek, esta combinação é a que mais prejudica a saúde.
+4. A solução passa por mudar a organização, não só por ensinar as pessoas a relaxar.
+! Permissivo não é democrático. O democrático decide com o grupo; o permissivo não decide.
+~ Muita exigência com muito controlo é um desafio. Muita exigência sem controlo é uma armadilha.
+
+@c-ps-for-testemunho
+? Uma única palavra na pergunta pode mudar o que viste?
+# Onde a memória falha
+Na aquisição: luz, distância, stress; com o foco na arma, a atenção prende-se à arma e perde-se a cara. Na retenção: o tempo e a informação ouvida depois. Na recuperação: a forma da pergunta. O efeito da desinformação é integrar na memória dados falsos recebidos depois do acontecimento.
+= Loftus e Palmer (1974)
+1. Todos viram o mesmo filme de um acidente.
+2. Mudou só o verbo da pergunta: a que velocidade iam quando se «esmagaram» ou quando se «tocaram».
+3. Com «esmagaram», estimaram velocidades maiores.
+4. Uma semana depois, mais pessoas desse grupo disseram ter visto vidros partidos. Não havia.
+! Uma testemunha segura não é necessariamente uma testemunha certa. A confiança pode crescer só por repetir ou por receber confirmação.
+~ Recordar não é carregar no play; é voltar a contar a história, e cada conto pode mudar um ponto.
+
+@c-ps-for-entrevista
+? Qual é a diferença entre «o carro era vermelho?» e «fale-me do carro»?
+# Perguntar sem contaminar
+Começa-se pelo relato livre, sem interromper. Seguem-se perguntas abertas («o que aconteceu depois?») e só no fim, se for preciso, perguntas fechadas. As sugestivas trazem a resposta dentro e podem alterar a memória; as crianças pequenas são mais vulneráveis a elas.
+# Entrevista cognitiva
+Restabelecer mentalmente o contexto, relatar tudo mesmo que pareça sem importância, contar por outra ordem e mudar de perspetiva.
+= Um reconhecimento bem feito
+1. Avisar que o culpado pode não estar presente.
+2. Escolher pessoas parecidas com a descrição, para o suspeito não sobressair.
+3. Quem conduz não sabe quem é o suspeito.
+4. Registar logo o grau de certeza, antes de qualquer comentário.
+! As declarações para memória futura são prestadas perante um juiz, antes do julgamento, e valem como prova. Evitam que a vítima tenha de repetir tudo mais tarde.
+~ Uma boa pergunta abre uma porta; uma má pergunta empurra para dentro.
+
+@c-ps-for-avaliacao
+? Porque confessaria alguém um crime que não cometeu?
+# Clínico e perito
+O clínico trabalha para o bem-estar do cliente, com sigilo e numa relação de confiança. O perito responde a perguntas do tribunal, é imparcial e o que apura vai para o relatório; tem de avisar disso o avaliado. Deve também contar com a simulação: inventar ou exagerar sintomas para obter uma vantagem. Por isso cruza várias fontes: entrevista, testes, processo e terceiros.
+= Três tipos de falsa confissão
+1. Voluntária: sem pressão, por exemplo para proteger alguém.
+2. Por cedência: confessa para acabar com o interrogatório, sabendo que é inocente.
+3. Interiorizada: acaba por acreditar que o fez.
+4. Mais risco: jovens, pessoas muito sugestionáveis e interrogatórios longos.
+! O perito não defende quem pediu a perícia nem decide a sentença. Informa; quem decide é o tribunal.
+~ O clínico pergunta «como o posso ajudar?». O perito pergunta «o que se pode afirmar, e com que segurança?».
+
+@c-ps-for-mentira
+? Desviar o olhar é sinal de mentira?
+# O que dizem os estudos
+A taxa média de acerto ronda os 54%, pouco acima do acaso. Profissionais não fazem muito melhor, embora confiem mais em si. Tendemos a acreditar no que nos dizem: é o viés da verdade.
+# O polígrafo
+Mede reações do corpo (respiração, suor, pulso), não mentiras. Um inocente nervoso reage como um culpado: falso positivo.
+= A abordagem da carga cognitiva
+1. Mentir exige mais esforço: inventar, manter a história e controlar a expressão.
+2. Aumenta-se a dificuldade: pede-se que contem do fim para o princípio.
+3. Quem diz a verdade tem memórias a que recorrer; quem mente tende a dar menos pormenores e a errar mais.
+4. Procura-se no conteúdo, não nos gestos.
+! Não existe um «nariz de Pinóquio»: nenhum gesto, sozinho, prova que alguém mente.
+~ O polígrafo é um termómetro: diz que há febre, não diz a causa.
+
+@c-ps-for-risco
+? É possível dizer que uma pessoa vai voltar a cometer um crime?
+# Estáticos e dinâmicos
+Fatores estáticos não mudam: idade do primeiro crime, antecedentes. Dinâmicos podem mudar: consumo de drogas, desemprego, companhias, impulsividade. Os primeiros ajudam a prever; os segundos dizem onde intervir.
+# Como se avalia
+Julgamento clínico sem estrutura é o menos fiável. Instrumentos atuariais e julgamento profissional estruturado preveem melhor.
+= Ler «risco elevado de reincidência»
+1. Quer dizer que, em grupos com este perfil, muitos reincidem.
+2. Não diz que esta pessoa vai reincidir.
+3. É uma probabilidade, para um prazo e um tipo de crime.
+4. Serve para decidir a intervenção: trabalhar os fatores dinâmicos.
+! Psicopatia e perturbação antissocial não são sinónimos. A segunda assenta mais no comportamento; a primeira inclui traços afetivos, como a falta de empatia e de remorso.
+~ É como a meteorologia: 70% de chuva não garante que chove na tua rua.
+
+@c-ps-jus-imput
+? Quem tem uma doença mental pode ser condenado?
+# Os dois elementos do artigo 20.º
+Elemento biopsicológico: existe uma anomalia psíquica. Elemento normativo: por causa dela, no momento do facto, a pessoa não era capaz de avaliar a ilicitude do ato ou de se determinar por essa avaliação. São precisos os dois. Menores de 16 anos são inimputáveis em razão da idade.
+# Pena e medida de segurança
+A pena supõe culpa e aplica-se a imputáveis. A medida de segurança, como o internamento, supõe perigosidade e aplica-se a inimputáveis.
+= Esquizofrenia estável e um furto planeado
+1. Há anomalia psíquica? Sim, diagnosticada.
+2. No momento do furto estava medicado e sem sintomas.
+3. Planeou, escondeu e fugiu: sabia que era proibido e controlava-se.
+4. Falta o segundo elemento: pode ser imputável.
+! O diagnóstico, sozinho, não decide. E quem decide é o tribunal, com base na perícia.
+~ A pergunta não é «está doente?». É «sabia o que fazia e conseguia travar?».
+
+@c-ps-jus-jovens
+? Um rapaz de 14 anos que rouba vai preso?
+# Três idades, três respostas
+Menos de 12 anos: proteção, através da comissão de proteção de crianças e jovens. Dos 12 aos 16: Lei Tutelar Educativa. A partir dos 16: responsabilidade penal.
+# As medidas
+Visam educar o jovem para o direito, não punir. Vão da admoestação ao internamento em centro educativo, em regime aberto, semiaberto ou fechado, que é a mais grave.
+= Moffitt: dois percursos
+1. Limitada à adolescência: começa tarde, com o grupo, e a maioria para no início da idade adulta.
+2. Persistente ao longo da vida: começa cedo, junta dificuldades da criança a um meio adverso e continua.
+3. Consequência: respostas diferentes para problemas diferentes.
+! «Inimputável» aos 14 anos não quer dizer que nada acontece. Quer dizer que não há pena, mas pode haver medida tutelar educativa.
+~ Fatores de risco somam-se; um adulto de referência ou uma escola que acolhe podem cortar a soma.
+
+@c-ps-jus-vitima
+? «Porque não te foste logo embora?» Que mal faz esta pergunta?
+# Vitimação secundária
+É o dano causado pela resposta das pessoas e das instituições: não acreditar, culpar, obrigar a repetir tudo. A crença num mundo justo (Lerner) ajuda a explicá-la: se cada um tem o que merece, a vítima «deve ter feito alguma coisa», e isso protege-nos do medo.
+# Porque muitas não denunciam nem saem
+Medo de represálias, dependência económica, filhos, vergonha, isolamento e a esperança de que mude. Em Portugal, a violência doméstica é crime público: qualquer pessoa pode denunciar. A linha 800 202 148 é gratuita e confidencial.
+= Risco, necessidade e responsividade
+1. Risco: intervir mais com quem tem maior risco de reincidir.
+2. Necessidade: trabalhar os fatores ligados ao crime.
+3. Responsividade: adaptar o método à pessoa.
+! Reincidir é voltar a cometer crimes depois de condenado. Reinserção não é um favor ao condenado; reduz novas vítimas.
+~ A primeira ferida é do crime; a segunda, de quem devia ajudar.
+
+@c-ps-eti-codigo
+? Um cliente diz que vai agredir alguém nessa noite. O psicólogo pode contar?
+# Os cinco princípios
+Respeito pela dignidade e direitos da pessoa; competência; responsabilidade; integridade; beneficência e não-maleficência (fazer bem e evitar o mal).
+# Relações múltiplas e menores
+O psicólogo não acompanha familiares nem amigos: perderia a imparcialidade. Com menores, é preciso o consentimento dos representantes legais e, sempre que possível, o acordo do próprio.
+= Quebrar o sigilo, passo a passo
+1. Há perigo sério e iminente para alguém? Sim: plano concreto para essa noite.
+2. Há outra forma de o evitar? Tenta-se primeiro com o cliente.
+3. Se não resulta, transmite-se só o necessário a quem pode impedir o dano.
+4. Sempre que possível, informa-se o cliente.
+! Consentimento informado não é uma assinatura para sempre. A pessoa pode desistir em qualquer altura.
+~ O sigilo é o que permite falar; o limite é o que protege vidas.

@@ -1,0 +1,1561 @@
+@c-algoritmo
+? Uma receita de cozinha é um algoritmo?
+# O que precisa de ter
+Passos por ordem, sem ambiguidade, que acabam. «Junta sal a gosto» falha: cada um faz de maneira diferente. «Junta 5 g de sal» serve.
+# As três peças
+Sequência: um passo depois do outro. Seleção: escolher um caminho conforme uma condição, uma vez. Repetição: voltar a fazer enquanto for preciso.
+= Encontrar o maior de três números
+1. Guarda o primeiro como maior.
+2. Se o segundo é maior do que o guardado, troca.
+3. Se o terceiro é maior do que o guardado, troca.
+4. Mostra o guardado.
+! Um algoritmo tem de terminar. «Repete até ficar bom» não diz quando parar.
+~ Imagina que explicas a alguém que faz tudo à letra e não adivinha nada.
+
+@c-pseudocodigo
+? Como escreves um programa antes de saber em que linguagem vai ser?
+# Tradução direta
+| Pseudocódigo | Python
+| x ← 5 | x = 5
+| SE a > b ENTÃO … SENÃO | if a > b: … else:
+| ENQUANTO c FAZER | while c:
+| PARA i DE 1 ATÉ n | for i in range(1, n + 1):
+= Seguir um ciclo
+1. x ← 1; PARA i DE 1 ATÉ 3: x ← x × 2.
+2. i = 1: x = 2.
+3. i = 2: x = 4.
+4. i = 3: x = 8. Acabou: 8.
+! O ATÉ inclui o último número; o range não. Por isso se escreve n + 1.
+~ O pseudocódigo é o rascunho: decides a ideia antes de te preocupares com os dois-pontos.
+
+@c-fluxograma
+? Que forma tem uma pergunta?
+# Símbolos
+| Forma | Significado
+| Oval | Início e fim
+| Retângulo | Processo (cálculo, atribuição)
+| Paralelogramo | Entrada ou saída
+| Losango | Decisão, com Sim e Não
+= Do desenho ao código
+1. Losango «nota ≥ 10?» com dois caminhos que se juntam a seguir: é um if/else.
+2. Losango com uma seta que volta para cima: é um while.
+3. O que está no caminho que volta é o corpo do ciclo.
+```
+nota = 14
+if nota >= 10:
+    print("Aprovado")
+else:
+    print("Reprovado")
+```
+! De um losango saem sempre dois caminhos, com nome. Se só sai um, não é decisão.
+~ Segue as setas com o dedo: se o dedo volta atrás, há ciclo.
+
+@c-print
+? Escreveste a conta e não apareceu nada. Porquê?
+# Só o print fala
+Num script, `60 * 60 * 24` calcula e deita fora. É preciso print().
+# Pormenores do print
+Vários argumentos: separados por um espaço. No fim: muda de linha. Sem nada: linha vazia. # começa um comentário, que não corre.
+= Prever a saída
+```
+print("Sala", 12)
+print()
+print("A" + "B")  # print("C")
+```
+1. Primeira linha: Sala 12.
+2. Segunda: vazia.
+3. Terceira: AB, junto, porque + não põe espaço. O C está num comentário.
+! As aspas têm de fechar com o mesmo tipo com que abriram. E um # dentro de aspas é texto.
+~ O programa pensa em silêncio. Print é abrir a boca.
+
+@c-erros
+? Um erro na linha 200 impede a linha 1 de correr?
+# Dois momentos
+Erro de sintaxe: o Python lê o ficheiro inteiro antes de começar. Se uma linha está mal escrita, nada corre. Erro de execução: corre até à linha que falha e para.
+# Ler o traceback
+De baixo para cima: última linha, tipo de erro e mensagem; acima, o ficheiro e a linha.
+= Que erro é?
+| Código | Erro
+| print("a" | SyntaxError: falta fechar
+| print(nome) sem nome definido | NameError
+| "3" + 4 | TypeError
+| int("abc") | ValueError
+1. Pergunta: apareceu alguma coisa antes do erro?
+2. Se sim, é de execução.
+3. Se não apareceu nada, pode ser de sintaxe.
+! A linha indicada num SyntaxError pode ser a seguinte à do erro: vê também a de cima.
+~ Sintaxe é um livro com páginas coladas: não se abre. Execução é tropeçar a meio da leitura.
+
+@c-atribuicao
+? Se b = a e depois mudas o a, o b muda?
+# Nomes, não caixas
+A variável é uma etiqueta presa a um valor. a = 7 muda a etiqueta a para outro valor; b continua presa ao antigo.
+```
+a = 5
+b = a
+a = 7
+print(a, b)  # 7 5
+```
+# Trocar
+O lado direito calcula-se todo primeiro: a, b = b, a.
+= Porque falha a troca em duas linhas
+1. a = 1, b = 2.
+2. a = b: a fica 2 e o 1 perdeu-se.
+3. b = a: b fica 2.
+4. Os dois ficam com 2. Usa a, b = b, a.
+! Não uses nomes do Python: chamar max a uma variável estraga a função max(). E palavras como for, class e None nem são permitidas.
+~ Etiquetas em malas: mudar a etiqueta de sítio não mexe na outra mala.
+
+@c-tipos
+? "3" e 3 são a mesma coisa?
+# Os básicos
+| Tipo | Exemplo | Serve para
+| int | 1920 | Contagens
+| float | 2.5, 1e3 | Medidas
+| str | "ola" | Texto
+| bool | True | Sim ou não
+| NoneType | None | Ainda não há valor
+# Converter
+int("3") dá 3; str(3) dá "3"; float("2.5") dá 2.5.
+= Contar aprovados
+1. aprovado1 = True, aprovado2 = False, aprovado3 = True.
+2. bool é um tipo de int: True vale 1.
+3. aprovado1 + aprovado2 + aprovado3 = 2.
+! "Tamanho: " + 5 dá TypeError. Usa f"Tamanho: {5}". Para None, testa com is None, não com ==.
+~ O tipo diz o que podes fazer com o valor: não se soma um nome com uma idade.
+
+@c-aritmetica
+? Quanto é −17 // 4?
+# Três divisões
+17 / 4 = 4.25, sempre float. 17 // 4 = 4, arredonda para baixo. 17 % 4 = 1, o resto.
+= Negativos
+1. −17 / 4 = −4,25.
+2. Para baixo é para −5, não para −4.
+3. Logo −17 // 4 = −5.
+4. Resto: −17 − (−5 × 4) = 3.
+= Segundos em horas, minutos e segundos
+```
+t = 4247
+h = t // 3600
+m = t % 3600 // 60
+s = t % 60
+print(h, m, s)  # 1 10 47
+```
+! 0.1 * 3 == 0.3 é False: os float guardam uma aproximação. Compara com math.isclose. Dinheiro: em cêntimos inteiros.
+~ // é quantas caixas cheias; % é o que sobra em cima da mesa.
+
+@c-precedencia
+? −2 ** 2 dá 4 ou −4?
+# Ordem
+** primeiro (da direita para a esquerda), depois o sinal, depois * / // %, depois + −, depois comparações, not, and, or.
+= Duas contas
+1. −2 ** 2: primeiro 2 ** 2 = 4, depois o sinal: −4.
+2. 2 + 3 * 4 ** 2 // 5 % 3: 4 ** 2 = 16; 3 * 16 = 48; 48 // 5 = 9; 9 % 3 = 0; 2 + 0 = 2.
+# and e or devolvem operandos
+or devolve o primeiro verdadeiro; and, o primeiro falso; se não houver, o último. None or 0 or "x" dá "x".
+# Bits
+0xFFA500: vermelho = cor >> 16; verde = (cor >> 8) & 0xFF; azul = cor & 0xFF. Dá 255, 165, 0.
+! bool("0") é True: é texto com um carácter. Só "" é falso.
+~ Na dúvida, parênteses. Não custam nada e quem lê agradece.
+
+@c-es
+? Escreves 2 e 3, somas, e dá 23. O que aconteceu?
+# input() dá texto
+"2" + "3" cola. Converte: int(input("Número: ")).
+# print() com opções
+sep muda o que separa; end muda o que vem no fim.
+```
+print(2026, 12, 23, sep="-")   # 2026-12-23
+print("A", end="")
+print("B")                     # AB
+```
+# Barras e aspas
+\n muda de linha, \t é tabulação. "C:\novo" tem uma mudança de linha escondida: escreve r"C:\novo".
+= Idade daqui a dez anos
+1. idade = input(): "16".
+2. idade + 10: TypeError.
+3. int(idade) + 10: 26.
+! repr() mostra o texto como se escreve no código, com aspas: print(repr("ola")) escreve 'ola'.
+~ O teclado só sabe mandar letras. És tu que dizes que aquilo é um número.
+
+@c-fstrings
+? Como escreves 3,5 como «3,50 €»?
+# Formatos
+| Formato | Com | Dá
+| :.2f | 3.14159 | 3.14
+| :03d | 7 | 007
+| :.1% | 0.4235 | 42.4%
+| :>5 | "ok" | três espaços e ok
+| = | n = 5 | n=5
+= Um timecode
+```
+imagem, fps = 3723, 25
+s, f = divmod(imagem, fps)
+m, s = divmod(s, 60)
+h, m = divmod(m, 60)
+print(f"{h:02d}:{m:02d}:{s:02d}:{f:02d}")  # 00:02:28:23
+```
+1. 3723 ÷ 25 = 148 segundos e 23 imagens.
+2. 148 ÷ 60 = 2 minutos e 28 segundos.
+! Formatar só muda o que se vê: x continua com todas as casas. E 2.675 com :.2f dá 2.67, porque o número guardado é um pouco menor.
+~ A f-string é uma frase com janelas: em cada {} vê-se um valor vestido a rigor.
+
+@c-fatias
+? Qual é a letra número 2 de «Fotografia»?
+# Contar do zero
+F é 0, o é 1, t é 2. Do fim: −1 é a última.
+```
+s = "Fotografia"
+print(s[2:5])   # tog
+print(s[-3:])   # fia
+print(s[::-1])  # aifargotoF
+```
+O fim da fatia não entra: s[2:5] tem 5 − 2 = 3 letras.
+= Primeira letra maiúscula
+1. s[0] = "F" dá TypeError: o texto não se altera.
+2. Constrói outro: s[0].upper() + s[1:].
+= É palíndromo?
+1. Limpa: p = "Ana".lower().
+2. p == p[::-1]: True.
+! "10" < "9" é True: compara carácter a carácter, e "1" vem antes de "9".
+~ Os números das fatias são os espaços entre as letras, não as letras.
+
+@c-metodos-str
+? Chamaste s.upper() e o s ficou igual. Porquê?
+# Devolvem, não alteram
+Guarda o resultado: s = s.upper().
+# Os mais usados
+strip tira espaços das pontas; split divide numa lista; join junta; replace troca; count conta; find procura e dá −1; index procura e dá ValueError.
+= Limpar um nome
+```
+nome = "  maria   SILVA "
+print(" ".join(nome.split()).title())  # Maria Silva
+```
+1. split() sem argumentos parte em qualquer quantidade de espaços.
+2. " ".join volta a colar com um só.
+3. title põe as maiúsculas.
+= Separar a extensão
+"Ferias.Praia.JPG".rpartition(".") dá ("Ferias.Praia", ".", "JPG"): divide no último ponto.
+! len("pão") é 3, mas em UTF-8 ocupa 4 bytes, porque o ã ocupa dois.
+~ join lê-se: «cola, com isto no meio, estes pedaços».
+
+@c-if
+? Com nota 18, porque é que o programa diz só «Suficiente»?
+# Para no primeiro verdadeiro
+```
+if nota >= 10:
+    print("Suficiente")
+elif nota >= 18:
+    print("Excelente")
+```
+Com 18, a primeira condição já é verdadeira. A segunda nunca chega a ser vista. Ordem certa: do mais exigente para o menos.
+= Bilheteira
+1. Menos de 12 ou 65 e mais: 4 €. Estudante: 5 €. Os outros: 7 €.
+2. if idade < 12 or idade >= 65: 4.
+3. elif estudante: 5.
+4. else: 7.
+5. Testa os limites: 11, 12, 64, 65.
+! Vários if seguidos são independentes: podem correr todos. if/elif/else corre só um.
+~ É uma fila de portas: entras na primeira que abrir.
+
+@c-logicos
+? «Não (a ou b)»: é «não a ou não b»?
+# De Morgan
+not (a or b) é not a and not b. not (a and b) é not a or not b. not (x < 0 or x > 10) é x >= 0 and x <= 10, ou 0 <= x <= 10.
+# Atalhos
+Comparação encadeada: 0 <= x <= 20. Pertença: letra in "aeiou". Condicional: "par" if n % 2 == 0 else "ímpar".
+= Ano bissexto
+1. Divisível por 4 e não por 100, ou divisível por 400.
+2. ano % 4 == 0 and ano % 100 != 0 or ano % 400 == 0.
+3. 2024: sim. 1900: não. 2000: sim.
+! if cor == "azul" or "verde" é sempre verdadeiro: "verde" sozinho conta como True. Escreve cor in ("azul", "verde").
+~ O and é um segurança rigoroso; o or deixa entrar quem trouxer um dos papéis.
+
+@c-match
+? Quando é que match lê melhor do que cinco elif?
+# Padrões
+```
+match extensao:
+    case "jpg" | "png":
+        tipo = "imagem"
+    case "mp4":
+        tipo = "vídeo"
+    case _:
+        tipo = "outro"
+```
+| é «ou». _ apanha tudo o resto. case [a, b] captura uma lista de dois. Uma guarda acrescenta condição: case n if n < 0.
+= A armadilha do nome
+1. LIMITE = 10; match x: case LIMITE.
+2. Não compara com 10: cria uma variável LIMITE com o valor de x.
+3. Para comparar: case n if n == LIMITE, ou um nome com ponto (Config.LIMITE).
+! A ordem conta: o primeiro padrão que servir ganha. Põe o _ no fim.
+~ O match olha para a forma do valor, não só para o que ele vale.
+
+@c-for
+? range(1, 5) tem quantos números?
+# Inclui o início, exclui o fim
+range(1, 5): 1, 2, 3, 4. range(10, 0, −3): 10, 7, 4, 1. range(n): de 0 a n − 1.
+```
+for i, nome in enumerate(["Ana", "Rui"], start=1):
+    print(i, nome)
+```
+Escreve 1 Ana e 2 Rui.
+= Somar durações
+1. total = 0 antes do ciclo.
+2. for d in duracoes: total += d.
+3. Depois do ciclo, usa total.
+4. Se puseres total = 0 dentro, perdes o que já somaste.
+! Não precisas de range(len(lista)) para ler elementos: for x in lista chega.
+~ O for é um baralho: vira uma carta de cada vez até acabar.
+
+@c-while
+? Como sais de um ciclo que não sabes quantas voltas dá?
+# while
+Repete enquanto for verdade. Alguma coisa lá dentro tem de mudar a condição.
+```
+i = 1
+while i < 20:
+    i = i * 3
+print(i)  # 27
+```
+1, 3, 9, 27: para quando 27 < 20 é falso.
+# break, continue, else
+break: sai já. continue: salta para a volta seguinte. else: corre se o ciclo acabou sem break.
+= É primo?
+```
+def e_primo(n):
+    if n < 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+```
+1. Basta testar até à raiz quadrada: se houvesse um divisor maior, haveria um menor.
+! Ciclo infinito: Ctrl C para. Vê se a variável da condição muda mesmo.
+~ for: sei quantas. while: até acontecer.
+
+@c-rastreio
+? Quantas vezes corre um ciclo dentro de outro?
+# Multiplicar
+Fora 3, dentro 4: 12 vezes. Se o de dentro depende do de fora (range(i)), soma: 0 + 1 + 2 = 3.
+# Tabela de rastreio
+Uma coluna por variável, uma linha por volta.
+| i | j | c
+| 0 | – | 0
+| 1 | 0 | 1
+| 2 | 0 | 2
+| 2 | 1 | 3
+Código: c = 0; for i in range(3): for j in range(i): c += 1.
+= O máximo que falha
+1. maior = 0; for v in [−5, −2]: if v > maior: maior = v.
+2. Nenhum é maior do que 0: devolve 0, que nem está na lista.
+3. Começa em maior = valores[0].
+! No teste, faz a tabela no papel. De cabeça, falha-se na última volta.
+~ O ciclo de dentro é o ponteiro dos minutos; o de fora, o das horas.
+
+@c-listas
+? Porque é que f = f.sort() apaga a tua lista?
+# Alteram e devolvem None
+append, extend, insert, remove, sort, reverse mudam a lista. f = f.sort() guarda None. pop muda e devolve o elemento retirado. sorted(f) devolve uma nova.
+```
+f = [3, 1, 2]
+f.append(5)
+f.extend([4])
+print(sorted(f), f)  # [1, 2, 3, 4, 5] [3, 1, 2, 5, 4]
+```
+= Remover repetidos mantendo a ordem
+1. novos = [].
+2. for x in lista: if x not in novos: novos.append(x).
+3. Ou: list(dict.fromkeys(lista)).
+! Remover da lista que estás a percorrer salta elementos. Percorre uma cópia ou cria outra lista.
+~ append põe um saco no carro; extend despeja o saco e põe as compras uma a uma.
+
+@c-tuplos
+? (5) é um tuplo?
+# A vírgula é que faz
+(5) é o número 5. (5,) é um tuplo. len((5)) dá TypeError.
+# Desempacotar
+```
+nome, *notas = ("Ana", 14, 16, 18)
+print(nome, notas)  # Ana [14, 16, 18]
+```
+return a, b devolve um tuplo: menor, maior = minmax(valores).
+= Quando usar
+1. Registo fixo (nome, duração): tuplo.
+2. Coleção que cresce: lista.
+3. Chave de dicionário: tuplo, porque não muda.
+! O tuplo não muda, mas uma lista lá dentro muda: t = ([1],); t[0].append(2) funciona.
+~ Lista é um caderno; tuplo, um cartão impresso.
+
+@c-copias
+? Mudaste a lista b e a lista a também mudou. Porquê?
+# Mesma lista, dois nomes
+b = a não copia. c = a[:] ou a.copy() copia. Com listas dentro, só a de fora é nova: para tudo, copy.deepcopy.
+```
+a = [1, 2, 3]
+b = a
+c = a[:]
+a.append(4)
+print(b, c)  # [1, 2, 3, 4] [1, 2, 3]
+```
+= A grelha que se pinta às colunas
+1. g = [[0] * 3] * 3 repete três vezes a mesma linha.
+2. g[0][0] = 1 muda as três.
+3. Certo: g = [[0] * 3 for _ in range(3)].
+# Matrizes
+m[linha][coluna]. Rodar 90° no sentido dos ponteiros: [list(l) for l in zip(*m[::-1])].
+! Testa com is: a is b diz se são o mesmo objeto; == diz se têm o mesmo conteúdo.
+~ b = a é dar outra chave da mesma casa. a[:] é construir uma casa igual.
+
+@c-def
+? O que devolve uma função que só faz print?
+# print mostra, return entrega
+```
+def dobro(x):
+    return x * 2
+
+print(dobro(3) + 1)  # 7
+```
+Com print em vez de return, dobro(3) escreve 6 e devolve None; None + 1 dá erro.
+= print(mostrar(5)) com def mostrar(x): print(x)
+1. Chama mostrar(5): escreve 5.
+2. Não há return: devolve None.
+3. O print de fora escreve None.
+! O return acaba a função: o que vier depois não corre. Um return dentro do for sai logo na primeira volta: erro muito comum.
+~ print é dizer a resposta em voz alta; return é pô-la na mão de quem perguntou.
+
+@c-parametros
+? exportar("filme", qualidade=80): como sabe a função o que é o quê?
+# Posição, nome, omissão
+def exportar(nome, formato="mp4", qualidade=90). Pela ordem, ou pelo nome. Depois de um argumento com nome não pode vir um posicional.
+# Quantidade livre
+```
+def media(*valores):
+    return sum(valores) / len(valores) if valores else 0.0
+
+print(media(10, 14))  # 12.0
+```
+*args: tuplo. **kwargs: dicionário. Só com nome: def f(a, *, b).
+= Ligar argumentos
+1. exportar("filme", qualidade=80).
+2. nome = "filme" pela posição.
+3. formato fica com "mp4", por omissão.
+4. qualidade = 80 pelo nome.
+! O valor por omissão calcula-se uma vez, quando se define a função, não em cada chamada.
+~ Por posição é uma fila; por nome é um crachá.
+
+@c-ambito
+? Mudaste x dentro da função. Porque é que lá fora ficou igual?
+# Local e global
+Atribuir dentro cria uma variável local. Ler uma global é permitido. Atribuir e ler antes dá UnboundLocalError. Solução: recebe por parâmetro e devolve com return.
+# Mutação
+```
+def f(n, lista):
+    n += 1
+    lista.append(n)
+
+a, b = 1, []
+f(a, b)
+print(a, b)  # 1 [2]
+```
+n é outra etiqueta; lista é a mesma lista.
+= O historico que nunca se esvazia
+1. def registar(evento, historico=[]): a lista cria-se uma só vez.
+2. A segunda chamada encontra lá o primeiro evento.
+3. Certo: historico=None e, dentro, if historico is None: historico = [].
+! global existe, mas esconde de onde vêm os dados. Evita.
+~ A função tem o seu próprio quadro branco; a lista que recebeu está na sala de todos.
+
+@c-dict
+? Como encontras o preço de um artigo sem percorrer a lista toda?
+# Chave leva ao valor
+d["cabos"] lê; se não existe, KeyError. d.get("cabos", 0) dá 0. d["cabos"] = 5 cria ou muda. "cabos" in d procura nas chaves. for k, v in d.items() percorre.
+= Agrupar ficheiros por extensão
+```
+grupos = {}
+for f in ["a.jpg", "b.mp4", "c.jpg"]:
+    ext = f.rpartition(".")[2]
+    grupos.setdefault(ext, []).append(f)
+print(grupos)  # {'jpg': ['a.jpg', 'c.jpg'], 'mp4': ['b.mp4']}
+```
+1. setdefault cria a lista se ainda não existe.
+2. Devolve-a, e append acrescenta.
+! {1: "a", True: "b", 1.0: "c"} fica com uma só chave: 1 == True == 1.0. E não apagues chaves enquanto percorres: usa list(d).
+~ Lista é uma fila numerada; dicionário é uma lista telefónica.
+
+@c-contagens
+? Qual é a palavra que mais usas nas mensagens?
+# O padrão
+```
+c = {}
+for letra in "banana":
+    c[letra] = c.get(letra, 0) + 1
+print(c)  # {'b': 1, 'a': 3, 'n': 2}
+```
+Counter("banana").most_common(1) dá [('a', 3)].
+= As n mais frequentes, com desempate
+1. Conta.
+2. Ordena por contagem decrescente e, em empate, por ordem alfabética.
+3. sorted(c.items(), key=lambda p: (−p[1], p[0]))[:n].
+4. O sinal menos inverte só a contagem.
+! c[letra] += 1 sem a chave existir dá KeyError. Usa get, Counter ou defaultdict(int).
+~ É a votação da turma: um risco por voto, uma linha por nome.
+
+@c-conjuntos
+? Que etiquetas têm em comum duas fotografias?
+# Operações
+A | B: em algum. A & B: nos dois. A − B: só em A. A ^ B: num só. Com A = {1, 2, 3, 4} e B = {3, 4, 5}: A & B = {3, 4}; A ^ B = {1, 2, 5}.
+= Fotografias com todas as etiquetas pedidas
+1. pedidas = {"praia", "verão"}.
+2. pedidas <= etiquetas[foto]: é subconjunto?
+3. Compreensão: [f for f, e in etiquetas.items() if pedidas <= e].
+# Hash
+Só entram objetos que não mudam. Uma classe com __eq__ e sem __hash__ não entra. len({0, 0.0, False, "", None}) é 3: 0, 0.0 e False são iguais.
+! {} é um dicionário vazio. Conjunto vazio: set(). E não há ordem nem posição.
+~ Um saco sem repetidos: tirar dois sacos e ver o que há nos dois é o &.
+
+@c-ficheiros
+? Abriste com "w" e o ficheiro ficou vazio. Porquê?
+# Modos
+r: ler (tem de existir). w: apaga tudo e escreve. a: acrescenta no fim. x: cria e falha se já existir.
+```
+with open("notas.txt", "w", encoding="utf-8") as f:
+    f.write("Ana;14\n")
+with open("notas.txt", encoding="utf-8") as f:
+    for linha in f:
+        nome, nota = linha.rstrip("\n").split(";")
+        print(nome, int(nota) + 1)  # Ana 15
+```
+# CSV e caminhos
+csv.DictReader(f, delimiter=";") dá dicionários; os valores são sempre texto. Path("fotos/a.jpg"): .name, .stem ("a"), .suffix (".jpg").
+= Linhas a dobrar no ecrã
+1. A linha lida já traz \n.
+2. print junta outro.
+3. rstrip("\n") ou print(linha, end="").
+! Sem encoding="utf-8", os acentos podem sair trocados noutro computador.
+~ with é a porta com mola: fecha sempre, mesmo que saias a correr.
+
+@c-regex
+? Como sabes se um texto é um código postal?
+# Peças
+\d algarismo; {4} quatro vezes; + um ou mais; [A-Z] uma destas; ( ) guardar; ^ e $ princípio e fim.
+```
+import re
+padrao = r"\d{4}-\d{3}"
+print(bool(re.fullmatch(padrao, "3200-205")))   # True
+print(re.findall(padrao, "3200-205 e 3000-001"))  # ['3200-205', '3000-001']
+```
+# Qual função
+fullmatch: tudo tem de bater. search: em algum lado. findall: todos. sub: trocar.
+= O \n que engana
+1. "3200-205\n" com search(r"\d{4}-\d{3}$"): passa, porque $ aceita um \n final.
+2. fullmatch: não passa.
+3. Para validar, usa fullmatch.
+# Bytes
+PNG começa por b"\x89PNG"; JPEG, por b"\xff\xd8\xff". A extensão pode mentir; os primeiros bytes, não.
+! Escreve sempre r"..." nos padrões, senão as barras perdem-se.
+~ É um molde: fullmatch exige a peça inteira; search procura o encaixe.
+
+@c-json-formato
+? {'nome': 'Ana'} é JSON?
+# Regras
+Aspas duplas sempre. Sem vírgula no fim. true, false, null em minúsculas. Chaves só texto.
+| Python | JSON
+| dict | { }
+| list, tuple | [ ]
+| True, False, None | true, false, null
+= json.dumps({"ok": True, 1: (2, 3)})
+1. True passa a true.
+2. A chave 1 passa a "1".
+3. O tuplo passa a lista.
+4. {"ok": true, "1": [2, 3]}.
+! Ida e volta não é igual: o tuplo volta lista e a chave volta texto.
+~ JSON é um postal: qualquer programa o lê, mas só leva o que cabe nas regras.
+
+@c-json-ficheiros
+? dumps ou dump?
+# O «s» é de string
+dumps e loads: texto. dump e load: ficheiro aberto.
+```
+import json
+dados = {"cena": "Praia", "duracao": 12.5}
+with open("p.json", "w", encoding="utf-8") as f:
+    json.dump(dados, f, ensure_ascii=False, indent=2)
+with open("p.json", encoding="utf-8") as f:
+    print(json.load(f)["cena"])  # Praia
+```
+= Um ficheiro de configuração em risco
+1. Pode não existir: FileNotFoundError.
+2. Pode estar mal escrito: json.JSONDecodeError.
+3. Pode faltar uma chave: usa get com valor por omissão.
+4. Em cada caso, devolve a configuração por omissão.
+! Sem ensure_ascii=False, "ção" fica "\u00e7\u00e3o": é válido, mas ninguém o lê.
+~ s de string: ficas com o texto na mão. Sem s: vai direto para o ficheiro.
+
+@c-try
+? O que corre quando nada falha?
+# Quatro partes
+try: o que pode falhar. except: se falhar desta maneira. else: se não falhou. finally: sempre.
+```
+try:
+    n = int("2,5")
+except ValueError:
+    print("Usa ponto")
+else:
+    print(n)
+finally:
+    print("Fim")
+```
+Escreve Usa ponto e Fim: a vírgula não é aceite.
+= print("A"); x = 1 / 0; print("B")
+1. A aparece.
+2. 1 / 0 lança ZeroDivisionError.
+3. print("B") é saltado.
+4. Vai para o except.
+! Um return no finally esconde o do try. Põe no try só a linha que pode falhar.
+~ try é o trapézio, except é a rede, finally é apagar as luzes.
+
+@c-erros-dados
+? Um valor estragado no meio de mil deve parar tudo?
+# Tratar o esperado
+Apanha a classe certa, conta ou regista, e continua. FileNotFoundError é um OSError: except OSError também o apanha; except ValueError não.
+```
+bons, maus = [], []
+for t in ["12", "abc", "7"]:
+    try:
+        bons.append(int(t))
+    except ValueError:
+        maus.append(t)
+print(bons, maus)  # [12, 7] ['abc']
+```
+= Ordem dos except
+1. Do mais específico para o mais geral.
+2. except Exception em primeiro apanha tudo.
+3. Os de baixo nunca correm.
+! except: pass esconde até os teus erros de escrita. É a forma mais rápida de perder uma tarde.
+~ Na apanha da fruta, põe a podre noutro cesto. Não deites fora a caixa, nem finjas que não viste.
+
+@c-raise
+? Quando deve ser a tua função a queixar-se?
+# Lançar
+Quando recebe algo que não pode aceitar: raise ValueError("a largura tem de ser positiva"). Melhor falhar já, com mensagem clara, do que devolver um valor errado.
+# As tuas exceções
+```
+class ErroExportacao(Exception):
+    pass
+
+class FormatoInvalido(ErroExportacao):
+    pass
+
+try:
+    raise FormatoInvalido("gif não é aceite")
+except ErroExportacao as e:
+    print(e)  # gif não é aceite
+```
+Uma classe base para apanhar todas de uma vez.
+= Converter "1920x1080"
+1. Parte em "x"; se não deu duas partes, erro.
+2. int() em cada uma; ValueError se não for número.
+3. raise ... from e guarda a causa original.
+! KeyboardInterrupt não é Exception, é BaseException: except Exception não impede o Ctrl C.
+~ raise é levantar a mão: «isto não posso fazer, e é por isto».
+
+@c-biblioteca
+? Porque dá erro escrever sqrt(9) depois de import math?
+# import
+import math: usa math.sqrt(9). from math import sqrt: usa sqrt(9). from math import *: enche o programa de nomes; evita.
+# Os que mais se usam
+math (floor, ceil, isclose), random (randint, choice, shuffle), datetime (date, timedelta), collections (Counter, defaultdict), sys, os.
+= Arredondar negativos
+1. floor(−3.5) = −4: para baixo.
+2. ceil(−3.5) = −3: para cima.
+3. int(−3.5) = −3: corta.
+4. round(−3.5) = −4: em empate, vai para o par.
+= Sorteio repetível
+random.seed(42) antes: sai sempre a mesma sequência. Serve para testar.
+! randint(1, 6) inclui o 6. randrange(1, 6) não.
+~ import traz a caixa de ferramentas; from … import tira uma chave da caixa.
+
+@c-modulos
+? Porque corre o teste do teu módulo quando outro o importa?
+# __name__
+Executado diretamente: "__main__". Importado: o nome do ficheiro. Por isso:
+```
+def px_para_cm(px, ppp=300):
+    return px / ppp * 2.54
+
+if __name__ == "__main__":
+    print(px_para_cm(300))  # 2.54
+```
+O teste só corre quando abres o próprio ficheiro.
+= O ficheiro random.py
+1. Guardas o teu programa como random.py.
+2. import random encontra primeiro o teu.
+3. random.randint não existe: AttributeError.
+4. Muda o nome e apaga a pasta __pycache__.
+! Um módulo só é executado na primeira importação. Mudaste-o? Reinicia.
+~ Um módulo é um capítulo: pode ler-se sozinho ou ser citado por outro.
+
+@c-venv
+? Dois projetos precisam de versões diferentes da mesma biblioteca. E agora?
+# Um ambiente por projeto
+```
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install rich
+python -m pip freeze > requirements.txt
+```
+Em macOS e Linux: source .venv/bin/activate.
+# Versões
+== exata. >= esta ou maior. ~=13.7 compatível: 13.7 ou maior, mas abaixo de 14.
+= Um colega clona o projeto
+1. Cria o ambiente dele.
+2. Ativa.
+3. python -m pip install -r requirements.txt.
+4. Fica com as mesmas versões.
+! .venv não vai para o Git: é grande e só serve no teu computador. Vai o requirements.txt.
+~ Cada projeto com a sua mochila: ninguém troca de livros sem querer.
+
+@c-classe
+? O que é o self que aparece em todo o lado?
+# Molde e objetos
+```
+class Faixa:
+    def __init__(self, titulo, segundos):
+        self.titulo = titulo
+        self.segundos = segundos
+
+    def minutos(self):
+        return self.segundos / 60
+
+f = Faixa("Tema", 180)
+print(f.minutos())  # 3.0
+```
+f.minutos() é Faixa.minutos(f): self é o f.
+= Uma lista partilhada por engano
+1. class Projeto: cenas = [] fica na classe.
+2. p1.cenas.append("A").
+3. p2.cenas também tem "A".
+4. Certo: self.cenas = [] no __init__.
+! Esqueceste o self no método? «takes 0 positional arguments but 1 was given»: o Python passou o objeto e ninguém o recebeu.
+~ A classe é a forma do bolo; cada objeto é um bolo, com a sua cobertura.
+
+@c-propriedades
+? Como impedes uma temperatura abaixo do zero absoluto?
+# Propriedade
+Parece um atributo, mas corre código.
+```
+class Temperatura:
+    def __init__(self, c):
+        self.c = c
+
+    @property
+    def c(self):
+        return self._c
+
+    @c.setter
+    def c(self, valor):
+        if valor < -273.15:
+            raise ValueError("abaixo do zero absoluto")
+        self._c = valor
+```
+No __init__, self.c = c já passa pelo setter.
+# Construtor alternativo
+@classmethod recebe cls: Timecode.de_texto("00:01:00:00") cria um objeto a partir de texto.
+= __saldo é secreto?
+1. Dentro da classe Conta, __saldo passa a _Conta__saldo.
+2. De fora, conta.__saldo falha.
+3. conta._Conta__saldo funciona.
+4. É um aviso, não um cofre.
+! Dentro da propriedade usa self._c. Com self.c chamas-te a ti próprio sem fim.
+~ É um balcão: pedes o mesmo de sempre, mas alguém confere antes de entregar.
+
+@c-especiais
+? Como fazes print(faixa) mostrar algo útil?
+# Ligações
+| Escreves | O Python chama
+| print(x) | __str__, ou __repr__
+| a == b | __eq__
+| a + b | __add__
+| 2 * v | __rmul__ de v
+| x in p | __contains__
+| len(p) | __len__
+```
+class Vetor:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+    def __add__(self, o):
+        return Vetor(self.x + o.x, self.y + o.y)
+    def __repr__(self):
+        return f"Vetor({self.x}, {self.y})"
+
+print(Vetor(1, 2) + Vetor(3, 4))  # Vetor(4, 6)
+```
+= Porque existe __rmul__
+1. v * 2 chama v.__mul__(2).
+2. 2 * v pergunta ao 2, que não sabe multiplicar vetores.
+3. O Python tenta v.__rmul__(2).
+! Se o outro operando não serve, devolve NotImplemented, não lances o erro à mão. Definir __eq__ retira o __hash__.
+~ São as fichas que o objeto põe nas tomadas do Python.
+
+@c-dataclass
+? Quem escreve o __init__ por ti?
+# Dataclass
+```
+from dataclasses import dataclass, field
+
+@dataclass
+class Encomenda:
+    cliente: str
+    itens: list[str] = field(default_factory=list)
+
+a, b = Encomenda("Ana"), Encomenda("Ana")
+a.itens.append("cabo")
+print(a, a == b)
+```
+Escreve Encomenda(cliente='Ana', itens=['cabo']) False. Cada uma tem a sua lista.
+# frozen
+@dataclass(frozen=True): não se altera depois de criada e pode ser chave de dicionário.
+= Enum
+1. class Estado(Enum): RASCUNHO = 1; REVISAO = 2.
+2. Estado.RASCUNHO == 1 é False: um membro não é o seu valor.
+3. Estado.RASCUNHO.value == 1 é True.
+4. Estado(2) dá Estado.REVISAO.
+! itens: list = [] numa dataclass dá erro, de propósito: seria partilhada.
+~ A dataclass é um formulário: dizes os campos e ele imprime-se.
+
+@c-heranca
+? Um gestor é um funcionário com mais qualquer coisa. Como se escreve isso?
+# Herdar e completar
+```
+class Funcionario:
+    def __init__(self, nome, salario):
+        self.nome, self.salario = nome, salario
+    def anual(self):
+        return self.salario * 14
+
+class Gestor(Funcionario):
+    def __init__(self, nome, salario, bonus):
+        super().__init__(nome, salario)
+        self.bonus = bonus
+    def anual(self):
+        return super().anual() + self.bonus
+
+print(Gestor("Rui", 1000, 500).anual())  # 14500
+```
+= Losango: D(B, C), ambas de A
+1. Ordem (MRO): D, B, C, A.
+2. Cada classe aparece uma vez.
+3. super() em B chama C, não A.
+4. Vê com D.__mro__.
+! Esqueceste super().__init__? Os atributos da base não existem: AttributeError mais à frente.
+~ super() é «faz como a mãe fazia, e agora acrescento o meu».
+
+@c-polimorfismo
+? Como exportas vídeo, imagem e som com o mesmo ciclo?
+# A mesma pergunta, respostas diferentes
+for x in objetos: x.descrever(). Não interessa a classe; interessa ter o método.
+# Classe abstrata
+```
+from abc import ABC, abstractmethod
+
+class Exportador(ABC):
+    @abstractmethod
+    def exportar(self, dados): ...
+
+class Texto(Exportador):
+    def exportar(self, dados):
+        return ", ".join(dados)
+
+print(Texto().exportar(["a", "b"]))  # a, b
+```
+Exportador() dá TypeError, e também uma subclasse que não implemente exportar.
+= Porque é fraco class Pilha(list)
+1. Herda insert, sort e índices.
+2. Quem usa pode mexer no meio: já não é uma pilha.
+3. Melhor: a Pilha tem uma lista dentro (composição).
+! Quadrado que herda de Retangulo quebra quando mudas só a largura. «É um» tem de ser verdade em todos os usos.
+~ O comando diz «play»; cada aparelho sabe como.
+
+@c-testes
+? Como sabes que a função continua certa depois de lhe mexeres?
+# assert
+```
+def media(v):
+    return sum(v) / len(v) if v else 0.0
+
+assert media([10, 14]) == 12
+assert media([]) == 0.0
+```
+Sem saída: passou. AssertionError: falhou.
+# TDD
+Vermelho: teste que falha. Verde: o mínimo para passar. Refatorar: melhorar, com os testes a proteger.
+= Escolher casos
+1. Normal: [10, 14].
+2. Limite: lista vazia, um só elemento.
+3. Inválido: texto. Que devia acontecer?
+4. Um teste por ideia, com nome que a diga.
+! 100% das linhas testadas não prova que está certo: pode faltar o caso que ninguém imaginou.
+~ O teste é o cinto: não conduz por ti, mas gostas de o ter.
+
+@c-unittest
+? Três maneiras de testar: quando uso cada uma?
+# As três
+unittest: já vem com o Python, em classes. pytest: assert simples, instala-se. doctest: exemplos na documentação.
+```
+import unittest
+
+class TestMedia(unittest.TestCase):
+    def test_float(self):
+        self.assertAlmostEqual(0.1 + 0.2, 0.3)
+    def test_erro(self):
+        with self.assertRaises(ValueError):
+            int("abc")
+```
+# pytest
+@pytest.mark.parametrize("texto, esperado", [("a", 1), ("", 0)]) corre a mesma função com cada par.
+= Um doctest
+1. Na docstring: >>> dobro(2) e, na linha seguinte, 4.
+2. python -m doctest ficheiro.py.
+3. Não escreve nada: está tudo certo.
+! Os métodos têm de começar por test_. Sem isso, não correm e não avisam.
+~ unittest é o formulário; pytest, o bloco de notas; doctest, o exemplo no livro.
+
+@c-traceback
+? Trinta linhas a vermelho. Qual lês primeiro?
+# De baixo para cima
+Última linha: o quê. A última linha do teu código: onde. Mais acima: quem chamou.
+# Uma dentro da outra
+«During handling of the above exception, another exception occurred»: falhou algo dentro do except. A primeira costuma ser a causa.
+= KeyError: 'duracao'
+1. Falta a chave duracao num dicionário.
+2. Vai à linha indicada: faixa["duracao"].
+3. Imprime faixa logo antes.
+4. Descobres "duração", com acento, no ficheiro.
+# pdb
+breakpoint() para ali. n: linha seguinte. s: entra na função. p x: mostra x. c: continua.
+! As linhas de bibliotecas raramente são as culpadas. Procura o último ficheiro que é teu.
+~ É a caixa negra do avião: começa pelo fim.
+
+@c-depurar
+? O programa corre, não dá erro e o resultado está errado. E agora?
+# Método
+Reproduz com o caso mais pequeno. Diz o que esperavas. Divide ao meio: até aqui está certo? Muda uma coisa de cada vez.
+# logging
+logging.debug, info, warning, error. Desligas tudo com o nível, sem apagar linhas. Vai com data e módulo.
+= Contagem de extensões que dá a mais
+1. Esperado: jpg 2. Saiu: jpg 1, JPG 1.
+2. Rastreio: a chave é diferente em maiúsculas.
+3. Corrige com .lower().
+4. Junta um teste com "A.JPG" para não voltar.
+! Suspeitos habituais: lista partilhada, except vazio, variável não reposta em cada volta, limite errado do range.
+~ Sê detetive: não perguntes «porque não funciona?»; pergunta «qual é a primeira coisa errada?».
+
+@c-compreensoes
+? Como fazes uma lista a partir de outra numa linha?
+# Ler por partes
+[x * x for x in v if x > 0]: o que quero, de onde vem, com que condição.
+```
+nomes = ["a.jpg", "b.mp4", "c.jpg"]
+print([n for n in nomes if n.endswith(".jpg")])  # ['a.jpg', 'c.jpg']
+print({n: len(n) for n in nomes})
+```
+{x for x in v}: conjunto.
+= Duas voltas
+1. [c for linha in m for c in linha]: achatar uma matriz.
+2. Os for leem-se pela mesma ordem que em ciclos normais.
+3. Transpor: [[l[i] for l in m] for i in range(len(m[0]))].
+! all([]) é True e any([]) é False: não há nenhum contraexemplo. Se não cabe numa linha legível, usa um ciclo.
+~ É uma fábrica: matéria-prima, controlo de qualidade, produto.
+
+@c-ordem-superior
+? Pode uma função receber outra função?
+# Passar e devolver
+```
+faixas = [("Intro", 42), ("Tema", 215), ("Fim", 90)]
+print(sorted(faixas, key=lambda f: f[1])[0])  # ('Intro', 42)
+
+def criar_desconto(p):
+    def aplicar(preco):
+        return preco * (100 - p) / 100
+    return aplicar
+
+print(criar_desconto(20)(50))  # 40.0
+```
+aplicar lembra-se de p: é um fecho.
+= Três funções que dão todas 2
+1. [lambda: i for i in range(3)].
+2. Guardam a variável i, não o valor.
+3. Quando as chamas, i já é 2.
+4. Certo: lambda i=i: i.
+! map e filter esgotam-se: a segunda volta vem vazia. filter(None, lista) tira os valores falsos.
+~ Uma função é um utensílio: podes emprestá-lo ou fabricar um à medida.
+
+@c-pep8
+? O código corre. Porque importa como está escrito?
+# Regras principais
+snake_case: funções e variáveis. CamelCase: classes. MAIUSCULAS: constantes. Quatro espaços. Espaço à volta de = e depois da vírgula, mas não em f(a=1). Linhas até 79 caracteres.
+```
+def total(
+    precos,
+    taxa=0.23,
+):
+    return sum(precos) * (1 + taxa)
+```
+Parte dentro de parênteses, não com \.
+= Melhorar um nome
+1. d = 86400: o que é?
+2. SEGUNDOS_POR_DIA = 86400.
+3. O comentário deixou de ser preciso.
+! Coerência conta mais do que a regra: num projeto que já tem estilo próprio, segue-o.
+~ Lê-se dez vezes, escreve-se uma. Escreve para quem lê, que costuma ser tu daqui a um mês.
+
+@c-docstrings
+? «i += 1  # soma 1 a i» ajuda alguém?
+# Comentar o porquê
+Bom: # o formato antigo conta a partir de 1. Mau: repetir o que a linha diz.
+# Docstring
+```
+def segundos_para_hms(segundos):
+    """Converte segundos em texto H:MM:SS.
+
+    Lança ValueError se segundos for negativo.
+    """
+    if segundos < 0:
+        raise ValueError("segundos negativos")
+    m, s = divmod(segundos, 60)
+    h, m = divmod(m, 60)
+    return f"{h}:{m:02d}:{s:02d}"
+```
+Primeira linha: resumo, no imperativo ou na 3.ª pessoa, com ponto. Vê-se com help().
+= Formatador ou linter?
+1. Formatador: espaços, aspas, quebras.
+2. Linter: variável não usada, except vazio, nome não definido.
+3. Precisas dos dois.
+! Um comentário errado é pior do que nenhum. Mudaste o código? Muda o comentário.
+~ O código diz como; o comentário, porquê; a docstring, para quê e com que regras.
+
+@c-anotacoes
+? O Python impede-te de passar texto onde pediste um número?
+# Não impede
+def f(x: int) -> str: é informação para pessoas, editores e verificadores (mypy, pyright). Em execução, f("a") corre.
+# Escrever
+list[float]; dict[str, int]; tuple[str, ...], qualquer número de textos; tuple[int, int], exatamente dois; int | None, pode faltar.
+= int | None obriga a verificar
+1. def procurar(nome) -> int | None.
+2. procurar("x") + 1: o verificador avisa.
+3. pos = procurar("x"); if pos is not None: usar pos.
+# Registos
+```
+from typing import NamedTuple
+
+class Resolucao(NamedTuple):
+    largura: int
+    altura: int
+
+print(Resolucao(1920, 1080).altura)  # 1080
+```
+! Uma anotação errada não dá erro ao correr, por isso engana. Corre um verificador.
+~ É a etiqueta do frasco: não impede de pôr sal no do açúcar, mas avisa.
+
+@c-recursao
+? Uma função pode chamar-se a si própria sem nunca acabar?
+# Duas partes
+Caso base: responde logo. Passo: resolve um problema menor e usa a resposta.
+```
+def soma_digitos(n):
+    if n < 10:
+        return n
+    return n % 10 + soma_digitos(n // 10)
+
+print(soma_digitos(472))  # 13
+```
+= Seguir 472
+1. 2 + soma(47).
+2. 7 + soma(4).
+3. 4 é menor do que 10: devolve 4.
+4. Volta: 7 + 4 = 11; 2 + 11 = 13.
+# Euclides
+mdc(a, b): se b == 0, a; senão mdc(b, a % b). mdc(48, 18) = mdc(18, 12) = mdc(12, 6) = mdc(6, 0) = 6.
+! Sem caso base, ou se o problema não diminui: RecursionError, por volta das mil chamadas.
+~ Bonecas russas: abres até à que não abre, e fechas de volta.
+
+@c-recursao-av
+? Quantos ficheiros há numa pasta com pastas dentro de pastas?
+# A forma do problema
+Uma pasta tem ficheiros e pastas; cada pasta é o mesmo problema. Tamanho = ficheiros + soma dos tamanhos das subpastas.
+# Fibonacci
+fib(5) chama fib(3) duas vezes, fib(2) três. Cresce de forma explosiva. Com @functools.lru_cache, cada um calcula-se uma vez.
+= Subconjuntos
+```
+def subconjuntos(l):
+    if not l:
+        return [[]]
+    resto = subconjuntos(l[1:])
+    return resto + [[l[0]] + s for s in resto]
+
+print(len(subconjuntos([1, 2, 3])))  # 8
+```
+1. Cada elemento entra ou não entra: 2 × 2 × 2 = 8.
+= Hanói com n discos
+1. Move n − 1 para o pino auxiliar.
+2. Move o maior.
+3. Move n − 1 para cima dele.
+4. Total: 2ⁿ − 1 movimentos.
+! Confia na chamada mais pequena. Não tentes seguir todas na cabeça.
+~ Pede a um amigo que resolva o problema um bocadinho mais pequeno, e completa tu.
+
+@c-pesquisa
+? Como adivinhas um número de 1 a 1000 em dez tentativas?
+# Linear e binária
+Linear: um a um; até 1000 comparações. Binária: a lista tem de estar ordenada; corta ao meio; 10 comparações, porque 2¹⁰ = 1024.
+```
+def binaria(v, x):
+    ini, fim = 0, len(v) - 1
+    while ini <= fim:
+        meio = (ini + fim) // 2
+        if v[meio] == x:
+            return meio
+        if v[meio] < x:
+            ini = meio + 1
+        else:
+            fim = meio - 1
+    return -1
+```
+# Ordenar
+Por seleção: procura o menor, troca com o primeiro, repete no resto. sorted usa Timsort, estável: empates mantêm a ordem.
+= Na versão recursiva devolve None
+1. A chamada interior encontrou a resposta.
+2. Mas falta return antes dela.
+3. return binaria(...).
+! Binária numa lista desordenada pode dizer que não existe algo que lá está.
+~ É procurar no dicionário: abres ao meio, não lês desde o A.
+
+@c-estruturas
+? Porque demora o teu programa dez minutos em vez de um segundo?
+# Custo das operações
+| Operação | Lista | Conjunto ou dicionário
+| x in ... | Percorre tudo | Quase imediato
+| Acrescentar no fim | Imediato | Imediato
+| insert(0, x) | Desloca todos | –
+n vezes insert(0, x) custa n²: para filas, usa collections.deque.
+= Dois que somam o alvo
+```
+def dois_que_somam(v, alvo):
+    vistos = {}
+    for i, x in enumerate(v):
+        if alvo - x in vistos:
+            return vistos[alvo - x], i
+        vistos[x] = i
+    return None
+
+print(dois_que_somam([4, 9, 2, 7], 11))  # (1, 2)
+```
+1. Uma só volta, em vez de dois ciclos encaixados.
+# Prioridades
+heapq.heappush e heappop: sai sempre o menor. Com (prioridade, ordem, tarefa), a ordem desempata.
+! x in lista dentro de um ciclo é um ciclo escondido. Transforma-a em set antes.
+~ Procurar numa lista é ler a pauta toda; num conjunto, é ir direto ao cacifo.
+
+@c-iteradores
+? O que acontece quando percorres um iterador duas vezes?
+# Dois papéis
+Iterável: sabe criar iteradores (lista, texto, ficheiro). Iterador: lembra-se de onde vai. next() dá o seguinte; no fim, StopIteration.
+```
+q = (x * x for x in range(4))
+print(sum(q), sum(q))  # 14 0
+```
+A segunda soma é 0: já se tinha esgotado.
+= A tua classe num for
+1. __iter__ devolve um iterador.
+2. O mais simples: fazê-lo com yield.
+```
+class Contagem:
+    def __init__(self, ini, fim):
+        self.ini, self.fim = ini, fim
+    def __iter__(self):
+        n = self.ini
+        while n <= self.fim:
+            yield n
+            n += 1
+
+c = Contagem(1, 3)
+print(list(c), list(c))  # [1, 2, 3] [1, 2, 3]
+```
+3. Cada for pede um iterador novo: dá para repetir.
+! next(it, None) evita o StopIteration no fim.
+~ Iterável é o livro; iterador, o marcador.
+
+@c-geradores
+? Como processas um ficheiro de 10 GB com 8 GB de memória?
+# yield
+Entrega um valor e fica à espera, com tudo guardado.
+```
+def pares(n):
+    for x in range(0, n + 1, 2):
+        yield x
+
+print(list(pares(6)))  # [0, 2, 4, 6]
+```
+Chamar pares(6) não corre nada: só quando se pede o primeiro valor.
+= Pipeline
+1. linhas = (l.strip() for l in f).
+2. erros = (l for l in linhas if "ERRO" in l).
+3. for e in erros: print(e).
+4. Só uma linha em memória de cada vez.
+# Infinitos
+while True: yield a. Usa itertools.islice(gerador, 10) para tirar os primeiros dez.
+! list() num gerador infinito nunca acaba. E um gerador só se percorre uma vez.
+~ Lista é cozinhar tudo e pôr na mesa; gerador é servir prato a prato.
+
+@c-decoradores
+? O que faz o @ em cima de uma função?
+# Embrulhar
+```
+import functools
+
+def em_maiusculas(f):
+    @functools.wraps(f)
+    def envolver(*args, **kwargs):
+        return f(*args, **kwargs).upper()
+    return envolver
+
+@em_maiusculas
+def saudar(nome):
+    return f"olá, {nome}"
+
+print(saudar("ana"), saudar.__name__)  # OLÁ, ANA saudar
+```
+@d por cima de def f é f = d(f).
+= Dois decoradores
+1. @a por cima de @b por cima de def f.
+2. f = a(b(f)): o mais próximo primeiro.
+3. Ao chamar, entra-se por a, depois b, depois f.
+! Sem return no envolver, a função decorada passa a dar None. Sem wraps, perde o nome e a docstring.
+~ É a capa do telemóvel: o telefone é o mesmo, por fora acrescentaste algo.
+
+@c-decoradores-arg
+? Porque é que @validar(0, 100) precisa de três funções umas dentro das outras?
+# Três camadas
+Uma recebe os argumentos e devolve o decorador; o decorador recebe a função; o envolver recebe a chamada.
+```
+def validar(minimo, maximo):
+    def decorador(f):
+        def envolver(x):
+            if not minimo <= x <= maximo:
+                raise ValueError(f"{x} fora de {minimo}-{maximo}")
+            return f(x)
+        return envolver
+    return decorador
+
+@validar(0, 20)
+def registar(nota):
+    return f"Nota {nota}"
+
+print(registar(15))  # Nota 15
+```
+= Registar comandos
+1. COMANDOS = {}.
+2. @comando("ajuda") guarda a função em COMANDOS["ajuda"] e devolve-a tal como está.
+3. COMANDOS["ajuda"]() chama-a.
+! @validar sem parênteses passa a função como minimo. Se o decorador tem argumentos, chama-se sempre com ().
+~ Primeiro escolhes a cor do papel, depois embrulhas, e só no fim alguém abre.
+
+@c-with
+? Quem fecha o ficheiro se houver um erro a meio?
+# Entrar e sair
+__enter__ corre no início e o que devolve fica no nome do as. __exit__ corre sempre à saída, com ou sem erro.
+```
+class Cena:
+    def __init__(self, nome):
+        self.nome = nome
+    def __enter__(self):
+        print("Ação:", self.nome)
+        return self
+    def __exit__(self, tipo, erro, tb):
+        print("Corta")
+        return False
+
+with Cena("Praia") as c:
+    print("A gravar", c.nome)
+```
+Escreve Ação: Praia, A gravar Praia, Corta.
+= Uma transação num dicionário
+1. __enter__: guarda uma cópia.
+2. __exit__ com erro: repõe a cópia.
+3. Sem erro: não faz nada.
+4. Devolve False: o erro continua a ver-se.
+! return True engole a exceção. Usa só quando é mesmo isso que queres.
+~ É o quarto de hotel: chave à entrada, chave à saída, mesmo que saias zangado.
+
+@c-contextlib
+? Dá para fazer um gestor sem escrever uma classe?
+# Com um gerador
+```
+from contextlib import contextmanager
+
+@contextmanager
+def seccao(titulo):
+    print("<", titulo)
+    try:
+        yield
+    finally:
+        print(">")
+
+with seccao("Menu"):
+    print("itens")
+```
+Antes do yield é o __enter__; depois é o __exit__. O try/finally garante o fecho com erro.
+# Já feitos
+suppress(KeyError): ignora esse erro. redirect_stdout(buffer): apanha o que o print escreve. decimal.localcontext(): muda a precisão só ali dentro.
+= Remover uma chave que pode não existir
+1. with suppress(KeyError): del d["x"].
+2. Se existir, apaga.
+3. Se não, segue sem erro.
+! Num gerador com contextmanager há um só yield. Dois dão RuntimeError.
+~ O yield é a pausa do meio: «agora é a vossa vez, eu depois arrumo».
+
+@c-sql
+? Como perguntas a uma base de dados «as faixas com mais de 3 minutos»?
+# Quatro frases
+```
+CREATE TABLE faixa (id INTEGER PRIMARY KEY, titulo TEXT NOT NULL, segundos INTEGER);
+INSERT INTO faixa (titulo, segundos) VALUES ('Tema', 215);
+SELECT titulo FROM faixa WHERE segundos > 180 ORDER BY titulo;
+UPDATE faixa SET segundos = 200 WHERE id = 1;
+```
+# Em Python
+bd = sqlite3.connect("m.db"); linhas = bd.execute("SELECT ...").fetchall(). Cada linha é um tuplo.
+= Vídeos com muitas etiquetas e etiquetas com muitos vídeos
+1. Tabela video, tabela etiqueta.
+2. Tabela de ligação video_etiqueta (video_id, etiqueta_id).
+3. JOIN: SELECT v.titulo FROM video v JOIN video_etiqueta l ON l.video_id = v.id WHERE l.etiqueta_id = ?.
+! UPDATE e DELETE sem WHERE mexem em todas as linhas. Escreve o WHERE primeiro.
+~ Tabela é uma folha com colunas fixas; SELECT é a peneira.
+
+@c-injecao
+? Como é que um título de música apaga a tua base de dados?
+# O perigo
+f"SELECT * FROM u WHERE nome = '{nome}'" com nome = "x' OR '1'='1" fica WHERE nome = 'x' OR '1'='1': sempre verdade, devolve tudo.
+# A defesa
+```
+bd.execute("SELECT * FROM faixa WHERE titulo = ?", (titulo,))
+```
+O ? recebe o valor como dado, nunca como código. É um tuplo: não te esqueças da vírgula.
+= Com LIKE
+1. Errado: f"... LIKE '%{texto}%'".
+2. Certo: execute("... LIKE ?", (f"%{texto}%",)).
+3. As percentagens vão no valor, não no SQL.
+! Trocar plicas à mão não chega. Nomes de colunas não podem ir em ?: valida-os contra uma lista fixa.
+~ É a diferença entre ler um bilhete em voz alta e obedecer ao que ele diz.
+
+@c-transacoes
+? A luz falha a meio de uma transferência. Onde ficou o dinheiro?
+# Tudo ou nada
+```
+with bd:
+    bd.execute("UPDATE conta SET saldo = saldo - 10 WHERE id = 1")
+    bd.execute("UPDATE conta SET saldo = saldo + 10 WHERE id = 2")
+```
+Sem erro: commit. Com exceção: rollback, nenhuma das duas fica.
+# Fechar
+with bd não fecha a ligação. Usa bd.close() ou with contextlib.closing(...).
+= Três linhas e a segunda é inválida
+1. minutos tem CHECK (minutos > 0).
+2. Inserção de 30, −5 e 20 dentro de with bd.
+3. A segunda dá IntegrityError.
+4. A tabela fica como estava: nem o 30 entrou.
+# Repositório
+Uma classe com todo o SQL: guardar, listar, procurar. O resto do programa recebe objetos, não linhas.
+! Fora de uma transação confirmada, os dados não estão gravados. Sem commit, perdem-se ao fechar.
+~ É um contrato: ou assinam todos, ou rasga-se.
+
+@c-ia
+? Como aprende uma máquina a reconhecer spam sem lhe dizeres as regras?
+# Treinar e testar
+Mostras exemplos com a resposta (treino). O modelo ajusta-se. Avalias com exemplos que nunca viu (teste). Se vai bem no treino e mal no teste, decorou: sobreajuste.
+# Dados
+O que lá está é o que aprende. Fotografias só de dia: falha à noite. Contratações antigas injustas: repete a injustiça.
+= Dois erros diferentes num filtro de spam
+1. Falso positivo: mensagem boa vai para o lixo.
+2. Falso negativo: spam entra.
+3. O primeiro é pior: podes perder algo importante.
+4. Por isso não basta olhar para a exatidão.
+! A IA generativa escreve com a mesma segurança quando acerta e quando inventa. Verifica factos, contas e código.
+~ É um aluno que estudou só por exemplos: ótimo no que viu, criativo no que não viu.
+
+@c-classificador
+? Dá para fazer um classificador com uma só linha?
+# Um limiar
+Média de brilho acima de 120: «dia». Treinar é escolher o 120 que erra menos nos exemplos.
+# O vizinho mais próximo (1-NN)
+Compara com todos os exemplos e copia a etiqueta do mais parecido.
+```
+def exatidao(prev, reais):
+    certos = sum(p == r for p, r in zip(prev, reais))
+    return certos / len(reais)
+
+print(exatidao(["dia", "noite"], ["dia", "dia"]))  # 0.5
+```
+= 90% de exatidão. É bom?
+1. 100 imagens: 90 de dia e 10 de noite.
+2. Um programa que diz sempre «dia» acerta 90.
+3. Mas falha todas as de noite.
+4. Vê a exatidão por classe.
+! Características com escalas diferentes enganam a distância: 0 a 255 pesa mais do que 0 a 1. Normaliza.
+~ 1-NN pergunta ao colega mais parecido e copia a resposta.
+
+@c-etica
+? Podes treinar um modelo com as fotografias da turma?
+# Dados pessoais
+Tudo o que identifica alguém: nome, e-mail, fotografia, voz. O RGPD exige um fundamento (em regra, consentimento livre e informado), um fim definido e só os dados necessários. Com menores, há regras próprias.
+# Código dos outros
+Lê a licença. MIT: podes, mantendo o aviso. GPL: o que distribuíres tem de ficar aberto. Sem licença: não podes copiar.
+= Chave publicada por engano no GitHub
+1. Revoga-a já no serviço.
+2. Cria outra, fora do código (variável de ambiente).
+3. Junta o ficheiro ao .gitignore.
+4. Apagar o commit não chega: alguém pode já a ter copiado.
+! Código gerado por IA é teu para responder por ele: lê, testa e diz que a usaste quando te pedirem.
+~ Antes de usar, pergunta: de quem é, para que foi dado e o que aconteceria se fosse comigo.
+
+@c-git
+? Como voltas à versão de ontem, a que funcionava?
+# Ciclo
+```
+git add ficheiro.py
+git commit -m "Corrige contagem de extensões"
+git switch -c exportar
+git merge exportar
+```
+# .gitignore
+Fica de fora: .venv/, __pycache__/, .env, *.db locais. Vai para dentro: código, requirements.txt, testes, README.
+= Resolver um conflito
+1. Entre <<<<<<< e ======= está a tua versão.
+2. Entre ======= e >>>>>>> está a outra.
+3. Escreve o resultado certo e apaga as marcas.
+4. Testa, git add, git commit.
+# Configuração
+Do menos para o mais forte: valores por omissão, ficheiro (TOML), variáveis de ambiente, argumentos.
+! Um commit por ideia, com mensagem que diga o porquê. «coisas» não ajuda ninguém.
+~ Commits são pontos de gravação num jogo: grava antes do boss.
+
+@c-cli
+? Como fazes um programa que se usa sem abrir o código?
+# argparse
+```
+import argparse
+p = argparse.ArgumentParser(prog="mediateca")
+p.add_argument("pasta")
+p.add_argument("--limite", type=int, default=10)
+a = p.parse_args(["fotos", "--limite", "5"])
+print(a.pasta, a.limite)  # fotos 5
+```
+Converte, valida e cria --help. Argumento inválido: SystemExit com código 2.
+# Códigos de saída
+0: correu bem. Outro: houve um problema. Outros programas leem este número.
+= main testável
+1. def main(argv=None): devolve um número.
+2. No fim: sys.exit(main()).
+3. Nos testes: assert main(["fotos"]) == 0, sem linha de comandos.
+! Mensagens de erro vão para sys.stderr; resultados, para a saída normal. Assim podem separar-se.
+~ É o balcão: recebe o pedido, confere-o e passa-o à cozinha.
+
+@c-mediateca
+? Como organizas um programa que já não cabe num ficheiro?
+# Camadas num só sentido
+Interface (linha de comandos) usa o núcleo. O núcleo não sabe que ela existe: não faz print nem input. Assim, mudas a interface sem tocar no resto.
+| Módulo | Faz
+| nucleo | Regras: detetar tipo, duplicados
+| armazenamento | Base de dados
+| exportar | CSV, JSON
+| cli | Argumentos e mensagens
+= Encontrar duplicados
+1. Recebe (nome, conteúdo) já lidos.
+2. Agrupa primeiro por tamanho: é rápido.
+3. Nos grupos com mais de um, compara o hash do conteúdo.
+4. Devolve só os grupos com repetidos.
+! O núcleo que lê ficheiros por si é difícil de testar. Passa-lhe os dados. E usa geradores para pastas grandes.
+~ Cozinha e sala: o cozinheiro não vai à mesa.
+
+@c-prova-pratica
+? Tens três horas e um enunciado de quatro páginas. Por onde começas?
+# Estratégia
+Lê tudo. Marca o que depende do quê. Começa pelas alíneas que dão ferramentas às outras. Deixa código que corre: uma função com erro de sintaxe estraga o ficheiro todo.
+= Tarefa típica encadeada
+1. duracao_em_segundos("3:35"): split(":"), contas, ValueError se inválido.
+2. ler_faixas(f): csv.DictReader; usa a 1.
+3. @dataclass(frozen=True) class Faixa.
+4. Exceção própria ExcedeDuracao.
+5. Classe Arquivo com SQL e ? nos valores.
+# Antes de entregar
+Corre tudo do princípio. Testa vazio, um elemento e um valor inválido. Vê se os nomes são exatamente os pedidos.
+! Uma alínea que não corre pode valer zero, mesmo quase certa. Se não acabares, deixa a função a devolver algo simples e um comentário.
+~ Constrói a ponte por pilares: cada um aguenta-se sozinho antes de pores o seguinte.
+
+@c-threads
+? Duas pessoas a contar o mesmo monte acabam em metade do tempo?
+# O GIL
+No CPython normal só uma thread executa código Python de cada vez. Contas puras: não ganham. Esperas (rede, disco): ganham, porque enquanto uma espera, outra corre.
+# Corrida
+contador += 1 são três passos: ler, somar, escrever.
+= Perder uma soma
+1. A lê 5. B lê 5.
+2. A escreve 6. B escreve 6.
+3. Duas somas, resultado 6 em vez de 7.
+4. Com Lock: with trinco: contador += 1.
+# Melhor ainda
+Não partilhar. Uma queue.Queue: uns põem, outros tiram.
+! Os erros de corrida aparecem às vezes. Funcionar dez vezes não prova nada.
+~ Dois cozinheiros com uma só faca: só ajuda se um deles estiver à espera do forno.
+
+@c-processos-async
+? Vinte pedidos à internet: vinte vezes a espera, ou uma?
+# Escolher
+| Trabalho | Ferramenta
+| Contas pesadas | Processos (ProcessPoolExecutor)
+| Muitas esperas | asyncio ou threads
+| Uma coisa simples | Nada disto
+```
+import asyncio
+
+async def pedido(nome, s):
+    await asyncio.sleep(s)
+    return nome
+
+async def main():
+    return await asyncio.gather(pedido("a", 0.3), pedido("b", 0.1), pedido("c", 0.2))
+
+print(asyncio.run(main()))  # ['a', 'b', 'c']
+```
+= Quanto demora?
+1. Um a seguir ao outro: 0,6 s.
+2. Com gather: 0,3 s, o mais lento.
+3. gather devolve pela ordem em que pediste; as_completed, pela ordem em que acabam.
+! time.sleep dentro de async def bloqueia tudo. Usa await asyncio.sleep. E chamar pedido() sem await não faz nada.
+~ asyncio é um empregado com dez mesas: não fica parado à espera de uma.
+
+@c-genericos
+? Como dizes «devolve o mesmo tipo que recebeu»?
+# Genéricos
+```
+def ultimo_ou[T](itens: list[T], padrao: T) -> T:
+    return itens[-1] if itens else padrao
+
+print(ultimo_ou([1, 2], 0), ultimo_ou([], "x"))  # 2 x
+```
+T é um tipo qualquer, mas sempre o mesmo dentro da chamada. Sintaxe a partir do Python 3.12.
+# Protocolos
+```
+from typing import Protocol
+
+class Exportavel(Protocol):
+    def exportar(self) -> str: ...
+```
+Qualquer classe com exportar() serve, sem herdar.
+= ABC ou Protocol?
+1. Queres obrigar a herdar e partilhar código: ABC.
+2. Queres aceitar classes que não são tuas: Protocol.
+! Em execução nada disto é verificado sozinho. typing.get_type_hints(f) lê as anotações, se quiseres verificar tu.
+~ Protocol é um concurso: não interessa de que escola vens, interessa saberes fazer.

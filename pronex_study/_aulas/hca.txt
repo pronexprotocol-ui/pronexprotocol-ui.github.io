@@ -1,0 +1,284 @@
+@c-hc-ordens
+? Como distingues três templos gregos só pelo topo das colunas?
+# Dos pés à cabeça
+De baixo para cima: estilóbato (o degrau onde assenta), coluna (base, fuste, capitel) e entablamento (arquitrave, friso, cornija). A dórica não tem base e pousa logo no estilóbato. No friso dórico alternam tríglifos (três sulcos) e métopas (placas esculpidas); o jónico é corrido.
+| Ordem | Base | Capitel | Impressão
+| Dórica | Não tem | Simples, em almofada | Força, sobriedade
+| Jónica | Tem | Volutas (espirais) | Elegância
+| Coríntia | Tem | Folhas de acanto | Riqueza
+# O que procuravam
+Harmonia, proporção, equilíbrio e medida humana. As partes relacionam-se por um módulo, tirado do diâmetro da coluna. No Pártenon, dedicado a Atena, há correções óticas: linhas ligeiramente curvas para parecerem direitas.
+= Identificar um templo
+1. Olha para o capitel: espirais? Jónico. Folhas? Coríntio. Nada disso? Dórico.
+2. Confirma pela base: sem base é dórico.
+3. Confirma pelo friso: tríglifos e métopas são dóricos.
+! A ordem não é só o capitel. É todo o sistema de proporções, da coluna ao friso.
+~ Dórica é sapato raso; jónica, caracóis no cabelo; coríntia, coroa de folhas.
+
+@c-hc-escgrega
+? Em que momento é que o mármore começou a mexer-se?
+# As três fases
+| Fase | Posição | Rosto | Exemplo
+| Arcaica (sécs. VII–VI a.C.) | Frontal, rígida, um pé à frente | Sorriso arcaico | Kouros, kore
+| Clássica (sécs. V–IV a.C.) | Contrapposto | Sereno, idealizado | Doríforo, de Policleto; Discóbolo, de Míron
+| Helenística (sécs. IV–I a.C.) | Torcida, dinâmica | Dor, idade, emoção | Laocoonte, Vitória de Samotrácia
+# Cânone e contrapposto
+O cânone de Policleto fixa a proporção ideal: a cabeça cabe sete vezes na altura. No contrapposto, o peso assenta numa perna; ancas e ombros inclinam-se em sentidos contrários e a figura parece viva.
+= Comparar o kouros com o Doríforo
+1. Peso: nas duas pernas / numa só.
+2. Corpo: em bloco, com linhas gravadas / músculos estudados.
+3. Rosto: sorriso fixo / calma.
+4. Sentido: símbolo do jovem / ideal de beleza e equilíbrio.
+! Naturalismo idealizado não é retrato. O corpo parece real, mas é perfeito: não é o de ninguém.
+~ Arcaico está em sentido; clássico descansa; helenístico luta.
+
+@c-hc-romarq
+? Como é que se cobre uma sala enorme sem encher o meio de colunas?
+# Três invenções que trabalham juntas
+Arco de volta perfeita: desvia o peso para os lados. Abóbada: um arco prolongado. Cúpula: um arco a rodar sobre si. E o betão (opus caementicium), barato e moldável, que permitiu fazê-las grandes.
+# Uma arquitetura para servir
+Aquedutos levam água; pontes e estradas unem o império; termas, basílicas e anfiteatros servem a vida pública. O Coliseu recebia dezenas de milhares de pessoas. Tudo isto mostra também o poder de Roma.
+= Ler o Panteão
+1. Por fora: fachada de templo grego, com colunas.
+2. Por dentro: uma sala redonda coberta por uma cúpula de cerca de 43 metros.
+3. O óculo no topo dá luz e tira peso.
+4. A altura é igual ao diâmetro: cabe lá uma esfera.
+! Os gregos usavam pilares e vigas direitas; os romanos usam arcos. As colunas romanas são muitas vezes decoração.
+~ O templo grego olha-se por fora; o edifício romano vive-se por dentro.
+
+@c-hc-romesc
+? Porque é que um senador queria ser esculpido com todas as rugas?
+# O retrato
+As famílias guardavam máscaras dos antepassados. Mostrar rugas era mostrar experiência, seriedade e virtude. Por isso o retrato romano é verista: conta quem a pessoa era.
+# A arte ao serviço do poder
+Relevos históricos contam factos. A Coluna de Trajano tem um relevo em espiral com as guerras contra os Dácios. O Ara Pacis celebra a paz de Augusto. A estátua do imperador de braço erguido mostra-o a falar às tropas.
+# Ordens romanas
+À dórica, à jónica e à coríntia, os romanos juntaram a toscana, mais simples, e a compósita, que une volutas e folhas de acanto.
+= Realista ou idealizado?
+1. Retrato de um patrício idoso: rugas, nariz torto. Realista.
+2. Augusto de Prima Porta: rosto reconhecível, corpo de herói jovem. Junta os dois.
+3. Porquê? O corpo perfeito serve a propaganda.
+! Nem todo o retrato romano é cru: os imperadores fazem-se rejuvenescer.
+~ O grego esculpe como devia ser; o romano, como é, ou como convém que se veja.
+
+@c-hc-romanarq
+? Porque é tão escura uma igreja românica?
+# Da abóbada à janela
+A abóbada de berço, em pedra, pesa e empurra as paredes para fora. Para não cederem, são grossas e reforçadas com contrafortes. Abrir janelas grandes enfraquecia-as. Resultado: pouca luz.
+# A planta
+Cruz latina, com nave, transepto e cabeceira. Nas igrejas de peregrinação, o deambulatório deixa os peregrinos circular à volta do altar sem perturbar a missa.
+= Da técnica ao sentimento
+1. Paredes grossas e janelas pequenas: penumbra.
+2. Volumes maciços e horizontais: segurança, «fortaleza de Deus».
+3. Pouca distração: recolhimento.
+4. Em tempos inseguros, a igreja era também refúgio.
+! A Sé Velha de Coimbra é românica, com ameias que lembram um castelo. Não é gótica. O arco românico é de volta perfeita.
+~ O românico abraça a terra; o gótico foge dela.
+
+@c-hc-romanesc
+? Como se ensina a Bíblia a quem não sabe ler?
+# Onde está e para que serve
+No tímpano (o meio círculo sobre a porta), nas arquivoltas e nos capitéis. Funciona como um livro de pedra: Cristo em majestade, o Juízo Final, vícios e virtudes, animais fantásticos.
+# Como é
+As figuras adaptam-se ao espaço que há: esticam, dobram, encolhem. O tamanho depende da importância, não da distância: é a perspetiva hierárquica. O corpo real não interessa; interessa a mensagem.
+= Ler um tímpano
+1. Quem está ao centro e é maior? Cristo.
+2. Está dentro de uma mandorla (forma de amêndoa): sinal de glória.
+3. À volta: símbolos dos quatro evangelistas.
+4. Mensagem, à entrada: aqui julga-se cada um.
+! «Mal feito» não é a palavra. A deformação é uma escolha: serve a mensagem e o lugar.
+~ Cluny enche a igreja de imagens; Cister, com São Bernardo, esvazia-a para não distrair da oração.
+
+@c-hc-gotarq
+? Como é que uma parede de pedra se transforma em vidro?
+# O esqueleto
+Abóbada de cruzaria de ogivas: nervuras que levam o peso para quatro pontos. Pilares: recebem-no. Arcobotantes: arcos exteriores que conduzem o empurrão até aos contrafortes. A parede já não segura nada: pode abrir-se.
+# O arco quebrado
+Sobe mais e empurra menos para os lados do que o de volta perfeita. Permite altura.
+= A luz como ideia
+1. Deus é luz, na tradição cristã.
+2. O abade Suger, em Saint-Denis, quis que a luz elevasse o espírito.
+3. O vitral transforma a luz do sol em cor: já não é deste mundo.
+4. Vitrais contam também histórias da Bíblia.
+! Em Portugal, o gótico é mais baixo e sóbrio do que em França. Bons exemplos: Alcobaça e Batalha.
+~ O românico é um tronco; o gótico, um guarda-chuva com varetas de pedra.
+
+@c-hc-gotarte
+? Quem foi o primeiro a pintar pessoas que pesam no chão?
+# Escultura
+As estátuas-colunas de Chartres ainda seguem a coluna. Depois ganham gesto, olham umas para as outras e soltam-se da parede. Nos túmulos de Pedro e Inês, em Alcobaça, a pedra conta uma história de amor.
+# Giotto
+Na arte bizantina: fundo dourado, figuras planas, rostos iguais. Em Giotto: volume dado pela luz e sombra, figuras com peso, espaço com casas e rochas, rostos que choram.
+= A Lamentação (Capela Scrovegni, Pádua, c. 1305)
+1. Uma rocha em diagonal leva o olhar ao rosto de Cristo.
+2. Há figuras de costas: criam profundidade.
+3. Cada pessoa sofre à sua maneira.
+4. Até os anjos choram.
+! Giotto ainda não usa a perspetiva linear. O espaço é intuitivo; a regra chega no século XV.
+~ Com Giotto, os santos deixam de ser autocolantes e passam a ter sombra.
+
+@c-hc-renasc
+? Porque parece que se pode entrar num quadro de Masaccio?
+# Ideias
+Humanismo: estudar os antigos e confiar nas capacidades humanas. Antropocentrismo: o ser humano no centro, sem deixar de ser cristão. O artista passa de artesão a criador.
+# Perspetiva linear
+As linhas que se afastam convergem num ponto de fuga; os objetos diminuem com regra. Brunelleschi, que construiu a cúpula de Florença, fez a experiência; Alberti escreveu-a.
+# Três mestres
+Leonardo: sfumato, transições sem contorno (Mona Lisa). Miguel Ângelo: corpos poderosos (teto da Capela Sistina, David). Rafael: equilíbrio (Escola de Atenas).
+= A Escola de Atenas
+1. Ponto de fuga entre Platão e Aristóteles: a perspetiva aponta o tema.
+2. Arquitetura à romana: Antiguidade.
+3. Filósofos pagãos numa sala do papa: humanismo.
+! O Renascimento não nega a religião. Muda o lugar que o ser humano ocupa nela.
+~ O quadro torna-se uma janela, e a janela tem régua.
+
+@c-hc-manuel
+? Quem pagava as obras-primas?
+# Mecenato
+Os Medici, em Florença, e os papas, em Roma, encomendavam para mostrar poder, fé e gosto. O artista trabalhava com contrato, tema e prazo.
+# Manuelino
+Fim do século XV e início do XVI. A estrutura continua gótica: abóbadas de nervuras, grandes portais. A decoração é nova: cordas, nós, algas, corais, esferas armilares, cruz da Ordem de Cristo.
+= Ler a janela do Convento de Cristo, em Tomar
+1. Cordas grossas e boias: o mar.
+2. Raízes e algas: natureza.
+3. Esfera armilar: divisa do rei D. Manuel I.
+4. Cruz de Cristo: a ordem que apoiou as viagens.
+5. Conclusão: a pedra celebra os Descobrimentos e o poder do rei.
+! O Mosteiro dos Jerónimos e a Torre de Belém são manuelinos. A Batalha é gótica, com partes manuelinas (Capelas Imperfeitas).
+~ É uma catedral gótica que foi ao mar e voltou coberta de cordas.
+
+@c-hc-barroco
+? Como se convence alguém pela emoção?
+# Contexto
+A Igreja Católica responde à Reforma protestante: quer fiéis comovidos. Os reis absolutos querem súbditos impressionados. A arte serve os dois.
+# Como faz
+Arquitetura: curvas e contracurvas (Borromini), praças que abraçam (Bernini, em São Pedro). Escultura: o momento mais intenso, com luz escondida (O Êxtase de Santa Teresa). Pintura: tenebrismo, fundo escuro e luz forte vinda de um lado (Caravaggio).
+= Arte de palco
+1. No Êxtase, o grupo está num nicho, como num palco.
+2. Raios dourados e uma janela oculta fazem de projetor.
+3. Aos lados, membros da família do cardeal, em mármore, assistem de camarotes.
+4. Nós somos o resto da plateia.
+! Barroco não é só «muita decoração». É movimento, contraste e teatro ao serviço de uma mensagem.
+~ O Renascimento mostra o herói antes da ação; o Barroco, no meio dela.
+
+@c-hc-barpt
+? Para onde foi o ouro do Brasil?
+# Três marcas portuguesas
+Talha dourada: madeira esculpida e coberta de folha de ouro, em retábulos, tetos e paredes. Azulejo azul e branco: grandes painéis com histórias. Arquitetura de aparato: Mafra e a Biblioteca Joanina, em Coimbra.
+# D. João V
+Reinou de 1706 a 1750. Mandou construir Mafra em cumprimento de uma promessa, para competir com Roma e mostrar poder absoluto.
+= Entrar em São Francisco do Porto
+1. Por fora: igreja gótica, sóbria.
+2. Por dentro: talha dourada por todo o lado.
+3. Contraste: a pobreza do hábito franciscano e o ouro.
+4. Efeito: deslumbrar, como um pedaço de céu.
+! A talha não é ouro maciço: é madeira com folha de ouro finíssima. E a riqueza do Brasil assentou no trabalho de pessoas escravizadas.
+~ Pedra por fora, ouro por dentro, azul nas paredes.
+
+@c-hc-rococo
+? O que acontece à arte quando sai do palácio do rei e entra na sala de estar?
+# Contexto
+Depois da morte de Luís XIV, em 1715, a aristocracia troca Versalhes pelos palacetes de Paris. Os salões são lugares de conversa, música e namoro.
+# Como é
+Assimetria, curvas em C e S, conchas, flores, espelhos, tons claros e dourados. Tudo combina: parede, móveis, porcelana. Na pintura: jardins, jogos, amores (O Baloiço, de Fragonard).
+= Barroco ou rococó?
+1. Escala: grandiosa / íntima.
+2. Cor: escura e contrastada / clara.
+3. Objetivo: impressionar e converter / agradar.
+4. Tema: êxtase e poder / festa e amor.
+! Rococó não é simétrico nem severo. O nome vem de rocaille, a concha.
+~ Barroco é ópera; rococó, música de câmara com bolos.
+
+@c-hc-neoclass
+? Porque voltaram as colunas gregas no século das revoluções?
+# Ideias
+O Iluminismo defende a razão e a virtude cívica. As escavações de Pompeia e Herculano mostram a Antiguidade de perto. A arte quer educar.
+# Como é
+Linhas direitas, simetria, frontões e colunas, desenho nítido, poucas cores. David, em O Juramento dos Horácios: três irmãos juram defender Roma, acima da família. Canova: mármore polido.
+= Lisboa depois de 1755
+1. Terramoto, maremoto e fogo destroem a Baixa.
+2. Pombal, com Manuel da Maia, Eugénio dos Santos e Carlos Mardel, traça ruas direitas e largas.
+3. Prédios iguais, feitos com peças repetidas: rápido e barato.
+4. A gaiola, estrutura de madeira em cruz dentro das paredes, balança sem ruir.
+! Comparar com o Rococó: prazer / virtude; curva / reta; assimetria / simetria; salão / praça pública.
+~ O Rococó convida para dançar; o Neoclassicismo manda sentar e ouvir.
+
+@c-hc-romreal
+? Um quadro deve mostrar o que se sente ou o que se vê?
+# Romantismo
+Emoção, natureza imensa, passado nacional, liberdade, exótico. Delacroix pinta A Liberdade guiando o povo (1830): cor e movimento. Friedrich põe figuras de costas diante da paisagem. Goya denuncia a guerra em O Três de Maio.
+# Realismo
+«Mostrem-me um anjo e pintá-lo-ei», terá dito Courbet. Pinta trabalhadores em tamanho grande, honra antes reservada a reis. Millet: As Respigadoras.
+= Dois quadros
+1. A Liberdade: figura alegórica no meio de pessoas reais, diagonal, fumo, bandeira. Entusiasma.
+2. Os Britadores de Pedra: dois trabalhadores, caras escondidas, sem drama. Constata.
+3. Um faz da política um símbolo; o outro mostra a sua causa.
+! Realismo aqui não quer dizer pintar com muito pormenor. Quer dizer escolher temas da vida comum, sem os embelezar.
+~ O romântico pinta a tempestade; o realista, quem tem de trabalhar à chuva.
+
+@c-hc-impress
+? Quanto tempo dura a cor de uma tarde?
+# Pintar o instante
+Ao ar livre, depressa, antes que a luz mude. Pinceladas soltas, cores puras lado a lado que o olho junta, sombras azuis ou violetas em vez de pretas. Monet pinta a mesma catedral, a de Ruão, a várias horas.
+# A cidade nova
+Boulevards, gares, cafés. Ferro e vidro: Palácio de Cristal (1851), Torre Eiffel (1889). Peças feitas em fábrica e montadas no local.
+= A fotografia e a pintura
+1. A máquina regista a aparência melhor do que o pintor.
+2. A pintura fica livre: pode procurar a sensação.
+3. A fotografia ensina a cortar figuras na margem e a fixar um instante. Vê-se em Degas.
+! «Impressionistas» começou por ser troça de um crítico ao quadro Impressão, sol nascente. O grupo aproveitou o nome.
+~ O académico pinta a árvore; Monet pinta a luz que passou por ela.
+
+@c-hc-vang1
+? Um rosto pode ser verde, torto ou ter dois perfis ao mesmo tempo?
+# Três caminhos
+Fauvismo (1905): cor pura, sem respeitar a real. Matisse. Expressionismo: deforma para mostrar angústia. Munch, com O Grito, é precursor; Die Brücke, em Dresden. Cubismo (1907): o objeto é partido em planos e visto de vários lados. Picasso e Braque.
+# Dentro do Cubismo
+Analítico: quase sem cor, muitos planos. Sintético: formas maiores, cor, colagens de papel e jornal.
+= As Meninas de Avinhão (Picasso, 1907)
+1. Cinco mulheres, corpos em ângulos.
+2. Rostos inspirados em esculturas ibéricas e máscaras africanas.
+3. A figura sentada vê-se de costas e de frente.
+4. Acaba com a perspetiva única do Renascimento.
+! Fauvismo e Expressionismo usam cor forte. No primeiro, há alegria decorativa; no segundo, tensão.
+~ Fauvismo grita com a cor; Expressionismo, com a forma; Cubismo desmonta o relógio.
+
+@c-hc-vang2
+? Um urinol, uma tela com linhas e um relógio mole: que têm em comum?
+# Quatro movimentos
+Futurismo: velocidade, máquina, guerra como «limpeza». Em Portugal, Amadeo e Almada aproximam-se da vanguarda. Abstração: Kandinsky (cor como música), Mondrian (linhas e primárias). Dadaísmo (Zurique, 1916): contra a razão que levou à guerra; acaso, provocação, ready-made. Surrealismo (1924): sonho e inconsciente, com influência de Freud.
+= A Fonte, de Duchamp (1917)
+1. Um urinol de fábrica, assinado «R. Mutt».
+2. Não o fez: escolheu-o e mudou-lhe o contexto.
+3. Pergunta: arte é habilidade ou ideia? Quem decide?
+4. Abre caminho à arte conceptual.
+! Dadaísmo destrói sentidos; Surrealismo procura um sentido escondido. Dalí pinta com técnica muito clássica coisas impossíveis.
+~ Futurismo acelera, Abstração esvazia, Dada ri-se, Surrealismo sonha.
+
+@c-hc-pop
+? Uma lata de sopa merece estar num museu?
+# Expressionismo Abstrato
+Depois de 1945, Nova Iorque substitui Paris como centro. Pollock anda à volta da tela no chão e salpica (dripping): o quadro é o rasto do gesto. Rothko faz campos de cor.
+# Pop Art
+Começa em Inglaterra (Hamilton) e cresce nos Estados Unidos. Warhol repete latas e Marilyn em serigrafia; Lichtenstein aumenta vinhetas de banda desenhada, com os pontos da impressão.
+= Comparar Pollock e Warhol
+1. Gesto único / imagem repetida.
+2. Mão do artista / processo mecânico.
+3. Interior, emoção / consumo, celebridade.
+4. A segunda responde à primeira.
+! A Pop Art é admiração ou crítica do consumo? As duas leituras são possíveis: diz qual defendes e porquê.
+~ Pollock assina com o corpo; Warhol, com o carimbo.
+
+@c-hc-contemp
+? Se a obra desaparece no fim, o que fica?
+# Formas novas
+Conceptual: conta a ideia (Kosuth, Uma e Três Cadeiras). Performance: o corpo e a ação (Marina Abramović). Instalação: um espaço que se atravessa. Land art: intervir na paisagem (Smithson, Spiral Jetty). Vídeo e arte digital: a obra reage a quem a vê.
+# Em Portugal
+Paula Rego conta histórias inquietantes com figuras fortes. Helena Almeida usa o próprio corpo e a fotografia. Siza Vieira (Pritzker 1992) e Souto de Moura (2011) na arquitetura.
+= Cultura do espaço virtual
+1. O ecrã é lugar de criação, exposição e encontro.
+2. O público participa: carrega, altera, partilha.
+3. A cópia é igual ao original: muda a ideia de obra única.
+4. Perguntas novas: quem é o autor? O que se conserva?
+! «Eu também fazia isto» não é análise. Pergunta que ideia, porquê assim e porquê naquele momento.
+~ Antes ias ver a obra; agora, às vezes, a obra só existe quando entras.

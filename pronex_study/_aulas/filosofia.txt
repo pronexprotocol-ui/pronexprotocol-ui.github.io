@@ -1,0 +1,1007 @@
+@c-fil-questoes
+? «Quantas pessoas mentem por dia?» e «mentir é sempre errado?» são perguntas do mesmo tipo?
+# Três testes para reconhecer uma questão filosófica
+Não se resolve com observação ou experiências: medir quantos mentem não diz se mentir é errado. Não se resolve com cálculo. É fundamental: pergunta por ideias que usamos em muitas outras perguntas, como o que é justo, verdadeiro ou livre.
+Uma questão empírica, pelo contrário, responde-se recolhendo dados.
+# Desacordo não é «vale tudo»
+Os filósofos discordam, mas isso não torna todas as respostas iguais. Umas têm melhores argumentos, evitam contradições e resistem a objeções. Também há desacordo em ciência e não concluímos que não existe verdade.
+= Empírica ou filosófica?
+1. «A pena de morte reduz o crime?»: empírica, responde-se com dados.
+2. «A pena de morte é justa?»: filosófica, é normativa.
+3. Os dados da primeira podem servir de premissa na segunda, mas não a resolvem.
+! Dizer que a filosofia é uma atividade conceptual não quer dizer que ignora os factos. Quer dizer que o trabalho principal é clarificar conceitos e avaliar argumentos.
+~ A ciência diz como é o mundo. A filosofia pergunta o que queremos dizer e se temos boas razões para o dizer.
+
+@c-fil-problema-tese
+? Quando discordas de alguém, atacas a conclusão ou as razões?
+# Cinco palavras, cinco funções
+Problema: a pergunta em aberto. Tese: a resposta que se defende. Argumento: as razões. Objeção: uma razão contra a tese ou contra um passo do argumento. Contra-argumento: um argumento completo a favor de uma tese contrária.
+Mostrar a pertinência é explicar porque a resposta importa: que decisões ou crenças dependem dela.
+= O voto deve ser obrigatório?
+1. Tese da Ana: sim.
+2. Argumento: aumenta a participação e torna o resultado mais representativo.
+3. Objeção: mais votos não quer dizer votos mais refletidos. Ataca uma premissa.
+4. Contra-argumento: votar é um direito; um direito inclui poder não o exercer; logo, não deve ser obrigatório. Defende a tese contrária.
+! Um tema não é um problema. «A liberdade» é um tema; «somos livres se tudo tem uma causa?» é um problema.
+~ A objeção faz um buraco na parede do outro; o contra-argumento constrói uma casa ao lado.
+
+@c-fil-definicoes
+? «Uma ave é um animal que voa.» O que falha nesta definição?
+# Necessária e suficiente
+Se é preciso ter A para ter B, A é necessária. Se A basta para ter B, A é suficiente. Ter quatro lados é necessário para ser quadrado, mas não suficiente: um trapézio também tem.
+# Como se testa uma definição
+Procuram-se contraexemplos. Se a definição deixa entrar o que não devia, é demasiado ampla. Se deixa de fora o que devia entrar, é demasiado estreita. «Animal que voa» falha das duas maneiras: inclui morcegos e exclui pinguins.
+= O dilema de Eutífron
+1. Definição: o bem é aquilo que Deus aprova.
+2. Pergunta: é bom porque Deus aprova, ou Deus aprova porque é bom?
+3. No primeiro caso, se Deus aprovasse a crueldade, ela seria boa: o bem é arbitrário.
+4. No segundo, o bem não depende da aprovação de Deus: a definição não explica o que é o bem.
+! «Só passa quem estuda» diz que estudar é necessário, não que basta.
+~ Necessário é o bilhete para entrar; suficiente é o que garante o lugar.
+
+@c-fil-argumento
+? «A rua está molhada porque choveu» é um argumento?
+# Argumentar e explicar
+Num argumento, as premissas servem para nos convencer de uma conclusão que está em dúvida. Numa explicação, o facto já é aceite e diz-se a sua causa. Que a rua está molhada vê-se: a frase explica.
+Perguntas, ordens e exclamações não exprimem proposições, porque não são verdadeiras nem falsas.
+= Pôr em forma canónica
+1. Texto: «A Joana é portuguesa, porque nasceu no Porto.»
+2. Conclusão: a Joana é portuguesa.
+3. Premissa explícita: a Joana nasceu no Porto.
+4. Premissa implícita: quem nasce no Porto é português (discutível, e só se vê depois de escrita).
+5. Resultado: (1) A Joana nasceu no Porto. (2) Quem nasce no Porto é português. (3) Logo, a Joana é portuguesa.
+! Caridade não é concordar. É reconstruir o argumento do outro na sua versão mais forte antes de o criticar.
+~ A forma canónica é o raio X do argumento: mostra os ossos que o texto escondia.
+
+@c-fil-validade
+? Pode um argumento com premissas falsas ser válido?
+# Forma e conteúdo
+A validade diz só isto: se as premissas fossem verdadeiras, a conclusão teria de o ser. «Todos os peixes voam; a sardinha é peixe; logo, a sardinha voa» é válido, apesar da premissa falsa. Para ser sólido, tem de ser válido e ter todas as premissas verdadeiras.
+Consequência útil: se um argumento é válido e a conclusão é falsa, pelo menos uma premissa é falsa.
+= Provar a invalidade por contraexemplo
+1. Argumento: «Alguns alunos são músicos; alguns músicos são ricos; logo, alguns alunos são ricos.»
+2. Forma: alguns A são B; alguns B são C; logo, alguns A são C.
+3. Mesma forma, outro conteúdo: «alguns mamíferos são animais domésticos; alguns animais domésticos são aves; logo, alguns mamíferos são aves».
+4. Premissas verdadeiras e conclusão falsa: a forma é inválida.
+! «Verdadeiro» diz-se de proposições; «válido», de argumentos. Não há argumentos verdadeiros nem meio válidos.
+~ Validade é a canalização sem fugas; solidez é a canalização sem fugas e com água limpa.
+
+@c-fil-cogencia
+? Se um argumento é válido e tudo o que diz é verdade, pode mesmo assim não convencer ninguém?
+# O que a cogência acrescenta
+Um argumento cogente dá razões a quem ainda duvida. Para isso, as premissas têm de ser mais aceitáveis do que a conclusão. «Deus existe; logo, Deus existe» é válido e, se Deus existir, é sólido. Mas quem duvida da conclusão duvida da premissa.
+= Detetar uma petição de princípio
+1. «A Bíblia diz a verdade, porque é a palavra de Deus.»
+2. «E é a palavra de Deus, porque a Bíblia o diz.»
+3. A segunda premissa já supõe que a Bíblia diz a verdade.
+4. Anda em círculo: não dá nenhuma razão independente.
+! A petição de princípio não é um erro de lógica. É um erro de persuasão racional.
+~ É como pedir a alguém que prove que não está a mentir e ele responder: «confia em mim».
+
+@c-fil-indutivos
+? Quantos corvos pretos são precisos para saber que todos são pretos?
+# Força em vez de validade
+As premissas tornam a conclusão provável, não certa. Por isso a força tem graus e muda com nova informação: um corvo branco não torna o argumento «inválido», mostra que a conclusão era falsa.
+# Avaliar uma generalização e uma analogia
+Generalização: a amostra é grande? É representativa? Há contraexemplos? Analogia: as semelhanças são relevantes para a conclusão? Há diferenças importantes?
+= Um inquérito mal feito
+1. Pergunta-se sobre hábitos de leitura à saída de uma biblioteca.
+2. Conclui-se que 90% dos portugueses leem todas as semanas.
+3. A amostra pode ser grande, mas não é representativa: só apanha quem vai à biblioteca.
+4. O argumento é fraco.
+! Forma da analogia: A e B são parecidos em X e Y; A tem Z; logo, provavelmente B tem Z. O número de semelhanças vale menos do que serem relevantes.
+~ Dedução é cadeado: abre ou não abre. Indução é aposta: melhor ou pior.
+
+@c-fil-falacias
+? Porque é que tantos maus argumentos parecem bons?
+# As mais pedidas
+Falso dilema: apresentam-se só duas opções quando há mais. Espantalho: deforma-se a tese do outro para a atacar melhor. Ad hominem: ataca-se a pessoa em vez da razão. Apelo ilegítimo à autoridade: quem é citado não é especialista ou tem interesse. Falsa causa: toma-se uma coincidência ou uma sequência por causa. Derrapagem: um passo leva a um desastre sem se justificar cada elo.
+= Dar o nome certo
+1. «Ou proibimos as redes aos menores, ou aceitamos que fiquem viciados»: falso dilema.
+2. «Os utilitaristas acham que tudo é permitido desde que dê prazer»: espantalho.
+3. «Afogamentos e gelados sobem juntos; os gelados afogam»: falsa causa.
+! Pôr em causa a credibilidade de uma testemunha não é ad hominem: ali, a confiança na pessoa é relevante para o que se quer saber.
+~ Uma falácia é um truque de magia: o segredo está para onde nos fazem olhar.
+
+@c-fil-quadrado
+? «Alguns passaram» quer dizer que outros chumbaram?
+# As quatro formas
+A: Todo o S é P. E: Nenhum S é P. I: Algum S é P. O: Algum S não é P. «Nem todas as leis são justas» é O: algumas leis não são justas. «Só os sócios podem votar» traduz-se por «Todos os que podem votar são sócios».
+# As relações
+Contraditórias (A–O, E–I): valores sempre opostos. Contrárias (A–E): podem ser ambas falsas, nunca ambas verdadeiras. Subcontrárias (I–O): podem ser ambas verdadeiras, nunca ambas falsas. Subalternas (A para I, E para O): se a universal é verdadeira, a particular também.
+= Se «Algum S é P» é falsa
+1. A contraditória, «Nenhum S é P» (E), é verdadeira.
+2. De E segue-se O, «Algum S não é P»: verdadeira.
+3. A, «Todo o S é P», é falsa, porque é contrária de uma verdadeira.
+! O quadrado supõe que existe pelo menos um S (pressuposto existencial). Sem S, «todos os S são P» e «nenhum S é P» deixariam de se comportar assim.
+~ Em lógica, «algum» é «pelo menos um, talvez todos».
+
+@c-fil-contraditoria
+? Qual é o contrário exato de «todos os políticos mentem»?
+# Negar sem exagerar
+A negação de «todos» não é «nenhum»; é «pelo menos um não». A negação de «nenhum» não é «todos»; é «pelo menos um». Negam-se A com O e E com I.
+= Refutar uma tese universal
+1. Tese: todos os juízos morais são subjetivos.
+2. Negação: algum juízo moral não é subjetivo.
+3. Basta mostrar um caso para a tese cair.
+4. Não é preciso provar que nenhum o é: isso seria muito mais do que o necessário.
+! Quem discorda de «todos os juízos morais são subjetivos» não tem de aceitar que nenhum é. Trocar a contrária pela contraditória é o erro mais comum.
+~ Para derrubar «nunca falho», chega uma falha.
+
+@c-fil-conectivas
+? «Se passares, dou-te um presente.» Quando é que posso dizer que me mentiste?
+# As conectivas
+¬P: não P. P ∧ Q: só é verdadeira com as duas verdadeiras. P ∨ Q: só é falsa com as duas falsas. P → Q: só é falsa com P verdadeira e Q falsa. P ↔ Q: verdadeira quando têm o mesmo valor.
+A conectiva principal é a última a calcular: em ¬(P ∧ Q) é a negação; em ¬P ∧ Q é a conjunção.
+# Classificar fórmulas
+Tautologia: verdadeira em todas as linhas. Contradição: falsa em todas. Contingência: umas verdadeiras e outras falsas.
+= Testar «P ∨ Q, P; logo, ¬Q»
+1. Faz-se a tabela com as quatro linhas de P e Q.
+2. Linha P verdadeira, Q verdadeira: P ∨ Q é verdadeira e P também.
+3. Nessa linha, ¬Q é falsa.
+4. Premissas verdadeiras e conclusão falsa: inválido. A disjunção inclui o caso de ambas.
+! Só faltaste à promessa se passei (P) e não houve presente (não Q). Se não passei, a promessa não foi quebrada.
+~ O inspetor de circunstâncias procura um único culpado: uma linha com premissas verdadeiras e conclusão falsa.
+
+@c-fil-formalizar
+? «Passo só se estudar» e «se estudar, passo» dizem o mesmo?
+# Tradutor rápido
+«Se P, Q»: P → Q. «P só se Q»: P → Q. «P se Q»: Q → P. «Q, a menos que P»: ¬P → Q. «P se e só se Q»: P ↔ Q. «Nem P nem Q»: ¬P ∧ ¬Q.
+# Negar bem
+¬(P → Q) é P ∧ ¬Q. ¬(P ∧ Q) é ¬P ∨ ¬Q. ¬(P ∨ Q) é ¬P ∧ ¬Q. As duas últimas são as leis de De Morgan: a negação entra e troca o «e» com o «ou».
+= Formalizar e negar
+1. Dicionário: P = a ação é feita por dever; Q = tem valor moral.
+2. «Se é feita por dever, tem valor moral»: P → Q.
+3. Negação: é feita por dever e não tem valor moral: P ∧ ¬Q.
+! A negação de um «se… então» não é outro «se… então». É afirmar que aconteceu o antecedente e falhou o consequente.
+~ «Só se» aponta para o que é preciso; «se» aponta para o que basta.
+
+@c-fil-inferencias
+? A estrada está molhada. Choveu de certeza?
+# Formas válidas
+Modus ponens: se P, Q; P; logo, Q. Modus tollens: se P, Q; não Q; logo, não P. Silogismo hipotético: se P, Q; se Q, R; logo, se P, R. Silogismo disjuntivo: P ou Q; não P; logo, Q.
+# Falácias formais
+Afirmação do consequente: se P, Q; Q; logo, P. Negação do antecedente: se P, Q; não P; logo, não Q. As duas esquecem que Q pode ter outra causa.
+= Molhada pela chuva?
+1. Se chover, a estrada fica molhada.
+2. A estrada está molhada.
+3. «Logo, choveu»: afirmação do consequente, inválido.
+4. Pode ter sido um carro de rega.
+! De «vem da razão ou dos sentidos» e «vem da razão» não se segue «não vem dos sentidos». A disjunção só exclui quando se nega uma das partes.
+~ Tollens recusa a consequência e deita abaixo a causa. É a ferramenta de quem refuta.
+
+@c-fil-la-problema
+? Se o teu cérebro obedece às leis da física, foste tu que escolheste ler isto?
+# Limpar os conceitos
+Determinismo: dado o passado e as leis da natureza, só há um futuro possível. Fatalismo: o resultado acontece faças o que fizeres. Não é o mesmo: para o determinista, o que fazes conta, porque é parte da cadeia de causas. Previsibilidade também é outra coisa: um acontecimento pode ser determinado sem ninguém o conseguir prever.
+O contrário do determinismo é o indeterminismo (há acontecimentos sem causa suficiente), e não a liberdade.
+= Porque importa
+1. Se não temos controlo, castigar é justo?
+2. Faz sentido sentir culpa ou orgulho?
+3. Dessa resposta dependem os tribunais, a educação e as relações.
+! O problema não é «posso fazer o que quero?». É «podia ter querido ou feito de outro modo?».
+~ O fatalista não foge do comboio porque «está escrito». O determinista foge, e diz que essa fuga também tinha causas.
+
+@c-fil-la-posicoes
+? Três frases parecem todas verdadeiras, mas não podem ser as três. Qual largas?
+# A tríade inconsistente
+(1) O determinismo é verdadeiro. (2) Temos livre-arbítrio. (3) Se o determinismo é verdadeiro, não temos livre-arbítrio. Só duas podem ser aceites ao mesmo tempo. Cada posição rejeita uma.
+= Quem rejeita o quê
+1. Determinismo radical: rejeita (2). Tudo está determinado, logo não somos livres.
+2. Libertismo: rejeita (1). Somos livres, logo há escolhas não determinadas pelo passado.
+3. Determinismo moderado: rejeita (3). As duas coisas são compatíveis.
+4. Para o moderado, é livre quem age segundo os seus desejos, sem coação: quem dá a carteira porque quer é livre; quem a dá com uma arma apontada, não.
+! Radical e moderado concordam que há determinismo. A diferença é se isso exclui a liberdade.
+~ Para o moderado, «livre» opõe-se a «obrigado», não a «causado».
+
+@c-fil-la-objecoes
+? Uma escolha sem causa é uma escolha livre ou um acaso?
+# Contra cada posição
+Determinismo radical: se ninguém podia agir de outro modo, desaparecem o mérito, a culpa e o arrependimento, em que não conseguimos deixar de acreditar.
+Libertismo, objeção da sorte: se, com o mesmo passado e as mesmas razões, eu podia ter feito uma coisa ou outra, o que decide? Se nada decide, parece sorte, e a sorte não é controlo.
+Determinismo moderado: argumento da consequência (os nossos atos são consequência de um passado e de leis que não dependem de nós) e casos de manipulação.
+= O caso da manipulação
+1. Alguém instala na Rita, sem ela saber, o desejo de roubar.
+2. A Rita rouba porque quer, sem coação.
+3. Para o moderado, seria livre. Mas parece-nos que não é.
+4. Que diferença há entre ser programado por alguém e pelo passado?
+! Reid responde à objeção da sorte dizendo que a causa é o próprio agente, e não um acontecimento anterior. A objeção volta: como é que o agente causa?
+~ Determinado, não podia ser outro; por acaso, não fui eu. O desafio é encontrar o meio.
+
+@c-fil-facto-valor
+? De «os animais sofrem» segue-se «não os devemos comer»?
+# Descrever e avaliar
+Juízo de facto: pode ser verdadeiro ou falso conforme o mundo («a pena de morte existe em 50 países»). Juízo de valor: aprecia («é injusta»). Os morais são uma parte dos de valor; «este quadro é belo» é de valor, mas estético.
+# A lei de Hume
+De premissas que só dizem o que é não se pode deduzir o que deve ser. Falta sempre uma premissa de valor.
+= Completar o argumento
+1. Os animais sofrem.
+2. Premissa em falta: é errado causar sofrimento sem necessidade.
+3. Comê-los causa sofrimento sem necessidade.
+4. Logo, é errado comê-los. Agora é válido, e sabemos o que discutir.
+! O problema da natureza dos juízos morais não é que ações são corretas. É se há juízos morais verdadeiros e, havendo, o que os torna verdadeiros.
+~ Dos ingredientes não sai o «deves comer». Alguém tem de pôr na mesa o que acha bom.
+
+@c-fil-subj-rel
+? Se cada cultura tem a sua moral, a escravatura foi correta onde era aceite?
+# Subjetivismo e emotivismo
+Subjetivismo: «a tourada é errada» descreve o que sinto; basta ser sincero para a frase ser verdadeira. Então nunca me engano e, quando dois discordam, não se contradizem: são consequências difíceis de aceitar. Emotivismo (Ayer): a frase nem descreve, exprime um sentimento, como um «buu!»; não é verdadeira nem falsa.
+# Relativismo
+Correto é o que o código da sociedade aprova. O argumento da diversidade: há códigos diferentes, logo não há verdade moral objetiva. Mas da existência de opiniões diferentes não se segue que nenhuma seja falsa.
+= Objeções ao relativismo
+1. Reformadores: quem combateu a escravatura estaria errado, por ir contra o código.
+2. Progresso: não se poderia dizer que uma sociedade melhorou.
+3. Tolerância: «devemos respeitar todas as culturas» é apresentado como dever para todos. Contradiz o relativismo.
+! Hume diz que, por mais que se examine um assassínio, não se encontra o vício nos factos; encontra-se no sentimento de quem julga.
+~ Subjetivismo: moral de cada um. Relativismo: moral de cada grupo.
+
+@c-fil-objetivismo
+? Dizer que torturar por diversão é errado é só uma opinião?
+# O que o objetivismo diz e não diz
+Diz que há juízos morais verdadeiros independentemente do que alguém pense. Não diz que sabemos sempre quais são (não é dogmatismo), nem que as regras não têm exceções (não é absolutismo).
+# Argumentos a favor
+Discutimos moral dando razões, como quem procura acertar. Faz sentido falar de progresso e de erro moral. Há juízos em que quase ninguém duvida.
+= As objeções de Mackie
+1. Relatividade: o desacordo moral explica-se melhor por diferentes modos de vida do que por perceção de factos.
+2. Estranheza: factos morais seriam diferentes de tudo o que há no mundo, porque obrigariam por si, e não sabemos como os conheceríamos.
+3. Resposta: os números também são estranhos e não os recusamos; e pode haver razões objetivas sem haver «coisas» morais.
+! «Mentir é objetivamente errado» é compatível com «às vezes mentir é o mal menor».
+~ O objetivista acha que em moral se pode errar, como numa conta, mesmo quando a conta é difícil.
+
+@c-fil-kant-dever
+? O comerciante que não engana porque quer manter clientes fez algo de bom?
+# Porque só a boa vontade é boa sem restrição
+A inteligência, a coragem e a felicidade podem servir para o mal: um ladrão corajoso é pior. A boa vontade é boa pelo querer, mesmo que as circunstâncias a impeçam de conseguir o que queria.
+# Três tipos de ação
+Contra o dever. Conforme ao dever, mas por interesse ou inclinação. Por dever, por respeito à lei moral. Só a última tem valor moral.
+= Três vendedores que não enganam
+1. O primeiro não engana porque perderia clientes: conforme ao dever, por interesse.
+2. O segundo gosta muito das pessoas: conforme ao dever, por inclinação.
+3. O terceiro poderia enganar sem ser descoberto e não o faz porque é errado: por dever.
+! Kant não diz que as consequências não interessam a ninguém. Diz que não são elas que dão valor moral à ação. A objeção: parece estranho que salvar vidas não conte.
+~ Kant não pergunta «o que fizeste?». Pergunta «porquê?».
+
+@c-fil-kant-ic
+? E se toda a gente fizesse como tu?
+# Dois imperativos
+Hipotético: «se queres X, faz Y»; só obriga quem quer X. Categórico: «faz Y»; obriga sempre.
+# A fórmula da humanidade
+Usamos os outros como meios todos os dias, como ao motorista do autocarro. O que é proibido é tratá-los simplesmente como meios, de um modo a que não podem consentir.
+= A promessa falsa
+1. Máxima: quando precisar de dinheiro, peço emprestado e prometo pagar, sabendo que não pago.
+2. Universalizo: todos o fazem.
+3. Ninguém acreditaria em promessas; a própria promessa deixaria de existir.
+4. A máxima destrói-se a si mesma: não pode ser lei universal. É proibida.
+! Não é a regra de ouro («não faças aos outros…»). Essa depende do que me agrada; o imperativo categórico, do que se pode querer para todos. A máxima de nunca ajudar não se contradiz, mas não a posso querer, porque posso vir a precisar de ajuda.
+~ Objeção do assassino à porta: se pergunta onde está o teu amigo, Kant parece obrigar-te a não mentir. Muitos veem aqui uma falha da teoria.
+
+@c-fil-mill-utilidade
+? A ação certa é a que te faz feliz a ti?
+# As teses do princípio
+Consequencialismo: conta o resultado. Hedonismo: o resultado que conta é a felicidade, prazer e ausência de dor. Imparcialidade: a felicidade de cada um pesa o mesmo, a minha incluída. Soma: interessa o total de todos os afetados.
+# Motivo e ação
+O motivo diz-nos se a pessoa é boa; não diz se a ação foi correta. Quem salva alguém do afogamento faz o que é correto, quer o faça por dever, quer pela recompensa.
+= Usar o princípio
+1. Opções: ficar em casa a jogar ou ajudar um colega que vai a exame.
+2. Afetados: eu, ele, a turma.
+3. Efeitos: perco uma tarde de lazer; ele ganha um ano.
+4. A segunda opção produz mais felicidade no total.
+! Imparcial não quer dizer altruísta sem limites: a tua felicidade também conta, tanto como a de qualquer outro.
+~ Mill é um juiz com uma balança em que todos pesam o mesmo.
+
+@c-fil-mill-prazeres
+? É melhor ser um porco satisfeito ou uma pessoa insatisfeita?
+# Qualidade, não só quantidade
+Bentham media os prazeres pela intensidade e duração. Mill acrescenta a qualidade: ler, pensar e criar vale mais do que comer, mesmo que dê menos conforto. Assim responde a quem dizia que o hedonismo é uma filosofia de porcos: a acusação supõe que os humanos só têm prazeres de porco.
+= Quem decide?
+1. Chamam-se juízes que conhecem bem os dois prazeres.
+2. Pergunta-se qual preferem, mesmo custando mais insatisfação.
+3. O que preferem é superior em qualidade.
+4. O tolo discorda, mas só conhece um dos lados.
+! Se alguém culto escolhe o sofá, Mill responde que é fraqueza ou perda da capacidade, não prova contra a teoria. É aqui que muitos objetam.
+~ Quem só provou um prato não pode dizer qual é o melhor da ementa.
+
+@c-fil-mill-objecoes
+? Um cirurgião pode matar uma pessoa saudável para salvar cinco?
+# Regras como atalhos
+Para Mill, «não mentir» e «não roubar» são princípios secundários: resumem séculos de experiência sobre o que traz felicidade. Seguem-se quase sempre, mas cedem quando entram em conflito e o princípio da utilidade decide.
+# A «prova»
+A única prova de que algo é visível é que as pessoas o veem; a de que algo é desejável é que o desejam. Desejam a felicidade, logo é desejável. Objeção: «desejável» quer dizer digno de ser desejado, não apenas que se deseja.
+= O caso do cirurgião
+1. Cinco doentes precisam de órgãos; chega um visitante saudável.
+2. Matá-lo salvaria cinco: mais felicidade no total.
+3. Mas parece claramente errado: viola um direito.
+4. Resposta de Mill: a longo prazo, uma sociedade onde isso se fizesse viveria com medo.
+! Comparar: Kant é deontológico (dever, motivo, regras sem exceção); Mill é consequencialista (resultados, regras com exceções).
+~ Kant desenha linhas que não se pisam; Mill faz contas antes de as pisar.
+
+@c-fil-posicao-original
+? Se tivesses de escolher as regras da sociedade sem saber quem vais ser, o que escolhias?
+# Para que serve o véu
+Garante imparcialidade. Quem não sabe se é rico ou pobre, saudável ou doente, não faz leis à sua medida. As partes sabem factos gerais sobre economia e psicologia, e querem o melhor para si.
+# A regra maximin
+Escolhe-se a opção cujo pior resultado é o melhor. É racional quando não se conhecem as probabilidades, há muito a perder e pouco a ganhar em arriscar.
+= Três sociedades (rendimento do pobre, do médio e do rico)
+1. Sociedade A: 2, 20, 90. B: 10, 30, 50. C: 8, 40, 80.
+2. Os piores lugares são 2, 10 e 8.
+3. O maximin escolhe B, apesar de C ter uma média maior.
+4. Razão: podes ser tu a ficar no pior lugar.
+! A posição original não aconteceu nem se propõe que aconteça. É uma experiência de pensamento para testar que princípios são justos.
+~ É como cortar o bolo sem saber que fatia te vai calhar: cortas as fatias com cuidado.
+
+@c-fil-principios-justica
+? Uma sociedade em que alguns ganham muito mais pode ser justa?
+# A ordem conta
+Primeiro vêm as liberdades básicas iguais: não se trocam por dinheiro. Depois, a igualdade equitativa de oportunidades: com os mesmos talentos e esforço, as mesmas hipóteses. Por fim, o princípio da diferença: as desigualdades só são justas se melhorarem a vida dos mais desfavorecidos.
+= Pagar mais aos médicos é justo?
+1. Todos têm as mesmas liberdades? Se não, para-se aqui.
+2. Qualquer um com talento pode chegar a médico, seja qual for a família?
+3. O salário mais alto atrai médicos e melhora a saúde dos mais pobres?
+4. Três vezes sim: para Rawls, a desigualdade é justa.
+! O princípio da diferença não exige salários iguais. E Rawls rejeita o utilitarismo porque aceita sacrificar uns se o total subir, como se a sociedade fosse uma só pessoa.
+~ A pergunta não é «há diferenças?». É «quem está em baixo ganha com elas?».
+
+@c-fil-criticos-rawls
+? Se 10 000 pessoas pagam de livre vontade para ver um jogador, é justo que ele fique rico?
+# Nozick
+O que importa é a história: adquiri de forma justa? Recebi por transferência voluntária? Se houve injustiça, retifica-se. O Estado deve limitar-se a proteger contra a força, o roubo e a fraude. Cobrar impostos para redistribuir é obrigar uns a trabalhar para outros.
+= O argumento de Wilt Chamberlain
+1. Parte-se de uma distribuição que consideres justa.
+2. Muitos dão voluntariamente uma moeda para o ver jogar.
+3. Ele fica muito mais rico: o padrão inicial desfez-se.
+4. Para o manter, seria preciso proibir ou tirar. Logo, a liberdade perturba os padrões.
+# Sandel
+A posição original imagina pessoas sem família, religião ou história. Mas esses laços fazem parte de quem somos, e não os podemos pôr de lado para decidir o que é justo. É uma crítica comunitarista.
+! Nozick critica Rawls em nome da liberdade; Sandel, em nome da comunidade. Não digas que são a mesma crítica.
+~ Nozick olha para o filme; Rawls, para a fotografia final.
+
+@c-fil-ensaio
+? O que distingue um ensaio de uma opinião comprida?
+# A estrutura
+Introdução: problema formulado como pergunta, porque importa e a tese. Desenvolvimento: argumentos, a objeção mais forte e a resposta a ela. Conclusão: o que ficou mostrado, sem ideias novas.
+# Usar fontes e dados
+Uma boa fonte tem autor identificado, é especializada, atual e verificável. Um número só entra se apoiar uma premissa concreta. Copiar passagens do texto do enunciado, sem as trabalhar, não vale pontos.
+= Do tema ao problema
+1. Tema: inteligência artificial.
+2. Problema: é justo que um algoritmo decida quem é contratado?
+3. Tese: não, se a pessoa não puder conhecer e contestar as razões.
+4. Objeção mais forte: os humanos também são injustos. Resposta: mas podem ser interrogados.
+! Escrever bem ajuda, mas não substitui o conteúdo: sem problema, tese e argumento, a comunicação não salva a cotação.
+~ Um ensaio é uma viagem com destino anunciado: o leitor sabe para onde vai e porque deve ir contigo.
+
+@c-fil-animais
+? Porque é errado maltratar um cão: por ele, ou por nós?
+# Quatro respostas
+Kant: por nós; quem é cruel com animais torna-se cruel com pessoas. Singer: por ele; sofre, e o sofrimento conta igual, seja qual for a espécie. Regan: porque é sujeito de uma vida, com desejos, memória e bem-estar próprio, e isso dá-lhe direitos. Contratualistas: só quem pode assumir deveres tem direitos.
+= O argumento de Singer
+1. Interesses iguais devem ser igualmente considerados.
+2. Os animais sencientes têm interesse em não sofrer.
+3. A espécie, tal como a raça, não é razão para dar menos peso ao sofrimento.
+4. Logo, o sofrimento dos animais conta tanto como um sofrimento igual de um humano.
+! Igual consideração não é igual tratamento. Um porco não tem interesse em votar.
+~ Resposta aos contratualistas: um bebé também não reconhece deveres, e não dizemos que não tem direitos.
+
+@c-fil-pobreza
+? Sujavas a roupa para salvar uma criança a afogar-se num lago? E se estivesse a 5000 km?
+# Caridade ou dever
+Se ajudar é só louvável, não falho a nada quando não ajudo. Se é um dever, não ajudar é errado, tal como passar ao lado da criança. O problema é saber de que lado está.
+= O argumento de Singer
+1. O sofrimento e a morte por fome são maus.
+2. Se podemos impedir um mal sem sacrificar nada de importância comparável, devemos fazê-lo.
+3. Podemos impedir parte desse mal doando.
+4. Logo, devemos doar. A distância e o número de pessoas que também podiam ajudar não mudam o dever.
+! Não refutas Singer dizendo «ninguém faz isso». Ele fala do que devemos fazer, não do que fazemos. Objeção mais forte: o princípio exige demais.
+~ A distância muda o que vemos, não o que vale uma vida.
+
+@c-fil-cvj
+? Se acertas à sorte na resposta do teste, sabias?
+# Porque são precisas as três condições
+Crença: não sei algo em que não acredito. Verdade: não se pode saber o que é falso, só julgar que se sabe. Justificação: acertar por palpite não é saber.
+# A priori e a posteriori
+A priori: justifica-se só pelo pensamento (7 + 5 = 12). A posteriori: precisa da experiência («Lisboa fica à beira do Tejo»). Interessa como se justifica, não como se aprendeu: aprendi a somar com os dedos, mas a justificação não depende deles.
+= É conhecimento?
+1. O Rui acredita que chove. Está a chover. Viu pela janela: sabe.
+2. A Ana acredita que vai sair o 7. Sai o 7. Não tinha razões: não sabe.
+3. O João tinha boas razões, mas a proposição era falsa: não sabia, enganou-se.
+! Gettier mostrou casos com as três condições em que, por sorte, não diríamos que há conhecimento. Por isso se discute se bastam.
+~ Saber é acertar com razão.
+
+@c-fil-cetico
+? Porquê? E porquê isso? E porquê isso?
+# A regressão e as três saídas
+Cada razão precisa de outra. Ou a cadeia não tem fim, ou volta ao princípio (círculo), ou para em algo sem razão. O cético conclui que nenhuma das três justifica.
+Fundacionalismo: a cadeia para, e bem, em crenças básicas que se justificam a si mesmas. Coerentismo: as crenças apoiam-se umas nas outras, como uma rede. Infinitismo: aceita que não tenha fim.
+= O argumento do cético
+1. Se temos conhecimento, as nossas crenças estão justificadas.
+2. As nossas crenças não estão justificadas (regressão).
+3. Logo, não temos conhecimento. É um modus tollens: válido.
+4. Só se pode responder atacando as premissas.
+! O cético não diz que as crenças são falsas. Diz que não sabemos. E, se disser «sei que nada sei», contradiz-se: é a objeção da autorrefutação.
+~ Exigência excessiva: talvez saber não exija eliminar toda a dúvida imaginável, só as razoáveis.
+
+@c-fil-pirronismo
+? E se a paz viesse de deixar de ter a certeza?
+# O caminho do pirrónico
+Perante argumentos com a mesma força de ambos os lados, suspende o juízo (epoché). Inesperadamente, ganha tranquilidade (ataraxia), porque deixa de sofrer por ter de decidir o que as coisas são. No dia a dia segue as aparências, os costumes e as necessidades: come porque tem fome, sem afirmar nada sobre a natureza da comida.
+= Escapar à autorrefutação
+1. Objeção: quem diz «não sabemos nada» afirma saber isso.
+2. O pirrónico responde que não o afirma como tese.
+3. Relata só como lhe parece agora, e continua a procurar.
+4. A objeção atinge quem afirma, não quem suspende.
+! Suspender o juízo não é negar. «Não sei se há» é diferente de «não há».
+~ É como quem pára de discutir quem tem razão e, sem dar por isso, dorme melhor.
+
+@c-fil-duvida
+? Tens a certeza de que não estás a sonhar agora?
+# As quatro características
+Metódica: é um meio para encontrar algo seguro, não um fim. Universal: aplica-se aos fundamentos de todas as crenças. Hiperbólica: trata como falso o que for minimamente duvidoso. Provisória: acaba quando se encontra uma certeza.
+= Três ondas de dúvida
+1. Os sentidos já me enganaram: não confio neles por completo.
+2. Sonho: se não distingo com certeza o sonho da vigília, posso estar a sonhar. Fica em pé que 2 + 3 = 5, mesmo a dormir.
+3. Génio maligno: um ser poderoso podia enganar-me até nas contas. É só possível, mas chega para duvidar.
+! Descartes não acredita no génio maligno nem é cético. Usa a dúvida para a vencer.
+~ É esvaziar o cesto das maçãs para tirar as podres e só voltar a pôr as boas.
+
+@c-fil-cogito
+? Que frase não consegues duvidar sem a confirmar?
+# O cogito resiste
+Mesmo que o génio me engane, para ser enganado tenho de existir. Não é a conclusão de um silogismo («tudo o que pensa existe; penso; logo…»), porque isso exigiria uma premissa geral ainda duvidosa. Vê-se de uma vez, por intuição.
+# De mim a Deus
+Do cogito tira a regra: é verdadeiro o que concebo clara e distintamente. Argumento da marca: tenho a ideia de um ser perfeito; a causa de uma ideia tem de ter pelo menos tanta realidade quanto o que ela representa; eu, imperfeito, não a posso ter causado; logo, Deus existe. Sendo perfeito, não engana, e garante o que é claro e distinto.
+= A ordem das razões
+1. Dúvida.
+2. Cogito.
+3. Clareza e distinção.
+4. Deus existe e não engana.
+5. Conhecimento do mundo.
+! Círculo cartesiano: usa ideias claras para provar Deus e Deus para garantir as ideias claras. Descartes responde que a garantia só é precisa para o que recordamos, não para o que vemos claramente agora.
+~ O cogito é a rocha no fundo do poço: é ali que ele assenta o primeiro pé.
+
+@c-fil-impressoes
+? Consegues imaginar uma cor que nunca viste?
+# Impressões e ideias
+Diferem na força e na vivacidade: sentir a queimadura é uma impressão; recordá-la é uma ideia. As ideias simples copiam impressões simples; as complexas combinam-nas: «montanha de ouro» junta duas que conhecemos.
+# Duas provas do princípio da cópia
+Ao decompor qualquer ideia complexa, chegamos a cópias de impressões. E quem é cego de nascença não tem ideia das cores.
+= Testar uma ideia suspeita: «conexão necessária»
+1. De que impressão vem?
+2. Vejo uma bola bater noutra e a segunda mexer-se. Não vejo a «força» que obriga.
+3. Depois de muitas repetições, sinto que espero o segundo acontecimento.
+4. A ideia vem dessa expectativa da mente, não das coisas.
+! O tom de azul em falta é uma exceção que o próprio Hume admite: talvez consigamos imaginar o tom entre dois vizinhos sem o ter visto. Não abandona por isso o princípio.
+~ A mente é uma cozinha: inventa pratos, mas só com ingredientes que entraram pela porta dos sentidos.
+
+@c-fil-forquilha
+? «O sol não nasce amanhã» é absurdo ou só improvável?
+# O teste do contrário
+Nega a proposição. Se a negação é contraditória, é uma relação de ideias («o triângulo tem três lados»): conhece-se a priori e é certa. Se a negação se concebe sem contradição, é uma questão de facto («o pão alimenta»): só a experiência a confirma.
+= Classificar
+1. «Um solteiro não é casado»: a negação contradiz-se. Relação de ideias.
+2. «A água ferve a 100 °C ao nível do mar»: posso conceber que não. Questão de facto.
+3. «O sol nascerá amanhã»: posso conceber que não. Questão de facto, por mais certos que estejamos.
+! Uma questão de facto pode ser verdadeira e muito segura. Não é menos verdade; é outro tipo de conhecimento.
+~ Relações de ideias são regras do jogo; questões de facto são o que acontece no campo.
+
+@c-fil-inducao-hume
+? Porque tens tanta certeza de que o chão vai continuar a segurar-te?
+# Da repetição à crença
+Só por pensar não descobrimos o efeito de uma coisa nova: Adão não saberia que a água afoga. Aprendemos por conjunção constante: B segue-se sempre a A. Hume não nega que haja causas; nega que tenhamos uma razão para passar do que observámos para o que ainda não vimos.
+= O problema da indução
+1. Todas as inferências sobre o futuro supõem que a natureza é uniforme.
+2. Isso demonstra-se a priori? Não: conceber que muda não é contraditório.
+3. Justifica-se pela experiência? «Até agora foi uniforme, logo será»: já usa o que quer provar.
+4. Logo, não temos justificação racional. É o hábito que nos faz esperar.
+! Explicar porque acreditamos (hábito) não é justificar que temos razão. Hume faz a primeira coisa e nega a segunda.
+~ A galinha espera o milho todas as manhãs, até à véspera do Natal.
+
+@c-fil-descartes-hume
+? Os dois procuram um chão firme. Porque escavam em sítios tão diferentes?
+# Lado a lado
+Origem das ideias: Descartes admite inatas, como a de Deus; Hume diz que todas vêm de impressões. Fundamento: razão e cogito; experiência. Deus: marca do criador em nós; para Hume, uma ideia que fazemos aumentando sem limite a bondade e a sabedoria que conhecemos em nós. Mundo exterior: garantido por Deus; para Hume, crença natural sem prova.
+= Resposta ao cético
+1. Descartes vence-o: encontra uma certeza e reconstrói tudo.
+2. Hume não o vence por razões; a natureza obriga-nos a acreditar.
+3. Fica com um ceticismo mitigado: prudência e só investigar o que a experiência alcança.
+! Ambos são fundacionalistas. A diferença está em qual é o fundamento, não em haver ou não um.
+~ Descartes constrói de cima para baixo, a partir da razão. Hume, de baixo para cima, a partir dos sentidos.
+
+@c-fil-demarcacao
+? A astrologia fala de planetas e faz contas. Porque não é ciência?
+# Três categorias
+Ciência. Não ciência: matemática, filosofia, arte, que não dizem ser ciência empírica e não perdem valor por isso. Pseudociência: apresenta-se como ciência sem aceitar as suas exigências.
+Interessa saber distinguir porque daí dependem tratamentos, dinheiro público e o que se ensina nas escolas.
+= Três sinais de pseudociência
+1. As afirmações são tão vagas que nada as pode desmentir.
+2. Os falhanços são sempre desculpados.
+3. Ignora-se a crítica de outros especialistas.
+4. O flogisto, a antiga explicação da combustão, foi testado e abandonado: é ciência errada, não pseudociência.
+! Estar errado não é ser pseudocientífico. Boa parte da ciência do passado estava errada, e foi a ciência que o descobriu.
+~ A ciência põe a cabeça no cepo; a pseudociência nunca se deixa apanhar.
+
+@c-fil-verificacao
+? Se a previsão bate certo, a hipótese está provada?
+# O modelo indutivista e os seus problemas
+Observar sem preconceitos, generalizar, verificar. Problemas: a indução não garante a conclusão; nunca observamos sem ideias prévias sobre o que é importante; e as leis universais, que falam de todos os casos, nunca se verificam por completo. Foi isto que deitou abaixo o critério verificacionista.
+# A assimetria
+Confirmar: se H, então P; P; logo, H. Afirmação do consequente, inválido. Refutar: se H, então P; não P; logo, não H. Modus tollens, válido.
+= Semmelweis e a febre puerperal
+1. Problema: morriam mais mulheres na enfermaria dos médicos do que na das parteiras.
+2. Hipótese: os médicos trazem matéria das autópsias nas mãos.
+3. Previsão: se lavarem as mãos com cloro, as mortes descem.
+4. Desceram muito. A hipótese ganhou apoio, embora não fique logicamente provada.
+! Mil casos a favor não provam uma lei universal; um caso contrário basta para a pôr em causa.
+~ Confirmar é ver mais um cisne branco. Refutar é encontrar um preto.
+
+@c-fil-falsificabilidade
+? Que teoria vale mais: a que explica tudo ou a que pode falhar?
+# Falsificável não é falsificado
+Falsificável: existe pelo menos uma observação possível que a contradiria. Falsificada: essa observação aconteceu. «Todos os metais dilatam com o calor» é falsificável e não está falsificada.
+Quanto mais uma teoria proíbe, mais diz: «amanhã chove em Lisboa às 15 h» é mais falsificável do que «amanhã pode chover».
+= Porque Popper exclui a psicanálise
+1. Um homem empurra uma criança para a água: impulso recalcado.
+2. Outro salva-a: impulso sublimado.
+3. Qualquer comportamento confirma a teoria.
+4. Nenhum a poderia desmentir: não é falsificável.
+! Não ser científico não é não ter sentido. Para Popper, a metafísica pode ter sentido e até inspirar a ciência. O critério é de demarcação.
+~ Uma previsão corajosa é um alvo pintado no peito: por isso impressiona quando ninguém acerta.
+
+@c-fil-conjeturas
+? Uma teoria que passou todos os testes está provada?
+# O método
+Problema, conjetura ousada, dedução de consequências, tentativa séria de a refutar. Se falha, muda-se ou larga-se. Se resiste, fica corroborada: é a melhor até agora, sem ser provada nem mais provável.
+# Hipóteses ad hoc
+Remendos inventados só para salvar a teoria, sem nada de novo para testar. «A poção não resultou porque não acreditaste» é ad hoc.
+= Neptuno
+1. A órbita de Úrano não batia com a teoria de Newton.
+2. Em vez de a abandonar, supôs-se um planeta desconhecido.
+3. A suposição dizia onde o procurar: era testável por si.
+4. Encontrou-se Neptuno. Não era ad hoc.
+! Objeção de Duhem e Quine: testa-se sempre um conjunto (teoria, instrumentos, hipóteses auxiliares). Se a previsão falha, a lógica não diz qual das peças está errada.
+~ Corroborar é sobreviver ao exame, não passar o diploma.
+
+@c-fil-kuhn
+? A ciência cresce a somar tijolos ou a deitar casas abaixo?
+# O ciclo
+Pré-ciência; ciência normal, em que se resolvem enigmas dentro do paradigma; anomalias que resistem e se acumulam; crise, em que se perde confiança; revolução; novo paradigma e nova ciência normal.
+Uma anomalia isolada não chega: normalmente atribui-se ao cientista ou aos instrumentos.
+= Do geocentrismo ao heliocentrismo
+1. Paradigma de Ptolomeu: a Terra no centro, com epiciclos para acertar as posições.
+2. Os ajustes multiplicam-se e as anomalias não desaparecem.
+3. Copérnico, Galileu e Kepler propõem outro modelo.
+4. Muda o que conta como problema e até o que quer dizer «planeta».
+! Incomensuráveis não quer dizer que não se podem comparar de modo nenhum. Quer dizer que não há uma medida neutra comum: mudam os conceitos, os problemas e os critérios. Daí a objeção de irracionalismo.
+~ É como mudar do xadrez para as damas: o tabuleiro é o mesmo, mas a jogada boa já não é.
+
+@c-fil-objetividade
+? A ciência aproxima-se da verdade ou só troca de óculos?
+# Popper
+A objetividade não está na cabeça do cientista, que pode ser teimoso, mas no método: qualquer um pode repetir e criticar. Ao eliminar erros, as teorias aproximam-se da verdade.
+# Kuhn
+Há progresso, porque os paradigmas novos resolvem mais enigmas, mas não se pode dizer que nos aproximamos da verdade. Na escolha usam-se valores: exatidão, consistência, alcance, simplicidade e fecundidade.
+= Porque dois cientistas racionais discordam
+1. Ambos aceitam os cinco valores.
+2. Um dá mais peso à simplicidade; outro, à exatidão.
+3. Escolhem teorias diferentes, com razões.
+4. É racional, mas não é um cálculo com uma só solução.
+! Perante uma anomalia, Popper manda pôr a teoria em causa; Kuhn descreve que a comunidade a protege durante muito tempo. Um diz como deve ser; o outro, como tem sido.
+~ Popper vê uma escada para a verdade; Kuhn, uma árvore que se ramifica sem copa marcada.
+
+@c-fil-essencialistas
+? Uma fotografia do passaporte é arte?
+# Classificar não é avaliar
+«O que é arte?» pergunta que condições fazem de algo arte. «Esta obra é boa?» é outra pergunta: há arte má.
+# Três respostas e as suas objeções
+Representação: um mapa representa e não é arte; música sem letra é arte e pode não representar. Expressão (Tolstói): o artista transmite, por meios exteriores, um sentimento que viveu, e o público é contagiado; mas há obras feitas sem viver o sentimento e outras que não emocionam ninguém. Forma (Bell): a forma significante, linhas e cores combinadas, provoca a emoção estética.
+= A circularidade de Bell
+1. O que é a forma significante? A que provoca emoção estética.
+2. O que é a emoção estética? A que é provocada pela forma significante.
+3. Cada uma define-se pela outra: não ficámos a saber mais.
+! Para refutar uma definição basta um contraexemplo, mas tem de ser claro: algo que cumpre a condição e não é arte, ou que é arte e não a cumpre.
+~ Procurar a essência da arte é procurar uma chave que abra todas as portas: há sempre uma que não abre.
+
+@c-fil-nao-essencialistas
+? Como pode um urinol ser uma obra de arte?
+# Três respostas
+Weitz: não há nada em comum a todas as obras, só semelhanças em rede, como entre os jogos. O conceito é aberto para poder acolher o novo. Dickie: é arte o artefacto a que alguém do mundo da arte confere o estatuto de candidato à apreciação; não é preciso estar num museu. Levinson: é arte o que alguém quer seriamente que seja visto como foram vistas as obras do passado.
+= A «Fonte» de Duchamp (1917)
+1. Um urinol igual a outros: a forma não explica.
+2. Representa ou exprime? Não é por aí.
+3. Dickie: um artista propô-lo à apreciação num contexto artístico. É arte.
+4. O outro urinol, na loja, não o é.
+! Objeções: a Weitz, que as semelhanças são fáceis de encontrar entre quaisquer coisas; a Dickie, que não diz porque se confere o estatuto; a Levinson, como se explica a primeira arte.
+~ Não é o objeto que muda; é o convite que lhe fazem.
+
+@c-fil-teismo
+? Deus pode criar uma pedra que não consegue levantar?
+# Mapas das posições
+Teísmo: Deus pessoal, criador, que se importa e intervém. Deísmo: criou e não intervém. Panteísmo: Deus é a própria natureza. Ateísmo: não existe. Agnosticismo: não sabemos.
+= O paradoxo da pedra
+1. Se pode criá-la, há algo que não pode: levantá-la.
+2. Se não pode criá-la, há algo que não pode: criá-la.
+3. Parece que ninguém pode ser omnipotente.
+4. Resposta: «pedra que um ser omnipotente não levanta» é uma contradição, como «quadrado redondo». Não fazer o que é contraditório não é falta de poder.
+! Omnipotente: pode tudo o que é logicamente possível. Omnisciente: sabe tudo. Sumamente bom: quer sempre o bem.
+~ Palavras sem sentido não ganham sentido por se lhes pôr «Deus pode» à frente.
+
+@c-fil-cosmo-teleo
+? Tudo tem uma causa. E a primeira causa, quem a causou?
+# Argumento cosmológico (Aquino)
+Forma canónica: (1) No mundo há coisas causadas. (2) Nada é causa de si mesmo. (3) A série de causas não pode recuar até ao infinito. (4) Logo, há uma primeira causa, a que chamamos Deus.
+# Argumento teleológico (Paley)
+Se encontro um relógio, concluo que teve um relojoeiro, pela forma como as peças servem um fim. A natureza mostra organização ainda maior. Logo, teve um autor inteligente. É um argumento por analogia.
+= Objeções
+1. Porque não pode a série ser infinita, ou o Universo não ter causa?
+2. Uma primeira causa não tem de ser pessoal, boa nem omnipotente: é a lacuna até ao Deus teísta.
+3. Hume: a analogia entre o mundo e uma máquina é fraca.
+4. Darwin: a seleção natural explica a adaptação sem um projetista.
+! A evolução enfraquece o argumento do desígnio, mas não prova que Deus não existe.
+~ O cosmológico pergunta «porque há alguma coisa?». O teleológico, «porque está tão bem arrumada?».
+
+@c-fil-ontologico
+? Dá para provar que algo existe só a pensar?
+# O argumento de Anselmo
+É a priori: não usa nada do que se observa. É uma redução ao absurdo: supõe-se o contrário e chega-se a uma contradição.
+= Passo a passo
+1. Deus é aquilo maior do que o qual nada pode ser pensado.
+2. Suponhamos que existe só no pensamento.
+3. Existir também na realidade é maior do que existir só no pensamento.
+4. Então podia pensar-se algo maior do que aquilo maior do que o qual nada pode ser pensado: contradição.
+5. Logo, Deus existe na realidade.
+# Duas objeções
+Gaunilo: pelo mesmo caminho provava-se a existência da ilha mais perfeita. Kant: «existe» não acrescenta nada ao conceito; cem moedas reais não têm mais características do que cem moedas imaginadas.
+! Kant não diz que Deus não existe. Diz que não se pode passar do conceito à existência.
+~ Descrever muito bem o jantar não o põe na mesa.
+
+@c-fil-pascal
+? Apostavas num bilhete barato com um prémio infinito?
+# Fé e razão
+O fideísmo diz que a fé não depende de provas. Pascal é moderado: a razão não prova Deus, mas pode mostrar que é razoável crer. O argumento não conclui que Deus existe; conclui que é racional apostar que existe.
+= A matriz da aposta
+1. Aposto e existe: ganho infinito. Aposto e não existe: perda finita.
+2. Não aposto e existe: perco tudo. Não aposto e não existe: ganho finito.
+3. Com um prémio infinito, compensa apostar, mesmo com probabilidade pequena.
+4. E tenho de apostar: não escolher é já uma escolha.
+! Objeções: em que Deus apostar, se há muitos, e alguns podem castigar quem crê noutro? Consigo acreditar só porque me convém? E um Deus bom premiaria uma fé interesseira?
+~ Pascal não te dá uma prova; dá-te uma conta.
+
+@c-fil-mal
+? Se Deus pode e quer evitar o mal, porque há terramotos?
+# Dois tipos de mal
+Moral: resulta de ações livres, como a guerra. Natural: não depende de ninguém, como um terramoto ou uma doença.
+= A versão lógica do argumento
+1. Se Deus existe, é omnipotente, omnisciente e sumamente bom.
+2. Um ser assim poderia, saberia e quereria impedir todo o mal.
+3. Há mal.
+4. Logo, Deus não existe. Forma: modus tollens.
+# Respostas
+Leibniz: Deus escolheu o melhor dos mundos possíveis; algum mal é condição de bens maiores. Livre-arbítrio: um mundo com seres livres vale mais, e a liberdade permite o mal. Objeção: isto não explica o mal natural, nem tanto sofrimento.
+! Leibniz não nega o mal nem diz que tudo é agradável. Diz que qualquer outro mundo seria, no conjunto, pior.
+~ Quem vê um só fio do avesso do tapete não vê o desenho. O crítico responde: e se não houver desenho?
+
+@c-fil-ia-conceitos
+? Uma máquina recusa-te o crédito e ninguém sabe dizer porquê. De quem é a culpa?
+# Três conceitos
+Opacidade: nem quem fez o sistema explica porque deu aquele resultado. Enviesamento: os erros caem sistematicamente sobre um grupo. Lacuna de responsabilidade: há dano, mas ninguém parece ter o controlo e o conhecimento necessários para responder.
+= Como entra o enviesamento
+1. Treina-se um sistema com contratações de há dez anos.
+2. Nessa altura contratavam-se sobretudo homens.
+3. O sistema aprende que «bom candidato» se parece com esses.
+4. Rejeita mulheres, mesmo sem ninguém ter escrito essa regra.
+! Tirar a coluna «sexo» dos dados não resolve: outras informações, como a escola ou as atividades, denunciam-no.
+~ É um espelho: devolve as discriminações do passado com ar de número neutro.
+
+@c-fil-ia-teorias
+? O que diriam Mill, Kant e Rawls a uma empresa que contrata por algoritmo?
+# Três critérios
+Mill pergunta pelos resultados: decide melhor do que os humanos, contando os efeitos em todos? É, em boa parte, uma questão empírica. Kant pergunta pelo respeito: a pessoa pode saber as razões e contestá-las? Rawls pergunta por quem fica pior: o sistema dá as mesmas oportunidades a quem tem os mesmos talentos?
+= Seleção de candidatos
+1. Mill: aceita, se escolher melhor e o bem-estar total aumentar.
+2. Kant: só aceita com explicação e revisão por uma pessoa.
+3. Rawls: rejeita, se perpetuar a desvantagem de quem já parte atrás.
+! As teorias não dão sempre respostas opostas. Podem concordar na conclusão e discordar nas razões; no exame, contam as razões.
+~ Mill conta, Kant escuta, Rawls olha para o fim da fila.
+
+@c-fil-ia-objecoes
+? Se os humanos também decidem mal, porque exigimos mais às máquinas?
+# Três objeções e respostas
+«Os humanos também são opacos.» É verdade, mas podem ser interrogados, obrigados a fundamentar e responsabilizados. «Exigir explicações torna os sistemas menos eficazes.» Pode ser, mas a eficácia não é o único valor; também não aceitamos julgamentos rápidos sem defesa. «A responsabilidade é só de quem usa.» Então castigava-se quem não tem controlo nem conhecimento.
+= Responder bem a uma objeção
+1. Reconhece o que tem de verdade.
+2. Mostra a diferença que ela ignora.
+3. Diz o que muda, ou não, na tua tese.
+! O Regulamento (UE) 2024/1689 não proíbe a IA. Classifica os usos por risco: proíbe alguns, impõe regras aos de risco elevado e deixa outros quase livres.
+~ Um árbitro também erra. Mas podes pedir-lhe que explique o apito.
+
+@c-fil-teorias-verdade
+? O que faz com que uma frase seja verdadeira?
+# Três respostas
+Correspondência: o mundo é como a frase diz («a neve é branca» é verdadeira se a neve for branca). Coerência: encaixa num sistema de crenças sem contradições. Pragmatismo (James): guia bem a ação e resiste, a longo prazo, à experiência.
+# As objeções
+À correspondência: nunca saímos das nossas crenças para as comparar com os factos em bruto; e que factos correspondem a verdades matemáticas ou morais? À coerência: um romance pode ser coerente e falso; e dois sistemas coerentes podem contradizer-se. Ao pragmatismo: há crenças úteis e falsas, e verdades inúteis.
+= A mesma frase, três testes
+1. «Há um autocarro às 8 h.»
+2. Correspondência: existe mesmo esse autocarro?
+3. Coerência: bate com o horário e com o resto que sei?
+4. Pragmatismo: se agir como se fosse verdade, corre bem?
+! Um critério para reconhecer a verdade não é o mesmo que uma definição do que ela é.
+~ Correspondência é um retrato; coerência, um puzzle; pragmatismo, uma ferramenta.
+
+@c-fil-pos-verdade
+? O que é pior: mentir ou deixar de se importar com o que é verdade?
+# Distinguir
+Mentira: quem mente respeita a verdade, tanto que a esconde. Pós-verdade: tanto faz; importa o que se sente. Desinformação: falsa e com intenção de enganar. Má informação: falsa, partilhada por engano.
+# As duas injustiças de Fricker
+Testemunhal: dá-se menos crédito a alguém por preconceito. Hermenêutica: a pessoa não consegue explicar o que lhe acontece porque a sociedade ainda não tem palavras para isso.
+= Reconhecer cada caso
+1. Uma médica diz algo e só acreditam quando um colega homem o repete: testemunhal.
+2. Antes de existir a expressão «assédio sexual», muitas mulheres não sabiam nomear o que sofriam: hermenêutica.
+! Pós-verdade não é sinónimo de mentira. O problema é a indiferença aos factos, não só a falsidade.
+~ O mentiroso tapa o mapa; a pós-verdade deita-o fora.
+
+@c-fil-absurdo
+? Vale a pena viver, se o universo não responde quando perguntas porquê?
+# Camus
+O absurdo não está em nós nem no mundo; está no choque entre os dois. Camus recusa o suicídio e a esperança num além, que fogem do problema. Propõe a revolta: viver com lucidez e paixão, sem fingir que há resposta. Sísifo, condenado a empurrar a pedra, é o seu herói.
+# Sartre
+Um corta-papel é pensado antes de ser feito: a essência precede a existência. O ser humano existe primeiro e define-se pelo que escolhe. Está condenado a ser livre e é responsável por isso.
+= Objeção a Sartre
+1. Se o sentido vem só da escolha, qualquer escolha serve.
+2. Alguém escolhe contar folhas de relva toda a vida.
+3. Escolheu, logo a vida teria sentido.
+4. Parece faltar algo: valor no que se escolhe.
+! O absurdo não leva Camus ao desespero nem ao «tanto faz». Leva-o a viver mais, não menos.
+~ A pedra volta a rolar. Mas a descida, consciente, é de Sísifo.
+
+@c-fil-teorias-sentido
+? Uma vida feliz pode ser uma vida sem sentido?
+# Duas perguntas diferentes
+Sentido da vida: há um propósito para a existência humana em geral? Sentido na vida: o que torna significativa a vida desta pessoa?
+# Respostas
+Religiosa: o sentido vem do plano de Deus. Objeções: ter sido criado para um fim não torna esse fim valioso; e há ateus com vidas cheias de sentido. Susan Wolf: há sentido quando nos dedicamos com paixão a algo que vale a pena.
+= Testar com Wolf
+1. Alguém ama contar tijolos: há paixão, falta valor.
+2. Uma médica salva vidas, mas está vazia e aborrecida: há valor, falta paixão.
+3. Uma professora que adora ensinar e ajuda alunos: há as duas coisas.
+! Sentido e felicidade separam-se. Cuidar de um pai doente pode ter muito sentido e pouca felicidade.
+~ É preciso que o fogo esteja aceso e que haja lenha que valha a pena queimar.
+
+@c-fil-realismo
+? Alguém já viu um eletrão? Então como sabemos que existe?
+# Realista e instrumentalista
+Realista: a teoria descreve, aproximadamente, o que há, incluindo o que não se vê. Instrumentalista: a teoria é uma ferramenta que prevê bem; não é preciso perguntar se é verdadeira.
+= O argumento do não-milagre
+1. As melhores teorias têm um êxito espantoso a prever e a construir.
+2. Se fossem falsas, esse êxito seria um milagre.
+3. A melhor explicação é que sejam aproximadamente verdadeiras.
+# Duas objeções
+Indução pessimista (Laudan): muitas teorias bem-sucedidas do passado, como o flogisto ou o éter, revelaram-se falsas; talvez as de hoje também. Resposta: conserva-se o que explicava o êxito, como a estrutura matemática. Subdeterminação: os mesmos dados são compatíveis com teorias diferentes; os dados, sozinhos, não escolhem.
+! O antirrealista não nega a ciência nem o seu valor. Nega que o êxito prove a verdade.
+~ Um mapa do metro é útil e não se parece nada com a cidade.
+
+@c-fil-raciocinio-cient
+? Encontras a janela partida e uma bola na sala. O que concluis, e com que segurança?
+# Abdução
+Vê-se um facto surpreendente, imagina-se a hipótese que melhor o explicaria e aceita-se provisoriamente. Do ponto de vista dedutivo, é uma afirmação do consequente: não é válida, mas pode ser forte.
+# Descoberta e justificação
+Como surge a ideia (um sonho, um acaso) pertence à psicologia e à história: é o contexto da descoberta. Se a ideia resiste aos testes pertence à lógica: é o contexto da justificação.
+= Neptuno por abdução
+1. Facto: Úrano desvia-se do previsto.
+2. Hipótese: há um planeta desconhecido a atraí-lo.
+3. Se houvesse, o desvio seria de esperar.
+4. Logo, provavelmente há. Depois, testa-se.
+! Um estudo retratado por fraude não prova que a ciência não presta. Mostra que o escrutínio funciona, embora às vezes tarde.
+~ O detetive não deduz: escolhe a história que explica melhor todas as pistas.
+
+@c-fil-ciencia-valores
+? Quanta certeza é precisa para dizer que um medicamento é seguro?
+# Dois tipos de valores
+Epistémicos: servem para conhecer melhor (precisão, coerência, simplicidade, alcance). Contextuais: morais, políticos, económicos. Entram legitimamente na escolha dos temas, nos limites éticos das experiências e nas aplicações.
+= O argumento de Rudner
+1. Nenhuma hipótese é provada com certeza total.
+2. O cientista decide se a prova é suficiente.
+3. Isso depende da gravidade de errar: um botão pode falhar mais do que um travão.
+4. Essa gravidade é um juízo de valor. Logo, há valores dentro da própria ciência.
+# Douglas
+Papel indireto: os valores ajudam a decidir quanta prova é precisa. É legítimo. Papel direto: servem de razão para aceitar o que nos convém. Não é.
+! Rudner não diz que a ciência é arbitrária nem que vale tudo.
+~ Os valores podem dizer quão alta fica a fasquia. Não podem saltar por ti.
+
+@c-fil-tecnologia
+? «As armas não matam; as pessoas é que matam.» Convence-te?
+# Neutralidade e objeções
+Tese: a tecnologia é um instrumento; bom ou mau é o uso. Objeções: os artefactos trazem escolhas (um banco com braços no meio foi desenhado para ninguém lá dormir) e mudam hábitos, mesmo sem se querer.
+# Jonas e a precaução
+A técnica moderna pode afetar gerações futuras e a natureza. Jonas propõe agir de modo que os efeitos sejam compatíveis com a permanência de vida humana autêntica na Terra. Precaução: perante risco grave, a falta de certeza não é desculpa para não agir. Não proíbe toda a inovação.
+= Capitalismo de vigilância (Zuboff)
+1. Uma aplicação grátis recolhe o que fazes.
+2. Desses dados faz previsões sobre o teu comportamento.
+3. Vende-as a quem quer influenciar-te.
+4. O utilizador é a matéria-prima.
+! Perguntar «funciona?» não chega. Kant pergunta se trata as pessoas como fins; Mill, que efeitos tem em todos; Rawls, quem fica a perder.
+~ Quem desenha a porta já decidiu, em parte, quem entra.
+
+@c-fil-razoes-etica
+? Se um anel te tornasse invisível, continuavas honesto?
+# O desafio de Gláucon
+Com o anel de Giges, que dá impunidade, justo e injusto fariam o mesmo. Então só somos justos por medo. O problema: há razões para agir bem mesmo quando ninguém vê?
+# Quatro respostas
+Mandamentos divinos: Deus manda. Volta o dilema de Eutífron. Hobbes: todos ganham em cumprir o contrato. Fragilidade: o insensato (o Néscio) pergunta porque há de cumprir quando compensa e não é apanhado. Mill: a sanção interna, a dor de consciência. Mas quem não a sente? Platão: a injustiça desordena a alma; o injusto vive mal, mesmo impune.
+= Dois egoísmos
+1. Psicológico: diz que, de facto, agimos sempre por interesse. É uma tese sobre como somos.
+2. Esclarecido: diz que nos convém ser éticos a longo prazo. É uma razão para agir.
+! Perguntar «porque devo ser moral?» não é perguntar «que ações são morais?».
+~ O anel é um teste: tira o público e vê o que sobra.
+
+@c-fil-eticas-contemp
+? Prometeste ir ao cinema e no caminho há um acidente. Quebras a promessa?
+# Três teorias
+Ross: temos vários deveres à primeira vista (cumprir promessas, ajudar, reparar danos). Em conflito, julga-se qual pesa mais naquele caso; não há fórmula. Scanlon: um ato é errado se for proibido por princípios que ninguém possa razoavelmente rejeitar. Consequencialismo de regras: é correto seguir as regras que, se todos as aceitassem, dariam melhores resultados.
+= O caso do cirurgião, segundo as regras
+1. O consequencialismo de atos parece permitir matar um para salvar cinco.
+2. O de regras pergunta: que regra teria melhores efeitos?
+3. «Os médicos nunca matam doentes» gera confiança.
+4. Logo, não pode matar.
+! Objeção do colapso: se quebrar a regra desse melhor resultado, ou se quebra e voltamos aos atos, ou se segue sem razão consequencialista.
+~ Os deveres de Ross são como sinais de trânsito que podem cruzar-se: é preciso olhar para a estrada.
+
+@c-fil-virtudes-cuidado
+? Em vez de «o que devo fazer?», e se perguntares «que pessoa quero ser?»
+# Aristóteles
+Virtude: disposição de caráter, ganha com o hábito, que acerta no meio-termo entre dois extremos. Sabedoria prática: saber o que a situação pede. Eudaimonia: viver bem, realizar-se, ao longo da vida. Objeção: não diz com clareza o que fazer num caso difícil.
+# Ética do cuidado
+Parte das relações concretas e da atenção a quem depende de nós, em vez de regras abstratas. Objeções: pode favorecer os próximos e reforçar a ideia de que cuidar é tarefa das mulheres.
+= A coragem como meio-termo
+1. Excesso: temeridade, atira-se sem pensar.
+2. Defeito: cobardia, foge sempre.
+3. Meio: enfrenta o que deve, quando deve e como deve.
+! Quem conta moralmente? Só pessoas, seres que sentem, todos os vivos (biocentrismo) ou também espécies e ecossistemas (ecocentrismo)?
+~ Ninguém nasce corajoso: torna-se, como quem aprende a tocar.
+
+@c-fil-epicuro-estoicos
+? Precisas de muito para estar em paz?
+# Epicuro
+O prazer que interessa é estável: não ter dor no corpo nem perturbação na alma. Desejos naturais e necessários (comer, amigos, abrigo): satisfazer. Naturais e não necessários (comida requintada): com medida. Vãos (fama, riqueza sem limite): largar.
+# Estoicos
+Separar o que depende de nós (juízos, vontade) do que não depende (saúde, fama, dinheiro). A perturbação vem do que pensamos das coisas, não das coisas.
+= Epicuro sobre a morte
+1. O bem e o mal estão no sentir.
+2. A morte é a privação de sentir.
+3. Quando existimos, a morte não está; quando está, já não existimos.
+4. Logo, a morte nada é para nós. Objeção: priva-nos dos bens que ainda teríamos.
+! Epicurismo não é comer e beber à grande. É quase o contrário.
+~ Epicuro diminui os desejos; os estoicos mudam o que esperam do mundo.
+
+@c-fil-aristoteles-felic
+? A felicidade é um estado ou uma coisa que se faz?
+# Felicidade como atividade
+Não é um momento de prazer: é viver exercendo bem as capacidades humanas, durante uma vida inteira («uma andorinha não faz a primavera»). Precisa também de alguns bens exteriores: saúde, amigos, algum dinheiro.
+= O argumento da função
+1. O bem de uma coisa está em cumprir bem a sua função: o bom flautista toca bem.
+2. O ser humano terá também uma função própria.
+3. O que o distingue é a atividade racional.
+4. Logo, o bem humano é exercer a razão com excelência, isto é, com virtude.
+# Objeções e atualidade
+Porque teria o ser humano uma função? E porque o que é próprio seria o que é bom? A crítica à indústria da felicidade diz que, ao vendê-la como tarefa individual, se esquecem salários, tempo e relações. Aristóteles ajuda: a felicidade não se compra nem é só sentir-se bem.
+! Eudaimonia não é «sentir-se feliz». Traduz-se melhor por vida realizada.
+~ Não é o aplauso no fim; é tocar bem a peça toda.
+
+@c-fil-autoridade-estado
+? O que distingue um imposto de um assalto?
+# Autoridade legítima
+O ladrão tem força; o Estado diz ter o direito de mandar e nós o dever de obedecer. O problema é de onde vem esse direito.
+# Hobbes e Locke
+Estado de natureza: para Hobbes, guerra de todos contra todos; para Locke, liberdade com lei natural, mas sem juiz imparcial. Contrato: em Hobbes, entrega-se quase tudo ao soberano, em troca de segurança; em Locke, só o necessário para proteger a vida, a liberdade e os bens. Se o governo trai esse fim, pode ser destituído.
+= O argumento de Wolff
+1. Temos o dever de ser autónomos: decidir por nós.
+2. A autoridade exige obedecer só porque alguém manda.
+3. As duas coisas são incompatíveis.
+4. Logo, nenhum Estado tem autoridade legítima.
+! O anarquista filosófico não diz que se deve desobedecer sempre. Pode cumprir a lei porque a acha correta, não porque é a lei.
+~ Hobbes pede um guarda; Locke pede um guarda com regras; Wolff pergunta porque é que ele manda em mim.
+
+@c-fil-liberdade-democ
+? Obrigar alguém a ser livre faz sentido?
+# As duas liberdades de Berlin
+Negativa: até onde posso agir sem que me impeçam? Positiva: quem manda em mim, sou eu? A segunda leva ao autogoverno.
+O risco: se alguém decide qual é o meu «verdadeiro» eu, pode coagir-me dizendo que me liberta. Defensores respondem que quem não tem saúde nem educação não é livre, mesmo que ninguém o impeça.
+# Tirania da maioria
+Numa democracia, a maioria pode esmagar minorias, por leis ou por pressão social. Mill responde com o princípio do dano: só se pode limitar a liberdade de alguém para evitar dano a outros.
+= Aplicar o princípio do dano
+1. Proibir alguém de ter opiniões impopulares: não há dano a outros. Não.
+2. Proibir de conduzir bêbedo: há perigo para outros. Sim.
+3. Proibir de fumar sozinho em casa «para o seu bem»: não.
+! Votar não basta para ser justo. A maioria também precisa de limites.
+~ Negativa: a porta não está trancada. Positiva: tenho as pernas para a atravessar.
+
+@c-fil-trabalho
+? Cuidar dos avós é trabalho?
+# Trabalho e valor
+Emprego é trabalho pago com contrato. Cuidar de alguém ou fazer voluntariado é trabalho sem ser emprego. Locke: quem mistura o seu trabalho com a natureza torna seu o que daí resulta.
+# As quatro alienações de Marx
+Do produto: o que faço não é meu. Da atividade: não decido como trabalho. Da própria humanidade: criar deixa de ser expressão de mim. Dos outros: tornam-se concorrentes. Um bom salário não chega para a acabar.
+= Rendimento básico incondicional
+1. O que é: pago a todos, individualmente, sem condição de recursos nem de trabalho.
+2. A favor: dá liberdade real para recusar trabalhos indignos.
+3. Objeção da reciprocidade: é injusto viver do trabalho dos outros podendo contribuir.
+4. Pergunta empírica: as pessoas deixam de trabalhar? Normativa: temos esse direito? Uma não responde à outra.
+! «Os robôs vão tirar empregos?» é empírica. «Como devemos repartir o que eles produzem?» é normativa.
+~ O artesão assina a peça; o operário da linha nem a vê acabada.
+
+@c-fil-juizo-gosto
+? Se gostos não se discutem, porque discutimos tanto filmes?
+# Hume
+Há gostos melhores: os dos críticos com delicadeza, prática, comparação e sem preconceitos. O seu acordo dá o padrão. Objeção: reconhecemos as boas obras pelos bons críticos e os bons críticos por apreciarem as boas obras. É circular.
+# Kant
+O juízo de gosto é desinteressado: não quero comer a maçã do quadro nem possuí-la. Por isso exijo que os outros concordem, embora não possa prová-lo com regras.
+# Sibley e Dickie
+Sibley: qualidades como «elegante» ou «frágil» estão na obra, mas é preciso sensibilidade para as ver. Dickie: não há uma atitude estética especial; há atenção ou distração.
+= Subjetivo ou objetivo?
+1. «Gosto de chocolate»: relato o meu prazer.
+2. «Este quadro é equilibrado»: digo algo sobre o quadro e posso apontar porquê.
+! Para Hume, o gosto depende do sentimento, mas nem todos os gostos valem o mesmo.
+~ Uns ouvem o vinho e a madeira do barril; outros só bebem.
+
+@c-fil-arte-moral
+? Um livro brilhante escrito por alguém cruel continua brilhante?
+# Quatro posições
+Moralismo radical (Platão, Tolstói): a arte vale pelo efeito moral. Autonomismo radical (Wilde): não faz sentido julgar moralmente uma obra. Autonomismo moderado: pode julgar-se, mas isso não muda o valor artístico. Moralismo moderado: às vezes, um defeito moral é também um defeito artístico.
+= O argumento do moralismo moderado
+1. Uma obra pede ao público uma certa reação, por exemplo admirar o herói.
+2. Se o herói é cruel, muitos não conseguem admirá-lo.
+3. A obra falha no que pretendia.
+4. Esse defeito moral é também artístico.
+# Porque vale a arte
+Se só valesse pela lição ou pela emoção, podia trocar-se por um sermão ou por um comprimido. Não trocamos: tem um valor próprio (argumento da insubstituibilidade).
+! Representar o mal não é recomendá-lo. Um romance sobre um assassino pode ser profundamente moral.
+~ Uma radiografia mostra a doença; não a deseja.
+
+@c-fil-presciencia
+? Se Deus já sabe o que vais fazer amanhã, ainda podes escolher?
+# O problema
+Deus sabe hoje que amanhã minto. Deus não erra. Então não posso não mentir. Se não posso, não sou livre.
+= Três soluções
+1. Agostinho: saber não é causar. Eu saber que o sol nasce não o faz nascer. Mas continua a pergunta: posso agir de outro modo?
+2. Boécio: Deus está fora do tempo e vê tudo de uma vez, como quem vê da montanha a estrada inteira. Não prevê; vê.
+3. Ockham: há factos sobre o passado que já não dependem de nós (duros) e factos que ainda dependem do futuro (brandos). «Deus acreditava ontem que eu mentiria» seria brando.
+# Ligação ao mal
+A defesa do livre-arbítrio diz que Deus permite o mal porque não podia criar seres livres e garantir que escolhem sempre bem.
+! O problema não é Deus obrigar. É a infalibilidade do que já sabe.
+~ Ver o filme não escolhe o fim. Mas e se o filme já estava visto antes de ser gravado?
+
+@c-fil-pluralidade
+? Se há tantas religiões, estará só uma certa?
+# Três respostas ao desacordo
+Exclusivismo: só uma é verdadeira e salva. Inclusivismo: uma é a mais completa, mas as outras participam dessa verdade. Pluralismo (Hick): são modos humanos diferentes de conceber a mesma Realidade última. Objeção: as religiões dizem coisas que se contradizem.
+= Os quatro modelos de Barbour
+1. Conflito: só uma pode ter razão (criacionismo literal contra materialismo).
+2. Independência: tratam de assuntos diferentes, factos e sentido.
+3. Diálogo: há perguntas de fronteira e métodos comparáveis.
+4. Integração: procuram uma visão única.
+! O modelo da independência não nega nenhuma das duas; nega que possam entrar em conflito, desde que cada uma fique no seu domínio.
+~ O pluralista vê vários caminhos para o mesmo cume; o exclusivista, um só caminho; o inclusivista, uma estrada principal com atalhos.
+
+@c-fil-meios-persuasao
+? Convences-te pelo que dizem, por quem o diz ou pelo que sentes?
+# Ethos, pathos, logos
+Ethos: o orador mostra-se credível. Abuso: exibir títulos que nada têm a ver com o assunto. Pathos: desperta emoções. Abuso: assustar para não deixar pensar. Logos: dá razões. Abuso: falácias bem embrulhadas.
+# Demonstrar e argumentar
+Para Perelman, a demonstração parte de premissas aceites e é necessária, como em matemática: vale para todos. A argumentação dirige-se a um auditório, com premissas verosímeis, e só torna a conclusão mais ou menos aceitável.
+= Platão no Górgias
+1. A medicina procura a saúde; a culinária, o agrado.
+2. A justiça procura o bem; a retórica sofística, agradar à multidão.
+3. Conclusão: a retórica é adulação, não conhecimento.
+! Aristóteles não condena a retórica. Vê-a como capacidade de descobrir o que pode persuadir em cada caso; o uso é que pode ser bom ou mau.
+~ Ethos: «confia em mim». Pathos: «sente isto». Logos: «repara nisto».
+
+@c-fil-manipulacao
+? Quando é que convencer passa a ser enganar?
+# A linha que separa
+Persuadir racionalmente é dar razões que o outro pode avaliar e recusar. Manipular é contornar essa capacidade: esconder informação, explorar medos, pressionar com o tempo, repetir até parecer verdade.
+# Emoção não é falácia
+«Pense nas crianças que passam fome» é legítimo, se for verdade e relevante para a conclusão. É falacioso quando substitui a razão que falta.
+= Dois exemplos de cada
+1. Persuasão: mostrar dados e fontes; admitir o lado fraco da tese.
+2. Manipulação: «só hoje, últimas unidades», sendo falso; usar uma imagem fora de contexto.
+3. Teste: a técnica ainda funcionava se a pessoa a conhecesse?
+! Usar bem a retórica num ensaio é escolher exemplos claros, ordenar as ideias e antecipar dúvidas. Não é enfeitar.
+~ A persuasão acende a luz; a manipulação apaga-a.

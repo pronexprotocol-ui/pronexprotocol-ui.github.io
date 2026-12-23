@@ -1,0 +1,567 @@
+@m-vve
+? Se 5000 pessoas foram votar, porque se contam só 4850 votos?
+# Que votos decidem
+Inscrito: podia votar. Votante: foi votar. Voto branco: o boletim não tem marca. Voto nulo: tem uma marca que não vale, como dois quadrados assinalados. Brancos e nulos são votantes, mas não escolheram ninguém: por isso saem da conta.
+= 5000 votantes, 90 brancos e 60 nulos
+1. Brancos + nulos: 90 + 60 = 150.
+2. VVE = 5000 − 150 = 4850.
+3. Confirma: se somares os votos de todos os candidatos, tem de dar 4850.
+! O número de inscritos não entra aqui. Se o usares, o resultado sai muito maior.
+~ É uma panela de sopa: tiras o que não se come e só depois divides pelos pratos.
+
+@m-abst
+? Quem fica em casa conta para alguma coisa?
+# O que mede
+A abstenção compara quem não foi votar com quem podia ir. O todo é o número de inscritos. A participação é o resto: as duas somam 100%.
+= 8000 inscritos, 5000 votantes
+1. Não votaram: 8000 − 5000 = 3000.
+2. Divide pelos que podiam: 3000 ÷ 8000 = 0,375.
+3. Em percentagem: 37,5%.
+4. Controlo: 5000 ÷ 8000 = 62,5%, e 37,5 + 62,5 = 100.
+! 5000 ÷ 8000 é a participação, não a abstenção. Lê outra vez o que se pede.
+~ Numa turma de 8, faltaram 3: a falta mede-se em relação aos 8, não aos 5 que vieram.
+
+@m-pctc
+? 1940 votos são muitos ou poucos?
+# Percentagem de quê?
+Um número sozinho não diz nada: compara-se com o total que interessa. Para um candidato, o total é o dos votos validamente expressos.
+= 1940 votos, 5000 votantes, 90 brancos, 60 nulos
+1. VVE: 5000 − 90 − 60 = 4850.
+2. 1940 ÷ 4850 = 0,4.
+3. 0,4 × 100 = 40%.
+4. As percentagens de todos os candidatos somam 100%.
+! Se dividires por 5000, dá 38,8%: parece certo, mas o total está errado.
+~ A fatia mede-se no bolo que foi mesmo à mesa.
+
+@m-maj
+? Ter mais votos do que os outros chega para ganhar?
+# Mais de metade
+Maioria simples: mais votos do que cada um dos outros. Maioria absoluta: mais do que todos os outros juntos, ou seja, mais de metade dos VVE.
+# O mínimo
+VVE par: metade mais 1. VVE ímpar: metade, arredondada para cima.
+= Candidatos com 2100, 1900 e 850 votos
+1. VVE: 2100 + 1900 + 850 = 4850.
+2. 4850 ÷ 2 = 2425, inteiro. Mínimo: 2426.
+3. O mais votado tem 2100: não chega.
+4. Segunda volta entre os dois primeiros.
+! 2425 é exatamente metade, não é mais de metade. Falta um voto.
+~ Numa corda puxada por duas equipas, ganha quem puxa mais do que todos do outro lado.
+
+@m-simples
+? Que linha da tabela decide?
+# Boletins de preferência
+Cada coluna é um grupo de pessoas com a mesma ordem. O número no topo diz quantas são. Na maioria simples só conta quem está em 1.º.
+| Votos | 12 | 9 | 8
+| 1.º | A | B | B
+| 2.º | B | C | A
+| 3.º | C | A | C
+= Quem ganha?
+1. A está em 1.º na coluna de 12: 12 votos.
+2. B está em 1.º em duas colunas: 9 + 8 = 17.
+3. C nunca está em 1.º: 0.
+4. Ganha B.
+! A coluna maior é de A, mas B aparece em duas. Percorre sempre a linha toda.
+~ Só conta quem corta a meta em primeiro, mas há várias corridas para somar.
+
+@m-borda
+? E se contasse também quem gosta de ti em segundo lugar?
+# Pontos por posição
+Com 3 candidatos: 3, 2 e 1. Com 4: 4, 3, 2 e 1. O 1.º lugar vale mais. Cada coluna vale votos × pontos.
+| Votos | 12 | 9 | 8
+| 1.º | A | B | B
+| 2.º | B | C | A
+| 3.º | C | A | C
+= Contar
+1. A: 12×3 + 9×1 + 8×2 = 36 + 9 + 16 = 61.
+2. B: 12×2 + 9×3 + 8×3 = 24 + 27 + 24 = 75.
+3. C: 12×1 + 9×2 + 8×1 = 12 + 18 + 8 = 38.
+4. Controlo: 29 votos × 6 = 174, e 61 + 75 + 38 = 174.
+5. Ganha B.
+! Se a soma não bate com o controlo, falta uma coluna ou trocaste os pontos.
+~ É um campeonato: o segundo lugar também dá pontos.
+
+@m-menos
+? Quem é que mais gente pôs no fim?
+# Só a última linha
+O menos desejado é o que soma mais votos em último lugar. Pode até ser um candidato com muitos primeiros lugares: há quem divida opiniões.
+| Votos | 12 | 9 | 8
+| 1.º | A | B | B
+| 2.º | B | C | A
+| 3.º | C | A | C
+= Contar
+1. C está em último nas colunas de 12 e de 8: 20.
+2. A está em último na de 9: 9.
+3. B nunca está em último: 0.
+4. O menos desejado é C.
+! Não olhes só para a coluna maior. Percorre a última linha toda e soma.
+~ É a mesma conta da maioria simples, com a tabela de pernas para o ar.
+
+@m-cond
+? Quem ganha a cada um dos outros num frente a frente?
+# Confrontos dois a dois
+Tapa os outros candidatos. Em cada coluna, o voto vai para quem dos dois está mais acima.
+| Votos | 12 | 9 | 8
+| 1.º | A | B | B
+| 2.º | B | C | A
+| 3.º | C | A | C
+= Três confrontos
+1. A contra B: A em cima só na de 12. A 12, B 17. Ganha B.
+2. B contra C: B em cima em todas: 29 a 0. Ganha B.
+3. A contra C: A em cima nas de 12 e 8: 20; C, 9. Ganha A.
+4. B venceu os dois: é o vencedor de Condorcet.
+! Pode não haver vencedor: A ganha a B, B ganha a C e C ganha a A. É o paradoxo de Condorcet, e a resposta certa é dizer que não há.
+~ É um torneio em que todos jogam contra todos e só vale vencer tudo.
+
+@m-hondt
+? Como se dividem 5 lugares por 3 listas sem partir ninguém ao meio?
+# A ideia
+Divide-se cada votação por 1, 2, 3… e entregam-se os lugares aos maiores quocientes, um de cada vez. É o método usado nas eleições para a Assembleia da República.
+| | ÷1 | ÷2 | ÷3
+| A | 600 | 300 | 200
+| B | 450 | 225 | 150
+| C | 150 | 75 | 50
+= 5 lugares
+1. 600 (A), 450 (B), 300 (A), 225 (B), 200 (A).
+2. São os cinco maiores da tabela inteira.
+3. A: 3 lugares. B: 2. C: 0.
+4. Controlo: 3 + 2 + 0 = 5.
+! Não escolhas os maiores de cada linha. Olha para a tabela toda. Em caso de empate no último lugar, fica a lista com menos votos.
+~ É um leilão: cada lugar vai para a oferta mais alta que ainda está na mesa.
+
+@m-sl
+? Dividir por 1, 3, 5 muda alguma coisa?
+# Ajuda os pequenos
+Os quocientes das listas grandes descem mais depressa, e sobra lugar para as pequenas.
+| | ÷1 | ÷3 | ÷5
+| A | 600 | 200 | 120
+| B | 450 | 150 | 90
+| C | 160 | 53,3 | 32
+= 5 lugares
+1. 600 (A), 450 (B), 200 (A), 160 (C), 150 (B).
+2. A: 2. B: 2. C: 1.
+3. Com Hondt, os mesmos votos davam 600, 450, 300, 225 e 200: A 3, B 2 e C 0.
+! Só números ímpares: 1, 3, 5, 7. Se puseres o 2, estás no Hondt.
+~ Hondt dá passos pequenos aos grandes; Sainte-Laguë obriga-os a dar passos maiores.
+
+@m-falta
+? Quantos votos faltaram para a lista C entrar?
+# O que é preciso
+Para ganhar um lugar, o quociente da lista por 1 tem de ultrapassar o último quociente que foi escolhido.
+= Listas com 600, 450 e 150 votos, 5 lugares
+1. Quocientes escolhidos: 600, 450, 300, 225, 200.
+2. O último é 200.
+3. C tem de passar 200: precisa de 201.
+4. Já tem 150: faltam 201 − 150 = 51.
+! A pergunta é «a mais», não o total. E ficar igual não garante: o exercício pede para ultrapassar.
+~ Para tirar a última cadeira a alguém, tens de chegar um passo à frente dele.
+
+@m-liq
+? Ganhas 1000 € e recebes menos. Para onde foi o resto?
+# Bruto e líquido
+Bruto: o que está no contrato, mais o subsídio de alimentação. Líquido: o que cai na conta. Os descontos são a Segurança Social (11%) e o IRS, calculados sobre o salário base.
+= Base 1000 €, 22 dias a 6 €, IRS 8%
+1. Subsídio: 22 × 6 = 132 €.
+2. Bruto total: 1000 + 132 = 1132 €.
+3. Segurança Social: 1000 × 0,11 = 110 €.
+4. IRS: 1000 × 0,08 = 80 €.
+5. Líquido: 1132 − 110 − 80 = 942 €.
+! O subsídio de alimentação, dentro dos limites legais, não paga descontos. Não calcules os 11% sobre 1132.
+~ O bruto é a etiqueta; o líquido é o que trazes no bolso.
+
+@m-hora
+? Quanto vale uma hora do teu trabalho?
+# Porquê 52 e não 4
+Um ano tem 52 semanas, mas 12 meses × 4 semanas dão só 48. Por isso faz-se a conta ao ano inteiro.
+= 1040 € por mês, 40 horas por semana
+1. Salário anual: 1040 × 12 = 12 480 €.
+2. Horas por ano: 52 × 40 = 2080.
+3. 12 480 ÷ 2080 = 6 €/hora.
+4. Com 4 semanas dava 1040 ÷ 160 = 6,50 €: errado.
+! Os subsídios de férias e de Natal não entram nesta fórmula, que é a do Código do Trabalho.
+~ Mede a estrada toda, não um troço vezes quantos.
+
+@m-ret
+? Como se lê uma tabela de retenção?
+# Linha, multiplicação, duas subtrações
+Procura a primeira linha cujo «Até» chega ao teu salário. Dela tiras a taxa e a parcela a abater. A parcela existe para que subir de linha não te faça receber menos.
+= 1400 €, taxa 24,1%, parcela 160 €, 1 dependente
+1. 1400 × 0,241 = 337,40 €.
+2. − 160 = 177,40 €.
+3. − 1 × 21,43 = 155,97 €.
+4. Retém 155,97 €.
+! A taxa da tabela (marginal) não é o que pagas do salário todo. E «vive com dois filhos» são dois dependentes; o cônjuge não conta como tal.
+~ A tabela é um corredor de portas: entras na primeira em que cabes.
+
+@m-efet
+? A tabela diz 24,1%. Pagas mesmo 24,1%?
+# Marginal e efetiva
+Marginal: a da linha. Efetiva: a que realmente pagas, depois das parcelas. A efetiva é sempre mais baixa.
+= Retenção de 155,97 € em 1400 €
+1. 155,97 ÷ 1400 = 0,1114.
+2. × 100 = 11,1%.
+3. Compara: marginal 24,1%, efetiva 11,1%.
+! Se a tua resposta for igual à taxa da tabela, esqueceste-te das parcelas.
+~ Marginal é o preço no cartaz; efetiva é o que pagaste depois dos descontos.
+
+@m-irs
+? Subir de escalão faz perder dinheiro?
+# Não
+Cada escalão só se aplica à parte do rendimento que lá cabe. Por isso a conta tem duas partes: até ao limite de cima, com a taxa média; daí para a frente, com a tua taxa marginal.
+= Coletável 15 000 €; limite anterior 12 000 €, média 15%, marginal tua 22%
+1. Parte 1: 12 000 × 0,15 = 1800 €.
+2. Parte 2: (15 000 − 12 000) × 0,22 = 660 €.
+3. Coleta: 2460 €.
+4. Deduções de 400 €: coleta líquida de 2060 €.
+! Antes de tudo, tira a dedução específica ao bruto (4587,09 € em 2026). E não uses a marginal na parte 1.
+~ São baldes: enche-se o primeiro, depois o segundo. A água do primeiro não fica mais cara por usares o segundo.
+
+@m-acerto
+? Em que caso é que as Finanças te devolvem dinheiro?
+# Comparar
+Retenções: o que foste pagando todos os meses. Coleta líquida: o que devias pagar. Se adiantaste a mais, volta; se adiantaste a menos, completas.
+= Retenções 2300 €, coleta líquida 2060 €
+1. 2300 > 2060: pagou a mais.
+2. 2300 − 2060 = 240 €.
+3. Reembolso de 240 €.
+! O reembolso é a diferença, não é tudo o que se reteve. E não é um prémio: é dinheiro teu que estava adiantado.
+~ Pagaste com uma nota de 20 uma conta de 18: o troco é 2.
+
+@m-js
+? O juro do 5.º ano é igual ao do 1.º?
+# Sempre sobre o inicial
+No juro simples, o juro de cada ano calcula-se sobre o capital inicial. É igual todos os anos: cresce em linha reta.
+= 2000 € a 3% ao ano, 18 meses
+1. Taxa: 0,03.
+2. Tempo: 18 ÷ 12 = 1,5 anos.
+3. Cf = 2000 × (1 + 0,03 × 1,5) = 2000 × 1,045 = 2090 €.
+4. Juro: 90 €.
+! Meses em n é o erro clássico: 0,03 × 18 dava 54% de juro. Desconfia de resultados enormes.
+~ Uma escada com degraus todos iguais.
+
+@m-jsn
+? Quanto tempo até renderem 150 €?
+# Virar a fórmula
+Juro = Ci × r × n. Se queres n, divide o juro pelo que rende num ano.
+= 2500 € a 2%, para ganhar 150 €
+1. Num ano: 2500 × 0,02 = 50 €.
+2. 150 ÷ 50 = 3 anos.
+3. Confirma: 2500 × 0,02 × 3 = 150.
+4. Se desse 2,5 anos, seriam 30 meses.
+! 2% é 0,02, e 0,2% é 0,002. Uma casa a mais multiplica o tempo por 10.
+~ Se a torneira dá 50 litros por ano, 150 litros são 3 anos.
+
+@m-jc
+? Porque é que o juro do 2.º ano é maior do que o do 1.º?
+# Juro sobre juro
+Cada ano, o juro junta-se ao capital e passa também a render. Por isso eleva-se a um expoente.
+= 1000 € a 5%, 3 anos
+1. Ano 1: 1000 × 1,05 = 1050.
+2. Ano 2: 1050 × 1,05 = 1102,50.
+3. Ano 3: 1102,50 × 1,05 = 1157,63.
+4. De uma vez: 1000 × 1,05³ = 1157,63 €.
+5. No juro simples dava 1150 €.
+! Primeiro a potência, depois a multiplicação. Na calculadora: 1000 × 1.05 ^ 3.
+~ Uma bola de neve: quanto maior está, mais neve apanha em cada volta.
+
+@m-jck
+? Receber juros todos os meses compensa?
+# Partir a taxa e contar mais vezes
+Com k capitalizações por ano, cada período rende r ÷ k, e há k × n períodos.
+| Capitalização | k
+| Anual | 1
+| Semestral | 2
+| Trimestral | 4
+| Mensal | 12
+= 1000 € a 6%, 2 anos, capitalização mensal
+1. Taxa do mês: 0,06 ÷ 12 = 0,005.
+2. Períodos: 12 × 2 = 24.
+3. 1000 × 1,005²⁴ = 1127,16 €.
+4. Anual dava 1000 × 1,06² = 1123,60 €.
+! Mudam os dois: a taxa divide-se e o expoente multiplica-se. Se o tempo vier em meses e a capitalização for mensal, o expoente é o número de meses.
+~ Fatias mais finas, mais vezes: no fim, comeste um pouco mais.
+
+@m-esf
+? O banco empresta a quem já paga muitas prestações?
+# O que mede
+A parte do rendimento que fica presa em créditos. Conta todas as prestações, incluindo a nova.
+= Rendimento 1800 €, já paga 200 €, nova prestação 340 €
+1. Encargos: 200 + 340 = 540 €.
+2. 540 ÷ 1800 = 0,3.
+3. 30%: no limite que o exercício costuma usar.
+! Se só usares os 340 €, dá 18,9% e parece folgado. Os 200 € já existiam.
+~ É o peso da mochila em relação a ti: contam-se todos os livros.
+
+@m-max
+? Quanto mais posso pagar por mês?
+# Dois pedidos parecidos
+Encargos máximos: o teto. Ainda disponível: o teto menos o que já se paga. Lê qual é.
+= Rendimento 1800 €, limite 30%, paga 200 €
+1. Máximo: 1800 × 0,3 = 540 €.
+2. Ainda disponível: 540 − 200 = 340 €.
+3. «Qual o máximo de encargos?»: 540. «Que prestação pode ainda assumir?»: 340.
+! Responder 540 à segunda pergunta passava o limite: 540 + 200 = 740 €.
+~ O elevador leva 540 kg e já lá estão 200.
+
+@m-mtic
+? Pediste 5000 €. Quanto vais mesmo pagar?
+# Siglas
+Custo total do crédito: juros + comissões + seguros + impostos. MTIC: montante total imputado ao consumidor, ou seja, o empréstimo mais o custo total.
+= 5000 € pedidos, 620 € de juros, 180 € de comissões e seguros
+1. Custo total: 620 + 180 = 800 €.
+2. MTIC: 5000 + 800 = 5800 €.
+3. Pagas 800 € pelo dinheiro emprestado.
+! O empréstimo não faz parte do custo: é dinheiro que recebeste e devolves.
+~ Custo é o aluguer do dinheiro; MTIC é o aluguer mais a devolução.
+
+@m-liq2
+? Que coluna do recibo te dá e qual te tira?
+# Ler o recibo
+Abonos: base e subsídio. Descontos: Segurança Social, IRS e, às vezes, seguro. Cada desconto calcula-se sobre a base.
+= Base 1200 €, subsídio 126 €, IRS 10%, seguro 1,5%
+1. Bruto: 1200 + 126 = 1326 €.
+2. SS: 1200 × 0,11 = 132 €. IRS: 120 €. Seguro: 1200 × 0,015 = 18 €.
+3. Descontos: 132 + 120 + 18 = 270 €.
+4. Líquido: 1326 − 270 = 1056 €.
+! 1,5% é 0,015, não 0,15. Com 0,15 descontavas 180 € de seguro.
+~ Soma a coluna da esquerda, soma a da direita, tira uma da outra.
+
+@m-orc
+? Sobra ou falta mês no fim do dinheiro?
+# Saldo
+Rendimentos menos despesas. Positivo: poupança. Negativo: dívida ou reservas.
+# Percentagem de uma despesa
+Divide-se pelo rendimento, porque se quer saber que parte do que entra vai para ali.
+= Entram 1600 €; renda 480, comida 400, resto 560
+1. Despesas: 480 + 400 + 560 = 1440 €.
+2. Saldo: 1600 − 1440 = 160 €.
+3. Renda: 480 ÷ 1600 = 30%.
+4. Poupança: 160 ÷ 1600 = 10%.
+! Se dividires a renda pelas despesas (1440), dá 33,3%: não é o que se pede.
+~ O dinheiro que entra é a pizza; cada despesa é uma fatia.
+
+@m-cred
+? 60 prestações de 100 € por 5000 €. Bom negócio?
+# Duas contas
+Total pago = prestação × número de meses. Custo = total pago − valor pedido.
+= 5000 €, 5 anos, 100 € por mês
+1. Meses: 5 × 12 = 60.
+2. Total: 100 × 60 = 6000 €.
+3. Custo: 6000 − 5000 = 1000 €.
+4. Em relação ao pedido: 1000 ÷ 5000 = 20%.
+! Prestação mais baixa quase sempre quer dizer mais meses e mais custo total.
+~ Pagar devagar é mais leve e sai mais caro.
+
+@m-taeg
+? A prestação mais baixa é a melhor proposta?
+# Duas taxas
+TAN: só juros. Manda na prestação. TAEG: juros, comissões, seguros e impostos. Mede o custo todo, e por isso serve para comparar.
+| | TAN | TAEG
+| Banco A | 5,0% | 8,1%
+| Banco B | 5,6% | 7,2%
+= Que banco?
+1. Prestação mais baixa: menor TAN, A.
+2. Mais favorável no total: menor TAEG, B.
+3. O A tem comissões que a TAN não mostra.
+! Só se comparam TAEG para o mesmo montante e o mesmo prazo. Sem TAEG, compara o MTIC.
+~ TAN é o preço do bilhete; TAEG já inclui a taxa da mala.
+
+@m-stvar
+? O número da camisola é uma variável quantitativa?
+# Três tipos
+Qualitativa: categorias (cor, curso, clube). Quantitativa discreta: conta-se (irmãos, faltas). Quantitativa contínua: mede-se (altura, tempo, massa).
+= Classificar
+1. Número da camisola: é um nome em algarismos; não faz sentido somar. Qualitativa.
+2. Número de golos: conta-se. Discreta.
+3. Tempo até à escola: mede-se. Contínua.
+4. Satisfação (baixa, média, alta): categorias com ordem. Qualitativa ordinal.
+! «15 minutos» parece inteiro, mas o tempo pode ser 15,4. Continua a ser contínua.
+~ Pergunta: dou nome, conto ou meço?
+
+@m-stpop
+? Perguntaste a 120 alunos. Conclusão sobre quem?
+# Três palavras
+População: todos sobre quem se quer concluir. Amostra: os que foram mesmo observados. Variável: o que se registou.
+= Tempo de sono dos 900 alunos da escola, medido em 120
+1. População: os 900 alunos da escola.
+2. Amostra: os 120 inquiridos.
+3. Dimensão da amostra: 120.
+4. Variável: horas de sono, quantitativa contínua.
+# Boa amostra
+Escolhida ao acaso e com a mesma mistura da população. 120 alunos só do 12.º ano não representam a escola.
+! Amostra são as pessoas; 120 é a dimensão. Não respondas com o número quando pedem a amostra.
+~ Para provar a sopa basta uma colher, se a mexeres antes.
+
+@m-stfr
+? 12 em 30 ou 15 em 50: onde há mais?
+# Comparar grupos de tamanhos diferentes
+Frequência absoluta: quantas vezes. Relativa: que parte do total. Só a relativa deixa comparar turmas diferentes.
+| Transporte | nᵢ | fᵣ
+| Autocarro | 12 | 0,40
+| A pé | 9 | 0,30
+| Carro | 9 | 0,30
+| Total | 30 | 1
+= Fazer a conta
+1. Total: 12 + 9 + 9 = 30.
+2. Autocarro: 12 ÷ 30 = 0,40 = 40%.
+3. Na outra turma: 15 ÷ 50 = 30%.
+4. Há mais, em proporção, na primeira.
+! Se as relativas não somam 1 (ou 100%), há um erro, a não ser pequenos arredondamentos.
+~ Absoluta conta cabeças; relativa mede a fatia.
+
+@m-stfa
+? «No máximo 2» inclui o 2?
+# Traduzir
+| Frase | Sinal
+| no máximo 2 | ≤ 2
+| menos de 2 | < 2
+| pelo menos 2 | ≥ 2
+| mais de 2 | > 2
+# Acumular
+Somam-se as frequências desde a primeira linha até à que interessa.
+| Irmãos | nᵢ | acumulada
+| 0 | 6 | 6
+| 1 | 11 | 17
+| 2 | 5 | 22
+| 3 | 3 | 25
+= Três perguntas
+1. No máximo 1: 17 ÷ 25 = 68%.
+2. Menos de 1: 6 ÷ 25 = 24%.
+3. Pelo menos 2: 5 + 3 = 8; ou 25 − 17 = 8. 32%.
+! O último valor da acumulada tem de ser o total.
+~ É subir uma escada: em cada degrau, contas também os que já subiste.
+
+@m-stmoda
+? A resposta é 11 ou é 1?
+# O valor, não a frequência
+A moda é o valor da variável que aparece mais vezes. Pode haver duas (bimodal) ou nenhuma. É a única medida que também serve para variáveis qualitativas.
+| Irmãos | 0 | 1 | 2 | 3
+| nᵢ | 6 | 11 | 5 | 3
+= Encontrar
+1. Maior frequência: 11.
+2. Pertence ao valor 1.
+3. Moda: 1 irmão.
+! Responder 11 é dizer quantas vezes, não o quê.
+~ A cor da moda é «azul», não é «37 pessoas».
+
+@m-stmedia
+? Porque não basta somar 0, 1, 2, 3 e dividir por 4?
+# Cada valor pesa o que vale
+Se 11 pessoas têm 1 irmão, o 1 entra 11 vezes. Multiplicar pela frequência é somar tudo de uma vez.
+| Irmãos | nᵢ | xᵢ × nᵢ
+| 0 | 6 | 0
+| 1 | 11 | 11
+| 2 | 5 | 10
+| 3 | 3 | 9
+| Total | 25 | 30
+= Calcular
+1. Soma dos produtos: 30.
+2. Total de pessoas: 25.
+3. 30 ÷ 25 = 1,2 irmãos.
+4. Faz sentido? Está entre 0 e 3 e perto de 1, que é onde há mais gente.
+! 1,2 irmãos não existe, e está certo: a média não tem de ser um valor possível.
+~ Junta tudo num monte e reparte por igual.
+
+@m-stmed
+? Qual é o do meio quando são oito?
+# Ordenar primeiro
+Ímpar: o valor da posição (n + 1) ÷ 2. Par: a média dos dois do meio.
+= Dois casos
+1. 7, 3, 9, 4, 5. Ordena: 3, 4, 5, 7, 9. Posição 3: mediana 5.
+2. 3, 4, 5, 7, 9, 12. Posições 3 e 4: (5 + 7) ÷ 2 = 6.
+# Porque é útil
+Um valor muito grande não a puxa. Se o 9 fosse 90, a mediana continuava a ser 5 e a média subia muito.
+! A posição não é a mediana. Se n = 5, a posição é 3 e a mediana é o valor que lá está.
+~ Põe a turma por alturas e olha para quem está no meio.
+
+@m-stagr
+? Como fazes a média se só sabes que estão «entre 10 e 15»?
+# Um representante por classe
+Usa-se o ponto médio: (limite inferior + superior) ÷ 2. A média fica aproximada.
+| Classe | nᵢ | ponto médio | produto
+| [5, 10[ | 4 | 7,5 | 30
+| [10, 15[ | 10 | 12,5 | 125
+| [15, 20[ | 6 | 17,5 | 105
+| Total | 20 | | 260
+= Calcular
+1. Soma dos produtos: 260.
+2. Total: 20 (pessoas, não classes).
+3. 260 ÷ 20 = 13.
+! Dividir por 3, o número de classes, dá 86,7: impossível, porque os dados vão de 5 a 20.
+~ Cada classe manda um delegado falar por todos.
+
+@m-stquart
+? Onde fica o quarto mais baixo da turma?
+# Três cortes
+Q1: 25% dos dados abaixo. Mediana: 50%. Q3: 75%. Calcula-se a mediana e depois a mediana de cada metade.
+= 9 dados: 2, 4, 5, 7, 8, 10, 11, 13, 20
+1. Mediana: posição 5, é 8.
+2. Metade de baixo, sem o 8: 2, 4, 5, 7. Q1 = (4 + 5) ÷ 2 = 4,5.
+3. Metade de cima: 10, 11, 13, 20. Q3 = (11 + 13) ÷ 2 = 12.
+4. AIQ = 12 − 4,5 = 7,5.
+5. Amplitude: 20 − 2 = 18.
+! Com n ímpar, a mediana não entra em nenhuma das metades.
+~ A AIQ mede a largura da metade do meio e ignora os extremos.
+
+@m-stdp
+? Duas turmas com média 12. São iguais?
+# Dispersão
+Amplitude: máximo menos mínimo. Só vê as pontas. Desvio-padrão: a distância típica à média. Baixo: todos parecidos.
+= Notas 10, 12, 14
+1. Média: 12.
+2. Diferenças: −2, 0, 2. Quadrados: 4, 0, 4.
+3. Soma: 8. Divide por n − 1 = 2: 4.
+4. Raiz: s = 2.
+5. Notas 4, 12, 20: média 12, s = 8. Muito mais espalhada.
+! Sem a raiz tens a variância. Na calculadora, Sx divide por n − 1 (amostra) e σx por n.
+~ Dois alvos com o centro certo: num os tiros estão juntos, no outro por todo o lado.
+
+@m-sthist
+? Uma nota de 10 conta na classe [5, 10[ ou na [10, 15[?
+# Ler
+As barras estão encostadas porque a variável é contínua. A classe [a, b[ inclui a e não inclui b. A barra mais alta é a classe modal.
+| Classe | [0, 5[ | [5, 10[ | [10, 15[ | [15, 20]
+| nᵢ | 2 | 6 | 12 | 5
+= Perguntas
+1. O 10 está em [10, 15[.
+2. Classe modal: [10, 15[.
+3. Positivas: 12 + 5 = 17 em 25: 68%.
+4. Menos de 5: 2 em 25: 8%.
+! Classe modal é o intervalo, não a altura da barra.
+~ O parêntese virado para dentro abraça o número; o virado para fora empurra-o.
+
+@m-stbox
+? O bigode mais comprido tem mais gente?
+# Cinco números
+Mínimo, Q1, mediana, Q3, máximo. Quatro pedaços, cada um com cerca de 25% dos dados.
+= Mínimo 4, Q1 9, mediana 12, Q3 14, máximo 19
+1. Metade central entre 9 e 14: AIQ = 5.
+2. Amplitude: 19 − 4 = 15.
+3. Acima de 14: 25%.
+4. Bigode esquerdo (4 a 9) mais comprido do que o direito (14 a 19)? Iguais: 5 cada.
+5. Entre 12 e 14 há 25% muito juntos; entre 4 e 9, 25% espalhados.
+! Comprido quer dizer espalhado, não quer dizer mais dados.
+~ Quatro sacos com a mesma areia: uns largos e baixos, outros estreitos e altos.
+
+@m-stcorr
+? r = −0,95: a relação é fraca?
+# Sinal e força
+Sinal: positivo, sobem juntas; negativo, uma sobe e a outra desce. Força: distância a zero. −0,95 é muito forte.
+= Escolher r pela nuvem
+1. Sobe e está quase numa reta: 0,95.
+2. Desce, com pontos afastados: −0,5.
+3. Sem direção: perto de 0.
+4. Uma curva em U: r perto de 0, mas há relação. Só mede o que é linear.
+! Correlação não é causa. Gelados e afogamentos sobem juntos por causa do verão. E r nunca passa de 1 nem de −1.
+~ O sinal diz a direção da estrada; o valor, se está bem alcatroada.
+
+@m-streg
+? Mais uma hora de estudo vale quantos pontos?
+# Ler a equação
+ŷ = a x + b. Declive a: o que muda em ŷ por cada unidade de x. Ordenada b: ŷ quando x é 0.
+= ŷ = 1,5 x + 6, x horas de estudo, y nota
+1. Declive: por cada hora a mais, a nota prevista sobe 1,5 valores.
+2. Ordenada: sem estudar, prevê 6.
+3. Para 4 horas: 1,5 × 4 + 6 = 12.
+4. Para 20 horas: 36. Impossível: está fora dos dados.
+! É uma previsão média, não uma promessa. E só vale dentro do intervalo observado.
+~ O declive é a inclinação da rampa; a ordenada, a altura a que ela começa.
