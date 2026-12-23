@@ -57,7 +57,7 @@ function proximoPasso(p) {
 function cartaoPedido(p, comPasso) {
   const a = Loja.pessoa(p.uid), passo = comPasso ? proximoPasso(p) : '', n = Loja.propostasDe(p.id).filter(x => x.estado === 'pendente' && x.origem === 'proposta').length;
   return '<div class="ped">' + btnGuardar('pedidos', p.id, p.titulo) + '<button type="button" class="pedb" data-a="ver-pedido" data-id="' + esc(p.id) + '"><span class="pedl">' + pxPeca(pecaArea(p.area), 60) + '<span class="pedl-t"><span class="chips">' + chipArea(p.area) + (p.estado !== 'aberto' || comPasso ? chipEstado(p.estado) : '') + (Loja.vagasLivres(p) > 0 && (p.vagas || 1) > 1 ? '<span class="chip ok">' + (Loja.vagasLivres(p) === 1 ? 'Falta 1 na equipa' : 'Faltam ' + Loja.vagasLivres(p) + ' na equipa') + '</span>' : '') + (p.tipo !== 'projeto' ? '<span class="chip">' + esc(TIPO(p.tipo).nome) + '</span>' : '') + chipPrazo(p) + (p.oculto ? '<span class="chip bad">Oculto pela moderação</span>' : '') + '</span><strong class="pedt">' + esc(p.titulo) + '</strong></span></span>'
-    + (passo ? '<p class="passo">' + esc(passo) + '</p>' : '<p>' + esc(p.precisa) + '</p>')
+    + (passo ? '<p class="ped-passo">' + esc(passo) + '</p>' : '<p>' + esc(p.precisa) + '</p>')
     + '<span class="pe">' + avatar(a, 'p') + '<b>' + esc(a ? a.nome : 'Conta apagada') + '</b>' + (a && a.tipo === 'professor' ? '<span class="chip pri">Professor</span>' : '') + '<span>' + (p.estado === 'aberto' && n ? (n === 1 ? '1 proposta · ' : n + ' propostas · ') : '') + quando(p.criadoEm) + '</span></span></button></div>';
 }
 function cartaoPessoa(p) {

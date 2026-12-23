@@ -74,8 +74,6 @@ label.f{display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--
 .avatar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:600 1rem var(--f-display);color:#fff;flex:none}
 .avatar.sm{width:34px;height:34px;border-radius:8px;font-size:.82rem}
 .avatar.lg{width:76px;height:76px;border-radius:14px;font-size:1.7rem}
-.g0{background:var(--surface)} .g1{background:var(--surface)} .g2{background:var(--surface)}
-.g3{background:var(--surface)} .g4{background:var(--surface)} .g5{background:var(--surface)}
 
 /* início */
 .hero{position:relative;overflow:hidden;border-radius:14px;padding:26px;background:var(--surface);border:1px solid var(--line2);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
@@ -652,7 +650,6 @@ h1{line-height:1.05}
 .segs i.ok{background:var(--k-green)} .segs i.bad{background:var(--k-coral)} .segs i.cur{box-shadow:0 0 0 2px var(--px-ac)}
 
 /* Avatares nas cores do tema */
-.g0{background:var(--k-lilac)} .g1{background:var(--k-blue)} .g2{background:var(--k-coral)} .g3{background:var(--k-green)} .g4{background:var(--k-pink)} .g5{background:var(--k-yellow)}
 .avatar{color:var(--k-dark);font-family:var(--f-display);font-weight:600;border-radius:999px}
 .avatar.sm{border-radius:999px} .avatar.lg{border-radius:14px}
 .colors button{border-radius:10px}
@@ -1404,7 +1401,7 @@ html.x13light :focus-visible{outline:3px solid var(--line);outline-offset:2px}
 :where(html.x13light) .x12k>div{background-color:var(--surface)}
 :where(html.x13light) .x12sr{border-top-color:var(--line)}
 /* 1.17.2: no ecrã de entrada o aviso aparece em cima, sem tapar os botões */
-body:has(#x8onb) .toast{top:calc(14px + env(safe-area-inset-top,0px));bottom:auto;z-index:100000}
+body:has(#x8onb) .toast,body:has(.fe) .toast{top:calc(14px + env(safe-area-inset-top,0px));bottom:auto;z-index:100000}
 .accb{flex-wrap:wrap}
 
 /* 1.20 · ranking: separadores em dois níveis, distância ao da frente, convite */
@@ -1425,8 +1422,6 @@ html.x13light .x20gap.top b{color:var(--warn)}
 html.x13light .x20sub button[aria-selected="true"]{background:var(--surface)}
 
 /* 1.21 · loja: proteção da sequência e cores do perfil; cores extra do avatar */
-.g6{background:var(--surface)!important}.g7{background:var(--surface)!important}.g8{background:var(--surface)!important}
-.g9{background:var(--surface)!important}.g10{background:var(--surface)!important;color:#fff!important}.g11{background:var(--surface2)!important}
 .x21h{font:600 16px var(--f-body);margin:16px 0 8px}
 .x21frz{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--x8-s1)}
 .x21frz>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.x21frz span{color:var(--x8-ink2);font-size:14px}.x21frz b{font-size:16px}

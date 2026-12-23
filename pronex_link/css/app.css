@@ -119,7 +119,6 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc)}
 /* ---------- 7. Início ---------- */
 .ola{font:600 clamp(26px,7vw,34px)/1.1 var(--f-display)}
 .hero{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-lg);padding:22px 20px;background:var(--hero);color:#fff;display:flex;flex-direction:column;gap:16px}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--facetas) center/cover no-repeat;opacity:.55}
 .hero h2{font:600 24px/1.15 var(--f-display)}
 .hero p{font:400 15.5px/1.45 var(--f-body);color:var(--px-ac);max-width:46ch}
 .hero .acoes .btn{flex:1 1 170px}
@@ -215,7 +214,7 @@ input:focus,textarea:focus,select:focus{outline:0;border-color:var(--acc)}
 .ped,.pes{display:block;position:relative;padding:0}
 .pedb,.pesb{display:flex;flex-direction:column;gap:10px;width:100%;height:100%;text-align:left;padding:16px;border:0;background:transparent;color:inherit;border-radius:inherit;min-width:0}
 .pedb>.chips,.pesb>.topo{padding-right:40px}
-.ped p.passo{color:var(--ink);font-weight:600}
+.ped p.ped-passo{color:var(--ink);font-weight:600}
 .guard{position:absolute;top:6px;right:6px;z-index:1;width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--dim);display:grid;place-items:center}
 .guard:hover{background:var(--raise)}.guard svg{width:20px;height:20px}
 .guard[aria-pressed="true"]{color:var(--acc)}.guard[aria-pressed="true"] svg{fill:currentColor}
@@ -277,9 +276,6 @@ html.grande body{zoom:1.12}
 .av{border-radius:999px!important;color:#090B1A!important;font:600 17px var(--f-body);overflow:hidden!important}
 .av.p{width:34px;height:34px;font-size:14px}.av.lg{width:76px;height:76px;border-radius:14px!important;font-size:27px}.av.g{width:76px;height:76px;border-radius:14px!important;font-size:27px}
 .av img{width:100%;height:100%;object-fit:cover;display:block}.av.ph{background:var(--bg2)!important}
-.g0{background:var(--pri)!important}.g1{background:var(--px-ac)!important}.g2{background:var(--bad)!important}.g3{background:var(--ok)!important}.g4{background:#E879C0!important}.g5{background:var(--warn)!important}
-.g6{background:var(--surface)!important}.g7{background:var(--surface)!important}.g8{background:var(--surface)!important}
-.g9{background:var(--surface)!important}.g10{background:var(--surface)!important;color:#fff!important}.g11{background:var(--surface2)!important}
 .cores{display:flex;flex-wrap:wrap;gap:10px}.cores button{width:44px;height:44px;border:0;cursor:pointer}
 .cores button[aria-checked="true"]{outline:3px solid var(--acc);outline-offset:3px}
 /* cabeçalho do perfil (phead da Pronex_Study) */
@@ -517,7 +513,7 @@ details.recolher[open] summary{margin-bottom:8px}
 .chip.exame{border-style:dashed}
 .duv h1{margin:10px 0 8px;font-size:clamp(20px,3vw,26px);overflow-wrap:anywhere}
 .dresp{position:relative}.dresp.escolhida{border-color:var(--ok,var(--ok))}
-.chip.prof{background:var(--acc);color:var(--ink);border-color:transparent}html.claro .chip.prof{color:#fff}
+.chip.prof{background:var(--pri-soft);color:var(--ink);border-color:transparent}
 .selo-r{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--ok,var(--ok));margin-bottom:6px}.selo-r svg{width:16px;height:16px}
 .btn.ok{border-color:var(--ok,var(--ok));color:var(--ok,var(--ok))}
 .ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0}.ficha dt{color:var(--muted);font-size:15px}.ficha dd{margin:0;overflow-wrap:anywhere}
@@ -680,3 +676,6 @@ details.hist1 ol{list-style:none;margin:8px 0 0;padding:0}
 details.hist1 li{display:flex;justify-content:space-between;gap:12px;padding:8px 0 8px 14px;border-left:2px solid var(--line)}
 details.hist1 li:last-child{border-left-color:var(--acc)}
 
+
+.pu{flex:none;min-width:44px;min-height:44px}
+.post-h .ligacao{min-height:44px}

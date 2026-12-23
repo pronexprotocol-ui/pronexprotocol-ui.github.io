@@ -397,7 +397,7 @@
       const pt = S.desc ? null : R.find(x => x.d.tipo !== 'ex' && x.tc >= 1 && x.cob >= .3), perto = pt ? pt.d : null, viz = vizinhos(R.filter(x => x.cob >= .3 && x.tc >= 1), perto, 4);
       const L = [perto ? 'Não encontrei exatamente isso na matéria da app' + (did ? ' de ' + nomeDisc(did) : '') + '. O mais próximo que há:' : 'Não encontrei isso na matéria da app' + (did ? ' de ' + nomeDisc(did) : '') + '.'];
       if (perto) { L.push(texDoc(perto)); est.ult = perto; est.did = perto.did; }
-      else L.push('Experimenta escrever só o nome da matéria (por exemplo «mediana» ou «complemento direto»), ou confirma no manual.');
+      else L.push('Experimenta escrever só o nome da matéria (por exemplo «mediana» ou «complemento direto»), ou confirma com o teu professor.');
       return { text: L.join('\n'), conf: 0, sugestoes: viz, fonte: perto ? fonteDe(perto) : '', acoes: perto && !p.o ? acoesDe(perto) : [], modelo: true, ctx: R.slice(0, 2).map(x => simples(texDoc(x.d))).join('\n\n'), naoSei: true };
     }
     let d = top.d;
@@ -538,7 +538,7 @@
         try {
           if (p.onEstado) p.onEstado(e0 === 'pronto' ? 'O Nex está a escrever…' : 'A carregar o modelo do Nex…');
           const t = await M.gerar([{ role: 'system', content: SYS }, { role: 'user', content: 'MATÉRIA:\n' + curto(r.ctx || simples(r.text), 1500) + '\n\nPEDIDO DO ALUNO: ' + (r.pedido || q) }], p.onText);
-          if (t && t.length > 20) { try { aiQuotaOk(); } catch (e) { } r.base = r.text; r.text = t; r.fx = null; r.fonte = 'Escrito pelo modelo no teu dispositivo, a partir da matéria da app. Pode errar: confirma no manual.'; if (r.naoSei) r.sugestoes = []; }
+          if (t && t.length > 20) { try { aiQuotaOk(); } catch (e) { } r.base = r.text; r.text = t; r.fx = null; r.fonte = 'Escrito pelo modelo no teu dispositivo, a partir da matéria da app. Pode errar: confirma com o teu professor.'; if (r.naoSei) r.sugestoes = []; }
         } catch (e) { /* fica a resposta da matéria */ }
       } else if (r.naoSei && e0 === 'nao' && !est.ofereceu && !p.o) { est.ofereceu = 1; r.acoes = (r.acoes || []).concat([{ t: 'Instalar o modelo opcional do Nex', a: 'inst' }]); r.text += '\nPara perguntas fora da matéria podes instalar o modelo opcional do Nex (descarrega uma vez, por Wi-Fi).'; }
     }
@@ -635,7 +635,7 @@
       '<div class="msgs" id="tmsgs" aria-live="polite">' + (TUTOR.length ? msgs : vazio) + '</div>' +
       (rapidos.length ? '<div class="x11tq" role="group" aria-label="Sugestões">' + rapidos.slice(0, 5).map(s => '<button type="button" data-sug="' + E(s) + '"' + (tutorBusy ? ' disabled' : '') + '>' + E(s) + '</button>').join('') + '</div>' : '<div class="x11tq" hidden></div>') +
       '<form class="composer" id="tu-f"><input type="text" id="tu-in" maxlength="600" placeholder="Pergunta ao Nex…" autocomplete="off" aria-label="Pergunta ao Nex"><button class="x8p l sm" type="submit"' + (tutorBusy ? ' disabled' : '') + '>Enviar</button></form>' +
-      '<p class="nxfine">O Nex responde com a matéria da app e pode não ter tudo: confirma no manual.' + (me === 'nao' ? ' <button type="button" class="xdlink" id="nex-inst">Instalar o modelo opcional (' + IA8.MOD.leve.mb + ')</button>' : '') + '</p></div>';
+      '<p class="nxfine">O Nex responde com a matéria da app e pode não ter tudo: confirma com o teu professor.' + (me === 'nao' ? ' <button type="button" class="xdlink" id="nex-inst">Instalar o modelo opcional (' + IA8.MOD.leve.mb + ')</button>' : '') + '</p></div>';
   };
   window.askTutor = async function (q) {
     q = String(q || '').trim();

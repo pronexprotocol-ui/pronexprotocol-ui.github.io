@@ -48,7 +48,7 @@ html body .apr-pq input{width:100%;min-height:48px;padding:0 14px 0 42px;font-si
 .au-tit h1{margin:0;overflow-wrap:anywhere}
 .au-tit p{margin:6px 0 0;font:400 16px/1.4 var(--f-body);color:var(--muted)}
 .au-txt{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;margin-top:28px;min-width:0}
-.au-txt>*,.au-f>*{min-width:0}.au-txt>div:empty{display:none}
+.au-txt>*,.au-f>*{min-width:0}.au-txt>div:empty:not(.au-fim){display:none}.au-fim{height:1px}
 .au h2{margin:0 0 8px;font:600 23px/1.28 var(--f-display);text-wrap:balance}
 .au p{margin:0;text-wrap:pretty}
 .au-b p+p,.au-b p+ul,.au-b p+ol,.au-b ul+p,.au-b ol+p,.au-b .tbl+p,.au-b p+.tbl,.au-b pre+p,.au-b p+pre,.au-b ol+pre,.au-b pre+ol,.au-b .tbl+ol,.au-b .tbl+ul{margin-top:12px}

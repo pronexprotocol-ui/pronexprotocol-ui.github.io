@@ -73,7 +73,7 @@ html body .btn.pri,html body .x8p.l,html body .x8p.pri,html body .nvgo,html body
 html body .btn.pri:hover,html body .x8p.l:hover,html body .x8p.pri:hover,html body .btn.branco:hover{background:var(--pri-h)}
 html body .btn.ghost,html body .x8p.gh,html body .btn.vidro{background:transparent;color:var(--px-ac);border:0}
 /* fotografia de perfil por pôr: a inicial sobre a cor que a pessoa escolheu */
-html body :is(.avatar,.av){color:#fff!important}html body :is(.avatar,.av).g0{background:#1E59CD}html body :is(.avatar,.av).g1{background:#A12433}html body :is(.avatar,.av).g2{background:#006D42}html body :is(.avatar,.av).g3{background:#6941A1}html body :is(.avatar,.av).g4{background:#933E00}html body :is(.avatar,.av).g5{background:#096868}html body :is(.avatar,.av).g6{background:#94296F}html body :is(.avatar,.av).g7{background:#715703}html body :is(.avatar,.av).g8{background:#03628D}html body :is(.avatar,.av).g9{background:#78512A}html body :is(.avatar,.av).g10{background:#3D4A5C}html body :is(.avatar,.av).g11{background:#14181F}
+html body :is(.avatar,.av){color:#fff!important}html body :is(.avatar,.av,.colors button).g0{background:#1E59CD}html body :is(.avatar,.av,.colors button).g1{background:#A12433}html body :is(.avatar,.av,.colors button).g2{background:#006D42}html body :is(.avatar,.av,.colors button).g3{background:#6941A1}html body :is(.avatar,.av,.colors button).g4{background:#933E00}html body :is(.avatar,.av,.colors button).g5{background:#096868}html body :is(.avatar,.av,.colors button).g6{background:#7B2F9E}html body :is(.avatar,.av,.colors button).g7{background:#03628D}html body :is(.avatar,.av,.colors button).g8{background:#4B6600}html body :is(.avatar,.av,.colors button).g9{background:#B0390E}html body :is(.avatar,.av,.colors button).g10{background:#2F347E}html body :is(.avatar,.av,.colors button).g11{background:#855D00}
 html body .btn.ghost:hover,html body .x8p.gh:hover{background:var(--surface2)}
 html body .btn.perigo{background:var(--bad-soft);color:var(--bad)}
 html body .btn:disabled,html body .x8p:disabled{opacity:.5;cursor:default}
@@ -289,7 +289,7 @@ html body .mis .mi{background:none;color:var(--muted)}html body .mis.done .mi{co
 html body .bar i{background:var(--pri)}html body .bar i.ok{background:var(--ok)}
 html body .week i{background:var(--surface2);border-radius:4px}html body .week i.on{background:color-mix(in srgb,var(--px-ac) 55%,var(--surface2))}html body .week i.today{background:var(--px-ac)}
 .fp{display:grid;gap:36px;margin-top:36px}
-.fp-t{display:grid;grid-template-columns:minmax(0,1fr)}
+#fp-at{margin-top:40px}.fp-t{display:grid;grid-template-columns:minmax(0,1fr)}
 .fp-t button{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:600 17px/1.25 var(--f-body);text-align:left;cursor:pointer}
 .fp-t button:last-child{border-bottom:0}.fp-t button:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 @media (min-width:900px){.fp{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}}
