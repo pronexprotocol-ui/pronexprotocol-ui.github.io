@@ -109,11 +109,11 @@ As aulas foram escritas a partir das fichas e fontes de cada disciplina e ainda 
 
 ## Perguntas e casos (desde 8.0.0)
 
-Pedido do Kaizer de 23-12-2026: as perguntas ficavam confusas. O que se encontrou nos 4294 exercícios e o que mudou:
+Pedido do Kaizer de 23-12-2026: as perguntas ficavam confusas. O que se encontrou nos 4294 exercícios e o que mudou (alguns juntavam mais do que uma causa):
 
 | Causa | Quantos | O que se fez |
 |---|---|---|
-| Tratavam por «você» («Explique», «Escreva») | mais de 330 | passaram a «tu» |
+| Tratavam por «você» («Explique», «Escreva») | 714 | passaram a «tu» |
 | Falavam de um manual que o aluno não tem | 209 enunciados e mais de 260 explicações | reescritos com a informação toda; a validação recusa novos |
 | Só faziam sentido depois de outro exercício («Que atalho usaste?») | 110 | cada um passou a contar a sua situação |
 | Perguntas pela negativa («Qual NÃO é…») | 18 | «Três destas são… Qual é a intrusa?» |
