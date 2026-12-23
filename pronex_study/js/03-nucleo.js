@@ -254,6 +254,7 @@ const needLogin=()=>BACKEND==='firebase'&&!fbUser;
 
 /* ================= Atualizações e novidades ================= */
 const CHANGELOG=[
+ {v:'8.0.3',d:'23 dez 2026',items:['A fotografia de perfil passa a encher o círculo.']},
  {v:'8.0.2',d:'23 dez 2026',items:['Acertos de alinhamento em Aprender, Praticar e Perfil.','No computador, o menu já não sobe quando chegas ao fundo da página.']},
  {v:'8.0.1',d:'23 dez 2026',items:['Sete casos passaram a dizer logo tudo o que é preciso para responder.']},
  {v:'8.0.0',d:'23 dez 2026',items:['A app tem um desenho novo, mais limpo: menos coisas em cada ecrã, letras próprias para ler e uma cor por matéria.','O Início diz-te o que fazer a seguir e traz uma pergunta por dia: um caso real em que tens de usar a matéria.','Há 142 casos novos nas dez matérias. Podes enviar um a um amigo, sem a resposta.','As perguntas foram revistas: tratam-te por tu, dizem tudo o que precisas de saber e já não falam de um manual que não tens.','Diz-nos o que queres conseguir e passamos a sugerir-te o que fazer: um exame, um logótipo, um projeto teu. Se quiseres, também por aviso no telemóvel.','O tema claro ou escuro acompanha o do teu telemóvel.']},

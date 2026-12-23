@@ -3,6 +3,9 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v8.0.3 · 23-12-2026 · a fotografia de perfil enche o círculo (Study 8.0.3, Freelancer 8.0.3)
+- **Corrigido:** no Mural, uma fotografia de perfil ao alto ficava com duas faixas escuras dos lados.
+
 ## site-v8.0.2 · 23-12-2026 · acertos de alinhamento (Study 8.0.2, Freelancer 8.0.2)
 - **Corrigido:** em Aprender, o certo dos tópicos já praticados aparecia encostado à direita do círculo. A classe `.pt` já era usada noutro sítio da app; a marca passa a `.tpt`, e a percentagem ao descarregar o Nex volta a ficar como era.
 - **Praticar:** Misturado e Modo exame têm ícone próprio, igual aos outros; as missões e as ferramentas ficam na mesma coluna da lista de cima.
