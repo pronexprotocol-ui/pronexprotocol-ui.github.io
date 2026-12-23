@@ -172,11 +172,11 @@ X13.applyTheme();
 {const _rp5=renderProfile;renderProfile=function(){const r=_rp5.apply(this,arguments);try{const el=document.getElementById('v-profile');if(profTab==='defs'&&!el.querySelector('.x13theme')){const a=el.querySelector('.x11a11y');if(a){a.insertAdjacentHTML('beforebegin',X13.themeHTML());X13.bindTheme(el);}}}catch(e){}return r;};}
 /* 1.13.1 · cartão App nas Definições: novidades, convidar colegas e página pública */
 const X13A=(()=>{
-  const SOBRE=APP_URL+'sobre/';
+  const SOBRE=new URL('../study.html',APP_URL).href;
   function clHTML(n){return CHANGELOG.slice(0,n||CHANGELOG.length).map(c=>'<div class="x13cl"><div class="x13clh"><b>Versão '+esc(c.v)+'</b><span>'+esc(c.d)+'</span></div><ul>'+c.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div>').join('');}
   function news(all){X11.sheet(all?'Histórico de versões':'O que há de novo','<p class="x8sub">'+(all?'Tudo o que mudou no Study.':'Atualizaste para a versão '+esc(APP_VERSION)+'.')+'</p>'+clHTML(all?0:1)+(all?'':'<button type="button" class="x8p w" id="x13-nw-all" style="width:100%;margin-top:14px">Ver todas as versões</button>'),{wide:true});
     const b=document.getElementById('x13-nw-all');if(b)b.onclick=()=>news(true);}
-  async function share(){const data={title:'PRONEX',text:'Estuda comigo no PRONEX Study: exercícios iguais aos do teste, fichas, cartões e ranking da turma.',url:SOBRE};
+  async function share(){const data={title:'PRONEX',text:'Estuda comigo no PRONEX Study: a matéria explicada, exercícios como os do teste, cartões e ranking da turma.',url:SOBRE};
     try{if(navigator.share){await navigator.share(data);return;}}catch(e){if(e&&e.name==='AbortError')return;}copy();}
   function copy(){const done=()=>toast('Link copiado.');try{navigator.clipboard.writeText(SOBRE).then(done,()=>toast(SOBRE));}catch(e){toast(SOBRE);}}
   function invite(){X11.sheet('Convidar colegas','<p class="x8sub">O código QR abre a app diretamente. O link leva à página de apresentação, com o que a app faz e como instalar.</p><div class="x13qr"><img src="icons/qr.png" alt="Código QR da PRONEX" width="168" height="168"></div><code class="x13lnk">'+esc(SOBRE)+'</code><div class="x8btns" style="margin-top:14px"><button type="button" class="x8p l sm" id="x13-sh">Partilhar</button><button type="button" class="x8p gh sm" id="x13-cp">Copiar link</button></div>');
@@ -185,7 +185,7 @@ const X13A=(()=>{
     (typeof IS_APP!=='undefined'&&IS_APP&&typeof isStandalone==='function'&&!isStandalone()?'<div class="x8row"><div class="rt"><b>Instalar a app</b><span>No ecrã principal e a funcionar sem internet</span></div><button type="button" class="x8p gh sm" id="x13-a-ins">Instalar</button></div>':'')+
     '<div class="x8row"><div class="rt"><b>Novidades</b><span>Versão '+esc(APP_VERSION)+' · o que mudou</span></div><button type="button" class="x8p gh sm" id="x13-a-nw">Ver</button></div>'+
     '<div class="x13qrin"><img src="icons/qr.png" alt="Código QR que abre a PRONEX" width="132" height="132"><div class="rt"><b>Convidar colegas</b><span>Mostra este código QR a um colega: ele aponta a câmara e abre a app. Ou envia-lhe o link.</span><div class="x8btns"><button type="button" class="x8p l sm" id="x13-a-sh">Partilhar</button><button type="button" class="x8p gh sm" id="x13-a-cp">Copiar link</button><button type="button" class="x8p gh sm" id="x13-a-inv">Ampliar</button></div></div></div>'+
-    '<div class="x8row"><a class="rt" href="sobre/" target="_blank" rel="noopener"><b>Página da app</b><span>Apresentação para quem ainda não a tem</span></a><span aria-hidden="true" style="font-size:20px;color:var(--x8-ink2)">↗</span></div>'+
+    '<div class="x8row"><a class="rt" href="../study.html" target="_blank" rel="noopener"><b>Página da app</b><span>Apresentação para quem ainda não a tem</span></a><span aria-hidden="true" style="font-size:20px;color:var(--x8-ink2)">↗</span></div>'+
     /* 1.40: as outras entradas da marca PRONEX (a app Freelancer e a página das apps no site) */
     '<div class="x8row"><a class="rt" href="../pronex_link/"><b>Trabalhos e Comunidade</b><span>No mesmo menu da PRONEX: pedidos, trabalhos e rede, com esta conta</span></a><span aria-hidden="true" style="font-size:20px;color:var(--x8-ink2)">›</span></div>'+
     '<div class="x8row"><a class="rt" href="#" role="button" data-pxg><b>Os meus registos e cópias</b><span>O que está guardado e as cópias deste aparelho</span></a><span aria-hidden="true" style="font-size:20px;color:var(--x8-ink2)">›</span></div>'+

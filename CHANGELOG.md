@@ -3,6 +3,23 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v7.0 · 23-12-2026 · aprender antes de praticar (Study 7.0.0, Freelancer 7.0.0)
+Pedido do Kaizer de 23-12: nem toda a gente sabe a matéria de cor, por isso cada tópico com exercícios passa a ter a explicação ao lado.
+- **Aulas:** 747, uma por tópico, em dez disciplinas (cerca de 102 mil palavras). Cada uma tem uma pergunta de arranque, a ideia em poucas palavras, uma imagem para a fixar, secções, um exemplo resolvido passo a passo, o erro mais comum, as palavras do glossário e duas perguntas rápidas. Os textos estão em `pronex_study/_aulas/`.
+- **Aprender:** separador novo em Estudar, com todos os tópicos da matéria por ano e tema, o que já foi lido e a aula seguinte. Endereços próprios: `#aprender` e `#aula/<matéria>/<tópico>`.
+- **Cartão do tópico:** tocar num tópico já não leva logo aos exercícios; mostra Aprender, Praticar e Rever.
+- **Pistas:** três por exercício, uma de cada vez. A terceira risca uma opção errada ou dá um passo, e conta como não ter acertado à primeira. Nenhuma diz a resposta (confirmado nos 4010 exercícios).
+- **Matéria no exercício:** abre a aula na parte que serve para a pergunta.
+- **Nex:** responde com as aulas (versão simples, exemplo resolvido, erro mais comum), faz um plano para o dia e abre a aula certa. O ecrã inicial tem cinco caminhos. Corrigido: perguntas curtas em que não reconhecia a palavra principal.
+- **Matérias mais claras:** cada tema abre e fecha; o ícone de cada tópico diz de que trata; Praticar ficou só com o que serve para praticar, e o mês, o objetivo, os pontos e a loja passaram para Perfil, Progresso.
+- **Pesquisa:** encontra aulas de todas as matérias (antes, só exercícios e fórmulas de Matemática).
+- **Peças 3D novas:** aula, pista, degraus, cuidado, ideia, pergunta, marcador, ampulheta e mapa.
+- **Código:** os estilos das disciplinas saíram do JavaScript para `css/disciplinas.css`; o trilho antigo, o arranque antigo, 105 classes e 24 KB de estilos sem uso saíram; todos os ícones do Study vêm da biblioteca comum.
+- **Corrigido:** faltava Estatística nos filtros das fórmulas; as letras das opções liam-se mal no tema claro; dois botões da correção apareciam colados.
+- **Convites:** o link para convidar colegas levava a uma página de apresentação da versão 1.44, com a mascote antiga. Passa a levar à página do Study no site; o endereço antigo continua a funcionar.
+- **Ensaio novo:** `.github/pronex/app/aulas.mjs` abre todas as aulas em 360 px e verifica as pistas, a pesquisa e o Nex.
+- **Registos:** só se acrescentou uma chave no aparelho, `x70-aulas` (as aulas lidas). Nada mudou de nome. As regras do Firestore não mudaram.
+
 ## site-v6.2 · 22-12-2026 · tudo mais liso e o Nex a falar (Study 6.2.0, Freelancer 6.2.0)
 Feito a partir da gravação do Kaizer de 22-12.
 - **O Nex em 3D corre à parte da página** (`comum/nex-fio.js`): deslizar, tocar e mudar de ecrã já não esperam por ele. Com o Nex à vista, o fio principal passou de 99 % para 26 % de ocupação num telemóvel lento simulado, e o ecrã de 36 para 60 imagens por segundo. Onde o aparelho não deixa, corre na página como antes.

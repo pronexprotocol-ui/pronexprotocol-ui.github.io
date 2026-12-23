@@ -11,12 +11,13 @@ Por isso a ordem conta, e um ficheiro pode usar o que os anteriores definiram.
 | `index.html` | Esqueleto da página: cabeçalho, ecrãs vazios (`#v-home`, `#v-study`, …) e a lista de *scripts* |
 | `css/` | Estilos (ver abaixo) |
 | `js/` | Código da app (ver abaixo) |
-| `disc/` | Conteúdo das disciplinas: `<id>.json` (mapa de conceitos, lições, exercícios) e `ferr_<id>.json` (fichas e glossário). Para acrescentar uma disciplina: os dois ficheiros, uma entrada em `DISC` (`js/disciplinas.js`), na lista `DISC` do `sw.js` e em `AREA`/`DNOME` do `js/nex.js` |
+| `disc/` | Conteúdo das disciplinas: `<id>.json` (mapa de conceitos e exercícios), `ferr_<id>.json` (fichas e glossário), `aulas_<id>.json` (a explicação de cada tópico) e `aulas_indice.json` (o que a pesquisa lê). Os das aulas são gerados: não se editam à mão. Para acrescentar uma disciplina: os ficheiros, uma entrada em `DISC` (`js/disciplinas.js`), na lista `DISC` do `sw.js` e em `AREA`/`DNOME` do `js/nex.js` |
+| `_aulas/` | 7.0: os textos das aulas, um ficheiro por disciplina, e `gerar.mjs`, que os passa para `disc/`. Como se escreve uma aula: `_aulas/LEIA-ME.md`. Não é publicado |
 | `sw.js` | *Service worker*: guarda a app para funcionar sem internet; a lista `FILES` tem de incluir todos os ficheiros de `css/` e `js/` |
 | `config.js` | Ligação ao Firebase (chaves públicas da app web) |
 | `ia-worker.js`, `py-worker.js` | Trabalhadores do modelo opcional do Nex (WebLLM) e do Python (Pyodide) |
 | `js/lib/` | Bibliotecas de outros guardadas na própria app (1.38: QRCode.js, com a licença ao lado). Não passam pelo ESLint nem pela verificação de segurança |
-| `icons/`, `fontes/`, `legal/`, `sobre/`, `screens/` | Ícones, tipos de letra, textos legais, página pública e capturas |
+| `icons/`, `fontes/`, `legal/`, `screens/` | Ícones, tipos de letra, textos legais e capturas |
 
 ## Estilos (`css/`)
 
@@ -24,9 +25,12 @@ Por isso a ordem conta, e um ficheiro pode usar o que os anteriores definiram.
 |---|---|
 | `base.css` | Tipos de letra e a primeira camada de estilos |
 | `nova.css` | Sistema visual atual (1.31+): cores, botões, superfícies, Início, disciplina, exercício, ranking, Nex, painel |
-| `app.css` | Estilos históricos de todos os ecrãs. Está ligado no início do `<body>` de propósito: tem de vir depois dos estilos que `js/disciplinas.js` e `js/cristal.js` injetam no `<head>` |
+| `disciplinas.css` | Trilho, sessão de exercícios e correção das disciplinas (até à 7.0 estes estilos eram postos na página por `js/disciplinas.js`) |
+| `aulas.css` | 7.0: Aprender, a página da aula, o cartão do tópico, as pistas e o arranque do Nex |
+| `app.css` | Estilos históricos de todos os ecrãs. Está ligado no início do `<body>` de propósito: tem de vir depois dos estilos que `js/cristal.js` injeta no `<head>` |
 
-Regra prática: o que é novo vai para `nova.css`, numa secção numerada.
+Regra prática: cada área nova tem a sua folha de estilos. Na 7.0 saíram 105 classes que nenhum ecrã usava.
+Os ícones vêm todos de `../comum/icones.js` (`pxIco`, ou `IC.<nome>` em `03-nucleo.js`): não se escrevem desenhos em SVG no código.
 
 ## Código (`js/`), pela ordem de carregamento
 
@@ -44,6 +48,8 @@ Regra prática: o que é novo vai para `nova.css`, numa secção numerada.
 | `10-pontos-ligas.js` | XP a partir do histórico, níveis, ligas, rankings, «Os teus pontos», carteira na conta (`X16`) |
 | `11-arranque.js` | Arranque: o último ficheiro do núcleo |
 | `disciplinas.js` | Todas as disciplinas além da Matemática: trilho de conceitos, sessão de exercícios, correção, explicações, fichas e glossário (`XD`) |
+| `aulas.js` | 7.0: Aprender (`AULAS`): o índice dos tópicos de uma matéria, a página da aula, o cartão do tópico (Aprender, Praticar, Rever), o que já foi lido (`x70-aulas`) e a pesquisa em todas as matérias |
+| `ajuda.js` | 7.0: a ajuda durante um exercício (`AJUDA`): três pistas, uma de cada vez, e «Matéria», que abre a aula na parte que serve para a pergunta |
 | `foco.js` | 6.0: a matéria em foco (`FOCO`): Hoje, Praticar, Matérias, escolha da matéria, vídeo de boas-vindas e o Nex que acompanha o exercício. É o último script |
 | `nex.js` | O Nex: índice da matéria, pesquisa, respostas, exercícios na conversa, ecrã do Nex (`TNEX`) |
 | `cristal.js` | Elementos de cristal do visual: facetas, medalhas, fundos (`CR`) |
@@ -55,11 +61,20 @@ guardam a versão anterior, chamam-na e acrescentam a sua parte. Para saber tudo
 
 ## O Nex
 
-1. `nex.js` lê a matéria já carregada (`disc/*.json`, fichas, glossário, fórmulas de Matemática) e monta um índice no dispositivo.
-2. Responde com o texto da matéria: definição, diferença, exemplo, resumo, conta, exercício com correção, ou a explicação de um exercício («porque errei», «de outra forma», «outro parecido»).
+1. `nex.js` lê a matéria já carregada (`disc/*.json`, aulas, fichas, glossário, fórmulas de Matemática) e monta um índice no dispositivo.
+2. Responde com o texto da matéria: definição, diferença, exemplo resolvido, versão simples, erro mais comum, resumo, conta, plano do dia, exercício com correção, ou a explicação de um exercício («porque errei», «de outra forma», «outro parecido»). Por baixo da resposta, uma ligação abre a aula.
+   Sem dizer a matéria, responde pela que está em foco.
 3. O modelo opcional (`IA8`, em `06-entrada-definicoes.js`) só é usado se estiver instalado, para reescrever por outras palavras ou tentar o que não está na matéria. Se falhar, fica a resposta da matéria.
 
 Mensagens de crise (ver `CRISE_RE` em `03-nucleo.js`) nunca chegam ao Nex: mostram contactos de ajuda fixos.
+
+## Aulas e pistas (7.0)
+
+- Cada tópico com exercícios tem uma aula: pergunta de arranque, a ideia em poucas palavras, uma imagem para a fixar, secções, exemplo resolvido passo a passo, erro mais comum, palavras do glossário e duas perguntas rápidas. As perguntas rápidas não contam para o XP nem para o progresso.
+- O identificador da aula é o do tópico (`c-…`, `x-…` ou, em Matemática, `m-<chave de HELP>`): é por ele que a aula, os exercícios e o registo se encontram. Não se muda.
+- Endereços: `#aprender` (o índice) e `#aula/<disciplina>/<tópico>`.
+- As pistas saem da aula e da ficha do tópico: 1) de que se trata; 2) a regra; 3) um passo ou, na escolha múltipla, uma opção errada riscada. Nenhuma diz a resposta. Usar a terceira conta como não ter acertado à primeira.
+- `.github/pronex/app/aulas.mjs` abre todas as aulas a 360 px e confirma as pistas de todos os exercícios.
 
 ## Memória (1.36)
 
@@ -89,12 +104,12 @@ autorizado pelo seu sha256. Por isso:
 
 O mapa da app inteira está em `../ESTRUTURA.md`. O que toca a esta pasta:
 
-- Esta pasta tem os ecrãs **Hoje, Disciplinas, Nex e Ranking** (separador Estudar), **Turma** (Comunidade) e **Progresso** (Perfil). O manifesto é o do site (`../site.webmanifest`).
+- Esta pasta tem os ecrãs **Hoje, Aprender, Praticar, Matérias e Nex** (separador Estudar), **Turma** (Comunidade) e **Progresso** (Perfil). O manifesto é o do site (`../site.webmanifest`).
 - O menu não está aqui: `renderChrome` diz a `pxMenu` (`js/marca.js`) qual é o ecrã aberto (`menuV()`) e `pxMenu.abrir` chama `go(v)`. Cada ecrã do menu tem endereço (`MORADAS`, js/04): serve para vir de outra parte da app, recarregar e partilhar.
 - `resumoDoDia()` (js/11) guarda os números que o Início mostra em «O teu dia». `logout` apaga-os.
 - `css/marca.css` e `js/marca.js` são **iguais** nas duas pastas. O `<html>` tem `data-secao="study"`. O escudo é o de cristal com a coroa azul-clara (`icons/pronex-80.webp`), o logótipo correto da marca.
 - Os nomes antigos (`Pronex_Study`) ficam só no histórico de versões e nos campos de exportação de dados (`app:'Pronex_Study'`), que não mudam para não estragar cópias antigas.
-- A página `sobre/` é a apresentação pública e liga às páginas do site (`study.html`, `freelancer.html`).
+- A apresentação pública é a do site (`../study.html`). `sobre/` só leva para lá (7.0): tinha ecrãs e uma mascote antigos.
 
 ## Folhas (janelas por cima do ecrã)
 
@@ -104,16 +119,16 @@ devolve-o ao botão que a abriu. Uma folha nova só precisa de ter uma destas cl
 
 ## Ícone da app
 
-Os ícones em uso estão em `icons/v2/` e é para lá que apontam o `manifest.webmanifest`, o `index.html`, o `sw.js` e os avisos.
+Os ícones em uso estão em `icons/v3/` e é para lá que apontam o `../site.webmanifest`, o `index.html`, o `sw.js` e os avisos.
 Os ficheiros com o mesmo nome em `icons/` têm a mesma imagem e ficam só para as versões já instaladas.
-Para trocar o ícone outra vez, cria-se `icons/v3/` e mudam-se esses endereços: é o endereço novo que faz o Android atualizar o ícone da app instalada.
+Para trocar o ícone outra vez, cria-se `icons/v4/` e mudam-se esses endereços: é o endereço novo que faz o Android atualizar o ícone da app instalada.
 O ícone usa o logótipo real da PRONEX, só redimensionado, sobre uma placa e um fundo de cristal.
 
 ## Publicar uma versão
 
 1. Mudar `APP_VERSION` em `js/04-ecras.js` e acrescentar a entrada no `CHANGELOG` em `js/03-nucleo.js`.
 2. Mudar `VERSION` em `sw.js` (e a lista `FILES`, se houver ficheiros novos).
-3. Enviar para o ramo `disciplinas`, esperar pelos testes («Pronex_Study · testes») e juntar ao `main`.
+3. Enviar para o ramo `app-5`, esperar pelos testes («Pronex_Study · testes») e juntar ao `main`.
 
 Os testes também correm o ESLint ao código (`.github/pronex/app/study-lint.mjs`: variáveis por definir, chaves repetidas, código que nunca corre) e o orçamento de desempenho (`.github/pronex/orcamento.mjs`: o que a app descarrega para abrir, comprimido, não pode passar de 400 KB). Um ficheiro novo em `js/` tem de entrar no `index.html` e no `sw.js`; uma variável global nova usada antes de ser definida vai para a lista `EXTRA` do `study-lint.mjs`.
 

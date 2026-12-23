@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '6.2.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
+const APP_VERSION = '7.0.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -192,6 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '7.0.0', d: 'dezembro de 2026', itens: ['Em Estudar há um separador novo, Aprender: a explicação de cada tópico que tem exercícios, com exemplos resolvidos.', 'Durante um exercício podes pedir três pistas, uma de cada vez, sem ver a resposta.', 'O Nex explica com as aulas e faz-te um plano para o dia.'] },
   { v: '6.2.0', d: 'dezembro de 2026', itens: ['A app corre mais lisa: o Nex deixou de atrasar o deslize e a mudança de ecrã, e mexe-se ao ritmo do teu ecrã.', 'O vídeo de boas-vindas é novo: o Nex aparece em grande e explica a PRONEX em voz alta.', 'Os vídeos têm o dobro das imagens por segundo.'] },
   { v: '6.1.0', d: 'dezembro de 2026', itens: ['O Nex mudou de forma: é o guardião de cristal da PRONEX, com coroa, armadura e capa.', 'Tem 82 animações: procura contigo quando uma pesquisa não encontra nada, chama-te quando ainda não há conversas e faz «fixe» quando está tudo em dia.', 'Os vídeos foram todos refeitos com ele.'] },
   { v: '6.0.0', d: 'dezembro de 2026', itens: ['Trabalhos abre com uma capa e os dois caminhos que importam: publicar um pedido ou ver os abertos.', 'As áreas passaram a cartões com imagem, iguais aos das matérias e aos do site.', 'Em Estudar escolhes uma matéria e só essa fica à tua frente; as outras estão guardadas.', 'O Nex mudou: agora é um grifo de cristal em 3D. Há um vídeo de boas-vindas em Perfil, Definições.', 'Sons e animações em toda a app. Desligam-se em Perfil, Definições.'] },

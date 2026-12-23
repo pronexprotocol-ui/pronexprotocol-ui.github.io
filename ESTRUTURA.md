@@ -6,7 +6,7 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 | Separador | Ecrãs | Onde está o código | Endereço |
 |---|---|---|---|
 | **Início** | a marca, «O teu dia», serviços e as páginas do estúdio | `fonte/` (o site; o GitHub constrói-o para a raiz) | `/` |
-| **Estudar** | Hoje · Praticar · Matérias · Nex | `pronex_study/` | `/pronex_study/` + `#praticar` `#disciplinas` `#nex` |
+| **Estudar** | Hoje · Aprender · Praticar · Matérias · Nex | `pronex_study/` | `/pronex_study/` + `#aprender` `#praticar` `#disciplinas` `#nex`; uma aula: `#aula/<matéria>/<tópico>` |
 | | Dúvidas | `pronex_link/` | `/pronex_link/#estudo` |
 | **Trabalhos** | Resumo · Pedidos | `pronex_link/` | `/pronex_link/#trabalhos` `#pedidos` |
 | **Comunidade** | Publicações · Pessoas · Conversas | `pronex_link/` | `/pronex_link/#inicio` `#freelancers` `#conversas` |
@@ -36,6 +36,12 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 - **A abertura** (`comum/abertura.js`) e as imagens de arranque do iPhone (`comum/abertura/`).
 - **Como se fabrica:** `comum/_fabrico/filme/LEIA-ME.md`.
 
+## A versão 7: aprender antes de praticar
+- **Aprender** (`pronex_study/js/aulas.js`, textos em `pronex_study/_aulas/`): cada tópico com exercícios tem a sua explicação. Tocar num tópico abre um cartão com três caminhos: Aprender, Praticar e Rever.
+- **Pistas** (`pronex_study/js/ajuda.js`): três por exercício, da mais leve à mais forte, e «Matéria», que abre a aula na parte certa.
+- **Pesquisa:** encontra aulas de todas as matérias.
+- **Ícones:** todos os desenhos escritos no código do Study saíram; vêm de `comum/icones.js`.
+
 ## O que ainda são duas coisas (próximas etapas)
 - Dois perfis na base de dados (`perfis` e `link_pessoas`), dois tipos de publicações e de grupos, e duas caixas de conversas.
   Juntá-los mexe em dados das pessoas: faz-se por etapas, a acrescentar, com cópia e com as regras do Firestore autorizadas pelo Kaizer.
@@ -45,3 +51,4 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 - `.github/pronex/app/menu.mjs`: o menu é o mesmo nas três partes, e chega-se a todos os ecrãs por ele no telemóvel, no tablet e no computador.
 - O mesmo `menu.mjs` confirma as passagens entre partes; `e2e.mjs` e `link-e2e.mjs`, o sino único.
 - `.github/pronex/app/preservacao.mjs`: nenhum registo se perde ao atualizar.
+- `.github/pronex/app/aulas.mjs`: todos os tópicos têm aula, cabem num telemóvel pequeno e nenhuma pista diz a resposta.

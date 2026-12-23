@@ -30,4 +30,5 @@ Como se cumpre:
 - Ao mudar o aspeto do Nex, as imagens e o modelo mudam de pasta ou de nome (`comum/nex/guardiao/`, `comum/modelos/guardiao.json`), porque os aparelhos guardam os antigos.
 - Padrão único (6.0): informação em cartões `pxk` (`pxCartao` ou `fonte/_nao-publicar/cartoes.js`), sempre com capa; vídeo só pelo leitor `pxVideo`. Não se criam cartões nem leitores à parte.
 - Em Estudar mostra-se uma matéria de cada vez (`FOCO`); as outras ficam em Matérias.
+- Aulas (pedido do Kaizer de 23-12-2026): cada tópico com exercícios tem a sua explicação em `pronex_study/_aulas/`. Um tópico novo só se publica com a aula escrita (`aulas.mjs` falha se faltar). Nenhuma pista pode dizer a resposta.
 - Vídeos, capas, música e sons fazem-se com `comum/_fabrico/filme/` (ver `LEIA-ME.md`). Nada vem de bancos de imagens ou de som.

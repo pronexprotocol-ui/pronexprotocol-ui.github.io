@@ -99,3 +99,10 @@ Psicologia (`psicologia`, Psicologia B do 12.º ano) e História da Cultura e da
 a partir dos programas oficiais, porque não há manual carregado. Todos os itens têm `"pag": null` e `"fonte": "programa"`, e o topo do
 ficheiro tem um campo `nota` a dizê-lo. Só levam matéria consensual dos programas (autores, obras, datas e experiências clássicas).
 Quando houver manual, os itens devem ser revistos contra ele e ganhar a página.
+
+## Aulas (desde 7.0.0)
+
+Cada tópico com exercícios tem uma aula em `pronex_study/_aulas/<disciplina>.txt`. O formato e as regras de escrita estão em `pronex_study/_aulas/LEIA-ME.md`.
+Depois de mudar um texto corre-se `node pronex_study/_aulas/gerar.mjs`, que escreve `disc/aulas_<disciplina>.json` e o índice da pesquisa.
+O ensaio `app/aulas.mjs` falha se um tópico não tiver aula ou se os ficheiros gerados não corresponderem aos textos.
+As aulas foram escritas a partir das fichas e fontes de cada disciplina e ainda não foram revistas por professores.
