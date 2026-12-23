@@ -3,6 +3,16 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v8.0.2 · 23-12-2026 · acertos de alinhamento (Study 8.0.2, Freelancer 8.0.2)
+- **Corrigido:** em Aprender, o certo dos tópicos já praticados aparecia encostado à direita do círculo. A classe `.pt` já era usada noutro sítio da app; a marca passa a `.tpt`, e a percentagem ao descarregar o Nex volta a ficar como era.
+- **Praticar:** Misturado e Modo exame têm ícone próprio, igual aos outros; as missões e as ferramentas ficam na mesma coluna da lista de cima.
+- **Perfil:** saiu o cartão das proteções, que já estão ditas ao lado da liga; os quatro que ficam enchem a linha.
+- **Computador:** ao chegar ao fundo da página, o menu já não sobe.
+- **Janelas de computador estreitas:** as áreas de Trabalhos passam a uma coluna quando não cabem duas (havia palavras partidas a meio), os botões das publicações já não saem do cartão e o cartão da pessoa cabe no menu.
+- **Fotografias de perfil:** sempre em círculo, do mesmo modo em toda a app.
+- **Frases:** «Não percas a sequência» passa a «Já vais em N dias seguidos»; sem pedidos, «Ainda não há pedidos abertos».
+- **Ensaio:** `menu.mjs` ganha um quinto tamanho (1008 × 768) e confirma, em todos os ecrãs, que os ícones estão ao centro, que nenhuma palavra se parte e que nada sai dos cartões.
+
 ## site-v8.0.1 · 23-12-2026 · sete casos mais claros (Study 8.0.1, Freelancer 8.0.1)
 - **Corrigido:** «A mesma eleição, outra regra» só se percebia depois de responder ao caso anterior, e podia sair como pergunta do dia. Reli os 142 casos à procura do mesmo: sete passaram a dizer tudo o que é preciso (eleição, escalões do IRS, Sé Velha, três amigos e o mar, o colega do sorriso, o horóscopo e a data em Python). As respostas não mudaram.
 

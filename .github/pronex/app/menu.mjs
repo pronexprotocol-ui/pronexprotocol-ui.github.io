@@ -14,7 +14,7 @@ let falhas = 0;
 const ok = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ ') + m); if (!c) falhas++; };
 const ler = f => readFileSync(path.join(RAIZ, f), 'utf8');
 const NOMES = ['Início', 'Estudar', 'Trabalhos', 'Comunidade', 'Perfil'];
-const TAMANHOS = process.env.SO === 'pc' ? [['computador', 1366, 800]] : [['telemóvel estreito', 320, 640], ['telemóvel', 375, 812], ['tablet', 820, 1180], ['computador', 1366, 800]];
+const TAMANHOS = process.env.SO === 'pc' ? [['computador', 1366, 800]] : [['telemóvel estreito', 320, 640], ['telemóvel', 375, 812], ['tablet', 820, 1180], ['janela estreita', 1008, 768], ['computador', 1366, 800]];
 
 /* ---------- código: uma só definição ---------- */
 console.log('\n== código ==');
@@ -61,6 +61,20 @@ for (const [nome, W, H] of TAMANHOS) {
   const separadores = p => p.evaluate(pc => [...document.querySelectorAll(pc ? '#snav > a, .nav-links > li > a[data-pxt]' : '.tabbar > a')].filter(a => a.offsetHeight).map(a => ({ n: a.querySelector('span').textContent.trim(), atual: a.getAttribute('aria-current') || '', h: Math.round(a.getBoundingClientRect().height), url: a.href, cabe: (s => { const r = s.getBoundingClientRect(), v = a.getBoundingClientRect(); return s.scrollWidth <= s.clientWidth + 1 || getComputedStyle(s).display === 'inline' ? r.left >= -0.5 && r.right <= innerWidth + 0.5 && r.width <= v.width + 1 : false; })(a.querySelector('span')) })), pc);
   const limpo = async p => { await p.waitForTimeout(350); await p.evaluate(() => document.querySelectorAll('.nsheet,.nsheet-bg,.x8sheet,.x8sheet-bg,.folha .x').forEach(e => (e.classList.contains('x') ? e.click() : e.remove()))); };
 
+  // 8.0.2: um ícone sozinho dentro de um botão ou de um círculo tem de estar mesmo ao centro
+  const tortos = p => p.evaluate(() => [...document.querySelectorAll('svg')].filter(s => { const c = s.parentElement, r = s.getBoundingClientRect(), v = c.getBoundingClientRect(), e = getComputedStyle(c);
+    if (!r.width || c.children.length !== 1 || c.textContent.trim() || v.width > 72 || Math.abs(v.width - v.height) > 6 || !/grid|flex/.test(e.display)) return false;
+    return Math.abs(r.x + r.width / 2 - v.x - v.width / 2) > 1.2 || Math.abs(r.y + r.height / 2 - v.y - v.height / 2) > 1.2; }).map(s => location.pathname.split('/')[1] + location.hash + ' .' + s.parentElement.className));
+  const foraDoCentro = new Set();
+  // 8.0.2: nenhuma palavra se parte a meio por falta de espaço («Fotografi-a»), e no computador o cartão da pessoa cabe no menu
+  const partidas = p => p.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), r = document.createRange(), maus = [];
+    while (w.nextNode()) { const n = w.currentNode, e = n.parentElement; if (!e || !e.offsetHeight || e.closest('script,style,pre,code,textarea,[hidden]')) continue;
+      for (const m of n.data.matchAll(/[\p{L}]{4,}/gu)) { r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); const c = [...r.getClientRects()].filter(x => x.width > 1); if (c.length > 1 && c[c.length - 1].top - c[0].top > 6) maus.push(location.pathname.split('/')[1] + location.hash + ' «' + m[0] + '»'); } }
+    for (const c of document.querySelectorAll('.card, .post-a, .folha')) { if (!c.offsetHeight || /auto|scroll|hidden|clip/.test(getComputedStyle(c).overflowX)) continue; const v = c.getBoundingClientRect(); const f = [...c.querySelectorAll('button, a, b, p, span')].find(e => { const r = e.getBoundingClientRect(); return r.width && r.right > v.right + 2 && !e.closest('.pxsr,.vh') && ![...(function* () { for (let q = e.parentElement; q && q !== c; q = q.parentElement) yield q; })()].some(q => /auto|scroll|hidden|clip/.test(getComputedStyle(q).overflowX)); }); if (f) maus.push(location.pathname.split('/')[1] + location.hash + ' «' + (f.textContent.trim().slice(0, 24) || f.className) + '» sai do cartão'); }
+    const s = document.querySelector('.side'), c = document.getElementById('sidecard'); if (s && c && c.offsetHeight && c.getBoundingClientRect().bottom > innerHeight + 1) maus.push(location.pathname.split('/')[1] + location.hash + ' cartão da pessoa cortado');
+    return maus; });
+  const cortadas = new Set();
+
   // visitante sem conta: vê o site, com o menu, e não vê «O teu dia»
   { const [c, p] = await contexto(null); await p.goto(BASE + '/'); ok((await separadores(p)).map(x => x.n).join() === NOMES.join(), 'visitante: o Início tem os cinco separadores'); ok(!(await p.isVisible('#teu-dia')), 'visitante: não vê «O teu dia»'); await c.close(); }
   // o cartão do topo de cada página do site começa por baixo do cabeçalho e da faixa dos separadores
@@ -103,8 +117,15 @@ for (const [nome, W, H] of TAMANHOS) {
       return { s: a ? a.querySelector('span').textContent : '', t: t ? t.querySelector('span').textContent : '', texto: vista ? vista.innerText.trim().length : 0, sobra: document.documentElement.scrollWidth - innerWidth, onde: location.pathname + location.hash }; }, pc);
     const bom = r.s === s && r.t === t.n && r.texto > 10 && r.sobra <= 0; if (bom) vistos++;
     if (!bom) ok(false, t.n + ' › ' + s + ' ' + JSON.stringify(r));
+    for (const x of await tortos(p)) foraDoCentro.add(x); for (const x of await partidas(p)) cortadas.add(x);
   }
   ok(vistos === MENU.reduce((a, t) => a + t.subs.length, 0), 'chega-se a todos os ecrãs pelo menu (' + vistos + ')');
+  // Aprender, em cada matéria, com um tópico já praticado, outro a meio e outro por ver
+  for (const d of ['mat', 'filosofia']) { await p.evaluate(d => localStorage.setItem('x30-foco', d), d); await p.goto(BASE + '/#x'); await p.goto(BASE + '/pronex_study/#aprender'); await p.waitForSelector('.tpt', { timeout: 15000 }).catch(() => {}); await limpo(p);
+    await p.evaluate(() => { const [a, b] = document.querySelectorAll('.tpt'); a.className = 'tpt ja'; a.innerHTML = pxIco('certo', 14); b.className = 'tpt meio'; }); for (const x of await tortos(p)) foraDoCentro.add(x); }
+  await p.evaluate(() => localStorage.setItem('x30-foco', 'psicologia'));
+  ok(!cortadas.size, 'nenhuma palavra partida a meio, nada sai dos cartões e o menu cabe no ecrã' + (cortadas.size ? ': ' + [...cortadas].slice(0, 12).join(' | ') : ''));
+  ok(!foraDoCentro.size, 'os ícones estão ao centro dos seus botões' + (foraDoCentro.size ? ': ' + [...foraDoCentro].slice(0, 8).join(' | ') : ''));
 
   // tudo ligado: do Início abre-se uma disciplina e uma área; do Study passa-se uma pergunta e uma pesquisa para o Freelancer, já escritas
   await p.goto(BASE + '/pronex_study/#disciplina/psicologia'); await p.waitForFunction(() => /Psicologia/.test((document.querySelector('#v-disc h1') || {}).textContent || ''), null, { timeout: 15000 }).catch(() => {});

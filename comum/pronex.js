@@ -32,7 +32,7 @@
   var MAT = { matematica: 'mat', filosofia: 'filosofia', portugues: 'portugues', ingles: 'ingles', desenho: 'desenho', teologia: 'teologia', modelacao3d: 'modelacao3d', python: 'python', psicologia: 'psicologia', hca: 'hca' };
   var ICONE = { alvo: 'alvo', ampulheta: 'relogio', aula: 'livro', codigo: 'codigo', cubo: 'cubo', pincel: 'pincel', barras: 'barras', bau: 'moeda', cadeado: 'cadeado', caixa_vazia: 'documento', calendario: 'calendario', cartao_digital: 'telemovel', cartoes: 'cartoes', comunidade: 'comunidade', cuidado: 'alerta', degraus: 'lista', design: 'paleta',
     estudar: 'livro', feito: 'certoc', ficha: 'prova', foguetao: 'subida', foto: 'camara', ideia: 'ideia', inicio: 'inicio', juntos: 'comunidade', lupa: 'procurar', mapa: 'mapa', marca_site: 'globo', marcador: 'marcador', moeda: 'carteira', neuronio: 'cerebro', ofensiva: 'chama', outra: 'mais3', pagina_unica: 'documento',
-    perfil: 'perfil', pergunta: 'ajuda', pista: 'ideia', quimica: 'frasco', renovar: 'repetir', sino: 'avisos', site_pro: 'portatil', som: 'som', texto: 'texto', trabalhos: 'trabalhos', trofeu: 'trofeu', video: 'video', xp: 'raio', liga_bronze: 'escudo', liga_prata: 'escudo', liga_ouro: 'escudo', liga_safira: 'escudo', liga_diamante: 'escudo' };
+    perfil: 'perfil', pergunta: 'ajuda', pista: 'ideia', quimica: 'frasco', renovar: 'repetir', sino: 'avisos', site_pro: 'portatil', som: 'som', texto: 'texto', trabalhos: 'trabalhos', trofeu: 'trofeu', video: 'video', xp: 'raio', misto: 'misto', cronometro: 'cronometro', liga_bronze: 'escudo', liga_prata: 'escudo', liga_ouro: 'escudo', liga_safira: 'escudo', liga_diamante: 'escudo' };
   window.pxPeca = function (nome, px, classe) {
     if (MAT[nome]) return pxSinal(MAT[nome], Math.min(px, 64));
     var g = Math.round(Math.max(20, Math.min(40, px * .5)));
@@ -80,7 +80,7 @@
     var r = pxResumoDe('study'), d = new Date(), hoje = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); if (!r) return '';
     var feitos = r.dia === hoje ? r.hoje || 0 : 0, falta = Math.max(0, (r.meta || 15) - feitos);
     if (!falta) return pxPonte({ peca: 'feito', titulo: 'Objetivo de estudo cumprido', texto: r.seq ? r.seq + (r.seq === 1 ? ' dia seguido' : ' dias seguidos') : 'Volta amanhã para continuar', href: STUDY });
-    return pxPonte({ peca: 'estudar', titulo: falta === 1 ? 'Falta 1 exercício hoje' : 'Faltam ' + falta + ' exercícios hoje', texto: r.seq ? 'Não percas a sequência de ' + r.seq + (r.seq === 1 ? ' dia' : ' dias') : 'Continua onde ficaste', href: STUDY });
+    return pxPonte({ peca: 'estudar', titulo: falta === 1 ? 'Falta 1 exercício hoje' : 'Faltam ' + falta + ' exercícios hoje', texto: r.seq > 1 ? 'Já vais em ' + r.seq + ' dias seguidos' : 'Continua onde ficaste', href: STUDY });
   };
 
   /* ---------- 4. Pesquisa cruzada: ecrãs e disciplinas ----------

@@ -29,6 +29,8 @@ p{margin:0}
 .sidecard{margin-top:auto;border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--surface)}
 .main{min-width:0;padding-block:22px}
 .topbar{display:none}
+/* no computador, o espaço do fim fica dentro do conteúdo: no corpo, empurrava o menu para cima ao chegar ao fundo */
+@media (min-width:901px){body{padding-bottom:0}.main{padding-bottom:72px}}
 @media (max-width:900px){
   .shell{grid-template-columns:minmax(0,1fr);gap:0}
   .side{display:none}
@@ -608,7 +610,7 @@ h1{line-height:1.05}
 .tag{border-radius:10px}
 
 /* Estatísticas do topo: número grosso e ícone colorido */
-.chipstat{background:transparent;border:0;font:600 1rem var(--f-display);padding:4px 6px;gap:4px}
+.chipstat{background:transparent;border:0;font:600 1rem var(--f-body);padding:4px 6px;gap:4px}
 .chipstat svg{width:18px;height:18px}
 .flame{color:var(--bad)} .bolt{color:var(--k-blue)}
 .chipstat.frz{color:var(--px-ac)}

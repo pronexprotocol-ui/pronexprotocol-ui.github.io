@@ -147,7 +147,7 @@ html.x13light body .chap.crband{color:var(--ink)}
   /* Turma e Perfil: largura de leitura */
   html body #v-comm .sect:has(>.mural),html body #v-comm .sect:has(>.seg){max-width:820px}
   html body #v-profile{max-width:1040px}
-  html body #v-profile .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+  html body #v-profile .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
   html body #v-profile .badges{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 }
 @media (min-width:1100px){html body #v-study .subjects.big{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #v-study .subjects.big .subj{grid-column:auto!important}}

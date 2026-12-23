@@ -73,7 +73,7 @@ html body .btn.pri,html body .x8p.l,html body .x8p.pri,html body .nvgo,html body
 html body .btn.pri:hover,html body .x8p.l:hover,html body .x8p.pri:hover,html body .btn.branco:hover{background:var(--pri-h)}
 html body .btn.ghost,html body .x8p.gh,html body .btn.vidro{background:transparent;color:var(--px-ac);border:0}
 /* fotografia de perfil por pôr: a inicial sobre a cor que a pessoa escolheu */
-html body :is(.avatar,.av){color:#fff!important}html body :is(.avatar,.av,.colors button).g0{background:#1E59CD}html body :is(.avatar,.av,.colors button).g1{background:#A12433}html body :is(.avatar,.av,.colors button).g2{background:#006D42}html body :is(.avatar,.av,.colors button).g3{background:#6941A1}html body :is(.avatar,.av,.colors button).g4{background:#933E00}html body :is(.avatar,.av,.colors button).g5{background:#096868}html body :is(.avatar,.av,.colors button).g6{background:#7B2F9E}html body :is(.avatar,.av,.colors button).g7{background:#03628D}html body :is(.avatar,.av,.colors button).g8{background:#4B6600}html body :is(.avatar,.av,.colors button).g9{background:#B0390E}html body :is(.avatar,.av,.colors button).g10{background:#2F347E}html body :is(.avatar,.av,.colors button).g11{background:#855D00}
+html body :is(.avatar,.av){color:#fff!important}html body :is(.avatar,.av):not(.pxs0){border-radius:50%!important}html body :is(.avatar,.av)>img{width:100%;height:100%;object-fit:cover;border-radius:inherit}html body :is(.avatar,.av,.colors button).g0{background:#1E59CD}html body :is(.avatar,.av,.colors button).g1{background:#A12433}html body :is(.avatar,.av,.colors button).g2{background:#006D42}html body :is(.avatar,.av,.colors button).g3{background:#6941A1}html body :is(.avatar,.av,.colors button).g4{background:#933E00}html body :is(.avatar,.av,.colors button).g5{background:#096868}html body :is(.avatar,.av,.colors button).g6{background:#7B2F9E}html body :is(.avatar,.av,.colors button).g7{background:#03628D}html body :is(.avatar,.av,.colors button).g8{background:#4B6600}html body :is(.avatar,.av,.colors button).g9{background:#B0390E}html body :is(.avatar,.av,.colors button).g10{background:#2F347E}html body :is(.avatar,.av,.colors button).g11{background:#855D00}
 html body .btn.ghost:hover,html body .x8p.gh:hover{background:var(--surface2)}
 html body .btn.perigo{background:var(--bad-soft);color:var(--bad)}
 html body .btn:disabled,html body .x8p:disabled{opacity:.5;cursor:default}
@@ -152,6 +152,8 @@ html body .topbar::after{content:none}
   html body .snav .pxf a{min-height:40px;font-weight:400;font-size:16px}
   html body .snav .pxf a[aria-current]{background:none;color:var(--px-ac);font-weight:600;box-shadow:none}
 }
+/* ecrãs de portátil, mais baixos: o menu aperta um pouco para o cartão da pessoa caber inteiro */
+@media (min-width:901px) and (max-height:840px){html body .side{padding-block:16px;gap:12px}html body .snav{gap:0}html body .snav a,html body .snav button{min-height:44px}html body .snav .pxf{gap:0}html body .snav .pxf a{min-height:34px}html body .snav hr{margin-block:6px}}
 html body .pxb{background:var(--bad);color:var(--bg);font:600 12px/18px var(--f-body)}
 html.x13light body .pxb,html.claro body .pxb{color:#fff}
 
@@ -169,7 +171,8 @@ html.x13light body .pxb,html.claro body .pxb{color:#fff}
 .pxk .prog{margin-top:6px;max-width:220px}
 .pxk-s,.lin-n{flex:none;font:600 16px/1.2 var(--f-body);font-style:normal;color:var(--px-ac);font-variant-numeric:tabular-nums}
 .pxks{display:grid;grid-template-columns:minmax(0,1fr)}
-@media (min-width:900px){.pxks.dois{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}.pxks.dois>.pxk:nth-last-child(2):nth-child(odd){border-bottom:0}}
+/* duas colunas só quando cabem mesmo (270 px cada); o recorte tira o traço da última linha, tenha ela uma ou duas */
+@media (min-width:900px){.pxks.dois{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(270px,calc(50% - 24px))),1fr));column-gap:48px;clip-path:inset(-8px -8px 1px)}}
 /* com imagem de uma pessoa (portefólio): a imagem inteira em cima e o texto por baixo */
 .pxk.com-img{flex-direction:column;align-items:stretch;gap:12px;padding:0 0 8px;border:0}
 .pxk-i{position:relative;display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--surface)}
@@ -285,12 +288,12 @@ html body .pxc{background:none;border-radius:0}
 .fm-acts{display:grid;gap:8px}
 /* missões, semana e atalhos */
 html body .mis{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 0}html body .mis:last-child{border-bottom:0}
-html body .mis .mi{background:none;color:var(--muted)}html body .mis.done .mi{color:var(--ok)}
+html body .mis{grid-template-columns:28px minmax(0,1fr) auto;gap:16px}html body .mis .mi{width:28px;height:28px;background:none;color:var(--muted)}html body .mis .mi svg{width:24px;height:24px}html body .mis.done .mi{color:var(--ok)}
 html body .bar i{background:var(--pri)}html body .bar i.ok{background:var(--ok)}
 html body .week i{background:var(--surface2);border-radius:4px}html body .week i.on{background:color-mix(in srgb,var(--px-ac) 55%,var(--surface2))}html body .week i.today{background:var(--px-ac)}
 .fp{display:grid;gap:36px;margin-top:36px}
 #fp-at{margin-top:40px}.fp-t{display:grid;grid-template-columns:minmax(0,1fr)}
-.fp-t button{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:600 17px/1.25 var(--f-body);text-align:left;cursor:pointer}
+.fp-t .pxq{width:28px;height:28px}.fp-t button{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:600 17px/1.25 var(--f-body);text-align:left;cursor:pointer}
 .fp-t button:last-child{border-bottom:0}.fp-t button:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 @media (min-width:900px){.fp{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}}
 
@@ -301,7 +304,7 @@ html body .hero h2{font:600 clamp(24px,6.4vw,30px)/1.18 var(--f-display);color:v
 html body .hero p{color:var(--muted)}
 .hero-l{display:block}
 .pxar{display:grid;grid-template-columns:minmax(0,1fr)}
-@media (min-width:760px){.pxar{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}}
+@media (min-width:760px){.pxar{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(230px,calc(50% - 24px))),1fr));column-gap:48px}}
 .pxar .pxk{min-height:56px;padding:8px 0}
 html body :is(.ped,.pes,.vaga-c){background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
 html body :is(.ped .pedb,.pes .pesb){padding:20px 0;background:none;position:relative}

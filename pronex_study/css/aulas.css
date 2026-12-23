@@ -30,9 +30,9 @@ html body .apr-pq input{width:100%;min-height:48px;padding:0 14px 0 42px;font-si
 .apr-temas li span{flex:1;min-width:0}
 .apr-temas li b{display:block;font:600 17px/1.3 var(--f-body)}
 .apr-temas li small{display:block;margin-top:1px;font:400 15.5px/1.35 var(--f-body);color:var(--muted)}
-.pt{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);color:var(--bg)}
-.pt.meio{border-color:var(--px-ac);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 20px var(--px-ac)}
-.pt.ja{background:var(--ok);border-color:var(--ok)}
+.tpt{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);color:var(--bg)}
+.tpt.meio{border-color:var(--px-ac);box-shadow:inset 0 0 0 4px var(--bg),inset 0 0 0 20px var(--px-ac)}
+.tpt.ja{background:var(--ok);border-color:var(--ok)}
 .apr-con h2{margin:12px 0 4px;font:600 22px/1.25 var(--f-display)}
 .apr-nada{margin:0;padding:20px;border-radius:16px;background:var(--surface);color:var(--muted)}
 @media (min-width:900px){.apr-temas,.tms.col{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;align-items:start}}

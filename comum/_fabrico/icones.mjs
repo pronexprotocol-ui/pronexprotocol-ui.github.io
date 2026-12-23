@@ -16,7 +16,7 @@ const NOMES = {
   cartoes: 'cards', alerta: 'warning', olho: 'eye', correio: 'envelope-simple', atualizar: 'arrows-clockwise', sair: 'sign-out', telemovel: 'device-mobile', frasco: 'flask', prova: 'exam', grelha: 'squares-four', relogio: 'clock', aplicar: 'arrow-up-right', filtro: 'sliders-horizontal', local: 'map-pin',
   '*tocar': 'play', '*pausa': 'pause', som: 'speaker-high', semsom: 'speaker-slash', baixo: 'caret-down', avancar: 'skip-forward', guardado: 'archive', praticar: 'barbell', filme: 'film-slate', mapa: 'path', ecra: 'arrows-out',
   voto: 'check-square-offset', percentagem: 'percent', lista: 'list-numbers', fatia: 'chart-pie-slice', carteira: 'wallet', recibo: 'receipt', subida: 'trend-up', balanca: 'scales', cartao: 'credit-card', trocar: 'arrows-left-right', portatil: 'laptop',
-  arvore: 'tree-structure', auscultadores: 'headphones', letras: 'text-aa', paleta: 'palette', perspetiva: 'perspective', barras: 'chart-bar', cruz: 'cross', pergaminho: 'scroll', trincha: 'paint-brush', ferramenta: 'wrench'
+  arvore: 'tree-structure', auscultadores: 'headphones', letras: 'text-aa', paleta: 'palette', perspetiva: 'perspective', barras: 'chart-bar', cruz: 'cross', pergaminho: 'scroll', trincha: 'paint-brush', ferramenta: 'wrench', misto: 'shuffle', cronometro: 'timer'
 };
 // o menu usa o traço normal (aparece grande); os outros, o traço forte, para se lerem a 18 px
 const MENU = ['*inicio', '*estudar', '*trabalhos', '*comunidade', '*perfil'];
