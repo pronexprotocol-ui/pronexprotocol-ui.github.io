@@ -16,7 +16,6 @@ const X16=(()=>{
   const L={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
   const T0=Date.parse('2026-11-07T00:00:00Z');
   const V={ok:10,okSim:20,bad:0,okOld:10,badOld:2,combo:2,comboMax:10,mis:20};
-  const TEMAS=['Eleições','Partilha','Finanças','Estatística'];
   const TIERN=['Bronze','Prata','Ouro','Safira','Diamante'],TIERC=['#c8875a','#b9c3d6','#f5c542','#4f8cff','#5ef0ff'];
   const zona=n=>n>=9?3:n>=5?2:1;
   const fmtDia=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('pt-PT',{weekday:'short',day:'numeric',month:'short'});}catch(e){return d;}};
@@ -248,6 +247,7 @@ const X17=(()=>{
       if(!e.state&&location.hash){if(o)closeOverlay(o);return;}/* 6.0: é um endereço novo (#ranking…), não o botão «voltar»: quem o abre é o hashchange */
       if(o){closeOverlay(o);}
       else if(view==='disc'&&window.XD&&XD.back&&XD.back()){}
+      else if(view==='aprender'&&AULAS.voltar()){}
       else if(view==='play'){go(st.sess&&st.sess.from?st.sess.from:'home');}
       else if(view!=='home'){go(view==='module'?'study':'home');}
       else{/* no Início: deixa sair à segunda */return;}
@@ -283,7 +283,7 @@ const X17=(()=>{
 /* 1.43: a ligação para o Freelancer que estava aqui saiu; muda-se de secção nas abas do topo (js/marca.js). */
 try{X17.initHistory();X17.focusSheets();}catch(e){}
 /* 1.21: canais ordenados pela última mensagem, com «há quanto tempo»; os parados há mais de 14 dias ficam no fim e mais apagados */
-{const LAST={},ask={};let lastAsk=0;
+{const LAST={};let lastAsk=0;
  function chLast(){if(typeof FB==='undefined'||!FB||!FB.Fs||!fbUser||Date.now()-lastAsk<60000)return;lastAsk=Date.now();const F=FB.Fs;
    CHANS.forEach(([id])=>{F.getDocs(F.query(fcol('canais/'+id+'/msgs'),F.orderBy('ts','desc'),F.limit(1))).then(q=>{const d=q.docs[0];const t=d?d.data().ts:0;LAST[id]=t&&t.toMillis?t.toMillis():(+t||0);if(view==='comm'&&commTab==='chat')decor();}).catch(()=>{});});}
  const ago=t=>{const m=(Date.now()-t)/6e4;return m<60?'agora':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' d';};

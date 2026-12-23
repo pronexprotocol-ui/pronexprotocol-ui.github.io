@@ -1,25 +1,22 @@
 /* Pronex_Study · 04-ecras.js
    Ecrãs: navegação, sessões de exercícios, Início, Estudar, módulo de Matemática, resultado, Comunidade, Perfil, calculadora e instalação.
    Os ficheiros js/01 a js/11 correm por esta ordem e partilham as mesmas variáveis globais (ver ESTRUTURA.md). */
-/* ================= Ícones =================
-   5.0: os ícones são os da biblioteca comum (comum/icones.js, Phosphor). IC continua a ter os mesmos nomes; «!» = versão cheia. */
-const PXIC={home:'inicio',study:'livro',comm:'conversas',profile:'perfil',flame:'chama!',bolt:'raio!',spark:'brilho',calc:'calculadora',code:'codigo',brain:'cerebro',owl:'estudar',book:'livro',pen:'lapis',col:'colunas',globe:'globo',trophy:'trofeu',target:'alvo',check:'certo',star:'estrela!',crown:'coroa!',info:'info',snow:'floco',img:'imagem',shield:'escudo',ideia:'ideia',download:'descarregar',cube:'cubo',learn:'estudar',heart:'coracao',bubble:'conversas',repeat:'repetir',cal:'calendario'};
-function iconesComuns(){Object.keys(PXIC).forEach(k=>{if(IC[k])IC[k]=pxIco(PXIC[k].replace('!',''),0,PXIC[k].endsWith('!'));});}
-iconesComuns();
-
 /* ================= Navegação ================= */
 /* 1.55: o menu é o mesmo em toda a app PRONEX e está em js/marca.js (pxMenu). Aqui só se diz qual é o ecrã aberto. */
 let lastSocial='chat';
 let view='home',modTab='ex',profTab='stats';
 /* o ecrã aberto, com o nome do menu. Dentro da matéria em foco (trilho, exercício) o menu continua em «Hoje» */
-function menuV(){if(view==='comm')return commTab==='rank'?'rank':commTab==='ai'?'nex':'social';if(view==='home'||view==='profile'||view==='pratica')return view;
+function menuV(){if(view==='comm')return commTab==='rank'?'rank':commTab==='ai'?'nex':'social';if(['home','profile','pratica','aprender'].includes(view))return view;
   const d=view==='disc'&&window.XD?XD.cur():view==='module'||view==='play'?'mat':'';return d&&typeof FOCO!=='undefined'&&FOCO.id()===d?'home':'study';}
 /* cada ecrã do menu tem um endereço (…/pronex_study/#ranking): serve para vir de fora, recarregar e partilhar */
-const MORADAS={home:'',pratica:'#praticar',study:'#disciplinas',nex:'#nex',rank:'#ranking',social:'#turma',profile:'#perfil'};
+const MORADAS={home:'',aprender:'#aprender',pratica:'#praticar',study:'#disciplinas',nex:'#nex',rank:'#ranking',social:'#turma',profile:'#perfil'};
 const ecraDaMorada=h=>Object.keys(MORADAS).find(v=>MORADAS[v]&&MORADAS[v]===h)||'';
 /* 5.0: #disciplina/<id> abre o trilho de uma disciplina (vem do site, das Dúvidas e dos Trabalhos); #procurar abre a pesquisa com o texto que vem da outra parte */
 function abrirMorada(h){const m=/^#disciplina\/([a-z0-9]{2,20})$/.exec(h||'');
   if(m){if(m[1]==='mat'){modTab='ex';go('module');}else if(window.XD&&XD.DISC.some(d=>d.id===m[1]))XD.open(m[1]);else go('study');return true;}
+  /* 7.0: #aula/<matéria>/<tópico> abre a explicação de um tópico */
+  const a=/^#aula\/([a-z0-9]{2,20})\/([cxm]-[\w-]{1,60})$/.exec(h||'');
+  if(a){const l=AULAS.aberta();if(view==='aprender'&&l&&l.d===a[1]&&l.id===a[2])return true;if((a[1]==='mat'||XD.DISC.some(d=>d.id===a[1])))AULAS.abrir(a[1],a[2],'');else go('aprender');return true;}
   if(h==='#procurar'){go('study');const q=pxProcuraLer();X11.tool('find');const i=document.getElementById('x11-sq');if(i&&q){i.value=q;i.dispatchEvent(new Event('input'));}return true;}
   return false;}
 function pintarMenu(){pxMenu.pintar({v:menuV(),pontos:{},avisos:typeof X8!=='undefined'?X8.unread():0});}
@@ -27,7 +24,7 @@ pxMenu.procurar=()=>X11.tool('find');pxMenu.avisos=()=>X8.openNotifs();
 function renderChrome(){
   const v=menuV();
   pintarMenu();
-  try{const m=MORADAS[v];if(location.hash!==m&&(m||ecraDaMorada(location.hash)))history.replaceState(history.state,'',location.pathname+location.search+m);}catch(e){}
+  try{const m=v==='aprender'&&typeof AULAS!=='undefined'?AULAS.morada():MORADAS[v];if(location.hash!==m&&(m||ecraDaMorada(location.hash)))history.replaceState(history.state,'',location.pathname+location.search+m);}catch(e){}
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   const S=stats();
   document.getElementById('topstats').innerHTML='<span class="chipstat" role="img" aria-label="'+S.streak+' dias seguidos"><span class="flame" aria-hidden="true">'+IC.flame+'</span>'+S.streak+'</span><span class="chipstat" role="img" aria-label="'+S.xp+' XP"><span class="bolt" aria-hidden="true">'+IC.bolt+'</span>'+S.xp+'</span>';
@@ -35,9 +32,9 @@ function renderChrome(){
     '<div class="bar"><i style="width:'+Math.round(S.lv.into/S.lv.need*100)+'%"></i></div><div style="display:flex;justify-content:space-between;margin-top:8px;font:.74rem var(--f-mono);color:var(--dim)"><span class="flame">'+pl(S.streak,'dia','dias')+'</span><span>'+S.xp+' XP</span></div>';
 }
 function go(v){view=v;document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);document.body.classList.toggle('playing',v==='play');if(v!=='play')closePanel();refresh();if(typeof appBar==='function')appBar();window.scrollTo(0,0);}
-pxMenu.abrir=v=>go(v);
+pxMenu.abrir=v=>{if(v==='aprender')AULAS.doMenu();go(v);};
 addEventListener('hashchange',()=>{if(abrirMorada(location.hash))return;const v=ecraDaMorada(location.hash);if(v&&v!==menuV())go(v);});
-function refresh(){renderChrome();({home:renderHome,pratica:()=>{if(typeof renderPratica==='function')renderPratica();},study:renderStudy,module:renderModule,comm:renderComm,profile:renderProfile,play:renderPlay})[view]();}
+function refresh(){renderChrome();({home:renderHome,aprender:()=>{if(typeof AULAS!=='undefined')AULAS.desenhar();},pratica:()=>{if(typeof renderPratica==='function')renderPratica();},study:renderStudy,module:renderModule,comm:renderComm,profile:renderProfile,play:renderPlay})[view]();}
 function avatar(nick,cor,size,foto){const ini=String(nick||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';const f=typeof safeImg==='function'?safeImg(foto):'';return'<span class="avatar '+(size||'')+' g'+((cor|0)%12)+(f?' ph':'')+'">'+(f?'<img src="'+f+'" alt="">':esc(ini))+'</span>';}
 
 /* ================= Sessões ================= */
@@ -63,7 +60,6 @@ function sessStep(d){const S=st.sess;S.i=Math.max(0,Math.min(S.list.length-1,S.i
 
 /* ================= Início ================= */
 
-function ringSVG(p){const r=52,c=2*Math.PI*r;return'<svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#00E5FF"/><stop offset=".5" stop-color="#1E3AFF"/><stop offset="1" stop-color="#7B2CFF"/></linearGradient></defs><circle cx="60" cy="60" r="'+r+'" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle cx="60" cy="60" r="'+r+'" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(c*Math.min(1,p)).toFixed(1)+' '+c.toFixed(1)+'"/></svg>';}
 /* 5.0: cada disciplina é um mosaico com a sua peça 3D, a barra do que já dominas e uma linha que diz o que fazer */
 function discMosaico(o){return'<button type="button" class="'+(o.cls||'pxdm')+'" '+o.attr+' style="--xd:'+o.cor+'">'+pxPeca(o.peca,112)+'<b>'+esc(o.nome)+'</b><small>'+o.linha+'</small>'+
   (o.pct?'<span class="pb" role="img" aria-label="'+o.pct+'% dominado"><i style="--p:'+(o.pct/100)+'"></i>'+o.pct+'%</span>':'<span class="pb novo">'+(o.nota||'Começar')+'</span>')+'</button>';}
@@ -115,7 +111,8 @@ function missionsFor(items,goal,date){items=realItems(items);
 function missionXP(){let x=0;HIST.forEach(d=>{if(d.date==='0000-anteriores')return;x+=missionsFor(d.items||[],d.goal||15,d.date).filter(m=>m.done).length*20;});return x;}
 function weekData(){const out=[],d=new Date();d.setDate(d.getDate()-6);const L=['dom','seg','ter','qua','qui','sex','sáb'];
   for(let i=0;i<7;i++){const k=dstr(d),day=HIST.find(x=>x.date===k);out.push({k,lab:L[d.getDay()],n:day?(day.items||[]).length:0,today:k===today()});d.setDate(d.getDate()+1);}return out;}
-function nextType(agg){const A=active();let best=null,bs=1e9;A.forEach(t=>{const a=agg[t],c=crownsOf(a),p=a?a.o/a.d:0;const s=c*100+(a?p*50:-20)-(TYPES[t].pri?15:0)+t*.01;if(c<3&&s<bs){bs=s;best=t;}});return best==null?A[0]:best;}
+/* 7.0: a ordem é a da matéria (primeiro os votos válidos, depois as percentagens); só com um teste marcado é que passam à frente os tipos que mais saem */
+function nextType(agg){const A=active(),comTeste=testDays()!==null;let best=null,bs=1e9;A.forEach(t=>{const a=agg[t],c=crownsOf(a),p=a?a.o/a.d:0;const s=c*100+(a?p*50:-20)-(comTeste&&TYPES[t].pri?15:0)+t*.01;if(c<3&&s<bs){bs=s;best=t;}});return best==null?A[0]:best;}
 function crownRow(c){let h='';for(let i=0;i<3;i++)h+=IC.crown.replace('<svg','<svg class="'+(i<c?'on':'')+'"');return'<span class="crw" role="img" aria-label="'+c+' de 3 coroas">'+h+'</span>';}
 
 /* ================= Hoje, Praticar e Matérias ================= */
@@ -123,45 +120,34 @@ function crownRow(c){let h='';for(let i=0;i<3;i++)h+=IC.crown.replace('<svg','<s
 function renderHome(){}
 
 /* ================= v2: Módulo com trilho ================= */
-const ZIG=[0,70,100,70,0,-70,-100,-70];
+const ZIG=[0,70,100,70,0,-70,-100,-70],temasAbertos={};
 function renderModule(){
   const agg=typeAgg(),A=active(),nt=nextType(agg);
   const emFoco=FOCO.id()==='mat';let h=pxTopo({id:'mat',cor:'#7C5CFF',nome:'Matemática',feitos:A.filter(t=>crownsOf(agg[t])>=1).length,total:A.length,voltar:'data-go2="'+(emFoco?'home':'study')+'"',volta:emFoco?'Hoje':'Matérias',foco:!emFoco});
   const nr=reviewDue().length;h+='<div class="xdquick">'+(nr?'<button type="button" data-mode="rev"><b>'+nr+'</b><span>para rever</span></button>':'')+'<button type="button" data-mode="sim"><b>14</b><span>perguntas no teste</span></button><button type="button" data-mode="weak"><b>'+weakTypes(6).length+'</b><span>pontos fracos</span></button></div>';
   h+='<div class="sect"><div class="sect-h"><div class="seg" role="group"><button type="button" data-mt="ex" aria-pressed="'+(modTab==='ex')+'">Trilho</button><button type="button" data-mt="form" aria-pressed="'+(modTab==='form')+'">Fórmulas</button></div>'+
-    (modTab==='ex'?'<label class="toggle"><input type="checkbox" id="showall"'+(st.showAll?' checked':'')+'> Borda, Hondt e Sainte-Laguë</label>':'<div class="chips">'+['Eleições','Partilha','Finanças'].map(t=>'<button type="button" class="chip" data-ff="'+t+'" aria-pressed="'+(ff===t)+'">'+t+'</button>').join('')+'</div>')+'</div>';
-  if(modTab==='ex'){let i=0;h+='<div class="chapjump">'+TEMAS.map((tm,ci)=>A.some(t=>TYPES[t].t===tm)?'<button type="button" class="chip" data-jump="'+ci+'">'+tm+'</button>':'').join('')+'<button type="button" class="chip" data-jump="boss">Teste final</button></div><div class="trail">';
-    TEMAS.forEach((tm,ci)=>{const ts=A.filter(t=>TYPES[t].t===tm);if(!ts.length)return;
-      h+='<div class="chap" id="chap'+ci+'"><span>'+tm+'</span></div>';
-      ts.forEach(t=>{const a=agg[t],c=crownsOf(a),cls=c?'s'+c:a?'prog':'new';const x=Math.round(ZIG[i++%ZIG.length]*(innerWidth>900?1.7:1));
-        h+='<div class="nrow"><button type="button" class="node '+cls+(t===nt?' rec':'')+'" data-node="'+t+'" style="transform:translateX('+x+'px)">'+(t===nt?'<span class="ring2"></span>':'')+'<span class="hex">'+hexIcon(t)+'</span>'+crownRow(c)+'<span class="lab">'+esc(TYPES[t].n)+'</span></button></div>';});});
-    h+='<div class="nrow boss" id="chapboss"><button type="button" class="node boss" data-mode="sim"><span class="hex">'+IC.crown+'</span><span class="lab">Teste final</span><span class="dim" style="font-size:.74rem">Simulação de 14 exercícios</span></button></div></div>';
+    (modTab==='ex'?'<label class="toggle"><input type="checkbox" id="showall"'+(st.showAll?' checked':'')+'> Borda, Hondt e Sainte-Laguë</label>':'<div class="chips">'+TEMAS.map(t=>'<button type="button" class="chip" data-ff="'+t+'" aria-pressed="'+(ff===t)+'">'+t+'</button>').join('')+'</div>')+'</div>';
+  if(modTab==='ex'){let i=0;
+    const passo=t=>{const a=agg[t],c=crownsOf(a),cls=c?'s'+c:a?'prog':'new',x=Math.round(ZIG[i++%ZIG.length]*(innerWidth>900?1.7:1));
+      return'<div class="nrow"><button type="button" class="node '+cls+(t===nt?' rec':'')+'" data-node="'+t+'" style="transform:translateX('+x+'px)">'+(t===nt?'<span class="ring2"></span>':'')+'<span class="hex">'+hexIcon(t)+'</span>'+crownRow(c)+'<span class="lab">'+esc(TYPES[t].n)+'</span></button></div>';};
+    /* 7.0: cada tema abre e fecha, como nas outras matérias (AULAS.tema, js/aulas.js) */
+    h+=AULAS.convite('mat')+'<div class="tms" style="--xd:#7C5CFF">'+TEMAS.filter(tm=>A.some(t=>TYPES[t].t===tm)).map((tm,n)=>{const ts=A.filter(t=>TYPES[t].t===tm),k='mat'+tm;
+      return AULAS.tema({n:n+1,t:tm,sub:'',feitos:ts.filter(t=>crownsOf(agg[t])>=1).length,total:ts.length,k,aberto:temasAbertos[k]!=null?temasAbertos[k]:TYPES[nt].t===tm},'<div class="trail">'+ts.map(passo).join('')+'</div>');}).join('')+'</div>'+
+      '<button type="button" class="fc-guard" data-mode="sim">'+pxPeca('trofeu',52)+'<span><b>Teste final</b><small>Simulação com 14 exercícios</small></span>'+pxIco('seguinte',18)+'</button>';
   }else{const keys=Object.keys(HELP).filter(k=>HELP[k].t===ff);h+='<div class="form-grid">'+keys.map(helpCard).join('')+'</div>';}
   h+='</div>';
   h+=pxPonte({peca:'comunidade',titulo:'Ficaste com uma dúvida?',texto:'Pergunta sobre Matemática a alunos e professores',href:'../pronex_link/#perguntar',disc:'mat'});
   const el=document.getElementById('v-module');el.innerHTML=h;bindCommon(el);
   el.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>startSess(b.dataset.mode));
-  el.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>openNode(+b.dataset.node));el.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const x=document.getElementById('chap'+b.dataset.jump);if(x)x.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});});
+  el.querySelectorAll('[data-node]').forEach(b=>b.onclick=()=>openNode(+b.dataset.node));el.querySelectorAll('.tm').forEach(t=>t.addEventListener('toggle',()=>{temasAbertos[t.dataset.tm]=t.open;}));
   el.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{modTab=b.dataset.mt;renderModule();});
   el.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{ff=b.dataset.ff;renderModule();});
   const sa=el.querySelector('#showall');if(sa)sa.onchange=e=>{st.showAll=e.target.checked;save();renderModule();};
 }
 function closeSheet(){document.querySelectorAll('.sheet-bg,.nsheet').forEach(x=>x.remove());document.removeEventListener('keydown',sheetKey);}
 function sheetKey(e){if(e.key==='Escape')closeSheet();}
-function openNode(t){
-  closeSheet();const a=typeAgg()[t],c=crownsOf(a),TY=TYPES[t];
-  const need=c===0?'Domínio 1 de 3: 3 certas com 60% de acerto':c===1?'Domínio 2 de 3: 6 certas com 70% de acerto':c===2?'Domínio 3 de 3: 10 certas com 85% de acerto':'Tipo dominado. Volta cá para manter.';
-  const bg=document.createElement('div');bg.className='sheet-bg';bg.onclick=closeSheet;
-  const sh=document.createElement('div');sh.className='nsheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label',TY.n);
-  sh.innerHTML='<span class="grab"></span><div class="top"><span class="hex '+(c?'s'+c:'')+'" style="'+(c?'':'background:var(--surface2)')+'">'+hexIcon(t)+'</span><div><div class="eyebrow">'+TY.t+'</div><h2 style="font-size:1.3rem;margin-top:2px">'+esc(TY.n)+'</h2><div style="margin-top:6px">'+crownRow(c)+'</div></div></div>'+
-    '<div class="ministats"><div><b>'+(a?a.d:0)+'</b><span>feitos</span></div><div><b>'+(a?a.o:0)+'</b><span>certos</span></div><div><b>'+(a?Math.round(a.o/a.d*100)+'%':'—')+'</b><span>acerto</span></div></div>'+
-    '<p class="muted" style="font-size:.88rem;display:flex;gap:8px;align-items:center"><span style="width:16px;height:16px;color:var(--warn);display:inline-flex">'+IC.crown+'</span>'+need+'</p>'+
-    '<div class="acts"><button type="button" class="btn" id="ns-learn">'+IC.learn.replace('<svg','<svg width="16" height="16"')+'Aprender</button><button type="button" class="btn" id="ns-form">Ver fórmula</button><button type="button" class="btn pri" id="ns-go">Começar · '+CNT(t)+' exercícios</button></div><div id="ns-help"></div>';
-  document.body.appendChild(bg);document.body.appendChild(sh);document.addEventListener('keydown',sheetKey);
-  sh.querySelector('#ns-go').onclick=()=>{if(!a&&!(st.lessons&&st.lessons[t])){openLesson(t);return;}closeSheet();startSess('tipo',t);};sh.querySelector('#ns-learn').onclick=()=>openLesson(t);
-  sh.querySelector('#ns-form').onclick=e=>{const box=sh.querySelector('#ns-help');box.innerHTML=box.innerHTML?'':helpCard(TY.h);e.target.textContent=box.innerHTML?'Esconder fórmula':'Ver fórmula';};
-  sh.querySelector('#ns-go').focus();
-}
+/* tocar num cristal de Matemática abre o cartão do tópico (js/aulas.js) */
+function openNode(t){AULAS.folha('mat',AULAS.idMat(t),t);}
 
 /* ================= v2: Resultado da sessão ================= */
 function showResult(S){
@@ -173,7 +159,7 @@ function showResult(S){
   const r=document.createElement('div');r.className='result';r.setAttribute('role','dialog');r.setAttribute('aria-label','Resultado');
   r.innerHTML='<div class="box"><div class="eyebrow">'+esc(S.title)+' · concluída</div><h1>'+head+'</h1><div class="bigpct gt" id="r-pct">0%</div><p class="line">'+line+'</p>'+
     '<div class="rstats"><div style="animation-delay:.55s"><b>'+okN+'/'+done.length+'</b><span>certas</span></div><div style="animation-delay:.7s"><b class="gt">+'+xp+'</b><span>XP ganho</span></div><div style="animation-delay:.85s"><b>'+run+'</b><span>seguidas</span></div></div>'+
-    '<div class="acts">'+(done.length-okN>0?'<button type="button" class="btn pri" id="r-redo">Refazer os '+(done.length-okN)+' errado'+(done.length-okN>1?'s':'')+' com números novos</button>':'')+'<button type="button" class="btn'+(done.length-okN>0?'':' pri')+'" id="r-again">'+(S.kind==='tipo'?'Treinar outra vez':'Nova sessão')+'</button><button type="button" class="btn" id="r-rev">Ver correções</button><button type="button" class="btn ghost" id="r-home">Voltar ao trilho</button></div></div>';
+    '<div class="acts">'+(done.length-okN>0?'<button type="button" class="btn pri" id="r-redo">Refazer os '+(done.length-okN)+' errado'+(done.length-okN>1?'s':'')+' com números novos</button>':'')+'<button type="button" class="btn'+(done.length-okN>0?'':' pri')+'" id="r-again">'+(S.kind==='tipo'?'Treinar outra vez':'Nova sessão')+'</button><button type="button" class="btn" id="r-rev">Ver correções</button><button type="button" class="btn ghost" id="r-home">'+(S.from==='aprender'?'Voltar à aula':'Voltar ao trilho')+'</button></div></div>';
   document.body.appendChild(r);
   const el=r.querySelector('#r-pct');if(RM)el.textContent=p+'%';else{const t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=Math.round(p*e)+'%';if(k<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);}
   if(p>=60){setTimeout(()=>{rain();tone(SND.win);haptic([30,40,30,40,60]);},350);}
@@ -181,53 +167,13 @@ function showResult(S){
   r.querySelector('#r-again').onclick=()=>{close();if(S.kind==='tipo'){st.v[S.t]=(st.v[S.t]||0)+1;startSess('tipo',S.t);}else if(S.kind==='redo')go('home');else startSess(S.kind);};
   const rd=r.querySelector('#r-redo');if(rd)rd.onclick=()=>{close();const wr=done.filter(([t,n])=>st.ans[K(t,n)]!==ex(t,n).a);st.sess={kind:'redo',title:'Refazer os errados',list:wr.map(([t])=>[t,newN()]),i:0,t:S.t};aiState=null;save();go('play');loadPad();};
   r.querySelector('#r-rev').onclick=()=>{close();renderPlay();setTimeout(()=>{const s=document.querySelector('.summary');if(s)s.scrollIntoView({behavior:RM?'auto':'smooth'});},50);};
-  r.querySelector('#r-home').onclick=()=>{close();modTab='ex';go('module');};
+  r.querySelector('#r-home').onclick=()=>{close();if(S.from==='aprender'){go('aprender');return;}modTab='ex';go('module');};
   r.querySelector('#r-again').focus();
 }
 
-/* ================= v2: Arranque e primeira utilização ================= */
-function splash(done){
-  /* 1.41: o ecrã de arranque é o da marca PRONEX (js/marca.js), comum ao Freelancer. O código antigo fica por baixo, para o caso de marca.js faltar. */
-  if(typeof window.pxSplash==='function'){window.pxSplash(done);return;}
-  let shown=false;try{shown=sessionStorage.getItem('ps-splash')==='1';sessionStorage.setItem('ps-splash','1');}catch(e){}
-  if(shown||RM){done();return;}
-  const s=document.createElement('div');s.className='splash';s.innerHTML='<div class="in"><img src="'+document.querySelector('.brand img').src+'" alt=""><b>Pronex<span>_</span>Study</b><code class="caret" id="sp-t"></code></div>';
-  document.body.appendChild(s);const txt='a preparar a tua sessão…',el=s.querySelector('#sp-t');let i=0;
-  const iv=setInterval(()=>{el.textContent=txt.slice(0,++i);if(i>=txt.length)clearInterval(iv);},34);
-  setTimeout(()=>{s.classList.add('out');setTimeout(()=>{s.remove();},500);done();},1500);
-}
-let onbStep=0,onbGoal=15,onbCor=0;
-function onboarding(){
-  if(hasProfile||st.onb)return;
-  const o=document.createElement('div');o.className='onb';o.id='onb';document.body.appendChild(o);onbGoal=ME.goal||15;onbCor=ME.cor||0;renderOnb();
-}
-function renderOnb(){
-  const o=document.getElementById('onb');if(!o)return;const logo=document.querySelector('.brand img').src;
-  let h='<div class="box"><div class="dots">'+[0,1,2].map(i=>'<i class="'+(i<=onbStep?'on':'')+'"></i>').join('')+'</div>';
-  if(onbStep===0){h+='<div class="step"><img class="logo" src="'+logo+'" alt=""><div class="eyebrow">PRONEX Study</div><h1>Estuda ao nível<br>do <span class="gt">teu objetivo.</span></h1><p class="muted">Exercícios com números sempre novos, correção passo a passo e o teu progresso à vista. Começa por Matemática; as outras disciplinas vêm a seguir.</p>'+
-    '<div class="term"><div class="c" style="animation-delay:.2s">&gt; pronex_study --iniciar</div><div style="animation-delay:.5s"><span class="g">✓</span> exercícios gerados com números novos</div><div style="animation-delay:.8s"><span class="g">✓</span> correção passo a passo em cada resposta</div><div style="animation-delay:1.1s"><span class="g">✓</span> XP, sequência de dias e conquistas</div><div class="d" style="animation-delay:1.4s">// pronto. falta só o teu nome.</div></div></div>'+
-    '<div class="foot"><button type="button" class="btn ghost" id="ob-skip">Saltar</button><button type="button" class="btn pri" id="ob-next">Começar</button></div>';}
-  else if(onbStep===1){h+='<div class="step"><div class="eyebrow">Passo 2 de 3</div><h1>Quanto queres<br>treinar por dia?</h1><p class="muted">Podes mudar quando quiseres no perfil. A consistência conta mais do que a quantidade.</p><div class="goalopts">'+
-    [[5,'Leve','~5 min'],[10,'Normal','~10 min'],[15,'Sério','~15 min'],[20,'Intenso','~20 min']].map(([n,l,m])=>'<button type="button" class="goalopt" data-g="'+n+'" aria-pressed="'+(onbGoal===n)+'"><em>'+l+'</em><b>'+n+'</b><span>exercícios · '+m+'</span></button>').join('')+'</div></div>'+
-    '<div class="foot"><button type="button" class="btn ghost" id="ob-back">Voltar</button><button type="button" class="btn pri" id="ob-next">Continuar</button></div>';}
-  else{h+='<div class="step"><div class="eyebrow">Passo 3 de 3</div><h1>Como te<br>chamamos?</h1><p class="muted">É o nome que aparece no teu perfil, no mural, no ranking e na conversa.</p>'+
-    '<label class="f">Nome na app<input type="text" id="ob-nick" maxlength="30" value="'+esc(ME.nick)+'" placeholder="Ex.: Kaizer"></label>'+
-    '<label class="f">Curso<input type="text" id="ob-curso" maxlength="40" value="'+esc(ME.curso||'')+'"></label>'+
-    '<div class="f">Cor do avatar<div class="colors">'+[0,1,2,3,4,5].map(i=>'<button type="button" class="g'+i+'" data-c="'+i+'" aria-pressed="'+(onbCor===i)+'" aria-label="Cor '+(i+1)+'"></button>').join('')+'</div></div>'+
-    '<p class="hint" style="margin:0">Ao entrares, o teu progresso, as publicações, as mensagens e o tipo de dispositivo ficam guardados na nuvem e o administrador da PRONEX pode vê-los. Mais detalhes em Perfil → Conta.</p></div>'+
-    '<div class="foot"><button type="button" class="btn ghost" id="ob-back">Voltar</button><button type="button" class="btn pri" id="ob-done">Entrar na app</button></div>';}
-  h+='</div>';o.innerHTML=h;
-  const $=id=>o.querySelector('#'+id);
-  if($('ob-next'))$('ob-next').onclick=()=>{onbStep++;tone(SND.tap);renderOnb();};
-  if($('ob-back'))$('ob-back').onclick=()=>{onbStep--;renderOnb();};
-  if($('ob-skip'))$('ob-skip').onclick=()=>{st.onb=true;save();o.remove();};
-  o.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{onbGoal=+b.dataset.g;o.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===b));haptic(10);});
-  o.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{onbCor=+b.dataset.c;o.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
-  if($('ob-done'))$('ob-done').onclick=()=>{const nick=$('ob-nick').value.trim();if(!nick){$('ob-nick').focus();toast('Escreve o teu nome para continuar.');return;}
-    ME=Object.assign(ME,{nick,curso:$('ob-curso').value.trim(),goal:onbGoal,cor:onbCor});hasProfile=true;st.onb=true;save();lastSync='';syncProfile();
-    o.remove();refresh();burst(innerWidth/2,innerHeight/3,40);tone(SND.win);toast('Bem-vindo, '+nick+'.');};
-  const f=o.querySelector('.goalopt[aria-pressed="true"],#ob-nick,#ob-next');if(f)f.focus();
-}
+/* ================= Arranque =================
+   O ecrã de arranque é o da marca (js/marca.js); a primeira utilização está em 06-entrada-definicoes.js (onboarding → X8.gate). */
+function splash(done){if(typeof window.pxSplash==='function')window.pxSplash(done);else done();}
 
 /* ================= Exercício ================= */
 let aiState=null,justKey=null;
@@ -245,10 +191,12 @@ function renderPlay(){
   E.o.forEach((o,j)=>{let cl='opt';if(given!==undefined){if(j===E.a)cl+=' ok';else if(j===given)cl+=' bad';if(isJust&&j===given)cl+=' just';}
     h+='<button type="button" class="'+cl+'" data-j="'+j+'"'+(given!==undefined?' disabled':'')+'><span class="let">'+'ABCD'[j]+'</span><span>'+o+'</span></button>';});
   h+='</div>';
+  /* 7.0: três pistas antes de responder, iguais às das outras matérias (js/ajuda.js) */
+  const np=(S.pista||{})[k]||0;if(given===undefined&&S.kind!=='sim')h+='<div class="aj-l">'+AJUDA.botao(np)+'<button type="button" class="aj-b" id="p-mat">'+pxPeca('aula',34)+'<span>Matéria</span></button></div>'+AJUDA.painel(AJUDA.pistasMat(c.t,E),np);
   if(given!==undefined){const ok=given===E.a;
     const rem=(ME.goal||15)-todayCount();h+='<div class="fb '+(ok?'ok':'bad')+(isJust?' just':'')+'"><h3>'+(ok?'Certo!':'Quase. Vê onde o cálculo mudou de rumo.')+'<span class="xpgain">'+(st.rtk&&st.rtk[k]?'repetido · sem XP':'+'+(ok?10:2)+' XP')+'</span></h3>'+(ok?'':'<div class="cmp"><div class="c bad"><span>A tua resposta</span><b>('+'ABCD'[given]+') '+E.o[given]+'</b></div><div class="c ok"><span>Resposta certa</span><b>('+'ABCD'[E.a]+') '+E.o[E.a]+'</b></div></div>')+(isJust&&rem>0?'<p class="goalrem">'+(rem===1?'Falta 1 exercício':'Faltam '+rem+' exercícios')+' para o objetivo de hoje.</p>':'')+'<h4 class="steps-h">Resolução passo a passo</h4><ol>'+E.s.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+(E.trap?'<p class="trap">'+E.trap+'</p>':'')+'</div>';
     if(typeof TNEX!=='undefined'){if(aiState&&aiState.key===k)h+='<div class="ai"><div class="h">'+IC.spark+'Explicação do Nex</div><div class="body nxt" id="ai-body">'+TNEX.fmt(aiState.text)+'</div></div>';
-      else h+='<div style="margin-top:12px"><button type="button" class="btn sm" id="ai-btn"><span style="color:var(--purple-t);display:inline-flex;width:16px">'+IC.spark+'</span>'+(ok?'Ver o método com o Nex':'Ver com o Nex onde errei')+'</button></div>';}
+      else h+='<div class="aj-l"><button type="button" class="btn sm" id="ai-btn"><span style="color:var(--purple-t);display:inline-flex;width:16px">'+IC.spark+'</span>'+(ok?'Ver o método com o Nex':'Ver com o Nex onde errei')+'</button> <button type="button" class="btn sm" id="m-mat">'+(ok?'Ver a matéria':'Ler esta parte da aula')+'</button></div>';}
   }
   h+='<div class="qnav"><button type="button" class="btn" id="prev"'+(S.i===0?' disabled':'')+'>← Anterior</button>'+(given!==undefined&&given!==E.a&&['tipo','mix','weak','rev','redo'].includes(S.kind)?'<button type="button" class="btn ghost" id="twin">Outro igual, com números novos</button>':given!==undefined&&S.kind==='tipo'?'<button type="button" class="btn ghost" id="retry">Tentar de novo</button>':'')+
     '<button type="button" class="btn pri" id="next"'+(S.i===S.list.length-1?' disabled':'')+'>Seguinte →</button></div>';
@@ -264,7 +212,9 @@ function renderPlay(){
     if(tb<ME.goal&&todayCount()>=ME.goal)setTimeout(()=>{frzTick();celebrateGoal();},700);
     const fb=card.querySelector('.fb');if(fb&&!RM)setTimeout(()=>{const rr=fb.getBoundingClientRect();if(rr.bottom>innerHeight)fb.scrollIntoView({behavior:'smooth',block:'nearest'});},380);
     const nowDone=S.list.every(([t,n])=>st.ans[K(t,n)]!==undefined);if(nowDone)setTimeout(()=>{if(view==='play'&&st.sess===S)showResult(S);},ok?900:1100);});
-  const $=id=>card.querySelector('#'+id);
+  const $=id=>card.querySelector('#'+id),mat=()=>AJUDA.materia({d:'mat',id:AULAS.idMat(c.t),texto:TY.n+' '+E.q}).catch(()=>toast('Não foi possível abrir a matéria. Verifica a internet.'));
+  card.querySelectorAll('[data-pista]').forEach(b=>b.onclick=()=>AULAS.carregar('mat').catch(()=>null).then(()=>{S.pista=S.pista||{};S.pista[k]=Math.min(AJUDA.MAX,(S.pista[k]||0)+1);pxSom('abrir');save();renderPlay();}));
+  if($('p-mat'))$('p-mat').onclick=mat;if($('m-mat'))$('m-mat').onclick=mat;
   $('prev').onclick=()=>sessStep(-1);$('next').onclick=()=>sessStep(1);
   if($('retry'))$('retry').onclick=()=>{delete st.ans[k];aiState=null;save();renderPlay();};
   /* 1.27: exercício gémeo (mesmo tipo, números novos) logo a seguir ao que errou */
@@ -564,9 +514,9 @@ async function doInstall(){
 function openInstallGuide(){
   closeSheet();const bg=document.createElement('div');bg.className='sheet-bg';bg.onclick=closeSheet;
   const sh=document.createElement('div');sh.className='nsheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Instalar a app');
-  const share='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg>';
-  const plus='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
-  const dots='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+  const share=pxIco('partilhar',18);
+  const plus=pxIco('mais',18);
+  const dots=pxIco('mais3',18);
   let steps,title;
   if(IS_IOS&&!IS_IOS_SAFARI){title='Abre no Safari';steps=[['1','Copia o link da app','<button type="button" class="btn sm" id="ig-copy">Copiar link</button>'],['2','Abre o Safari e cola o link na barra de endereço',''],['3','Segue os passos de instalação que aparecem lá','']];}
   else if(IS_IOS){title='Instalar no iPhone';steps=[['1','Toca no botão Partilhar, em baixo no Safari',share],['2','Desce a lista e toca em "Adicionar ao ecrã principal"',plus],['3','Toca em "Adicionar". O ícone do escudo aparece no ecrã principal','']];}

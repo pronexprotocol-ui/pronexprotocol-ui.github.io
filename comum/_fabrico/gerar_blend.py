@@ -1,4 +1,4 @@
-# PRONEX · junta as 49 peças num só ficheiro do Blender, cada uma na sua coleção, em grelha, com a luz e a câmara usadas nas imagens.
+# PRONEX · junta todas as peças num só ficheiro do Blender, cada uma na sua coleção, em grelha, com a luz e a câmara usadas nas imagens.
 # uso (Python com o módulo bpy 5.x):  python comum/_fabrico/gerar_blend.py PRONEX_pecas.blend
 import sys,os; AQUI=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,AQUI)
 from base import *; import base, pecas

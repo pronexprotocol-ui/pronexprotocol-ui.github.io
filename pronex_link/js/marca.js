@@ -49,7 +49,7 @@
   // cada ecrã: [nome, secção, ecrã dessa secção, endereço]
   var MENU = [
     { id: 'inicio', nome: 'Início', subs: [] },
-    { id: 'estudar', nome: 'Estudar', subs: [['Hoje', 'study', 'home', ''], ['Praticar', 'study', 'pratica', '#praticar'], ['Matérias', 'study', 'study', '#disciplinas'], ['Nex', 'study', 'nex', '#nex'], ['Dúvidas', 'freelancer', 'estudo', '#estudo']] },
+    { id: 'estudar', nome: 'Estudar', subs: [['Hoje', 'study', 'home', ''], ['Aprender', 'study', 'aprender', '#aprender'], ['Praticar', 'study', 'pratica', '#praticar'], ['Matérias', 'study', 'study', '#disciplinas'], ['Nex', 'study', 'nex', '#nex'], ['Dúvidas', 'freelancer', 'estudo', '#estudo']] },
     { id: 'trabalhos', nome: 'Trabalhos', subs: [['Resumo', 'freelancer', 'trabalhos', '#trabalhos'], ['Pedidos', 'freelancer', 'pedidos', '#pedidos']] },
     { id: 'comunidade', nome: 'Comunidade', subs: [['Publicações', 'freelancer', 'inicio', '#inicio'], ['Turma', 'study', 'social', '#turma'], ['Pessoas', 'freelancer', 'freelancers', '#freelancers'], ['Conversas', 'freelancer', 'conversas', '#conversas']] },
     { id: 'perfil', nome: 'Perfil', subs: [['Progresso', 'study', 'profile', '#perfil'], ['Ranking', 'study', 'rank', '#ranking'], ['Portefólio', 'freelancer', 'perfil', '#perfil']] }

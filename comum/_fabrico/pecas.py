@@ -429,3 +429,58 @@ def templo():
         for y in (-.42,.42): torno('gelo',[(.15,-.62),(.12,-.50),(.105,.44),(.16,.54)],8,loc=(x,y,0))
     caixa('prata',(2.15,1.2,.20),(0,0,.64),bis=.03); chapa('dourado',[(-1.16,.74),(1.16,.74),(0,1.26)],1.22,bis=.05); chapa('azul',[(-.70,.82),(.70,.82),(0,1.12)],.05,loc=(0,-.63,0),bis=.01,poke=None)
     return dict(yaw=-24,pitch=5)
+# ------------------------------------------------------------ aulas e ajudas do Nex (7.0)
+@peca
+def aula():   # a explicação: um livro aberto de onde saem ideias
+    livro_aberto('violeta',z=-.62)
+    for x,z,c,r in ((0,1.34,'amarelo',.38),(-.78,.86,'ciano',.25),(.80,.94,'rosa',.23)):
+        tubo('gelo',[(0,-.04,-.46),(x*.42,-.06,.10+z*.18),(x,-.10,z-r*.6)],.05,5,raios=[.10,.06,.045],emis=.6); gema(c,r,1,loc=(x,-.10,z),emis=.65)
+    return dict(yaw=-24,pitch=14)
+@peca
+def pista():   # uma ajuda: a chave que abre, sem abrir por ti
+    anel('amarelo',.72,.40,.34,12,loc=(-.62,0,.62),rot=(0,0,0),bis=.07); gema('ciano',.24,1,loc=(-.62,0,.62),emis=.7)
+    tubo('amarelo',[(-.16,0,.16),(1.02,0,-1.02)],.15,6)
+    M=Matrix.Translation((.44,0,-.44))@Euler((0,math.radians(45),0)).to_matrix().to_4x4()
+    for x,h in ((.30,.46),(.62,.34)):
+        o=caixa('dourado',(.18,.26,h),bis=.04,poke=None); o.matrix_basis=M@Matrix.Translation((x,0,-h/2-.08))
+    return dict(yaw=-20,pitch=4)
+@peca
+def degraus():   # um exemplo resolvido: sobe-se um passo de cada vez
+    for i,c in enumerate(('azul','violeta','ciano','gelo')): h=.46+.46*i; caixa(c,(.62,1.45,h),loc=(-.98+.65*i,0,-1.06+h/2),bis=.05,poke=.04)
+    tubo('prata',[(.97,0,.78),(.97,0,1.62)],.05,6); chapa('amarelo',[(0,0),(.66,-.20),(0,-.42)],.10,loc=(1.0,0,1.60),bis=.02,poke=.02,emis=.5)
+    gema('rosa',.20,1,loc=(-.33,-.30,.10),emis=.6)
+    return dict(yaw=-30,pitch=24)
+@peca
+def cuidado():   # o erro mais comum: aviso antes de tropeçar
+    chapa('laranja',[(-1.28,-1.0),(-1.10,-1.16),(1.10,-1.16),(1.28,-1.0),(.16,1.14),(-.16,1.14)],.50,bis=.12,poke=.05)
+    chapa('noite',[(-.15,.52),(.15,.52),(.09,-.28),(-.09,-.28)],.14,loc=(0,-.28,0),bis=.03,poke=None); gema('noite',.15,1,loc=(0,-.30,-.58))
+    return dict(yaw=-20,pitch=4)
+@peca
+def ideia():   # a versão simples: acende a luz
+    torno('amarelo',[(.30,-.42),(.44,-.20),(.86,.34),(.94,.78),(.72,1.22),(.34,1.46),(0,1.52)],10,torce=1,emis=.5)
+    for i,z in enumerate((-.56,-.76,-.96)): torno('prata',[(.34-.03*i,0),(.40-.03*i,.08),(.34-.03*i,.16)],10,loc=(0,0,z),poke=None)
+    gema('noite',.20,1,loc=(0,0,-1.06),esc=(1,1,.6))
+    for a in (28,90,152): x,z=math.cos(math.radians(a)),math.sin(math.radians(a)); tubo('ciano',[(1.22*x,0,.72+1.10*z),(1.52*x,0,.72+1.40*z)],.06,5,emis=.8)
+    return dict(yaw=-18,pitch=4)
+@peca
+def pergunta():   # a pergunta que abre cada aula
+    balao('ciano',2.3,1.80,(0,0,.18),1); tubo('gelo',[(.40*math.cos(math.radians(a)),-.36,.50+.40*math.sin(math.radians(a))) for a in (190,150,110,70,30,-10,-50)]+[(0,-.36,-.02),(0,-.36,-.20)],.13,6,emis=.5); gema('gelo',.17,1,loc=(0,-.38,-.52),emis=.5)
+    return dict(yaw=-18,pitch=4)
+@peca
+def marcador():   # aula lida: a fita que marca a página
+    chapa('violeta',[(-.66,1.36),(.66,1.36),(.66,-1.36),(0,-.78),(-.66,-1.36)],.36,bis=.10,poke=.05)
+    chapa('verde',[(-.40,.42),(-.24,.58),(-.06,.40),(.32,.80),(.48,.64),(-.06,.10)],.18,loc=(0,-.26,-.10),bis=.04,poke=.01,emis=.6)
+    return dict(yaw=-22,pitch=4)
+@peca
+def ampulheta():   # rever: o tempo que passa desde a última vez
+    for z in (-1.30,1.14): torno('azul',[(.86,0),(.92,.08),(.86,.16)],10,loc=(0,0,z),poke=None)
+    torno('gelo',[(.66,-1.12),(.70,-.86),(.12,-.02),(.70,.86),(.66,1.12)],10,poke=None,rug=.05,emis=.18)
+    torno('amarelo',[(.69,-1.13),(.74,-.86),(.46,-.47)],10,poke=None,emis=.6); torno('amarelo',[(.17,.02),(.51,.52)],10,poke=None,emis=.6)
+    for a in (45,135,225,315): x,y=.80*math.cos(math.radians(a)),.80*math.sin(math.radians(a)); tubo('violeta',[(x,y,-1.16),(x,y,1.16)],.06,6)
+    return dict(yaw=-18,pitch=6)
+@peca
+def mapa():   # o índice da matéria: onde estás e o que vem a seguir
+    for i,(x,c,s) in enumerate(((-.86,'gelo',1),(0,'prata',-1),(.86,'gelo',1))): caixa(c,(.90,.10,1.80),loc=(x,0,0),rot=(0,0,18*s),bis=.03,poke=.02)
+    tubo('laranja',[(-1.05,-.22,-.50),(-.62,-.26,-.10),(-.10,-.22,-.34),(.32,-.24,.16),(.78,-.26,.10)],.045,5,emis=.6)
+    gema('violeta',.13,1,loc=(-1.05,-.24,-.50),emis=.6); torno('vermelho',[(0,-.52),(.24,.04),(.27,.20),(.17,.38),(0,.44)],8,loc=(.80,-.30,.60),emis=.5,poke=None); gema('gelo',.10,1,loc=(.80,-.56,.78),emis=.7)
+    return dict(yaw=-10,pitch=10)

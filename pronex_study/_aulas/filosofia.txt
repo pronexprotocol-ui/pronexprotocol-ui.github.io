@@ -1005,3 +1005,23 @@ Persuadir racionalmente é dar razões que o outro pode avaliar e recusar. Manip
 3. Teste: a técnica ainda funcionava se a pessoa a conhecesse?
 ! Usar bem a retórica num ensaio é escolher exemplos claros, ordenar as ideias e antecipar dúvidas. Não é enfeitar.
 ~ A persuasão acende a luz; a manipulação apaga-a.
+
+@x-714
+? Como se responde bem a uma pergunta de que não estavas à espera?
+# Perguntas de escolha
+Não procures a que soa bem: testa cada opção. Em lógica, constrói um caso. Premissas verdadeiras e conclusão falsa é a combinação que a validade exclui. A contraditória de «Alguns são» é «Nenhum é». «P, a menos que Q» formaliza-se ¬Q → P.
+# Explicar
+Responde só ao que se pede, com os conceitos da teoria e a ligação entre eles. Num item com texto: identifica a tese, apoia-te em palavras do texto e explica com as tuas.
+# Tomar posição
+Diz a posição de forma inequívoca. Dá razões. Apresenta uma objeção séria e responde-lhe. Qualquer posição é aceite se for bem defendida.
+= «Uma teoria confirmada milhares de vezes é verdadeira.» Concorda?
+1. Problema: a confirmação chega para provar a verdade de uma teoria?
+2. Posição: não concordo.
+3. Razão: por muitos casos que se observem, o próximo pode falhar (Hume, Popper).
+4. Objeção: teorias muito confirmadas funcionam mesmo.
+5. Resposta: funcionar bem justifica confiar nela por agora, não prova que seja verdadeira.
+= Libertismo e determinismo moderado
+1. Concordam: há ações livres.
+2. Discordam: o moderado aceita que o determinismo é verdadeiro; o libertista nega-o para as ações livres.
+! Contar tudo o que se sabe sobre o autor não responde à pergunta. O que não foi pedido não dá pontos.
+~ Responder é apontar com o dedo, não esvaziar a mochila em cima da mesa.

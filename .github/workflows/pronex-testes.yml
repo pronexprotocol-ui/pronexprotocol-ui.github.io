@@ -46,6 +46,9 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund --silent
           node study-lint.mjs
+      - name: Aulas e pistas (todos os tópicos explicados, em 360 px)
+        working-directory: .github/pronex/app
+        run: node aulas.mjs
       - name: Regras do Firestore
         working-directory: .github/pronex/regras
         run: |

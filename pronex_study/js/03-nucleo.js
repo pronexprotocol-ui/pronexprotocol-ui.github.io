@@ -8,30 +8,14 @@
   document.documentElement.setAttribute('data-emoldurada','');
   const abrir=()=>{if(document.getElementById('emoldurada'))return;const a=document.createElement('a');a.id='emoldurada';a.href=location.href;a.target='_top';a.rel='noopener';a.textContent='Abrir a Pronex_Study numa janela própria';document.body.appendChild(a);};
   if(document.body)abrir();else document.addEventListener('DOMContentLoaded',abrir);}catch(e){}})();
-/* ================= Ícones ================= */
-const IC={
- home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>',
- study:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7"/></svg>',
- comm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.4A8 8 0 1121 12z"/></svg>',
- profile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>',
- flame:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>',
- bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
- spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',
- calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
- code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>',
- brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4a3 3 0 00-3 3 3 3 0 00-2 5 3 3 0 002 5 3 3 0 006 1V5a2 2 0 00-3-1zM15 4a3 3 0 013 3 3 3 0 012 5 3 3 0 01-2 5 3 3 0 01-6 1"/></svg>',
- owl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 4-9 4-9-4zM7 9v5c0 2 2.5 3 5 3s5-1 5-3V9"/></svg>',
- book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6c-2-1.5-5-2-8-1v14c3-1 6-.5 8 1 2-1.5 5-2 8-1V5c-3-1-6-.5-8 1zM12 6v14"/></svg>',
- pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg>',
- col:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-6 10 6z"/></svg>',
- globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>',
- trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4a3 3 0 003 4M16 6h4a3 3 0 01-3 4M12 13v4M8 21h8M9 17h6"/></svg>',
- target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
- check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"/></svg>',
- star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/></svg>',
- crown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18h18L19 7l-4 4-3-6-3 6-4-4z"/></svg>',
- info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'
-};
+/* ================= Ícones =================
+   Todos vêm da biblioteca comum (comum/icones.js, Phosphor). À esquerda, o nome que o código usa; «!» = versão cheia. */
+const IC=Object.fromEntries(Object.entries({
+ home:'inicio',study:'livro',comm:'conversas',profile:'perfil',learn:'estudar',book:'livro',pen:'lapis',code:'codigo',brain:'cerebro',owl:'estudar',col:'colunas',globe:'globo',cube:'cubo',
+ flame:'chama!',bolt:'raio!',star:'estrela!',crown:'coroa!',trophy:'trofeu',target:'alvo',check:'certo',spark:'brilho',ideia:'ideia',info:'info',snow:'floco',shield:'escudo',repeat:'repetir',cal:'calendario',clock:'relogio',flag:'bandeira',
+ img:'imagem',heart:'coracao',bubble:'conversas',users:'comunidade',download:'descarregar',phone:'telemovel',laptop:'portatil',
+ calc:'calculadora',vote:'voto',pct:'percentagem',list:'lista',pie:'fatia',wallet:'carteira',receipt:'recibo',trend:'subida',scale:'balanca',card:'cartao',swap:'trocar'
+}).map(([k,n])=>[k,pxIco(n.replace('!',''),0,n.endsWith('!'))]));
 
 /* ================= Disciplinas ================= */
 const SUBJ=[
@@ -373,17 +357,7 @@ async function checkUpdates(btn){
 let TUTOR=[];try{TUTOR=JSON.parse(localStorage.getItem('ps-tutor')||'[]');}catch(e){TUTOR=[];}
 let tutorBusy=false;
 const saveTutor=()=>{try{localStorage.setItem('ps-tutor',JSON.stringify(TUTOR.slice(-30)));}catch(e){}if(typeof cloudTutor==='function')cloudTutor();};
-/* O ecrã e as respostas do Nex estão em js/nex.js. Aqui ficam a conversa guardada, as sugestões por disciplina
-   e as mensagens de crise, que nunca chegam ao Nex. */
-function lastArea(){for(const d of HIST){const it=(d.items||[]);for(let i=it.length-1;i>=0;i--){const t=it[i]&&it[i].tema;if(t)return TEMAS.includes(t)?'Matemática':t;}}return'Matemática';}
-const NEXSUG={'Matemática':['Explica-me o método de Hondt','Como calculo a mediana com n par?','Qual a diferença entre taxa marginal e taxa média de IRS?'],
- 'Filosofia':['O que torna um argumento válido?','Explica a diferença entre o modus ponens e o modus tollens','O que defende Kant sobre a moral?'],
- 'Português':['Como identifico uma oração subordinada?','Quais são as figuras de estilo mais pedidas no exame?','Como estruturo um texto de opinião?'],
- 'Inglês':['When do I use present perfect or past simple?','Explica-me os condicionais em inglês','How do I write a formal e-mail?'],
- 'Desenho A':['Como funciona a perspetiva com um ponto de fuga?','O que é o valor tonal?','Como meço proporções com a visada?'],
- 'Teologia':['Explica-me o que é a graça','Que livros tem o Novo Testamento?','O que distingue as várias igrejas cristãs?'],
- 'Modelação 3D':['Para que serve o modificador Subdivision Surface?','Como faço um UV unwrap?','Que diferença há entre Eevee e Cycles?'],
- 'Python':['Qual a diferença entre lista e tuplo?','Como funciona um ciclo for com range?','Explica-me o que é uma função com return']};
+/* O ecrã e as respostas do Nex estão em js/nex.js. Aqui ficam a conversa guardada e as mensagens de crise, que nunca chegam ao Nex. */
 /* tutorHTML e askTutor são definidos em js/nex.js (carregado depois); isto é só o que aparece até lá. */
 function tutorHTML(){return'<div class="card x25nex"><p class="muted">A preparar o Nex…</p></div>';}
 async function askTutor(q){}
@@ -393,23 +367,6 @@ const CRISE_TXT='Isto é importante e mereces apoio de uma pessoa a sério. O Ne
 window.nexCrise=q=>CRISE_RE.test(String(q||''));window.CRISE_TXT=CRISE_TXT;
 
 /* ================= v1.3: ícones, lições, revisão, transferência ================= */
-Object.assign(IC,{
- vote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16v9H4zM8 11l2-6h4l2 6M9 15h6"/></svg>',
- pct:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>',
- users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0M16 5a3 3 0 010 6M21 20a6 6 0 00-4-5.6"/></svg>',
- list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>',
- pie:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4a8 8 0 108 9h-8z"/><path d="M14 3a8 8 0 017 7h-7z"/></svg>',
- wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H3zM3 7l12-4v4M16 13.5h2"/></svg>',
- clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
- receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg>',
- trend:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>',
- scale:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z"/></svg>',
- card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>',
- swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>',
- learn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6c-2-1.5-5-2-8-1v14c3-1 6-.5 8 1 2-1.5 5-2 8-1V5c-3-1-6-.5-8 1zM12 6v14"/></svg>',
- repeat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5"/></svg>',
- flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4h11l-2 4 2 4H5"/></svg>'
-});
 const TYPE_IC=['vote','pct','pct','crown','list','trophy','users','trophy','pie','pie','target','receipt','clock','col','pct','scale','swap','trend','clock','trend','trend','trend','scale','target','card','swap','receipt','trend','clock','col','users','wallet','card'];
 function hexIcon(t){return IC[TYPE_IC[t]]||IC.calc;}
 
@@ -432,20 +389,7 @@ function reviewDue(){
 function weekId(d){d=new Date(d);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return dstr(d);}
 function weekXP(){const wk=weekId(Date.now());let x=0;HIST.forEach(d=>{if(d.date==='0000-anteriores'||weekId(d.date+'T12:00:00')!==wk)return;realItems(d.items||[]).forEach(i=>x+=i.ok?10:2);x+=missionsFor(d.items||[],d.goal||15,d.date).filter(m=>m.done).length*20;});return x;}
 
-/* --- Lição antes de praticar --- */
-function openLesson(t){
-  closeSheet();const TY=TYPES[t],E=exV(t,999,0);
-  const bg=document.createElement('div');bg.className='sheet-bg';bg.onclick=closeSheet;
-  const sh=document.createElement('div');sh.className='nsheet lesson';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Lição: '+TY.n);
-  sh.innerHTML='<span class="grab"></span><div class="eyebrow">Lição · '+TY.t+'</div><h2 style="font-size:1.35rem">'+esc(TY.n)+'</h2>'+
-    '<p class="muted" style="font-size:.9rem">Lê a fórmula e os passos, segue o exemplo resolvido e depois pratica com números novos.</p>'+helpCard(TY.h)+
-    '<div class="card ex-res"><div class="eyebrow">Exemplo resolvido</div><div class="ctx">'+E.c+'</div><p class="q" style="font-size:1.05rem;margin:8px 0">'+E.q+'</p>'+
-    '<div class="fb ok" style="margin-top:6px"><h3>Resposta: '+E.o[E.a]+'</h3><ol>'+E.s.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+(E.trap?'<p class="trap">'+E.trap+'</p>':'')+'</div></div>'+
-    '<div class="acts"><button type="button"class="btn" id="ls-close">Fechar</button><button type="button"class="btn pri" id="ls-go">Praticar · '+CNT(t)+' exercícios</button></div>';
-  document.body.appendChild(bg);document.body.appendChild(sh);document.addEventListener('keydown',sheetKey);
-  st.lessons=st.lessons||{};st.lessons[t]=1;save();
-  sh.querySelector('#ls-close').onclick=closeSheet;sh.querySelector('#ls-go').onclick=()=>{closeSheet();startSess('tipo',t);};sh.querySelector('#ls-go').focus({preventScroll:true});sh.scrollTop=0;
-}
+/* 7.0: a lição antes de praticar passou para js/aulas.js (separador «Aprender»). «st.lessons», de versões anteriores, continua guardado. */
 
 /* --- Transferir progresso entre a app e a versão online --- */
 function exportCode(){

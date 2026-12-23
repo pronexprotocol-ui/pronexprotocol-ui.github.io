@@ -1473,3 +1473,42 @@ Verbos. Orações. Em cada oração: sujeito, complementos, predicativo, modific
 5. «te»: complemento indireto.
 ! Não classifiques pelo conector sozinho: «que» e «se» têm vários usos. Confirma com a troca.
 ~ Verbos primeiro. São os pilares: o resto pendura-se neles.
+
+@x-639-grupos
+? Sabes quantos pontos vale cada pergunta que vais fazer?
+# As contas da prova
+Dez itens obrigatórios valem 161 pontos. Dos cinco opcionais contam os três melhores: 39 pontos. Um item de seleção vale 13 pontos, tudo ou nada.
+# O que pede cada parte
+| Parte | O que se pede
+| Grupo I, A e B | Ler textos literários e responder com citações curtas
+| Grupo I, C | Breve exposição sobre uma obra, com exemplos
+| Grupo II | Leitura e gramática
+| Grupo III | Texto de opinião
+= Responder a uma pergunta de interpretação
+1. Repete a ideia da pergunta numa frase tua.
+2. Dá a tua resposta.
+3. Prova: uma citação curta, entre aspas.
+4. Explica o que a citação mostra.
+= Parte C: amor-paixão em Amor de Perdição
+1. Aspeto 1: Simão enfrenta a família de Teresa. Exemplo: o tiro em Baltasar.
+2. Aspeto 2: Teresa recusa casar e aceita o convento.
+3. Cada aspeto tem o seu exemplo da novela.
+! No Grupo III não se põe título, a não ser que o peçam, e nunca se assina.
+~ Citação sem explicação é uma prova largada em cima da mesa: falta dizer ao juiz o que ela prova.
+
+@x-639-simulada
+? O que fazes nos primeiros cinco minutos?
+# Antes de escrever
+Lê a pergunta antes do texto: ficas a saber o que procurar. Sublinha o verbo: explicar, comparar, justificar pedem coisas diferentes. Divide o tempo pelos pontos.
+# Texto literário
+Em Os Maias, repara em quem conta e como julga as personagens. N'Os Lusíadas, no Restelo, as perguntas do Velho não exprimem dúvida: acusam as falsas promessas. «Fama» e «Glória» são os nomes com que se engana o povo «néscio», isto é, ignorante. Em Pessoa, distingue o que se sente do que se finge.
+# Gramática em contexto
+Para um pronome, procura para trás o nome que ele retoma e troca um pelo outro: a frase tem de continuar a fazer sentido.
+= Planear o Grupo III: as artes devem ser obrigatórias na escola?
+1. Tese: sim, porque formam o olhar crítico.
+2. Argumento 1: desenvolvem a sensibilidade. Exemplo: uma visita a um museu.
+3. Argumento 2: dão a todos o que só alguns teriam em casa. Exemplo: uma banda da escola.
+4. Conclusão: retoma a tese com outras palavras.
+5. Também podias defender o contrário, se o fundamentasses.
+! Começar o texto de opinião sem plano dá quase sempre dois argumentos que dizem o mesmo.
+~ Uma prova simulada é um ensaio geral: serve para tropeçar antes da estreia.

@@ -30,6 +30,8 @@ const FILES = [
   './ia-worker.js',
   './css/base.css',
   './css/nova.css',
+  './css/disciplinas.css',
+  './css/aulas.css',
   './css/app.css',
   './js/01-matematica-geradores.js',
   './js/02-matematica-formulas.js',
@@ -43,6 +45,8 @@ const FILES = [
   './js/10-pontos-ligas.js',
   './js/11-arranque.js',
   './js/disciplinas.js',
+  './js/aulas.js',
+  './js/ajuda.js',
   './js/nex.js',
   './js/cristal.js',
   './js/nova.js',
@@ -91,7 +95,7 @@ const DISC = ['filosofia', 'portugues', 'ingles', 'desenho', 'teologia', 'modela
 const DC = 'pronex-disc-' + VERSION;
 // 6.0: as capas pequenas e altas das matérias também ficam guardadas, para a app ter imagem sem internet
 function prefetchCapas() { return caches.open('pronex-pecas-1').then((c) => Promise.all(['mat', ...DISC].flatMap((d) => ['p', 'v'].map((t) => { const u = new URL('../comum/capas/' + d + '-' + t + '.webp', self.registration.scope).href; return c.match(u).then((h) => h || fetch(u).then((r) => { if (r.ok) return c.put(u, r); })).catch(() => { }); })))); }
-function prefetchDisc() { return caches.open(DC).then((c) => Promise.all(DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json']).map((f) => { const u = new URL(f, self.registration.scope).href; return fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); }).catch(() => { }); }))); }
+function prefetchDisc() { return caches.open(DC).then((c) => Promise.all(['disc/aulas_mat.json', 'disc/aulas_indice.json', ...DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json', 'disc/aulas_' + d + '.json'])].map((f) => { const u = new URL(f, self.registration.scope).href; return fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); }).catch(() => { }); }))); }
 self.addEventListener('activate', (e) => {
   prefetchCapas().catch(() => { });
   caches.open('pronex-pecas-1').then((c) => c.keys().then((ks) => Promise.all(ks.filter((r) => /\/comum\/(nex\/\w+\.webp|modelos\/nex\.json)$/.test(new URL(r.url).pathname)).map((r) => c.delete(r))))).catch(() => { });   // 6.1: imagens e modelo da mascote anterior

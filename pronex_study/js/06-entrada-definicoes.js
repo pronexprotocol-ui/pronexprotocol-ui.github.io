@@ -423,7 +423,7 @@ function syncProfile(){if(BACKEND!=='firebase'||!FB)return syncProfileOld();save
   // O XP nunca desce. A subir: no máximo +250 por escrita e +5000 por dia (o resto vai nas escritas seguintes)
   let xp=isOwner?Math.max(xp0,S.xp):Math.max(xp0,Math.min(S.xp,xp0+250,base+5000));
   if(!cur&&!isOwner)xp=Math.min(S.xp,250);
-  let wk=weekId(Date.now());const dx=xp-xp0;
+  let wk=weekId(Date.now());
   // 1.19: a semana nunca anda para trás (outro dispositivo ou fuso ainda no domingo não apaga a semana nova)
   const atrasado=!!(cur&&cur.wk&&cur.wk>wk);if(atrasado)wk=cur.wk;
   // XP da semana: o maior entre o que já estava no ranking e o que este dispositivo conta (nunca desce dentro da semana)
@@ -457,14 +457,13 @@ function syncProfile(){if(BACKEND!=='firebase'||!FB)return syncProfileOld();save
 let SYNC_N=0;
 
 /* ---------- ligações à app existente ---------- */
-const X8ic=n=>pxIco({cal:'calendario',chev:'seguinte',quiz:'ajuda',alert:'alerta',repeat:'repetir',cards:'cartoes'}[n]||n,24)||'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',chev:'<path d="M9 6l6 6-6 6"/>',quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4M12 17h.01"/>',alert:'<path d="M12 3l9 16H3zM12 10v4M12 17h.01"/>',repeat:'<path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/>',cards:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 012 2v12"/>'}[n]||'')+'</svg>';
 const NEX8=(pose,size)=>X8.nex(pose,size,pose==='normal'||pose==='incentivar'?'x8idle':pose==='dormir'?'x8sleep':pose==='pensar'?'x8think':'');
-onboarding=function(){X8.gate();};
+function onboarding(){X8.gate();}
 {const _rc=renderChrome;renderChrome=function(){_rc();const ts=document.getElementById('topstats');if(ts){ts.insertAdjacentHTML('beforeend','<button type="button"class="x8bell x26find" aria-label="Pesquisar" title="Pesquisar">'+pxIco('procurar',22)+'</button>');ts.insertAdjacentHTML('beforeend',X8.bellHTML());const fb=ts.querySelector('.x26find');if(fb)fb.onclick=()=>{try{X11.tool('find');}catch(e){}};}X8.renderBell();};}
 {const _ah=adminHTML;adminHTML=function(){if(!isOwner||!isFB())return _ah();if(!X8.pinOpen())return X8.pinHTML();return X8.adminExtraHTML()+_ah();};
  const _ba=bindAdmin;bindAdmin=function(el){if(isOwner&&isFB()&&!X8.pinOpen()){X8.bindPin(el);return;}_ba(el);X8.bindAdminExtra(el);};}
 {const _rc=renderComm;renderComm=function(){if(SUSPENSA&&commTab!=='ai'&&commTab!=='rank'){const el=document.getElementById('v-comm');el.innerHTML='<div class="pagehead compact"><div class="eyebrow">Comunidade</div><h1>Estuda com a turma</h1></div>'+suspensaoHTML();el.querySelectorAll('[data-x17tab]').forEach(b=>b.onclick=()=>{commTab=b.dataset.x17tab;renderComm();});return;}if(X8.needVerify()&&commTab!=='ai'){const el=document.getElementById('v-comm');el.innerHTML='<div class="pagehead compact"><div class="eyebrow">Comunidade</div><h1>Estuda com a turma</h1></div>'+X8.verifyLockHTML();X8.bindVerifyLock(el);return;}return _rc();};}
-{const _eh=emptyHTML;emptyHTML=function(icon,title,text,btn){const bad=/liga|erro|servidor|internet/i.test(String(title));return'<div class="estate">'+NEX8(bad?'triste':'dormir',96)+'<b>'+title+'</b><p>'+text+'</p>'+(btn||'')+'</div>';};}
+{emptyHTML=function(icon,title,text,btn){const bad=/liga|erro|servidor|internet/i.test(String(title));return'<div class="estate">'+NEX8(bad?'triste':'dormir',96)+'<b>'+title+'</b><p>'+text+'</p>'+(btn||'')+'</div>';};}
 {const _cg=celebrateGoal;celebrateGoal=function(){const r=_cg.apply(this,arguments);setTimeout(()=>{const f=document.querySelector('.celeb .cflame');if(f){f.innerHTML=NEX8('chama',130);f.classList.add('x8jump');f.style.background='none';f.style.boxShadow='none';f.style.width='auto';f.style.height='auto';}X8.confetti(50);},30);return r;};}
 
 

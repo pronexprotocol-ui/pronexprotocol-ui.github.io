@@ -26,7 +26,8 @@
     'the of and to in is are an what how do does you it for on with this that be was were').split(' '));
   // palavras do pedido (não da matéria): saem da pesquisa
   const PERG = new Set(('explica explicar explicas explique explicame diz dizer diga dizme quero queria saber sabes podes pode poderias favor sff pf significa significado define definir definicao exemplo exemplos diferenca diferencas distinguir distingue distinguem resume resumo resumir resumidamente fala falar ajuda ajudar ajudame preciso duvida perceber percebo percebi entender entendo funciona funcionam serve servem usa usar uso usam utiliza utilizar calculo calcular calcula calculam faz fazer faco identifico identificar identifica devo tenho posso existe existem tipo tipos coisa nex ola obrigado obrigada licao licoes materia tema capitulo unidade modulo aula manual pagina disciplina ' +
-    'what how when why mean means explain difference between example use').split(' '));
+    'mostra mostrar mostrame resolvido resolvidos melhor ' +
+    'what how when why mean means explain difference between example use').split(' ').flatMap(w => [w, rad(w)]));   // 7.0: também na forma curta, que é a que se compara
   function rad(w) {                                          // radical leve: plural e género
     if (w.length < 4 || /^\d/.test(w)) return w;
     let x = w;
@@ -68,7 +69,7 @@
 
   /* ================= 2. Índice da matéria ================= */
   const KB = { docs: [], inv: new Map(), tot: 0, feito: {}, j: {}, p: {} };
-  const PESO = { conceito: 1.3, formula: 1.3, termo: 1.2, linha: 1.1, ficha: 1, licao: 1, ex: .7 };
+  const PESO = { conceito: 1.3, parte: 1.02, formula: 1.3, termo: 1.2, linha: 1.1, ficha: 1, licao: 1, ex: .7 };
   function junta(d, corpo, semTit) {
     const tt = semTit ? [] : toks(d.titulo), bt = toks(corpo || ''), tf = new Map();
     for (const w of bt) tf.set(w, (tf.get(w) || 0) + 1);
@@ -78,6 +79,11 @@
     tf.forEach((f, w) => { let a = KB.inv.get(w); if (!a) KB.inv.set(w, a = []); a.push(i, f); });
     return d;
   }
+  // 7.0: a aula de um tópico (js/aulas.js) fica ligada ao conceito, e cada parte da aula também se encontra na pesquisa
+  const txtBloco = b0 => b0.c.map(([t, v]) => t === 'passos' ? v.map((x, i) => (i + 1) + '. ' + x).join('\n') : t === 'lista' ? v.map(x => '• ' + x).join('\n') : t === 'tab' ? v.slice(1).map(l => '• ' + l[0] + ': ' + l.slice(1).join('; ')).join('\n') : v).join('\n').replace(/`/g, '');
+  function ligaAula(d, a) { if (!a) return d; d.simples = a.s.replace(/`/g, ''); d.erro = a.e.map(x => x.replace(/`/g, '')); d.resolvido = a.b.filter(x => x.x); d.min = a.min; return d; }
+  const partesDaAula = (a, base, nome) => { for (const x of a.b) if (!x.x && x.h) junta(Object.assign({ tipo: 'parte', titulo: x.h.replace(/`/g, ''), texto: txtBloco(x), onde: nome }, base), nome + ' ' + txtBloco(x)); };
+  const exemploDe = d => d.resolvido && d.resolvido.length ? b('Exemplo resolvido · ' + d.resolvido[0].h.replace(/`/g, '')) + '\n' + txtBloco(d.resolvido[0]) : d.exemplo ? b('Exemplo de ' + d.titulo) + '\n' + d.exemplo : '';
   function kbMat() {
     if (KB.feito.mat || typeof HELP === 'undefined') return; KB.feito.mat = 1;
     Object.keys(HELP).forEach(k => {
@@ -85,7 +91,8 @@
       const d = { tipo: 'formula', did: 'mat', disc: 'Matemática', titulo: h.n, onde: h.t || '', key: k, tt0: typeof TYPES !== 'undefined' ? TYPES.findIndex(x => x.h === k) : -1,
         form: formTxt(h.f || ''), vars: (h.vars || []).map(v => [semTags(v[0]), semTags(v[1])]), passos: (h.steps || []).map(semTags), trap: semTags(h.trap || ''), calc: h.calc || '' };
       d.texto = d.form.replace(/\n/g, ' ; ');
-      junta(d, [h.t, d.form, d.vars.map(v => v.join(' ')).join(' '), d.passos.join(' '), d.trap].join(' '));
+      const a = AULAS.de('mat', 'm-' + k); ligaAula(d, a);
+      junta(d, [h.t, d.form, d.vars.map(v => v.join(' ')).join(' '), d.passos.join(' '), d.trap].join(' ')); if (a) partesDaAula(a, { did: 'mat', disc: 'Matemática', cid: 'm-' + k }, h.n);
     });
   }
   // fichas de comparação («Kant · Mill»): junta cada valor ao nome da sua coluna
@@ -96,12 +103,14 @@
   function kbDisc(D) {
     if (KB.feito[D.id]) return Promise.resolve();
     if (KB.p[D.id]) return KB.p[D.id];
-    return (KB.p[D.id] = Promise.all([XD.load(D.id), XD.ferr(D.id).catch(() => null)]).then(async ([j, F]) => {
+    return (KB.p[D.id] = Promise.all([XD.load(D.id), XD.ferr(D.id).catch(() => null), AULAS.carregar(D.id).catch(() => ({}))]).then(async ([j, F, au]) => {
       if (KB.feito[D.id]) return; KB.j[D.id] = j; let e;
       const base = { did: D.id, disc: j.titulo_app || D.n }, cDe = {};
-      for (const a of (j.mapa && j.mapa.anos) || []) for (const t of a.temas || []) for (const c of t.conceitos || []) {
+      const temas = [].concat(...((j.mapa && j.mapa.anos) || []).map(a => a.temas || []), ((j.mapa && j.mapa.extra) || {}).temas || []), vistos = new Set();
+      for (const t of temas) for (const c of t.conceitos || []) {
+        if (vistos.has(c.id)) continue; vistos.add(c.id);
         if ((e = folga())) await e; const f = c.ficha || {};
-        const d = junta(Object.assign({ tipo: 'conceito', titulo: c.nome, texto: f.texto || '', exemplo: f.exemplo || '', pag: f.pag, onde: t.titulo, cid: c.id, itens: c.itens || [] }, base), [t.titulo, f.texto, f.exemplo].join(' '));
+        const d = junta(Object.assign({ tipo: 'conceito', titulo: c.nome, texto: f.texto || '', exemplo: f.exemplo || '', pag: f.pag, onde: t.titulo, cid: c.id, itens: c.itens || [] }, base), [t.titulo, f.texto, f.exemplo].join(' ')); const a = au[c.id]; if (a) { ligaAula(d, a); partesDaAula(a, Object.assign({ cid: c.id }, base), c.nome); }
         (c.itens || []).forEach(id => { cDe[id] = d; });
       }
       for (const m of j.mods) {
@@ -131,7 +140,7 @@
   const pausa = ms => new Promise(r => setTimeout(r, ms || 0));
   // prepara o índice: primeiro a disciplina pedida; «tudo» espera pelas outras, senão ficam a carregar em fundo
   TNEX.preparar = async function (prio, tudo) {
-    kbMat();
+    try { await AULAS.carregar('mat'); } catch (e) { /* sem rede: ficam as fórmulas */ } kbMat();
     const Ds = (window.XD && XD.DISC) || [], p = prio && Ds.find(d => d.id === prio);
     if (p) await kbDisc(p);
     const resto = (async () => { if (!tudo) await pausa(450); for (const D of Ds) { if (!KB.feito[D.id]) { await kbDisc(D); await pausa(); } } })();
@@ -179,7 +188,8 @@
   const pagTxt = d => d.pag ? ' · pág. ' + d.pag : '';
   function texDoc(d, cheio) {
     const L = [];
-    if (d.tipo === 'conceito') { L.push(b(d.titulo) + ' · ' + onde(d)); if (d.texto) L.push(d.texto); if (d.exemplo) L.push(b('Exemplo') + ': ' + d.exemplo); }
+    if (d.tipo === 'conceito') { L.push(b(d.titulo) + ' · ' + onde(d)); if (d.texto) L.push(d.texto); if (d.exemplo) L.push(b('Exemplo') + ': ' + d.exemplo); if (cheio && d.simples) L.push(b('Imagina assim') + ': ' + d.simples); }
+    else if (d.tipo === 'parte') { L.push(b(d.titulo) + ' · da aula «' + d.onde + '»'); L.push(d.texto); }
     else if (d.tipo === 'termo' || d.tipo === 'linha') { L.push(b(d.titulo) + ' · ' + onde(d)); L.push(d.texto); }
     else if (d.tipo === 'ficha') {
       L.push(b(d.titulo) + ' · ' + d.disc + ' · ficha de consulta'); if (d.texto) L.push(d.texto);
@@ -206,12 +216,13 @@
     }
     return L.join('\n');
   }
-  const acoesDe = d => d.tipo === 'conceito' ? [{ t: 'Treinar este conceito', a: 'conc', did: d.did, cid: d.cid }]
-    : d.tipo === 'formula' && d.tt0 >= 0 ? [{ t: 'Treinar este tipo de exercício', a: 'mat', v: d.tt0 }]
+  const lerAula = d => d.simples || d.tipo === 'parte' ? [{ t: 'Ler a aula' + (d.min ? ' · ' + d.min + ' min' : ''), a: 'aula', did: d.did, cid: d.cid || 'm-' + d.key }] : [];
+  const acoesDe = d => d.tipo === 'parte' ? lerAula(d) : d.tipo === 'conceito' ? lerAula(d).concat([{ t: 'Treinar este conceito', a: 'conc', did: d.did, cid: d.cid }])
+    : d.tipo === 'formula' && d.tt0 >= 0 ? lerAula(d).concat([{ t: 'Treinar este tipo de exercício', a: 'mat', v: d.tt0 }])
       : d.tipo === 'ex' && d.cd ? [{ t: 'Treinar «' + curto(d.cd.titulo, 30) + '»', a: 'conc', did: d.did, cid: d.cd.cid }]
         : d.did !== 'mat' ? [{ t: 'Abrir fichas e glossário de ' + d.disc, a: 'ferr', did: d.did, mid: d.mid || null }] : [];
   const fonteDe = d => 'Da matéria da app: ' + d.disc + pagTxt(d) + '.';
-  function vizinhos(R, d0, n) { const v = [], vis = new Set([nrm(d0 ? d0.titulo : '')]); for (const o of R) { const k = nrm(o.d.titulo); if (o.d.tipo === 'ex' || vis.has(k) || o.d.titulo.length > 60 || /[\n=\[\]{}<>]|^[^A-Za-zÀ-ÿ0-9]|\(.*\(/.test(o.d.titulo) || (d0 && (o.d.did !== d0.did || o.cob < .5))) continue; vis.add(k); v.push(o.d.titulo); if (v.length >= (n || 4)) break; } return v; }
+  function vizinhos(R, d0, n) { const v = [], vis = new Set([nrm(d0 ? d0.titulo : '')]); for (const o of R) { const k = nrm(o.d.titulo); if (o.d.tipo === 'ex' || o.d.tipo === 'parte' || vis.has(k) || o.d.titulo.length > 60 || /[\n=\[\]{}<>]|^[^A-Za-zÀ-ÿ0-9]|\(.*\(/.test(o.d.titulo) || (d0 && (o.d.did !== d0.did || o.cob < .5))) continue; vis.add(k); v.push(o.d.titulo); if (v.length >= (n || 4)) break; } return v; }
   // termos do glossário que aparecem num texto (para explicar as palavras difíceis)
   function termosEm(texto, did, fora) {
     const t = ' ' + nrm(texto).replace(/[^a-z0-9]+/g, ' ') + ' ', out = [];
@@ -219,12 +230,12 @@
     return out;
   }
   function maisSimples(d) {
-    const L = [b(d.titulo) + ', por outras palavras'];
+    const L = [b(d.titulo) + ', por outras palavras']; if (d.simples) L.push(d.simples);
     const base = d.tipo === 'ex' ? d.it.explicacao : d.texto;
     if (base) L.push(b('O essencial') + ': ' + frase1(base));
     if (d.tipo === 'formula') { L.push(b('Faz assim')); d.passos.forEach((p, i) => L.push((i + 1) + '. ' + p)); if (d.trap) L.push(b('Atenção') + ': ' + d.trap); }
     if (d.tipo === 'licao' && d.pontos.length) d.pontos.slice(0, 3).forEach(p => L.push('• ' + p));
-    if (d.exemplo) L.push(b('Exemplo') + ': ' + d.exemplo);
+    if (d.exemplo) L.push(b('Exemplo') + ': ' + d.exemplo); else if (d.tipo !== 'formula' && d.resolvido && d.resolvido.length) L.push(exemploDe(d));
     const ts = d.did === 'mat' ? [] : termosEm((base || '') + ' ' + (d.exemplo || ''), d.did, d);
     if (ts.length) { L.push(b('Palavras que aparecem aqui')); ts.forEach(x => L.push('• ' + x.titulo + ': ' + x.texto)); }
     L.push('Se alguma palavra continuar estranha, escreve só essa palavra.');
@@ -291,7 +302,6 @@
   }
 
   /* ---------- o que foi pedido ---------- */
-  const AREA = { 'Matemática': 'mat', 'Filosofia': 'filosofia', 'Português': 'portugues', 'Inglês': 'ingles', 'Desenho A': 'desenho', 'Teologia': 'teologia', 'Modelação 3D': 'modelacao3d', 'Python': 'python', 'Psicologia': 'psicologia', 'História da Cultura e das Artes': 'hca' };
   const DNOME = [['mat', /\b(matematica|macs)\b/], ['filosofia', /\bfilosofia\b/], ['portugues', /\bportugues\b/], ['ingles', /\b(ingles|english)\b/], ['desenho', /\bdesenho( a)?\b/], ['teologia', /\b(teologia|emrc?|religiao)\b/], ['modelacao3d', /\b(modelacao( 3d)?|blender)\b/], ['python', /\bpython\b/], ['psicologia', /\bpsicologia\b/], ['hca', /\b(hca|historia (da cultura|e cultura) (e )?das artes|historia da arte)\b/]];
   const discNoTexto = n => { const x = DNOME.find(([, re]) => re.test(n)); return x ? x[0] : null; };
   const semDisc = n => DNOME.reduce((s, [, re]) => s.replace(re, ' '), n);
@@ -306,6 +316,8 @@
     outro: /^(outro|outra|outro exercicio|outra pergunta|mais um|mais uma|proximo|proxima|seguinte|continua|mais)$/,
     dif: /\b(diferenc\w*|distingu\w+|compar\w+)\b/, exemplo: /\b(exemplos?|exemplifica)\b/, resumo: /\b(resum\w*|sintese|sintetiza|pontos principais|ideias chave|o essencial)\b/,
     simples: /((de |duma |de uma |numa )?(forma|maneira) (mais |muito |bem )?(simples|facil|clara|curta)|mais simples|mais facil|(de |por )?outra (forma|maneira)|(por )?outras palavras|nao percebi|nao entendi|nao compreendi|nao percebo|explica (me )?(isso |isto )?melhor|explica (me )?(isso|isto|outra vez|de novo)|simplifica|passo a passo|como assim)/,
+    erro: /\b(erros?|enganos?|armadilhas?|confus(ao|oes))\b.*\b(comum|comuns|frequentes?|tipicos?|evitar)\b|\b(comum|frequente|tipico)s? (erros?|enganos?)\b|\bcom que (e que )?(se|me) (confund|engan)/,
+    plano: /\b(o )?que\b.*\b(estud\w*|trein\w*|rev(er|ejo)|faco)\b.*\b(hoje|agora|a seguir|primeiro)\b|\bplano (de estudo|para hoje|do dia)\b|\bpor onde (comeco|devo comecar)\b/,
     def: /^(o que (e|sao|significa|quer dizer)|que (e|sao)|define|definicao|significado|what is|what are|what does)\b/, como: /^(como|de que forma|quais (sao )?os passos|qual (e )?o metodo)\b/
   };
   function partesDif(n, eDif) {
@@ -317,7 +329,7 @@
 
   function determ(q, p, est) {
     const o = p.o || null, n = ALIAS.reduce((t, [re, por]) => t.replace(re, por), nrm(q).replace(/[«»"“”]/g, '').replace(/[?!.…\s]+$/g, '').replace(/\s+/g, ' ').trim()), n2 = n.replace(/-/g, ' ');
-    const dCtx = o && o.D ? o.D.id : null, dTxt = discNoTexto(n2), did = dCtx || dTxt || null, pref = did || est.did || AREA[p.area] || null;
+    const dCtx = o && o.D ? o.D.id : null, dTxt = discNoTexto(n2), did = dCtx || dTxt || null, pref = did || est.did || p.foco || null;
     if (p.preset && o) { const r = doPreset(p.preset, o, est); if (r) return r; }
     if (est.pend) { const r = corrige(n2, est); if (r) return r; if (n2.split(' ').length <= 2 && n2.length <= 14) return { text: est.pend.it.tipo === 'mc' ? 'Responde com a letra da opção (A, B, C ou D) ou escreve «não sei».' : 'Responde «verdadeiro» ou «falso», ou escreve «não sei».', conf: 1, sugestoes: est.pend.it.tipo === 'mc' ? est.pend.it.opcoes.map((_, k) => 'ABCD'[k]).concat(['Não sei']) : ['Verdadeiro', 'Falso', 'Não sei'] }; est.pend = null; }
     if (o && !p.preset) { const k = /(porque|onde|em que).*(errad|errei|nao esta cert|falh)/.test(n2) ? 'why' : /porque.*(certa|correta)/.test(n2) ? 'ok' : RX.simples.test(n2) ? 'simple' : RX.quiz.test(n2) ? 'more' : RX.resumo.test(n2) && toks(semDisc(n2).replace(RX.resumo, ' ')).filter(w => !PERG.has(w)).length < 1 ? 'sum' : RX.exemplo.test(n2) && toks(n2).filter(w => !PERG.has(w)).length < 1 ? 'ex' : null; if (k) { const r = doPreset(k, o, est); if (r) return r; } }
@@ -341,10 +353,18 @@
       return { text: 'Ainda não consegui abrir os exercícios de ' + nomeDisc(dq) + ' (precisam de ter sido carregados uma vez com internet). Abre a disciplina em Estudar e tenta outra vez.', conf: 1 };
     }
 
+    // o erro mais comum de um tópico: o que foi pedido, o da resposta anterior ou o que se está a estudar
+    if (RX.erro.test(n2)) {
+      const tk = toks(semDisc(n2).replace(/\b(erros?|enganos?|armadilhas?|confus(ao|oes)|comum|comuns|frequentes?|tipicos?|evitar|neste|nesta|topico|materia|aqui)\b/g, ' ')).filter(w => !PERG.has(w));
+      const x = tk.length ? procurar(tk.join(' '), { did: pref, forte: !!did, tipos: ['conceito', 'formula'] }).r.find(y => y.d.erro && y.cob >= .5) : null, d = x ? x.d : tk.length ? null : est.ult && est.ult.erro ? est.ult : null;
+      if (d) { est.ult = d; est.did = d.did; est.pool = { did: d.did, d }; return { text: b('O erro mais comum em ' + d.titulo) + '\n' + d.erro.join('\n') + (d.simples ? '\n' + b('Para não caíres nele') + ': ' + d.simples : ''), conf: 1, fonte: fonteDe(d), acoes: o ? [] : acoesDe(d), sugestoes: d.did !== 'mat' ? ['Dá-me um exercício sobre isto'] : [] }; }
+    }
+
     // seguimento da resposta anterior, sem matéria nova na pergunta
     const tkLivre = toks(semDisc(n2).replace(RX.simples, ' ').replace(RX.resumo, ' ')).filter(w => !PERG.has(w) && !/^(forma|maneira|modo|melhor|vez|novo|curto|rapido)$/.test(w));
     if (est.ult && tkLivre.length < 1) {
       if (RX.simples.test(n2) || /^(porque|e porque|como)$/.test(n2)) return { text: maisSimples(est.ult), conf: 1, fonte: fonteDe(est.ult), modelo: true, ctx: simples(texDoc(est.ult, true)), pedido: 'Explica isto de forma mais simples, passo a passo.' };
+      if (RX.exemplo.test(n2) && exemploDe(est.ult)) return { text: exemploDe(est.ult), conf: 1, fonte: fonteDe(est.ult), acoes: o ? [] : lerAula(est.ult) };
       if (RX.exemplo.test(n2)) { let d = est.ult; if (!d.exemplo) { const c = procurar(d.titulo, { did: d.did, forte: true, tipos: ['conceito', 'licao'] }).r.find(x => x.d.exemplo && x.cob >= .6); if (c) d = c.d; } return d.exemplo ? { text: b('Exemplo de ' + d.titulo) + '\n' + d.exemplo, conf: 1, fonte: fonteDe(d) } : { text: 'A matéria da app não tem um exemplo escrito para «' + d.titulo + '». Pede «um exercício» para veres um caso concreto.', conf: 1, sugestoes: ['Outro exercício'] }; }
       if (RX.resumo.test(n2)) return { text: texDoc(est.ult, false), conf: 1, fonte: fonteDe(est.ult) };
     }
@@ -383,7 +403,7 @@
     let d = top.d;
     const eRes = RX.resumo.test(n2), eComo = RX.como.test(n2);
     if (eRes) { const l = R.find(x => x.d.tipo === 'licao' && x.tc >= 1 && x.cob >= .6) || R.find(x => x.d.tipo === 'ficha' && x.tc >= 1 && x.cob >= .6); if (l) d = l.d; }
-    if (RX.exemplo.test(n2)) { const c = R.find(x => x.d.exemplo && x.s >= top.s * .55); if (c) { d = c.d; est.ult = d; est.did = d.did; return { text: b('Exemplo de ' + d.titulo) + ' · ' + onde(d) + '\n' + d.exemplo + (d.texto ? '\n' + b('A regra') + ': ' + frase1(d.texto) : ''), conf: top.cob, fonte: fonteDe(d), sugestoes: vizinhos(R, d, 3), acoes: p.o ? [] : acoesDe(d) }; } }
+    if (RX.exemplo.test(n2)) { const c = R.find(x => (x.d.exemplo || x.d.resolvido) && x.s >= top.s * .55); if (c) { d = c.d; est.ult = d; est.did = d.did; return { text: exemploDe(d) + (d.texto && d.tipo !== 'formula' ? '\n' + b('A regra') + ': ' + frase1(d.texto) : ''), conf: top.cob, fonte: fonteDe(d), sugestoes: vizinhos(R, d, 3), acoes: p.o ? [] : acoesDe(d) }; } }
     // uma definição curta (glossário, linha de ficha) leva também a matéria mais próxima: a ficha com o mesmo nome,
     // a regra e o exemplo do conceito ou, em perguntas «como…», a ficha ou a lição
     let mais = null;
@@ -399,6 +419,7 @@
     est.ult = mais && mais.tipo === 'conceito' ? mais : d; est.did = d.did;
     const r = { text: texto, conf: top.cob, fonte: fonteDe(d), sugestoes: vizinhos(R, d, 3).filter(x => !mais || nrm(x) !== nrm(mais.titulo)), acoes: p.o ? [] : acoesDe(est.ult) };
     if (d.tipo === 'formula') r.fx = d.key;
+    if (est.ult.simples && !o) r.sugestoes = ['Explica de forma mais simples', 'Qual é o erro mais comum?'].concat(r.sugestoes.slice(0, 1));
     if (d.tipo !== 'ex' && d.tipo !== 'formula' && !o) r.sugestoes = r.sugestoes.concat(d.did !== 'mat' ? ['Dá-me um exercício sobre isto'] : []);
     if (r.sugestoes.includes('Dá-me um exercício sobre isto')) est.pool = { did: d.did, d: est.ult };
     return r;
@@ -408,6 +429,7 @@
   function doPreset(k, o, est) {
     const it = o.it && o.it.tipo !== 'card' ? o.it : null, card = o.it && o.it.tipo === 'card' ? o.it : null, r = o.r || null, m = o.m || null, Lc = (m && m.licao) || {}, did = o.D.id, j = KB.j[did];
     let c = o.conceito || null; if (!c && it && j && XD.conceitoDe) { const x = XD.conceitoDe(j, it); c = x && x.c; }
+    const au = c ? AULAS.de(did, c.id) : null, dA = au ? ligaAula({ titulo: c.nome, tipo: 'conceito' }, au) : null;
     const cf = (c && c.ficha) || {}, L = [], fonte = 'Da matéria da app: ' + (o.D.n) + ((it && it.pag) || cf.pag ? ' · pág. ' + ((it && it.pag) || cf.pag) : '') + '.';
     const regra = (tit) => { if (cf.texto) { L.push(b((tit || 'A regra') + ' · ' + c.nome) + ': ' + cf.texto); if (cf.exemplo) L.push(b('Exemplo') + ': ' + cf.exemplo); } else if (Lc.resumo) L.push(b('Da lição') + ': ' + curto(Lc.resumo, 420)); };
     const ctx = () => (typeof o.ctxTxt === 'string' ? o.ctxTxt : '');
@@ -416,6 +438,8 @@
       const cd = c ? KB.docs.find(d => d.tipo === 'conceito' && d.did === did && d.cid === c.id) : null;
       return fazQuiz(did, cd || (m ? { mid: m.id } : null), est, it ? (it._pai || it.id) : null) || { text: 'Não há mais exercícios deste conceito para te dar aqui. Continua a sessão: os próximos são do mesmo tema.', conf: 1 };
     }
+    if (k === 'err') return dA ? { text: b('O erro mais comum em ' + c.nome) + '\n' + dA.erro.join('\n') + '\n' + b('Para não caíres nele') + ': ' + dA.simples, conf: 1, fonte } : null;
+    if (k === 'ex' && dA && dA.resolvido.length) return { text: exemploDe(dA), conf: 1, fonte };
     if (k === 'ex') {
       const e1 = cf.exemplo || Lc.exemplo;
       return e1 ? { text: b('Exemplo' + (c && cf.exemplo ? ' de ' + c.nome : ' da lição')) + '\n' + e1 + (cf.texto ? '\n' + b('A regra') + ': ' + frase1(cf.texto) : ''), conf: 1, fonte } : { text: 'Esta lição não tem um exemplo escrito na app. Vê o manual' + (m && m.pags ? ' (págs. ' + m.pags.join('–') + ')' : '') + '.', conf: 1 };
@@ -428,7 +452,7 @@
     }
     if (k === 'simple') {
       if (!it) {
-        const tit = card ? card.t : c ? c.nome : m ? titMod(m.titulo) : o.D.n; L.push(b(tit) + ', por outras palavras');
+        const tit = card ? card.t : c ? c.nome : m ? titMod(m.titulo) : o.D.n; L.push(b(tit) + ', por outras palavras'); if (dA) L.push(dA.simples);
         if (cf.texto) L.push(b('O essencial') + ': ' + frase1(cf.texto)); else if (Lc.resumo) L.push(b('O essencial') + ': ' + frase1(Lc.resumo));
         if (cf.exemplo || Lc.exemplo) L.push(b('Exemplo') + ': ' + (cf.exemplo || Lc.exemplo));
         (Lc.pontos || []).slice(0, 3).forEach(x => L.push('• ' + x));
@@ -439,6 +463,7 @@
       L.push(b(r ? 'Passo a passo' : 'Por passos, sem te dar a resposta'));
       L.push('1. A pergunta pede: ' + curto(it.enunciado, 220));
       L.push('2. A regra a usar: ' + (cf.texto ? frase1(cf.texto) : Lc.resumo ? frase1(Lc.resumo) : 'está na lição deste tema; abre «Matéria» para a leres.'));
+      if (dA) L.push(b('Imagina assim') + ': ' + dA.simples);
       if (r) {
         const exp = it.explicacao || (Array.isArray(it.porque) && it.porque[it.certa]) || '';
         if (exp) L.push('3. Neste caso: ' + exp);
@@ -502,7 +527,8 @@
     const est = p.est || (p.est = {}), q = String(p.q || '').trim().slice(0, 600);
     try { await TNEX.preparar(p.o && p.o.D ? p.o.D.id : null, !(p.o && p.o.D)); } catch (e) { }
     let r = null;
-    try { r = determ(q, p, est); } catch (e) { try { console.warn('Nex', e); } catch (x) { } }
+    if (!est.pend && !(p.o && p.o.it) && RX.plano.test(nrm(q).replace(/[?!.]+$/, ''))) { try { r = await plano(); } catch (e) { r = null; } }
+    try { r = r || determ(q, p, est); } catch (e) { try { console.warn('Nex', e); } catch (x) { } }
     if (!r || !r.text) r = { text: 'Não consegui tratar essa pergunta. Escreve-a de outra forma, com o nome da matéria.', conf: 0, sugestoes: ['O que sabes fazer?'] };
     // 5.0: o que o Nex não sabe pode perguntar-se às pessoas: abre as Dúvidas com a pergunta já escrita
     if (r.naoSei && !p.o) r.acoes = (r.acoes || []).concat([{ t: 'Perguntar à comunidade', a: 'com', q }]);
@@ -520,6 +546,18 @@
     try { if (typeof ME !== 'undefined' && !ME.ai) { ME.ai = 1; syncProfile(); } } catch (e) { }
     return r;
   };
+
+  /* 7.0: «o que devo estudar hoje?» responde com o progresso da matéria em foco: o que voltou para rever e o tópico a seguir */
+  async function plano() {
+    const id = FOCO.id(), M0 = await FOCO.modelo(id); if (!M0) return null; const L = [b('O teu plano de hoje em ' + M0.nome)], A = [], n = M0.seg, td = testDays(); let i = 1;
+    if (td !== null) L.push(td === 0 ? 'O teste é hoje.' : td === 1 ? 'O teste é amanhã.' : 'Faltam ' + td + ' dias para o teste.');
+    if (M0.rever) { L.push(i++ + '. Rever ' + (id === 'mat' ? pl(M0.rever, 'tipo de exercício', 'tipos de exercício') : pl(M0.rever, 'exercício', 'exercícios')) + ' em que falhaste. É o que mais ajuda a não esquecer.'); A.push({ t: 'Rever os erros', a: 'fazer', did: id, v: 'rev' }); }
+    if (M0.apagar) { L.push(i++ + '. Relembrar ' + pl(M0.apagar, 'tópico', 'tópicos') + ' que já dominaste e estão a desvanecer.'); A.push({ t: 'Relembrar', a: 'fazer', did: id, v: 'mem' }); }
+    if (n) { const cid = id === 'mat' ? AULAS.idMat(n.id) : String(n.id).replace(/~p$/, ''); await AULAS.carregar(id).catch(() => null); const lida = AULAS.lida(id, cid), a = AULAS.de(id, cid);
+      if (!lida && a) { L.push(i++ + '. Ler a aula «' + n.lab + '» (' + a.min + ' min).'); A.push({ t: 'Ler a aula', a: 'aula', did: id, cid }); } L.push(i++ + '. Praticar «' + n.lab + '»: ' + pl(n.n, 'exercício', 'exercícios') + '.'); if (lida || !a) A.push({ t: 'Praticar', a: 'cartao', did: id, cid }); }
+    else { L.push(i++ + '. Fazer um teste para confirmar: já praticaste todos os tópicos deste ano.'); A.push({ t: 'Fazer um teste', a: 'fazer', did: id, v: id === 'mat' ? 'sim' : 'teste' }); }
+    return { text: L.join('\n'), conf: 1, acoes: A.slice(0, 3), sugestoes: n ? ['Explica-me ' + n.lab] : [] };
+  }
 
   /* ---------- Matemática: explicação de um exercício e análise do histórico ---------- */
   TNEX.explicaMat = function (t, Ex, g) {
@@ -560,7 +598,10 @@
   TNEX.agir = function (a) {
     try {
       document.querySelectorAll('.x11sh,.x11sh-bg').forEach(e => e.remove());
-      if (a.a === 'conc') XD.irPara(a.did, a.cid);
+      if (a.a === 'conc') AULAS.folha(a.did, a.cid);
+      else if (a.a === 'aula') AULAS.abrir(a.did, a.cid, 'nex');
+      else if (a.a === 'cartao') AULAS.folha(a.did, a.cid);
+      else if (a.a === 'fazer') { if (a.did === 'mat') startSess(a.v); else XD.fazer(a.did, a.v); }
       else if (a.a === 'mat') startSess('tipo', a.v);
       else if (a.a === 'ir') go(a.v);
       else if (a.a === 'ferr') XD.load(a.did).then(j => XD.openTools(XD.DISC.find(d => d.id === a.did), j, a.mid || null)).catch(() => { });
@@ -572,16 +613,24 @@
   /* ---------- ecrã do Nex ---------- */
   const EST = {};                                             // estado da conversa do ecrã do Nex
   let vistoM = null;
+  // o tópico de que se fala: a última aula aberta ou, se não houver, o que vem a seguir na matéria em foco
+  const TOP = {};
+  function topicoAtual(id) {
+    if (TOP[id] === undefined) { TOP[id] = null; FOCO.modelo(id).then(m => { TOP[id] = (m && m.seg && m.seg.lab) || ''; if (view === 'comm' && commTab === 'ai' && !TUTOR.length && !tutorBusy) renderComm(); }).catch(() => { delete TOP[id]; }); }
+    const u = AULAS.ultima(); return u && u.d === id ? u.nome : TOP[id] || '';
+  }
   window.tutorHTML = function () {
     if (needLogin()) return emptyHTML(IC.spark, authErr ? 'Sem ligação ao servidor' : 'A preparar o Nex…', authErr ? 'Verifica a internet e abre a app outra vez.' : 'Só um momento.');
     M.ver().then(e0 => { if (e0 !== vistoM) { vistoM = e0; if (view === 'comm' && commTab === 'ai' && !tutorBusy) renderComm(); } });
-    TNEX.preparar(AREA[lastArea()] === 'mat' ? null : AREA[lastArea()], false).catch(() => { });
-    const area = lastArea(), sug = NEXSUG[area] || NEXSUG['Matemática'], me = M.est, comM = me === 'pronto' || me === 'instalado';
+    const foco = FOCO.id(), T0 = topicoAtual(foco), me = M.est, comM = me === 'pronto' || me === 'instalado'; TNEX.preparar(foco === 'mat' ? null : foco, false).catch(() => { });
     const ult = TUTOR.length - 1, sugs = TUTOR.length && TUTOR[ult].r === 'a' && !tutorBusy ? (TUTOR[ult].s || []) : [];
     const msgs = TUTOR.map((m, i) => '<div class="msg' + (m.r === 'u' ? ' me' : '') + '">' + (m.r === 'u' ? avatar(ME.nick || '?', ME.cor, 'sm', ME.foto) : NEX8('normal', 34)) + '<div><div class="who"><b>' + (m.r === 'u' ? E(ME.nick || 'Tu') : 'Nex') + '</b></div><div class="txt">' + (m.r === 'u' ? E(m.t) : TNEX.corpo(m, i)) + '</div></div></div>').join('');
     const td = testDays();
-    const vazio = '<div class="kgreet">' + NEX8('ola', 150) + '<div class="kbub">' + (td !== null && td <= 7 ? (td === 0 ? 'O teu teste é hoje. Fazemos uma revisão rápida?' : td === 1 ? 'O teu teste é amanhã. Pronto para uma ronda de prática?' : 'Faltam ' + td + ' dias para o teste. Começamos?') : 'Olá' + (ME.nick ? ', ' + E(ME.nick) : '') + '! Pergunta pela matéria de qualquer disciplina ou pede um exercício: eu corrijo e explico.') + '</div></div><div class="sugg">' + sug.concat(['Dá-me um exercício de ' + area]).map(s => '<button type="button" class="chip" data-sug="' + E(s) + '">' + E(s) + '</button>').join('') + '</div>';
-    const rapidos = TUTOR.length ? (sugs.length ? sugs : ['Explica de forma mais simples', 'Dá-me um exemplo', 'Dá-me um exercício de ' + area]) : [];
+    // o que se pode pedir, já com a matéria e o tópico em que a pessoa vai
+    const nt = T0 || 'este tópico', G = [['ideia', T0 ? 'Explica-me' : 'Explica-me um tópico', nt, T0 ? 'Explica-me ' + T0 : 'O que sabes fazer?'], ['degraus', 'Um exemplo resolvido', nt, 'Mostra-me um exemplo de ' + nt], ['cuidado', 'O erro mais comum', nt, 'Qual é o erro mais comum em ' + nt + '?'], ['pergunta', 'Faz-me uma pergunta', 'Eu corrijo e explico', foco === 'mat' ? 'Dá-me um exercício de Matemática' : 'Dá-me um exercício' + (T0 ? ' sobre ' + T0 : ' de ' + nomeDisc(foco))], ['mapa', 'O que estudo hoje?', 'Um plano com o que falta', 'O que devo estudar hoje?']].filter(g => T0 || !['degraus', 'cuidado'].includes(g[0]));
+    const frase = td !== null && td <= 7 ? (td === 0 ? 'O teu teste é hoje. Fazemos uma revisão rápida?' : td === 1 ? 'O teu teste é amanhã. Pronto para uma ronda de prática?' : 'Faltam ' + td + ' dias para o teste. Começamos?') : 'Olá' + (ME.nick ? ', ' + E(ME.nick) : '') + '! Estás em ' + E(FOCO.nome(foco)) + '. O que precisas?';
+    const vazio = '<div class="nxv"><div class="nxv-o">' + NEX8('ola', 96) + '<p>' + frase + '</p></div><div class="nxv-g">' + G.map(g => '<button type="button" data-sug="' + E(g[3]) + '">' + pxPeca(g[0], 48) + '<span><b>' + g[1] + '</b><small>' + E(g[2]) + '</small></span></button>').join('') + '</div></div>';
+    const rapidos = TUTOR.length ? (sugs.length ? sugs : ['Explica de forma mais simples', 'Dá-me um exemplo', 'O que devo estudar hoje?']) : [];
     return '<div class="card chat x25chat nxchat"><div class="x25hd">' + NEX8(tutorBusy ? 'pensar' : 'normal', 40) + '<div><b>Nex</b><span>' + (comM ? 'Matéria da app e modelo no dispositivo' : 'Responde com a matéria da app') + '</span></div>' + (TUTOR.length ? '<button type="button" class="x8p gh sm" id="tu-clear">Limpar</button>' : '') + '</div>' +
       '<div class="msgs" id="tmsgs" aria-live="polite">' + (TUTOR.length ? msgs : vazio) + '</div>' +
       (rapidos.length ? '<div class="x11tq" role="group" aria-label="Sugestões">' + rapidos.slice(0, 5).map(s => '<button type="button" data-sug="' + E(s) + '"' + (tutorBusy ? ' disabled' : '') + '>' + E(s) + '</button>').join('') + '</div>' : '<div class="x11tq" hidden></div>') +
@@ -595,7 +644,7 @@
     tutorBusy = true; TUTOR.push({ r: 'u', t: q.slice(0, 600) }); const last = { r: 'a', t: '' }; TUTOR.push(last); renderComm();
     const caixa = () => document.querySelector('#tmsgs .msg:last-child .txt');
     let r;
-    try { r = await TNEX.responder({ q, est: EST, area: lastArea(), onText: t => { const c = caixa(); if (c) { c.textContent = t; const bx = document.getElementById('tmsgs'); if (bx) bx.scrollTop = bx.scrollHeight; } }, onEstado: t => { const c = caixa(); if (c) c.textContent = t; } }); }
+    try { r = await TNEX.responder({ q, est: EST, foco: FOCO.id(), onText: t => { const c = caixa(); if (c) { c.textContent = t; const bx = document.getElementById('tmsgs'); if (bx) bx.scrollTop = bx.scrollHeight; } }, onEstado: t => { const c = caixa(); if (c) c.textContent = t; } }); }
     catch (e) { r = { text: 'Não consegui responder a isso. Escreve a pergunta de outra forma.' }; }
     last.t = r.text; if (r.sugestoes && r.sugestoes.length) last.s = r.sugestoes; if (r.acoes && r.acoes.length) last.a = r.acoes; if (r.fx) last.fx = r.fx; if (r.fonte) last.f = r.fonte;
     tutorBusy = false; saveTutor(); renderComm();

@@ -21,7 +21,7 @@
   const pts = a => a.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
   // luz de cima à esquerda: a cor de cada faceta depende da direção da sua face e de um pouco de ruído
   function lit(base, tri, r, amt) {
-    const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3, cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
+    const cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
     const ux = tri[1][0] - tri[0][0], uy = tri[1][1] - tri[0][1], vx = tri[2][0] - tri[0][0], vy = tri[2][1] - tri[0][1];
     const z = Math.abs(ux * vy - uy * vx) + 1, nx = (uy - vy) / Math.sqrt(z), ny = (vx - ux) / Math.sqrt(z);
     const l = (-nx * 0.6 - ny * 0.8) * 0.18 + (0.5 - cy / 120) * 0.35 + (r() - 0.5) * (amt || 0.22);

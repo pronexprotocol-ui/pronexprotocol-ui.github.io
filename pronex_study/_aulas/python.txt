@@ -1559,3 +1559,77 @@ Qualquer classe com exportar() serve, sem herdar.
 2. Queres aceitar classes que não são tuas: Protocol.
 ! Em execução nada disto é verificado sozinho. typing.get_type_hints(f) lê as anotações, se quiseres verificar tu.
 ~ Protocol é um concurso: não interessa de que escola vens, interessa saberes fazer.
+
+@x-pcep
+? O que é que o Python escreve mesmo, e não o que achas que ele escreve?
+# Como se treina
+Quase todas as perguntas são «qual é a saída?». Faz uma tabela com as variáveis e muda-as linha a linha. Só depois olhas para as opções.
+# Armadilhas que voltam sempre
+| Código | Resultado | Porquê
+| `-2 ** 2` | `-4` | `**` liga antes do menos
+| `"5" * 2` | `'55'` | repete texto
+| `bool("0")` | `True` | texto não vazio
+| `0.1 + 0.2 == 0.3` | `False` | números decimais aproximados
+| `"Python"[1:3]` | `'yt'` | o fim fica de fora
+= Quantas voltas dá?
+```
+i = 0
+while i < 10:
+    i += 3
+print(i)  # 12
+```
+1. i passa por 3, 6, 9.
+2. 9 ainda é menor do que 10: mais uma volta.
+3. i = 12. A condição é falsa e o ciclo para.
+4. O print mostra 12, não 9.
+= Dois nomes, uma lista
+```
+a = [1, 2]
+b = a
+b.append(3)
+print(a)  # [1, 2, 3]
+```
+1. `b = a` não copia.
+2. A alteração vê-se pelos dois nomes.
+! Um erro de sintaxe impede o programa todo de correr, porque o Python compila para bytecode antes de executar.
+~ Tu és o computador: lento, obediente e sem imaginação.
+
+@x-pcap
+? E quando o código tem classes, exceções e módulos?
+# Exceções
+O `finally` corre sempre, mesmo antes de um `return` entregar o valor. O primeiro `except` que serve é o que apanha: `IndexError` é subclasse de `LookupError`, por isso um `except LookupError` escrito antes fica com ela.
+# Classes
+Um atributo de classe é partilhado. `__saldo` passa a chamar-se `_Conta__saldo`. `self.nome()` procura a partir da classe do objeto, mesmo dentro de um método herdado. `print` usa `__str__`; dentro de uma lista usa-se `__repr__`.
+# Texto e módulos
+`find` devolve -1 quando não encontra; `index` lança `ValueError`. Depois de `import math as m` só existe o nome `m`.
+= Que ordem?
+```
+def f():
+    try:
+        return "t"
+    finally:
+        print("f", end="")
+
+print(f())  # ft
+```
+1. O `return` prepara o valor "t".
+2. Antes de sair, corre o `finally`: escreve f.
+3. Só então o print de fora escreve t.
+= Que nome aparece?
+```
+class A:
+    def nome(self):
+        return "A"
+    def ola(self):
+        return "Olá " + self.nome()
+
+class B(A):
+    def nome(self):
+        return "B"
+
+print(B().ola())  # Olá B
+```
+1. `ola` está em A.
+2. Mas `self` é um B, e a procura começa em B.
+! Pôr a exceção mais geral primeiro torna as específicas inalcançáveis.
+~ Primeiro pergunta «de que classe é este objeto?»; depois lê o método.

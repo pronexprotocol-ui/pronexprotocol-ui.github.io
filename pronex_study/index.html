@@ -37,6 +37,7 @@
 <script src="config.js"></script>
 <script>/* 1.26: tema aplicado antes da primeira pintura */try{var _t=JSON.parse(localStorage.getItem('x13-theme')||'"escuro"'),_l=_t==='claro'||(_t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches);if(_l){document.documentElement.classList.add('x13light');document.documentElement.style.colorScheme='light';var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content','#F6F5FB');}}catch(e){}</script>
 <link rel="stylesheet" href="css/nova.css">
+<link rel="stylesheet" href="css/disciplinas.css">
 </head>
 <body>
 <!-- app.css fica no corpo de propósito: tem de vir depois dos estilos que js/disciplinas.js e js/cristal.js acrescentam ao cabeçalho. -->
@@ -44,6 +45,8 @@
 <!-- 1.41: o que é igual em toda a app PRONEX (topo, menu e ecrã de arranque). Igual em pronex_link/css/marca.css. -->
 <link rel="stylesheet" href="css/marca.css">
 <link rel="stylesheet" href="../comum/pronex.css">
+<!-- 7.0: aulas, pistas e cartão do tópico -->
+<link rel="stylesheet" href="css/aulas.css">
 
 <div class="shell">
   <aside class="side" aria-label="Navegação">
@@ -55,6 +58,7 @@
     <header class="topbar"><a class="brand" href="../" aria-label="PRONEX, ir para o Início"><img src="icons/pronex-80.webp" alt="" width="40" height="41"><span class="px-marca">PRONEX</span></a><div id="topstats" style="display:flex;gap:6px"></div></header>
     <main id="conteudo" style="display:contents">
     <section data-view="home" id="v-home"></section>
+    <section data-view="aprender" id="v-aprender" hidden></section>
     <section data-view="pratica" id="v-pratica" hidden></section>
     <section data-view="study" id="v-study" hidden></section>
     <section data-view="module" id="v-module" hidden></section>
@@ -132,6 +136,8 @@
 <script src="js/10-pontos-ligas.js"></script>
 <script src="js/11-arranque.js"></script>
 <script src="js/disciplinas.js"></script>
+<script src="js/aulas.js"></script>
+<script src="js/ajuda.js"></script>
 <script src="js/nex.js"></script>
 <script src="js/cristal.js"></script>
 <script src="js/nova.js"></script>

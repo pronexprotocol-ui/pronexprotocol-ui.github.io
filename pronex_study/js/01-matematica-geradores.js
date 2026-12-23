@@ -320,7 +320,7 @@ const st_sort=a=>a.slice().sort((x,y)=>x-y);
 function st_med(s){const n=s.length,m=Math.floor(n/2);return n%2?s[m]:(s[m-1]+s[m])/2;}
 function st_quart(a){const s=st_sort(a),n=s.length,h=Math.floor(n/2),lo=s.slice(0,h),hi=s.slice(n%2?h+1:h);return{s,lo,hi,q1:st_med(lo),me:st_med(s),q3:st_med(hi)};}
 function st_sd(a,samp){const m=st_mean(a),ss=st_sum(a.map(x=>(x-m)*(x-m)));return Math.sqrt(ss/(samp?a.length-1:a.length));}
-function st_r(P){const n=P.length,mx=st_mean(P.map(p=>p[0])),my=st_mean(P.map(p=>p[1]));let sxy=0,sxx=0,syy=0;P.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)*(x-mx);syy+=(y-my)*(y-my);});return{r:sxy/Math.sqrt(sxx*syy),a:sxy/sxx,b:my-sxy/sxx*mx,mx,my};}
+function st_r(P){const mx=st_mean(P.map(p=>p[0])),my=st_mean(P.map(p=>p[1]));let sxy=0,sxx=0,syy=0;P.forEach(([x,y])=>{sxy+=(x-mx)*(y-my);sxx+=(x-mx)*(x-mx);syy+=(y-my)*(y-my);});return{r:sxy/Math.sqrt(sxx*syy),a:sxy/sxx,b:my-sxy/sxx*mx,mx,my};}
 /* número "limpo": inteiro, uma ou duas casas decimais */
 const st_v=x=>{x=rnd(x,6);return Number.isInteger(x)?ni(x):Number.isInteger(rnd(x*10,6))?nf(x,1):nf(x,2);};
 const st_m=s=>String(s).replace(/^-/,'−');

@@ -2,7 +2,6 @@
    Arranque da app: é o último ficheiro do núcleo a correr.
    Os ficheiros js/01 a js/11 correm por esta ordem e partilham as mesmas variáveis globais (ver ESTRUTURA.md). */
 /* ================= Arranque ================= */
-iconesComuns();   // 5.0: também para os ícones que os ficheiros 05 a 10 acrescentaram
 importOld();
 try{frzTick();}catch(e){}
 go(ecraDaMorada(location.hash)||'home');

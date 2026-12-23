@@ -715,3 +715,38 @@ Almada Negreiros: figura simplificada, geometria e linha firme, no grupo da revi
 3. Surrealista: rabiscos livres onde aparece o cão.
 ! O futurismo não recusa o movimento: vive dele. E o desenho automático não é «desenhar mal»; é um método.
 ~ Cubismo roda à volta do objeto; futurismo corre com ele; surrealismo fecha os olhos.
+
+@x-706-regras
+? O que é que custa mais pontos: desenhar mal ou não ler o enunciado?
+# Como se somam os 200 pontos
+Na estrutura de referência de 2026: o item obrigatório vale 120 e conta sempre; dos outros dois, de 80 pontos cada, conta só o melhor. O modelo 110 + 90 é o das provas de 2021 a 2024.
+# Materiais
+Da lista oficial fazem parte, por exemplo, grafites, lápis de cor, lápis aguareláveis, pastéis de óleo e aguarelas, cada um como meio distinto. Carvão, pastel seco, guache e fixador ficam para a aula. Um meio que o item não indica dá zero no parâmetro A. Molhar lápis aguareláveis, quando se pede «sem aguarelar», é mudar de meio. Os traçados prévios a grafite são sempre permitidos.
+= Gerir o tempo
+1. Lê os três itens e sublinha o que cada um exige.
+2. Começa pelo obrigatório: vale 120 e a justificação sai melhor logo a seguir.
+3. Guarda pelo menos 85 minutos para ele e para o texto.
+4. Escolhe um só dos outros dois e faz esse bem.
+= Uma frase de justificação que vale pontos
+1. Decisão: «Usei uma paleta quente com um acento frio no livro…»
+2. Efeito: «…para destacar o centro de interesse.»
+3. Repete para a transformação, a composição, a cor e os meios.
+! Um elemento obrigatório esquecido desce um nível em B2. No fim, volta ao enunciado e confirma cada exigência com o dedo.
+~ O enunciado é a lista de compras: quem não a leva, volta sem o que precisava.
+
+@x-706-provas
+? O que muda quando desenhas com o relógio à frente?
+# Item de análise
+Desenha-se o que se vê: proporções, luz, valores. «Um terço do espaço livre» mede-se em área: um registo com 40% da largura e 40% da altura ocupa só 16%. Para chegar a um terço, cada lado deve ter cerca de 58% do lado correspondente.
+# Item de síntese
+Inventa-se a partir de uma forma dada. As formas de origem têm de continuar reconhecíveis depois da fusão, do corte, da repetição ou da mudança de escala.
+# Simplificação por nivelamento
+Luz e sombra passam a planos uniformes, sem degradés. A luz continua a ler-se; o volume e a profundidade desaparecem.
+= Um candeeiro a partir de um jarro e de uma romã
+1. Três esboços pequenos: fusão, corte, escala.
+2. Escolhe o que ainda deixa reconhecer o jarro e a romã.
+3. Resolve a perspetiva com poucas linhas: linha do horizonte e dois pontos de fuga.
+4. Concentra o pormenor no candeeiro; a mesa e a janela ficam simples.
+5. Cor: luz quente do candeeiro contra o frio da noite.
+! Encher tudo de pormenor deixa o desenho sem centro de interesse e gasta o tempo da justificação.
+~ É como fotografar: escolhe-se o que fica focado.

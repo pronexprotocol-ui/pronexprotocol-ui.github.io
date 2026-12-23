@@ -205,8 +205,8 @@ Marginal: a da linha. Efetiva: a que realmente pagas, depois das parcelas. A efe
 
 @m-irs
 ? Subir de escalão faz perder dinheiro?
-# Não
-Cada escalão só se aplica à parte do rendimento que lá cabe. Por isso a conta tem duas partes: até ao limite de cima, com a taxa média; daí para a frente, com a tua taxa marginal.
+# Cada escalão tem a sua taxa
+Não faz. Cada escalão só se aplica à parte do rendimento que lá cabe. Por isso a conta tem duas partes: até ao limite de cima, com a taxa média; daí para a frente, com a tua taxa marginal.
 = Coletável 15 000 €; limite anterior 12 000 €, média 15%, marginal tua 22%
 1. Parte 1: 12 000 × 0,15 = 1800 €.
 2. Parte 2: (15 000 − 12 000) × 0,22 = 660 €.

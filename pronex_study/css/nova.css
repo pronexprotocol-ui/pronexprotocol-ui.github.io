@@ -63,10 +63,6 @@ html body .card{background:var(--surface);border:1px solid var(--line);border-ra
 html.x13light body .card{box-shadow:0 1px 2px rgba(18,20,58,.04)}
 html body .cardh h2{font:700 17px var(--f-display)}
 html body .cardh span{font:600 13px var(--f-body);color:var(--muted)}
-html body .x8h2{font:700 19px var(--f-display);margin:14px 0 2px}
-html body .x8tst,html body .x8tst.sf{background:var(--surface);color:var(--ink);box-shadow:none;border:1px solid var(--line);border-radius:var(--nv-r);padding:14px 16px}
-html body .x8tst b{font:700 16px var(--f-display)}
-html body .x8tst span{font-size:13.5px;font-weight:500;opacity:1;color:var(--muted)}
 html body .x8sheet,html body .x11sh{background:var(--bg2);border:1px solid var(--line2);border-bottom:0;border-radius:28px 28px 0 0}
 html body .x8seg{background:var(--surface);border:1px solid var(--line);padding:4px}
 html body .x8seg button{font:600 14px var(--f-body);color:var(--muted)}
@@ -75,37 +71,6 @@ html body input[type=text],html body input[type=search],html body input[type=ema
 html body input:focus,html body textarea:focus,html body select:focus{border-color:var(--nv-acc)}
 
 /* ---------- 6. Início ---------- */
-html body .x8home.nvhome{gap:22px}
-html body .nvhome .x8goalc{display:none}
-html body .nvhome h1.hi{font:500 15px/1.4 var(--f-body);letter-spacing:0;color:var(--muted);margin:2px 0 -14px}
-.nvh1{margin:0;font:800 clamp(26px,7vw,34px)/1.1 var(--f-display);letter-spacing:-.025em;text-wrap:balance}
-html body .nvhome .x15left{display:flex;flex-direction:column;gap:14px}
-.nvhero{position:relative;overflow:hidden;border-radius:var(--nv-r-lg);padding:20px;background:#2A49D8;color:#fff;display:flex;flex-direction:column;gap:16px;isolation:isolate}
-.nvhero>svg.nvf{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.nvhr{display:flex;align-items:center;gap:14px}
-.nvhr>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.nve{font:600 13px/1.3 var(--f-body);color:#E6ECFF}
-.nvt{font:700 22px/1.15 var(--f-display);letter-spacing:-.01em;text-wrap:balance}
-.nvs{font:500 13.5px/1.35 var(--f-body);color:#E6ECFF}
-.nvring{flex:none;width:74px;height:74px}
-.nvgo{height:54px;border:0;border-radius:16px;background:#fff;color:#1B2470;font:700 16px var(--f-body);cursor:pointer;box-shadow:0 4px 0 rgba(10,16,70,.35)}
-.nvgo:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(10,16,70,.35)}
-.nvtrail{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;align-items:start;width:100%;padding:16px 10px 14px;border:1px solid var(--line);border-radius:var(--nv-r-lg);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:center}
-.nvtrail::before{content:"";position:absolute;left:18%;right:18%;top:46px;border-top:4px dotted var(--raise)}
-.nvn{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
-.nvn i{display:block;width:54px;height:60px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--raise) center/100% 100% no-repeat;background-image:var(--crg)}
-.nvn.cur i{width:66px;height:74px;margin-top:-7px;filter:drop-shadow(0 6px 12px color-mix(in srgb,var(--xd,#6F4FF2) 45%,transparent))}
-.nvn em{font:600 12.5px/1.25 var(--f-body);font-style:normal;color:var(--muted);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.nvn.cur em{color:var(--ink);font-weight:700}
-.nvn small{position:absolute;top:-12px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:3px 9px;border-radius:999px;background:var(--nv-pri);color:#fff;font:700 12px/1.3 var(--f-body);z-index:1}
-.nvstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.nvstat{display:flex;flex-direction:column;gap:3px;padding:12px 10px;border:1px solid var(--line);border-radius:var(--nv-r);background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-width:0;min-height:64px}
-.nvstat b{font:800 18px/1.1 var(--f-display);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nvstat span{font:500 12px/1.25 var(--f-body);color:var(--muted)}
-@media (max-width:359px){.nvstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:761px){.nvstat{padding:14px 12px}.nvstat b{font-size:22px}}
-html body .nvhome #h8-go{background:transparent!important;border:1.5px solid var(--line2)!important;color:var(--ink)!important;box-shadow:none!important;min-height:48px;font-weight:600}
-html body .nvhome .home2{display:flex;flex-direction:column;gap:14px;margin:0}
 /* missões */
 html body .missions{display:flex;flex-direction:column;gap:14px}
 html body .mis b{font:600 15px var(--f-body)}
@@ -119,23 +84,12 @@ html body .week i.on{background:color-mix(in srgb,var(--nv-pri) 55%,var(--surfac
 html body .week i.today{background:var(--nv-pri)}
 html body .week span,html body .week em{font:500 12px var(--f-body);color:var(--muted)}
 /* modos de treino: uma só superfície, cor só no ícone */
-html body .x8modes{gap:10px}
-html body .x8mode{background:var(--surface)!important;color:var(--ink)!important;box-shadow:none!important;border:1px solid var(--line);border-radius:var(--nv-r);min-height:104px;padding:14px}
-html body .x8mode b{font:700 16px/1.2 var(--f-display)}
-html body .x8mode span{font:500 13px/1.3 var(--f-body);opacity:1;color:var(--muted)}
-html body .x8mode svg{position:static;order:-1;width:38px;height:38px;padding:8px;border-radius:12px;margin-bottom:auto;opacity:1;background:color-mix(in srgb,var(--mc,#6F4FF2) 20%,transparent);color:var(--mc,#B9A6FF)}
-html body .x8mode:nth-child(1){--mc:#5FA0FC}html body .x8mode:nth-child(2){--mc:#FF8C6B}html body .x8mode:nth-child(3){--mc:#E879C0}html body .x8mode:nth-child(4){--mc:#2DD4A0}html body .x8mode:nth-child(5){--mc:#FFC93C}
-html.x13light body .x8mode:nth-child(1){--mc:#2457C5}html.x13light body .x8mode:nth-child(2){--mc:#C2461F}html.x13light body .x8mode:nth-child(3){--mc:#A8337F}html.x13light body .x8mode:nth-child(4){--mc:#0E6B4A}html.x13light body .x8mode:nth-child(5){--mc:#8A5A00}
-html body .x8mode:hover{background:var(--surface2)!important}
 html body .x8subj{font:600 12.5px/1.25 var(--f-body);color:var(--ink)}
 html body .x11tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--nv-r)}
 html body .x11tool:hover{background:var(--surface2)}
 html body .x15more{border:1.5px solid var(--line2);border-radius:14px;background:transparent;color:var(--ink);font:600 14px var(--f-body);min-height:46px}
 @media (min-width:901px){
   html body .shell{max-width:1320px;gap:36px}
-  html body .x8home.nvhome{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px 32px;align-items:start}
-  .nvh1{font-size:38px}
-  .nvt{font-size:26px}
 }
 
 /* ---------- 7. Estudar e disciplina ---------- */
@@ -154,7 +108,7 @@ html body .chap.crband b,html body .chap.crband h3{font:700 19px/1.2 var(--f-dis
 
 /* ---------- 8. Exercício ---------- */
 html body .xdcard,html body .qcard{background:transparent;border:0;padding:0}
-html body .xdq,html body .xdcard h2,html body .xdcard .enun{font:700 clamp(21px,5.4vw,26px)/1.25 var(--f-display);letter-spacing:-.015em}
+html body .xdq,html body .xdcard h2{font:700 clamp(21px,5.4vw,26px)/1.25 var(--f-display);letter-spacing:-.015em}
 html body .xdopts{gap:10px}
 html body .xdopt{min-height:58px;align-items:center;padding:12px 16px;border-radius:var(--nv-r);border:2px solid var(--x8-line);background:var(--surface);font:500 16px/1.4 var(--f-body);gap:14px}
 html body .xdopt:hover{border-color:var(--line2);background:var(--surface2)}
@@ -178,25 +132,11 @@ html body .seg,html body .x16modes{background:var(--surface);border:1px solid va
 html body .seg button,html body .x16modes button{border:0;background:transparent;color:var(--muted);font:600 14px var(--f-body);border-radius:999px;min-height:40px;box-shadow:none}
 html body .seg button[aria-pressed="true"],html body .x16modes button[aria-selected="true"]{background:var(--nv-pri)!important;color:#fff!important;box-shadow:none!important}
 /* cartão da Matemática igual aos das outras disciplinas */
-html body .subj.on1{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
-html body .subj.on1 .dim,html body .subj.on1 .meta{color:var(--muted)!important}
 /* Início: sem buracos nem botões repetidos */
-.nvhome .x15left>div:empty{display:none}
-.nvhome.nvsem #h8-go{display:none!important}
-@media (min-width:901px){
-  html body .nvhome .nvh1,html body .nvhome h1.hi{grid-column:1/-1}
-  html body .nvhome h1.hi{margin-bottom:-18px}
-}
 /* modos do módulo de Matemática: a mesma superfície, uma faixa de cor à esquerda */
-html body .modes .mode{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:inset 4px 0 0 var(--mc,#6F4FF2)!important;border-radius:var(--nv-r);color:var(--ink);padding:16px 16px 16px 20px}
-html body .modes .mode b{font:700 16px/1.2 var(--f-display);color:var(--ink)}
-html body .modes .mode span,html body .modes .mode.main span{font:500 13px/1.35 var(--f-body);color:var(--muted)}
-html body .modes .mode:nth-child(4n+1){--mc:#5FA0FC}html body .modes .mode:nth-child(4n+2){--mc:#FF8C6B}html body .modes .mode:nth-child(4n+3){--mc:#E879C0}html body .modes .mode:nth-child(4n+4){--mc:#2DD4A0}
-html body .modes .mode:hover{background:var(--surface2)!important}
 html body .x8p.gh{background:transparent!important;color:var(--ink)!important;border:1.5px solid var(--line2)!important;box-shadow:none!important}
 html body .x8p.gh:hover{background:var(--surface2)!important}
 html body .x8p.sm{min-height:44px}
-html body .subj.on1 b{color:var(--ink)!important}
 
 /* ---------- 11. Entrada e boas-vindas: a mesma base da app ---------- */
 html body .x8g,html body .x8g.blue{background:var(--bg);color:var(--ink)}
@@ -212,8 +152,6 @@ html body .x8prog i.on{background:var(--nv-acc)}
 html body .x8g.blue p,html body .x8g.blue small,html body .x8g.blue .x8fine,html body .x8g.blue .x8sub{color:var(--muted)!important}
 html body .x8g.blue .x8lk,html body .x8g .x8lk{color:var(--nv-acc)!important}
 html body .x8g.blue h1{color:var(--ink)}
-.nvtrail{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}
-.nvn:empty{display:none}
 
 /* ---------- 12. Computador: páginas com colunas ---------- */
 html body .x8empty .x8p{margin-top:6px}
@@ -230,7 +168,6 @@ html.x13light body .chap.crband{color:var(--ink)}
   html body #v-module{display:grid;grid-template-columns:minmax(340px,410px) minmax(0,1fr);gap:14px 44px;align-items:start;max-width:1080px}
   html body #v-module>*{grid-column:1;margin-top:0!important}
   html body #v-module>.sect:last-child{grid-column:2;grid-row:1/span 20}
-  html body #v-module .modes{grid-template-columns:1fr 1fr}
   /* Estudar: duas colunas de disciplinas */
   html body #v-study .subjects.big{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   html body #v-study .subjects.big .subj{min-height:0}
@@ -249,10 +186,6 @@ html.x13light body .chap.crband{color:var(--ink)}
 @media (min-width:1100px){html body #v-study .subjects.big{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #v-study .subjects.big .subj{grid-column:auto!important}}
 
 /* ---------- 13. Exercícios das disciplinas (1.33): ajudas à vista e explicação completa ---------- */
-.xdtoolrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.xdtb{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 8px;border:1px solid var(--line2);border-radius:14px;background:var(--surface);color:var(--ink);font:600 14px var(--f-body);white-space:nowrap;cursor:pointer}
-.xdtb:hover{background:var(--surface2)}
-.xdtb svg{width:19px;height:19px;flex:none;color:var(--nv-acc)}
 .xdcmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .xdcmp>div{padding:10px 12px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line2);display:flex;flex-direction:column;gap:2px;min-width:0}
 .xdcmp>div.bad{border-color:var(--bad)}.xdcmp>div.ok{border-color:var(--ok)}
@@ -274,22 +207,9 @@ details.xdrule[open]>summary{margin-bottom:4px}
 .xdrex p{margin:0;font-size:15px;line-height:1.55}
 .xdrex pre{margin:0;white-space:pre-wrap;overflow-x:auto;font:13px/1.5 'JetBrains Mono',ui-monospace,monospace}
 /* 1.51 · matéria aprofundada de um conceito */
-.xdmais{display:flex;flex-direction:column;gap:3px;padding-top:10px;border-top:1px solid var(--line2)}
-.xdmais>b{font:700 14px/1.3 var(--f-body);color:var(--nv-acc)}
-.xdmais p{margin:0;font-size:15px;line-height:1.6}
-.xdmaisd{border:1px solid var(--line2);border-radius:14px;background:var(--surface2);padding:4px 14px;margin:2px 0 4px}
-.xdmaisd>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 15px var(--f-body);color:var(--nv-acc)}
-.xdmaisd[open]{padding-bottom:12px}
-.xdmaisd .xdmais:first-of-type{border-top:0;padding-top:0}
-.xdmaisd .xdmais+.xdmais{margin-top:10px}
-.xdrefs ul{margin:2px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
-.xdrefs li{font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
 .xdpts{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15.5px;line-height:1.55}
 .xdfba{display:flex;flex-wrap:wrap;gap:8px}
 .xdfba .x8p{flex:1 1 150px;margin:0}
-.xdmat{display:flex;flex-direction:column;gap:12px}
-.xdmat .xdacts{display:flex;flex-wrap:wrap;gap:8px}
-.xdmat .xdacts .x8p{flex:1 1 180px}
 html body .xdrev{border:1px solid var(--line2);border-radius:16px;padding:4px 14px;background:var(--surface);text-align:left}
 html body .xdrev>summary{cursor:pointer;font:700 15px var(--f-body);min-height:44px;display:flex;align-items:center}
 html body .xdrev ol{margin:4px 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:14px}
@@ -325,11 +245,6 @@ html body .nxchat .msg.me>:first-child:not(:only-child),html body .nxchat .msg.m
 html body .nxchat .msg.me .txt{border-radius:20px 20px 6px 20px;background:var(--nv-pri);color:#fff;max-width:86%}
 html body .nxchat .msg .txt{font-size:15.5px;line-height:1.55;border-radius:6px 20px 20px 20px;background:var(--surface2);color:var(--ink);padding:12px 14px;display:block}
 html body .nxchat .msg .who{display:none}
-html body .nxchat .kgreet{margin:auto 0 4px;gap:12px}
-html body .nxchat .kgreet .x8nex{margin:0}
-html body .nxchat .kbub{font:700 19px/1.3 var(--f-display);max-width:none;border-radius:18px;padding:14px 16px}
-html body .nxchat .sugg{margin:0;gap:8px}
-html body .nxchat .sugg .chip{background:var(--surface);color:var(--ink);border:1px solid var(--line2);box-shadow:none;font:600 14.5px/1.3 var(--f-body);padding:10px 14px;border-radius:14px;min-height:44px;text-align:left}
 html body .nxchat .x11tq{flex:none;display:flex;flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px;padding:8px 14px;scrollbar-width:none;border-top:1px solid var(--line)}
 html body .nxchat .x11tq::-webkit-scrollbar{display:none}
 html body .nxchat .x11tq button{flex:none;white-space:nowrap;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:600 14px var(--f-body)}
@@ -388,7 +303,7 @@ html body #v-play .qnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr
 html body #v-play .qnav>*{width:100%;margin:0;min-height:48px;justify-content:center;text-align:center;white-space:normal;line-height:1.2;padding-top:6px;padding-bottom:6px}
 html body #v-play .qnav>:only-child,html body #v-play .qnav>:last-child:nth-child(odd){grid-column:1/-1}
 /* letra muito pequena */
-html body .qtag .tag,html body .h-top .h-theme,html body .h-theme,html body .xdtag,html body .x15soon em{font-size:12px!important}
+html body .qtag .tag,html body .h-top .h-theme,html body .h-theme,html body .xdtag{font-size:12px!important}
 /* tema claro: títulos de cor com contraste */
 html.x13light:root .fb.bad h3,html.x13light:root .fb .trap{color:var(--bad)}
 html.x13light:root .fb.ok h3{color:var(--ok)}
@@ -437,17 +352,12 @@ html.x13light body .xdquick .xdmem b{color:#8A5A00}
 html body .xdmemmsg{margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){html body .xdtrail .node .hex.crx{transition:none}}
 /* Início: aviso da memória, logo a seguir ao próximo passo */
-html body .nvmem{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:10px 0 0;padding:12px 14px;border-radius:18px;border:1px solid color-mix(in srgb,#FFB23D 50%,transparent);background:color-mix(in srgb,#FFB23D 10%,var(--surface,#12162b));color:var(--text);text-align:left;font:inherit;cursor:pointer}
-html body .nvmem>i{flex:none;width:30px;height:34px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,color-mix(in srgb,var(--xd,#7C6CFF) 45%,#5a5f78),#3a3f58);filter:saturate(.4)}
-html body .nvmem b{display:block;font-weight:700}
-html body .nvmem small{display:block;color:var(--dim);font-size:13px;margin-top:2px}
-html body .nvmem:focus-visible{outline:3px solid #FFB23D;outline-offset:2px}
 
 /* ---------- 19. 1.37 ---------- */
 /* folhas modais: o foco entra na folha sem desenhar um contorno à volta dela toda */
 html body .x11sh:focus,html body .x8sheet:focus,html body .nsheet:focus{outline:none}
 /* auditoria 1.38: texto nunca abaixo de 12 px, contraste e alvos de toque */
-html body .pill,html body .clh>span,html body .badge>span,html body .hrow>span.tm,html body .fb h4.steps-h,html body .nvn small,html body .c.ok>span,html body .c.bad>span,html body .node.boss>span.dim,html body span.flame{font-size:12px}
+html body .clh>span,html body .badge>span,html body .hrow>span.tm,html body .fb h4.steps-h,html body .c.ok>span,html body .c.bad>span,html body .node.boss>span.dim,html body span.flame{font-size:12px}
 html body .x20sub button[aria-selected="true"]{background:var(--nv-pri);border-color:transparent;color:#fff}
 html body .x8cols button{width:44px;height:44px}
 /* 1.38: dentro de uma página de outro site, a app esconde-se e mostra só a ligação para abrir à parte (js/03) */
@@ -472,24 +382,12 @@ html body .msgs:focus-visible,html body .tbl:focus-visible{outline:2px solid var
 
 /* ---------- 1.47 · Início arrumado ---------- */
 /* «O que estudas?» fica numa linha; abre ao carregar */
-html body .x25est .nvestb{display:flex;align-items:center;gap:14px;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
-html body .x25est .nvestb span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-html body .x25est .nvestb b{font:700 1rem var(--f-display)}
-html body .x25est .nvestb small{color:var(--muted);font-size:.84rem}
-html body .x25est .nvestb i{flex:none;font-style:normal;font-weight:700;font-size:.9rem;color:var(--nv-pri-d);background:#fff;padding:9px 16px;border-radius:999px}
-html.x13light body .x25est .nvestb i{background:var(--nv-pri);color:#fff}
-html body .x25est.nvfechado{padding-block:12px}
-html body .x25est.nvfechado>:not(.nvestb){display:none}
-html body .x25est:not(.nvfechado) .nvestb i{display:none}
-html body .x25est:not(.nvfechado)>.eyebrow,html body .x25est:not(.nvfechado)>h2,html body .x25est:not(.nvfechado)>p.muted{display:none}
-html body .nvhome>.xdtoday{margin:0}
 /* o convite para instalar deixa de ser a primeira coisa do ecrã */
 html body #v-home>.instcard{margin:22px 0 0}
 
 
 /* ---------- 1.55 · topo no telemóvel ---------- */
 /* A pesquisa e os avisos cabem sempre; o XP fica no Hoje e no Perfil. O enfeite da época só aparece onde há espaço. */
-@media (max-width:480px){#topstats .chipstat:has(.bolt),.topbar .x12sea{display:none}}
+@media (max-width:480px){#topstats .chipstat:has(.bolt){display:none}}
 /* no Ranking, o cartão da liga não encosta ao aviso de cima; no tema claro, a mensagem da noite lê-se em fundo claro */
 html body #v-comm .x16lgc{margin-top:14px}
-html.x13light .x11msg.night{background:linear-gradient(135deg,#E9E6FB,#DDE6FF);border-color:#C9C2F2}

@@ -2,15 +2,6 @@
    Contas, mural, fotos, perfis públicos e painel do administrador.
    Os ficheiros js/01 a js/11 correm por esta ordem e partilham as mesmas variáveis globais (ver ESTRUTURA.md). */
 /* ================= v1.5: contas automáticas, mural, fotos, perfis e painel ================= */
-Object.assign(IC,{
- img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
- heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-9-9a4.8 4.8 0 019-3 4.8 4.8 0 019 3c-2 4.6-9 9-9 9z"/></svg>',
- bubble:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>',
- shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
- phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
- laptop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>',
- download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>'
-});
 
 /* --- Identidade do dispositivo --- */
 const DEV_ID=(()=>{try{let d=localStorage.getItem('ps-dev');if(!d){d='d'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem('ps-dev',d);}return d;}catch(e){return'd-sem-id';}})();
@@ -295,10 +286,6 @@ function bindDanger(el){const i=el.querySelector('#rs-in'),g=el.querySelector('#
 
 /* ================= v1.6: hábitos, feedback e acabamento ================= */
 const pl=(n,s,p)=>n+' '+(n===1?s:p);
-Object.assign(IC,{
- snow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4"/></svg>',
- cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
-});
 
 /* --- Proteção de sequência: ganhas 1 a cada 7 dias seguidos (máx. 2); usa-se sozinha se falhares um dia --- */
 st.frz=st.frz||{have:0,used:[],lastKey:''};
@@ -326,10 +313,6 @@ function celebrateGoal(){const s=streakOf(),mile={3:'3 dias seguidos. O hábito 
 
 /* --- Data do teste --- */
 function testDays(){if(!ME.teste)return null;const t=new Date(ME.teste+'T09:00:00'),n=new Date();n.setHours(0,0,0,0);const d=Math.round((t-n)/864e5);return d>=0?d:null;}
-function testCardHTML(){const d=testDays();
-  if(d===null)return'<button type="button"class="card tcard empty" data-go2="profile" data-tab="edit"><span class="ti">'+IC.cal+'</span><div><b>Quando é o teu próximo teste?</b><span>Marca a data e a app diz-te quanto falta e o que treinar.</span></div><span class="arr">→</span></button>';
-  const msg=d===0?'O teste é hoje. Faz uma revisão rápida aos pontos fracos.':d===1?'O teste é amanhã. Faz uma simulação completa hoje.':d<=7?'Faz uma simulação por dia até ao teste.':'Treina um pouco todos os dias até lá.';
-  return'<div class="card tcard"><span class="ti">'+IC.cal+'</span><div><b>'+(d===0?'Teste hoje':d===1?'Teste amanhã':'Faltam '+d+' dias para o teste')+'</b><span>'+msg+'</span></div><button type="button"class="btn sm pri" id="tc-sim">'+(d<=1?'Rever agora':'Fazer simulação')+'</button></div>';}
 
 /* --- Ligas da semana --- */
 const TIERS=[[0,'Bronze','#c8875a'],[100,'Prata','#b9c3d6'],[250,'Ouro','#f5c542'],[500,'Safira','#4f8cff'],[900,'Diamante','#5ef0ff']];

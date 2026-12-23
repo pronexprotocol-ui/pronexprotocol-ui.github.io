@@ -31,15 +31,7 @@
   const E = s => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s));
   const T = m => { try { toast(m); } catch (e) { } };
   const CACHE = {};
-  let S = { disc: null, mod: null, sess: null }; // estado da vista
-
-  /* ---------- ícones ---------- */
-  if (typeof IC !== 'undefined') {
-    IC.cube = IC.cube || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg>';
-    IC.owl = IC.owl || IC.book; IC.pen = IC.pen || IC.book; IC.globe = IC.globe || IC.book; IC.code = IC.code || IC.book;
-  }
-  try { iconesComuns(); } catch (e) { }   // 5.0: os ícones acima passam a ser os da biblioteca comum
-  const ico = k => (typeof IC !== 'undefined' && IC[k]) || '';
+  const S = { disc: null, sess: null, grp: null, abertos: {} }; // estado da vista: matéria, sessão, ano e temas abertos
 
   /* ---------- conteúdo ---------- */
   // 1.53: «ver» num tema do separador extra aponta para conceitos do separador do ano; aqui passam a ser o mesmo objeto nos dois sítios
@@ -61,7 +53,6 @@
   // Os itens "texto" desdobram-se: o excerto aparece com cada pergunta.
   function flat(it) { return it.tipo === 'texto' ? (it.perguntas || []).map(q => Object.assign({ nivel: it.nivel, pag: it.pag }, q, { _excerto: it.excerto, _titulo: it.enunciado })) : [it]; }
   const allOf = j => j.mods.flatMap(m => (m.itens || []).flatMap(flat));
-  const modItems = (j, m) => (m.itens || []).flatMap(flat);
 
   /* ---------- progresso a partir do histórico (igual em todos os dispositivos) ---------- */
   function stat(disc) {
@@ -69,7 +60,6 @@
     (typeof allItems === 'function' ? allItems() : []).forEach(i => { if (!i || !i.k || i.k.indexOf(pre) !== 0) return; const id = i.k.slice(pre.length); const a = o[id] || (o[id] = { n: 0, ok: 0, last: 0, lastOk: false }); a.n++; if (i.ok) a.ok++; if ((i.ts || 0) >= a.last) { a.last = i.ts || 0; a.lastOk = !!i.ok; } });
     return o;
   }
-  function modProg(j, m, st) { const its = modItems(j, m); if (!its.length) return { done: 0, tot: 0, pc: 0 }; const done = its.filter(i => st[i.id] && st[i.id].lastOk).length; return { done, tot: its.length, pc: Math.round(done / its.length * 100) }; }
   // Revisão espaçada: o que erraste volta ao fim de 1, 3 e 7 dias
   function isDue(a, now) { const D = 864e5; if (!a) return false; if (!a.lastOk) return now - a.last > 0.5 * D; const gap = a.ok >= 3 ? 7 : a.ok === 2 ? 3 : 1; return a.ok < 4 && now - a.last > gap * D && a.n > a.ok; }
   // na revisão entram as perguntas (as tarefas práticas inteiras ficam no trilho)
@@ -170,41 +160,25 @@
 
   /* ---------- vistas ---------- */
   function host() { let el = document.getElementById('v-disc'); if (!el) { el = document.createElement('section'); el.id = 'v-disc'; el.dataset.view = 'disc'; el.hidden = true; const ref = document.getElementById('v-module'); ref.parentNode.insertBefore(el, ref.nextSibling); } return el; }
-  function open(id, mod) { host(); S.disc = id; S.mod = mod || null; S.sess = null; S.forceR = true; go('disc'); }
+  function open(id) { host(); S.disc = id; S.sess = null; S.forceR = true; go('disc'); }
   function render() {
     const el = host(); const D = DISC.find(x => x.id === S.disc); if (!D) { go('study'); return; }
     if (S.sess) { renderSess(el); return; }
     el.innerHTML = '<div class="xdload"><span class="xdspin"></span>A abrir ' + E(D.n) + '…</div>';
     // um endereço de matéria abre-se logo ao arrancar: espera-se que os scripts todos da página (o último é foco.js) já tenham corrido
     const pronta = document.readyState === 'loading' ? new Promise(r => addEventListener('DOMContentLoaded', r, { once: true })) : null;
-    Promise.all([load(D.id), pronta]).then(([j]) => { if (view !== 'disc' || S.disc !== D.id || S.sess) return; S.mod ? renderMod(el, D, j) : renderDisc(el, D, j); })
+    Promise.all([load(D.id), pronta]).then(([j]) => { if (view !== 'disc' || S.disc !== D.id || S.sess) return; renderMapa(el, D, j); })
       .catch(() => { el.innerHTML = '<div class="xdwrap"><button type="button" class="xdback" data-xd="back">← Disciplinas</button><div class="card"><h2>' + E(D.n) + '</h2><p class="muted">Ainda não foi possível abrir os conteúdos desta disciplina. Liga-te à internet e tenta outra vez (depois fica disponível sem rede).</p></div></div>'; bind(el); });
   }
-  function ring(pc, c) { const r = 26, C = 2 * Math.PI * r; return '<svg class="xdring" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="var(--x8-line,rgba(255,255,255,.12))" stroke-width="7"/><circle cx="32" cy="32" r="' + r + '" fill="none" stroke="' + c + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - pc / 100)) + '" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">' + pc + '%</text></svg>'; }
-  /* ---------- trilho por níveis: cada módulo divide-se em lições curtas (uma ideia de cada vez) e acaba num desafio ---------- */
-  function trail(j) {
-    if (j._trail) return j._trail; if (j.mapa) return (j._trail = mapNodes(j)); const nodes = [];
-    j.mods.forEach((m, mi) => {
-      // uma lição por ideia-chave do manual: um cartão com a ideia e 2 ou 3 exercícios logo a seguir
-      const its = modItems(j, m), L1 = m.licao || {}, pts = (L1.pontos || []).slice();
-      const nL = Math.max(1, Math.min(pts.length || 1, Math.floor(its.length / 2))), per = its.length / nL;
-      for (let k = 0; k < nL; k++) {
-        const a = Math.floor(pts.length * k / nL), b = Math.floor(pts.length * (k + 1) / nL), cards = [];
-        pts.slice(a, Math.max(b, a + 1)).forEach((x, i) => x && cards.push({ t: 'Ideia ' + (a + i + 1) + ' de ' + pts.length, txt: x }));
-        if (k === nL - 1 && L1.exemplo) cards.push({ t: 'Exemplo', txt: L1.exemplo, code: j.disc === 'python', ex: 1 });
-        nodes.push({ id: m.id + '-L' + (k + 1), disc: j.disc, m, mi, k, n: nL, kind: 'lic', items: its.slice(Math.round(k * per), Math.round((k + 1) * per)), cards, lab: 'Lição ' + (k + 1) });
-      }
-      const boss = its.filter(x => (x.nivel || 1) >= 2); const r0 = seeded('des' + j.disc + m.id); nodes.push({ id: m.id + '-D', disc: j.disc, m, mi, kind: 'des', items: (boss.length >= 4 ? boss : its).map(x => [r0(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]).slice(0, 8), cards: [], lab: 'Desafio' });
-    });
-    return (j._trail = nodes);
-  }
+  /* ---------- trilho: um passo por tópico ---------- */
+  const trail = j => j._trail || (j._trail = mapNodes(j));
   // Cada lição/desafio guarda as estrelas da última vez que foi jogada (as mesmas do resumo). Sem registo (outro
   // dispositivo, versões antigas), uma lição conta como feita quando acertaste 60% dos seus exercícios; o Desafio só
   // conta quando é jogado.
   const NDK = d => 'x24-nodes-' + d;
   function nodeState(nd, st0) { const its = nd.items, rec = (L.get(NDK(nd.disc), {}) || {})[nd.id];
     if (rec) return { done: true, stars: rec.s || 1 };
-    if (!its.length) return { done: true, stars: 3 }; if (nd.kind === 'des') return { done: false, stars: 0 };
+    if (!its.length) return { done: true, stars: 3 };
     // 1.50: os exercícios acrescentados mais tarde a um conceito (campo «ad») não contam aqui, para quem já o tinha feito não o perder
     const b0 = its.filter(i => !i.ad), bs = b0.length ? b0 : its, tried = bs.filter(i => st0[i.id] && st0[i.id].n > 0).length, lastOk = bs.filter(i => st0[i.id] && st0[i.id].lastOk).length;
     const done = tried === bs.length && lastOk / bs.length >= 0.6; return { done, stars: done ? (lastOk === bs.length ? 3 : lastOk / bs.length >= 0.75 ? 2 : 1) : 0 }; }
@@ -220,7 +194,6 @@
     return { t, fade: t >= 1, dias: Math.max(0, Math.ceil((last + gap - Date.now()) / 864e5)) }; }
   const memFrac = m => m ? Math.max(0, Math.min(1, (m.t - 0.4) / 0.6)) : 0;
   function nextNode(j, st0, fromId) { const ns = trail(j);
-    if (!j.mapa) return ns.find(nd => !nodeState(nd, st0).done) || null;
     const cur = ns.find(x => x.id === fromId && x.grp === S.grp) || ns.find(x => x.id === fromId), g = cur ? cur.grp : 'a' + curAno(j, st0), pool = ns.filter(x => x.grp === g), i = cur ? pool.indexOf(cur) : -1;
     return pool.slice(i + 1).find(nd => !nodeState(nd, st0).done) || pool.find(nd => !nodeState(nd, st0).done) || null; }
 
@@ -243,17 +216,12 @@
   function curAno(j, st0) { const saved = L.get(ANOK(j.disc), null), anos = (j.mapa.anos || []).map(a => a.ano); if (saved && (anos.includes(+saved) )) return +saved;
     try { const e0 = typeof estudoGet === 'function' && estudoGet(); if (e0 && anos.includes(+e0.ano)) return +e0.ano; } catch (e) { }
     const ns = trail(j), first = anos.find(a => ns.some(nd => nd.grp === 'a' + a && !nodeState(nd, st0).done)); return first || anos[0]; }
-  const CIC = (() => { const P = d => '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-    return { ler: P('<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>'), escrever: P('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>'), logica: P('<path d="M5 6h6M5 12h14M5 18h9"/><circle cx="17" cy="6" r="2"/>'),
-      etica: P('<path d="M12 3v18M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>'), livro: P('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/>'), ouvir: P('<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/>'),
-      falar: P('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'), gramatica: P('<path d="M4 19L9 5l5 14M6 14h6M15 13h5M15 17h5"/>'), vocab: P('<path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/>'),
-      desenho: P('<path d="M12 3l3 9-3 9-3-9z"/><path d="M9 12h6"/>'), cor: P('<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="15.5" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h3"/>'), perspetiva: P('<path d="M2 20L12 6l10 14M7 20l5-7 5 7M2 20h20"/>'),
-      cubo: P('<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/>'), codigo: P('<path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>'), dados: P('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
-      fe: P('<path d="M12 3v18M6 9h12"/>'), historia: P('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'), arte: P('<path d="M3 21l6-6M14 4l6 6-9 9H5v-6z"/>'), ciencia: P('<path d="M9 3h6M10 3v6L4 20h16L14 9V3"/><path d="M7 14h10"/>'),
-      exame: P('<path d="M9 3h6v4H9zM5 5h4M15 5h4v16H5V5"/><path d="M9 13l2 2 4-4"/>'), ideia: P('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>') }; })();
+  // ícone de cada tópico, pelo campo «icone» de disc/*.json
+  const CIC = Object.fromEntries(Object.entries({ ler: 'livro', escrever: 'lapis', logica: 'arvore', etica: 'balanca', livro: 'livro', ouvir: 'auscultadores', falar: 'conversas', gramatica: 'letras', vocab: 'cartoes', desenho: 'pincel', cor: 'paleta', perspetiva: 'perspetiva',
+    cubo: 'cubo', codigo: 'codigo', dados: 'barras', fe: 'cruz', historia: 'pergaminho', arte: 'trincha', ciencia: 'frasco', exame: 'prova', ideia: 'ideia' }).map(([k, n]) => [k, pxIco(n, 28)]));
   function renderMapa(el, D, j) {
     const st0 = stat(D.id), ns = trail(j), gs = groups(j); let g = S.grp && gs.some(x => x.k === S.grp) ? S.grp : 'a' + curAno(j, st0); S.grp = g;
-    const main = ns.filter(nd => nd.grp[0] === 'a'), mainDone = main.filter(nd => nodeState(nd, st0).done).length, pc = main.length ? Math.round(mainDone / main.length * 100) : 0;
+    const main = ns.filter(nd => nd.grp[0] === 'a'), mainDone = main.filter(nd => nodeState(nd, st0).done).length;
     const pool = ns.filter(nd => nd.grp === g), nx = pool.find(nd => !nodeState(nd, st0).done), dv = due(j, st0), title = j.titulo_app || D.n;
     const emFoco = FOCO.id() === D.id;
     let h = '<div class="xdwrap xdmapa">' + pxTopo({ id: D.id, cor: D.cor, nome: title, feitos: mainDone, total: main.length, voltar: 'data-xd="back"', volta: emFoco ? 'Hoje' : 'Matérias', foco: !emFoco });
@@ -262,28 +230,22 @@
     h += '<div class="xdacts">' + (nx ? '<button type="button" class="x8p l" data-xd="cpt" data-n="' + E(nx.id) + '">' + (pool.some(nd => nodeState(nd, st0).done) ? 'Continuar' : 'Começar') + ': ' + E(nx.lab) + '</button>' : '<button type="button" class="x8p l" data-xd="teste">Dominaste tudo! Faz um teste de 10 perguntas</button>') + '</div>';
     const nFade = main.filter(nd => { const m = memoria(nd, st0); return m && m.fade; }).length;
     h += '<div class="xdquick">' + (nFade ? '<button type="button" data-xd="mem" class="xdmem"><b>' + nFade + '</b><span>a desvanecer</span></button>' : '') + (dv.length ? '<button type="button" data-xd="rev"><b>' + dv.length + '</b><span>para rever</span></button>' : '') + '<button type="button" data-xd="cards"><b>' + Math.min(15, flashDue(D.id, j)) + '</b><span>cartões hoje</span></button>' + (D.id === 'ingles' ? '<button type="button" data-xd="ouvir"><b>' + IC2.ear + '</b><span>ouvir</span></button>' : '') + '<button type="button" data-xd="teste"><b>10</b><span>perguntas no teste</span></button><button type="button" data-xd="tools"><b>' + IC2.tool + '</b><span>fichas</span></button></div>';
-    h += '<div class="trail xdtrail" style="--xd:' + D.cor + '">'; let z = 0, lastT = null, tn = 0;
-    pool.forEach(nd => {
-      if (nd.tema !== lastT) { lastT = nd.tema; tn++; const tp = pool.filter(x => x.tema === nd.tema), td = tp.filter(x => nodeState(x, st0).done).length;
-        h += '<div class="chap xdchap"><span>' + (g === 'x' ? 'Exame' : ((g === 'e' && j.mapa.extra.rotulo) || j.mapa.rotulo || 'Tema') + ' ' + tn) + ' · ' + td + '/' + tp.length + '</span><b>' + E(nd.tema.titulo) + '</b>' + (nd.tema.sub ? '<small>' + E(nd.tema.sub) + '</small>' : '') + '</div>'; }
+    // cada tema abre e fecha: só fica aberto aquele em que se vai (ou os que a pessoa abriu)
+    const temasG = [...new Set(pool.map(nd => nd.tema))], atual = nx ? nx.tema : temasG[0]; let z = 0;
+    h += AULAS.convite(D.id) + '<div class="tms" style="--xd:' + D.cor + '">' + temasG.map((tema, ti) => {
+      const nos = pool.filter(nd => nd.tema === tema), feitos = nos.filter(nd => nodeState(nd, st0).done).length, k = D.id + g + tema.id;
+      return AULAS.tema({ n: ti + 1, t: short(tema.titulo), sub: tema.sub, feitos, total: nos.length, k, aberto: S.abertos[k] != null ? S.abertos[k] : tema === atual }, '<div class="trail xdtrail">' + nos.map(nd => passo(nd)).join('') + '</div>'); }).join('');
+    function passo(nd) {
       const s0 = nodeState(nd, st0), isNext = nx && nd.id === nx.id, part = !s0.done && nd.items.some(i => st0[i.id]), mem = memoria(nd, st0, s0);
       const cls = s0.done ? 's' + s0.stars : isNext ? 'prog' : part ? 'prog' : 'new', x = Math.round(ZIG[z++ % ZIG.length] * (innerWidth > 900 ? 1.7 : Math.min(1, Math.max(0.5, (innerWidth - 160) / 260))));
-      h += '<div class="nrow"><button type="button" class="node ' + cls + (isNext ? ' rec' : '') + (mem && mem.fade ? ' fade' : '') + '" data-xd="cpt" data-n="' + E(nd.id) + '" aria-label="' + E(nd.lab + ', ' + (s0.done ? s0.stars + ' de 3 coroas' + (mem && mem.fade ? ', a desvanecer: revê para não esquecer' : '') : isNext ? 'a seguir' : 'por fazer') + ', ' + nd.items.length + ' exercícios') + '" style="transform:translateX(' + x + 'px)' + (mem ? ';--mem:' + memFrac(mem).toFixed(2) : '') + '">' + (isNext ? '<span class="ring2"></span>' : '') + '<span class="hex">' + (CIC[nd.c.icone] || CIC.ideia) + '</span>' + (mem && mem.fade ? '<span class="xdfade" aria-hidden="true">' + IC2.clock + '</span>' : '') + crownRow(s0.done ? s0.stars : 0) + '<span class="lab">' + E(nd.lab) + '</span></button></div>';
-    });
+      return '<div class="nrow"><button type="button" class="node ' + cls + (isNext ? ' rec' : '') + (mem && mem.fade ? ' fade' : '') + '" data-xd="cpt" data-n="' + E(nd.id) + '" aria-label="' + E(nd.lab + ', ' + (s0.done ? s0.stars + ' de 3 coroas' + (mem && mem.fade ? ', a desvanecer: revê para não esquecer' : '') : isNext ? 'a seguir' : 'por fazer') + ', ' + nd.items.length + ' exercícios') + '" style="transform:translateX(' + x + 'px)' + (mem ? ';--mem:' + memFrac(mem).toFixed(2) : '') + '">' + (isNext ? '<span class="ring2"></span>' : '') + '<span class="hex">' + (CIC[nd.c.icone] || CIC.ideia) + '</span>' + (mem && mem.fade ? '<span class="xdfade" aria-hidden="true">' + IC2.clock + '</span>' : '') + crownRow(s0.done ? s0.stars : 0) + '<span class="lab">' + E(nd.lab) + '</span></button></div>';
+    }
     h += '</div>' + pxPonte({ peca: 'comunidade', titulo: 'Ficaste com uma dúvida?', texto: 'Pergunta sobre ' + D.n + ' a alunos e professores', href: '../pronex_link/#perguntar', disc: D.id }) + '<p class="hint">' + kindsHint(D.id) + '</p></div>';
-    el.innerHTML = h; bind(el, j);
+    el.innerHTML = h; bind(el, j); el.querySelectorAll('.tm').forEach(t => t.addEventListener('toggle', () => { S.abertos[t.dataset.tm] = t.open; }));
     setTimeout(() => { const r = el.querySelector('.node.rec'); /* 1.27: só desce se o conceito atual estiver abaixo do ecrã; o título e o «voltar» ficam à vista */ if (r && !S.noScroll) { const y = r.getBoundingClientRect().top; if (y > innerHeight - 120) r.scrollIntoView({ block: 'center' }); } S.noScroll = false; }, 30);
   }
-  // Ao tocar num conceito: a ficha curta e o botão para treinar (como as Fórmulas da Matemática)
-  function conceptSheet(j, id) { const nd = trail(j).find(x => x.id === id); if (!nd || typeof X11 === 'undefined') { if (nd) startConcept(j, nd); return; }
-    const D = DISC.find(x => x.id === j.disc), st0 = stat(j.disc), s0 = nodeState(nd, st0), f = nd.c.ficha || {}, n = nd.items.length, min = nd.kind === 'p' ? nd.items.reduce((a, i) => a + (+i.tempo || 20), 0) : Math.max(2, Math.round(n * 0.6));
-    const sh = X11.sheet(E(nd.lab), '<div class="xdcs" style="--xd:' + D.cor + '"><div class="xdcsh"><span class="hex">' + (CIC[nd.c.icone] || CIC.ideia) + '</span><div><div class="eyebrow">' + E(nd.tema.titulo) + '</div>' + crownRow(s0.done ? s0.stars : 0) + '</div></div>' +
-      (f.texto ? '<p class="xdcst">' + E(f.texto) + '</p>' : '') + (f.exemplo ? '<div class="xdex"><b>Exemplo</b>' + (j.disc === 'python' ? '<pre>' + E(f.exemplo) + '</pre>' : '<p>' + E(f.exemplo) + '</p>') + '</div>' : '') + (f.pag ? '<p class="xdhint">Manual, pág. ' + E(f.pag) + '</p>' : '') +
-      ((f.mais || []).length ? '<details class="xdmaisd"><summary>Aprofundar a matéria</summary>' + maisHTML(f) + '</details>' : '') +
-      '<button type="button" class="x8p l w" id="xd-cgo">' + (s0.done ? 'Treinar outra vez' : 'Começar') + ' · ' + (nd.kind === 'p' ? n + (n > 1 ? ' tarefas' : ' tarefa') : n + ' exercícios') + ' · ' + min + ' min</button>' + (nexOk() ? '<button type="button" class="x8p gh w" id="xd-cnex">' + NEXI + ' Pede ao Nex para explicar</button>' : '') + '</div>');
-    sh.sh.querySelector('#xd-cgo').onclick = () => { sh.close(); startConcept(j, nd); };
-    const nb = sh.sh.querySelector('#xd-cnex'); if (nb) nb.onclick = () => { sh.close(); nexOpen({ key: 'c:' + j.disc + ':' + nd.id, D, m: j.mods.find(m => m.id === nd.items[0]._m), conceito: nd.c }, 'simple'); };
-  }
+  // tocar num conceito abre o cartão do tópico: Aprender, Praticar e Rever (js/aulas.js)
+  const conceptSheet = (j, id) => AULAS.folha(j.disc, id, id);
   // 1.27: «Treinar outra vez» traz outra ordem (dentro de cada nível) e as opções baralhadas de outra forma
   function startConcept(j, nd) {
     const TK = 'x27-tries', tr = L.get(TK, {}) || {}, k = j.disc + ':' + nd.id, n = tr[k] | 0; tr[k] = n + 1; L.set(TK, tr);
@@ -295,38 +257,7 @@
     }
     start(j, list, nd.lab, false, { node: nd.id, requeue: true });
   }
-  function renderDisc(el, D, j) {
-    if (j.mapa) { renderMapa(el, D, j); return; }
-    const st0 = stat(D.id), nodes = trail(j), all = allOf(j), done = all.filter(i => st0[i.id] && st0[i.id].lastOk).length, pc = all.length ? Math.round(done / all.length * 100) : 0;
-    const nx = nextNode(j, st0), dv = due(j, st0), nDone = nodes.filter(nd => nodeState(nd, st0).done).length;
-    let h = '<div class="xdwrap"><button type="button" class="xdback" data-xd="back">← Disciplinas</button>';
-    h += '<div class="xdhero" style="--xd:' + D.cor + '">' + pxPeca((PXD[S.disc] || ['estudar'])[0], 92) + '<div><div class="eyebrow">' + E(j.fonte || 'Manual') + '</div><h1>' + E(D.n) + '</h1><p>' + nDone + ' de ' + nodes.length + ' lições · ' + pc + '% da matéria</p></div>' + ring(pc, D.cor) + '</div>';
-    h += '<div class="xdacts">' + (nx ? '<button type="button" class="x8p l" data-xd="node" data-n="' + E(nx.id) + '">' + (nDone ? 'Continuar' : 'Começar') + ': ' + E(short(nx.m.titulo)) + ' · ' + nx.lab + '</button>' : '<button type="button" class="x8p l" data-xd="teste">Fizeste todos os níveis! Teste de 10 perguntas</button>') + '</div>';
-    h += '<div class="xdquick">' + (dv.length ? '<button type="button" data-xd="rev"><b>' + dv.length + '</b><span>para rever</span></button>' : '') + '<button type="button" data-xd="cards"><b>' + Math.min(15, flashDue(D.id, j)) + '</b><span>cartões hoje</span></button>' + (D.id === 'ingles' ? '<button type="button" data-xd="ouvir"><b>' + IC2.ear + '</b><span>ouvir</span></button>' : '') + '<button type="button" data-xd="teste"><b>10</b><span>perguntas no teste</span></button><button type="button" data-xd="tools"><b>' + IC2.tool + '</b><span>ferramentas</span></button></div>';
-    h += '<div class="trail xdtrail" style="--xd:' + D.cor + '">'; let z = 0, lastM = null; const seen = new Set();
-    nodes.forEach(nd => {
-      if (nd.m !== lastM) { lastM = nd.m; h += '<div class="chap xdchap"><button type="button" data-xd="mod" data-m="' + E(nd.m.id) + '">Unidade ' + (nd.mi + 1) + ' · ' + E(short(nd.m.titulo)) + ' ›</button></div>'; }
-      const ns = nodeState(nd, st0), isNext = nx && nd.id === nx.id, locked = !ns.done && !isNext && seen.has('open');
-      if (isNext) seen.add('open');
-      const cls = ns.done ? 's' + ns.stars : isNext ? 'prog' : 'new lock', x = Math.round(ZIG[z++ % ZIG.length] * (innerWidth > 900 ? 1.7 : Math.min(1, Math.max(0.5, (innerWidth - 160) / 260))));
-      h += '<div class="nrow"><button type="button" class="node ' + cls + (isNext ? ' rec' : '') + (nd.kind === 'des' ? ' xdboss' : '') + '" data-xd="node" data-n="' + E(nd.id) + '" aria-label="' + E(short(nd.m.titulo) + ', ' + nd.lab + ', ' + (locked ? 'bloqueada' : ns.done ? 'concluída, ' + ns.stars + ' de 3 estrelas' : isNext ? 'a seguir' : 'por fazer')) + '" ' + (locked ? 'data-lock="1" aria-disabled="true"' : '') + ' style="transform:translateX(' + x + 'px)">' + (isNext ? '<span class="ring2"></span>' : '') + '<span class="hex">' + (locked ? IC2.lock : nd.kind === 'des' ? (IC.crown || '★') : IC2.book) + '</span>' + (ns.done ? crownRow(ns.stars) : '') + '<span class="lab">' + nd.lab + (isNext ? ' · aqui' : '') + '</span></button></div>';
-    });
-    h += '</div><p class="hint">' + kindsHint(D.id) + '</p></div>';
-    el.innerHTML = h; bind(el, j);
-    setTimeout(() => { const r = el.querySelector('.node.rec'); /* 1.27: só desce se o conceito atual estiver abaixo do ecrã; o título e o «voltar» ficam à vista */ if (r && !S.noScroll) { const y = r.getBoundingClientRect().top; if (y > innerHeight - 120) r.scrollIntoView({ block: 'center' }); } S.noScroll = false; }, 30);
-  }
-  const IC2 = { clock: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>', tool: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>', lock: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
-    book: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/></svg>',
-    ear: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>' };
-  function startNode(j, id) { const nd = trail(j).find(x => x.id === id); if (!nd) return;
-    const mk = (c, k) => ({ tipo: 'card', _m: nd.m.id, id: 'card:' + nd.id + ':' + k, t: c.t, txt: c.txt, code: c.code });
-    const ideas = nd.cards.filter(c => !c.ex).map(mk), exm = nd.cards.filter(c => c.ex).map((c, k) => mk(c, 'e' + k));
-    // uma ideia de cada vez: cada cartão é seguido pelos exercícios dessa parte; o exemplo vem antes do último bloco
-    const ex = nd.kind === 'des' ? shuffle(nd.items) : nd.items.slice(), out = [];
-    if (ideas.length) { const blocks = ideas.map((c, k) => ex.slice(Math.round(k * ex.length / ideas.length), Math.round((k + 1) * ex.length / ideas.length)));
-      ideas.forEach((c, k) => { if (k === ideas.length - 1) out.push(...exm.length ? [c, ...exm] : [c]); else out.push(c); out.push(...blocks[k]); }); }
-    else out.push(...exm, ...ex);
-    start(j, out, short(nd.m.titulo) + ' · ' + nd.lab, false, { node: nd.id, requeue: true }); }
+  const IC2 = { clock: pxIco('relogio', 14), tool: pxIco('ferramenta', 22), ear: pxIco('som', 22) };
   const short = t => String(t || '').replace(/^(Unidade|Módulo|Capítulo|Unit|Chapter)\s*\d+\s*[—–:-]\s*/i, '');
   function kindsHint(id) {
     return ({ python: 'Os exercícios de código correm aqui, no teu dispositivo (da primeira vez descarrega o Python, cerca de 10 MB). Escreves, carregas em Executar e vês se passou nos testes.',
@@ -335,17 +266,6 @@
       filosofia: 'Nas respostas escritas não precisas de usar as palavras do manual: a resposta está certa quando chega às ideias que a pergunta pede.',
       teologia: 'Nas respostas escritas não precisas de usar as palavras do manual: a resposta está certa quando chega às ideias que a pergunta pede.' })[id] || 'Nas respostas escritas a correção procura as ideias que a pergunta pede, escritas à tua maneira.';
   }
-  function renderMod(el, D, j) {
-    const m = j.mods.find(x => x.id === S.mod) || j.mods[0], st0 = stat(D.id), p = modProg(j, m, st0), L1 = m.licao || {};
-    let h = '<div class="xdwrap"><button type="button" class="xdback" data-xd="disc">← ' + E(D.n) + '</button>';
-    h += '<div class="xdhero sm" style="--xd:' + D.cor + '"><div><div class="eyebrow">' + E(D.n) + (m.pags ? ' · manual, págs. ' + E(m.pags.join('–')) : '') + '</div><h1>' + E(short(m.titulo)) + '</h1></div>' + ring(p.pc, D.cor) + '</div>';
-    h += '<div class="card xdles"><div class="eyebrow">Lição</div>' + (L1.resumo ? '<p>' + E(L1.resumo) + '</p>' : '') + (L1.pontos && L1.pontos.length ? '<ul>' + L1.pontos.map(x => '<li>' + E(x) + '</li>').join('') + '</ul>' : '') + (L1.exemplo ? '<div class="xdex"><b>Exemplo</b>' + (D.id === 'python' ? '<pre>' + E(L1.exemplo) + '</pre>' : '<p>' + E(L1.exemplo) + '</p>') + '</div>' : '') + '</div>';
-    h += '<div class="xdacts"><button type="button" class="x8p gh sm" data-xd="tools" data-m="' + E(m.id) + '">' + IC2.tool + ' Ferramentas</button>' + (nexOk() ? '<button type="button" class="x8p gh sm" data-xd="nex" data-m="' + E(m.id) + '">' + NEXI + ' Explica-me esta lição</button>' : '') + '</div>';
-    h += '<div class="xdacts"><button type="button" class="x8p l" data-xd="pmod" data-m="' + E(m.id) + '">Praticar este módulo (' + p.tot + ')</button>' + (p.done < p.tot && p.done ? '<button type="button" class="x8p gh" data-xd="pfal" data-m="' + E(m.id) + '">Só os que faltam (' + (p.tot - p.done) + ')</button>' : '') + '</div>';
-    const its = modItems(j, m);
-    h += '<h2 class="x8h2">Exercícios</h2><div class="xdlist">' + its.map((it, k) => { const a = st0[it.id]; return '<button type="button" class="xdit' + (a ? (a.lastOk ? ' ok' : ' bad') : '') + '" data-xd="one" data-i="' + E(it.id) + '"><span class="xdtag">' + tagOf(it) + '</span><span class="xdq">' + E(String(it.enunciado || '').slice(0, 220)) + '</span><span class="xdst">' + (a ? (a.lastOk ? '✓' : '✗') : '') + '</span></button>'; }).join('') + '</div></div>';
-    el.innerHTML = h; bind(el, j);
-  }
   const TAG = { mc: 'Escolha', vf: 'V / F', escrita: 'Escrita', codigo: 'Código', desenho: 'Desenho', tarefa3d: 'Blender' };
   const tagOf = it => it._excerto ? 'Texto' : (TAG[it.tipo] || 'Exercício');
 
@@ -353,24 +273,15 @@
     el.querySelectorAll('[data-xd]').forEach(b => b.onclick = () => {
       const a = b.dataset.xd, D = S.disc;
       if (a === 'back') { back(); return; }
-      if (a === 'disc') { S.mod = null; render(); scrollTo(0, 0); return; }
-      if (a === 'mod' || a === 'cont') { S.mod = b.dataset.m; render(); scrollTo(0, 0); return; }
-      if (a === 'node' && b.dataset.lock) { T('Termina primeiro a lição assinalada com «aqui».'); return; }
       if (!j) return; const st0 = stat(D);
-      if (a === 'pmod') { const m = j.mods.find(x => x.id === b.dataset.m); start(j, modItems(j, m), short(m.titulo)); }
-      if (a === 'pfal') { const m = j.mods.find(x => x.id === b.dataset.m); start(j, modItems(j, m).filter(i => !(st0[i.id] && st0[i.id].lastOk)), short(m.titulo)); }
-      if (a === 'one') { const it = allOf(j).find(x => x.id === b.dataset.i); if (it) start(j, [it], short((j.mods.find(x => x.id === it._m) || {}).titulo)); }
-      if (a === 'tools') { openTools(DISC.find(x => x.id === D), j, b.dataset.m || null); return; }
-      if (a === 'nex') { const m = j.mods.find(x => x.id === b.dataset.m); nexOpen({ key: 'l:' + D + ':' + m.id, D: DISC.find(x => x.id === D), m }); return; }
-      if (a === 'node') { startNode(j, b.dataset.n); return; }
+      if (a === 'tools') { openTools(DISC.find(x => x.id === D), j, null); return; }
       if (a === 'cpt') { conceptSheet(j, b.dataset.n); return; }
       if (a === 'grp') { S.grp = b.dataset.g; if (b.dataset.g[0] === 'a') L.set(ANOK(D), b.dataset.g.slice(1)); render(); return; }
       if (a === 'cards') { startFlash(j); return; }
       if (a === 'ouvir') { const pool = shuffle(allOf(j).filter(x => x._excerto && x.tipo === 'mc' && x._excerto.length <= 900 && !/paragraph|line \d|lines? \d|gap|parágrafo/i.test(x.enunciado + ' ' + (x.opcoes || []).join(' ')))).slice(0, 6); if (!pool.length) { T('Não há textos para ouvir.'); return; } start(j, pool, 'Ouvir e responder', false, { listen: true }); return; }
       if (a === 'rev') start(j, shuffle(due(j, st0)).slice(0, 12), 'Revisão');
       if (a === 'mem') { memStart(j); return; }
-      if (a === 'teste' && j.mapa) { const its = trail(j).filter(nd => nd.grp === (S.grp || nd.grp)).flatMap(nd => nd.items), pool = its.filter(i => (i.nivel || 1) >= 2 && ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo)); start(j, shuffle(pool.length >= 10 ? pool : its.filter(i => ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo))).slice(0, 10), 'Teste', true); return; }
-      if (a === 'teste') { const pool = allOf(j).filter(i => (i.nivel || 1) >= 2 && ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo)); start(j, shuffle(pool.length >= 10 ? pool : allOf(j)).slice(0, 10), 'Teste', true); }
+      if (a === 'teste') { const its = trail(j).filter(nd => nd.grp === (S.grp || nd.grp)).flatMap(nd => nd.items), pool = its.filter(i => (i.nivel || 1) >= 2 && ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo)); start(j, shuffle(pool.length >= 10 ? pool : its.filter(i => ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo))).slice(0, 10), 'Teste', true); return; }
     });
   }
   // 1.36: revisão da memória — até 5 conceitos a desvanecer, 2 exercícios de cada, misturados (prática intercalada)
@@ -386,7 +297,7 @@
      Cada exercício pertence a um conceito do mapa: a ficha desse conceito (regra + exemplo), as ideias-chave da lição
      e as fichas de consulta ficam a um toque de distância durante o exercício e entram na explicação quando se erra. */
   function conceitoDe(j, it) {
-    if (!j || !j.mapa || !it) return null;
+    if (!j || !it) return null;
     if (!j._cOf) { const m = j._cOf = {}, nm = j._cNome = {}; const add = (c, t) => { (c.itens || []).forEach(id => { if (!m[id]) m[id] = { c, t }; }); if (c.nome && c.ficha && c.ficha.texto) nm[chave(c.nome)] = c; };
       (j.mapa.anos || []).forEach(a => (a.temas || []).forEach(t => (t.conceitos || []).forEach(c => add(c, t))));
       if (j.mapa.extra) (j.mapa.extra.temas || []).forEach(t => (t.conceitos || []).forEach(c => add(c, t)));
@@ -396,7 +307,7 @@
   const chave = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   // definição de uma opção de resposta, se for o nome de um conceito ou um termo do glossário
   function defDe(j, txt) { const t = chave(txt); if (!j || t.length < 3 || t.length > 70) return null;
-    if (j.mapa) { conceitoDe(j, { id: '' }); const c = j._cNome && j._cNome[t]; if (c) return { t: c.nome, d: c.ficha.texto }; }
+    conceitoDe(j, { id: '' }); const c = j._cNome && j._cNome[t]; if (c) return { t: c.nome, d: c.ficha.texto };
     const F = FERR[j.disc]; if (F) { const g = (F.glossario || []).find(x => String(x.termo).split(/\s*\/\s*/).some(a => chave(a) === t)); if (g) return { t: g.termo, d: g.def }; }
     return null; }
   // as ideias-chave da lição mais próximas do exercício (quando não há ficha de conceito)
@@ -405,27 +316,17 @@
     return P.map((p, i) => ({ p, i, s: chave(p).split(' ').filter(w => q.has(w)).length })).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, n || 2).filter((x, i) => x.s > 0 || i === 0).map(x => x.p); }
   const ctxDe = it => { const d = it._d || S.disc, D0 = DISC.find(x => x.id === d) || DISC[0], J0 = CACHE[D0.id] || (S.sess && S.sess.j), M0 = J0 && J0.mods.find(x => x.id === (it.m ? it.m.id : it._m)); return { D0, J0, M0, cx: conceitoDe(J0, it) }; };
   // 1.51: secções de aprofundamento de um conceito (teorias, estudos de referência, críticas)
-  const maisHTML = f => (f.mais || []).map(x => '<div class="xdmais"><b>' + E(x.t) + '</b><p>' + E(x.p) + '</p></div>').join('') +
-    ((f.refs || []).length ? '<div class="xdmais xdrefs"><b>Referências</b><ul>' + f.refs.map(r => '<li>' + E(r) + '</li>').join('') + '</ul></div>' : ''); // 1.54: obras de referência do conceito
+  // «Matéria»: abre a aula do tópico já na parte que serve para o exercício (js/ajuda.js). Antes de responder, a procura usa só a pergunta.
   function materia(it) {
-    if (typeof X11 === 'undefined') return; const { D0, J0, M0, cx } = ctxDe(it), f = (cx && cx.c.ficha) || {}, L1 = (M0 && M0.licao) || {}, F = FERR[D0.id];
-    const fich = F && M0 ? (F.fichas || []).filter(x => x.mod === M0.id) : [], glo = F && M0 ? (F.glossario || []).filter(g => g.mod === M0.id).slice(0, 14) : [];
-    let h = '<div class="xdmat" style="--xd:' + D0.cor + '">';
-    if (cx && f.texto) h += '<div class="xdrule"><span>' + E(cx.t.titulo || '') + '</span><b>' + E(cx.c.nome) + '</b><p>' + E(f.texto) + '</p>' + (f.exemplo ? '<div class="xdrex"><b>Exemplo</b>' + (D0.id === 'python' ? '<pre>' + E(f.exemplo) + '</pre>' : '<p>' + E(f.exemplo) + '</p>') + '</div>' : '') + maisHTML(f) + '</div>';
-    if ((L1.pontos || []).length) h += '<h3 class="xdh3">Ideias-chave' + (M0 ? ' · ' + E(short(M0.titulo)) : '') + '</h3><ul class="xdpts">' + L1.pontos.slice(0, 8).map(x => '<li>' + E(x) + '</li>').join('') + '</ul>' + (L1.exemplo && !(cx && f.exemplo) ? '<div class="xdrex"><b>Exemplo</b><p>' + E(String(L1.exemplo).slice(0, 700)) + '</p></div>' : '');
-    if (fich.length) h += '<h3 class="xdh3">Fichas desta lição</h3>' + fich.map((x, i) => fichaHTML(x, i === 0 && !(cx && f.texto))).join('');
-    if (glo.length) h += '<h3 class="xdh3">Termos desta lição</h3><dl class="xdglo">' + glo.map(g => '<dt>' + E(g.termo) + '</dt><dd>' + E(g.def) + '</dd>').join('') + '</dl>';
-    if (h.indexOf('xdrule') < 0 && h.indexOf('xdpts') < 0 && !fich.length) h += '<p class="muted">Este exercício ainda não tem ficha própria. Abre as fichas e o glossário da disciplina.</p>';
-    h += '<div class="xdacts"><button type="button" class="x8p gh" id="xd-mt-all">Todas as fichas e o glossário</button>' + (S.sess && !S.sess.duel ? '<button type="button" class="x8p gh" id="xd-mt-nex">' + NEXI + ' Pergunta ao Nex</button>' : '') + '</div></div>';
-    const sh = X11.sheet('Matéria deste exercício', h, { wide: true });
-    sh.sh.querySelector('#xd-mt-all').onclick = () => { sh.close(); openTools(D0, J0, M0 ? M0.id : null); };
-    const nb = sh.sh.querySelector('#xd-mt-nex'); if (nb) nb.onclick = () => { sh.close(); const r0 = S.sess && S.sess.res[KK(it)]; nexOpen({ key: 's:' + KK(it) + ':' + (r0 ? 1 : 0), D: D0, m: M0, it: it.tipo === 'card' || it.tipo === 'flash' ? null : it, r: r0, conceito: cx && cx.c }, 'simple'); };
-    sh.sh.querySelectorAll('[data-fnex]').forEach(b => b.onclick = () => { const fx = fich.find(x => x.id === b.dataset.fnex); sh.close(); nexOpen({ key: 'f:' + D0.id + ':' + fx.id, D: D0, m: M0, ficha: fx }); });
+    const { D0, J0, M0, cx } = ctxDe(it), r = S.sess && S.sess.res[KK(it)], fichas = () => openTools(D0, J0, M0 ? M0.id : null); if (!cx) { fichas(); return; }
+    const texto = String(it.enunciado || '') + ' ' + (it.opcoes || []).join(' ') + (r ? ' ' + String(it.explicacao || '') + ' ' + certTxt(it) : '');
+    AJUDA.materia({ d: D0.id, id: cx.c.id, texto, fichas, nexo: S.sess && !S.sess.duel ? () => nexOpen({ key: 's:' + KK(it) + ':' + (r ? 1 : 0), D: D0, m: M0, it: it.tipo === 'flash' ? null : it, r, conceito: cx.c }, 'simple') : null }).catch(fichas);
   }
   /* ---------- sessão de prática ---------- */
   function start(j, list, title, exam, opt) {
     if (!list.length) { T('Não há exercícios aqui por agora.'); return; }
-    hush(); S.sess = Object.assign({ j, list: list.slice(), i: 0, title, exam: !!exam, res: {}, att: {}, drafts: {}, shown: {}, combo: 0, best: 0, first: {}, xp0: xpNow(), volta: view === 'home' || view === 'pratica' ? view : '' }, opt || {}); render(); if (view !== 'disc') { host(); go('disc'); } scrollTo(0, 0);
+    [...new Set(list.map(x => x._d || j.disc))].forEach(d => AULAS.carregar(d).catch(() => { })); // as aulas ficam prontas para as pistas
+    hush(); S.sess = Object.assign({ j, list: list.slice(), i: 0, title, exam: !!exam, res: {}, att: {}, drafts: {}, shown: {}, combo: 0, best: 0, first: {}, xp0: xpNow(), volta: ['home', 'pratica', 'aprender'].includes(view) ? view : '' }, opt || {}); render(); if (view !== 'disc') { host(); go('disc'); } scrollTo(0, 0);
   }
   // sai da sessão para o sítio de onde ela começou
   function sair(s) { S.sess = null; if (s && s.volta) go(s.volta); else render(); }
@@ -435,17 +336,18 @@
   const DRK = 'x24-drafts', drGet = (it) => (L.get(DRK, {}) || {})[(it._d || S.disc) + ':' + it.id], drSet = (it, v) => { const o = L.get(DRK, {}) || {}, k = (it._d || S.disc) + ':' + it.id; if (v == null || v === '') delete o[k]; else o[k] = String(v).slice(0, 8000); const ks = Object.keys(o); if (ks.length > 60) delete o[ks[0]]; L.set(DRK, o); };
   function renderSess(el) {
     const s = S.sess, it = s.list[s.i], D = DISC.find(x => x.id === (it._d || S.disc)) || DISC[0], r = s.res[KK(it)];
-    let h = '<div class="xdwrap xdplay" style="--xd:' + D.cor + '"><div class="xdtop"><button type="button" class="xdback" data-xs="quit" aria-label="Sair">✕</button><div class="xdbar" role="progressbar" aria-label="Progresso" aria-valuemin="1" aria-valuemax="' + s.list.length + '" aria-valuenow="' + (s.i + 1) + '">' + s.list.map((x, k) => '<i class="' + (x.tipo === 'card' ? (k < s.i ? 'ok cd' : 'cd') : x.tipo === 'flash' ? (k < s.i ? 'ok' : '') : s.res[KK(x)] ? (s.exam ? 'pick' : s.res[KK(x)].ok ? 'ok' : 'bad') : '') + (k === s.i ? ' cur' : '') + '"></i>').join('') + '</div>' + (s.combo >= 2 && !s.exam ? '<span class="xdcombo">' + s.combo + ' seguidas</span>' : '') + '<span class="xdcnt">' + (s.i + 1) + '/' + s.list.length + '</span>' + '</div>';
-    const ajudas = s.exam || s.duel ? '' : '<div class="xdtoolrow" role="group" aria-label="Ajudas para este exercício"><button type="button" class="xdtb" data-xs="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.500-5-2-8-1v14c3-1 6-.500 8 1 2-1.500 5-2 8-1V5c-3-1-6-.500-8 1zM12 6v14"/></svg>Matéria</button><button type="button" class="xdtb" data-xs="tools">' + IC2.tool + 'Fichas e glossário</button></div>';
+    let h = '<div class="xdwrap xdplay" style="--xd:' + D.cor + '"><div class="xdtop"><button type="button" class="xdback" data-xs="quit" aria-label="Sair">✕</button><div class="xdbar" role="progressbar" aria-label="Progresso" aria-valuemin="1" aria-valuemax="' + s.list.length + '" aria-valuenow="' + (s.i + 1) + '">' + s.list.map((x, k) => '<i class="' + (x.tipo === 'flash' ? (k < s.i ? 'ok' : '') : s.res[KK(x)] ? (s.exam ? 'pick' : s.res[KK(x)].ok ? 'ok' : 'bad') : '') + (k === s.i ? ' cur' : '') + '"></i>').join('') + '</div>' + (s.combo >= 2 && !s.exam ? '<span class="xdcombo">' + s.combo + ' seguidas</span>' : '') + '<span class="xdcnt">' + (s.i + 1) + '/' + s.list.length + '</span>' + '</div>';
+    const nPista = (s.pista || {})[KK(it)] || 0, comAjuda = !s.exam && !s.duel && !r && it.tipo !== 'flash';
+    const ajudas = comAjuda ? '<div class="aj-l" role="group" aria-label="Ajudas para este exercício">' + AJUDA.botao(nPista) + '<button type="button" class="aj-b" data-xs="mat">' + pxPeca('aula', 34) + '<span>Matéria</span></button></div>' : '';
     if (s.done) { if (s.duel && !s.sent) { s.sent = 1; duelSend(s); } el.innerHTML = summary(); bindSess(el, it); return; }
     h += ajudas;
-    if (it.tipo === 'card') { h += '<div class="xdteach"><div class="eyebrow">' + E(it.t) + '</div>' + (it.code ? '<pre class="xdpre">' + E(it.txt) + '</pre>' : '<p>' + E(it.txt) + '</p>') + '</div><div class="xdnav">' + (nexOk() ? '<button type="button" class="x8p gh" id="xd-nex">' + NEXI + ' Não percebi</button>' : '') + '<button type="button" class="x8p l" id="xd-next">Percebi</button></div></div>'; el.innerHTML = h; bindSess(el, it); return; }
     if (it.tipo === 'flash') { const rv = s.drafts[KK(it)]; h += '<div class="xdteach xdflash"><div class="eyebrow">' + E(short(it.m.titulo)) + '</div><p>' + E(rv ? it.full : it.front) + '</p>' + (rv ? '<p class="xdhint">A palavra era: <b>' + E(it.word) + '</b></p>' : '<p class="xdhint">Lembras-te da palavra que falta? Pensa nela e depois vê.</p>') + '</div><div class="xdnav">' + (rv ? '<button type="button" class="x8p gh" id="xd-fno">Não sabia</button><button type="button" class="x8p l" id="xd-fyes">Sabia</button>' : '<button type="button" class="x8p l" id="xd-frev">Ver a resposta</button>') + '</div></div>'; el.innerHTML = h; bindSess(el, it); return; }
     if (it._rq && !r) h += '<p class="xdrq">Outra vez: este falhou há pouco.</p>';
-    h += '<div class="xdcard" style="--xd:' + D.cor + '"><div class="xdmeta"><span class="xdtag">' + tagOf(it) + '</span>' + (it.nivel >= 3 ? '<span class="xdtag ex">Exame</span>' : '') + (it.pag ? '<span class="xdpg">manual, pág. ' + E(it.pag) + '</span>' : '') + '</div>';
+    h += '<div class="xdcard" style="--xd:' + D.cor + '"><div class="xdmeta">' + (it._excerto || !['mc', 'vf'].includes(it.tipo) ? '<span class="xdtag">' + tagOf(it) + '</span>' : '') + (it.nivel >= 3 ? '<span class="xdtag ex">Exame</span>' : '') + (it.pag ? '<span class="xdpg">manual, pág. ' + E(it.pag) + '</span>' : '') + '</div>';
     if (it._excerto) h += (it._d === 'ingles' || S.disc === 'ingles' ? '<button type="button" class="x8p gh sm xdspk" id="xd-spk">' + IC2.ear + (s.listen && !r ? ' Ouvir o texto' : ' Ouvir') + '</button>' : '') + (s.listen && !r ? '<p class="xdhint">Ouve o texto (podes repetir) e responde sem o ler. O texto aparece depois de responderes.</p>' : '<details class="xdexc" open><summary>' + E(it._titulo || 'Lê o texto') + '</summary><div>' + E(it._excerto).replace(/\n/g, '<br>') + '</div></details>');
     const en = String(it.enunciado || ''), cut = en.indexOf('\n');
     h += '<h2 class="xdq">' + E(cut > 0 ? en.slice(0, cut) : en) + '</h2>' + (cut > 0 ? (S.disc === 'python' || /[=#{}()\[\]]|^\s{2,}/m.test(en.slice(cut)) ? '<pre class="xdpre">' + E(en.slice(cut + 1)) + '</pre>' : '<p class="xdsubq">' + E(en.slice(cut + 1)).replace(/\n/g, '<br>') + '</p>') : '') + body(it, r) + '</div>';
+    if (comAjuda && nPista) h += AJUDA.painel(AJUDA.pistas(it, conceitoDe(CACHE[it._d || S.disc] || s.j, it)), nPista);
     if (r && !s.exam) h += feedback(it, r);
     else if (r && s.exam) h += '<p class="xdhint" role="status">Resposta guardada. Vês as correções no fim.</p>';
     h += '<div class="xdnav' + (r ? ' xdfix' : '') + '">' + navBtns(it, r) + '</div></div>';
@@ -454,9 +356,9 @@
   }
   function body(it, r) {
     const s = S.sess, lock = !!r;
-    if (it.tipo === 'mc') return '<div class="xdopts">' + (it.opcoes || []).map((o, k) => '<button type="button" class="xdopt' + (lock && !s.exam ? (k === it.certa ? ' ok' : (r.ans === k ? ' bad' : '')) : (lock && r.ans === k ? ' pick' : '')) + '" data-o="' + k + '" ' + (lock ? 'disabled' : '') + '><span>' + 'ABCD'[k] + '</span>' + E(o) + '</button>').join('') + '</div>';
+    if (it.tipo === 'mc') return '<div class="xdopts">' + (it.opcoes || []).map((o, k) => '<button type="button" class="xdopt' + (lock && !s.exam ? (k === it.certa ? ' ok' : (r.ans === k ? ' bad' : '')) : (lock && r.ans === k ? ' pick' : '')) + (!lock && s.risca && s.risca[KK(it)] === k ? ' risca' : '') + '" data-o="' + k + '" ' + (lock ? 'disabled' : '') + '><span>' + 'ABCD'[k] + '</span>' + E(o) + '</button>').join('') + '</div>';
     if (it.tipo === 'vf') return '<div class="xdopts vf">' + [[true, 'Verdadeiro'], [false, 'Falso']].map(([v, n]) => '<button type="button" class="xdopt' + (lock && !s.exam ? (v === it.certa ? ' ok' : (r.ans === v ? ' bad' : '')) : (lock && r.ans === v ? ' pick' : '')) + '" data-v="' + v + '" ' + (lock ? 'disabled' : '') + '>' + n + '</button>').join('') + '</div>';
-    if (it.tipo === 'escrita') { const att = s.att[KK(it)] || 0; const curta = shortAns(it), enD = (it._d || S.disc) === 'ingles'; return '<textarea class="xdta" id="xd-ta" aria-label="A tua resposta" rows="' + (curta ? 2 : Math.max(3, Math.min(10, (it.linhas || 3) + 1))) + '" placeholder="' + (curta ? 'Escreve a palavra ou expressão pedida…' : enD ? 'Escreve a tua resposta…' : 'Escreve a tua resposta por palavras tuas…') + '" ' + (lock ? 'disabled' : '') + '>' + E(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : (lock ? '' : drGet(it) || '')) + '</textarea>' + (lock ? '' : (() => { const mw = minWordsOf(it), cur = wcount(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : drGet(it) || ''); return '<p class="xdhint">' + (att ? 'Tentativa 2 de 2: acrescenta o que falta.' : mw >= 8 ? 'Escreve pelo menos ' + mw + ' palavras, por palavras tuas.' : (it.linhas || 3) >= 3 ? 'Desenvolve: explica com 2 ou 3 frases.' : curta ? 'Escreve só a palavra ou expressão pedida.' : enD && (+it.linhas || 1) <= 1 ? 'Uma frase chega.' : 'Uma ou duas frases chegam.') + (mw >= 8 ? ' <span class="xdwc' + (cur >= mw ? ' ok' : '') + '" id="xd-wc" data-min="' + mw + '">' + cur + ' / ' + mw + ' palavras</span>' : '') + '</p>'; })() + (!s.exam && !s.duel && (it._d || S.disc) !== 'ingles' && (it.nivel || 1) <= 2 && (it.criterios || []).length ? (s.help && s.help[KK(it)] ? '<div class="xdhelp"><b>A tua resposta deve tocar nestas ideias:</b><ul>' + it.criterios.map(c => '<li>' + E(c.ideia) + '</li>').join('') + '</ul></div>' : '<button type="button" class="xdlink" id="xd-help">Preciso de ajuda: que ideias devo incluir? (deixa de contar como «à primeira»)</button>') : '')); }
+    if (it.tipo === 'escrita') { const att = s.att[KK(it)] || 0; const curta = shortAns(it), enD = (it._d || S.disc) === 'ingles'; return '<textarea class="xdta" id="xd-ta" aria-label="A tua resposta" rows="' + (curta ? 2 : Math.max(3, Math.min(10, (it.linhas || 3) + 1))) + '" placeholder="' + (curta ? 'Escreve a palavra ou expressão pedida…' : enD ? 'Escreve a tua resposta…' : 'Escreve a tua resposta por palavras tuas…') + '" ' + (lock ? 'disabled' : '') + '>' + E(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : (lock ? '' : drGet(it) || '')) + '</textarea>' + (lock ? '' : (() => { const mw = minWordsOf(it), cur = wcount(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : drGet(it) || ''); return '<p class="xdhint">' + (att ? 'Tentativa 2 de 2: acrescenta o que falta.' : mw >= 8 ? 'Escreve pelo menos ' + mw + ' palavras, por palavras tuas.' : (it.linhas || 3) >= 3 ? 'Desenvolve: explica com 2 ou 3 frases.' : curta ? 'Escreve só a palavra ou expressão pedida.' : enD && (+it.linhas || 1) <= 1 ? 'Uma frase chega.' : 'Uma ou duas frases chegam.') + (mw >= 8 ? ' <span class="xdwc' + (cur >= mw ? ' ok' : '') + '" id="xd-wc" data-min="' + mw + '">' + cur + ' / ' + mw + ' palavras</span>' : '') + '</p>'; })()); }
     if (it.tipo === 'codigo') return '<div class="xdcode"><div class="xded"><textarea id="xd-code" aria-label="Editor de código Python (Esc e depois Tab para sair)" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" ' + (lock ? 'readonly' : '') + '>' + E(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : (!lock && drGet(it)) || (it.inicio || '')) + '</textarea></div><div class="xdrun"><button type="button" class="x8p gh sm" id="xd-run">▶ Executar</button>' + (it.dica && !s.exam ? '<button type="button" class="x8p gh sm" id="xd-dica">Dica</button>' : '') + '</div><pre class="xdout" id="xd-out">' + E(s.out && s.out[KK(it)] || 'A saída do programa aparece aqui.') + '</pre></div>';
     if (it.tipo === 'desenho' || it.tipo === 'tarefa3d') return practical(it, r);
     return '<p class="muted">Este tipo de exercício ainda não é suportado.</p>';
@@ -505,7 +407,7 @@
       h += r.ok ? '<details class="xdrule"><summary>Rever a regra · ' + E(cx.c.nome) + '</summary>' + corpo + '</details>' : '<div class="xdrule"><span>A regra</span><b>' + E(cx.c.nome) + '</b>' + corpo + '</div>'; }
     else if (!r.ok) { const pts = pontosDe(M0, it, 2); if (pts.length) h += '<div class="xdrule"><span>Da lição' + (M0 ? ' · ' + E(short(M0.titulo)) : '') + '</span><ul class="xdpts">' + pts.map(x => '<li>' + E(x) + '</li>').join('') + '</ul></div>'; }
     // 5. o que fazer a seguir
-    h += '<div class="xdfba">' + (S.sess.duel ? '' : '<button type="button" class="x8p gh sm" data-xs="mat">Ver a matéria</button>') + (!S.sess.duel && nexOk() ? '<button type="button" class="x8p gh sm xdnexb" id="xd-nex">' + NEXI + (r.ok ? ' Pergunta ao Nex' : ' Explica-me de outra forma') + '</button>' : '') + (!S.sess.duel && !r.ok ? '<button type="button" class="x8p gh sm" data-pxperg="' + E(D0.id) + '" data-pxt="' + E(String(it.enunciado || '').slice(0, 140)) + '">Perguntar a um colega</button>' : '') + '</div>';
+    h += '<div class="xdfba">' + (S.sess.duel ? '' : '<button type="button" class="x8p gh sm" data-xs="mat">' + (r.ok ? 'Ver a matéria' : 'Ler esta parte da aula') + '</button>') + (!S.sess.duel && nexOk() ? '<button type="button" class="x8p gh sm xdnexb" id="xd-nex">' + NEXI + (r.ok ? ' Pergunta ao Nex' : ' Explica-me de outra forma') + '</button>' : '') + (!S.sess.duel && !r.ok ? '<button type="button" class="x8p gh sm" data-pxperg="' + E(D0.id) + '" data-pxt="' + E(String(it.enunciado || '').slice(0, 140)) + '">Perguntar a um colega</button>' : '') + '</div>';
     h += '<button type="button" class="xdrep" data-xdrep="' + E(it.id) + '">Reportar erro neste exercício</button>';
     return h + '</div>';
   }
@@ -536,14 +438,19 @@
     const D0 = DISC.find(x => x.id === (it._d || S.disc)) || DISC[0], J0 = CACHE[D0.id] || s.j, M0 = J0 && J0.mods.find(x => x.id === (it.m ? it.m.id : it._m));
     el.querySelectorAll('[data-xs="tools"]').forEach(b => b.onclick = () => openTools(D0, J0, M0 ? M0.id : null));
     el.querySelectorAll('[data-xs="mat"]').forEach(b => b.onclick = () => materia(it));
+    el.querySelectorAll('[data-pista]').forEach(b => b.onclick = () => AULAS.carregar(it._d || S.disc).catch(() => null).then(() => {
+      const k = KK(it), n = Math.min(AJUDA.MAX, ((s.pista = s.pista || {})[k] || 0) + 1), P = AJUDA.pistas(it, conceitoDe(CACHE[it._d || S.disc] || s.j, it)), ta0 = q('#xd-ta'); s.pista[k] = n; if (ta0) s.drafts[k] = ta0.value; pxSom('abrir');
+      if (n === AJUDA.MAX) { if (!(it.id in s.first)) s.first[it.id] = false; if (P.risca >= 0) (s.risca = s.risca || {})[k] = P.risca; if (it.tipo === 'escrita') s.shown[k] = (it.criterios || []).slice(0, 1).map(c => c.ideia).join('. '); }
+      const y = scrollY; render(); scrollTo(0, y); const p = document.querySelector('.aj-p'); if (p && p.getBoundingClientRect().bottom > innerHeight - 90) p.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
+    }));
+    const au = q('#xd-aula'); if (au) au.onclick = () => { const nd = s.node; S.sess = null; AULAS.abrir(s.j.disc, String(nd).replace(/~p$/, ''), s.volta === 'home' ? 'home' : 'disc'); };
     const sk = q('#xd-skip'); if (sk) sk.onclick = () => finish(it, false, null, { gaveup: true });
-    const nb = q('#xd-nex'); if (nb) nb.onclick = () => { const r0 = s.res[KK(it)]; const cx0 = conceitoDe(J0, it); nexOpen({ key: 's:' + KK(it) + ':' + (r0 ? 1 : 0), D: D0, m: M0, it, r: r0, conceito: cx0 && cx0.c }, it.tipo === 'card' || (r0 && !r0.ok) ? 'simple' : null); };
-    const hp = q('#xd-help'); if (hp) hp.onclick = () => { s.help = s.help || {}; s.help[KK(it)] = 1; if (!(it.id in s.first)) s.first[it.id] = false; s.shown[KK(it)] = (it.criterios || []).map(c => c.ideia).join('. '); const ta0 = q('#xd-ta'); if (ta0) s.drafts[KK(it)] = ta0.value; render(); };
+    const nb = q('#xd-nex'); if (nb) nb.onclick = () => { const r0 = s.res[KK(it)]; const cx0 = conceitoDe(J0, it); nexOpen({ key: 's:' + KK(it) + ':' + (r0 ? 1 : 0), D: D0, m: M0, it, r: r0, conceito: cx0 && cx0.c }, r0 && !r0.ok ? 'simple' : null); };
     const sp = q('#xd-spk'); if (sp) sp.onclick = () => speak(it._excerto);
     const nx = q('#xd-next'); if (nx) nx.onclick = () => { hush(); if (s.i < s.list.length - 1) { s.i++; render(); scrollTo(0, 0); } else { s.done = true; render(); scrollTo(0, 0); } };
     const again = q('#xd-again'); if (again) again.onclick = () => start(s.j, shuffle(s.list.filter(x => !(s.res[KK(x)] && s.res[KK(x)].ok))), s.title);
     const back = q('#xd-end'); if (back) back.onclick = () => { S.noScroll = false; if (s.from === 'home') { S.sess = null; go('home'); } else sair(s); };
-    const cont = q('#xd-cont'); if (cont) cont.onclick = () => { if (s.j.mapa) { const nd = trail(s.j).find(x => x.id === cont.dataset.n); if (nd) startConcept(s.j, nd); } else startNode(s.j, cont.dataset.n); };
+    const cont = q('#xd-cont'); if (cont) cont.onclick = () => { const nd = trail(s.j).find(x => x.id === cont.dataset.n); if (nd) startConcept(s.j, nd); };
     const fr = q('#xd-frev'); if (fr) fr.onclick = () => { s.drafts[KK(it)] = 1; render(); };
     const adv = () => { if (s.i < s.list.length - 1) { s.i++; render(); } else { T('Cartões revistos. Voltam quando for altura de os rever.'); sair(s); } };
     const fy = q('#xd-fyes'); if (fy) fy.onclick = () => { flashRate(it, true); s.combo++; s.best = Math.max(s.best, s.combo); adv(); };
@@ -619,11 +526,11 @@
     const c = box.querySelector('#xd-clr'); if (c) c.onclick = () => { hist.length = 0; redraw(); p.drawn = false; };
   }
   function summary() {
-    const s = S.sess, ex = s.list.filter(x => x.tipo !== 'card' && !x._rq), n = ex.length;
+    const s = S.sess, ex = s.list.filter(x => !x._rq), n = ex.length;
     const ok1 = ex.filter(x => s.first[x.id]).length, okAll = ex.filter(x => (s.res[KK(x)] && s.res[KK(x)].ok) || s.list.some(y => y._rq && y.id === x.id && s.res[KK(y)] && s.res[KK(y)].ok)).length;
     const xp = Math.max(0, xpNow() - (s.xp0 || 0));
     const stars = n ? (ok1 === n ? 3 : ok1 / n >= 0.75 ? 2 : 1) : 3, nota = n ? Math.round(ok1 / n * 200) / 10 : 0;
-    if (s.node && !s.saved) { s.saved = 1; const nd = trail(s.j).find(x => x.id === s.node); if (nd && (nd.kind === 'des' ? ok1 / Math.max(1, n) >= 0.5 : okAll / Math.max(1, n) >= 0.6)) saveNode(s.j.disc, s.node, stars); }
+    if (s.node && !s.saved) { s.saved = 1; const nd = trail(s.j).find(x => x.id === s.node); if (nd && okAll / Math.max(1, n) >= 0.6) saveNode(s.j.disc, s.node, stars); }
     try { if (stars === 3 && !s.exam && typeof burst === 'function') burst(innerWidth / 2, innerHeight / 3, 40); } catch (e) { }
     let nxt = null; if (s.node && s.j) { const st0 = stat(s.j.disc); nxt = nextNode(s.j, st0, s.node); }
     const nd0 = s.node && trail(s.j).find(x => x.id === s.node), passed = !nd0 || nodeState(nd0, stat(s.j.disc)).done;
@@ -632,11 +539,11 @@
       memMsg = '<p class="muted xdmemmsg">' + (s.memDone.length ? 'Brilho recuperado: ' + E(s.memDone.join(', ')) + '. A próxima revisão destes conceitos fica mais afastada.' : 'Nenhum conceito ficou com tudo certo à primeira: voltam a aparecer para rever.') + '</p>'; }
     if (s.duel) return '<div class="xdwrap"><div class="card xdsum"><div class="eyebrow">' + E(s.title) + '</div><h1>' + Math.min(5, ok1) + ' de 5</h1><p class="muted">O resultado foi enviado. Vês quem ganhou na Comunidade, em Duelos, quando o teu colega jogar.</p>' + review(s, ex) + '<div class="xdacts"><button type="button" class="x8p l" id="xd-end">Fechar</button></div></div></div>';
     return '<div class="xdwrap"><div class="card xdsum">' + pxNex(!passed || (n && ok1 / n < 0.5) ? 'triste' : 'festejar', 190, true, !passed || (n && ok1 / n < 0.5) ? 'triste pensa' : n && ok1 === n ? 'sobe coroa' : 'festeja consegui orgulho') + '<div class="eyebrow">' + E(s.title) + '</div>' +
-      (s.exam ? '<h1>' + ok1 + ' de ' + n + ' certas</h1><p class="xdnota">' + nota.toLocaleString('pt-PT') + ' valores</p>' : '<div class="xdstars">' + [1, 2, 3].map(k => '<span class="' + (k <= stars ? 'on' : '') + '">' + ((typeof IC !== 'undefined' && IC.crown) || '★') + '</span>').join('') + '</div><h1>' + (!passed ? 'Quase!' : stars === 3 ? 'Perfeito!' : stars === 2 ? 'Muito bem!' : (s.j && s.j.mapa ? 'Conceito dominado!' : 'Lição feita!')) + '</h1>' + (!passed ? '<p class="muted">' + (s.j && s.j.mapa ? 'Para dominar este conceito precisas de acertar pelo menos 60%. Treina outra vez: os exercícios voltam noutra ordem.' : 'Para passar à lição seguinte precisas de acertar pelo menos 60%. Repete esta lição: os exercícios voltam noutra ordem.') + '</p>' : '')) +
+      (s.exam ? '<h1>' + ok1 + ' de ' + n + ' certas</h1><p class="xdnota">' + nota.toLocaleString('pt-PT') + ' valores</p>' : '<div class="xdstars">' + [1, 2, 3].map(k => '<span class="' + (k <= stars ? 'on' : '') + '">' + ((typeof IC !== 'undefined' && IC.crown) || '★') + '</span>').join('') + '</div><h1>' + (!passed ? 'Quase!' : stars === 3 ? 'Perfeito!' : stars === 2 ? 'Muito bem!' : 'Conceito dominado!') + '</h1>' + (!passed ? '<p class="muted">' + 'Para dominar este tópico precisas de acertar pelo menos 60%. Lê a aula outra vez e volta a treinar: os exercícios aparecem noutra ordem.' + '</p>' : '')) +
       '<div class="xdsg"><div><b>+' + xp + '</b><span>XP</span></div><div><b>' + (n ? Math.round(ok1 / n * 100) : 0) + '%</b><span>à primeira</span></div><div><b>' + s.best + '</b><span>seguidas</span></div></div>' +
       memMsg + (okAll < n ? '<p class="muted">Os que falhaste voltam na Revisão de hoje, daqui a umas horas.</p>' : (ex.some(x => s.res[KK(x)] && s.res[KK(x)].rt) ? '<p class="muted">Os exercícios em que já tinhas acertado não dão XP outra vez.</p>' : '')) +
       (n ? review(s, ex) : '') +
-      '<div class="xdacts">' + (s.node && !passed ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(s.node) + '">' + (s.j && s.j.mapa ? 'Treinar outra vez' : 'Repetir a lição') + '</button>' : nxt && s.node ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(nxt.id) + '">Continuar: ' + E(nxt.lab) + (nxt.m.id !== (nd0 || {}).m?.id ? ' · ' + E(short(nxt.m.titulo)) : '') + '</button>' : '') + (!s.node && okAll < n ? '<button type="button" class="x8p l" id="xd-again">Refazer os errados (' + (n - okAll) + ')</button>' : '') + '<button type="button" class="x8p gh" id="xd-end">' + (s.volta === 'pratica' ? 'Voltar a Praticar' : s.volta === 'home' || s.from === 'home' ? 'Voltar a Hoje' : 'Voltar ao trilho') + '</button></div></div></div>';
+      '<div class="xdacts">' + (s.node && !passed ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(s.node) + '">' + 'Treinar outra vez</button><button type="button" class="x8p gh" id="xd-aula">Ler a aula</button>' : nxt && s.node ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(nxt.id) + '">Continuar: ' + E(nxt.lab) + (nxt.m.id !== (nd0 || {}).m?.id ? ' · ' + E(short(nxt.m.titulo)) : '') + '</button>' : '') + (!s.node && okAll < n ? '<button type="button" class="x8p l" id="xd-again">Refazer os errados (' + (n - okAll) + ')</button>' : '') + '<button type="button" class="x8p gh" id="xd-end">' + (s.volta === 'pratica' ? 'Voltar a Praticar' : s.volta === 'aprender' ? 'Voltar à aula' : s.volta === 'home' || s.from === 'home' ? 'Voltar a Hoje' : 'Voltar ao trilho') + '</button></div></div></div>';
   }
   // correção de cada pergunta no fim da prova (no teste e no duelo não se vê nada antes)
   function review(s, ex) { const bad = ex.filter(x => !(s.res[KK(x)] || {}).ok).length;
@@ -688,8 +595,8 @@
   /* ---------- cartões de memória (a partir das ideias-chave das lições) ---------- */
   const CARD_BAD = new Set('corretamente sempre tambem atraves exemplo exemplos importante portugues ingles vocabulario quando porque entre outro outra outros outras sobre depois antes muito pouco forma formas maneira podem pode deve devem tambem ainda'.split(' '));
   function cardsOf(j) { if (j._cards && (j._cardsF || !FERR[j.disc])) return j._cards; j._cardsF = !!FERR[j.disc]; const out = [], en = j.disc === 'ingles', F = FERR[j.disc], gl = F ? new Set(F.glossario.map(g => norm(g.termo))) : null;
-    const okM = j.mapa ? new Set(trail(j).filter(nd => nd.grp[0] === 'a').flatMap(nd => nd.items.map(i => i._m))) : null;
-    j.mods.filter(m => !okM || okM.has(m.id)).forEach(m => ((m.licao || {}).pontos || []).forEach((p, k) => {
+    const okM = new Set(trail(j).filter(nd => nd.grp[0] === 'a').flatMap(nd => nd.items.map(i => i._m)));
+    j.mods.filter(m => okM.has(m.id)).forEach(m => ((m.licao || {}).pontos || []).forEach((p, k) => {
       const ws = String(p).split(/\s+/), toks = ws.map(w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')), cnt = {};
       toks.forEach(c => { const n = norm(c); cnt[n] = (cnt[n] || 0) + 1; });
       let best = -1, bs = 0;
@@ -710,7 +617,7 @@
   /* ---------- revisão de hoje: o que erraste em todas as disciplinas, misturado ---------- */
   function dueAll() { const used = new Set(); (typeof allItems === 'function' ? allItems() : []).forEach(i => { if (i && i.k && i.k.indexOf('d:') === 0) used.add(i.k.split(':')[1]); });
     return Promise.all([...used].filter(d => DISC.some(x => x.id === d)).map(d => load(d).then(j => due(j, stat(d)).map(it => Object.assign(it, { _d: d }))).catch(() => []))).then(a => a.flat()); }
-  function startToday() { dueAll().then(list => { if (!list.length) { T('Nada para rever hoje. Boa!'); return; } const j = CACHE[list[0]._d]; S.disc = list[0]._d; S.mod = null; host(); S.forceR = true; go('disc'); start(j, shuffle(list).slice(0, 10), 'Revisão de hoje', false, { requeue: true, from: 'home' }); }); }
+  function startToday() { dueAll().then(list => { if (!list.length) { T('Nada para rever hoje. Boa!'); return; } const j = CACHE[list[0]._d]; S.disc = list[0]._d; host(); S.forceR = true; go('disc'); start(j, shuffle(list).slice(0, 10), 'Revisão de hoje', false, { requeue: true, from: 'home' }); }); }
 
   /* ---------- ligação à app ---------- */
   // Lista de disciplinas: Matemática + as do manual; as restantes "em breve"
@@ -724,21 +631,21 @@
   const _sc = typeof subjCard === 'function' ? subjCard : null;
   if (_sc) subjCard = function (s) { if (!s.disc) return _sc(s); const D = DISC.find(x => x.id === s.disc); const st0 = stat(s.disc); const n = Object.values(st0).filter(a => a.lastOk).length, j = CACHE[s.disc];
     let line = E(D.d), pc = null;
-    if (j && j.mapa) { const main = trail(j).filter(nd => nd.grp[0] === 'a'), dn = main.filter(nd => nodeState(nd, st0).done).length, nx = nextNode(j, st0); pc = main.length ? Math.round(dn / main.length * 100) : 0; if (Object.keys(st0).length && nx) line = 'Continuar: <b>' + E(nx.lab) + '</b>'; }
-    else if (!j) setTimeout(() => load(s.disc).then(() => { const el = document.querySelector('.xdsubj[data-disc="' + s.disc + '"]'); if (el && el.isConnected) { const t = document.createElement('div'); t.innerHTML = subjCard(s); el.replaceWith(t.firstChild); } }).catch(() => { }), 400 + Math.random() * 800);
+    if (j) { const main = trail(j).filter(nd => nd.grp[0] === 'a'), dn = main.filter(nd => nodeState(nd, st0).done).length, nx = nextNode(j, st0); pc = main.length ? Math.round(dn / main.length * 100) : 0; if (Object.keys(st0).length && nx) line = 'Continuar: <b>' + E(nx.lab) + '</b>'; }
+    else setTimeout(() => load(s.disc).then(() => { const el = document.querySelector('.xdsubj[data-disc="' + s.disc + '"]'); if (el && el.isConnected) { const t = document.createElement('div'); t.innerHTML = subjCard(s); el.replaceWith(t.firstChild); } }).catch(() => { }), 400 + Math.random() * 800);
     return discMosaico({ cls: 'xdsubj', attr: 'data-disc="' + E(s.disc) + '"', cor: D.cor, peca: (PXD[s.disc] || ['estudar'])[0], nome: j && j.titulo_app || s.n, linha: line, pct: pc, nota: Object.keys(st0).length ? n + (n === 1 ? ' exercício certo' : ' exercícios certos') : 'Começar' }); };
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-disc],[data-subj^="d_"]'); if (!b) return; e.stopPropagation(); e.preventDefault(); open(b.dataset.disc || b.dataset.subj.slice(2)); }, true);
   const _rf = refresh; refresh = function () { if (view !== 'disc') hush(); if (view === 'disc') { try { renderChrome(); } catch (e) { } if (!(S.sess && document.querySelector('#v-disc .xdcard,#v-disc .xdsum')) && !document.querySelector('#v-disc .xdhero,#v-disc .xdmapa') || S.forceR) { S.forceR = false; render(); } try { if (typeof appBar === 'function') appBar(); } catch (e) { } return; } return _rf.apply(this, arguments); };
   // botão "voltar" do telemóvel dentro das disciplinas
   // botão «voltar» do telemóvel dentro das disciplinas (chamado pelo histórico da app, em index.html)
-  function back() { if (view !== 'disc') return false; hush(); if (S.sess) { const q = document.querySelector('#v-disc [data-xs="quit"]'); if (q && !S.sess.done) q.click(); else sair(S.sess); } else if (S.mod) { S.mod = null; S.noScroll = false; render(); } else if (typeof FOCO !== 'undefined' && FOCO.id() === S.disc) go('home'); else go('study'); return true; }
+  function back() { if (view !== 'disc') return false; hush(); if (S.sess) { const q = document.querySelector('#v-disc [data-xs="quit"]'); if (q && !S.sess.done) q.click(); else sair(S.sess); } else if (S.mod) { S.noScroll = false; render(); } else if (typeof FOCO !== 'undefined' && FOCO.id() === S.disc) go('home'); else go('study'); return true; }
   /* ---------- duelos nas disciplinas: 5 perguntas iguais para os dois (escolhidas pela semente do duelo) ---------- */
   function duelItems(j, seed) { const pool = allOf(j).filter(x => (x.tipo === 'mc' || x.tipo === 'vf') && !x._excerto).sort((a, b) => a.id < b.id ? -1 : 1); const r = seeded('duelo' + seed), a = pool.slice(); for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a.slice(0, 5); }
   function duel(d) {
     // quem sai a meio (ou fecha a app) não pode recomeçar o mesmo duelo: fica o resultado que já tinha
     const prev = L.get('x24-dl-' + d.id, null); if (prev && prev.first) { duelSend({ list: Object.keys(prev.first).map(id => ({ id })), first: prev.first, duel: d.id, duelField: prev.field || (d.a === uid ? 'ra' : 'rb') }); T('Já tinhas começado este duelo: enviámos o resultado das respostas que deste.'); return; }
-    load(d.disc).then(j => { S.disc = d.disc; S.mod = null; host(); S.forceR = true; go('disc'); start(j, duelItems(j, d.seed), 'Duelo com ' + (d.a === uid ? d.nB : d.nA), true, { duel: d.id, duelField: d.a === uid ? 'ra' : 'rb' }); }).catch(() => T('Não foi possível abrir o duelo. Verifica a internet.')); }
-  function duelSend(s) { const ex = s.list.filter(x => x.tipo !== 'card'), v = Math.min(5, ex.filter(x => s.first[x.id]).length); try { localStorage.setItem('x19-dp', JSON.stringify({ id: s.duel, field: s.duelField, v })); } catch (e) { }
+    load(d.disc).then(j => { S.disc = d.disc; host(); S.forceR = true; go('disc'); start(j, duelItems(j, d.seed), 'Duelo com ' + (d.a === uid ? d.nB : d.nA), true, { duel: d.id, duelField: d.a === uid ? 'ra' : 'rb' }); }).catch(() => T('Não foi possível abrir o duelo. Verifica a internet.')); }
+  function duelSend(s) { const ex = s.list, v = Math.min(5, ex.filter(x => s.first[x.id]).length); try { localStorage.setItem('x19-dp', JSON.stringify({ id: s.duel, field: s.duelField, v })); } catch (e) { }
     const F = FB.Fs; F.updateDoc(fdoc('duelos/' + s.duel), { [s.duelField]: v }).then(() => { try { localStorage.removeItem('x19-dp'); } catch (e) { } T('Resultado do duelo enviado: ' + v + '/5.'); }).catch(() => T('O resultado fica guardado e é enviado quando houver ligação.')); }
   /* ---------- Nex nas disciplinas: o tutor do dispositivo, com a lição e o exercício como contexto ----------
      Corre no próprio dispositivo (IA8, WebLLM). Nada sai do telemóvel. Só ajuda depois de o aluno responder
@@ -752,8 +659,7 @@
     if (m) c += 'Tema do manual: ' + short(m.titulo) + (m.pags ? ' (págs. ' + m.pags.join('–') + ')' : '') + '.\n' + (L1.resumo ? 'Resumo da lição: ' + L1.resumo + '\n' : '') + ((L1.pontos || []).length ? 'Ideias-chave: ' + L1.pontos.join(' | ') + '\n' : '') + (L1.exemplo ? 'Exemplo do manual: ' + String(L1.exemplo).slice(0, 600) + '\n' : '');
     if (o.conceito) c += 'Conceito a estudar: ' + o.conceito.nome + '. ' + ((o.conceito.ficha || {}).texto || '') + ((o.conceito.ficha || {}).exemplo ? ' Exemplo: ' + o.conceito.ficha.exemplo : '') + '\n';
     if (o.ficha) c += 'Ficha de consulta «' + o.ficha.titulo + '»: ' + (o.ficha.linhas || []).map(l => l.a + ' = ' + l.b).join(' | ').slice(0, 1500) + '\n';
-    if (it && it.tipo === 'card') c += 'Cartão que o aluno está a ler: ' + it.t + ': ' + String(it.txt).slice(0, 900) + '\n';
-    else if (it) {
+    if (it) {
       if (it._excerto) c += 'Texto: ' + String(it._excerto).slice(0, 900) + '\n';
       c += 'Exercício: ' + String(it.enunciado || '').slice(0, 900) + '\n';
       if (it.tipo === 'mc') c += 'Opções: ' + (it.opcoes || []).map((x, k) => 'ABCD'[k] + ') ' + x).join('  ') + '\n';
@@ -769,15 +675,15 @@
     }
     return c;
   }
-  const NEXQ = { why: 'Porque é que a minha resposta não está certa? Explica o que me faltou.', ok: 'Explica-me porque é que esta é a resposta certa.', simple: 'Explica-me isto de outra forma, mais simples e passo a passo.', more: 'Dá-me outro exercício parecido para treinar (sem a solução).', ex: 'Dá-me um exemplo concreto, tirado da matéria.', sum: 'Resume esta lição em 4 pontos para eu estudar.' };
+  const NEXQ = { why: 'Porque é que a minha resposta não está certa? Explica o que me faltou.', ok: 'Explica-me porque é que esta é a resposta certa.', simple: 'Explica-me isto de outra forma, mais simples e passo a passo.', more: 'Dá-me outro exercício parecido para treinar (sem a solução).', ex: 'Mostra-me um exemplo resolvido.', err: 'Qual é o erro mais comum aqui?', sum: 'Resume esta lição em 4 pontos para eu estudar.' };
   function nexOpen(o, preset) {
     const key = o.key || 'x', st = NEXH[key] || (NEXH[key] = { msgs: [], busy: false, est: {} }); st.o = o;
-    const chips = (o.it && o.it.tipo !== 'card' ? (o.r ? (o.r.ok ? ['ok', 'more'] : ['why', 'simple', 'more']) : ['simple']) : ['simple', 'ex', 'sum', 'more']);
+    const chips = (o.it ? (o.r ? (o.r.ok ? ['ok', 'err', 'more'] : ['why', 'simple', 'ex', 'more']) : ['simple']) : ['simple', 'ex', 'err', 'more']);
     const draw = () => {
       const ult = st.msgs.length - 1;
       const msgs = st.msgs.map((mm, i) => '<div class="xdnm ' + (mm.r === 'u' ? 'u' : 'a') + '">' + (mm.r === 'u' ? E(mm.t) : mm.t ? TNEX.corpo(mm, i) : '<span class="xdspin"></span> O Nex está a procurar na matéria…') + '</div>').join('');
       const sug = !st.busy && ult >= 0 && st.msgs[ult].r === 'a' ? (st.msgs[ult].s || []) : [];
-      const h = '<p class="xdhint" style="margin:0">' + E(o.D.n) + (o.m ? ' · ' + E(short(o.m.titulo)) : '') + (o.it && o.it.tipo !== 'card' ? ' · sobre este exercício' : '') + '</p><div class="xdnmsgs" id="xd-nmsgs" aria-live="polite">' + (msgs || '<p class="muted">Pergunta o que não percebeste. O Nex responde com a lição, a regra do conceito e as fichas desta disciplina.</p>') + '</div>' +
+      const h = '<p class="xdhint" style="margin:0">' + E(o.D.n) + (o.m ? ' · ' + E(short(o.m.titulo)) : '') + (o.it ? ' · sobre este exercício' : '') + '</p><div class="xdnmsgs" id="xd-nmsgs" aria-live="polite">' + (msgs || '<p class="muted">Pergunta o que não percebeste. O Nex responde com a lição, a regra do conceito e as fichas desta disciplina.</p>') + '</div>' +
         '<div class="xdnchips">' + sug.map(x => '<button type="button" class="xdchip" data-nsug="' + E(x) + '">' + E(x) + '</button>').join('') + chips.filter(c => !st.msgs.some(mm => mm.t === NEXQ[c])).map(c => '<button type="button" class="xdchip" data-nq="' + c + '"' + (st.busy ? ' disabled' : '') + '>' + E(NEXQ[c]) + '</button>').join('') + '</div>' +
         '<form class="xdnform" id="xd-nform"><input id="xd-nin" maxlength="400" placeholder="Escreve a tua pergunta…" autocomplete="off" aria-label="Pergunta ao Nex"' + (st.busy ? ' disabled' : '') + '><button type="submit" class="x8p l sm"' + (st.busy ? ' disabled' : '') + '>Perguntar</button></form><p class="x8fine" style="margin:6px 0 0">O Nex responde com a matéria da app: confirma no manual' + (o.it && o.it.pag ? ' (pág. ' + E(o.it.pag) + ')' : '') + '.</p>';
       const sh = typeof X11 !== 'undefined' ? X11.sheet('Pergunta ao Nex', h, { onClose: () => { st.open = false; } }) : null; if (!sh) return; st.open = true;
@@ -797,7 +703,7 @@
     }
     draw(); if (preset && !st.msgs.length) ask(NEXQ[preset] || preset, NEXQ[preset] ? preset : null);
   }
-  const NEXI = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 16.5v.01"/></svg>';
+  const NEXI = pxIco('ajuda', 18);
 
   /* ---------- Ferramentas: fichas de consulta e glossário de cada disciplina (como as Fórmulas de Matemática) ---------- */
   const FERR = {};
@@ -829,207 +735,46 @@
 
   // Resumo para o Início: progresso e os conceitos à volta do próximo passo de uma disciplina.
   function resumo(id) { const D = DISC.find(d => d.id === id); if (!D) return Promise.resolve(null);
-    return load(id).then(j => { const st0 = stat(id), ns = trail(j), main = j.mapa ? ns.filter(nd => nd.grp[0] === 'a') : ns, done = main.filter(nd => nodeState(nd, st0).done).length;
-      const nx = nextNode(j, st0), pool = nx && j.mapa ? ns.filter(x => x.grp === nx.grp) : ns, i = nx ? pool.indexOf(nx) : -1;
+    return load(id).then(j => { const st0 = stat(id), ns = trail(j), main = ns.filter(nd => nd.grp[0] === 'a'), done = main.filter(nd => nodeState(nd, st0).done).length;
+      const nx = nextNode(j, st0), pool = nx ? ns.filter(x => x.grp === nx.grp) : ns, i = nx ? pool.indexOf(nx) : -1;
       const mini = nd => nd ? { id: nd.id, lab: nd.lab || '', n: nd.items.length, done: nodeState(nd, st0).done, stars: nodeState(nd, st0).stars } : null;
-      const fade = j.mapa ? main.filter(nd => { const m = memoria(nd, st0); return m && m.fade; }).length : 0;
-      return { id, nome: j.titulo_app || D.n, cor: D.cor, done, total: main.length, pct: main.length ? Math.round(done / main.length * 100) : 0, mapa: !!j.mapa, fade,
+      const fade = main.filter(nd => { const m = memoria(nd, st0); return m && m.fade; }).length;
+      return { id, nome: j.titulo_app || D.n, cor: D.cor, done, total: main.length, pct: main.length ? Math.round(done / main.length * 100) : 0, fade,
         next: nx ? Object.assign(mini(nx), { tema: (nx.m && nx.m.titulo) || '', feitos: nx.items.filter(it => st0[it.id] && st0[it.id].n > 0).length }) : null,
         prev: i > 0 ? mini(pool[i - 1]) : null, after: i >= 0 ? mini(pool[i + 1]) : null }; }).catch(() => null); }
   /* 6.0: a matéria em foco, já pronta a desenhar: temas do ano, conceitos de cada tema, o que vem a seguir e o que há para rever */
   function modelo(id) { const D = DISC.find(d => d.id === id); if (!D) return Promise.resolve(null);
-    return load(id).then(j => { const st0 = stat(id), ns = trail(j), ano = j.mapa ? curAno(j, st0) : null, g = 'a' + ano, main = j.mapa ? ns.filter(x => x.grp[0] === 'a') : ns, pool = j.mapa ? ns.filter(x => x.grp === g) : ns, temas = [];
-      pool.forEach(nd => { const k = j.mapa ? nd.tema : nd.m; let tm = temas.find(x => x.k === k); if (!tm) temas.push(tm = { k, t: short(k.titulo), sub: k.sub || '', nos: [] }); const s0 = nodeState(nd, st0), m = memoria(nd, st0, s0);
+    return load(id).then(j => { const st0 = stat(id), ns = trail(j), ano = curAno(j, st0), g = 'a' + ano, main = ns.filter(x => x.grp[0] === 'a'), pool = ns.filter(x => x.grp === g), temas = [];
+      pool.forEach(nd => { const k = nd.tema; let tm = temas.find(x => x.k === k); if (!tm) temas.push(tm = { k, t: short(k.titulo), sub: k.sub || '', nos: [] }); const s0 = nodeState(nd, st0), m = memoria(nd, st0, s0);
         tm.nos.push({ id: nd.id, lab: nd.lab || '', n: nd.items.length, feito: s0.done, coroas: s0.stars, meio: nd.items.some(i => st0[i.id]), apaga: !!(m && m.fade), ic: (nd.c && CIC[nd.c.icone]) || CIC.ideia }); });
       const nx = pool.find(nd => !nodeState(nd, st0).done), feitos = main.filter(nd => nodeState(nd, st0).done).length;
-      return { id, nome: j.titulo_app || D.n, cor: D.cor, ano, anos: j.mapa ? (j.mapa.anos || []).map(a => a.ano) : [], rotulo: (j.mapa && j.mapa.rotulo) || 'Tema', temas: temas.map(x => ({ t: x.t, sub: x.sub, nos: x.nos })), seg: nx ? { id: nx.id, lab: nx.lab, n: nx.items.length, meio: nx.items.some(i => st0[i.id]) } : null, feitos, total: main.length,
+      return { id, nome: j.titulo_app || D.n, cor: D.cor, ano, anos: (j.mapa.anos || []).map(a => a.ano), rotulo: j.mapa.rotulo || 'Tema', temas: temas.map(x => ({ t: x.t, sub: x.sub, nos: x.nos })), seg: nx ? { id: nx.id, lab: nx.lab, n: nx.items.length, meio: nx.items.some(i => st0[i.id]) } : null, feitos, total: main.length,
         rever: due(j, st0).length, apagar: main.filter(nd => { const m = memoria(nd, st0); return m && m.fade; }).length, cartoes: Math.min(15, flashDue(id, j)) }; }); }
+  /* 7.0: a matéria toda, por ano e por tema, para o separador «Aprender» (js/aulas.js). Um tópico pode ter dois passos: exercícios e projeto («~p») */
+  function indice(id) { return load(id).then(j => { const st0 = stat(id), gs = groups(j).map(g => ({ k: g.k, n: g.n, nota: g.k === 'e' ? (j.mapa.extra.nota || '') : '', rotulo: g.k === 'e' ? (j.mapa.extra.rotulo || 'Área') : g.k === 'x' ? 'Exame' : (j.mapa.rotulo || 'Tema'), temas: [] }));
+      trail(j).forEach(nd => { const g = gs.find(x => x.k === nd.grp); let t = g.temas.find(x => x.k === nd.tema.id); if (!t) g.temas.push(t = { k: nd.tema.id, t: short(nd.tema.titulo), sub: nd.tema.sub || '', nos: [] }); const cid = nd.id.replace(/~p$/, ''), s0 = nodeState(nd, st0), m = memoria(nd, st0, s0); let c = t.nos.find(x => x.id === cid);
+        if (!c) t.nos.push(c = { id: cid, lab: nd.kind === 'p' ? nd.lab.replace(/^Projeto: /, '') : nd.lab, ic: CIC[nd.c.icone] || CIC.ideia, ficha: nd.c.ficha || {}, n: 0, feito: true, coroas: 3, meio: false, apaga: false, dias: null, passos: [] });
+        c.passos.push({ id: nd.id, kind: nd.kind, n: nd.items.length, min: nd.kind === 'p' ? nd.items.reduce((a, i) => a + (+i.tempo || 20), 0) : Math.max(2, Math.round(nd.items.length * .6)), feito: s0.done, coroas: s0.done ? s0.stars : 0 }); c.n += nd.items.length; if (!s0.done) { c.feito = false; c.coroas = 0; } else if (c.feito) c.coroas = Math.min(c.coroas, s0.stars); if (nd.items.some(i => st0[i.id])) c.meio = true; if (m) { if (m.fade) c.apaga = true; c.dias = c.dias == null ? m.dias : Math.min(c.dias, m.dias); } });
+      return { id, nome: j.titulo_app || nomeDe(id), fonte: j.fonte || '', grupos: gs.filter(g => g.temas.length), atual: S.grp && S.disc === id && gs.some(g => g.k === S.grp) ? S.grp : 'a' + curAno(j, st0) }; }); }
+  const nomeDe = id => (DISC.find(d => d.id === id) || {}).n || id;
+  // os exercícios de um tópico (com as perguntas de cada texto já separadas)
+  const itensDe = (id, cid) => load(id).then(j => trail(j).filter(nd => nd.id === cid || nd.id === cid + '~p').flatMap(nd => nd.items));
+  // começa a prática de um tópico sem mudar de ecrã antes: no fim volta-se ao sítio de onde se veio
+  const praticar = (id, n) => load(id).then(j => { const nd = trail(j).find(x => x.id === n) || trail(j).find(x => x.id === n + '~p'); if (!nd) return; host(); S.disc = id; S.sess = null; startConcept(j, nd); }).catch(semRede);
   // uma ação de treino sem passar primeiro pela página da disciplina: rev, mem, cards, teste, ouvir, tools; ou a ficha de um conceito
   const semRede = () => T(navigator.onLine === false ? 'Sem ligação: esta disciplina ainda não foi descarregada neste dispositivo. Abre-a uma vez com internet.' : 'Não foi possível abrir. Tenta outra vez.');
-  function fazer(id, a) { return load(id).then(j => { host(); S.disc = id; S.mod = null; S.sess = null; S.grp = 'a' + curAno(j, stat(id)); const c = document.createElement('div'); c.innerHTML = '<button type="button" data-xd="' + a + '"></button>'; bind(c, j); c.firstChild.click(); }).catch(semRede); }
-  function ficha(id, n) { return load(id).then(j => { host(); S.disc = id; S.mod = null; S.sess = null; if (j.mapa) conceptSheet(j, n); else startNode(j, n); }).catch(semRede); }
+  function fazer(id, a) { return load(id).then(j => { host(); S.disc = id; S.sess = null; S.grp = 'a' + curAno(j, stat(id)); const c = document.createElement('div'); c.innerHTML = '<button type="button" data-xd="' + a + '"></button>'; bind(c, j); c.firstChild.click(); }).catch(semRede); }
+  function ficha(id, n) { return load(id).then(j => { host(); S.disc = id; S.sess = null; conceptSheet(j, n); }).catch(semRede); }
   function mudarAno(id, ano) { L.set(ANOK(id), String(ano)); S.grp = null; }
-  function irPara(id, n) { open(id); if (!n) return; load(id).then(j => setTimeout(() => { try { if (S.disc === id && !S.sess) (j.mapa ? conceptSheet(j, n) : null); } catch (e) { } }, 450)).catch(() => { }); }
+  function irPara(id, n) { open(id); if (!n) return; load(id).then(j => setTimeout(() => { try { if (S.disc === id && !S.sess) conceptSheet(j, n); } catch (e) { } }, 450)).catch(() => { }); }
   window.XD = { emSessao: () => S.sess ? { fim: !!S.sess.done, i: S.sess.i, n: S.sess.list.length, combo: S.sess.combo } : null, modelo, fazer, ficha, mudarAno, open, DISC, load, grade, stat, startToday, ptErr, duel, nexOpen, openTools, pyRun, back, resumo, irPara, cur: () => S.disc, memoria: id => load(id).then(j => { open(id); setTimeout(() => memStart(j), 80); }),
-    ferr: loadFerr, conceitoDe, materia, itens: j => allOf(j), certTxt, ansTxt, treinar: (id, n) => load(id).then(j => { const nd = trail(j).find(x => x.id === n); if (nd) { open(id); setTimeout(() => startConcept(j, nd), 60); } }).catch(() => T(navigator.onLine === false ? 'Sem ligação: esta disciplina ainda não foi descarregada neste dispositivo. Abre-a uma vez com internet.' : 'Não foi possível abrir este conceito. Tenta outra vez.')) };
+    ferr: loadFerr, conceitoDe, materia, indice, itensDe, praticar, itens: j => allOf(j), certTxt, ansTxt, treinar: (id, n) => load(id).then(j => { const nd = trail(j).find(x => x.id === n); if (nd) { open(id); setTimeout(() => startConcept(j, nd), 60); } }).catch(() => T(navigator.onLine === false ? 'Sem ligação: esta disciplina ainda não foi descarregada neste dispositivo. Abre-a uma vez com internet.' : 'Não foi possível abrir este conceito. Tenta outra vez.')) };
   // Início: «Revisão de hoje» com o que erraste em todas as disciplinas novas
-  let todayN = null;
   function dueCount() { const now = Date.now(), per = {}; let n = 0; (typeof allItems === 'function' ? allItems() : []).forEach(i => { if (i && i.k && i.k.indexOf('d:') === 0) per[i.k.split(':')[1]] = 1; });
     let ds = 0; Object.keys(per).filter(d => DISC.some(x => x.id === d)).forEach(d => { const st0 = stat(d); const c = Object.values(st0).filter(a => isDue(a, now)).length; if (c) { n += c; ds++; } }); return { n, ds }; }
-  let todayDs = 0;
-  function revHoje() { const c = dueCount(); todayN = c.n; todayDs = c.ds; return c; }
-  window.XD.revHoje = revHoje;
+  window.XD.revHoje = dueCount;
   try { if (view === 'home' || view === 'study') refresh(); } catch (e) { }
 
-  /* ---------- estilos ---------- */
-  const css = `
-#v-disc{padding-bottom:110px}
-.xdwrap{display:flex;flex-direction:column;gap:14px;max-width:820px;margin:0 auto}
-.xdback{align-self:flex-start;border:0;background:var(--x8-s1);color:var(--x8-ink,#fff);font:700 14px var(--x8-head);padding:8px 14px;border-radius:999px;cursor:pointer}
-.xdhero{display:flex;align-items:center;gap:16px;padding:20px;border-radius:24px;background:linear-gradient(140deg,color-mix(in srgb,var(--xd) 28%,transparent),var(--x8-s1));border:1px solid color-mix(in srgb,var(--xd) 40%,transparent)}
-.xdhero>div{flex:1;min-width:0}.xdhero .eyebrow{display:block}.xdhero h1{font:800 clamp(24px,6vw,34px) var(--x8-head);margin:2px 0 4px;text-wrap:balance}.xdhero p{margin:0;color:var(--x8-ink2)}
-.xdhero.sm h1{font-size:clamp(20px,5vw,26px)}
-.xdic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--xd);color:#0A0F2B;flex:none}.xdic svg{width:30px;height:30px}
-.xdring{flex:none;color:var(--x8-ink,#fff)}
-.xdacts{display:flex;flex-wrap:wrap;gap:10px}.xdacts .x8p{flex:1 1 220px;margin:0}
-.xdmods,.xdlist{display:flex;flex-direction:column;gap:8px}
-.xdmod{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;border:1px solid var(--x8-line,rgba(255,255,255,.12));background:var(--x8-s1);color:inherit;text-align:left;cursor:pointer}
-.xdmod.ok .xdn{background:#2DD4A0;color:#06281E}
-.xdn{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--x8-s2,rgba(255,255,255,.08));font:800 15px var(--x8-head);flex:none}
-.xdmt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;position:relative;padding-bottom:7px}.xdmt b{font-size:15px;line-height:1.3}.xdmt span{font-size:13px;color:var(--x8-ink2)}
-.xdmt i{position:absolute;left:0;bottom:0;height:3px;border-radius:3px;max-width:100%}
-.xdgo{font-size:22px;color:var(--x8-ink2)}
-.xdles p{line-height:1.6;max-width:68ch}.xdles ul{margin:8px 0;padding-left:20px;line-height:1.6}
-.xdex{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--x8-s2,rgba(255,255,255,.06))}.xdex b{display:block;margin-bottom:4px}
-.xdex pre,.xdmodel pre{white-space:pre-wrap;overflow-x:auto;font:13px/1.5 'JetBrains Mono',ui-monospace,monospace;margin:0}
-.xdit{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid var(--x8-line,rgba(255,255,255,.12));background:transparent;color:inherit;text-align:left;cursor:pointer}
-.xdit.ok{border-color:rgba(45,212,160,.5)}.xdit.bad{border-color:rgba(255,122,92,.5)}
-.xdq{flex:1;min-width:0;font-size:14px;line-height:1.4}.xdst{font-weight:800}.xdit.ok .xdst{color:#2DD4A0}.xdit.bad .xdst{color:#FF7A5C}
-.xdtag{display:inline-block;font:700 11px var(--x8-head);letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--x8-s2,rgba(255,255,255,.08));color:var(--x8-ink2);flex:none}
-.xdtag.ex{background:rgba(255,201,60,.18);color:#FFC93C}
-.xdload{display:flex;align-items:center;gap:10px;justify-content:center;padding:60px 0;color:var(--x8-ink2)}
-.xdspin{width:18px;height:18px;border-radius:50%;border:3px solid var(--x8-line,rgba(255,255,255,.2));border-top-color:var(--x8-lil,#9178E6);animation:xdsp 1s linear infinite}@keyframes xdsp{to{transform:rotate(360deg)}}
-.xdtop{display:flex;align-items:center;gap:10px;padding:4px 0}
-.xdbar{flex:1;display:flex;gap:4px}.xdbar i{flex:1;height:8px;border-radius:8px;background:var(--x8-s2,rgba(255,255,255,.1))}.xdbar i.ok{background:#2DD4A0}.xdbar i.bad{background:#FF7A5C}.xdbar i.cur{outline:2px solid var(--x8-ink,#fff);outline-offset:1px}
-.xdbar.big i{height:12px}
-.xdcnt{font:700 13px var(--x8-head);color:var(--x8-ink2)}
-.xdcard{padding:18px;border-radius:22px;background:var(--x8-s1);border:1px solid var(--x8-line,rgba(255,255,255,.1));display:flex;flex-direction:column;gap:12px}
-.xdmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.xdpg{font-size:12px;color:var(--x8-ink3,var(--x8-ink2))}
-h2.xdq{font:700 clamp(17px,4.4vw,20px)/1.4 var(--x8-head);margin:0;text-wrap:pretty}
-.xdexc{border-radius:14px;background:var(--x8-s2,rgba(255,255,255,.05));padding:10px 14px}.xdexc summary{cursor:pointer;font-weight:700}.xdexc div{margin-top:8px;line-height:1.65;max-height:42vh;overflow:auto;font-size:15px}
-.xdopts{display:flex;flex-direction:column;gap:8px}.xdopts.vf{flex-direction:row}.xdopts.vf .xdopt{flex:1;justify-content:center}
-.xdopt{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:13px 14px;border-radius:16px;border:2px solid var(--x8-line,rgba(255,255,255,.14));background:transparent;color:inherit;font:600 15px/1.45 inherit;cursor:pointer}
-.xdopt span{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--x8-s2,rgba(255,255,255,.08));font-weight:800;font-size:13px}
-.xdopt.ok{border-color:#2DD4A0;background:rgba(45,212,160,.12)}.xdopt.bad{border-color:#FF7A5C;background:rgba(255,122,92,.12)}.xdopt.pick{border-color:var(--x8-lil,#9178E6);background:rgba(145,120,230,.14)}
-.xdopt.sm{padding:9px 12px;font-size:14px}
-.xdta{width:100%;box-sizing:border-box;border-radius:16px;border:2px solid var(--x8-line,rgba(255,255,255,.14));background:var(--x8-bg,transparent);color:inherit;font:16px/1.55 inherit;padding:12px 14px;resize:vertical}
-.xdhint{margin:0;font-size:13px;color:var(--x8-ink2)}
-.xdopt.ok{animation:x8pop .5s cubic-bezier(.34,1.56,.64,1)}.xdopt.bad{animation:x8shake .42s cubic-bezier(.2,0,0,1)}.xdopt.bad~.xdopt.ok,.xdopts .xdopt.ok:not(:focus){animation-delay:.15s}
-.xdfb{animation:slideUp .32s cubic-bezier(.2,0,0,1)}
-body.x11rm .xdopt,body.x11rm .xdfb{animation:none!important}
-@media (prefers-reduced-motion:reduce){.xdopt.ok,.xdopt.bad,.xdfb{animation:none}}
-.xdrep{display:block;margin:10px 0 0;padding:6px 0;min-height:32px;border:0;background:none;color:var(--x8-ink2);font:600 12.5px inherit;text-decoration:underline;cursor:pointer}
-.xdwc{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--x8-s2,rgba(127,127,127,.14));font-weight:700;font-variant-numeric:tabular-nums}.xdwc.ok{background:rgba(0,195,134,.18);color:#00A372}
-.xdcode{display:flex;flex-direction:column;gap:8px}
-.xded textarea{width:100%;box-sizing:border-box;min-height:200px;border-radius:14px;border:2px solid var(--x8-line,rgba(255,255,255,.14));background:#0B1020;color:#E6EDF7;font:14px/1.55 'JetBrains Mono',ui-monospace,monospace;padding:12px;tab-size:4;white-space:pre;overflow:auto;resize:vertical}
-.xdrun{display:flex;gap:8px}.xdrun .x8p{margin:0}
-.xdout{margin:0;min-height:48px;max-height:30vh;overflow:auto;border-radius:12px;padding:10px 12px;background:#05080F;color:#B7F5D8;font:13px/1.5 'JetBrains Mono',ui-monospace,monospace;white-space:pre-wrap}
-.xdnav{display:flex;flex-wrap:wrap;gap:10px}.xdnav .x8p{flex:1 1 200px;margin:0}
-.xdfb{padding:14px 16px;border-radius:18px;border:2px solid;display:flex;flex-direction:column;gap:8px;line-height:1.5}
-.xdfb.ok{border-color:#2DD4A0;background:rgba(45,212,160,.08)}.xdfb.bad{border-color:#FF7A5C;background:rgba(255,122,92,.08)}
-.xdfb>b{font:800 17px var(--x8-head)}.xdfb p{margin:0}
-.xdcr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.xdcr li{color:var(--x8-ink2)}.xdcr li.ok{color:inherit}.xdcr small{display:block;opacity:.75;font-family:ui-monospace,monospace;white-space:pre-wrap}
-.xdmodel{padding:10px 12px;border-radius:12px;background:var(--x8-s2,rgba(255,255,255,.06))}.xdmodel b{display:block;margin-bottom:4px}
-.xdsteps{margin:0;padding-left:22px;line-height:1.6;display:flex;flex-direction:column;gap:4px}
-.xdres{margin:0;line-height:1.5}
-.xdstep{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--x8-s2,rgba(255,255,255,.05))}
-.xdchk{display:flex;gap:10px;align-items:flex-start;line-height:1.45;cursor:pointer}.xdchk input{width:20px;height:20px;flex:none;margin-top:1px}
-.xdvq p{margin:4px 0 6px;font-weight:600}.xdvq{display:flex;flex-direction:column;gap:6px}
-.xdcanvas{display:flex;flex-direction:column;gap:6px}.xdcanvas canvas{position:static!important;inset:auto!important;display:block;width:100%!important;height:auto!important;max-width:100%;aspect-ratio:900/640;border-radius:12px;background:#fff;touch-action:none;border:1px solid var(--x8-line,rgba(255,255,255,.2))}
-.xdtools{display:flex;flex-wrap:wrap;gap:6px}.xdtools button{border:1px solid var(--x8-line,rgba(255,255,255,.2));background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer}
-.xdup{align-self:flex-start;margin:0;cursor:pointer}
-.xdimg{max-width:100%;border-radius:12px;border:1px solid var(--x8-line,rgba(255,255,255,.2))}
-.xdsum{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:center}.xdsum h1{font:800 30px var(--x8-head);margin:0}
-.xdnota{font:800 22px var(--x8-head);margin:0;color:#FFC93C}
-html.x13light .xded textarea{background:#0B1020}
-.xdpre{margin:0;padding:10px 12px;border-radius:12px;background:#0B1020;color:#E6EDF7;font:13px/1.5 'JetBrains Mono',ui-monospace,monospace;white-space:pre;overflow-x:auto}
-.xdsubq{margin:0;line-height:1.55}
-.subj.xdsubj{background:linear-gradient(150deg,var(--xd),color-mix(in srgb,var(--xd) 55%,#0A0F2B))!important;color:#0A0F2B!important}
-.subj.xdsubj .dim,.subj.xdsubj .meta span{color:rgba(10,15,43,.78)!important}
-.subj.xdsubj .ic{background:#0A0F2B!important;color:var(--xd)!important}
-html.x13light .xdtag.ex{color:#8A6100}
-.xdquick{display:flex;gap:8px;flex-wrap:wrap}.xdquick button{flex:1 1 70px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;border:1px solid var(--x8-line,rgba(255,255,255,.14));background:var(--x8-s1);color:inherit;cursor:pointer}
-.xdquick b{font:800 18px var(--x8-head);display:flex;align-items:center;justify-content:center;min-height:22px}.xdquick span{font-size:12px;color:var(--x8-ink2)}
-.xdtrail .node.s1 .hex,.xdtrail .node.s2 .hex,.xdtrail .node.s3 .hex{background:linear-gradient(160deg,var(--xd),color-mix(in srgb,var(--xd) 45%,#1a2a99))}
-.xdtrail .node.s3 .hex{box-shadow:0 0 0 3px #FFC93C inset}
-.xdtrail .node.prog .hex{background:var(--xd);color:#0A0F2B}.xdtrail .node.rec .ring2{background:var(--xd)}
-.xdtrail .node.lock{opacity:.55}.xdtrail .node.lock .hex{background:var(--x8-s2,rgba(255,255,255,.08))}
-.xdtrail .node.xdboss .hex{transform:scale(1.08)}
-.xdchap button{border:0;background:none;color:var(--xd);font:700 .74rem var(--f-mono,ui-monospace);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:normal;text-align:center;max-width:280px}
-.xdteach{padding:22px 20px;border-radius:24px;background:linear-gradient(150deg,color-mix(in srgb,var(--xd) 26%,var(--x8-s1)),var(--x8-s1));border:1px solid color-mix(in srgb,var(--xd) 45%,transparent);min-height:38vh;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.xdteach p{font:600 clamp(18px,4.8vw,22px)/1.5 var(--x8-head);margin:0;text-wrap:pretty}.xdteach .eyebrow{color:var(--xd)}
-.xdflash p.xdhint{font:400 15px/1.5 inherit}
-.xdcombo{font:800 13px var(--x8-head);color:#FFC93C;white-space:nowrap}
-.xdbar i.cd{background:color-mix(in srgb,var(--xd) 45%,transparent)}.xdbar i.cd.ok{background:var(--xd)}
-.xdrq{margin:0;font:700 13px var(--x8-head);color:#FFC93C}
-.xdhelp{padding:10px 12px;border-radius:12px;background:var(--x8-s2,rgba(255,255,255,.06));font-size:14px}.xdhelp ul{margin:6px 0 0;padding-left:18px;line-height:1.5}
-.xdlink{align-self:flex-start;border:0;background:none;color:var(--xd);font:700 14px inherit;padding:0;cursor:pointer;text-decoration:underline}
-.xdwhy{margin:0;font-size:15px}.xdwhy b{color:#FF7A5C}.xdwhy.ok b{color:#2DD4A0}
-.xdpte{margin:4px 0 0;font:500 14px/1.45 inherit;color:inherit;font-family:inherit}.xderr .xdpte{padding:10px 12px;border-radius:12px;background:rgba(255,201,60,.1)}
-.xdspk{align-self:flex-start;margin:0;display:inline-flex;align-items:center;gap:6px}
-.xdstars{display:flex;justify-content:center;gap:8px;font-size:44px;line-height:1}.xdstars span{color:var(--x8-s2,rgba(255,255,255,.15))}.xdstars span.on{color:#FFC93C;text-shadow:0 0 18px rgba(255,201,60,.5)}
-.xdsg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.xdsg div{padding:10px;border-radius:14px;background:var(--x8-s2,rgba(255,255,255,.06));display:flex;flex-direction:column}.xdsg b{font:800 22px var(--x8-head)}.xdsg span{font-size:12px;color:var(--x8-ink2)}
-.xdtoday{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:14px;border-radius:20px;border:1px solid rgba(255,201,60,.45);background:linear-gradient(140deg,rgba(255,201,60,.16),transparent);color:inherit;text-align:left;cursor:pointer}
-.xdtoday span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}.xdtoday b{font:800 16px var(--x8-head)}.xdtoday small{color:var(--x8-ink2);font-size:13px}.xdtoday i{font-style:normal;font-size:22px;color:var(--x8-ink2)}
-.xdti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#FFC93C;color:#0A0F2B;flex:none}
-html.x13light .xdcombo,html.x13light .xdrq{color:#8A6100}
-.xdpeer{align-self:flex-start;margin:4px 0 0}
-.xddp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.xddp button{padding:14px 10px;border-radius:16px;border:2px solid var(--xd);background:color-mix(in srgb,var(--xd) 14%,transparent);color:inherit;font:700 15px var(--x8-head);cursor:pointer}
-
-.xdtl{border:0;background:var(--x8-s1);color:var(--x8-ink,#fff);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
-.xdnexb{margin-top:10px;display:inline-flex;align-items:center;gap:6px}
-.xdacts .x8p svg,.xdnav .x8p svg,.xdlink svg{vertical-align:-3px}
-.xdnmsgs{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;padding:4px 0;margin:8px 0}
-.xdnm{padding:10px 12px;border-radius:14px;line-height:1.5;font-size:15px;max-width:92%;overflow-wrap:anywhere}
-.xdnm.u{align-self:flex-end;background:color-mix(in srgb,var(--x8-acc,#4F8CFF) 22%,transparent)}
-.xdnm.a{align-self:flex-start;background:var(--x8-s1);white-space:pre-wrap}
-.xdnchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.xdchip{border:1px solid var(--x8-line,rgba(255,255,255,.14));background:transparent;color:inherit;border-radius:999px;padding:7px 12px;font:600 13px var(--x8-body,inherit);cursor:pointer;text-align:left}
-.xdchip:disabled{opacity:.5}
-.xdnform{display:flex;gap:8px;margin-top:6px}.xdnform input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--x8-line,rgba(255,255,255,.14));background:var(--x8-s1);color:inherit;font-size:16px}
-.xdsrch{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid var(--x8-line,rgba(255,255,255,.14));background:var(--x8-s1);color:inherit;font-size:16px;margin-bottom:6px}
-.xdh3{font:800 14px var(--x8-head);text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin:16px 0 6px}
-.xdfi{border:1px solid var(--x8-line,rgba(255,255,255,.12));border-radius:14px;margin:6px 0;background:var(--x8-s1)}
-.xdfi>summary{cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;list-style:none}
-.xdfi>summary small{opacity:.6;white-space:nowrap}.xdfi>summary::-webkit-details-marker{display:none}
-.xdfi[open]>summary{border-bottom:1px solid var(--x8-line,rgba(255,255,255,.12))}
-.xdfi>p,.xdfi>.xdlink{margin:8px 14px}
-.xdtbl{overflow-x:auto;padding:0 6px 6px}.xdtbl table{border-collapse:collapse;width:100%;font-size:14px}
-.xdtbl th,.xdtbl td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--x8-line,rgba(255,255,255,.08))}
-.xdtbl td:first-child{font-weight:700;min-width:110px}.xdtbl code{font:600 13px ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
-@media (max-width:600px){.xdtbl table,.xdtbl tbody,.xdtbl tr,.xdtbl td{display:block;width:auto}.xdtbl thead{display:none}.xdtbl tr{padding:8px 4px;border-bottom:1px solid var(--x8-line,rgba(255,255,255,.08))}.xdtbl td{border:0;padding:2px 4px}.xdtbl td:first-child{min-width:0}}
-.xdglo{margin:0}.xdglo dt{font-weight:800;margin-top:10px}.xdglo dt small{font-weight:500;opacity:.6}.xdglo dd{margin:2px 0 0;opacity:.88;line-height:1.45}
-/* 1.24.1: contraste no tema claro, áreas de toque, prova sem correção visível */
-html.x13light .xdchap button{color:color-mix(in srgb,var(--xd) 45%,#111)}
-html.x13light .xdteach .eyebrow{color:color-mix(in srgb,var(--xd) 40%,#111)}
-html.x13light .xdwhy b{color:#B42318}html.x13light .xdwhy.ok b{color:#067647}
-html.x13light .xdpg{color:#4b5563}
-html.x13light .xdhero .eyebrow{color:#374151}
-.xdbar i.pick{background:var(--x8-ink2,#9aa3b2)}
-.xdtools button,.xdchk,.xdlink,.xdchip,.xdback{min-height:40px}
-.xdtools button[aria-pressed="true"]{outline:2px solid var(--xd);outline-offset:1px}
-.xdit .xdq{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.xdrev{margin-top:12px;text-align:left}.xdrev summary{cursor:pointer;font-weight:800;padding:8px 0}
-.xdrev ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}.xdrev li span,.xdrev li small{display:block;margin-top:3px}.xdrev li small{opacity:.75}
-.xdrev li.ok b{color:#2DD4A0}.xdrev li.bad b{color:#FF7A5C}html.x13light .xdrev li.ok b{color:#067647}html.x13light .xdrev li.bad b{color:#B42318}
-.xdfb:focus{outline:none}
-/* 1.25: trilho por conceitos (como a Matemática) */
-.xdyears{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px;padding-bottom:2px}
-.xdyears button{flex:0 0 auto;border:1px solid var(--x8-line);background:var(--x8-s1);color:inherit;border-radius:999px;padding:9px 16px;font:700 14px var(--x8-body,inherit);min-height:40px;cursor:pointer}
-.xdyears button.on{background:var(--xd,var(--x8-lil));color:#0B0D1A;border-color:transparent}
-.xdnote{font-size:14px;opacity:.8;margin:8px 2px}
-.xdchap{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
-.xdchap>span{font:800 12px var(--f-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--xd)}
-.xdchap b{font:800 18px/1.25 var(--f-display);text-wrap:balance;max-width:30ch}.xdchap small{font-size:13px;opacity:.7}.xdchap small.xdtp{font:700 11px var(--f-mono,monospace);opacity:.55}
-html.x13light .xdchap>span{color:color-mix(in srgb,var(--xd) 45%,#111)}
-.xdcs .xdcsh{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.xdcs .xdcsh .hex{width:56px;height:56px;display:grid;place-items:center;background:color-mix(in srgb,var(--xd) 22%,transparent);color:var(--xd);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}
-.xdcst{font-size:16px;line-height:1.55;margin:0 0 10px}
-.xdcs .x8p.w{width:100%;margin-top:8px}
-.xdstars span svg{width:44px;height:44px}.xdstars span{color:var(--x8-line);display:inline-flex}.xdstars span.on{color:#FFC043}
-/* 1.25: cartão de disciplina neutro, com faixa da cor, «continuar» e anel */
-.subjects .subj.xdsubj{background:var(--x8-s1)!important;color:inherit!important;border:1px solid var(--x8-line)!important;flex-direction:row!important;align-items:center;gap:14px!important;min-height:0!important;padding:16px 14px 16px 20px!important;grid-column:1/-1}
-.subjects .subj.xdsubj::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:0 4px 4px 0;background:var(--xd)}
-.subjects .subj.xdsubj .ic{background:color-mix(in srgb,var(--xd) 20%,transparent)!important;color:var(--xd)!important;flex:0 0 auto}
-.subjects .subj.xdsubj .ic svg{color:var(--xd)!important}
-.xdsb{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
-.xdsb b{font:800 17px var(--f-display)}.xdsl{font-size:14px;opacity:.82;line-height:1.35}.xdsl b{font:inherit;font-weight:700}
-.xdsm{font:600 12px var(--f-mono,monospace);opacity:.6}
-.xdsr{flex:0 0 auto}.xdsr .xdring{width:48px;height:48px}
-html.x13light .subjects .subj.xdsubj .ic{color:color-mix(in srgb,var(--xd) 50%,#111)!important}html.x13light .subjects .subj.xdsubj .ic svg{color:color-mix(in srgb,var(--xd) 50%,#111)!important}
-.subjects .subj.xdsubj{box-shadow:none!important;border-bottom-width:1px!important}
-`;
-  const stl = document.createElement('style'); stl.textContent = css; document.head.appendChild(stl);
 })();
 
 /* 1.26: «Reportar erro neste exercício» envia para as sugestões que o administrador lê */
