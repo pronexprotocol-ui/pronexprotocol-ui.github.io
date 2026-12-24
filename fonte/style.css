@@ -43,8 +43,7 @@
    o site fica mais rápido e o IP dos visitantes não é enviado a terceiros (RGPD).
    São fontes "variáveis": um só ficheiro contém todos os pesos (400 a 800). */
 
-/* Exo 2: fonte de títulos e botões (aspeto tecnológico da marca).
-   "font-weight: 500 800" indica o intervalo de pesos que o ficheiro variável cobre.
+/* Exo 2: a letra do nome PRONEX. O ficheiro (comum/marca-800.woff2) só tem essas letras: 2 KB em vez de 39 (8.3).
    "font-display: swap" mostra logo o texto com a fonte de reserva e troca quando
    a fonte chega: o visitante nunca fica a olhar para texto invisível. */
 /* Ficheiros "-site.woff2" (ponto 37 das melhorias): cópias das fontes só com os caracteres que o
@@ -54,8 +53,8 @@
 @font-face {
   font-family: "Exo 2";
   /* WOFF2 é o formato mais comprimido e é suportado por todos os navegadores atuais */
-  src: url("fontes/exo-2-site.woff2") format("woff2");
-  font-weight: 500 800;
+  src: url("comum/marca-800.woff2") format("woff2");
+  font-weight: 800;
   font-style: normal;
   font-display: swap;
 }
@@ -139,7 +138,7 @@
   /* Tipografia */
   /* Cada pilha começa na fonte do site e termina em fontes do sistema:
      se o ficheiro local falhar, o texto continua legível e parecido. */
-  --font-display: "Exo 2", "Segoe UI", system-ui, sans-serif;     /* títulos, botões, menu */
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;     /* títulos, botões, menu */
   --font-body: "Inter", "Segoe UI", system-ui, sans-serif;        /* texto corrido */
   --font-mono: var(--font-body);   /* v5.0: o site deixou de usar letra de máquina; o nome fica para não mudar 50 regras */
 
@@ -468,7 +467,7 @@ a:hover { color: var(--white); }
 .brand img { width: 38px; height: auto; }   /* site-v2.3: escudo de cristal (o logótipo correto da marca), 38 x 39 px; sem brilho à volta */
 /* nome da marca em letras espaçadas e pesadas */
 .brand span {
-  font-family: var(--font-display);
+  font-family: "Exo 2", var(--font-display);   /* a mesma letra da app */
   font-weight: 800;
   font-size: 1.25rem;
   letter-spacing: 0.12em;
@@ -511,7 +510,7 @@ a:hover { color: var(--white); }
 .hero {
   position: relative;
   min-height: 100vh;                /* para navegadores antigos, que não conhecem "svh" */
-  min-height: calc(100svh - var(--lang-note-h, 0px));      /* com o aviso de língua por cima, o topo continua a caber no ecrã */
+  min-height: calc(100svh);      /* com o aviso de língua por cima, o topo continua a caber no ecrã */
   display: flex;
   align-items: center;
   padding-top: calc(calc(var(--header-h) + var(--pxt-h)) + var(--s-7));
@@ -2925,7 +2924,7 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
 
   /* Orçamento: topo mais curto, para a primeira pergunta se ver logo à chegada */
   /* Menos espaço, título e introdução mais pequenos, migalhas, formulário e barra de progresso mais juntos */
-  .has-est-bar .page-hero { padding-top: var(--s-4); padding-bottom: var(--s-4); }
+  .has-est-bar .page-hero { padding-bottom: var(--s-4); }
   .has-est-bar .page-hero h1 { font-size: var(--fs-2xl); margin-bottom: var(--s-2); }
   .has-est-bar .page-hero .lead { font-size: var(--fs-sm); margin-bottom: 0; }
   .has-est-bar .breadcrumb { margin-bottom: var(--s-3); }
@@ -3033,35 +3032,31 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
 /* No computador a última linha do rodapé deixa 160px livres à direita: o botão do WhatsApp não tapa o texto */
 @media (min-width: 960px) { .footer-bottom { padding-right: 160px; } }
 
-/* --- Aviso "Also available in English" (criado pelo script): faixa por baixo do cabeçalho.
-       Desliza com a página, por isso nunca tapa botões, a barra do formulário nem o rodapé. --- */
-/* position: absolute (e não fixed) logo abaixo do cabeçalho: fica no topo da página e sai do ecrã ao descer */
+/* --- Aviso "Also available in English" (criado pelo script): etiqueta em baixo, por cima do menu.
+       8.3: antes era uma faixa no topo, que aparecia depois do texto e empurrava a página 45px. --- */
 .lang-note {
-  position: absolute;
-  top: calc(var(--header-h) + var(--pxt-h));
-  left: 0;
-  right: 0;
-  z-index: 2;                              /* por cima do conteúdo do topo */
+  position: fixed;
+  bottom: calc(var(--tab-h, 0px) + 12px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--s-2);
-  min-height: var(--lang-note-h);          /* altura guardada numa variável: o conteúdo desce exatamente isso (ver abaixo) */
-  padding-inline: var(--s-4);
-  border-bottom: 1px solid var(--line);
+  gap: var(--s-1);
+  max-width: calc(100vw - 32px);
+  padding-left: var(--s-4);
+  border: 1px solid var(--line-strong, var(--line));
+  border-radius: 24px;
   background: var(--navy-2);
   color: var(--gray);
   font-size: var(--fs-sm);
+  white-space: nowrap;
+  box-shadow: 0 14px 34px -16px rgba(2, 4, 30, .8);
 }
 /* O link do aviso (para a outra versão de língua) com altura de toque de 44px, sem mudar o tamanho do texto */
 .lang-note a { display: inline-flex; align-items: center; min-height: 44px; }
 /* Botão de fechar (×): quadrado de 44px, sem fundo nem contorno */
 .lang-note-close { flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--gray); font-size: 1.25rem; line-height: 1; cursor: pointer; }
-/* O script põe .has-lang-note quando mostra o aviso; a variável define a altura da faixa (44px + 1px da linha) */
-.has-lang-note { --lang-note-h: 45px; }
-.has-lang-note main { padding-top: var(--lang-note-h); }       /* o conteúdo desce a altura da faixa */
-/* Na impressão o aviso não aparece: o espaço reservado também se tira */
-@media print { .has-lang-note main { padding-top: 0; } }
 
 /* --- Sem JavaScript --- */
 /* O site tem de funcionar mesmo que o script não carregue (bloqueadores, rede lenta, erro).
@@ -3198,7 +3193,7 @@ html:not(.js) .estimate, html:not(.js) .nav-est { display: none; }
   --footer-bg: rgba(5, 6, 16, 0.6); --img-fade: rgba(9, 11, 26, 0.85); --ink-dark: #090B1A;
   --on-electric: #090B1A; --accent-rgb: 127, 224, 255; --accent-line: rgba(127, 224, 255, 0.40); --accent-soft: rgba(127, 224, 255, 0.08);
   --field-line: #6B7299; --purple-text: #B9A6FF; --frame: #252A4D;
-  --font-display: "Bricolage Grotesque", "Exo 2", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", "Segoe UI", system-ui, sans-serif;
   --radius-sm: 12px; --radius: 18px; --radius-lg: 24px;
 }
 :root[data-theme="light"] {
@@ -3586,7 +3581,11 @@ picture { display: inline-block; line-height: 0; }
     background: var(--menu-bg); border-bottom: 1px solid var(--line);
   }
   .pxn::-webkit-scrollbar { display: none; }
-  .pxn a { flex: none; display: inline-flex; align-items: center; padding: 0 10px; font: 600 14px/1 var(--font-body); border-block: 3px solid transparent; }
+  /* 8.3: quando há mais páginas para o lado, a linha esbate-se desse lado (a barra fica opaca, porque a página passa por baixo) */
+  .pxn.antes::before, .pxn.depois::after { content: ""; position: sticky; z-index: 1; flex: none; width: 46px; pointer-events: none; }
+  .pxn.antes::before { left: -10px; margin-right: -48px; background: linear-gradient(270deg, transparent, var(--menu-bg) 82%); }
+  .pxn.depois::after { right: -10px; margin-left: -48px; background: linear-gradient(90deg, transparent, var(--menu-bg) 82%); }
+  .pxn a { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding: 0 10px; font: 600 14px/1 var(--font-body); border-block: 3px solid transparent; }
   .pxn a[aria-current] { color: var(--white); border-bottom-color: var(--electric); }
   .tabbar {
     position: fixed; inset: auto 0 0 0; z-index: 101;
@@ -3639,7 +3638,7 @@ picture { display: inline-block; line-height: 0; }
   .nav-actions .nav-cta { display: inline-flex; width: 100%; justify-content: center; }
   /* o conteúdo, o rodapé e as faixas ficam à direita da barra */
   main, .site-footer { margin-left: calc(var(--app-pad) + var(--side) + var(--app-gap)); margin-right: var(--app-pad); }
-  .lang-note { left: calc(var(--app-pad) + var(--side) + var(--app-gap)); right: var(--app-pad); margin-left: 0; }
+  .lang-note { left: calc(50% + (var(--side) + var(--app-gap)) / 2); bottom: 20px; }
   main > .hero, main > .page-hero, main .hero, main .page-hero { margin-inline: 0; }
 }
 @container pagina (min-width: 960px) {
@@ -3662,7 +3661,7 @@ picture { display: inline-block; line-height: 0; }
     radial-gradient(120% 140% at 0% 0%, rgba(30, 58, 255, 0.22), transparent 55%),
     linear-gradient(135deg, #10173D 0%, #1B1450 100%);
 }
-.hero { padding-top: var(--s-7); min-height: calc(100svh - var(--header-h) - var(--pxt-h) - var(--tab-h) - var(--s-5) - var(--lang-note-h, 0px)); }
+.hero { padding-top: var(--s-7); min-height: calc(100svh - var(--header-h) - var(--pxt-h) - var(--tab-h) - var(--s-5)); }
 .page-hero { padding-top: var(--s-6); }
 .hero::after, .page-hero::after {
   content: ""; position: absolute; left: var(--s-5); right: var(--s-5); bottom: 0; height: 3px; border-radius: 3px;
@@ -3675,7 +3674,7 @@ picture { display: inline-block; line-height: 0; }
 }
 @container pagina (min-width: 960px) {
   .hero, .page-hero { margin: var(--s-5) var(--s-5) 0; border-radius: 28px; }
-  .hero { min-height: calc(100svh - 2 * var(--s-5) - var(--lang-note-h, 0px)); }
+  .hero { min-height: calc(100svh - 2 * var(--s-5)); }
 }
 /* v3.4: com a barra lateral, o conteúdo tem menos 256 px: as grelhas largas passam a caber */
 @container pagina (min-width: 960px) {
@@ -3910,7 +3909,7 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 @media (max-width: 639px) {
   .pxks.quatro { gap: 12px; }
   .pxks.quatro .pxk { display: grid; grid-template-columns: 42% minmax(0, 1fr); align-items: stretch; }
-  .pxks.quatro .pxk-m { aspect-ratio: auto; min-height: 118px; } .pxks.quatro .pxk-m > img { position: absolute; inset: 0; object-fit: cover; object-position: 72% 50%; }
+  .pxks.quatro .pxk-m { aspect-ratio: auto; min-height: 118px; } .pxks.quatro .pxk-m > picture > img { position: absolute; inset: 0; object-fit: cover; }
   .pxks.quatro .pxk-c { padding: 12px 14px; justify-content: center; } .pxks.quatro b { font-size: 17.5px; } .pxks.quatro small { font-size: 13.5px; } .pxks.quatro .pxk-f { margin-top: 0; padding-top: 4px; }
 }
 /* as dez matérias: fila que desliza; no computador, cinco por linha */
@@ -3951,7 +3950,7 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .hero .hero-capa img { object-position: 50% 100%; } .hero .hero-capa::after { background: linear-gradient(90deg, rgba(8, 10, 40, .88), rgba(8, 10, 40, .45)); }
 .hero-visual { width: 100%; }
 .hero-v { border-radius: 26px; box-shadow: 0 30px 70px -24px rgba(2, 4, 30, .9), 0 0 0 1px rgba(160, 175, 255, .22); }
-.hero-v .pxk-m > img { filter: none; object-fit: cover; } .hero-v .pxk-v { width: 78px; height: 78px; }
+.hero-v .pxk-m > img { filter: none; object-fit: cover; } .hero-v .pxk-v { right: 42%; width: 78px; height: 78px; }
 @media (max-width: 959px) { .hero-visual { order: 0; width: min(100%, 620px); margin: 0 auto; } }
 @container pagina (max-width: 959px) { .hero-visual { order: 0; width: min(100%, 620px); margin: 0 auto; } }
 @media (max-width: 599px) { .hero { padding-top: var(--s-6); padding-bottom: var(--s-5); } .hero-visual { width: 100%; margin: 0; } .hero .hero-capa { height: 100%; } .hero-v .pxk-v { width: 64px; height: 64px; } }
@@ -3960,11 +3959,11 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .formats-mini .pxk-c { gap: 5px; } .formats-mini .price { margin: 2px 0 0; display: flex; align-items: baseline; gap: 6px; } .formats-mini .price small { font-size: 13px; color: var(--gray); } .formats-mini .price b { font: 800 25px/1.1 var(--font-display); background: none; -webkit-text-fill-color: currentColor; color: var(--white); }
 .formats-mini .pxk-f { color: var(--gray); font-weight: 500; }
 .formats-mini .pxk[data-r] { box-shadow: 0 0 0 2px var(--c), var(--sombra); }
-@media (max-width: 639px) { .formats-mini { gap: 12px; } .formats-mini .pxk { display: grid; grid-template-columns: 34% minmax(0, 1fr); } .formats-mini .pxk-m { aspect-ratio: auto; } .formats-mini .pxk-p .px3d { inset: 0; height: min(76%, 112px); } .formats-mini .pxk-s { left: 8px; top: 8px; padding: 4px 8px; font-size: 11.5px; } }
+@media (max-width: 639px) { .formats-mini { gap: 12px; } .formats-mini .pxk { display: grid; grid-template-columns: 34% minmax(0, 1fr); } .formats-mini .pxk-m { aspect-ratio: auto; } .formats-mini .pxk-p .px3d { inset: 0; width: min(88%, 112px); height: auto; } .formats-mini .pxk-s { left: 8px; top: 8px; padding: 4px 8px; font-size: 12px; } }
 .price-card { overflow: hidden; --cp: 24px; padding: var(--cp); } @supports (grid-template-rows: subgrid) { @container pagina (min-width: 960px) { .pricing > .price-card { grid-row: span 8; } } } .price-card > .pxk-m { margin: calc(var(--cp, 24px) * -1) calc(var(--cp, 24px) * -1) 18px; --c: #6F4FF2; } .price-card .pxk-p .px3d { margin: auto; }
 /* guias e outros índices com cartões */
 .guide-link.pxk { padding: 0; } .guide-link .read { font-size: 13px; color: var(--gray); }
-@media (max-width: 639px) { .guide-link.pxk { display: grid; grid-template-columns: 36% minmax(0, 1fr); } .guide-link .pxk-m { aspect-ratio: auto; min-height: 128px; } .guide-link .pxk-p .px3d { inset: 0; height: min(74%, 104px); } .guide-link .pxk-c { justify-content: center; } }
+@media (max-width: 639px) { .guide-link.pxk { display: grid; grid-template-columns: 36% minmax(0, 1fr); } .guide-link .pxk-m { aspect-ratio: auto; min-height: 128px; } .guide-link .pxk-p .px3d { inset: 0; width: min(84%, 104px); height: auto; } .guide-link .pxk-c { justify-content: center; } }
 /* trabalhos feitos: a imagem vê-se inteira */
 .work { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } @media (min-width: 760px) and (max-width: 959px) { .work { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container pagina (min-width: 760px) { .work { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -4032,3 +4031,19 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
   .work, .values { align-items: flex-start; }
   .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .days .pick > span { width: 100%; }
 }
+
+/* ==========================================================================
+   8.3 · acertos
+   ========================================================================== */
+/* Serviços em duas colunas: o terceiro formato ocupa a linha toda e não precisa de uma imagem com 450px de altura */
+@container pagina (min-width: 600px) and (max-width: 959px) {
+  .pricing > .price-card:last-child:nth-child(odd) > .pxk-m { aspect-ratio: auto; height: 190px; }
+  .pricing > .price-card:last-child:nth-child(odd) > ul { columns: 2; column-gap: 32px; } .pricing > .price-card:last-child:nth-child(odd) > ul > li { break-inside: avoid; }
+}
+/* Sobre: o logótipo fica ao lado do texto logo que há espaço para os dois */
+@container pagina (min-width: 700px) and (max-width: 959px) { .about-intro { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-6); } }
+@container pagina (max-width: 699px) { .about-intro { grid-template-columns: minmax(0, 1fr); } }
+.about-figure img { width: 54%; }
+.faq-link { min-height: 44px; }
+/* Tema claro no telemóvel: o cabeçalho e a linha das páginas têm a mesma cor */
+@media (max-width: 959px) { :root[data-theme="light"] .site-header, :root[data-theme="light"] .site-header.is-scrolled { background: var(--menu-bg); } }

@@ -166,7 +166,7 @@
     if (S.sess) { renderSess(el); return; }
     el.innerHTML = '<div class="xdload"><span class="xdspin"></span>A abrir ' + E(D.n) + '…</div>';
     // um endereço de matéria abre-se logo ao arrancar: espera-se que os scripts todos da página (o último é foco.js) já tenham corrido
-    const pronta = document.readyState === 'loading' ? new Promise(r => addEventListener('DOMContentLoaded', r, { once: true })) : null;
+    const pronta = document.readyState !== 'complete' ? new Promise(r => addEventListener('DOMContentLoaded', r, { once: true })) : null;
     Promise.all([load(D.id), pronta]).then(([j]) => { if (view !== 'disc' || S.disc !== D.id || S.sess) return; renderMapa(el, D, j); })
       .catch(() => { el.innerHTML = '<div class="xdwrap"><button type="button" class="xdback" data-xd="back">← Disciplinas</button><div class="card"><h2>' + E(D.n) + '</h2><p class="muted">Ainda não foi possível abrir os conteúdos desta disciplina. Liga-te à internet e tenta outra vez (depois fica disponível sem rede).</p></div></div>'; bind(el); });
   }
@@ -336,14 +336,14 @@
   const DRK = 'x24-drafts', drGet = (it) => (L.get(DRK, {}) || {})[(it._d || S.disc) + ':' + it.id], drSet = (it, v) => { const o = L.get(DRK, {}) || {}, k = (it._d || S.disc) + ':' + it.id; if (v == null || v === '') delete o[k]; else o[k] = String(v).slice(0, 8000); const ks = Object.keys(o); if (ks.length > 60) delete o[ks[0]]; L.set(DRK, o); };
   function renderSess(el) {
     const s = S.sess, it = s.list[s.i], D = DISC.find(x => x.id === (it._d || S.disc)) || DISC[0], r = s.res[KK(it)];
-    let h = '<div class="xdwrap xdplay" style="--xd:' + D.cor + '"><div class="xdtop"><button type="button" class="xdback" data-xs="quit" aria-label="Sair">✕</button><div class="xdbar" role="progressbar" aria-label="Progresso" aria-valuemin="1" aria-valuemax="' + s.list.length + '" aria-valuenow="' + (s.i + 1) + '">' + s.list.map((x, k) => '<i class="' + (x.tipo === 'flash' ? (k < s.i ? 'ok' : '') : s.res[KK(x)] ? (s.exam ? 'pick' : s.res[KK(x)].ok ? 'ok' : 'bad') : '') + (k === s.i ? ' cur' : '') + '"></i>').join('') + '</div>' + (s.combo >= 2 && !s.exam ? '<span class="xdcombo">' + s.combo + ' seguidas</span>' : '') + '<span class="xdcnt">' + (s.i + 1) + '/' + s.list.length + '</span>' + '</div>';
+    let h = '<div class="xdwrap xdplay" style="--xd:' + D.cor + '"><h1 class="pxsr">' + E(s.title || D.n) + '</h1><div class="xdtop"><button type="button" class="xdback" data-xs="quit" aria-label="Sair">✕</button><div class="xdbar" role="progressbar" aria-label="Progresso" aria-valuemin="1" aria-valuemax="' + s.list.length + '" aria-valuenow="' + (s.i + 1) + '">' + s.list.map((x, k) => '<i class="' + (x.tipo === 'flash' ? (k < s.i ? 'ok' : '') : s.res[KK(x)] ? (s.exam ? 'pick' : s.res[KK(x)].ok ? 'ok' : 'bad') : '') + (k === s.i ? ' cur' : '') + '"></i>').join('') + '</div>' + (s.combo >= 2 && !s.exam ? '<span class="xdcombo">' + s.combo + ' seguidas</span>' : '') + '<span class="xdcnt">' + (s.i + 1) + '/' + s.list.length + '</span>' + '</div>';
     const nPista = (s.pista || {})[KK(it)] || 0, comAjuda = !s.exam && !s.duel && !r && it.tipo !== 'flash';
     const ajudas = comAjuda ? '<div class="aj-l" role="group" aria-label="Ajudas para este exercício">' + AJUDA.botao(nPista) + '<button type="button" class="aj-b" data-xs="mat">' + pxPeca('aula', 34) + '<span>Matéria</span></button></div>' : '';
     if (s.done) { if (s.duel && !s.sent) { s.sent = 1; duelSend(s); } el.innerHTML = summary(); bindSess(el, it); return; }
     h += ajudas;
     if (it.tipo === 'flash') { const rv = s.drafts[KK(it)]; h += '<div class="xdteach xdflash"><div class="eyebrow">' + E(short(it.m.titulo)) + '</div><p>' + E(rv ? it.full : it.front) + '</p>' + (rv ? '<p class="xdhint">A palavra era: <b>' + E(it.word) + '</b></p>' : '<p class="xdhint">Lembras-te da palavra que falta? Pensa nela e depois vê.</p>') + '</div><div class="xdnav">' + (rv ? '<button type="button" class="x8p gh" id="xd-fno">Não sabia</button><button type="button" class="x8p l" id="xd-fyes">Sabia</button>' : '<button type="button" class="x8p l" id="xd-frev">Ver a resposta</button>') + '</div></div>'; el.innerHTML = h; bindSess(el, it); return; }
     if (it._rq && !r) h += '<p class="xdrq">Outra vez: este falhou há pouco.</p>';
-    h += '<div class="xdcard" style="--xd:' + D.cor + '"><div class="xdmeta">' + (it._excerto || !['mc', 'vf'].includes(it.tipo) ? '<span class="xdtag">' + tagOf(it) + '</span>' : '') + (it.nivel >= 3 ? '<span class="xdtag ex">Exame</span>' : '') + (it.pag ? '<span class="xdpg">manual, pág. ' + E(it.pag) + '</span>' : '') + '</div>';
+    h += '<div class="xdcard" style="--xd:' + D.cor + '"><div class="xdmeta">' + (it._excerto || !['mc', 'vf'].includes(it.tipo) ? '<span class="xdtag">' + tagOf(it) + '</span>' : '') + (it.nivel >= 3 ? '<span class="xdtag ex">Exame</span>' : '') + '</div>';
     if (it._excerto) h += (it._d === 'ingles' || S.disc === 'ingles' ? '<button type="button" class="x8p gh sm xdspk" id="xd-spk">' + IC2.ear + (s.listen && !r ? ' Ouvir o texto' : ' Ouvir') + '</button>' : '') + (s.listen && !r ? '<p class="xdhint">Ouve o texto (podes repetir) e responde sem o ler. O texto aparece depois de responderes.</p>' : '<details class="xdexc" open><summary>' + E(it._titulo || 'Lê o texto') + '</summary><div>' + E(it._excerto).replace(/\n/g, '<br>') + '</div></details>');
     const en = String(it.enunciado || ''), cut = en.indexOf('\n');
     h += '<h2 class="xdq">' + E(cut > 0 ? en.slice(0, cut) : en) + '</h2>' + (cut > 0 ? (S.disc === 'python' || /[=#{}()\[\]]|^\s{2,}/m.test(en.slice(cut)) ? '<pre class="xdpre">' + E(en.slice(cut + 1)) + '</pre>' : '<p class="xdsubq">' + E(en.slice(cut + 1)).replace(/\n/g, '<br>') + '</p>') : '') + body(it, r) + '</div>';
@@ -424,7 +424,7 @@
       if (it.tipo === 'mc' && (it.opcoes || []).length > 1) { const ord = shuffle(it.opcoes.map((_, k) => k)); if (ord.every((v, k) => v === k)) ord.push(ord.shift()); c.opcoes = ord.map(k => it.opcoes[k]); if (Array.isArray(it.porque)) c.porque = ord.map(k => it.porque[k]); c.certa = ord.indexOf(it.certa); }
       s.list.push(c); }
     render();
-    setTimeout(() => { const f = document.querySelector('.xdfb,.xdplay [role=status],#xd-next'); if (f) { /* 1.34: explicações compridas começam no topo do ecrã (ao centro, o título ficava escondido) */ if (f.classList.contains('xdfb') && f.offsetHeight > innerHeight * .45) { const tb = document.querySelector('.appbar,.topbar,header'); scrollTo({ top: Math.max(0, f.getBoundingClientRect().top + scrollY - ((tb && tb.getBoundingClientRect().bottom) || 0) - 12), behavior: 'smooth' }); } else f.scrollIntoView({ behavior: 'smooth', block: 'center' }); try { f.focus({ preventScroll: true }); } catch (e) { } } }, 60);
+    setTimeout(() => { const f = document.querySelector('.xdfb,.xdplay [role=status],#xd-next'); if (f) { /* 8.3: só desce o que faltar para ler a resposta; uma explicação comprida começa a dois quintos do ecrã, e a pergunta fica à vista por cima */ const n = document.querySelector('.xdnav.xdfix'), t = document.querySelector('.xdtop'), r = f.getBoundingClientRect(), falta = Math.min(r.bottom + 16 - innerHeight + (n ? n.offsetHeight + 12 : 0), r.top - Math.max(innerHeight * .4, t ? t.offsetHeight + 24 : 0)); if (falta > 0) scrollBy({ top: falta, behavior: 'smooth' }); try { f.focus({ preventScroll: true }); } catch (e) { } } }, 60);
   }
   function bindSess(el, it) {
     const s = S.sess, q = sel => el.querySelector(sel);
@@ -709,7 +709,7 @@
   const FERR = {};
   function loadFerr(id) { if (FERR[id]) return Promise.resolve(FERR[id]); return fetch('disc/ferr_' + id + '.json').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(f => { f.glossario = (f.glossario || []).slice().sort((a, b) => String(a.termo).localeCompare(String(b.termo), 'pt')); f.fichas = f.fichas || []; return (FERR[id] = f); }); }
   const nrm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  function fichaHTML(f, open) { return '<details class="xdfi"' + (open ? ' open' : '') + '><summary><b>' + E(f.titulo) + '</b>' + (f.pag ? '<small>pág. ' + E(f.pag) + '</small>' : '') + '</summary>' + (f.intro ? '<p class="xdhint">' + E(f.intro) + '</p>' : '') +
+  function fichaHTML(f, open) { return '<details class="xdfi"' + (open ? ' open' : '') + '><summary><b>' + E(f.titulo) + '</b>' + '</summary>' + (f.intro ? '<p class="xdhint">' + E(f.intro) + '</p>' : '') +
     '<div class="xdtbl"><table>' + (f.cabecalho ? '<thead><tr><th>' + E(f.cabecalho[0]) + '</th><th>' + E(f.cabecalho[1] || '') + '</th></tr></thead>' : '') + '<tbody>' + (f.linhas || []).map(l => '<tr><td>' + (/[=()\[\]:]|^\s/.test(l.a) && S.disc === 'python' ? '<code>' + E(l.a) + '</code>' : E(l.a)) + '</td><td>' + E(l.b) + '</td></tr>').join('') + '</tbody></table></div>' +
     (nexOk() ? '<button type="button" class="xdlink" data-fnex="' + E(f.id) + '">' + NEXI + ' Perguntar ao Nex sobre esta ficha</button>' : '') + '</details>'; }
   function toolsBody(F, D, j, modId, q) {
@@ -720,7 +720,7 @@
     if (mine.length) h += '<h3 class="xdh3">Para esta lição</h3>' + mine.map(f => fichaHTML(f, mine.length === 1)).join('');
     if (gloM.length) h += '<h3 class="xdh3">Termos desta lição</h3><dl class="xdglo">' + gloM.map(g => '<dt>' + E(g.termo) + '</dt><dd>' + E(g.def) + '</dd>').join('') + '</dl>';
     if (rest.length) h += '<h3 class="xdh3">' + (mine.length ? 'Outras fichas' : 'Fichas') + '</h3>' + rest.map(f => fichaHTML(f, false)).join('');
-    h += '<h3 class="xdh3">Glossário · ' + glo.length + ' termos</h3>' + (glo.length ? '<dl class="xdglo">' + glo.slice(0, qq ? 80 : 400).map(g => '<dt>' + E(g.termo) + (g.pag ? ' <small>pág. ' + E(g.pag) + '</small>' : '') + '</dt><dd>' + E(g.def) + '</dd>').join('') + '</dl>' : '<p class="muted">Nenhum termo com «' + E(q) + '».</p>');
+    h += '<h3 class="xdh3">Glossário · ' + glo.length + ' termos</h3>' + (glo.length ? '<dl class="xdglo">' + glo.slice(0, qq ? 80 : 400).map(g => '<dt>' + E(g.termo) + '</dt><dd>' + E(g.def) + '</dd>').join('') + '</dl>' : '<p class="muted">Nenhum termo com «' + E(q) + '».</p>');
     return h;
   }
   function openTools(D, j, modId) {

@@ -158,19 +158,6 @@ html body .x8empty .x8p{margin-top:6px}
 html body .chap.crband{color:#fff}
 html.x13light body .chap.crband{color:var(--ink)}
 @media (min-width:1100px){
-  /* disciplina: resumo à esquerda, trilho à direita */
-  html body .xdwrap:has(>.xdtrail){display:grid;grid-template-columns:minmax(340px,410px) minmax(0,1fr);gap:14px 44px;align-items:start;max-width:1080px;margin:0}
-  html body .xdwrap:has(>.xdtrail)>*{grid-column:1}
-  html body .xdwrap:has(>.xdtrail)>.xdtrail{grid-column:2;grid-row:1/span 20;padding-top:6px}
-  html body .xdwrap:has(>.xdtrail)>.xdhero{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}
-  html body .xdwrap:has(>.xdtrail)>.xdyears{flex-wrap:wrap}
-  /* Matemática: o mesmo esquema */
-  html body #v-module{display:grid;grid-template-columns:minmax(340px,410px) minmax(0,1fr);gap:14px 44px;align-items:start;max-width:1080px}
-  html body #v-module>*{grid-column:1;margin-top:0!important}
-  html body #v-module>.sect:last-child{grid-column:2;grid-row:1/span 20}
-  /* Estudar: duas colunas de disciplinas */
-  html body #v-study .subjects.big{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  html body #v-study .subjects.big .subj{min-height:0}
   /* Ranking: liga e desafio lado a lado, lista por baixo */
   html body .x16rank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;max-width:1040px}
   html body .x16rank>*{grid-column:1/-1;margin-top:0}
@@ -296,7 +283,7 @@ html body .xdtop .xdback{width:44px;height:44px}
 html body .x11seg button{min-width:44px}
 html body label.toggle,html body label.x12ask{min-height:44px;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
 /* Matemática: as três ferramentas cabem numa linha (antes «Fórmula» ficava cortada) */
-html body #v-play .toolrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;-webkit-mask-image:none;mask-image:none;padding-right:0}
+html body #v-play .toolrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
 html body #v-play .toolrow .tool{justify-content:center;min-width:0;min-height:44px;padding:0 8px;white-space:nowrap}
 /* Matemática: botões depois de responder em grelha, «Seguinte» a toda a largura */
 html body #v-play .qnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}

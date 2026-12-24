@@ -76,7 +76,10 @@ console.log('Restauro: a cópia repõe os dados, incluindo subcoleções e datas
   assert.match(l, /Lembretes das 17 h: 3 pedidos · já tinham estudado: 1 · enviados: 3 /, l);
   assert.match(l, /Português/, l); assert.ok(!l.includes('{m}'), l);
   assert.match(runLe(qua17 + 35 * 6e4), /já foram enviados/);
-  assert.match(runLe(Date.parse('2026-12-23T15:30:00Z')), /Fora das horas/);
+  assert.match(runLe(Date.parse('2026-12-23T12:30:00Z')), /Fora das horas/);
+  assert.match(runLe(Date.parse('2026-12-23T22:30:00Z')), /Fora das horas/, 'depois das 22 não se incomoda ninguém');
+  assert.match(runLe(Date.parse('2026-12-23T18:30:00Z')), /já foram enviados/, 'uma hora já enviada não se repete');
+  assert.match(runLe(Date.parse('2026-12-23T21:40:00Z')), /Lembretes das 20 h: 1 pedidos/, 'uma corrida atrasada ainda envia, no mesmo dia');
   assert.match(runLe(Date.parse('2026-12-24T17:06:00Z')), /Lembretes das 17 h: 2 pedidos/, 'à quinta não se envia a quem pediu três dias por semana');
   assert.match(runLe(Date.parse('2026-07-01T16:06:00Z')), /Lembretes das 17 h/, 'no verão, 16 h UTC são 17 h em Lisboa');
   // o pedido de lembrete não é um telemóvel: os avisos normais não o contam

@@ -94,7 +94,7 @@ const X16=(()=>{
   function sub(u,p){return'Nível '+(N(p.nivel)||levelOf(N(p.xp)).n)+(N(p.streak)?' · '+N(p.streak)+' dia'+(N(p.streak)>1?'s':''):'')+(medalStr(u)?' · '+medalStr(u):'')+(p.curso&&p.curso!==ME.curso?' · '+esc(p.curso):'');}
   const HINT={liga:'O teu grupo desta semana. Conta o XP ganho desde segunda-feira.',week:'XP ganho desde segunda-feira, por toda a turma. Os 3 primeiros ganham medalha e moedas.',month:'XP ganho desde o dia 1 deste mês.',all:'Ordenado pelo XP total.',acc:'Percentagem de respostas certas. Só entra quem já fez 20 ou mais exercícios.',seq:'Dias seguidos a cumprir o estudo.',tema:'XP ganho nesta disciplina.'};
   function ligaCard(lst){const t=myTier(),g=myGroup(),n=lst.length,z=zona(n),me=lst.findIndex(x=>x.u===uid);
-    let line;if(!g)line=LG?'Entras num grupo na próxima atualização das ligas (todos os dias à meia-noite).':'As ligas começam com a primeira atualização (todos os dias à meia-noite).';
+    let line;if(!g)line=LG?'Entras num grupo na próxima atualização das ligas (todas as madrugadas).':'As ligas começam com a primeira atualização (todas as madrugadas).';
     else if(me<0)line='Estás no grupo, mas o teu perfil ainda não carregou.';
     else{const pos=me+1,up=t<4&&pos<=z,down=t>0&&pos>n-z;
       if(up)line='<b>Zona de subida</b> · se ficares nos '+z+' primeiros sobes para a Liga '+TIERN[t+1]+'.';
@@ -113,7 +113,7 @@ const X16=(()=>{
     return'<div class="x16sync ok" role="status">✓ Os teus pontos estão atualizados no ranking</div>';}
   function rankHTML(){
     /* 1.33: sem grupo de liga (ainda não foi feito), mostra-se o ranking da turma desta semana em vez de um ecrã vazio */
-    let semGrupo='';if(R.mode==='liga'&&!list().length){R.mode='week';semGrupo='<div class="x16sync" role="status">O teu grupo da liga é feito à meia-noite. Até lá, este é o ranking da turma desta semana.</div>';}
+    let semGrupo='';if(R.mode==='liga'&&!list().length){R.mode='week';semGrupo='<div class="x16sync" role="status">O teu grupo da liga é feito de madrugada. Até lá, este é o ranking da turma desta semana.</div>';}
     const lst=list(),prev=snap(lst),me=lst.findIndex(x=>x.u===uid);
     if(R.mode==='week'&&me>=0)L.set('x16-wpos',{wk:weekId(Date.now()),p:me+1});
     let h=ligaCard(R.mode==='liga'?lst:ligaList());
@@ -123,7 +123,7 @@ const X16=(()=>{
     if(gr[2].length>1)h+='<div class="x20sub" role="tablist" aria-label="'+gr[1]+'">'+gr[2].map(k=>'<button type="button" role="tab" data-x16m="'+k+'" aria-selected="'+(R.mode===k)+'">'+({week:'Esta semana',month:'Este mês',all:'Desde sempre',acc:'Acerto',seq:'Sequência',tema:'Por disciplina'})[k]+'</button>').join('')+'</div>';
     if(R.mode==='tema')h+='<div class="x16f">'+RDISC.map(t=>'<button type="button" class="x16c" data-x16t="'+t+'" aria-pressed="'+(R.tema===t)+'"'+(RCURTO[t]?' aria-label="'+t+'"':'')+'>'+(RCURTO[t]||t)+'</button>').join('')+'</div>';
     h+=semGrupo+syncLine();
-    if(!lst.length)h+='<div class="x8empty">'+NEX8('dormir',100)+'<b>'+(R.mode==='acc'?'Ainda ninguém tem 20 exercícios':R.mode==='liga'?'Ainda não tens grupo':'Ainda ninguém está aqui')+'</b><p>'+(R.mode==='acc'?'Quem fizer 20 exercícios entra neste ranking.':R.mode==='liga'?'Os grupos são feitos todos os dias à meia-noite. Entretanto vê o ranking da semana.':'Faz exercícios para ganhar XP e aparecer em primeiro.')+'</p><button class="x8p l sm" type="button" data-ir="home">Fazer exercícios agora</button></div>';
+    if(!lst.length)h+='<div class="x8empty">'+NEX8('dormir',100)+'<b>'+(R.mode==='acc'?'Ainda ninguém tem 20 exercícios':R.mode==='liga'?'Ainda não tens grupo':'Ainda ninguém está aqui')+'</b><p>'+(R.mode==='acc'?'Quem fizer 20 exercícios entra neste ranking.':R.mode==='liga'?'Os grupos são feitos de madrugada. Entretanto vê o ranking da semana.':'Faz exercícios para ganhar XP e aparecer em primeiro.')+'</p><button class="x8p l sm" type="button" data-ir="home">Fazer exercícios agora</button></div>';
     else{const n=lst.length,z=zona(n),t=myTier();
       if(R.mode!=='liga'&&lst.length>=3&&lst[2].s>0){const pc=(x,i)=>'<button type="button" class="x16pc x16p'+(i+1)+'" data-user="'+esc(x.u)+'">'+(i===0?'<span class="x16crown" aria-hidden="true">♛</span>':'')+avatar(x.p.nick,x.p.cor,i===0?'lg':'',x.p.foto)+'<b>'+esc(x.p.nick)+(x.u===uid?' (tu)':'')+'</b><small>'+unit(x.s)+'</small><div class="x16step"><span>'+(i+1)+'</span></div></button>';
         h+='<div class="x16pod" aria-label="Pódio">'+pc(lst[1],1)+pc(lst[0],0)+pc(lst[2],2)+'</div>';}

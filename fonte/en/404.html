@@ -59,10 +59,11 @@
   <link rel="apple-touch-icon" href="/imagens/icone-180.png">
   <!-- Manifesto da aplicação web: nome, cores e ícones do site quando instalado. -->
   <link rel="manifest" href="/site.webmanifest">
-  <!-- Pré-carregamento das duas fontes do site (Exo 2 para títulos, Inter para texto).
+  <!-- Pré-carregamento das duas fontes do site (Bricolage para títulos, Inter para texto).
        O navegador começa a descarregá-las já, antes de ler o CSS: o texto aparece mais cedo
        e com menos "saltos". crossorigin é obrigatório para fontes, mesmo do próprio site. -->
-  <link rel="preload" href="/fontes/exo-2-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fontes/bricolage-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fontes/bricolage-latin-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/inter-site.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Folha de estilos única do site. O "?v=6e8868b8" é a versão: quando o CSS muda,
        muda este código e o navegador descarrega a nova versão em vez de usar a antiga em cache. -->

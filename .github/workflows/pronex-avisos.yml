@@ -20,11 +20,18 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          sparse-checkout: .github/pronex
+          sparse-checkout: |
+            .github/pronex
+            comum
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
       - run: npm ci --ignore-scripts --no-audit --no-fund --silent
       - run: node avisos.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+      # os lembretes têm a sua tarefa, mas o GitHub salta muitas corridas: aqui apanham-se os que ficaram por enviar
+      - run: node lembretes.mjs
+        if: always()
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}

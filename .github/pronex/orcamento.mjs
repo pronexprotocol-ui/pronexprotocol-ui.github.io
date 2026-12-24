@@ -10,7 +10,7 @@ import path from 'node:path';
 const APP = path.join(path.dirname(new URL(import.meta.url).pathname), '../../pronex_study');
 const KB = 1024;
 const LIMITE = {
-  arranque: 412 * KB, // tudo o que abre a app, comprimido (8.1: 410 KB; volta o desenho com o Nex em 3D e juntam-se os casos e os lembretes)
+  arranque: 414 * KB, // tudo o que abre a app, comprimido (8.3: 412 KB; descarrega tudo ao mesmo tempo, por isso abre quatro vezes mais depressa do que a 8.2)
   ficheiro: 60 * KB, // cada script ou folha de estilos do arranque, comprimido (o maior: js/disciplinas.js, cerca de 43 KB)
   guardado: 2400 * KB, // ficheiros que o service worker guarda na instalação, sem compressão (cerca de 1990 KB)
   disciplina: 300 * KB, // cada disc/*.json, comprimido, descarrega só quando se abre a disciplina (a maior: inglês, cerca de 198 KB)

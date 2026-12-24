@@ -234,7 +234,7 @@ html.x13light .xdhero.crhero{background-image:linear-gradient(100deg,#fff 10%,rg
     try { new MutationObserver(() => { bg(); schedule(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); } catch (e) { }
     try { new MutationObserver(schedule).observe(document.body, { childList: true }); } catch (e) { }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', start); else start();
 
   window.CR = { hexFacets, band, appBg, medal, scene, paint, mix, shade, count: () => cache.size };
 })();

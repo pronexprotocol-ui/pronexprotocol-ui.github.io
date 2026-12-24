@@ -3,6 +3,17 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v8.3 · 24-12-2026 · cem pontos revistos (Study 8.3.0, Freelancer 8.3.0)
+Pedido do Kaizer: «quero 100 coisas para melhorar e concertar». A lista completa, com o estado de cada ponto, está no documento «100 melhorias da PRONEX». O desenho não mudou.
+- **Velocidade:** o Study e o Freelancer descarregavam os ficheiros um a um; agora vêm todos ao mesmo tempo (`defer` e `preload`). Na medição do estúdio, o Study passou de 7,7 s para 2,0 s e o Freelancer de 5,6 s para 1,4 s. A letra do nome PRONEX pesa 2 KB em vez de 40. O vídeo de boas-vindas tem uma versão de 4 MB para ligações fracas, e com a poupança de dados ligada não arranca sozinho nem se descarregam matérias por abrir.
+- **Conteúdo:** nenhum texto remete para um livro, uma página ou um exercício que o aluno não vê; as respostas certas já não se adivinham pelo tamanho. `validar-conteudo.mjs` trava os dois casos.
+- **Estudar:** a página de Matemática volta a ocupar a coluna toda no computador; as folhas abrem ao centro; depois de responder, as opções e a explicação ficam à vista; o aviso da correção não passa para o ecrã seguinte; o objetivo pessoal aparece em Hoje; quem já estudou noutro aparelho não vê outra vez o vídeo nem a escolha da matéria.
+- **Trabalhos e Comunidade:** o autor do pedido lê-se no telemóvel; «Nível em Trabalhos» em vez de dois «níveis»; a dúvida fica ao centro; «Reagir» tem nome no computador.
+- **Site:** no telemóvel, os cartões têm capas feitas para eles (formato `s`, só com a peça principal) e o topo de Orçamento já se lê; a capa do vídeo não tem texto português na página inglesa; o aviso de língua não empurra a página.
+- **Menu do telemóvel:** a linha dos ecrãs esbate-se do lado onde há mais.
+- **Lembretes:** o GitHub salta corridas; agora também saem a seguir aos avisos, até quatro horas depois da hora pedida e nunca depois das 22. A app di-lo.
+- **Ensaios:** `defeitos.mjs` passou a ver também capas cortadas, letra abaixo de 12 px, títulos principais em falta e quatro ecrãs sem endereço; `site-vigia.yml` vigia os ficheiros das apps.
+
 ## site-v8.2 · 24-12-2026 · imagens refeitas e defeitos corrigidos (Study 8.2.0, Freelancer 8.2.0)
 Pedido do Kaizer: arrumar, corrigir os erros e as falhas nas imagens e nos elementos gráficos. O desenho não mudou.
 - **Capas:** as 21 foram feitas de novo. Saíram as letras meio escondidas atrás dos montes; nenhum cristal atravessa uma peça; nada fica cortado nem tapado. Cada lugar tem agora uma capa com o seu formato (cartão, topo de página, telemóvel ao alto, faixa do perfil), em vez de um recorte da mesma imagem.

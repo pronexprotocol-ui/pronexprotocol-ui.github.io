@@ -27,7 +27,7 @@ function renderChrome(){
   try{const m=v==='aprender'&&typeof AULAS!=='undefined'?AULAS.morada():MORADAS[v];if(location.hash!==m&&(m||ecraDaMorada(location.hash)))history.replaceState(history.state,'',location.pathname+location.search+m);}catch(e){}
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   const S=stats();
-  document.getElementById('topstats').innerHTML='<span class="chipstat" role="img" aria-label="'+S.streak+' dias seguidos"><span class="flame" aria-hidden="true">'+IC.flame+'</span>'+S.streak+'</span><span class="chipstat" role="img" aria-label="'+S.xp+' XP"><span class="bolt" aria-hidden="true">'+IC.bolt+'</span>'+S.xp+'</span>';
+  document.getElementById('topstats').innerHTML='<span class="chipstat" role="img" aria-label="'+pl(S.streak,'dia seguido','dias seguidos')+'"'+(S.streak===1?' data-um':'')+'><span class="flame" aria-hidden="true">'+IC.flame+'</span>'+S.streak+'</span><span class="chipstat" role="img" aria-label="'+S.xp+' XP"><span class="bolt" aria-hidden="true">'+IC.bolt+'</span>'+S.xp+'</span>';
   document.getElementById('sidecard').innerHTML='<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">'+avatar(ME.nick||'?',ME.cor,'sm',ME.foto)+'<div style="min-width:0"><b style="display:block;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(ME.nick||'Sem perfil')+'</b><span class="dim" style="font-size:.74rem">Nível '+S.lv.n+' · '+S.lv.name+'</span></div></div>'+
     '<div class="bar"><i style="width:'+Math.round(S.lv.into/S.lv.need*100)+'%"></i></div><div style="display:flex;justify-content:space-between;margin-top:8px;font:.74rem var(--f-mono);color:var(--dim)"><span class="flame">'+pl(S.streak,'dia','dias')+'</span><span>'+S.xp+' XP</span></div>';
 }
@@ -127,7 +127,7 @@ function renderModule(){
   const emFoco=FOCO.id()==='mat';let h=pxTopo({id:'mat',cor:'#7C5CFF',nome:'Matemática',feitos:A.filter(t=>crownsOf(agg[t])>=1).length,total:A.length,voltar:'data-go2="'+(emFoco?'home':'study')+'"',volta:emFoco?'Hoje':'Matérias',foco:!emFoco});
   const nr=reviewDue().length;h+='<div class="xdquick">'+(nr?'<button type="button" data-mode="rev"><b>'+nr+'</b><span>para rever</span></button>':'')+'<button type="button" data-mode="sim"><b>14</b><span>perguntas no teste</span></button><button type="button" data-mode="weak"><b>'+weakTypes(6).length+'</b><span>pontos fracos</span></button></div>';
   h+='<div class="sect"><div class="sect-h"><div class="seg" role="group"><button type="button" data-mt="ex" aria-pressed="'+(modTab==='ex')+'">Trilho</button><button type="button" data-mt="form" aria-pressed="'+(modTab==='form')+'">Fórmulas</button></div>'+
-    (modTab==='ex'?'<label class="toggle"><input type="checkbox" id="showall"'+(st.showAll?' checked':'')+'> Borda, Hondt e Sainte-Laguë</label>':'<div class="chips">'+TEMAS.map(t=>'<button type="button" class="chip" data-ff="'+t+'" aria-pressed="'+(ff===t)+'">'+t+'</button>').join('')+'</div>')+'</div>';
+    (modTab==='ex'?'<label class="toggle"><input type="checkbox" id="showall"'+(st.showAll?' checked':'')+'> Incluir Borda, Hondt e Sainte-Laguë</label>':'<div class="chips">'+TEMAS.map(t=>'<button type="button" class="chip" data-ff="'+t+'" aria-pressed="'+(ff===t)+'">'+t+'</button>').join('')+'</div>')+'</div>';
   if(modTab==='ex'){let i=0;
     const passo=t=>{const a=agg[t],c=crownsOf(a),cls=c?'s'+c:a?'prog':'new',x=Math.round(ZIG[i++%ZIG.length]*(innerWidth>900?1.7:1));
       return'<div class="nrow"><button type="button" class="node '+cls+(t===nt?' rec':'')+'" data-node="'+t+'" style="transform:translateX('+x+'px)">'+(t===nt?'<span class="ring2"></span>':'')+'<span class="hex">'+hexIcon(t)+'</span>'+crownRow(c)+'<span class="lab">'+esc(TYPES[t].n)+'</span></button></div>';};
@@ -246,7 +246,7 @@ function corOf(u){if(u===uid)return ME.cor;const p=PERFIS[u];return p?p.cor|0:5;
 /* 1.26: o dono de um grupo pode apagar mensagens do grupo */
 /* 1.26: aviso fixo quando não há internet */
 (function(){function upd(){let b=document.getElementById('x26off');if(navigator.onLine){if(b)b.remove();return;}if(!b){b=document.createElement('div');b.id='x26off';b.setAttribute('role','status');b.textContent='Sem ligação. O estudo continua; a Turma e o ranking atualizam quando voltares.';document.body.appendChild(b);}}
-  window.addEventListener('online',upd);window.addEventListener('offline',upd);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',upd);else upd();})();
+  window.addEventListener('online',upd);window.addEventListener('offline',upd);if(document.readyState!=='complete')document.addEventListener('DOMContentLoaded',upd);else upd();})();
 /* 1.26: avisa no momento em que uma missão fica cumprida ou uma conquista é ganha (Matemática e disciplinas) */
 (function(){const LSk='x26-seen';let seen=null;const get=()=>{if(seen)return seen;try{seen=JSON.parse(localStorage.getItem(LSk)||'null');}catch(e){}return seen;};
   function snap(){const d=HIST.find(x=>x.date===today());const ms=missionsFor((d||{items:[]}).items,(d&&d.goal)||ME.goal||15).filter(m=>m.done).map(m=>m.n);const bs=BADGES.filter(b=>{try{return b.ok();}catch(e){return false;}}).map(b=>b.id);return{d:today(),ms,bs};}
@@ -324,7 +324,7 @@ function renderProfile(){
     nums:[[S.streak,S.streak===1?'dia seguido':'dias seguidos','ofensiva'],[pxNum(S.xp),'XP no total','xp'],[tr.concluidos||0,tr.concluidos===1?'trabalho feito':'trabalhos feitos','trabalhos','../pronex_link/#perfil'],[tr.media?String(tr.media).replace('.',','):'–','avaliação média','trofeu','../pronex_link/#perfil']]});
   h+='<div class="sect"><div class="seg" role="group">'+[['stats','Resumo'],['hist','Histórico'],['edit','Editar'],['defs','Definições'],['acc','Conta']].concat(isOwner&&BACKEND==='firebase'?[['adm','Painel']]:[]).map(([k,n])=>'<button type="button" data-pt="'+k+'" aria-pressed="'+(profTab===k)+'">'+n+'</button>').join('')+'</div>';
   if(profTab==='stats'){
-    h+='<div class="kpis"><div class="kpi"><div class="v">'+S.total+'</div><div class="s">exercícios feitos</div></div><div class="kpi"><div class="v">'+(S.total?Math.round(S.ok/S.total*100)+'%':'—')+'</div><div class="s">acerto</div></div><div class="kpi"><div class="v">'+bestStreak()+'</div><div class="s">melhor sequência</div></div><div class="kpi"><div class="v">'+((st.frz&&st.frz.have)||0)+'/2</div><div class="s">proteções de sequência</div></div><div class="kpi"><div class="v">'+(bestSim()!=null?bestSim()+'/14':'—')+'</div><div class="s">melhor simulação</div></div></div>';
+    h+='<div class="kpis"><div class="kpi"><div class="v">'+S.total+'</div><div class="s">exercícios feitos</div></div><div class="kpi"><div class="v">'+(S.total?Math.round(S.ok/S.total*100)+'%':'—')+'</div><div class="s">acerto</div></div><div class="kpi"><div class="v">'+bestStreak()+'</div><div class="s">melhor sequência</div></div><div class="kpi"><div class="v">'+((st.frz&&st.frz.have)||0)+'/3</div><div class="s">proteções de sequência</div></div><div class="kpi"><div class="v">'+(bestSim()!=null?bestSim()+'/14':'—')+'</div><div class="s">melhor simulação</div></div></div>';
     h+='<h2 style="font-size:1.15rem;margin-top:8px">Conquistas</h2><div class="badges">'+BADGES.map(b=>{const ok=b.ok();return'<div class="badge'+(ok?'':' locked')+'"><span class="bi">'+IC[b.ic]+'</span><b>'+b.n+'</b><span>'+b.d+'</span></div>';}).join('')+'</div>';
   }else if(profTab==='hist'){
     const items=S.it;
@@ -343,19 +343,19 @@ function renderProfile(){
   }else if(profTab==='defs'){h+=X8.settingsHTML();}else if(profTab==='about'){h+=appCardHTML();
   }else{
     h+='<form class="card" id="pform" style="display:flex;flex-direction:column;gap:14px"><div class="form">'+
-      '<div class="f" style="grid-column:1/-1">Foto de perfil<div class="phrow">'+avatar(ME.nick||'?',ME.cor,'lg',ME.foto)+'<label class="btn sm">'+IC.img.replace('<svg','<svg width="16" height="16"')+' Escolher foto<input type="file" id="pf-foto" accept="image/*" hidden></label>'+(ME.foto?'<button type="button" class="btn sm ghost" id="pf-nofoto">Remover</button>':'')+'</div></div>'+
+      '<div class="f" style="grid-column:1/-1"><span class="rot">Foto de perfil</span><div class="phrow">'+avatar(ME.nick||'?',ME.cor,'lg',ME.foto)+'<label class="btn sm">'+IC.img.replace('<svg','<svg width="16" height="16"')+' Escolher foto<input type="file" id="pf-foto" accept="image/*" hidden></label>'+(ME.foto?'<button type="button" class="btn sm ghost" id="pf-nofoto">Remover</button>':'')+'</div></div>'+
       '<label class="f">Nome na app<input type="text" id="pf-nick" maxlength="30" required value="'+esc(ME.nick)+'"></label>'+
       '<label class="f">Curso<input type="text" id="pf-curso" maxlength="40" value="'+esc(ME.curso)+'"></label>'+
-      '<label class="f">Escola<input type="text" id="pf-escola" maxlength="60" value="'+esc(ME.escola)+'"><span class="x26chk"><input type="checkbox" id="pf-escpub"'+(ME.escolaPub?' checked':'')+'> Mostrar a escola no perfil público</span></label>'+
+      '<div class="f"><label class="f">Escola<input type="text" id="pf-escola" maxlength="60" value="'+esc(ME.escola)+'"></label><label class="toggle x26chk"><input type="checkbox" id="pf-escpub"'+(ME.escolaPub?' checked':'')+'> Mostrar a escola no perfil público</label></div>'+
       '<label class="f">Data do próximo teste<input type="date" id="pf-teste" value="'+esc(ME.teste||'')+'"></label>'+
       '<label class="f">Objetivo diário<select id="pf-goal">'+[5,10,15,20,30,40].map(n=>'<option value="'+n+'"'+(ME.goal===n?' selected':'')+'>'+n+' exercícios por dia</option>').join('')+'</select></label></div>'+
       '<label class="f">Sobre mim (aparece no teu perfil público)<textarea id="pf-bio" maxlength="160" style="height:80px">'+esc(ME.bio)+'</textarea></label>'+
-      '<div class="f">Cor do avatar<div class="colors">'+[0,1,2,3,4,5].concat((()=>{try{return JSON.parse(localStorage.getItem('x21-cores')||'[]')||[];}catch(e){return[];}})()).map(i=>'<button type="button" class="g'+i+'" data-cor="'+i+'" aria-pressed="'+(ME.cor===i)+'" aria-label="Cor '+(i+1)+'"></button>').join('')+'</div><small class="hint">Mais cores na Loja do Nex (Início).</small></div>'+
-      '<div class="toggles"><label class="toggle"><input type="checkbox" id="pf-rank"'+(ME.ranking?' checked':'')+'> Aparecer no ranking da comunidade</label><label class="toggle"><input type="checkbox" id="pf-snd"'+(pxSomLigado()?' checked':'')+'> Sons da app</label><label class="toggle"><input type="checkbox" id="pf-hap"'+(ME.haptic!==false?' checked':'')+'> Vibração (telemóvel)</label></div>'+
+      '<div class="f"><span class="rot">Cor do avatar</span><div class="colors">'+[0,1,2,3,4,5].concat((()=>{try{return JSON.parse(localStorage.getItem('x21-cores')||'[]')||[];}catch(e){return[];}})()).map(i=>'<button type="button" class="g'+i+'" data-cor="'+i+'" aria-pressed="'+(ME.cor===i)+'" aria-label="Cor '+(i+1)+'"></button>').join('')+'</div><small class="hint">Há mais cores na Loja do Nex, em Perfil, Progresso.</small></div>'+
+      '<div class="toggles"><label class="toggle"><input type="checkbox" id="pf-rank"'+(ME.ranking?' checked':'')+'> Aparecer no ranking da comunidade</label><label class="toggle"><input type="checkbox" id="pf-hap"'+(ME.haptic!==false?' checked':'')+'> Vibração (telemóvel)</label></div>'+
       '<div style="display:flex;gap:8px;align-items:center"><button class="btn pri" type="submit">Guardar perfil</button><span class="hint" style="margin:0">'+(IS_APP?'Versão '+APP_VERSION+'. ':'')+'O nome, a foto, o curso, a escola, a bio, o nível e o XP ficam visíveis para a comunidade. O histórico não aparece aos outros estudantes.</span></div></form>';
   }
   h+='</div>';
-  const el=document.getElementById('v-profile');el.innerHTML=h;bindCommon(el);
+  const el=document.getElementById('v-profile');el.innerHTML=h;bindCommon(el);{const sg=el.querySelector('.seg'),at=el.querySelector('[data-pt="'+profTab+'"]');if(sg&&at&&sg.scrollWidth>sg.clientWidth)sg.scrollLeft=at.offsetLeft-(sg.clientWidth-at.offsetWidth)/2;}
   {const c=el.querySelector('.x10chip');if(c)c.onclick=()=>X10.ladder();}
   el.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{profTab=b.dataset.pt;renderProfile();});
   el.querySelectorAll('[data-hf]').forEach(b=>b.onclick=()=>{hf=b.dataset.hf;renderProfile();});
@@ -368,7 +368,7 @@ function renderProfile(){
   const pf=el.querySelector('#pform');if(pf)pf.onsubmit=e=>{e.preventDefault();const v=id=>el.querySelector('#'+id).value.trim();
     const nick=v('pf-nick');if(!nick){toast('Escreve um nome para a app.');return;}
     const sel=el.querySelector('[data-cor][aria-pressed="true"]');
-    {const fb=[nick,v('pf-curso'),v('pf-escola'),v('pf-bio')].join(' ');const fl=filtroPublicacao(fb);if(fl||pareceContacto(v('pf-bio'))){toast(fl||'Por segurança, não ponhas contactos na bio.');return;}}ME=Object.assign(ME,{nick,curso:v('pf-curso'),escola:v('pf-escola'),escolaPub:!!(el.querySelector('#pf-escpub')||{}).checked,bio:v('pf-bio'),goal:+el.querySelector('#pf-goal').value,teste:(el.querySelector('#pf-teste')||{}).value||'',ranking:el.querySelector('#pf-rank').checked,sound:(pxSomMudar(el.querySelector('#pf-snd').checked),el.querySelector('#pf-snd').checked),haptic:el.querySelector('#pf-hap').checked,cor:sel?+sel.dataset.cor:ME.cor});
+    {const fb=[nick,v('pf-curso'),v('pf-escola'),v('pf-bio')].join(' ');const fl=filtroPublicacao(fb);if(fl||pareceContacto(v('pf-bio'))){toast(fl||'Por segurança, não ponhas contactos na bio.');return;}}ME=Object.assign(ME,{nick,curso:v('pf-curso'),escola:v('pf-escola'),escolaPub:!!(el.querySelector('#pf-escpub')||{}).checked,bio:v('pf-bio'),goal:+el.querySelector('#pf-goal').value,teste:(el.querySelector('#pf-teste')||{}).value||'',ranking:el.querySelector('#pf-rank').checked,sound:pxSomLigado(),haptic:el.querySelector('#pf-hap').checked,cor:sel?+sel.dataset.cor:ME.cor});
     hasProfile=true;lastSync='';syncProfile();logEv('perfil');if(isFB())registerUser();toast('Perfil guardado.');profTab='stats';refresh();};
   const pff=el.querySelector('#pf-foto');if(pff)pff.onchange=async()=>{const file=pff.files&&pff.files[0];if(!file)return;try{ME.foto=await readAvatarImg(file);saveMeLocal();lastSync='';syncProfile();logEv('foto');toast('Foto de perfil atualizada.');renderProfile();renderChrome();}catch(e){toast('Não foi possível abrir essa imagem.');}};
   const pfn=el.querySelector('#pf-nofoto');if(pfn)pfn.onclick=()=>{ME.foto='';saveMeLocal();lastSync='';syncProfile();renderProfile();renderChrome();};
@@ -458,7 +458,7 @@ dB.onclick=()=>{deg=true;dB.setAttribute('aria-pressed','true');rB.setAttribute(
 rB.onclick=()=>{deg=false;rB.setAttribute('aria-pressed','true');dB.setAttribute('aria-pressed','false');live();};
 
 /* ================= App instalável: instalação e atualizações ================= */
-const APP_VERSION='8.2.0';
+const APP_VERSION='8.3.0';
 let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];

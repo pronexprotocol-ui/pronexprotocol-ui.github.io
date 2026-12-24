@@ -51,7 +51,7 @@ const topoPainel = (quem, botoes) => '<header class="mtopo"><button type="button
 
 function painelConversa(id) {
   const c = Loja.conversa(id);
-  if (!c || !c.uids.includes(DB.eu)) return '<section class="mpainel">' + topoPainel('<div class="mquem"></div>', '') + vazio('Conversa indisponível', 'Só quem faz parte do trabalho a pode ver.') + '</section>';
+  if (!c || !c.uids.includes(DB.eu)) return '<section class="mpainel">' + topoPainel('<div class="mquem"><h1 class="mquem-t">Conversa</h1></div>', '') + vazio('Conversa indisponível', 'Só quem faz parte do trabalho a pode ver.') + '</section>';
   const ou = c.uids.find(u => u !== DB.eu), o = Loja.pessoa(ou), p = Loja.pedido(c.pedidoId), fechada = Loja.conversaFechada(c);
   const vist = Loja.vistoPor(c), minhas = c.msgs.filter(m => m.uid === DB.eu), ult = minhas.length ? minhas[minhas.length - 1] : null;
   const msgs = !c.msgs.length && Nuvem.ativa() && !Nuvem.msgsLidas(c.id) ? ESQUELETO
@@ -71,7 +71,7 @@ function painelConversa(id) {
 // Conversa de grupo: a equipa de um pedido ou um grupo da rede.
 function painelSala(sid) {
   const s = Loja.sala(sid);
-  if (!s) return '<section class="mpainel">' + topoPainel('<div class="mquem"></div>', '') + vazio('Conversa indisponível', 'Só quem está no grupo ou na equipa a pode ver.') + '</section>';
+  if (!s) return '<section class="mpainel">' + topoPainel('<div class="mquem"><h1 class="mquem-t">Conversa</h1></div>', '') + vazio('Conversa indisponível', 'Só quem está no grupo ou na equipa a pode ver.') + '</section>';
   if (Nuvem.ativa()) Nuvem.verSala(sid);
   const ms = Loja.msgsSala(sid);
   const msgs = !ms.length && Nuvem.ativa() && !Nuvem.salaLida(sid) ? ESQUELETO

@@ -25,9 +25,10 @@ const L = {
   }
 };
 const capa = (r, id, tam) => `<img src="${r}comum/capas/${id}-p.webp" srcset="${r}comum/capas/${id}-p.webp 512w, ${r}comum/capas/${id}.webp 1280w" sizes="${tam}" width="1280" height="720" alt="" loading="lazy" decoding="async">`;
+const capaT = (r, id, tam) => `<picture><source media="(max-width: 639px)" srcset="${r}comum/capas/${id}-s.webp" width="640" height="580">${capa(r, id, tam)}</picture>`;   // no telemóvel o cartão é estreito: só a peça principal
 const seta = pxIco('seta', 15) || '';
 const F = {
-  caminhos: (t, r) => `<div class="pxks quatro">${t.caminhos.map(([id, h, n, d, b], i) => `<a class="pxk pxk--g reveal" style="--d:.0${i * 6}s" href="${/^pronex_/.test(h) ? r + h : h}"><span class="pxk-m">${capa(r, id, '(max-width: 639px) 92vw, (max-width: 1099px) 46vw, 330px')}</span><span class="pxk-c"><b>${n}</b><small>${d}</small><span class="pxk-f">${b}${seta}</span></span></a>`).join('')}</div>`,
+  caminhos: (t, r) => `<div class="pxks quatro">${t.caminhos.map(([id, h, n, d, b], i) => `<a class="pxk pxk--g reveal" style="--d:.0${i * 6}s" href="${/^pronex_/.test(h) ? r + h : h}"><span class="pxk-m">${capaT(r, id, '(max-width: 1099px) 46vw, 420px')}</span><span class="pxk-c"><b>${n}</b><small>${d}</small><span class="pxk-f">${b}${seta}</span></span></a>`).join('')}</div>`,
   materias: (t, r) => `<div class="pxks fila" role="list">${Object.entries(t.materias).map(([id, [n, d]]) => `<div role="listitem"><a class="pxk" style="--c:${COR[id]}" href="${r}pronex_study/#disciplina/${id}" data-pxvideo="materia-${id}" data-dois data-titulo="${n}" data-ir="${t.estudar} ${n}"><span class="pxk-m">${capa(r, id, '(max-width: 639px) 74vw, 300px')}<i class="pxk-v">${pxIco('tocar', 20, true)}</i></span><span class="pxk-c"><b>${n}</b><small>${d}</small><span class="sr-only"> — ${t.ver}</span></span></a></div>`).join('')}</div>`
 };
 let n = 0;

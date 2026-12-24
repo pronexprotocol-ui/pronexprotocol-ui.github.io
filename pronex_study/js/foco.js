@@ -44,6 +44,8 @@ const FOCO = (() => {
   /* ---------- Hoje ---------- */
   let ultimoM = null, desenhado = '';
   const saud = () => { const h = new Date().getHours(); return h < 6 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 20 ? 'Boa tarde' : 'Boa noite'; };
+  // o objetivo pessoal (Perfil, «O meu objetivo») aparece por baixo da saudação
+  const objetivo = () => { try { const g = JSON.parse(lê('x11-goal') || '{}'); return g.t ? '<small>' + E(g.t) + (g.a != null && g.b != null ? ' (de ' + g.a + ' para ' + g.b + ')' : '') + '</small>' : ''; } catch (e) { return ''; } };
   const anel = (p) => '<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14"/><circle cx="17" cy="17" r="14" style="--p:' + Math.min(1, p).toFixed(3) + '"/></svg>';
   function fala(M, S, meta) { // uma só frase do Nex: a mais útil neste momento
     let td = null; try { td = testDays(); } catch (e) { } const n = M.seg;
@@ -78,7 +80,7 @@ const FOCO = (() => {
     ultimoM = M; let S = { today: 0, streak: 0 }; try { S = stats(); } catch (e) { } const meta = (ME && ME.goal) || 15, F = fala(M, S, meta), n = M.seg, sess = st.sess, meioS = M.id === 'mat' && sess && sess.list && sess.list.some(([t, k]) => st.ans[K(t, k)] === undefined);
     const outras = IDS.filter(x => x !== M.id), nm = E(M.nome);
     let bau = ''; try { bau = X12.chestHTML(); } catch (e) { } let inst = ''; try { inst = S.total ? installCardHTML() : ''; } catch (e) { }
-    el.innerHTML = '<div class="fc' + (anima ? ' fc-entra' : '') + '" style="--xd:' + M.cor + '"><div class="fc-topo"><p>' + saud() + (ME.nick ? ', ' + E(ME.nick.split(' ')[0]) : '') + '</p><button type="button" class="fc-meta' + (S.today >= meta ? ' feito' : '') + '" id="fc-meta" aria-label="Hoje: ' + S.today + ' de ' + meta + ' exercícios. Mudar o objetivo">' + anel(S.today / meta) + '<span>' + S.today + ' de ' + meta + ' hoje</span></button></div>'
+    el.innerHTML = '<div class="fc' + (anima ? ' fc-entra' : '') + '" style="--xd:' + M.cor + '"><div class="fc-topo"><p>' + saud() + (ME.nick ? ', ' + E(ME.nick.split(' ')[0]) : '') + objetivo() + '</p><button type="button" class="fc-meta' + (S.today >= meta ? ' feito' : '') + '" id="fc-meta" aria-label="Hoje: ' + S.today + ' de ' + meta + ' exercícios. Mudar o objetivo">' + anel(S.today / meta) + '<span>' + S.today + ' de ' + meta + ' hoje</span></button></div>'
       + '<article class="fc-capa">' + pxCapa(M.id, { auto: true }) + '<div class="fc-cima"><button type="button" class="fc-vidro" id="fc-troca" aria-haspopup="dialog">' + pxIco('baixo', 16) + 'Mudar matéria</button><button type="button" class="fc-vidro" id="fc-anuncio" data-som="capa">' + pxIco('tocar', 16, true) + 'Ver anúncio</button></div>'
       + '<div class="fc-txt"><h1' + (M.nome.length > 16 ? ' class="longo"' : '') + '>' + nm + '</h1><p>' + (meioS ? 'Ficaste a meio: <b>' + E(sess.title) + '</b>' : n ? (M.feitos || n.meio ? 'A seguir: ' : 'Começa por ') + '<b>' + E(n.lab) + '</b>' : 'Dominaste tudo neste ano') + '</p><div class="fc-barra" role="img" aria-label="' + M.feitos + ' de ' + M.total + ' conceitos feitos"><i style="--p:' + (M.total ? M.feitos / M.total : 0).toFixed(3) + '"></i>' + M.feitos + ' de ' + M.total + '</div><button type="button" class="fc-go" id="fc-go" data-som="abrir">' + (meioS || (n && (M.feitos || n.meio)) ? 'Continuar' : n ? 'Começar' : 'Fazer um teste') + pxIco('seta', 20) + '</button></div></article>'
       + trilho(M) + '<aside class="fc-lado">' + bau + '<div class="fc-nexc">' + (innerWidth >= 1100 ? pxNex(S.today >= meta ? 'festejar' : M.rever ? 'pensar' : 'ola', 118, true, gestoDeHoje(M, S, meta)) : pxNex(M.rever ? 'pensar' : 'normal', 104)) + '<div class="fc-fala">' + F[0] + (F[1] ? '<br><button type="button" id="fc-fz">' + F[1] + '</button>' : '') + '</div></div>'
@@ -175,16 +177,19 @@ const FOCO = (() => {
     if (e.detail === 'certo') setTimeout(() => { const o = document.querySelector('#v-disc .xdopt.ok,#v-disc .xdvf .ok,#v-play .opt.ok'); if (o) pxEstilhacosDe(o, 18, ['#38E4B2', '#FFFFFF', '#7FDDFF', '#FFC63A']); }, 40); });
 
   /* ---------- a primeira vez: o vídeo e a escolha ---------- */
-  const boasVindas = fim => pxVideo({ nome: 'boas-vindas', titulo: 'Bem-vindo à PRONEX', dois: true, saltar: 'Passar à frente', fim });
-  function chegada() {
+  const boasVindas = fim => pxVideo({ nome: 'boas-vindas', titulo: 'Bem-vindo à PRONEX', dois: true, leve: true, saltar: 'Passar à frente', fim });
+  function chegada(vezes) {
     if (typeof hasProfile === 'undefined' || !hasProfile || document.querySelector('#x8onb,.pxt,.fe,.pxs')) return; const morada = /^#(disciplina|aula|procurar|ranking|turma|nex)/.test(location.hash);
-    if (morada || view === 'play') return; const seguir = () => { if (!escolhida()) escolher({ primeira: true }); };
+    if (morada || view === 'play') return; let u = null; try { if (allItems().length) u = ultima(); } catch (e) { }
+    if (u && !escolhida()) { põe('x30-foco', u); põe('x30-video', '1'); if (view === 'home') hoje(); return; }   // 8.3: já estudou noutro aparelho: não vê outra vez o vídeo nem a escolha
+    if (!escolhida() && !vezes && typeof fbUser !== 'undefined' && fbUser && navigator.onLine) { setTimeout(() => chegada(1), 2600); return; }   // dá tempo ao histórico da conta para chegar
+    const seguir = () => { if (!escolhida()) escolher({ primeira: true }); };
     if (lê('x30-video') !== '1') { põe('x30-video', '1'); boasVindas(seguir); } else seguir();
   }
   /* Definições: o som, o vídeo de boas-vindas e a matéria em foco */
   function definicoes() {
     const el = document.getElementById('v-profile'); if (!el || typeof profTab === 'undefined' || profTab !== 'defs' || el.querySelector('#fd')) return; const c = el.querySelector('.x8card'); if (!c) return;
-    c.insertAdjacentHTML('beforebegin', '<div class="x8card" id="fd"><h3 aria-level="2">A tua app</h3><label class="x8row"><div><b>Sons</b><span>Botões, respostas e vídeos</span></div><input type="checkbox" class="x11sw" id="fd-som"' + (pxSomLigado() ? ' checked' : '') + '></label><div class="x8row"><div><b>Matéria à frente</b><span>' + E(nome(id())) + '</span></div><button type="button" class="btn" id="fd-mat">Mudar</button></div><div class="x8row"><div><b>Vídeo de boas-vindas</b><span>O que há na PRONEX, em um minuto</span></div><button type="button" class="btn" id="fd-vid" data-som="capa">Ver</button></div></div>');
+    c.insertAdjacentHTML('beforebegin', '<div class="x8card" id="fd"><h3 aria-level="2">A tua app</h3><label class="x8row"><div><b>Sons</b><span>Botões, respostas e vídeos</span></div><input type="checkbox" class="x11sw" id="fd-som"' + (pxSomLigado() ? ' checked' : '') + '></label><div class="x8row"><div><b>Matéria à frente</b><span>' + E(nome(id())) + '</span></div><button type="button" class="btn" id="fd-mat">Mudar</button></div><div class="x8row"><div><b>Vídeo de boas-vindas</b><span>O que há na PRONEX, num minuto</span></div><button type="button" class="btn" id="fd-vid" data-som="capa">Ver</button></div></div>');
     el.querySelector('#fd').insertAdjacentHTML('afterend', SUG.cartao()); SUG.ligarCartao(el, () => refresh());
     el.querySelector('#fd-som').onchange = e => pxSomMudar(e.target.checked); el.querySelector('#fd-mat').onclick = () => escolher({}); el.querySelector('#fd-vid').onclick = () => boasVindas();
   }

@@ -245,7 +245,7 @@ const X15=(()=>{
     const t=document.getElementById('x15-bdg');t.onclick=()=>{const o=!b.classList.contains('x15all');b.classList.toggle('x15all',o);L.set('x15-badges',o?'1':'0');t.textContent=o?'Mostrar menos':'Ver todas as conquistas ('+b.children.length+')';};}
 
   // 12 · topo: nomes para leitores de ecrã
-  function top(){document.querySelectorAll('#topstats .chipstat').forEach(c=>{if(c.querySelector('.flame')){const n=c.textContent.trim();c.title=n+' dias seguidos';c.setAttribute('aria-label',n+' dias seguidos');}
+  function top(){document.querySelectorAll('#topstats .chipstat').forEach(c=>{if(c.querySelector('.flame')){const n=c.textContent.trim();c.title=n+(n==='1'?' dia seguido':' dias seguidos');c.setAttribute('aria-label',c.title);}
     else if(c.querySelector('.bolt')){const n=c.textContent.trim();c.title=n+' XP';c.setAttribute('aria-label',n+' pontos de experiência');}});}
 
   return{tables,badges,top};

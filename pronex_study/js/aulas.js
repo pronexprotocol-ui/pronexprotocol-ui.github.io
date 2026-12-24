@@ -181,7 +181,7 @@ const AULAS = (() => {
       + n.passos.map((x, k) => '<button type="button" class="btn ' + (x === p ? 'pri' : '') + '" data-pr="' + k + '">' + (x.kind === 'p' ? 'Fazer o projeto' : n.passos.length > 1 && x.nome ? E(x.nome) : 'Praticar este tópico') + ' · ' + (x.kind === 'p' ? pl(x.n, 'tarefa', 'tarefas') : pl(x.n, 'exercício', 'exercícios')) + '</button>').join('')
       + '<button type="button" class="btn" id="au-nex">' + pxNex('cara', 30) + 'Tenho uma dúvida</button></section>'
       + (seg || ant ? '<nav class="au-vz" aria-label="Outras aulas">' + (ant ? '<button type="button" data-topico="' + E(ant.n.id) + '"><small>Antes desta</small><b>' + E(ant.n.lab) + '</b></button>' : '<span></span>') + (seg ? '<button type="button" class="d" data-topico="' + E(seg.n.id) + '"><small>A seguir</small><b>' + E(seg.n.lab) + '</b></button>' : '') + '</nav>' : '')
-      + '<p class="au-font">Baseado em: ' + E(n.ficha && n.ficha.pag ? I.fonte + ', pág. ' + n.ficha.pag : I.fonte) + '. Encontraste um erro? <button type="button" class="au-liga" data-xdrep="aula ' + E(n.id) + '" data-disc-rep="' + d + '">Avisa-nos</button></p></div>'
+      + '<p class="au-font">Baseado em: ' + E(I.fonte) + '. Encontraste um erro? <button type="button" class="au-liga" data-xdrep="aula ' + E(n.id) + '" data-disc-rep="' + d + '">Avisa-nos</button></p></div>'
       + '<aside class="au-lado"><nav aria-label="Partes desta aula"><b>Nesta aula</b>' + a.b.filter(b => b.h).map(b => '<button type="button" data-p="' + a.b.indexOf(b) + '">' + linha(b.h) + '</button>').join('') + '</nav></aside></div></article>';
     const q = s => el.querySelector(s), art = q('.au');
     q('#au-volta').onclick = voltar; const ov = q('#au-ouvir'); if (ov) ov.onclick = () => ouvir(ov, art);

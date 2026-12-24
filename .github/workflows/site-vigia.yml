@@ -1,5 +1,5 @@
 # Site PRONEX · vigia (ponto 49 das melhorias).
-# De 6 em 6 horas abre as páginas principais do site. Se alguma não responder com 200,
+# De 6 em 6 horas abre as páginas principais do site e os ficheiros de que o Study e o Freelancer precisam para arrancar. Se alguma não responder com 200,
 # o trabalho falha e o GitHub envia um email ao dono do repositório.
 name: Site PRONEX · vigia
 on:
@@ -16,7 +16,7 @@ jobs:
       - name: Abrir as páginas
         run: |
           falhas=0
-          for p in "" servicos.html orcamento.html contacto.html portfolio.html en/ en/quote.html sitemap.xml; do
+          for p in "" servicos.html orcamento.html contacto.html portfolio.html en/ en/quote.html sitemap.xml sw.js pronex_study/ pronex_study/sw.js pronex_study/js/foco.js pronex_study/disc/aulas_indice.json pronex_link/ pronex_link/sw.js comum/pronex.js comum/pronex.css comum/capas/mat-h.webp comum/videos/boas-vindas-leve.mp4; do
             c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://pronexprotocol-ui.github.io/$p")
             echo "$c  /$p"
             [ "$c" = "200" ] || falhas=$((falhas+1))

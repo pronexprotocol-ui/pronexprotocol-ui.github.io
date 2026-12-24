@@ -314,7 +314,7 @@ html.grande body{zoom:1.12}
 .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .who b{color:var(--ink);font:700 14px var(--f-body)}
 .mrow.eu .who{flex-direction:row-reverse}
-.mais{width:32px;height:32px;border:0;border-radius:10px;background:transparent;color:var(--dim);display:grid;place-items:center;cursor:pointer}
+.mais{width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--dim);display:grid;place-items:center;cursor:pointer}
 .mais:hover,.mais:focus-visible{background:var(--surface2);color:var(--ink)}.mais svg{width:18px;height:18px}
 .mrow .msg{max-width:100%}
 .skel{height:44px;width:60%;border-radius:16px;background:linear-gradient(90deg,var(--surface),var(--surface2),var(--surface));background-size:200% 100%;animation:brilho 1.2s linear infinite}
@@ -500,7 +500,7 @@ details.recolher[open] summary{margin-bottom:8px}
 .grupo-i svg{width:24px;height:24px}.grupo-i.g{width:72px;height:72px;border-radius:20px}.grupo-i.g svg{width:34px;height:34px}
 .grupo-h{flex-direction:row;flex-wrap:wrap;gap:16px;align-items:flex-start}.grupo-h > div:nth-child(2){flex:1;min-width:220px;display:grid;gap:6px}.grupo-h h1{margin:0}
 .grupo-h .acoes{width:100%}
-.destaques{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.destaques{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
 .dest,.ativ{display:grid;gap:4px;padding:12px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
 .dest img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
 .ativ{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:10px 0}
@@ -688,3 +688,11 @@ details.hist1 ol{list-style:none;margin:8px 0 0;padding:0}
 details.hist1 li{display:flex;justify-content:space-between;gap:12px;padding:8px 0 8px 14px;border-left:2px solid var(--line)}
 details.hist1 li:last-child{border-left-color:var(--acc)}
 
+
+/* ---------- 8.3 · acertos ---------- */
+.opc button{justify-content:center}
+.narrow.meio{margin-inline:auto;width:100%}
+.mquem-t{margin:0;font:700 18px/1.2 var(--f-display)}
+@media (max-width:480px){.prop.fila>.btn.mini[data-a="partilhar"]{font-size:0;gap:0;min-width:44px;min-height:44px;padding:0;justify-content:center}.prop.fila>.btn.mini[data-a="partilhar"] svg{width:20px;height:20px}}
+@container post (min-width:500px){.post-a .post-r span{display:inline}}
+.ligacao.sm{min-height:44px}.post-h .ligacao{min-height:40px}

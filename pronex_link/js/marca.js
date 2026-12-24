@@ -83,15 +83,18 @@
       var extra = function (id, nome, dentro) { return '<button type="button" data-pxa="' + id + '">' + svg(id) + '<span>' + nome + '</span>' + dentro + '</button>'; };
       por('snav', MENU.map(function (t) { return cabeca(t) + (t === tab ? '<div class="pxf" role="group" aria-label="' + t.nome + '">' + filhos(t) + '</div>' : ''); }).join('') + '<hr>' + extra('procurar', 'Procurar', '<kbd>/</kbd>') + extra('avisos', 'Avisos', ponto(o.avisos || 0)));
       var linha = document.getElementById('pxn'), topo = document.querySelector('.main > .topbar');
-      if (!linha && topo) { linha = document.createElement('nav'); linha.id = 'pxn'; linha.className = 'pxn'; topo.after(linha); }
+      if (!linha && topo) { linha = document.createElement('nav'); linha.id = 'pxn'; linha.className = 'pxn'; topo.after(linha); linha.addEventListener('scroll', beiras, { passive: true }); addEventListener('resize', beiras); }
       if (linha) {
         linha.setAttribute('aria-label', tab ? 'Ecrãs de ' + tab.nome : 'Ecrãs'); linha.hidden = !tab;
         por('pxn', tab ? filhos(tab) : '');
         // o ecrã aberto fica à vista, também quando a linha não cabe toda (ecrãs estreitos ou texto maior)
         var at = linha.querySelector('[aria-current]'); if (at && linha.scrollWidth > linha.clientWidth) linha.scrollLeft = Math.max(0, at.offsetLeft - linha.offsetLeft - 24);
+        beiras();
       }
     }
   };
+  // 8.3: quando há mais ecrãs para o lado, a linha esbate-se desse lado
+  function beiras() { var l = document.getElementById('pxn'); if (!l) return; l.classList.toggle('antes', l.scrollLeft > 6); l.classList.toggle('depois', l.scrollLeft + l.clientWidth < l.scrollWidth - 6); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-pxa]'); if (b) { var f = window.pxMenu[b.getAttribute('data-pxa')]; if (f) f(); return; }
     var a = e.target.closest && e.target.closest('a[data-px]');

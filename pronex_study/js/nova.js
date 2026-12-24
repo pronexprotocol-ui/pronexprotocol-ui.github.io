@@ -56,11 +56,11 @@
     }
   }
   new MutationObserver(modais).observe(document.body, { childList: true });
-  /* 1.36: durante um exercício, as conquistas e as missões esperam pelo fim da sessão.
+  /* 1.36: durante um exercício (8.3: ou com uma folha aberta), as conquistas e as missões esperam pelo fim.
      Um aviso por cima da correção tapava a explicação no momento em que o aluno a está a ler. */
   if (typeof toast === 'function') {
     const _toast = toast, fila = []; let tFila = 0;
-    const aMeio = () => !!document.querySelector('.xdcard') || (typeof view !== 'undefined' && view === 'play' && !!document.querySelector('#v-play .opt'));
+    const aMeio = () => !!document.querySelector('.xdcard,.x11sh,.x8sheet,.nsheet,.fe') || (typeof view !== 'undefined' && view === 'play' && !!document.querySelector('#v-play .opt'));
     const solta = () => { if (aMeio()) { tFila = setTimeout(solta, 1500); return; } tFila = 0; const m = fila.shift(); if (m) { _toast(m); if (fila.length) tFila = setTimeout(solta, 3200); } };
     toast = function (m) {
       if (/^(Conquista ganha|Missão cumprida)/.test(String(m)) && aMeio()) { if (!fila.includes(m)) fila.push(m); if (!tFila) tFila = setTimeout(solta, 1500); return; }

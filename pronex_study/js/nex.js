@@ -258,7 +258,7 @@
     const L = [b(it.tipo === 'vf' ? 'Verdadeiro ou falso?' : 'Exercício') + ' · ' + disc + (cd ? ' · ' + cd.titulo : ''), it.enunciado];
     if (it.tipo === 'mc') { it.opcoes.forEach((o, k) => L.push('ABCD'[k] + ') ' + o)); L.push('Responde com a letra. Se não souberes, escreve «não sei».'); }
     else L.push('Responde «verdadeiro» ou «falso». Se não souberes, escreve «não sei».');
-    return { text: L.join('\n'), sugestoes: it.tipo === 'mc' ? it.opcoes.map((_, k) => 'ABCD'[k]).concat(['Não sei']) : ['Verdadeiro', 'Falso', 'Não sei'], fonte: 'Exercício da matéria da app' + (it.pag ? ' (pág. ' + it.pag + ')' : '') + '.', conf: 1 };
+    return { text: L.join('\n'), sugestoes: it.tipo === 'mc' ? it.opcoes.map((_, k) => 'ABCD'[k]).concat(['Não sei']) : ['Verdadeiro', 'Falso', 'Não sei'], fonte: 'Exercício da matéria da app'+ '.', conf: 1 };
   }
   function corrige(n, est) {
     const { it, cd } = est.pend; let ans = null, desiste = /(nao sei|nao faco ideia|desisto|mostra|qual e a resposta|diz me a resposta|ver a resposta|a resposta)$/.test(n.replace(/-/g, ' '));
@@ -280,7 +280,7 @@
     else { L.push(b('Não é essa.') + ' A certa é ' + cert); if (it.tipo === 'mc' && Array.isArray(it.porque) && it.porque[ans]) L.push(b('Porque a tua opção falha') + ': ' + it.porque[ans]); }
     if (it.explicacao) L.push(b('Explicação') + ': ' + it.explicacao);
     if (cd && cd.texto && !ok) L.push(b('A regra · ' + cd.titulo) + ': ' + cd.texto);
-    return { text: L.join('\n'), sugestoes: ['Outro exercício'].concat(cd ? [cd.titulo] : []), fonte: 'Da matéria da app' + (it.pag ? ' (pág. ' + it.pag + ')' : '') + '.', conf: 1, acoes: cd ? [{ t: 'Treinar este conceito', a: 'conc', did: est.pool.did, cid: cd.cid }] : [] };
+    return { text: L.join('\n'), sugestoes: ['Outro exercício'].concat(cd ? [cd.titulo] : []), fonte: 'Da matéria da app'+ '.', conf: 1, acoes: cd ? [{ t: 'Treinar este conceito', a: 'conc', did: est.pool.did, cid: cd.cid }] : [] };
   }
 
   /* ---------- contas ---------- */
@@ -397,7 +397,7 @@
       const pt = S.desc ? null : R.find(x => x.d.tipo !== 'ex' && x.tc >= 1 && x.cob >= .3), perto = pt ? pt.d : null, viz = vizinhos(R.filter(x => x.cob >= .3 && x.tc >= 1), perto, 4);
       const L = [perto ? 'Não encontrei exatamente isso na matéria da app' + (did ? ' de ' + nomeDisc(did) : '') + '. O mais próximo que há:' : 'Não encontrei isso na matéria da app' + (did ? ' de ' + nomeDisc(did) : '') + '.'];
       if (perto) { L.push(texDoc(perto)); est.ult = perto; est.did = perto.did; }
-      else L.push('Experimenta escrever só o nome da matéria (por exemplo «mediana» ou «complemento direto»), ou confirma no manual.');
+      else L.push('Experimenta escrever só o nome da matéria (por exemplo «mediana» ou «complemento direto»), ou confirma com o teu professor.');
       return { text: L.join('\n'), conf: 0, sugestoes: viz, fonte: perto ? fonteDe(perto) : '', acoes: perto && !p.o ? acoesDe(perto) : [], modelo: true, ctx: R.slice(0, 2).map(x => simples(texDoc(x.d))).join('\n\n'), naoSei: true };
     }
     let d = top.d;
@@ -430,7 +430,7 @@
     const it = o.it && o.it.tipo !== 'card' ? o.it : null, card = o.it && o.it.tipo === 'card' ? o.it : null, r = o.r || null, m = o.m || null, Lc = (m && m.licao) || {}, did = o.D.id, j = KB.j[did];
     let c = o.conceito || null; if (!c && it && j && XD.conceitoDe) { const x = XD.conceitoDe(j, it); c = x && x.c; }
     const au = c ? AULAS.de(did, c.id) : null, dA = au ? ligaAula({ titulo: c.nome, tipo: 'conceito' }, au) : null;
-    const cf = (c && c.ficha) || {}, L = [], fonte = 'Da matéria da app: ' + (o.D.n) + ((it && it.pag) || cf.pag ? ' · pág. ' + ((it && it.pag) || cf.pag) : '') + '.';
+    const cf = (c && c.ficha) || {}, L = [], fonte = 'Da matéria da app: ' + (o.D.n) + '.';
     const regra = (tit) => { if (cf.texto) { L.push(b((tit || 'A regra') + ' · ' + c.nome) + ': ' + cf.texto); if (cf.exemplo) L.push(b('Exemplo') + ': ' + cf.exemplo); } else if (Lc.resumo) L.push(b('Da lição') + ': ' + curto(Lc.resumo, 420)); };
     const ctx = () => (typeof o.ctxTxt === 'string' ? o.ctxTxt : '');
     if (k === 'more') {
@@ -442,7 +442,7 @@
     if (k === 'ex' && dA && dA.resolvido.length) return { text: exemploDe(dA), conf: 1, fonte };
     if (k === 'ex') {
       const e1 = cf.exemplo || Lc.exemplo;
-      return e1 ? { text: b('Exemplo' + (c && cf.exemplo ? ' de ' + c.nome : ' da lição')) + '\n' + e1 + (cf.texto ? '\n' + b('A regra') + ': ' + frase1(cf.texto) : ''), conf: 1, fonte } : { text: 'Esta lição não tem um exemplo escrito na app. Vê o manual' + (m && m.pags ? ' (págs. ' + m.pags.join('–') + ')' : '') + '.', conf: 1 };
+      return e1 ? { text: b('Exemplo' + (c && cf.exemplo ? ' de ' + c.nome : ' da lição')) + '\n' + e1 + (cf.texto ? '\n' + b('A regra') + ': ' + frase1(cf.texto) : ''), conf: 1, fonte } : { text: 'Esta lição não tem um exemplo escrito na app. Abre a aula do tópico, em Aprender.', conf: 1 };
     }
     if (k === 'sum') {
       if (o.ficha) { const f = o.ficha; L.push(b(f.titulo) + ' · ficha'); if (f.intro) L.push(f.intro); (f.linhas || []).slice(0, 10).forEach(l => L.push('• ' + l.a + ': ' + l.b)); return { text: L.join('\n'), conf: 1, fonte }; }
@@ -538,7 +538,7 @@
         try {
           if (p.onEstado) p.onEstado(e0 === 'pronto' ? 'O Nex está a escrever…' : 'A carregar o modelo do Nex…');
           const t = await M.gerar([{ role: 'system', content: SYS }, { role: 'user', content: 'MATÉRIA:\n' + curto(r.ctx || simples(r.text), 1500) + '\n\nPEDIDO DO ALUNO: ' + (r.pedido || q) }], p.onText);
-          if (t && t.length > 20) { try { aiQuotaOk(); } catch (e) { } r.base = r.text; r.text = t; r.fx = null; r.fonte = 'Escrito pelo modelo no teu dispositivo, a partir da matéria da app. Pode errar: confirma no manual.'; if (r.naoSei) r.sugestoes = []; }
+          if (t && t.length > 20) { try { aiQuotaOk(); } catch (e) { } r.base = r.text; r.text = t; r.fx = null; r.fonte = 'Escrito pelo modelo no teu dispositivo, a partir da matéria da app. Pode errar: confirma com o teu professor.'; if (r.naoSei) r.sugestoes = []; }
         } catch (e) { /* fica a resposta da matéria */ }
       } else if (r.naoSei && e0 === 'nao' && !est.ofereceu && !p.o) { est.ofereceu = 1; r.acoes = (r.acoes || []).concat([{ t: 'Instalar o modelo opcional do Nex', a: 'inst' }]); r.text += '\nPara perguntas fora da matéria podes instalar o modelo opcional do Nex (descarrega uma vez, por Wi-Fi).'; }
     }
@@ -636,7 +636,7 @@
       '<div class="msgs" id="tmsgs" aria-live="polite">' + (TUTOR.length ? msgs : vazio) + '</div>' +
       (rapidos.length ? '<div class="x11tq" role="group" aria-label="Sugestões">' + rapidos.slice(0, 5).map(s => '<button type="button" data-sug="' + E(s) + '"' + (tutorBusy ? ' disabled' : '') + '>' + E(s) + '</button>').join('') + '</div>' : '<div class="x11tq" hidden></div>') +
       '<form class="composer" id="tu-f"><input type="text" id="tu-in" maxlength="600" placeholder="Pergunta ao Nex…" autocomplete="off" aria-label="Pergunta ao Nex"><button class="x8p l sm" type="submit"' + (tutorBusy ? ' disabled' : '') + '>Enviar</button></form>' +
-      '<p class="nxfine">O Nex responde com a matéria da app e pode não ter tudo: confirma no manual.' + (me === 'nao' ? ' <button type="button" class="xdlink" id="nex-inst">Instalar o modelo opcional (' + IA8.MOD.leve.mb + ')</button>' : '') + '</p></div>';
+      '<p class="nxfine">O Nex responde com a matéria da app e pode não ter tudo: confirma com o teu professor.' + (me === 'nao' ? ' <button type="button" class="xdlink" id="nex-inst">Instalar o modelo opcional (' + IA8.MOD.leve.mb + ')</button>' : '') + '</p></div>';
   };
   window.askTutor = async function (q) {
     q = String(q || '').trim();

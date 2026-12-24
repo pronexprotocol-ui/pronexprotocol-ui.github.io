@@ -33,6 +33,9 @@ Como se cumpre:
 - Imagens (8.2): cada lugar usa a capa feita para o seu formato (`FORMATOS` em `comum/_fabrico/filme/materias.js`), com as peças inteiras, separadas e assentes no chão. Não se corta uma capa para caber noutro formato: junta-se um formato. Ao refazer peças ou capas, sobe-se o número da cache `pronex-pecas-N` nos dois `sw.js`.
 - Site (8.2): o desenho das páginas olha para o espaço que sobra ao lado do menu (`@container pagina`), não para a janela. As regras do menu e do rodapé continuam em `@media`.
 - Antes de publicar corre-se também `defeitos.mjs`.
+- Arranque (8.3): todos os `<script src>` das apps levam `defer`, e as folhas de estilo do corpo têm `preload` no `<head>`; sem isso, a política de segurança da página faz com que os ficheiros venham um a um.
+- Textos (8.3): nada pode remeter para um livro, uma página, uma secção ou um exercício numerado, e a opção certa não pode ser muito mais comprida do que as outras (`validar-conteudo.mjs`).
+- Imagens (8.3): o formato `s` (só a peça principal) é o dos cartões estreitos do telemóvel.
 - Padrão único (6.0): informação em cartões `pxk` (`pxCartao` ou `fonte/_nao-publicar/cartoes.js`), sempre com capa; vídeo só pelo leitor `pxVideo`. Não se criam cartões nem leitores à parte.
 - Perguntas (23-12-2026): tratam por tu, dizem tudo o que é preciso para responder e nunca falam de um manual ou de um exercício que a pessoa não vê. Preferir uma situação concreta a pedir uma definição. Os casos escrevem-se em `pronex_study/_aulas/casos/` (ver `LEIA-ME.md`).
 - Lembretes: só para quem os liga, um por dia no máximo, nunca a quem já estudou nesse dia, e sempre com uma ideia concreta (`comum/sugestoes.js`). Nada de culpa nem de pressão.

@@ -124,7 +124,9 @@ for (const [nome, W, H] of TAMANHOS) {
   await p.evaluate(() => { const x = document.querySelector('.folha .x'); if (x) x.click(); });
 
   // 6.0: na primeira vez aparece o vídeo de boas-vindas, com os botões à vista, e depois a escolha da matéria; o que se escolhe fica à frente
-  await p.evaluate(() => { localStorage.removeItem('x30-video'); localStorage.removeItem('x30-foco'); }); await p.goto(BASE + '/pronex_link/'); await p.goto(BASE + '/pronex_study/'); await p.waitForSelector('.pxt video', { timeout: 15000 }).catch(() => {});
+  await p.evaluate(() => { localStorage.removeItem('x30-video'); localStorage.removeItem('x30-foco'); }); await p.goto(BASE + '/pronex_link/'); await p.goto(BASE + '/pronex_study/'); await p.waitForFunction(() => !!localStorage.getItem('x30-foco'), null, { timeout: 9000 }).catch(() => {}); await p.waitForTimeout(1200);
+  ok(await p.evaluate(() => !!localStorage.getItem('x30-foco') && !document.querySelector('.fe,.pxt')), 'quem já tem exercícios feitos noutro aparelho não vê outra vez o vídeo nem a escolha: abre na última matéria');   // 8.3
+  await p.evaluate(() => { localStorage.removeItem('x30-foco'); FOCO.boasVindas(() => FOCO.escolher({ primeira: true })); }); await p.waitForSelector('.pxt video', { timeout: 15000 }).catch(() => {});
   ok(await p.evaluate(() => [...document.querySelectorAll('.pxt-b button')].every(b => { const r = b.getBoundingClientRect(); return r.height >= 44 && r.right <= innerWidth && b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })), 'primeira vez: o vídeo de boas-vindas abre e não tapa os botões');
   await p.click('.pxt [data-t=x]', { timeout: 5000 }).catch(() => {}); await p.waitForSelector('.fe', { timeout: 6000 }).catch(() => {}); await p.waitForTimeout(500);
   ok(await p.evaluate(() => document.querySelectorAll('.fe').length === 1), 'depois do vídeo, a pessoa escolhe a matéria');

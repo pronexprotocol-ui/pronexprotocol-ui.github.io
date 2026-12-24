@@ -326,6 +326,9 @@
   const linhaPaginas = $('.pxn');
   const paginaAtual = linhaPaginas && $('[aria-current]', linhaPaginas);
   if (paginaAtual) linhaPaginas.scrollLeft = Math.max(0, paginaAtual.offsetLeft - 24);
+  // quando há mais páginas para o lado, a linha esbate-se desse lado (igual à app)
+  const beiras = () => { const l = linhaPaginas; l.classList.toggle('antes', l.scrollLeft > 6); l.classList.toggle('depois', l.scrollLeft + l.clientWidth < l.scrollWidth - 6); };
+  if (linhaPaginas) { linhaPaginas.addEventListener('scroll', beiras, { passive: true }); addEventListener('resize', beiras); beiras(); }
 
   // Tema claro / escuro. A escolha fica guardada neste dispositivo; sem escolha, segue o tema do sistema.
   // (O tema é aplicado logo no <head>, para a página não "piscar"; aqui só acertamos o botão.)
@@ -2291,13 +2294,11 @@
       // Guarda a escolha neste dispositivo (localStorage) para não voltar a mostrar o aviso
       store.set('pronex-aviso-lingua', 'fechado');
       note.remove();
-      document.body.classList.remove('has-lang-note');    // o CSS deixa de reservar espaço
     });
     note.append(link, close);
     const main = $('main');
     if (!main) return;                                    // página sem <main>: não sabemos onde o pôr
     main.before(note);                                  // no HTML fica entre o cabeçalho e o conteúdo, como no ecrã
-    document.body.classList.add('has-lang-note');
   }
 
   // Telemóvel: quem chega ao orçamento por um link com o formato já escolhido começa na faixa "Preparámos o orçamento…",
