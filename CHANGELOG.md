@@ -3,6 +3,12 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.0.1 · 24-12-2026 · acertos vistos já no ar (Study 9.0.1, Freelancer 9.0.1)
+- **Computador:** com a barra de deslizar do Windows à vista, os painéis de cor ficavam 15 px mais largos do que a janela e a página deslizava para o lado. Agora descontam essa barra.
+- **Início:** em telemóveis pequenos, tablets e janelas baixas, a mascote tapava parte do texto e do botão. Agora ocupa só o espaço que sobra e aparece inteira.
+- **Vídeo da marca:** o rótulo dizia 40 segundos; são 20.
+- **Ensaio:** `defeitos.mjs` passa a falhar se a mascote tocar no texto ou se o botão ficar fora do ecrã, e passa a correr com a barra de deslizar à vista.
+
 ## site-v9.0 · 24-12-2026 · a PRONEX refeita de alto a baixo (Study 9.0.0, Freelancer 9.0.0)
 Pedido do Kaizer em sete gravações do ecrã: «analisa, estuda, entende bastante, e executa tudo». Os dados de quem já usa a app não mudaram.
 - **Desenho novo:** painéis de cor sólida, letra grande, uma figura por ecrã e pouco texto. Saíram o cristal, as texturas, os degradês, o fundo só preto, os ícones em quadradinhos, as setas «→» e as listas de ✕. As figuras são 3D de cor sólida, com luz e sombra, ou 2D a traço.

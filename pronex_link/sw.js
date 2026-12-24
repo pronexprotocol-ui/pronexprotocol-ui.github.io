@@ -1,6 +1,6 @@
 /* PRONEX · Trabalhos · service worker: guarda a app para abrir sem internet.
    Ao publicar uma versão nova, mudar VERSION (e FILES, se houver ficheiros novos). */
-const VERSION = 'pronex-link-9.0.0';
+const VERSION = 'pronex-link-9.0.1';
 const FILES = [
   './',
   'index.html',

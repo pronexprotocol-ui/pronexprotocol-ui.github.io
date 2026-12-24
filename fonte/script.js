@@ -10,6 +10,10 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const base = ($('.pxh-l img') || {}).src ? $('.pxh-l img').src.replace(/comum\/.*$/, '') : '/';
 
+  /* a barra de deslizar do computador não conta para «100vw» (o mesmo que comum/menu.js faz nas apps) */
+  const barra = () => { const b = innerWidth - raiz.clientWidth; raiz.style.setProperty('--sb', (b > 0 && b < 30 ? b : 0) + 'px'); };
+  barra(); addEventListener('resize', barra); if (window.ResizeObserver) new ResizeObserver(barra).observe(raiz);
+
   /* ---------- 1. Tema, menu e pesquisa ---------- */
   const claro = () => raiz.getAttribute('data-theme') === 'light';
   const tema = v => { if (v) raiz.setAttribute('data-theme', 'light'); else raiz.removeAttribute('data-theme'); };

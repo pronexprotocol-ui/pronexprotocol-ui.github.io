@@ -23,11 +23,11 @@ nova('index.html', 'index.html', C => {
   <div class="cena-t"><h1>${_(t('A tua ideia ganha forma', 'Your idea takes shape'))}</h1><p>${_(t('Modelação 3D e criação de sites.', '3D modelling and website design.'))}</p><a class="pxb1 g" href="${_(t('servicos.html', 'services.html'))}">${_(t('Ver serviços', 'See services'))}</a></div>
   <ol class="cena-p">${passos.map((p, i) => `<li style="--i:${i}">${_(p)}</li>`).join('')}</ol>
   <canvas class="cena-c" width="900" height="756" aria-hidden="true"></canvas>
-  <div class="cena-n">${nexUso('olha')}</div>
+  <div class="cena-n">${nexUso('olha').replace('<svg ', '<svg preserveAspectRatio="xMidYMax meet" ')}</div>
 </div></div></section>
 <nav class="correr" aria-label="${_(t('Serviços', 'Services'))}"><div class="correr-f">${faz}</div><div class="correr-f" aria-hidden="true" inert>${faz}</div></nav>
 <section class="sec lin marca9">${cabeca({ titulo: _(t('O que é a PRONEX', 'What PRONEX is')), frase: _(t('Um estúdio da Lousã que cria sites, marcas e modelos 3D para quem faz bem e quer que se veja.', 'A studio in Lousã that makes websites, brands and 3D models for people who do good work and want it seen.')) })}
-  ${filme(C, 'marca', _(t('A PRONEX em 40 segundos', 'PRONEX in 40 seconds')))}
+  ${filme(C, 'marca', _(t('A PRONEX em 20 segundos', 'PRONEX in 20 seconds')))}
   <p class="nota">${_(t('Dentro da PRONEX há também um espaço para <a href="pronex/">estudar</a> e outro para <a href="pronex_link/#trabalhos">pedir e fazer trabalhos</a>.', 'Inside PRONEX there is also a place to <a href="../pronex/">study</a> and another to <a href="../pronex_link/#trabalhos">request and do jobs</a>.'))}</p></section>
 <section class="sec"><div class="lin">${cabeca({ titulo: _(t('Escolhe por onde começar', 'Choose where to start')) })}</div><div class="pxfl" tabindex="0" role="group" aria-label="${_(t('Desliza para o lado', 'Swipe sideways'))}">${SERVICOS.map(s => cartaoServico(C, s)).join('')}</div></section>
 <section class="sec faixa"><div class="faixa-r" aria-hidden="true">${[0, 1].map(() => `<div>${PROJETOS.concat(PROJETOS).map(p => foto(C, p, 'tela')).join('')}</div>`).join('')}</div><div class="lin">${cabeca({ titulo: _(t('Já feito', 'Already done')) })}<a class="pxb1" href="portfolio.html">${_(t('Ver portfólio', 'See portfolio'))}</a></div></section>

@@ -2,7 +2,7 @@
    Guarda a app no telemóvel para funcionar sem internet.
    Para publicar uma atualização: muda NUMERO. A app mostra "Nova versão disponível"
    e só passa para a nova versão quando o utilizador carregar em "Atualizar". */
-const NUMERO = '9.0.0';
+const NUMERO = '9.0.1';
 // 8.4: este ficheiro está em /pronex/ (o endereço da app) e em /pronex_study/ (o antigo, para quem a instalou lá). Cada um tem a sua cache:
 // com o mesmo nome, a atualização de um apagava os ficheiros do outro.
 const ANTIGO = /\/pronex_study\/$/.test(new URL(self.registration.scope).pathname);

@@ -6,7 +6,7 @@
      3. peças e figuras    6. cartões de cor                          9. abertura e carregamento */
 
 /* ---------- 1. Cores e letra ---------- */
-:root{
+:root{--vw:calc(100vw - var(--sb,0px));
   --fundo:#0A0F2C;--sup:#131A45;--sup2:#1C2558;--sup3:#28336F;--fio:rgba(190,203,255,.12);--txt:#F5F7FF;--txt2:#AFB9E8;
   --tinta:#0A0F2C;--papel:#FFFFFF;--marca:#5B7CFF;--foca:#8CCBFF;
   --azul:#5B7CFF;--ceu:#6DBBFF;--roxo:#A48BFF;--lilas:#C0B2FF;--menta:#35D6A4;--coral:#FF7F66;--laranja:#FF9A52;--sol:#FFCC33;--rosa:#FF8CC6;
@@ -198,4 +198,4 @@ html.claro,html.x13light,html[data-theme="light"]{--fundo:#F4F6FF;--sup:#FFFFFF;
 .pxprd-s{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
 .pxprd-s button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--sup);color:var(--txt);font:700 1rem/1 var(--corpo);cursor:pointer}
 .pxprd-v{margin:40px 10px;text-align:center;font:600 1.05rem/1.4 var(--corpo);color:var(--txt2)}
-@media (max-width:700px){.pxprd{width:100vw;height:100dvh;margin:0;border-radius:0}.pxprd-t{padding-top:max(14px,env(safe-area-inset-top))}}
+@media (max-width:700px){.pxprd{width:100%;height:100dvh;margin:0;border-radius:0}.pxprd-t{padding-top:max(14px,env(safe-area-inset-top))}}

@@ -23,7 +23,7 @@ html:root,html.x13light:root,html.claro:root{
 html:root{--px-ac:#9FC4FF;--ok-soft:rgba(53,214,164,.16);--bad-soft:rgba(255,107,127,.16);--warn-soft:rgba(255,204,51,.16);--cyan-soft:rgba(91,124,255,.16);--purple-soft:rgba(91,124,255,.2);--acc-soft:rgba(91,124,255,.16);--pri-soft:rgba(91,124,255,.2);--cyan-line:rgba(159,196,255,.5)}
 html.x13light:root,html.claro:root{--px-ac:#2F49E6;--bem:#0B7A55;--mal:#C6283F;--warn:#8A5A00;--ok-soft:#DDF7ED;--bad-soft:#FFE6E9;--warn-soft:#FFF3CF;--cyan-soft:#E6ECFF;--purple-soft:#E6ECFF;--acc-soft:#E6ECFF;--pri-soft:#E6ECFF;--cyan-line:#AFC0FF}
 html[data-secao="study"]:root{--f-mono:var(--corpo)}
-html body{background:var(--fundo);color:var(--txt);font-size:16px}
+html body{overflow-x:clip;background:var(--fundo);color:var(--txt);font-size:16px}
 html body::after,html body::before{display:none!important}
 svg[data-pxi]{fill:currentColor!important;stroke:none!important}
 html body :is(h1,h2,h3){font-family:var(--titulo);letter-spacing:-.02em}
@@ -745,4 +745,4 @@ html body.modo-chat .view:not([hidden]){display:flex;flex-direction:column}
 .mtopo-a .vp{display:inline-flex;flex-direction:row;align-items:center;width:auto;padding:0 18px;gap:8px;font:700 .95rem/1 var(--corpo)}
 @media (max-width:760px){.mtopo-a .vp{width:44px;padding:0;gap:0;justify-content:center}.mtopo-a .vp span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.chat-aberto #demo{display:none}}
 /* texto maior: a página aumenta 12 %, e as faixas de lado a lado contam com isso para não passarem do ecrã */
-html.grande body{--vw:calc(100vw/1.12)}
+html.grande body{--vw:calc((100vw - var(--sb,0px))/1.12)}

@@ -62,5 +62,10 @@
     d.innerHTML = gaveta(o); d.showModal();
   }
   g.pxBarra = { MENU: MENU, PASTA: PASTA, FLAG: FLAG, topo: topo, baixo: baixo, gaveta: gaveta, abrir: abrir, fechar: function () { var d = document.getElementById('pxgav'); if (d && d.open) d.close(); } };
+  /* a barra de deslizar do computador ocupa 15 a 17 px que «100vw» não desconta: sem isto, os painéis de ecrã inteiro ficavam mais largos do que a janela */
+  if (typeof document !== 'undefined') {
+    var barra = function () { var r = document.documentElement, b = innerWidth - r.clientWidth; r.style.setProperty('--sb', (b > 0 && b < 30 ? b : 0) + 'px'); };
+    barra(); addEventListener('resize', barra); if (window.ResizeObserver) new ResizeObserver(barra).observe(document.documentElement);
+  }
   if (typeof module !== 'undefined' && module.exports) { g.pxIco = require('./icones.js').pxIco; module.exports = g.pxBarra; }
 })(typeof window === 'undefined' ? globalThis : window);
