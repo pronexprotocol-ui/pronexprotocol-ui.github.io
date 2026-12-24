@@ -245,12 +245,14 @@ const Nuvem = (function () {
     }
     const pronto = Object.keys(primeira).every(k => primeira[k]);
     if (pronto && estado === 'carregar') { estado = 'dentro'; sincronizarIdentidade(); if (admin) carregarSuspensoes(); carregarRede(true); }
-    if (col === 'avisos' && estado === 'dentro' && DB.avisos.some(a => a.alvo && ['post', 'ligacao', 'vaga', 'duvida', 'sessao'].includes(a.alvo.t) && a.em > redeEm)) carregarRede(true);
+    // 9.0: conta quando o aviso chega a este aparelho, e não a hora a que foi escrito (pode vir atrasado, ou de um telemóvel com o relógio errado)
+    if (col === 'avisos') { const novos = DB.avisos.filter(a => !avisosVistos.has(a.id)); novos.forEach(a => avisosVistos.add(a.id)); if (estado === 'dentro' && novos.some(a => a.alvo && ['post', 'ligacao', 'vaga', 'duvida', 'sessao'].includes(a.alvo.t))) carregarRede(true); }
     if (pronto) { clearTimeout(tempoDesenho); tempoDesenho = setTimeout(() => desenhar(), 60); }
   }
   /* A rede lê-se aos bocados, não em tempo real: ao entrar, ao abrir um ecrã da rede, quando chega um aviso
      da rede (comentário, ligação, candidatura) e de 90 em 90 segundos com a app à vista. Assim cada pessoa
      mantém poucas leituras abertas no servidor (com dezenas, o emulador deixava de entregar as outras). */
+  const avisosVistos = new Set();
   let redeEm = 0, redeACarregar = false, redeRelogio = null, redeOutraVez = false;
   function fontesRede() {
     const me = user.uid, C = c => Fs.collection(fs, c), Q = (...a) => Fs.query(...a), W = Fs.where;
@@ -314,7 +316,7 @@ const Nuvem = (function () {
   }
   const salaLida = {};
   function erroLeitura(e, col) { console.warn('Pronex_Link: leitura de', col, e && e.code); if (e && e.code === 'permission-denied' && col !== 'denuncias') toast('A tua conta não tem acesso a esta parte da app. Confirma o email e aceita os termos no Study.'); }
-  function parar() { clearInterval(redeRelogio); redeRelogio = null; redeEm = 0; if (pergParar) { pergParar(); pergParar = null; pergPedido = ''; } if (salaParar) { salaParar(); salaParar = null; salaAberta = ''; } vistos = {}; ouvintes.forEach(f => f()); ouvintes = []; Object.values(ouvMsgs).forEach(f => f()); ouvMsgs = {}; tentativas = {}; porConfirmar = new Set(); }
+  function parar() { clearInterval(redeRelogio); redeRelogio = null; clearTimeout(redeDepois); redeDepois = 0; avisosVistos.clear(); redeEm = 0; if (pergParar) { pergParar(); pergParar = null; pergPedido = ''; } if (salaParar) { salaParar(); salaParar = null; salaAberta = ''; } vistos = {}; ouvintes.forEach(f => f()); ouvintes = []; Object.values(ouvMsgs).forEach(f => f()); ouvMsgs = {}; tentativas = {}; porConfirmar = new Set(); }
 
   /* ---------- escrever ---------- */
   function privado() { const me = user.uid, a = (DB.apagarEm || {})[me]; return Object.assign({ guardados: DB.guardados[me] || { pedidos: [], pessoas: [] }, bloqueios: DB.bloqueios[me] || [], lidas: DB.lidas[me] || {}, seguidos: (DB.seguidos || {})[me] || [] }, a ? { apagarEm: a } : {}, cursoPrivadoDe(me) ? { curso: cursoPrivadoDe(me) } : {}); }
