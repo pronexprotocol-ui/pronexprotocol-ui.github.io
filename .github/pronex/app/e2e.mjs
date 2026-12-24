@@ -336,6 +336,8 @@ async function principal() {
 
     console.log('Apagar a conta');
     await dana.page.evaluate(() => { go('profile'); profTab = 'defs'; renderProfile(); });
+    // 9.0: as Definições são uma lista de temas; abre-se o tema onde está o botão
+    await dana.page.evaluate(() => { const c = document.querySelector('#x8-s-del').closest('.dob'); if (c && c.lastChild.hidden) c.querySelector('.dob-b').click(); });
     await dana.page.click('#x8-s-del');
     await dana.page.fill('#x8-del-t', 'APAGAR');
     await dana.page.fill('#x8-del-p', 'Palavra-passe-1234');
