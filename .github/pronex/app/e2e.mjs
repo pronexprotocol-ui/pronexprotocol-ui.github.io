@@ -463,8 +463,9 @@ async function principal() {
     await escrever('link_avisos/ensaio_sino', { id: 'ensaio_sino', para: uAlice, de: 'outra_pessoa', texto: 'O Bruno enviou-te uma proposta', alvo: { t: 'pedido', id: 'pe_ensaio' }, em: Date.now(), lido: false });
     await fecharFolhas(alice.page);
     await alice.page.waitForSelector('#pxavis .pxb', { timeout: 15000 });
-    await alice.page.evaluate(() => X8.openNotifs());
     const linhaSino = alice.page.locator('.x8sheet.nt a.x8n:has-text("O Bruno enviou-te uma proposta")');
+    // o número no sino pode já lá estar por outro aviso: abre-se a lista até este chegar
+    for (let v = 0; v < 12; v++) { await fecharFolhas(alice.page); await alice.page.evaluate(() => X8.openNotifs()); await alice.page.waitForTimeout(400); if (await linhaSino.count()) break; await alice.page.waitForTimeout(900); }
     assert.equal(await linhaSino.count(), 1, 'um aviso dos Trabalhos devia aparecer no sino do Study');
     assert.match(await linhaSino.getAttribute('href'), /pronex_link\/#pedido\/pe_ensaio$/, 'o aviso devia levar ao pedido certo');
     await alice.page.evaluate(() => document.querySelector('.x8sheet.nt .x17nx').click());
