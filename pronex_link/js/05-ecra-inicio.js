@@ -14,7 +14,7 @@ function blocoAnuncio() {
   return an && anVisto !== String(an.em) ? '<div class="aviso anuncio" role="status"><div><b>Da administração</b><p>' + ligacoes(esc(an.texto)) + '</p></div><button type="button" class="x" data-a="fechar-anuncio" data-em="' + an.em + '" aria-label="Fechar o anúncio">' + ico('fechar') + '</button></div>' : '';
 }
 function ecraTrabalhos() {
-  const eu = Loja.eu(), h = new Date().getHours(), ola = h < 12 ? 'Bom dia' : h < 20 ? 'Boa tarde' : 'Boa noite';
+  const eu = Loja.eu(), h = new Date().getHours(), ola = h < 6 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 20 ? 'Boa tarde' : 'Boa noite';
   const meus = Loja.emCurso(), convs = Loja.convites(), paraTi = Loja.paraTi().slice(0, 3), comp = Loja.completo(DB.eu);
   const porAvaliar = DB.pedidos.filter(p => p.freelancerUid === DB.eu && p.estado === 'concluido' && !p.avalDono);
   const abertos = DB.pedidos.filter(p => p.estado === 'aberto' && p.uid !== DB.eu && Loja.visivel(p) && !paraTi.includes(p)).slice(0, 3);

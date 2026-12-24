@@ -2232,7 +2232,7 @@
     // 5. o que falta rever, ou o caminho para as matérias guardadas
     const nRever = n(s0.rever); cartoes.push(linha(nRever ? 'pronex_study/#praticar' : 'pronex_study/#estudar', nRever ? 'alvo' : 'estudar', nRever ? conta(nRever, 'tema para rever', 'temas para rever') : 'As outras matérias', nRever ? notas[0] && /este/.test(notas[0]) ? notas[0] : 'Uns minutos e fica feito' : 'Estão guardadas em Estudar'));
     const nome = String(s0.nome || f0.nome || '').trim().split(' ')[0], h = agora.getHours();
-    $('#dia-titulo').textContent = (h >= 5 && h < 13 ? 'Bom dia' : h >= 13 && h < 20 ? 'Boa tarde' : 'Boa noite') + (nome ? ', ' + nome : '');
+    $('#dia-titulo').textContent = (h >= 6 && h < 12 ? 'Bom dia' : h >= 12 && h < 20 ? 'Boa tarde' : 'Boa noite') + (nome ? ', ' + nome : '');
     $('.dia-grid', sec).append(...cartoes); $('.container', sec).append(nums);
     // com o painel, a apresentação da app fica escondida: o título da página passa a ser a saudação
     const tt = $('#dia-titulo'); tt.setAttribute('role', 'heading'); tt.setAttribute('aria-level', '1');
