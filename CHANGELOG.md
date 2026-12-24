@@ -10,6 +10,9 @@ Pedido do Kaizer: «quero 100 coisas para melhorar e concertar». A lista comple
 - **Estudar:** a página de Matemática volta a ocupar a coluna toda no computador; as folhas abrem ao centro; depois de responder, as opções e a explicação ficam à vista; o aviso da correção não passa para o ecrã seguinte; o objetivo pessoal aparece em Hoje; quem já estudou noutro aparelho não vê outra vez o vídeo nem a escolha da matéria.
 - **Trabalhos e Comunidade:** o autor do pedido lê-se no telemóvel; «Nível em Trabalhos» em vez de dois «níveis»; a dúvida fica ao centro; «Reagir» tem nome no computador.
 - **Site:** no telemóvel, os cartões têm capas feitas para eles (formato `s`, só com a peça principal) e o topo de Orçamento já se lê; a capa do vídeo não tem texto português na página inglesa; o aviso de língua não empurra a página.
+- **Pontos:** um exercício já acertado noutro aparelho deixa de dar XP outra vez.
+- **Cartões:** em Praticar e em Matérias nenhum fica sozinho na última linha.
+- **Privacidade:** a política diz o que se guarda com o lembrete.
 - **Menu do telemóvel:** a linha dos ecrãs esbate-se do lado onde há mais.
 - **Lembretes:** o GitHub salta corridas; agora também saem a seguir aos avisos, até quatro horas depois da hora pedida e nunca depois das 22. A app di-lo.
 - **Ensaios:** `defeitos.mjs` passou a ver também capas cortadas, letra abaixo de 12 px, títulos principais em falta e quatro ecrãs sem endereço; `site-vigia.yml` vigia os ficheiros das apps.

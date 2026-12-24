@@ -274,7 +274,9 @@ const X17=(()=>{
 
 {const _rf=refresh;refresh=function(){const L=X17.snapFields();const r=_rf.apply(this,arguments);try{X17.restoreFields(L);}catch(e){}return r;};}
 {const _rc=renderComm;renderComm=function(){const L=X17.snapFields();const r=_rc.apply(this,arguments);try{X17.restoreFields(L);if(commTab==='rank')X17.rankMine();}catch(e){}return r;};}
-{const _rec=record;record=function(t,n,g,mode){let b=0;try{b=X17.dayGain();}catch(e){}const r=_rec.apply(this,arguments);
+{const _rec=record;record=function(t,n,g,mode){let b=0;try{b=X17.dayGain();}catch(e){}
+  /* 8.3: um exercício já acertado noutro aparelho também conta como repetido (o histórico é da conta) */try{const k=K(t,n);if(!(st.seen&&st.seen[k])&&allItems().some(i=>i&&i.k===k&&i.ok)){st.seen=st.seen||{};st.seen[k]=1;}}catch(e){}
+  const r=_rec.apply(this,arguments);
   try{const k=K(t,n);if(!(st.rtk&&st.rtk[k]))X17.GAIN[k]=Math.max(0,X17.dayGain()-b);else X17.GAIN[k]=0;
     const x=document.querySelector('.x8fb .xp'),gk=X17.GAIN[k];if(x){if(gk>0)x.textContent='+'+gk+' XP';else x.remove();}X17.fixPlayXP();}catch(e){}return r;};}
 {const _rp=renderPlay;renderPlay=function(){const r=_rp.apply(this,arguments);try{X17.fixPlayXP();X17.examView();}catch(e){}return r;};}

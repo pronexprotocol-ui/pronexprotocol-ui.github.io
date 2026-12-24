@@ -7,7 +7,7 @@ as tarefas automáticas em `.github/pronex/*.mjs` e `.github/workflows/pronex-*.
 ## 1. Do exercício ao XP
 
 1. Responder chama `record(t, n, g, modo)`.
-   - Se o exercício já foi feito neste dispositivo (`st.seen`), conta como repetido (`rt: 1`) e vale 0 XP.
+   - Se o exercício já foi feito neste dispositivo (`st.seen`) ou já foi acertado noutro (histórico da conta, 8.3), conta como repetido (`rt: 1`) e vale 0 XP.
 2. O item `{ts, t, tn, tema, q, esc, cert, ok, mode, rt?}` entra em `HIST` no dia de hoje (data do telemóvel).
 3. `persistDay` → `putDay` grava em `data/users/{uid}/dia_AAAA-MM-DD` com `arrayUnion`.
    - Junta ao que já está no servidor; nunca substitui.
@@ -89,7 +89,7 @@ Ficam de fora: sem `nick`, `ranking: false` ou `banned: true`.
   - Baús abertos.
   - Prémios das ligas copiados de `premios/{uid}`.
 - Baús: recordes de sequência de 3, 7, 14, 30, 60 e 100 dias.
-- **Ponto aberto:** passar moedas e baús para o servidor (`data/users/{uid}/loja`, com regra nova) para não dependerem do dispositivo.
+- Desde a 1.21, as moedas gastas, os baús e as compras ficam na conta (`data/users/{uid}/loja`).
 
 ## 6. Duelos e salas
 
@@ -109,14 +109,13 @@ Ficam de fora: sem `nick`, `ranking: false` ou `banned: true`.
 - O chat do grupo está em `canais/{g_código}/msgs`.
 - Grupos apagados e grupos antigos de código curto são fechados e limpos por `limpeza.mjs`.
 
-## 8. Pontos abertos (por ordem de prioridade)
+## 8. Pontos abertos (revistos a 24-12-2026, na 8.3)
 
-1. Moedas e baús no servidor (ver 5).
+Já resolvidos: as moedas e os baús ficam na conta (`data/users/{uid}/loja`, 1.21); nos duelos os dois jogadores recebem os mesmos números; um exercício já acertado noutro aparelho conta como repetido (8.3).
+
+1. Dias com mais de 400 exercícios: ficam só os 400 mais recentes. Dividir em vários documentos.
 2. Datas (dia, semana, mês) sempre no fuso de Lisboa em vez do fuso do telemóvel.
-3. Duelos: usar sempre a mesma variante dos exercícios para os dois jogadores (hoje depende de «Gerar exercícios novos»).
-4. «Repetido» por conta e não por dispositivo (guardar a chave do exercício no item do histórico).
-5. Dias com mais de 400 exercícios: dividir em vários documentos.
-6. Aviso de cache: o adaptador do Firestore não passa `metadata` (por isso `HISTSRV` é sempre verdadeiro).
+3. Aviso de cache: o adaptador do Firestore não passa `metadata` (por isso `HISTSRV` é sempre verdadeiro).
 
 ## 9. Testes
 
