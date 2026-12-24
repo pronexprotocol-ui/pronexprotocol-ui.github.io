@@ -626,8 +626,10 @@
     if (TOP[id] === undefined) { TOP[id] = null; FOCO.modelo(id).then(m => { TOP[id] = (m && m.seg && m.seg.lab) || ''; if (view === 'comm' && commTab === 'ai' && !TUTOR.length && !tutorBusy) renderComm(); }).catch(() => { delete TOP[id]; }); }
     const u = AULAS.ultima(); return u && u.d === id ? u.nome : TOP[id] || '';
   }
+  // o perfil deste aparelho chega um instante depois da página: mal chegue, o Nex aparece
+  let esperas = 0; const relogio = setInterval(() => { const aqui = view === 'comm' && commTab === 'ai', pode = hasProfile || !needLogin(); if (aqui && pode) renderComm(); if (pode || ++esperas > 60) clearInterval(relogio); }, 200);
   window.tutorHTML = function () {
-    if (needLogin() && !(hasProfile && semLigacao())) return emptyHTML(   // 8.2: sem rede, o Nex responde na mesma, porque trabalha neste aparelho
+    if (needLogin() && !hasProfile) return emptyHTML(   // 9.0: quem já tem perfil neste aparelho não espera pela conta, porque o Nex trabalha aqui
       IC.spark, authErr ? 'Sem ligação ao servidor' : 'A preparar o Nex…', authErr ? 'Verifica a internet e abre a app outra vez.' : 'Só um momento.');
     M.ver().then(e0 => { if (e0 !== vistoM) { vistoM = e0; if (view === 'comm' && commTab === 'ai' && !tutorBusy) renderComm(); } });
     const foco = FOCO.id(), T0 = topicoAtual(foco), me = M.est, comM = me === 'pronto' || me === 'instalado'; TNEX.preparar(foco === 'mat' ? null : foco, false).catch(() => { });

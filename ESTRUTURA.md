@@ -7,6 +7,7 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 |---|---|---|---|
 | **Início** | a marca, serviços, portfólio, guias e contacto | `fonte/_nao-publicar/site/` (gera as páginas de `fonte/` e da raiz) | `/` e `/en/` |
 | **Estudar** | Hoje · Aprender · Praticar · Matérias · Nex | `pronex_study/` | `/pronex/` + `#aprender` `#praticar` `#disciplinas` `#nex`; uma aula: `#aula/<matéria>/<tópico>` |
+| | Dúvidas | `pronex_link/` | `/pronex_link/#estudo` |
 | **Trabalhos** | Resumo · Pedidos | `pronex_link/` | `/pronex_link/#trabalhos` `#pedidos` |
 | **Comunidade** | Publicações · Pessoas · Mensagens | `pronex_link/` | `/pronex_link/#inicio` `#freelancers` `#conversas` |
 | | Conversa (geral, para todos) | `pronex_study/` | `/pronex/#conversa` |

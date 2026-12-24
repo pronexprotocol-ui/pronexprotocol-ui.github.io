@@ -241,7 +241,7 @@ function nickOf(u){if(u===uid)return ME.nick||'Tu';const p=PERFIS[u];return(p&&p
 function corOf(u){if(u===uid)return ME.cor;const p=PERFIS[u];return p?p.cor|0:5;}
 /* 1.26: o dono de um grupo pode apagar mensagens do grupo */
 /* 1.26: aviso fixo quando não há internet */
-(function(){function upd(){let b=document.getElementById('x26off');if(navigator.onLine){if(b)b.remove();return;}if(!b){b=document.createElement('div');b.id='x26off';b.setAttribute('role','status');b.textContent='Sem ligação. O estudo continua; a Turma e o ranking atualizam quando voltares.';document.body.appendChild(b);}}
+(function(){function upd(){let b=document.getElementById('x26off');if(navigator.onLine){if(b)b.remove();return;}if(!b){b=document.createElement('div');b.id='x26off';b.setAttribute('role','status');b.textContent='Sem ligação. O estudo continua; a Comunidade e o ranking atualizam quando voltares.';document.body.appendChild(b);}}
   window.addEventListener('online',upd);window.addEventListener('offline',upd);if(document.readyState!=='complete')document.addEventListener('DOMContentLoaded',upd);else upd();})();
 /* 1.26: avisa no momento em que uma missão fica cumprida ou uma conquista é ganha (Matemática e disciplinas) */
 (function(){const LSk='x26-seen';let seen=null;const get=()=>{if(seen)return seen;try{seen=JSON.parse(localStorage.getItem(LSk)||'null');}catch(e){}return seen;};
@@ -255,7 +255,7 @@ function corOf(u){if(u===uid)return ME.cor;const p=PERFIS[u];return p?p.cor|0:5;
 function grDono(c){try{return /^g_/.test(c)&&(window.X26GR||[]).some(g=>g.id===c&&g.dono===uid);}catch(e){return false;}}
 function renderMsgs(){const box=document.getElementById('msgs');if(!box)return;
   const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
-  box.innerHTML=chatState==='loading'?skelMsgs():chatState==='timeout'||chatState==='err'?'<p class="dim">Não foi possível carregar as mensagens. Tenta abrir outra vez a Comunidade.</p>':!msgs.length?emptyHTML(IC.comm,'Ainda não há mensagens em #'+chan,'Diz olá à turma ou deixa uma dúvida. As mensagens ficam visíveis para todos os que usam a app.'):
+  box.innerHTML=chatState==='loading'?skelMsgs():chatState==='timeout'||chatState==='err'?'<p class="dim">Não foi possível carregar as mensagens. Tenta abrir outra vez a Comunidade.</p>':!msgs.length?emptyHTML(IC.comm,'Ainda não há mensagens em #'+chan,'Diz olá ou deixa uma dúvida. Toda a gente que usa a app a vê.'):
     msgs.map(m=>{const mine=m.uid===uid;const t=m.ts?new Date(m.ts):null;
       return'<div class="msg'+(mine?' me':'')+'"><button type="button" class="pu" data-user="'+esc(m.uid)+'" aria-label="Ver perfil">'+avU(m.uid,'sm')+'</button><div><div class="who"><b>'+esc(nickOf(m.uid))+'</b><span>'+(t?t.toLocaleDateString('pt-PT',{day:'numeric',month:'short'})+' '+t.toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}):'')+'</span>'+'<button type="button" class="x25more" data-more="'+esc(m.id)+'" aria-label="Mais ações">⋯</button>'+(mine||isOwner||grDono(chan)?'<button type="button" class="del x25hid" data-del="'+esc(m.id)+'">apagar</button>':'')+(!mine?'<button type="button" class="del x25hid" data-rep="'+esc(m.id)+'">denunciar</button>':'')+'</div><div class="txt">'+esc(m.text)+'</div>'+(typeof m.img==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(m.img)?'<img class="msgimg" src="'+m.img+'" alt="Imagem enviada para revisão" loading="lazy">':'')+'</div></div>';}).join('');
   if(atBottom||chatState==='ok')box.scrollTop=box.scrollHeight;
