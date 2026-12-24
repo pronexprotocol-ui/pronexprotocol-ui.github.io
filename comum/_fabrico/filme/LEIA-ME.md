@@ -19,7 +19,8 @@ Tudo o que se vê em `comum/videos/`, `comum/capas/` e `comum/nex/` sai daqui. N
 | `quadros.mjs` | Folha com alguns fotogramas, para rever antes de filmar. |
 | `saltos.mjs` | Procura saltos entre imagens seguidas: `node saltos.mjs 640 360 '[[2,4]]'`. Um salto a sério passa de 2. |
 | `filma.mjs` | Desenha todos os fotogramas e junta-os com o som num `.mp4`, a 60 por segundo. Nas viagens da câmara soma vários instantes por imagem. |
-| `capas.mjs`, `matrizes.mjs`, `folhagestos.mjs` | Capas; posição de cada parte do Nex em cada pose; folha com todos os gestos. |
+| `capas.mjs`, `capas_webp.py` | `node capas.mjs c,h,v,q mat,hca pasta` desenha as capas (formatos e lugares das peças em `materias.js` → `FORMATOS`) e `python capas_webp.py pasta` põe-nas em `comum/capas/`. |
+| `matrizes.mjs`, `folhagestos.mjs` | Posição de cada parte do Nex em cada pose; folha com todos os gestos. |
 
 Ordem para refazer um vídeo, com um servidor na raiz do repositório (`python3 -m http.server 8210`) e a partir desta pasta:
 1. exportar os modelos para `m/` (as peças usadas em `materias.js` e `g_alto.json`);
@@ -29,3 +30,5 @@ Ordem para refazer um vídeo, com um servidor na raiz do repositório (`python3 
 5. tudo de uma vez: `bash fila.sh` e, ao mesmo tempo, `TRAS=1 bash fila.sh` (filma aos bocados de 5 segundos para `v62/`; se parar a meio, corre-se outra vez e continua). Um só: `node filma.mjs boas 1920 1080 som/boas_voz.wav mestre.mp4 60 17` e, ao alto, `720 1280`. Para a app, reduz-se o mestre para 1280 × 720.
 
 As pastas `m/`, `som/`, `ecras/` e `mt/` são geradas e não ficam no repositório.
+
+Só os anúncios das matérias: `SO_ANUNCIOS=1 SOM=<pasta dos .wav> SAI=<pasta de saída> bash fila.sh` e, ao mesmo tempo, o mesmo com `TRAS=1`. Os 20 demoram cerca de uma hora em dois processadores. A imagem de entrada de cada um é o fotograma dos 2,2 segundos.

@@ -265,13 +265,17 @@ function renderMsgs(){const box=document.getElementById('msgs');if(!box)return;
   if(atBottom||chatState==='ok')box.scrollTop=box.scrollHeight;
   box.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{const m=msgs.find(x=>x.id===b.dataset.rep);if(!m)return;X8.motivo().then(mt=>{if(!mt)throw 0;return addRitmo('denuncias',{by:uid,tipo:'msg',canal:chan,msg:m.id,autor:m.uid,text:String(m.text||'').slice(0,500),ts:Date.now(),motivo:mt},'ultimoPost');}).then(()=>{b.textContent='denunciada';b.disabled=true;toast('Mensagem denunciada. O administrador vai rever.');}).catch(e=>{if(e!==0)toast('Não foi possível denunciar.');});});
   box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{db.doc('canais/'+chan+'/msgs/'+b.dataset.del).delete().catch(()=>toast('Não foi possível apagar.'));});}
+/* 8.2: sem internet, os ecrãs que precisam do servidor diziam «A ligar…» para sempre. Passados 12 segundos sem ligação, dizem-no e deixam tentar outra vez. */
+function semLigacao(){return!db&&(!navigator.onLine||performance.now()>12000);}
+setTimeout(()=>{if(!db&&view==='comm')renderComm();},12500);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-recarregar]'))location.reload();});
 function renderComm(){
   let h='<div class="pagehead compact"><div class="eyebrow">Comunidade</div><h1>Estuda com a turma</h1><p class="muted">Publica no mural, conversa por canais, compara o teu progresso e tira dúvidas com o tutor.</p></div>';
   h+='<div class="sect"><div class="seg" role="group"><button type="button" data-ct="mural" aria-pressed="'+(commTab==='mural')+'">Mural da turma</button><button type="button" data-ct="chat" aria-pressed="'+(commTab==='chat')+'">Conversa</button><button type="button" data-ct="rank" aria-pressed="'+(commTab==='rank')+'">Ranking</button><button type="button" data-ct="ai" aria-pressed="'+(commTab==='ai')+'">Tutor IA</button></div>';
   if(commTab==='ai'){h+=tutorHTML()+'</div>';}
   else if(!db){
     if(BACKEND==='claude'||!IS_APP)h+='<div class="card" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><b>A comunidade está na app</b><p class="muted" style="font-size:.9rem">O mural, a conversa e o ranking funcionam na app PRONEX.</p><a class="btn pri" href="'+APP_URL+'" target="_blank" rel="noopener">Abrir a app</a></div></div>';
-    else h+='<div class="empty">'+(authErr?'Não foi possível ligar ao servidor. Verifica a internet e abre a app outra vez.':'A ligar à comunidade…')+'</div></div>';
+    else h+='<div class="empty">'+(authErr||semLigacao()?'<h3>Sem ligação ao servidor</h3><p>A turma precisa de internet. O resto da app continua a funcionar.</p><button type="button" class="btn pri" data-recarregar>Tentar outra vez</button>':'A ligar à comunidade…')+'</div></div>';
   }
   else if(!hasProfile){h+='<div class="tip">'+IC.info+'<div style="flex:1"><b>Escolhe o teu nome primeiro</b><p class="muted" style="font-size:.88rem">Os outros veem o nome e a foto que escolheres no perfil.</p></div><button type="button" class="btn sm cy" data-go2="profile" data-tab="edit">Criar perfil</button></div></div>';}
   else if(commTab==='mural'){h+=(BACKEND==='firebase'?muralHTML():'<div class="empty">O mural está na app PRONEX.</div>')+'</div>';}
@@ -454,7 +458,7 @@ dB.onclick=()=>{deg=true;dB.setAttribute('aria-pressed','true');rB.setAttribute(
 rB.onclick=()=>{deg=false;rB.setAttribute('aria-pressed','true');dB.setAttribute('aria-pressed','false');live();};
 
 /* ================= App instalável: instalação e atualizações ================= */
-const APP_VERSION='8.1.0';
+const APP_VERSION='8.2.0';
 let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];

@@ -14,13 +14,13 @@
     const T = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = H[j][i], b = H[j][i + 1], c = H[j + 1][i + 1], d = H[j + 1][i], r = () => ac(i * 9.3 + j * 4.1 + T.length + S); { const y = a[1], ao = cl((y + 5.5) / 9) * .8, w = r(); if (ac(i * 2 + j + S) > .5) T.push({ v: [a, b, c], r: r(), ao }, { v: [a, c, d], r: w, ao }); else T.push({ v: [a, b, d], r: r(), ao }, { v: [b, c, d], r: w, ao }); } }
     /* cristais espetados no chão */
     const cr = (x, y, h, r, inc, p) => { const n = 5, B = [], M = [], tx = x + inc * h, ty = y + inc * .3 * h; for (let k = 0; k < n; k++) { const a = k / n * 6.283 + ac(x * 7 + k); B.push([x + Math.cos(a) * r, y + Math.sin(a) * r, -1.15]); M.push([x + inc * h * .7 + Math.cos(a) * r * .82, y + inc * .2 * h + Math.sin(a) * r * .82, -1.15 + h * .72]); } for (let k = 0; k < n; k++) { const q = (k + 1) % n; T.push({ v: [B[k], B[q], M[q]], r: ac(x + k), p }, { v: [B[k], M[q], M[k]], r: ac(x + k * 2), p }, { v: [M[k], M[q], [tx, ty, -1.15 + h]], r: ac(x + k * 3), p }); } };
-    for (let i = 0; i < (o.cristais || 46); i++) { const x = x0 + 2 + ac(i * 3.7 + S) * (W - 4), y = 2.2 + ac(i * 8.1 + S) * 5.5, h = .5 + ac(i * 5.9 + S) * 1.9; cr(x, y, h, .10 + h * .11, (ac(i * 2.3 + S) - .5) * .5, 1); if (ac(i + S) > .5) cr(x + .3, y - .15, h * .55, .07 + h * .07, .35, 1); }
+    for (let i = 0; i < (o.cristais || 46); i++) { const x = x0 + 2 + ac(i * 3.7 + S) * (W - 4), y = 2.2 + ac(i * 8.1 + S) * 5.5, h = .5 + ac(i * 5.9 + S) * 1.9; if ((o.livre || []).some(q => y < 5.6 && Math.abs(x * 10.8 / (10.8 + y) - q[0]) < q[1] + .22)) continue; /* nenhum cristal nasce atrás ou no meio de uma peça */ cr(x, y, h, .10 + h * .11, (ac(i * 2.3 + S) - .5) * .5, 1); if (ac(i + S) > .5) cr(x + .3, y - .15, h * .55, .07 + h * .07, .35, 1); }
     return malha(T, o.ramp); }
   const hmix = (a, b, t) => { const p = hx(a), q = hx(b); return '#' + p.map((x, i) => Math.round(mix(x, q[i], t) * 255).toString(16).padStart(2, '0')).join(''); };
   function Quadro(W, H, cfg) {
     const [c0, c1, c2] = cfg.ceu, es = cfg.noite || 0, R0 = [hmix(c0, '#02030C', .25), hmix(c0, c1, .60 - es * .34), hmix(c1, c0, es * .62), hmix(hmix(c1, c2, .30), c0, es * .40), hmix(hmix(c1, cfg.cristal[4], .35), c0, es * .55)], R1 = [hmix(cfg.cristal[0], c0, .45), hmix(cfg.cristal[1], c0, .28), hmix(cfg.cristal[2], c1, .25), cfg.cristal[3], cfg.cristal[4]];
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), gl = document.createElement('canvas'); gl.width = W; gl.height = H; const P = X.palco(gl, { guardar: true }), bl = document.createElement('canvas'); bl.width = W >> 2; bl.height = H >> 2; const bg = bl.getContext('2d'); const u = Math.min(W, H * 16 / 9) / 1280, V = H > W ? W / 720 : u;
-    const chao = terreno({ semente: cfg.semente, ramp: [R0, R1], serra: cfg.serra, w: cfg.w, nx: cfg.nx, cristais: cfg.ncr, x0: cfg.x0 });
+    const chao = terreno({ semente: cfg.semente, ramp: [R0, R1], serra: cfg.serra, w: cfg.w, nx: cfg.nx, cristais: cfg.ncr, x0: cfg.x0, livre: cfg.livre });
     const est = Array.from({ length: 90 }, (_, i) => [ac(i), Math.pow(ac(i + 200), 1.3) * .62, .6 + ac(i + 400) * 1.5, ac(i + 600) * 6]);
     return { cv, g, W, H, u, V,
       ceu(t, cam) { const h = cfg.horizonte == null ? .60 : cfg.horizonte, q = g.createLinearGradient(0, 0, 0, H); q.addColorStop(0, cfg.ceu[0]); q.addColorStop(h * .62, cfg.ceu[1]); q.addColorStop(h, cfg.ceu[2]); q.addColorStop(1, cfg.ceu[0]); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = q; g.fillRect(0, 0, W, H);
@@ -45,5 +45,7 @@
   const MOD = {}; async function modelos(l) { await Promise.all(l.map(async k => { if (!MOD[k]) MOD[k] = X.modelo(await (await fetch('m/' + k + '.json')).json()); })); if (l.includes('nex')) PXNEX.dar(await (await fetch('m/nex.json')).json()); return MOD; }
   /* coloca uma peça: posição, tamanho, rotação (graus) */
   const poe = (k, x, y, z, e, yaw, pitch, roll) => ({ m: MOD[k], T: m(X.tr(x, y, z), m(X.rz((yaw || 0) * G), m(X.rx((pitch || 0) * G), m(X.ry((roll || 0) * G), X.es(e, e, e))))) });
-  window.CENA = { Quadro, modelos, MOD, poe, E, cl, mix, ac, rgba, hx, G };
+  /* tamanho de uma peça: serve para a assentar no chão e para não a deixar cortada */
+  const CX = {}; const medidas = k => { if (CX[k]) return CX[k]; const F = MOD[k].F, a = [9, 9, 9], b = [-9, -9, -9]; for (let i = 0; i < F.length; i += 10) for (let j = 0; j < 3; j++) { a[j] = Math.min(a[j], F[i + j]); b[j] = Math.max(b[j], F[i + j]); } return CX[k] = { a, b }; };
+  window.CENA = { Quadro, medidas, modelos, MOD, poe, E, cl, mix, ac, rgba, hx, G };
 })();

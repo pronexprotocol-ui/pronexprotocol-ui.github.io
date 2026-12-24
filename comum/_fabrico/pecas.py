@@ -74,9 +74,9 @@ def estrela(R,r,n,a0=90): return [((R if i%2==0 else r)*math.cos(math.radians(a0
 # ------------------------------------------------------------ disciplinas
 @peca
 def matematica():
-    letra('violeta','π',2.7,.62,loc=(0,0,.12),bis=.05,poke=.02,area=.10)
-    for x,h,c in ((-1.02,.5,'ciano'),(-.62,.8,'azul')): caixa(c,(.32,.32,h),loc=(x-.18,-.62,-1.05+h/2),bis=.03)
-    prisma('amarelo',4,.42,0,.62,loc=(1.12,-.45,-.76),gira=20,poke=.0); gema('ciano',.26,1,loc=(.52,-.86,-.84))
+    letra('violeta','π',2.9,.62,loc=(0,0,.17),bis=.05,poke=.02,area=.10)
+    for x,h,c in ((-1.02,.5,'ciano'),(-.62,.8,'azul')): caixa(c,(.34,.34,h),loc=(x-.14,-.52,-1.06+h/2),bis=.03)
+    prisma('amarelo',4,.46,0,.66,loc=(1.02,-.52,-.73),gira=20,poke=.0); chapa('azul',arred(2.8,1.6,.26,2),.18,loc=(0,-.22,-1.15),rot=(-90,0,0),bis=.05,poke=.03)
     return dict(yaw=-22,pitch=6)
 @peca
 def filosofia():
@@ -88,10 +88,11 @@ def filosofia():
         for j in range(n): bm.faces.new((a[j],a[(j+1)%n],b[(j+1)%n],b[j]))
     bm.faces.new(list(reversed(an[0]))); bm.faces.new(an[-1]); fim(bm,'gelo',poke=None)
     torno('violeta',[(.48,0),(.56,.09),(.50,.14)],16,loc=(0,0,.92))
+    caixa('gelo',(1.30,1.10,.30),loc=(0,0,1.18),bis=.03)
     for s in (-1,1):
-        pts=[(math.cos(a)*(.10+.052*a),math.sin(a)*(.10+.052*a)) for a in [i*math.pi/5 for i in range(0,15)]]
-        tubo('violeta',[(s*.66+s*x,0,1.10+z) for x,z in pts],.075,6,esc=(1,8.2,1))
-    caixa('gelo',(1.62,1.34,.20),loc=(0,0,1.44),bis=.04); caixa('violeta',(1.42,1.18,.14),loc=(0,0,1.27),bis=.03)
+        prisma('gelo',14,.36,.36,1.18,loc=(s*.72,0,1.00),rot=(90,0,0),bis=.03)
+        for y in (-1,1): anel('violeta',.26,.17,.08,14,loc=(s*.72,y*.60,1.00),bis=.015); gema('dourado',.10,1,loc=(s*.72,y*.61,1.00),emis=.5)
+    caixa('violeta',(1.66,1.26,.12),loc=(0,0,1.40),bis=.03); caixa('gelo',(1.80,1.40,.20),loc=(0,0,1.56),bis=.04)
     return dict(yaw=-24)
 @peca
 def portugues():
@@ -152,8 +153,15 @@ def python():
 def psicologia():
     q=[(-.10,1.42),(.42,1.34),(.86,1.02),(1.06,.56),(1.04,.20),(1.34,-.22),(1.08,-.36),(1.10,-.62),(.98,-.80),(.58,-.86),(.46,-1.40),(-.62,-1.40),(-.60,-.80),(-.98,-.30),(-1.12,.34),(-.92,.92),(-.54,1.30)]
     chapa('violeta',q,.62,bis=.12,poke=.06)
-    for x,z,r in ((-.42,.62,.34),(.02,.80,.32),(.42,.56,.30),(-.52,.16,.30),(-.06,.28,.36),(.36,.12,.27)): gema('rosa',r,1,.06,loc=(x,-.40,z),esc=(1,.62,1),rot=(20*x*7%90,30,40*z),emis=.45)
-    tubo('rosa',[(-.10,-.40,-.02),(-.16,-.38,-.36),(-.10,-.34,-.66)],.10,6,emis=.45)
+    gema('rosa',.66,2,.03,loc=(-.02,-.34,.52),esc=(1.10,.50,.74),emis=.34)
+    gema('vermelho',.25,1,.03,loc=(-.52,-.36,.06),esc=(1.05,.80,.80),emis=.34)
+    tubo('rosa',[(-.20,-.34,.12),(-.24,-.34,-.22),(-.18,-.32,-.58)],.10,6,raios=[.13,.10,.08],emis=.40)
+    def prega(P,r=.052):   # segue a superfície do cérebro
+        q=[]
+        for x,z in P: u=(x+.02)/.726; w=(z-.52)/.488; q.append((x,-.34-.33*math.sqrt(max(.02,1-u*u-w*w))-.012,z))
+        tubo('rosa',q,r,5,emis=.95)
+    prega([(-.60,.62),(-.46,.74),(-.32,.66),(-.22,.80),(-.08,.90)]); prega([(-.58,.38),(-.40,.48),(-.26,.38),(-.10,.52),(.04,.66),(.20,.80)])
+    prega([(-.30,.20),(-.14,.28),(.02,.24),(.16,.38),(.32,.36),(.52,.46)]); prega([(.20,.56),(.34,.64),(.48,.60),(.56,.66)])
     return dict(yaw=-18,pitch=2)
 @peca
 def hca():
@@ -195,7 +203,7 @@ def bau():
     return dict(yaw=-26,pitch=14)
 @peca
 def xp():
-    chapa('ciano',[(.30,1.30),(-.74,-.14),(-.12,-.14),(-.34,-1.30),(.76,.26),(.10,.26)],.60,bis=.13,poke=.06,emis=.42); return dict(yaw=-22)
+    chapa('ciano',[(-.22,1.36),(-.74,-.20),(-.10,-.20),(-.42,-1.36),(.80,.34),(.20,.34),(.66,1.36)],.52,bis=.10,poke=.05,emis=.42); return dict(yaw=-20)
 def escudo(p,q,n,gm):
     e=[(0,1.30),(.92,.92),(1.02,.10),(.66,-.80),(0,-1.36),(-.66,-.80),(-1.02,.10),(-.92,.92)]
     chapa(p,e,.42,bis=.16,poke=.06); chapa('noite',[(x*.72,z*.72) for x,z in e],.22,loc=(0,-.26,0),bis=.04,poke=.02)
@@ -301,7 +309,7 @@ def foguetao():
     G=[torno('gelo',[(.40,-.90),(.56,-.40),(.56,.20),(.36,.80)],10,torce=0,poke=None),torno('vermelho',[(.36,.80),(.20,1.12),(0,1.40)],10,poke=None),torno('noite',[(.34,-1.08),(.40,-.90)],10,poke=None),torno('laranja',[(0,-1.86),(.24,-1.34),(.30,-1.08)],7,emis=.8,poke=None),torno('amarelo',[(0,-1.56),(.14,-1.30),(.18,-1.06)],6,loc=(0,-.16,0),emis=.9,poke=None),gema('ciano',.25,1,loc=(0,-.50,.24),emis=.6)]
     G.append(anel('violeta',.32,.23,.14,12,loc=(0,-.53,.24),bis=.02))
     for k in range(4): 
-        a=math.pi/2*k+.0; o=chapa('violeta',[(.40,-.20),(.98,-.86),(.90,-1.16),(.40,-.84)],.14,rot=(0,0,math.degrees(a)),bis=.03,poke=.02); G.append(o)
+        a=math.pi/2*k+math.pi/4; o=chapa('violeta',[(.40,-.20),(.98,-.86),(.90,-1.16),(.40,-.84)],.14,rot=(0,0,math.degrees(a)),bis=.03,poke=.02); G.append(o)
     M=Euler((0,math.radians(24),0)).to_matrix().to_4x4()
     for o in G: o.matrix_basis=M@o.matrix_basis
     return dict(yaw=-10,pitch=6)
@@ -324,7 +332,7 @@ def nuvem():
 def caixa_vazia():
     caixa('azul',(1.9,1.4,.14),loc=(0,0,-.66),bis=.03)
     for a,b,c in (((0,-.70,-.14),(1.9,.12,1.0),0),((0,.70,-.14),(1.9,.12,1.0),0),((-.92,0,-.14),(.12,1.4,1.0),0),((.92,0,-.14),(.12,1.4,1.0),0)): caixa('azul',b,loc=a,bis=.03,poke=.03)
-    for l,s,r in (((0,-.98,.50),(1.9,.62,.10),(28,0,0)),((0,.98,.50),(1.9,.62,.10),(-28,0,0)),((-1.18,0,.50),(.56,1.4,.10),(0,28,0)),((1.18,0,.50),(.56,1.4,.10),(0,-28,0))): caixa('ciano',s,loc=l,rot=r,bis=.02,poke=.02)
+    for l,s,r in (((0,-.98,.22),(1.9,.62,.10),(28,0,0)),((0,.98,.50),(1.9,.62,.10),(28,0,0)),((-1.18,0,.50),(.56,1.4,.10),(0,28,0)),((1.18,0,.50),(.56,1.4,.10),(0,-28,0))): caixa('ciano',s,loc=l,rot=r,bis=.02,poke=.02)
     for x,y,z,r,c in ((-.3,0,.95,.20,'amarelo'),(.34,.1,1.22,.15,'violeta'),(.05,-.1,1.52,.10,'ciano')): gema(c,r,1,loc=(x,y,z),emis=.6)
     return dict(yaw=-30,pitch=12)
 # ------------------------------------------------------------ site: formatos e provas
@@ -410,7 +418,7 @@ def robo():
     for x in (-.25,.25): gema('ciano',.12,1,loc=(x,-.54,.46),esc=(1,.5,1.25),emis=1.2)
     tubo('ciano',[(-.16,-.54,.24),(0,-.55,.19),(.16,-.54,.24)],.026,5,emis=1.0); prisma('prata',6,.03,.03,.34,loc=(0,0,1.06)); gema('dourado',.11,1,loc=(0,0,1.28),emis=.8)
     for s in (-1,1): prisma('violeta',8,.17,.14,.16,loc=(s*.72,0,.42),rot=(0,90,0)); tubo('prata',[(s*.42,0,-.36),(s*.78,-.10,-.52),(s*.82,-.34,-.40)],.07,6); gema('violeta',.13,1,loc=(s*.82,-.38,-.38))
-    caixa('violeta',(.86,.66,.66),(0,0,-.46),bis=.12); letra('dourado','{ }',.34,.06,loc=(0,-.36,-.46),bis=.01,poke=None)
+    caixa('violeta',(.86,.66,.66),(0,0,-.46),bis=.12); gema('dourado',.15,1,loc=(0,-.36,-.44),esc=(1,.6,1),emis=.7)
     return dict(yaw=-24,pitch=4)
 @peca
 def neuronio():
@@ -484,3 +492,14 @@ def mapa():   # o índice da matéria: onde estás e o que vem a seguir
     tubo('laranja',[(-1.05,-.22,-.50),(-.62,-.26,-.10),(-.10,-.22,-.34),(.32,-.24,.16),(.78,-.26,.10)],.045,5,emis=.6)
     gema('violeta',.13,1,loc=(-1.05,-.24,-.50),emis=.6); torno('vermelho',[(0,-.52),(.24,.04),(.27,.20),(.17,.38),(0,.44)],8,loc=(.80,-.30,.60),emis=.5,poke=None); gema('gelo',.10,1,loc=(.80,-.56,.78),emis=.7)
     return dict(yaw=-10,pitch=10)
+@peca
+def calculadora():   # as contas: visor, teclas e o igual a amarelo
+    chapa('azul',arred(1.80,2.60,.26,3),.44,bis=.08,poke=.05); chapa('noite',arred(1.42,.62,.12,2),.10,loc=(0,-.23,.80),bis=.03,poke=.012)
+    for i,h in enumerate((.10,.10,.10)): caixa('ciano',(.16,.05,.26),loc=(.12+.22*i,-.30,.80),bis=.03,poke=None,emis=1.0)
+    for l in range(4):
+        for c in range(4):
+            if c==3 and l==3: continue
+            p='violeta' if c==3 else 'gelo'
+            if c==3 and l==2: caixa('amarelo',(.28,.16,.62),loc=(-.54+.36*c,-.27,.28-.36*2.5),bis=.05,poke=None,emis=.5); continue
+            caixa(p,(.28,.16,.26),loc=(-.54+.36*c,-.27,.28-.36*l),bis=.05,poke=None)
+    return dict(yaw=-24,pitch=4)

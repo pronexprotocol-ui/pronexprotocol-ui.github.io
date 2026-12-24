@@ -71,7 +71,7 @@
     var r = pxResumoDe('study'), d = new Date(), hoje = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); if (!r) return '';
     var feitos = r.dia === hoje ? r.hoje || 0 : 0, falta = Math.max(0, (r.meta || 15) - feitos);
     if (!falta) return pxPonte({ peca: 'feito', titulo: 'Objetivo de estudo cumprido', texto: r.seq ? r.seq + (r.seq === 1 ? ' dia seguido' : ' dias seguidos') : 'Volta amanhã para continuar', href: STUDY });
-    return pxPonte({ peca: 'estudar', titulo: falta === 1 ? 'Falta 1 exercício hoje' : 'Faltam ' + falta + ' exercícios hoje', texto: r.seq ? 'Não percas a sequência de ' + r.seq + (r.seq === 1 ? ' dia' : ' dias') : 'Continua onde ficaste', href: STUDY });
+    return pxPonte({ peca: 'estudar', titulo: falta === 1 ? 'Falta 1 exercício hoje' : 'Faltam ' + falta + ' exercícios hoje', texto: r.seq > 1 ? 'Já vais em ' + r.seq + ' dias seguidos' : 'Continua onde ficaste', href: STUDY });
   };
 
   /* ---------- 4. Pesquisa cruzada: ecrãs e disciplinas ----------
@@ -106,7 +106,7 @@
   var CAPA = { mat: 'mat', filosofia: 'filosofia', portugues: 'portugues', ingles: 'ingles', desenho: 'desenho', teologia: 'teologia', modelacao3d: 'modelacao3d', python: 'python', psicologia: 'psicologia', hca: 'hca' };
   window.pxCapaSrc = function (id, t) { return BASE + 'comum/capas/' + (CAPA[id] || id) + (t ? '-' + t : '') + '.webp'; };
   window.pxCapa = function (id, o) {
-    o = o || {}; if (o.auto) return '<picture class="pxcp' + (o.classe ? ' ' + o.classe : '') + '"><source media="(max-width:760px)" srcset="' + pxCapaSrc(id, 'v') + '" width="840" height="945"><img src="' + pxCapaSrc(id) + '" width="1280" height="720" alt="" decoding="async"></picture>';
+    o = o || {}; if (o.auto) return '<picture class="pxcp' + (o.classe ? ' ' + o.classe : '') + '"><source media="(max-width:760px)" srcset="' + pxCapaSrc(id, 'v') + '" width="840" height="945"><img src="' + pxCapaSrc(id, 'h') + '" width="1440" height="810" alt="" decoding="async"></picture>';
     return '<img class="pxcp' + (o.classe ? ' ' + o.classe : '') + '" src="' + pxCapaSrc(id, 'p') + '" srcset="' + pxCapaSrc(id, 'p') + ' 512w, ' + pxCapaSrc(id) + ' 1280w" sizes="' + (o.sizes || '(max-width:760px) 92vw, 360px') + '" width="1280" height="720" alt="" loading="lazy" decoding="async">';
   };
   // o topo de uma matéria: a capa com o nome, o progresso e, se for uma das guardadas, o botão para a pôr em foco

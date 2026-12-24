@@ -38,7 +38,7 @@ function cartaoPost(p, abrirComentarios) {
     + (cs.length ? '<button type="button" class="ligacao sm" data-a="abrir-comentarios" data-id="' + esc(p.id) + '">' + cs.length + (cs.length === 1 ? ' comentário' : ' comentários') + '</button>' : '') + '</div>';
   if (!p.oculto) h += '<div class="post-a" role="group" aria-label="Ações da publicação">'
     + '<button type="button" data-a="reagir" data-id="' + esc(p.id) + '" data-r="' + (minha ? minha[0] : 'gosto') + '" aria-pressed="' + !!minha + '">' + (minha ? '<span aria-hidden="true">' + minha[2] + '</span>' + minha[1] : ico('gosto') + 'Gosto') + '</button>'
-    + '<button type="button" class="post-r" data-a="escolher-reacao" data-id="' + esc(p.id) + '" aria-label="Escolher outra reação">' + ico('mais') + '</button>'
+    + '<button type="button" class="post-r" data-a="escolher-reacao" data-id="' + esc(p.id) + '" aria-label="Escolher outra reação">' + ico('reagir') + '<span>Reagir</span></button>'
     + '<button type="button" data-a="abrir-comentarios" data-id="' + esc(p.id) + '" aria-expanded="' + aberto + '">' + ico('conversas') + 'Comentar</button>'
     + (!p.grupoId ? '<button type="button" data-a="partilhar-post" data-id="' + esc(p.partilhaDe || p.id) + '">' + ico('repetir') + 'Partilhar</button>' : '')
     + '<button type="button" data-a="enviar-post" data-id="' + esc(p.id) + '">' + ico('partilhar') + 'Enviar</button></div>';

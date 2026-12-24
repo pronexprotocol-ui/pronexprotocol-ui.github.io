@@ -2,7 +2,7 @@
    Guarda a app no telemóvel para funcionar sem internet.
    Para publicar uma atualização: muda VERSION. A app mostra "Nova versão disponível"
    e só passa para a nova versão quando o utilizador carregar em "Atualizar". */
-const VERSION = 'pronex-study-8.1.0';
+const VERSION = 'pronex-study-8.2.0';
 const FILES = [
   './',
   './index.html',
@@ -97,11 +97,11 @@ const DISC = ['filosofia', 'portugues', 'ingles', 'desenho', 'teologia', 'modela
 // 1.27: o conteúdo fica numa cache com a versão, para o código novo nunca correr com conteúdo antigo.
 const DC = 'pronex-disc-' + VERSION;
 // 6.0: as capas pequenas e altas das matérias também ficam guardadas, para a app ter imagem sem internet
-function prefetchCapas() { return caches.open('pronex-pecas-1').then((c) => Promise.all(['mat', ...DISC].flatMap((d) => ['p', 'v'].map((t) => { const u = new URL('../comum/capas/' + d + '-' + t + '.webp', self.registration.scope).href; return c.match(u).then((h) => h || fetch(u).then((r) => { if (r.ok) return c.put(u, r); })).catch(() => { }); })))); }
+function prefetchCapas() { return caches.open('pronex-pecas-2').then((c) => Promise.all(['mat', ...DISC].flatMap((d) => ['p', 'v'].map((t) => { const u = new URL('../comum/capas/' + d + '-' + t + '.webp', self.registration.scope).href; return c.match(u).then((h) => h || fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); })).catch(() => { }); })))); }
 function prefetchDisc() { return caches.open(DC).then((c) => Promise.all(['disc/aulas_mat.json', 'disc/aulas_indice.json', 'disc/desafios_mat.json', '_aulas/videos.json', ...DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json', 'disc/aulas_' + d + '.json', 'disc/desafios_' + d + '.json'])].map((f) => { const u = new URL(f, self.registration.scope).href; return fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); }).catch(() => { }); }))); }
 self.addEventListener('activate', (e) => {
   prefetchCapas().catch(() => { });
-  caches.open('pronex-pecas-1').then((c) => c.keys().then((ks) => Promise.all(ks.filter((r) => /\/comum\/(nex\/\w+\.webp|modelos\/nex\.json)$/.test(new URL(r.url).pathname)).map((r) => c.delete(r))))).catch(() => { });   // 6.1: imagens e modelo da mascote anterior
+  caches.delete('pronex-pecas-1').catch(() => { });   // 8.2: capas e peças refeitas; só sai a cópia das imagens antigas, que se volta a guardar à medida que aparecem
   prefetchDisc().then(() => caches.keys()).then((keys) => Promise.all(keys.filter((k) => k.startsWith('pronex-disc') && k !== DC).map((k) => caches.delete(k)))).catch(() => { });
   e.waitUntil(
     caches.keys()
@@ -135,7 +135,7 @@ self.addEventListener('fetch', (e) => {
   // 6.0: também as capas, as poses e o modelo do Nex. Os vídeos passam sempre direto para a internet (são grandes e pedidos aos bocados).
   if (url.pathname.includes('/comum/videos/')) return;
   if (/\/comum\/(pecas|capas|nex|modelos)\//.test(url.pathname)) {
-    e.respondWith(caches.open('pronex-pecas-1').then((c) => c.match(req).then((hit) => hit || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }))));
+    e.respondWith(caches.open('pronex-pecas-2').then((c) => c.match(req).then((hit) => hit || fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }))));
     return;
   }
   // Conteúdo das disciplinas (disc/*.json): usa o desta versão; sem rede, o de qualquer versão guardada.

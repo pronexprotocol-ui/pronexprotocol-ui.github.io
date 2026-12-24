@@ -2210,7 +2210,7 @@
     if (n(s0.rever)) notas.push(conta(n(s0.rever), 'tema para rever', 'temas para rever'));
     // v6.0: só a matéria que a pessoa pôs à frente, com a capa dela; as outras estão guardadas em Matérias
     const foco = s0.foco && typeof s0.foco === 'object' ? s0.foco : {}, cid = /^[a-z0-9]{2,14}$/.test(foco.id || '') && window.PXD && window.PXD[foco.id] ? foco.id : 'estudar';
-    const temFoco = cid !== 'estudar', total = n(foco.total), ja = n(foco.feitos), capa = el('img'); capa.src = 'comum/capas/' + cid + '.webp'; capa.alt = ''; capa.width = 1280; capa.height = 720; capa.decoding = 'async';
+    const temFoco = cid !== 'estudar', total = n(foco.total), ja = n(foco.feitos), img = el('img'), alta = el('source'), capa = el('picture', 'dia-capa', [alta, img]); alta.media = '(max-width: 599px)'; alta.srcset = 'comum/capas/' + cid + '-q.webp'; img.src = 'comum/capas/' + cid + '-h.webp'; img.alt = ''; img.width = 1440; img.height = 810; img.decoding = 'async';
     const barra = el('i', 'dia-b'); barra.style.setProperty('--p', total ? Math.min(1, ja / total) : Math.min(1, feitos / meta));
     const hojeTxt = !falta ? 'Objetivo de hoje cumprido' : feitos ? (falta === 1 ? 'Falta 1 exercício hoje' : 'Faltam ' + falta + ' exercícios hoje') : 'Hoje são ' + conta(meta, 'exercício', 'exercícios');
     cartoes.push(liga('pronex_study/', 'dia-foco', [capa,

@@ -2,7 +2,7 @@ node_modules/
 .firebase/
 *-debug.log
 # oficina dos vídeos: o que se volta a gerar
-comum/_fabrico/filme/m/
+comum/_fabrico/filme/m
 comum/_fabrico/filme/som/
 comum/_fabrico/filme/ecras/
 comum/_fabrico/filme/mt/

@@ -76,6 +76,9 @@ jobs:
       - name: Menu único (site, Study e Freelancer, nos três tamanhos)
         working-directory: .github/pronex/app
         run: node menu.mjs
+      - name: Defeitos à vista (todos os ecrãs, em seis larguras)
+        working-directory: .github/pronex/app
+        run: node defeitos.mjs
       - name: Preservação dos dados (a versão nova por cima de dados de versões anteriores)
         working-directory: .github/pronex/app
         run: node preservacao.mjs

@@ -30,6 +30,9 @@ Como se cumpre:
 - A mascote (22-12-2026, escolhida pelo Kaizer): o Nex é o guardião de cristal, com coroa, armadura e capa, feito em `comum/_fabrico/guardiao.py`. Representa a marca (poder e ambição), não a cidade. O veado e o grifo não voltam. Tem 82 animações (`comum/_fabrico/ANIMACOES.md`); as novas acrescentam-se em `comum/nex3d.js`, nunca à parte.
 - Ao mudar o aspeto do Nex, as imagens e o modelo mudam de pasta ou de nome (`comum/nex/guardiao/`, `comum/modelos/guardiao.json`), porque os aparelhos guardam os antigos.
 - A 23-12-2026, às 17:21, o Kaizer disse que quer trocar o guardião por ele próprio em 2D. Isso faz-se quando houver um retrato aprovado por ele; até lá o guardião fica.
+- Imagens (8.2): cada lugar usa a capa feita para o seu formato (`FORMATOS` em `comum/_fabrico/filme/materias.js`), com as peças inteiras, separadas e assentes no chão. Não se corta uma capa para caber noutro formato: junta-se um formato. Ao refazer peças ou capas, sobe-se o número da cache `pronex-pecas-N` nos dois `sw.js`.
+- Site (8.2): o desenho das páginas olha para o espaço que sobra ao lado do menu (`@container pagina`), não para a janela. As regras do menu e do rodapé continuam em `@media`.
+- Antes de publicar corre-se também `defeitos.mjs`.
 - Padrão único (6.0): informação em cartões `pxk` (`pxCartao` ou `fonte/_nao-publicar/cartoes.js`), sempre com capa; vídeo só pelo leitor `pxVideo`. Não se criam cartões nem leitores à parte.
 - Perguntas (23-12-2026): tratam por tu, dizem tudo o que é preciso para responder e nunca falam de um manual ou de um exercício que a pessoa não vê. Preferir uma situação concreta a pedir uma definição. Os casos escrevem-se em `pronex_study/_aulas/casos/` (ver `LEIA-ME.md`).
 - Lembretes: só para quem os liga, um por dia no máximo, nunca a quem já estudou nesse dia, e sempre com uma ideia concreta (`comum/sugestoes.js`). Nada de culpa nem de pressão.

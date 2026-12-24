@@ -50,6 +50,7 @@ html body .apr-pq input{width:100%;min-height:48px;padding:0 14px 0 42px;border-
 @media (min-width:900px){
   .apr-seg{padding:26px 30px;grid-template-columns:minmax(0,1fr) auto}.apr-seg .px3d{width:168px;height:168px;margin:-10px 6px -10px 0}
   .apr-temas{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .apr-temas>.tm[open]{grid-column:1/-1}.apr-temas>.tm[open]>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}   /* 8.2: o tema aberto usa a linha toda; antes ficava um buraco ao lado */
 }
 
 #v-module>.sect{display:grid;gap:14px}#v-module .pxp{margin-top:0}

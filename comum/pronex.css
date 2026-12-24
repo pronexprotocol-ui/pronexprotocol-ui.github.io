@@ -138,26 +138,6 @@ html body .nvstat b{font-size:18px}
 html body .nvstat small{font:500 12.5px/1.2 var(--f-body);color:var(--muted)}
 html body .nvstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:1100px){html body .nvhero{padding:28px}}
-/* disciplinas: mosaicos com a peça em grande */
-.pxd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.pxd button{--c:var(--xd,#6F4FF2);position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;padding:14px;border:0;border-radius:24px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;
-  background:radial-gradient(110% 80% at 50% 0,color-mix(in srgb,var(--c) 38%,transparent),transparent 72%),var(--surface);box-shadow:var(--luz),var(--sombra);transition:transform .16s ease}
-.pxd button .px3d{align-self:center;margin:4px 0 10px;width:min(112px,70%);height:auto;aspect-ratio:1;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
-.pxd button:focus-visible{outline:2px solid var(--px-ac);outline-offset:2px}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.pxd button:hover{transform:translateY(-3px)}.pxd button:hover .px3d{transform:scale(1.07) rotate(-2deg)}}
-.pxd b{font:700 17px/1.2 var(--f-display);letter-spacing:-.01em}
-.pxd small{font:400 13.5px/1.35 var(--f-body);color:var(--muted)}
-.pxd .pb{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:8px;font:600 12.5px/1 var(--f-body);color:var(--muted)}
-.pxd .pb i{flex:1;height:6px;border-radius:6px;background:var(--surface2);overflow:hidden}
-.pxd .pb i::after{content:"";display:block;height:100%;width:calc(var(--p)*100%);border-radius:6px;background:var(--c)}
-.pxd .novo{color:var(--px-ac)}
-@media (min-width:620px){.pxd{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pxd button{padding:18px}}
-@media (min-width:1100px){.pxd{grid-template-columns:repeat(5,minmax(0,1fr))}}
-.pxd.fila{display:flex;overflow-x:auto;scrollbar-width:none;gap:10px;margin-inline:-16px;padding:2px 16px 10px;scroll-padding-inline:16px;scroll-snap-type:x proximity}
-.pxd.fila button{flex:0 0 128px;scroll-snap-align:start;padding:12px;border-radius:20px}
-.pxd.fila button .px3d{width:74px;margin:2px 0 8px}
-.pxd.fila b{font-size:15px}
-@media (min-width:901px){.pxd.fila{margin-inline:0;padding-inline:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));overflow:visible}.pxd.fila button{flex:none}}
 /* topo de uma disciplina */
 html body .xdhero{border:0;border-radius:26px;padding:18px 20px;background:radial-gradient(80% 140% at 0 0,color-mix(in srgb,var(--xd) 42%,transparent),transparent 74%),var(--surface);box-shadow:var(--luz),var(--sombra)}
 html body .xdhero .px3d{margin:-6px 0 -6px -6px}
@@ -172,18 +152,16 @@ html body .x11tool .ti{background:transparent!important;width:52px!important;hei
 /* ---------- 8. Trabalhos e Comunidade ---------- */
 html body .hero{border-radius:26px;background:radial-gradient(90% 130% at 100% 0,#7B3FF2,transparent 66%),linear-gradient(135deg,#1C3FD0,#3A2BB8 70%,#4A26B0);box-shadow:var(--sombra)}
 html body .hero::before{display:none}
-.hero-l{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
 html body .hero h2{font-size:clamp(23px,6.2vw,30px);line-height:1.12}
 /* áreas: escolher por imagem */
 .pxar{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 10px;scroll-padding-inline:16px;scroll-snap-type:x proximity}
-.pxar::-webkit-scrollbar,.pxd.fila::-webkit-scrollbar{display:none}
+.pxar::-webkit-scrollbar{display:none}
 .pxar .pxk{flex:0 0 142px;scroll-snap-align:start}.pxar .pxk b{font-size:14.5px}.pxar .pxk-c{padding:10px 12px 12px}
 .pxar button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--px-ac)}
 .pxar button:focus-visible{outline:2px solid var(--px-ac);outline-offset:2px}
 @media (min-width:901px){.pxar{margin-inline:0;padding-inline:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:12px;overflow:visible}}
 /* pedido: a peça da área à esquerda */
 html body .ped .pedb{position:relative}
-html body .ped .pedp{float:left;margin:0 12px 4px -4px}
 html body .linhaf select{min-height:46px}
 .pedl{display:flex;align-items:flex-start;gap:12px;width:100%;min-width:0}
 .pedl>.px3d{margin:-2px 0 0 -4px}
@@ -210,7 +188,7 @@ html body .linhaf>*{min-width:0}
 html body .linhaf select{max-width:100%}
 html body .x39rep{justify-content:center;margin-top:18px}
 html body .nvestb i{background:var(--surface2)!important;color:var(--ink)!important}
-@media (max-width:480px){html body .hero h2{font-size:23px}html body .hero-l{gap:4px}}
+@media (max-width:480px){html body .hero h2{font-size:23px}}
 
 html body .linhaf .chk select{flex:1 1 auto;min-width:0;max-width:100%}
 html body .linhaf>.chk{max-width:100%}
@@ -253,7 +231,6 @@ html body .badge.locked .pxcq .px3d{filter:grayscale(1) brightness(.8);opacity:.
 .rc svg{width:12px;height:12px}
 .rc+.rc{margin-left:-5px;box-shadow:0 0 0 2px var(--surface)}
 .reacoes-esc .rc{width:40px;height:40px}.reacoes-esc .rc svg{width:22px;height:22px}
-html body .mini-perfil .capa-m{background:linear-gradient(110deg,#1F3BD6,#6A3DF0 62%,#1D8FE0)}
 
 @media (min-width:1024px){
   html body .x16rank{max-width:none}
@@ -381,7 +358,7 @@ html.x13light .fc-no.fut i{filter:drop-shadow(0 6px 8px rgba(40,55,130,.18)) sat
 .fs-foco{width:100%;padding:0;border:0;font:inherit;text-align:left;cursor:pointer;max-width:1180px}
 .fs-foco .fc-txt{align-items:flex-start}
 .fs-sobre{display:none}
-@media (min-width:1000px){.fs-topo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:26px;align-items:center;max-width:1180px}.fs-sobre{display:block}.fs-sobre .fm-g{font-size:26px}.fs-sobre .fm-lin{gap:12px;margin:18px 0 20px}.fs-sobre .fm-lin li{font-size:16.5px}.fs-sobre .fm-lin .px3d{width:44px;height:44px}}
+@media (min-width:1180px){.fs-topo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:26px;align-items:center;max-width:1180px}.fs-sobre{display:block}.fs-sobre .fm-g{font-size:26px}.fs-sobre .fm-lin{gap:12px;margin:18px 0 20px}.fs-sobre .fm-lin li{font-size:16.5px}.fs-sobre .fm-lin .px3d{width:44px;height:44px}}
 .fs-e{padding:5px 11px;border-radius:9px;background:#fff;color:#141A5A;font:700 13px/1.2 var(--f-body)}
 .fs-n{font:800 clamp(27px,7.6vw,42px)/1.04 var(--f-display);letter-spacing:-.03em;text-wrap:balance}
 .fs-l{font:500 15px/1.4 var(--f-body);color:#DDE3FF}
@@ -394,7 +371,6 @@ html.x13light .fc-no.fut i{filter:drop-shadow(0 6px 8px rgba(40,55,130,.18)) sat
 
 .fc-trab .fc-txt h2{margin:0;font:800 clamp(23px,6.4vw,32px)/1.08 var(--f-display);letter-spacing:-.025em;color:#fff;text-wrap:balance}
 .fc-trab .fc-vidro{justify-content:center;min-height:50px;margin-top:4px}
-@media (max-width:760px){.fc-trab.fc-capa::after{background:linear-gradient(180deg,rgba(6,8,26,0) 26%,rgba(6,8,26,.74) 54%,rgba(6,8,26,.95) 100%)}}
 html body .instcard{background:var(--surface);color:var(--ink);box-shadow:var(--luz),var(--sombra);border-radius:22px}html body .instcard span{color:var(--muted)}html body .instcard .btn.pri{background:var(--px-btn,#6F4FF2);color:#fff;box-shadow:none}
 .fc-lado .instcard{grid-template-columns:auto minmax(0,1fr);margin:0}.fc-lado .instb{grid-column:1/-1}.fc-lado .instb .btn{flex:1}
 @media (max-width:340px){html body .tabbar a{font-size:11.5px;letter-spacing:-.02em}}
@@ -402,12 +378,12 @@ html body .instcard{background:var(--surface);color:var(--ink);box-shadow:var(--
 @media (max-width:360px){html body .xdtoolrow .xdtb{font-size:13px;padding-inline:6px;gap:5px}.fc-cima{left:10px;right:10px;gap:6px}.fc-cima .fc-vidro{font-size:13px;padding:0 10px;gap:5px;white-space:nowrap}}
 @media (min-width:761px){.fc-trab .fc-vidro{align-self:flex-start}.fc-trab .fc-txt{width:min(400px,56%);left:26px;bottom:24px}.fc-trab .fc-txt h2{font-size:clamp(21px,2vw,28px)}.fc-trab .fc-go{min-height:50px;font-size:16px}}
 /* em janelas de computador estreitas a capa é baixa: o texto ocupa mais largura e o título não sai por cima */
-@media (min-width:901px) and (max-width:1260px){.fc-trab .fc-txt{width:min(310px,88%);left:22px;bottom:18px;gap:6px}.fc-trab .fc-txt h2{font-size:20px}.fc-trab .fc-go,.fc-trab .fc-vidro{min-height:44px;margin-top:2px}}
+@media (min-width:901px) and (max-width:1260px){.fc-trab .fc-txt{gap:6px}.fc-trab .fc-txt h2{font-size:20px}.fc-trab .fc-go,.fc-trab .fc-vidro{min-height:44px;margin-top:2px}}
 /* azulejo: a peça de uma linha (pedido, vaga, ponte, linha do Study) tem sempre o mesmo fundo de cor dos cartões */
 .pedl>.px3d,.vaga-c>.px3d,.pxp>.px3d,.fc-guard>.px3d,html body .x8mode>.px3d{box-sizing:border-box;width:66px;height:66px;padding:7px;margin:0;border-radius:18px;background:radial-gradient(90% 100% at 50% 0,color-mix(in srgb,var(--c,var(--pc,#6F4FF2)) 46%,transparent),transparent 82%),var(--surface2);filter:none}
 .ped:hover .pedl>.px3d,.vaga-c:hover>.px3d,.pxp:hover>.px3d,.fc-guard:hover>.px3d{background-color:var(--raise)}
 /* o perfil usa a capa da app quando a pessoa ainda não pôs a sua */
-.pxc-capa{background:#1B2370 url(capas/perfil.webp) 50% 46%/cover no-repeat;height:136px}
+.pxc-capa,html body .mini-perfil div.capa-m{background:#1B2370 url(capas/perfil-l.webp) 80% 50%/cover no-repeat}.pxc-capa{height:136px}
 #fd .x8row>div{display:flex;flex-direction:column;gap:2px;flex:1}#fd .x8row span{color:var(--muted);font-size:14px}
 
 /* ---------- 11. Escolher a matéria (primeira vez e «Mudar») ---------- */
@@ -562,3 +538,24 @@ html body .pxt-b input[type=range]{flex:1;min-width:0;height:44px;appearance:non
   @keyframes fcMenu{from{transform:scale(.6) rotate(-8deg)}}
 }
 body.x11rm *,body.x11rm *::before,body.x11rm *::after{animation:none!important}
+
+/* ---------- 8.2 · acertos ---------- */
+.x15more{margin-bottom:16px}
+/* um cartão sozinho na última linha ocupa-a toda, com a imagem ao lado do texto */
+@media (max-width:759px){
+  .pxks.dois>.pxk:has(.pxk-p):last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+  .pxks.dois>.pxk:has(.pxk-p):last-child:nth-child(odd) .pxk-c{justify-content:center}
+}
+/* pedidos e vagas: no máximo duas linhas de etiquetas, sem uma por linha */
+.vaga-c .chips{gap:5px 6px}.vaga-c .chip,.pedl .chip{font-size:12px;padding-inline:7px}
+.pedl .chips{display:block;padding-right:0;margin-bottom:-5px}.pedl .chips::before{content:"";float:right;width:32px;height:28px}.pedl .chips .chip{margin:0 5px 5px 0;vertical-align:top}   /* só a primeira linha se afasta do marcador */
+/* Trabalhos no telemóvel: a imagem inteira em cima e o texto por baixo, para o título não tapar as peças */
+@media (max-width:760px){.fc-trab .pxcp img{aspect-ratio:1.46;object-fit:cover;object-position:50% 0}}
+@media (max-width:760px),(min-width:901px) and (max-width:1260px){
+  .fc-trab .fc-txt{position:relative;left:auto;right:auto;bottom:auto;width:auto;padding:0 20px 20px;margin-top:-26px}
+  .fc-trab.fc-capa::after{background:linear-gradient(180deg,rgba(6,8,26,0) 34%,#0B0D26 54%)}
+}
+/* «Tens um pedido por acabar»: os dois botões ficam lado a lado e com a mesma largura */
+.rasc1 .acoes{flex-wrap:nowrap!important}.rasc1 .acoes .btn{flex:1 1 0!important;min-width:0}
+@media (min-width:901px) and (max-width:1300px){.rasc1 .acoes{flex:1 1 100%!important}}
+

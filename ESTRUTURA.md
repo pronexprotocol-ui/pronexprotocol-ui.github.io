@@ -30,7 +30,7 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 ## A versão 6: uma matéria de cada vez
 - **Matéria em foco** (`pronex_study/js/foco.js`, `FOCO`): a pessoa escolhe uma matéria e só essa aparece em Hoje e em Praticar. As outras estão em Matérias, com o progresso intacto. A escolha fica em `x30-foco`; o vídeo de boas-vindas já visto, em `x30-video`; o som desligado, em `pronex-som`.
 - **O cartão** (`pxCartao`, `.pxk`): imagem 16:9 em cima, nome, uma linha de texto. É o mesmo nas três partes. No site é escrito por `fonte/_nao-publicar/cartoes.js`, e o estilo é copiado de `comum/pronex.css` (entre `cartao:inicio` e `cartao:fim`) pelo `construir.js`.
-- **Capas** (`comum/capas/`): `nome.webp` (deitada), `nome-v.webp` (ao alto) e `nome-p.webp` (pequena).
+- **Capas** (`comum/capas/`), cada formato com o seu enquadramento, para nada aparecer cortado: `nome.webp` e `nome-p.webp` (cartões), `nome-h.webp` (texto à esquerda: topo das páginas e Hoje no computador), `nome-v.webp` (Hoje no telemóvel), `nome-q.webp` (topo das páginas do site no telemóvel) e `perfil-l.webp` (faixa do perfil). Fazem-se com `comum/_fabrico/filme/capas.mjs` e `capas_webp.py`.
 - **Vídeos** (`comum/videos/`): `boas-vindas` e `materia-<id>`, deitados e ao alto (`-v`), cada um com a sua imagem de capa. Abrem com `data-pxvideo="nome"` ou `pxVideo({...})`. O service worker nunca os guarda.
 - **O Nex** (`comum/nex/guardiao/` imagens, `comum/nex3d.js` movimento, `comum/nex-fio.js` o desenho fora da página, `comum/modelos/guardiao.json` modelo): `pxNex(pose, px, vivo, gesto)`. As 82 animações estão em `comum/_fabrico/ANIMACOES.md`.
 - **A abertura** (`comum/abertura.js`) e as imagens de arranque do iPhone (`comum/abertura/`).
@@ -50,5 +50,6 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 ## Ensaios que guardam isto
 - `.github/pronex/app/menu.mjs`: o menu é o mesmo nas três partes, e chega-se a todos os ecrãs por ele no telemóvel, no tablet e no computador.
 - O mesmo `menu.mjs` confirma as passagens entre partes; `e2e.mjs` e `link-e2e.mjs`, o sino único.
+- `.github/pronex/app/defeitos.mjs`: em todos os ecrãs e em seis larguras, nenhuma palavra partida, nada fora dos cartões, nenhuma imagem em falta.
 - `.github/pronex/app/preservacao.mjs`: nenhum registo se perde ao atualizar.
 - `.github/pronex/app/aulas.mjs`: todos os tópicos têm aula, cabem num telemóvel pequeno e nenhuma pista diz a resposta.

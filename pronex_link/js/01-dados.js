@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '8.1.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
+const APP_VERSION = '8.2.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -192,6 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '8.2.0', d: 'dezembro de 2026', itens: ['Imagens refeitas: as peças já não aparecem cortadas nem tapadas pelo título.', 'Em janelas de computador estreitas, os botões das publicações já não saem do cartão.'] },
   { v: '8.1.0', d: 'dezembro de 2026', itens: ['O desenho da app voltou a ser o anterior, com as cores, as peças e o Nex de sempre.'] },
   { v: '7.0.0', d: 'dezembro de 2026', itens: ['Em Estudar há um separador novo, Aprender: a explicação de cada tópico que tem exercícios, com exemplos resolvidos.', 'Durante um exercício podes pedir três pistas, uma de cada vez, sem ver a resposta.', 'O Nex explica com as aulas e faz-te um plano para o dia.'] },
   { v: '6.2.0', d: 'dezembro de 2026', itens: ['A app corre mais lisa: o Nex deixou de atrasar o deslize e a mudança de ecrã, e mexe-se ao ritmo do teu ecrã.', 'O vídeo de boas-vindas é novo: o Nex aparece em grande e explica a PRONEX em voz alta.', 'Os vídeos têm o dobro das imagens por segundo.'] },

@@ -1015,7 +1015,7 @@ a.card:hover::before { opacity: 1; }
    O prefixo -webkit- é preciso para Safari e navegadores mais antigos. */
 .page-hero .hero-grid { mask-image: radial-gradient(ellipse 70% 90% at 70% 0%, #000 20%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse 70% 90% at 70% 0%, #000 20%, transparent 80%); }
 /* Título com o mesmo tamanho fluido do hero; 16ch (cerca de 16 letras por linha) evita linhas demasiado compridas */
-.page-hero h1 { font-size: var(--fs-hero); max-width: 16ch; }
+.page-hero h1 { font-size: var(--fs-3xl); max-width: 18ch; }   /* 8.2: o mesmo tamanho em todas as páginas */
 /* Frase de introdução limitada a ~40rem para uma leitura confortável */
 .page-hero .lead { max-width: 40rem; }
 
@@ -1137,6 +1137,22 @@ a.card:hover::before { opacity: 1; }
   .compare-block .compare-wrap::before { content: "Desliza para o lado →"; }
   :lang(en) .compare-block .compare-wrap::before { content: "Swipe sideways →"; }
   /* Aspeto do aviso: preso à esquerda (sticky) para não desaparecer quando a tabela desliza */
+  .compare-wrap::before {
+    position: sticky;
+    left: 0;
+    display: block;
+    padding: var(--s-2) var(--s-4);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--gray-dim);
+  }
+}
+@container pagina (max-width: 959px) {
+  .compare th:first-child, .compare td:first-child { position: sticky; left: 0; z-index: 1; background: var(--navy-2); box-shadow: 1px 0 0 var(--line); }
+  .compare th, .compare td { padding: var(--s-3) var(--s-4); }
+  .compare-block .compare-wrap::before { content: "Desliza para o lado →"; }
+  :lang(en) .compare-block .compare-wrap::before { content: "Swipe sideways →"; }
   .compare-wrap::before {
     position: sticky;
     left: 0;
@@ -1624,6 +1640,7 @@ fieldset.fstep legend {
 .est-back:hover::after { transform: translateY(-4px); }
 /* Só aparece abaixo de 960px (onde a estimativa fica por baixo do formulário) e só com JS, que faz o salto */
 @media (max-width: 959px) { .js .est-back { display: inline-flex; } }
+@container pagina (max-width: 959px) { .js .est-back { display: inline-flex; } }
 /* Ícones das garantias mais pequenos aqui do que na página inicial, porque a coluna é estreita */
 .side-info .guarantee .icon { width: 40px; height: 40px; }
 .side-info .guarantee .icon svg { width: 20px; height: 20px; }
@@ -1844,6 +1861,10 @@ address { font-style: normal; }
 
   /* Botão "Calcular orçamento" no cabeçalho, escondido no telemóvel */
   .nav-cta { display: inline-flex; }
+  /* Rodapé em 4 colunas: a da marca é mais larga (1.6fr) do que as três de links */
+  .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+}
+@container pagina (min-width: 960px) {
 
   /* Hero da página inicial em duas colunas: texto um pouco mais largo (1.1fr) do que o visual (0.9fr) */
   /* minmax(0, …): as colunas não mudam de largura quando o título troca de frase */
@@ -1891,8 +1912,6 @@ address { font-style: normal; }
   /* Página Sobre: texto mais largo do que a figura do logótipo */
   .about-intro { grid-template-columns: 1.2fr 0.8fr; }
   .values { grid-template-columns: repeat(3, 1fr); }
-  /* Rodapé em 4 colunas: a da marca é mais larga (1.6fr) do que as três de links */
-  .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
 
   /* Estudos de caso: captura à esquerda (mais larga) e texto à direita */
   .case { grid-template-columns: 1.15fr 0.85fr; gap: var(--s-8); }
@@ -1918,12 +1937,13 @@ address { font-style: normal; }
 }
 
 /* ≥ 1200px — ecrãs largos */
-@media (min-width: 1200px) {
-  .options--3 { grid-template-columns: repeat(3, 1fr); }   /* só com espaço: em portáteis estreitos ficam em linhas */
-  .status-pill { display: inline-flex; }                   /* "A aceitar projetos" só cabe ao lado do menu em ecrãs largos */
+@media (min-width: 1200px) {   /* só com espaço: em portáteis estreitos ficam em linhas */
+  .status-pill { display: inline-flex; }
+}
+@container pagina (min-width: 1060px) {
+  .options--3 { grid-template-columns: repeat(3, 1fr); }                   /* "A aceitar projetos" só cabe ao lado do menu em ecrãs largos */
   /* Mais espaço em cima e em baixo de cada secção, para o conteúdo respirar em ecrãs grandes */
   .section { padding-block: var(--s-10); }
-  /* Letra do "terminal" do hero um pouco maior, já que há espaço */
 }
 
 /* ---------- 13. PREFERÊNCIAS DO UTILIZADOR: MOVIMENTO REDUZIDO ----------
@@ -2263,7 +2283,7 @@ html:not(.js) .btn-next, html:not(.js) .progress { display: none; }
    repeat(n, 1fr) = n colunas de largura igual. */
 .sectors { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
 @media (min-width: 640px) { .sectors { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .sectors { grid-template-columns: repeat(4, 1fr); } }
+@container pagina (min-width: 1030px) { .sectors { grid-template-columns: repeat(4, 1fr); } }
 /* Cada cartão é uma coluna flexível: permite empurrar o rótulo do preço para o fundo,
    para todos os cartões da mesma linha terminarem alinhados */
 .sector { display: flex; flex-direction: column; padding: var(--s-5); }
@@ -2342,7 +2362,7 @@ html:not(.js) .btn-next, html:not(.js) .progress { display: none; }
    lado a lado: perguntas à esquerda (1.3 partes) e resultado à direita (1 parte).
    align-items: start impede que a coluna do resultado estique até à altura das perguntas. */
 .finder { display: grid; gap: var(--s-6); align-items: start; }
-@media (min-width: 960px) { .finder { grid-template-columns: 1.3fr 1fr; } }
+@container pagina (min-width: 960px) { .finder { grid-template-columns: 1.3fr 1fr; } }
 /* Cada pergunta é um <fieldset> (agrupa os rádios para leitores de ecrã); tira-se o
    contorno e o espaço que o navegador põe por defeito. min-width: 0 corrige um
    comportamento antigo dos fieldsets, que não deixavam a grelha encolher. */
@@ -2368,7 +2388,7 @@ html:not(.js) .btn-next, html:not(.js) .progress { display: none; }
 }
 /* No computador o resultado fica preso ao ecrã (sticky) enquanto se respondem às perguntas:
    o visitante vê a sugestão mudar a cada resposta. top = altura do cabeçalho fixo + folga. */
-@media (min-width: 960px) { .finder-result { position: sticky; top: calc(calc(var(--header-h) + var(--pxt-h)) + var(--s-5)); } }
+@container pagina (min-width: 960px) { .finder-result { position: sticky; top: calc(calc(var(--header-h) + var(--pxt-h)) + var(--s-5)); } }
 .finder-result .eyebrow { margin-bottom: var(--s-3); }
 .finder-result h3 { font-size: var(--fs-2xl); margin-bottom: var(--s-2); }
 .finder-result .price { margin: 0 0 var(--s-4); }
@@ -2408,7 +2428,7 @@ html:not(.js) .finder > [role="group"], html:not(.js) .finder-js { display: none
   background: var(--navy-2);
 }
 /* auto 1fr auto: ícone e lado do preço à medida do conteúdo, o texto fica com o resto */
-@media (min-width: 960px) { .entry-band { grid-template-columns: auto 1fr auto; padding: var(--s-5) var(--s-6); } }
+@container pagina (min-width: 960px) { .entry-band { grid-template-columns: auto 1fr auto; padding: var(--s-5) var(--s-6); } }
 /* Dentro da faixa, as margens habituais destes elementos tiram-se: o espaço vem do gap da grelha */
 .entry-band .icon { margin: 0; }
 .entry-band h3 { margin-bottom: var(--s-1); }
@@ -2421,11 +2441,11 @@ html:not(.js) .finder > [role="group"], html:not(.js) .finder-js { display: none
 
 /* "Outros formatos": duas faixas iguais, uma por baixo da outra no telemóvel e lado a lado no computador */
 .formats-more { display: grid; gap: var(--s-4); margin-top: var(--s-5); }
-@media (min-width: 960px) { .formats-more { grid-template-columns: 1fr 1fr; } }
+@container pagina (min-width: 960px) { .formats-more { grid-template-columns: 1fr 1fr; } }
 /* Aqui cada faixa é mais estreita: só 2 colunas (ícone | texto), alinhadas pelo topo */
 .formats-more .entry-band { margin-top: 0; grid-template-columns: auto 1fr; align-items: start; }
 /* Repete-se no computador para ganhar à regra geral de .entry-band (3 colunas) com o mesmo ponto de quebra */
-@media (min-width: 960px) { .formats-more .entry-band { grid-template-columns: auto 1fr; } }
+@container pagina (min-width: 960px) { .formats-more .entry-band { grid-template-columns: auto 1fr; } }
 /* O lado do preço passa para uma linha própria, de ponta a ponta (1 / -1 = da primeira à última coluna) */
 .formats-more .entry-side { grid-column: 1 / -1; justify-content: space-between; }
 /* Os dois cartões ficam iguais: preço e prazo à esquerda (um por baixo do outro), botão à direita */
@@ -2440,7 +2460,7 @@ html:not(.js) .finder > [role="group"], html:not(.js) .finder-js { display: none
 
 /* Planos de manutenção mensal: empilhados no telemóvel, 3 colunas iguais no computador */
 .plans { display: grid; gap: var(--s-5); }
-@media (min-width: 960px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+@container pagina (min-width: 960px) { .plans { grid-template-columns: repeat(3, 1fr); } }
 /* Preço do plano um pouco mais pequeno do que o dos sites. clamp(mínimo, ideal, máximo):
    cresce com a largura da janela (1vw = 1% da largura) mas nunca sai do intervalo 1,6–2,1rem */
 .plan .price b { font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem); }
@@ -2449,10 +2469,11 @@ html:not(.js) .finder > [role="group"], html:not(.js) .finder-js { display: none
 /* Grelha dos canais de contacto (telefone, WhatsApp, e-mail...): 1, 2 ou 5 colunas conforme a largura */
 .channels { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
 @media (min-width: 640px) { .channels { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .channels { grid-template-columns: repeat(5, 1fr); } }
+@container pagina (min-width: 1030px) { .channels { grid-template-columns: repeat(5, 1fr); } }
 /* 5 cartões em 2 colunas: o último ocupa a linha toda (não fica sozinho a meio) */
 /* :last-child:nth-child(odd) = "o último filho, se estiver numa posição ímpar" (só acontece com um número ímpar de cartões) */
-@media (min-width: 640px) and (max-width: 1099px) { .channels > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 640px) and (max-width: 959px) { .channels > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@container pagina (max-width: 1029px) { .channels > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 /* Cada canal é um link <a> com o aspeto de cartão: tudo é clicável.
    Coluna flexível para o texto do meio crescer e o "ir para" ficar sempre no fundo. */
 .channel {
@@ -2500,7 +2521,7 @@ html:not(.js) .finder > [role="group"], html:not(.js) .finder-js { display: none
 /* Agenda de conversa gratuita: formulário e resumo empilhados no telemóvel;
    no computador, formulário à esquerda (1.5 partes) e resumo à direita (1 parte) */
 .booking { display: grid; gap: var(--s-6); align-items: start; }
-@media (min-width: 960px) { .booking { grid-template-columns: 1.5fr 1fr; } }
+@container pagina (min-width: 960px) { .booking { grid-template-columns: 1.5fr 1fr; } }
 /* Caixa do formulário da agenda, com mais espaço interior a partir de 640px */
 .booking-form {
   padding: var(--s-6) var(--s-5);
@@ -2563,7 +2584,7 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
 /* Coluna lateral da agenda (resumo da marcação e informações) */
 .booking-aside { display: grid; gap: var(--s-5); align-content: start; }
 /* só o resumo da marcação fica preso ao ecrã; o resto da coluna desliza com a página */
-@media (min-width: 960px) {
+@container pagina (min-width: 960px) {
   /* A coluna estica até à altura do formulário: dá ao resumo "sticky" espaço para acompanhar a descida */
   .booking-aside { align-self: stretch; }
   .booking-summary { position: sticky; top: calc(calc(var(--header-h) + var(--pxt-h)) + var(--s-3)); z-index: 1; }
@@ -2637,7 +2658,7 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
 /* Índice dos guias: só em ecrãs largos, na coluna livre à direita, preso ao ecrã */
 /* Em ecrãs estreitos não há espaço lateral: o índice nem aparece */
 .guide-toc { display: none; }
-@media (min-width: 1100px) {
+@container pagina (min-width: 1030px) {
   /* Duas colunas: texto (até 46rem, mas pode encolher graças ao minmax(0, ...)) e índice com 16rem fixos.
      space-between afasta-as ao máximo; align-items: start é necessário para o sticky funcionar. */
   .guide-layout { display: grid; grid-template-columns: minmax(0, 46rem) 16rem; justify-content: space-between; align-items: start; gap: var(--s-8); }
@@ -2672,7 +2693,7 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
 .booking-recap { flex: 0 0 100%; margin: 0; font-size: var(--fs-sm); color: var(--white); max-width: none; }
 /* Enquanto não se escolheu nada, o script deixa-o vazio e ele não ocupa espaço */
 .booking-recap:empty { display: none; }
-@media (min-width: 960px) { .booking-recap { display: none; } }
+@container pagina (min-width: 960px) { .booking-recap { display: none; } }
 /* Em grupos de opções a 2 colunas, se o número de opções for ímpar a última ocupa a linha toda */
 @media (min-width: 640px) {
   .options--2 > .opt:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -2688,7 +2709,7 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
 /* Os 5 formatos de site em miniatura: 1 coluna, 2 colunas (640px) ou todos em linha (1100px) */
 .formats-mini { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
 @media (min-width: 640px) { .formats-mini { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .formats-mini { grid-template-columns: repeat(5, 1fr); } }
+@container pagina (min-width: 1030px) { .formats-mini { grid-template-columns: repeat(5, 1fr); } }
 /* Cada mini-cartão é um link: coluna flexível para o prazo ficar sempre no fundo */
 .fmini {
   display: flex;
@@ -2733,7 +2754,7 @@ html:not(.js) .days, html:not(.js) .slots, html:not(.js) .slots-empty { display:
   .formats-mini > .fmini:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 /* A partir de 1100px os 5 cabem numa linha: anula-se a regra anterior */
-@media (min-width: 1100px) {
+@container pagina (min-width: 1030px) {
   .formats-mini > .fmini:last-child:nth-child(odd) { grid-column: auto; }
 }
 /* Botão "Ver o que inclui cada formato..." centrado por baixo da grelha */
@@ -3081,7 +3102,7 @@ html:not(.js) .estimate, html:not(.js) .nav-est { display: none; }
   .hero .lead { font-size: var(--fs-base); margin-bottom: var(--s-4); }
 }
 /* Portáteis estreitos: o título do topo encolhe um pouco para caber na sua coluna (não entra pelo terminal) */
-@media (min-width: 960px) and (max-width: 1199px) {
+@container pagina (min-width: 960px) and (max-width: 1039px) {
   /* min(): usa o menor dos dois valores; 6.2vw acompanha a largura da janela */
   .hero h1 { font-size: min(var(--fs-hero), 6.2vw); }
 }
@@ -3445,6 +3466,10 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
   .pricing, .plans { grid-template-columns: 1fr 1fr; }
   .pricing > :last-child:nth-child(odd), .plans > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+@container pagina (max-width: 959px) {
+  .pricing, .plans { grid-template-columns: 1fr 1fr; }
+  .pricing > :last-child:nth-child(odd), .plans > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 /* Página do estado do projeto (98): campo do número e lista das fases */
 .estado-form { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-bottom: var(--s-6); }
@@ -3496,7 +3521,7 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .sec-hero .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
 /* Funções da secção: nome em destaque e explicação curta, com uma linha da cor da secção à esquerda */
 .sec-detail { display: grid; gap: var(--s-7); align-items: start; }
-@media (min-width: 960px) { .sec-detail { grid-template-columns: 1.45fr 1fr; } }
+@container pagina (min-width: 960px) { .sec-detail { grid-template-columns: 1.45fr 1fr; } }
 .sec-feats { list-style: none; display: grid; gap: var(--s-5); margin: 0; padding: 0; }
 .sec-feats li { padding-left: var(--s-4); border-left: 2px solid var(--sec-cor, var(--electric)); color: var(--gray); }
 .sec-feats b { display: block; margin-bottom: 2px; color: var(--white); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-lg); }
@@ -3511,7 +3536,8 @@ h3, h4 { font-weight: 700; letter-spacing: -0.01em; }
 .sec-facts .chips { margin-top: var(--s-2); }
 /* Instalar: um cartão por sistema, com os três toques numerados */
 .install-grid { display: grid; gap: var(--s-5); }
-@media (min-width: 760px) { .install-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 760px) and (max-width: 959px) { .install-grid { grid-template-columns: repeat(3, 1fr); } }
+@container pagina (min-width: 760px) { .install-grid { grid-template-columns: repeat(3, 1fr); } }
 .install-grid h3 { font-size: var(--fs-lg); margin-bottom: var(--s-3); }
 .install-grid ol { margin: 0; padding-left: 1.25em; display: grid; gap: var(--s-2); color: var(--gray); }
 .install-grid li::marker { color: var(--electric); font-family: var(--font-mono); }
@@ -3614,8 +3640,10 @@ picture { display: inline-block; line-height: 0; }
   /* o conteúdo, o rodapé e as faixas ficam à direita da barra */
   main, .site-footer { margin-left: calc(var(--app-pad) + var(--side) + var(--app-gap)); margin-right: var(--app-pad); }
   .lang-note { left: calc(var(--app-pad) + var(--side) + var(--app-gap)); right: var(--app-pad); margin-left: 0; }
-  .read-progress { left: calc(var(--app-pad) + var(--side) + var(--app-gap)); right: var(--app-pad); }
   main > .hero, main > .page-hero, main .hero, main .page-hero { margin-inline: 0; }
+}
+@container pagina (min-width: 960px) {
+  .read-progress { left: calc(var(--app-pad) + var(--side) + var(--app-gap)); right: var(--app-pad); }
 }
 @media print { .tabbar, .pxn, .site-header { display: none !important; } main, .site-footer { margin-left: 0; } }
 @media (max-width: 959px) { :root[data-theme="light"] .site-header, :root[data-theme="light"] .site-header.is-scrolled { background: var(--navy-2); } }
@@ -3645,22 +3673,22 @@ picture { display: inline-block; line-height: 0; }
   border-color: rgba(74, 50, 212, 0.22);
   background: radial-gradient(120% 140% at 0% 0%, rgba(30, 58, 255, 0.10), transparent 55%), linear-gradient(135deg, #F1F2FF 0%, #F4EEFF 100%);
 }
-@media (min-width: 960px) {
+@container pagina (min-width: 960px) {
   .hero, .page-hero { margin: var(--s-5) var(--s-5) 0; border-radius: 28px; }
   .hero { min-height: calc(100svh - 2 * var(--s-5) - var(--lang-note-h, 0px)); }
 }
 /* v3.4: com a barra lateral, o conteúdo tem menos 256 px: as grelhas largas passam a caber */
-@media (min-width: 960px) {
+@container pagina (min-width: 960px) {
   .compare-block, .compare-wrap { min-width: 0; max-width: 100%; }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .steps--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .quote { grid-template-columns: minmax(0, 1fr) 340px; }
 }
-@media (min-width: 960px) and (max-width: 1199px) {
+@container pagina (min-width: 960px) and (max-width: 1039px) {
   .quote { grid-template-columns: minmax(0, 1fr) 290px; }
   .steps--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 1100px) and (max-width: 1399px) { .channels { grid-template-columns: repeat(3, 1fr); } }
+@container pagina (min-width: 1030px) and (max-width: 1123px) { .channels { grid-template-columns: repeat(3, 1fr); } }
 
 /* =====================================================================
    28. PRONEX 5.0 (22-12-2026) · peças 3D e um só visual
@@ -3733,10 +3761,18 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .page-hero h1, .page-hero .lead, .page-hero .jump { max-width: min(100%, 640px); }
 .error-page .hero-peca { width: 200px; margin: 0 auto var(--s-4); }
 .error-page { position: relative; z-index: 1; }
-@media (min-width: 960px) {
+@container pagina (min-width: 960px) {
   .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--s-5); }
 }
 @media (max-width: 959px) {
+  .hero-visual { width: min(100%, 460px); margin-inline: auto; order: -1; }
+  .hero .lead-more { display: none; }
+  .hero-layout { gap: var(--s-4); }
+  .page-hero .hero-peca { right: 14px; top: 12px; transform: none; width: 116px; }
+  .page-hero { padding-top: var(--s-5); }
+  .page-hero .breadcrumb { margin-bottom: 72px; }
+}
+@container pagina (max-width: 959px) {
   .hero-visual { width: min(100%, 460px); margin-inline: auto; order: -1; }
   .hero .lead-more { display: none; }
   .hero-layout { gap: var(--s-4); }
@@ -3758,12 +3794,17 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .atalhos a:focus-visible, .dia a:focus-visible { outline: 2px solid var(--electric); outline-offset: 2px; }
 .atalhos--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .atalhos--2 a { flex-direction: row; gap: 12px; padding: 12px 14px; font-size: 15px; text-align: left; }
-@media (min-width: 760px) {
+@media (min-width: 760px) and (max-width: 959px) {
   .partes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .parte--estudar { grid-column: 1 / -1; }
   .atalhos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (min-width: 1280px) {
+@container pagina (min-width: 760px) {
+  .partes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parte--estudar { grid-column: 1 / -1; }
+  .atalhos--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container pagina (min-width: 1040px) {
   .parte--estudar { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: var(--s-6); }
   .parte--estudar .atalhos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
@@ -3774,8 +3815,9 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 }
 
 @media (min-width: 760px) and (max-width: 959px) { .atalhos { gap: 8px; } .atalhos a { padding-inline: 2px; font-size: 12px; } .atalhos--2 a { flex-direction: column; gap: 6px; padding: 14px 6px 12px; text-align: center; } }
+@container pagina (max-width: 959px) { .atalhos { gap: 8px; } .atalhos a { padding-inline: 2px; font-size: 12px; } .atalhos--2 a { flex-direction: column; gap: 6px; padding: 14px 6px 12px; text-align: center; } }
 @media (max-width: 379px) { .atalhos a, .atalhos--2 a { gap: 6px; padding: 8px 6px; font-size: 12.5px; } .atalhos .px3d, .atalhos--2 .px3d { width: 32px; } .dia-n a { gap: 8px; padding: 12px 10px; } .dia-n .px3d { width: 32px; } .dia-n b { font-size: 1.1rem; } }
-@media (min-width: 960px) and (max-width: 1279px) { .parte--estudar .atalhos { grid-template-columns: repeat(5, minmax(0, 1fr)); } .fmini { padding: 16px; } .fmini h3 { font-size: 1rem; } .partes { grid-template-columns: minmax(0, 1fr); } .atalhos--2 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .atalhos--2 a { flex-direction: column; gap: 6px; padding: 14px 6px 12px; font-size: 13px; text-align: center; } }
+@container pagina (min-width: 960px) and (max-width: 1039px) { .parte--estudar .atalhos { grid-template-columns: repeat(5, minmax(0, 1fr)); } .fmini { padding: 16px; } .fmini h3 { font-size: 1rem; } .partes { grid-template-columns: minmax(0, 1fr); } .atalhos--2 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .atalhos--2 a { flex-direction: column; gap: 6px; padding: 14px 6px 12px; font-size: 13px; text-align: center; } }
 
 /* Formatos e serviços: a peça de cada formato */
 .fmini .px3d { width: 88px; margin: -6px 0 var(--s-3) -6px; }
@@ -3817,8 +3859,9 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .dia-d::-webkit-scrollbar { display: none; }
 .dia-d a { flex: 0 0 104px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px 12px; border-radius: 20px; background: var(--navy-2); box-shadow: var(--luz); text-align: center; font: 600 13px/1.25 var(--font-body); }
 .tem-dia .hero { margin-top: var(--s-3); }
-@media (min-width: 760px) { .dia-n { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 960px) {
+@media (min-width: 760px) and (max-width: 959px) { .dia-n { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container pagina (min-width: 760px) { .dia-n { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container pagina (min-width: 960px) {
   .dia { padding-top: var(--s-5); }
   .dia .container { max-width: none; padding-inline: var(--s-5); }
   .dia-grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
@@ -3826,7 +3869,7 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
   .dia-d { margin-inline: 0; padding-inline: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); overflow: visible; }
   .dia-d a { min-width: 0; }
 }
-@media (min-width: 960px) and (max-width: 1240px) {
+@container pagina (min-width: 960px) and (max-width: 1039px) {
   .dia-d { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   /* janelas estreitas: o cartão de estudo ocupa a linha toda e os outros dois ficam lado a lado por baixo */
   .dia-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3861,7 +3904,8 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .pxk--g .pxk-c { padding: 16px 18px 18px; } .pxk--g b { font-size: 20px; } .pxk--g small { font-size: 14.5px; }
 .pxks.quatro { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--s-4); }
 .pxks.tres { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--s-4); }
-@media (min-width: 640px) and (max-width: 1099px) { .pxks.quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 959px) { .pxks.quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container pagina (max-width: 1029px) { .pxks.quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* telemóvel: os quatro caminhos ficam deitados, com a imagem ao lado do texto, para caberem num ecrã */
 @media (max-width: 639px) {
   .pxks.quatro { gap: 12px; }
@@ -3873,8 +3917,9 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .pxks.fila { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; margin-inline: calc(var(--gutter, 20px) * -1); padding: 4px var(--gutter, 20px) 22px; scroll-padding-inline: var(--gutter, 20px); scrollbar-width: none; }
 .pxks.fila::-webkit-scrollbar { display: none; }
 .pxks.fila > div { flex: 0 0 min(74vw, 288px); scroll-snap-align: start; display: flex; } .pxks.fila .pxk { width: 100%; }
-@media (min-width: 1100px) { .pxks.fila { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 4px 0 0; } }
-@media (max-width: 1099px) { .pxk-v { width: 46px; height: 46px; } }
+@container pagina (min-width: 1030px) { .pxks.fila { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 4px 0 0; } }
+@media (max-width: 959px) { .pxk-v { width: 46px; height: 46px; } }
+@container pagina (max-width: 1029px) { .pxk-v { width: 46px; height: 46px; } }
 /* topo das páginas: a capa por trás e o texto por cima, sempre em fundo escuro (nos dois temas) */
 .hero, .page-hero, :root[data-theme="light"] .hero, :root[data-theme="light"] .page-hero { --white: #F2F4FF; --gray: #D3D9FF; --gray-dim: #B9C2F2; --electric: #8FE6FF; background: #0A0C26; color: #F2F4FF; isolation: isolate; box-shadow: 0 22px 50px -28px rgba(4, 6, 40, .9); }
 .page-hero .lead, :root[data-theme="light"] .page-hero .lead, .hero .lead, :root[data-theme="light"] .hero .lead { color: #D9DFFF; }
@@ -3887,20 +3932,28 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .hero-capa img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 100% 50%; }
 .hero-capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6, 8, 30, .93) 0, rgba(6, 8, 30, .74) 38%, rgba(6, 8, 30, .08) 72%); }
 .page-hero { min-height: 340px; display: flex; flex-direction: column; justify-content: center; } .page-hero > .container { width: 100%; }
-.page-hero h1, .page-hero .lead, .page-hero .jump { max-width: min(100%, 560px); }
+.page-hero h1, .page-hero .lead, .page-hero .jump { max-width: min(100%, 520px); }
 @media (max-width: 759px) {
   .page-hero { justify-content: flex-end; min-height: 0; padding-top: 53vw; padding-bottom: var(--s-5); }
   .page-hero .breadcrumb { margin-bottom: var(--s-2); }
-  .hero-capa { bottom: auto; height: 68vw; } .page-hero .hero-capa img { object-position: 78% 50%; }
+  .hero-capa { bottom: auto; height: 68vw; } .page-hero .hero-capa img { object-position: 50% 50%; }
   .hero-capa::after { background: linear-gradient(180deg, rgba(10, 12, 38, .12) 30%, rgba(10, 12, 38, .80) 76%, #0A0C26 100%); }
 }
-@media (min-width: 760px) { .has-est-bar .page-hero { min-height: 220px; } }
+@container pagina (max-width: 759px) {
+  .page-hero { justify-content: flex-end; min-height: 0; padding-top: 53vw; padding-bottom: var(--s-5); }
+  .page-hero .breadcrumb { margin-bottom: var(--s-2); }
+  .hero-capa { bottom: auto; height: 68vw; } .page-hero .hero-capa img { object-position: 50% 50%; }
+  .hero-capa::after { background: linear-gradient(180deg, rgba(10, 12, 38, .12) 30%, rgba(10, 12, 38, .80) 76%, #0A0C26 100%); }
+}
+@media (min-width: 760px) and (max-width: 959px) { .has-est-bar .page-hero { min-height: 220px; } }
+@container pagina (min-width: 760px) { .has-est-bar .page-hero { min-height: 220px; } }
 /* página inicial: o vídeo ao lado do título */
 .hero .hero-capa img { object-position: 50% 100%; } .hero .hero-capa::after { background: linear-gradient(90deg, rgba(8, 10, 40, .88), rgba(8, 10, 40, .45)); }
 .hero-visual { width: 100%; }
 .hero-v { border-radius: 26px; box-shadow: 0 30px 70px -24px rgba(2, 4, 30, .9), 0 0 0 1px rgba(160, 175, 255, .22); }
 .hero-v .pxk-m > img { filter: none; object-fit: cover; } .hero-v .pxk-v { width: 78px; height: 78px; }
 @media (max-width: 959px) { .hero-visual { order: 0; width: min(100%, 620px); margin: 0 auto; } }
+@container pagina (max-width: 959px) { .hero-visual { order: 0; width: min(100%, 620px); margin: 0 auto; } }
 @media (max-width: 599px) { .hero { padding-top: var(--s-6); padding-bottom: var(--s-5); } .hero-visual { width: 100%; margin: 0; } .hero .hero-capa { height: 100%; } .hero-v .pxk-v { width: 64px; height: 64px; } }
 @media (prefers-reduced-motion: no-preference) { :root:not([data-motion="off"]) .hero-v .pxk-v::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 255, 255, .5); z-index: -1; animation: pxOnda 2.4s ease-out infinite; } @keyframes pxOnda { to { transform: scale(1.9); opacity: 0; } } }
 /* formatos e preços: a peça na faixa de imagem do cartão */
@@ -3908,12 +3961,13 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .formats-mini .pxk-f { color: var(--gray); font-weight: 500; }
 .formats-mini .pxk[data-r] { box-shadow: 0 0 0 2px var(--c), var(--sombra); }
 @media (max-width: 639px) { .formats-mini { gap: 12px; } .formats-mini .pxk { display: grid; grid-template-columns: 34% minmax(0, 1fr); } .formats-mini .pxk-m { aspect-ratio: auto; } .formats-mini .pxk-p .px3d { inset: 0; height: min(76%, 112px); } .formats-mini .pxk-s { left: 8px; top: 8px; padding: 4px 8px; font-size: 11.5px; } }
-.price-card { overflow: hidden; --cp: 24px; padding: var(--cp); } @supports (grid-template-rows: subgrid) { @media (min-width: 960px) { .pricing > .price-card { grid-row: span 8; } } } .price-card > .pxk-m { margin: calc(var(--cp, 24px) * -1) calc(var(--cp, 24px) * -1) 18px; --c: #6F4FF2; } .price-card .pxk-p .px3d { margin: auto; }
+.price-card { overflow: hidden; --cp: 24px; padding: var(--cp); } @supports (grid-template-rows: subgrid) { @container pagina (min-width: 960px) { .pricing > .price-card { grid-row: span 8; } } } .price-card > .pxk-m { margin: calc(var(--cp, 24px) * -1) calc(var(--cp, 24px) * -1) 18px; --c: #6F4FF2; } .price-card .pxk-p .px3d { margin: auto; }
 /* guias e outros índices com cartões */
 .guide-link.pxk { padding: 0; } .guide-link .read { font-size: 13px; color: var(--gray); }
 @media (max-width: 639px) { .guide-link.pxk { display: grid; grid-template-columns: 36% minmax(0, 1fr); } .guide-link .pxk-m { aspect-ratio: auto; min-height: 128px; } .guide-link .pxk-p .px3d { inset: 0; height: min(74%, 104px); } .guide-link .pxk-c { justify-content: center; } }
 /* trabalhos feitos: a imagem vê-se inteira */
-.work { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } @media (min-width: 760px) { .work { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.work { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); } @media (min-width: 760px) and (max-width: 959px) { .work { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container pagina (min-width: 760px) { .work { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .work-card, .work-card--wide { grid-column: auto; } .card--next.work-card--wide { grid-column: 1 / -1; }
 .work-card .work-media, .work-card:not(.work-card--wide) .work-media { flex: none; aspect-ratio: auto; } .work-card .work-media::after { content: none; }
 .work-card .work-media img, .work-card:not(.work-card--wide) .work-media img { position: static; display: block; width: 100%; height: auto; object-fit: contain; }
@@ -3932,9 +3986,10 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .sectors .rec .px3d { display: none; } .sectors.um .rec .px3d { display: block; width: 132px; height: 132px; margin: -6px 0 4px -8px; }
 .sectors.um .rec-what { flex: none; min-height: 0; font-size: 20px; } .sectors.um .rec-price { font-size: 15.5px; } .sectors.um .sector .rec a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 10px; padding: 0 20px; border-radius: 14px; background: #fff; color: #1A2168; font: 700 15.5px/1 var(--font-body); }
 @media (max-width: 759px) { .sectors.um .sector.on { display: flex; flex-direction: column; } .sectors.um .sector > * { padding-inline: 20px; } .sectors.um .sector > h3 { padding-top: 22px; font-size: 21px; } .sectors.um .sector > :nth-last-child(2) { padding-bottom: 20px; } .sectors.um .sector > .rec { padding: 18px 20px 22px; } .sectors.um .rec .px3d { width: 104px; height: 104px; } .sectors.um .sector .who, .sectors.um .sector .needs-label, .sectors.um .sector .sector-example, .sectors.um .sector .rec-what { display: block; } .sectors.um .sector .rec a::after { content: none; } }
+@container pagina (max-width: 759px) { .sectors.um .sector.on { display: flex; flex-direction: column; } .sectors.um .sector > * { padding-inline: 20px; } .sectors.um .sector > h3 { padding-top: 22px; font-size: 21px; } .sectors.um .sector > :nth-last-child(2) { padding-bottom: 20px; } .sectors.um .sector > .rec { padding: 18px 20px 22px; } .sectors.um .rec .px3d { width: 104px; height: 104px; } .sectors.um .sector .who, .sectors.um .sector .needs-label, .sectors.um .sector .sector-example, .sectors.um .sector .rec-what { display: block; } .sectors.um .sector .rec a::after { content: none; } }
 /* O teu dia: a matéria em foco com a capa, e pouco mais */
 .dia-foco { position: relative; display: block; border-radius: 28px; overflow: hidden; isolation: isolate; background: #0B0D26; box-shadow: var(--sombra); min-height: 330px; }
-.dia .dia-foco, .dia .dia-foco * { color: #fff; } .dia-foco > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; z-index: -2; transition: transform .7s cubic-bezier(.2, .8, .3, 1); } .dia-foco:hover > img { transform: scale(1.03); }
+.dia .dia-foco, .dia .dia-foco * { color: #fff; } .dia-foco .dia-capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; z-index: -2; transition: transform .7s cubic-bezier(.2, .8, .3, 1); } .dia-foco:hover .dia-capa img { transform: scale(1.03); }
 .dia-foco::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 8, 30, .90), rgba(6, 8, 30, .50) 48%, rgba(6, 8, 30, .05) 76%), linear-gradient(180deg, transparent 50%, rgba(6, 8, 30, .5)); }
 .dia-foco .dia-t { position: absolute; left: 28px; bottom: 28px; width: min(400px, 74%); gap: 6px; } .dia-foco .dia-t b { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.7rem); line-height: 1.04; }
 .dia-foco .dia-p { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; margin-top: 4px; }
@@ -3942,12 +3997,38 @@ a.card:hover, .channel:hover, .work-card:hover { border-color: transparent; back
 .dia .dia-foco .dia-go { align-self: flex-start; margin-top: 12px; padding: 15px 24px; border-radius: 16px; background: #fff; color: #141A5A; font: 800 17px/1 var(--font-display); box-shadow: 0 4px 0 #B9C3EE; }
 .dia-grid { gap: 14px; } .dia-c { border-radius: 22px; }
 .dia-c .px3d { box-sizing: border-box; width: 72px; height: 72px; padding: 8px; border-radius: 18px; background: radial-gradient(90% 100% at 50% 0, rgba(111, 79, 242, .46), transparent 82%), var(--navy-3); filter: none; }
-@media (min-width: 960px) { .dia-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } .dia-foco { grid-row: span 3; min-height: 372px; } }
-@media (min-width: 960px) and (max-width: 1180px) { .dia-c { gap: 12px; padding: 14px; } .dia-c .px3d { width: 54px; height: 54px; padding: 6px; border-radius: 15px; } .dia-t b { font-size: 1.08rem; } }   /* janelas estreitas: «Comunidade» não sai do cartão */
-@media (max-width: 599px) { .dia-foco { min-height: 400px; } .dia-foco > img { height: 74%; object-position: 74% 50%; } .dia-foco::after { background: linear-gradient(180deg, transparent 26%, rgba(8, 10, 32, .86) 62%, #0B0D26 76%); } .dia-foco .dia-t { left: 20px; right: 20px; bottom: 20px; width: auto; } .dia .dia-foco .dia-go { align-self: stretch; text-align: center; } }
+@container pagina (min-width: 960px) { .dia-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); } .dia-foco { grid-row: span 3; min-height: 372px; } }
+@container pagina (min-width: 960px) and (max-width: 1039px) { .dia-c { gap: 12px; padding: 14px; } .dia-c .px3d { width: 54px; height: 54px; padding: 6px; border-radius: 15px; } .dia-t b { font-size: 1.08rem; } }   /* janelas estreitas: «Comunidade» não sai do cartão */
+@media (max-width: 599px) { .dia-foco { min-height: 400px; } .dia-foco .dia-capa img { height: 68%; object-position: 50% 50%; } .dia-foco::after { background: linear-gradient(180deg, transparent 26%, rgba(8, 10, 32, .86) 62%, #0B0D26 76%); } .dia-foco .dia-t { left: 20px; right: 20px; bottom: 20px; width: auto; } .dia .dia-foco .dia-go { align-self: stretch; text-align: center; } }
 /* abertura da app instalada: o fundo espera por ela */
 .abre body::before { content: ""; position: fixed; inset: 0; z-index: 2147482999; background: #0A0B22; }
 
 /* quem já usa a app não precisa da apresentação: fica só com o seu dia */
 .tem-dia #apps, .tem-dia #materias { display: none; }
 @media (max-width: 340px) { html body .tabbar a { font-size: 11.5px; letter-spacing: -.02em; } }   /* em ecrãs muito estreitos, os nomes dos separadores não se tocam */
+
+/* ---------- 8.2 · a página mede-se pelo espaço que tem ----------
+   Com o menu ao lado sobram menos 290 px do que a largura da janela. As regras de desenho (@container pagina)
+   olham para o espaço que sobra e não para a janela; as do menu e do rodapé continuam a olhar para a janela. */
+@media (min-width: 960px) { main { container: pagina / inline-size; } }
+/* topo das páginas numa janela estreita: a imagem fica em cima e o texto por baixo, como no telemóvel */
+@container pagina (max-width: 899px) {
+  .page-hero { justify-content: flex-end; min-height: 0; padding-top: min(45cqw, 380px); padding-bottom: var(--s-6); }
+  .page-hero .breadcrumb { margin-bottom: var(--s-2); }
+  .page-hero .hero-capa { bottom: auto; height: min(57cqw, 480px); } .page-hero .hero-capa img { object-position: 50% 50%; }
+  .page-hero .hero-capa::after { background: linear-gradient(180deg, rgba(10, 12, 38, .06) 34%, rgba(10, 12, 38, .80) 80%, #0A0C26 100%); }
+  .page-hero h1 { font-size: clamp(2rem, 1rem + 4.2cqw, 3rem); } .page-hero h1, .page-hero .lead, .page-hero .jump { max-width: 100%; }
+}
+/* a última opção sozinha ocupa a linha */
+@media (min-width: 640px) { .options--2 > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* rodapé: com o menu ao lado, as quatro colunas só cabem em janelas largas */
+@media (min-width: 960px) and (max-width: 1279px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); } }
+@media (max-width: 639px) {
+  /* Cartão Digital e Renovar um Site: a peça ao lado do título e o resto a toda a largura */
+  .formats-more .entry-band { grid-template-columns: 72px minmax(0, 1fr); gap: 12px 16px; align-items: center; padding: 22px 20px; }
+  .formats-more .entry-band > .px3d { width: 72px; } .formats-more .entry-band > div:not(.entry-side) { display: contents; }
+  .formats-more .entry-band h3 { margin: 0; } .formats-more .entry-band p, .formats-more .entry-includes, .formats-more .entry-side { grid-column: 1 / -1; }
+  /* faixas que deslizam: cada cartão tem a altura do que lá está dentro */
+  .work, .values { align-items: flex-start; }
+  .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .days .pick > span { width: 100%; }
+}

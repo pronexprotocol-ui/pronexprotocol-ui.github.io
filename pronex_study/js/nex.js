@@ -620,7 +620,8 @@
     const u = AULAS.ultima(); return u && u.d === id ? u.nome : TOP[id] || '';
   }
   window.tutorHTML = function () {
-    if (needLogin()) return emptyHTML(IC.spark, authErr ? 'Sem ligação ao servidor' : 'A preparar o Nex…', authErr ? 'Verifica a internet e abre a app outra vez.' : 'Só um momento.');
+    if (needLogin() && !(hasProfile && semLigacao())) return emptyHTML(   // 8.2: sem rede, o Nex responde na mesma, porque trabalha neste aparelho
+      IC.spark, authErr ? 'Sem ligação ao servidor' : 'A preparar o Nex…', authErr ? 'Verifica a internet e abre a app outra vez.' : 'Só um momento.');
     M.ver().then(e0 => { if (e0 !== vistoM) { vistoM = e0; if (view === 'comm' && commTab === 'ai' && !tutorBusy) renderComm(); } });
     const foco = FOCO.id(), T0 = topicoAtual(foco), me = M.est, comM = me === 'pronto' || me === 'instalado'; TNEX.preparar(foco === 'mat' ? null : foco, false).catch(() => { });
     const ult = TUTOR.length - 1, sugs = TUTOR.length && TUTOR[ult].r === 'a' && !tutorBusy ? (TUTOR[ult].s || []) : [];

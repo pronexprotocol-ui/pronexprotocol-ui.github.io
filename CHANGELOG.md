@@ -3,6 +3,20 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v8.2 · 24-12-2026 · imagens refeitas e defeitos corrigidos (Study 8.2.0, Freelancer 8.2.0)
+Pedido do Kaizer: arrumar, corrigir os erros e as falhas nas imagens e nos elementos gráficos. O desenho não mudou.
+- **Capas:** as 21 foram feitas de novo. Saíram as letras meio escondidas atrás dos montes; nenhum cristal atravessa uma peça; nada fica cortado nem tapado. Cada lugar tem agora uma capa com o seu formato (cartão, topo de página, telemóvel ao alto, faixa do perfil), em vez de um recorte da mesma imagem.
+- **Peças 3D:** refeitas a Psicologia (cérebro com pregas), a coluna da Filosofia, a Matemática, o raio do XP, o foguetão, o robô e a caixa vazia. Peça nova: a calculadora, que aparecia com um alvo.
+- **Anúncios das matérias:** filmados outra vez com as peças novas; na versão ao alto, as peças já cabem na imagem, e na cena final ninguém tapa ninguém.
+- **Site em janelas de computador estreitas (960 a 1300 px):** o desenho contava a largura da janela e esquecia o menu ao lado. Havia cartões cortados em Serviços, opções sobrepostas em Orçamento e títulos por cima das imagens. Agora conta o espaço que sobra.
+- **Trabalhos e Comunidade:** o título já não tapa a mala; os botões das publicações cabem no cartão; as etiquetas dos pedidos não ficam uma por linha; o «+» solto passou a «Reagir».
+- **Estudar:** em Aprender, o tema aberto usa a linha toda; em Perfil, os cinco números ficam alinhados e o botão das conquistas já não toca nos atalhos.
+- **Sem internet:** a turma e o ranking diziam «A ligar…» para sempre; ao fim de 12 segundos avisam e deixam tentar outra vez. O Nex responde na mesma, porque trabalha no aparelho.
+- **Menu do computador:** em ecrãs baixos aperta, para o cartão com o teu nome não ficar cortado.
+- **Texto errado:** a página do Freelancer falava de um modo de demonstração que já não existe.
+- **Ensaio novo:** `defeitos.mjs` abre todos os ecrãs em seis larguras e trava a publicação se encontrar palavras partidas, texto fora dos cartões ou imagens em falta.
+- **Arrumado:** saíram as imagens e o modelo da mascote antiga.
+
 ## site-v8.1 · 23-12-2026 · volta o desenho anterior (Study 8.1.0, Freelancer 8.1.0)
 Pedido do Kaizer: «volta ao antigo». O desenho da 8.0 (letras Source, linhas, cores lisas, sem peças 3D nem mascote) saiu.
 - **Desenho:** site, Study e Freelancer voltam a ser os da 7.0.1: cores, letras, peças 3D, capas, vídeos, guardião, menu e Início.

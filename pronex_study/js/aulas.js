@@ -242,7 +242,7 @@ const AULAS = (() => {
       + (g.nota ? '<p class="xdnote">' + E(g.nota) + '</p>' : '')
       + '<p class="apr-prog"><span role="img" aria-label="' + feitas + ' de ' + L.length + ' aulas"><i style="--p:' + (L.length ? feitas / L.length : 0).toFixed(3) + '"></i></span>' + feitas + ' de ' + L.length + ' aulas</p>'
       + '<div class="apr-temas">' + g.temas.map((t, i) => { const f = t.nos.filter(n => lida(d, n.id) || n.feito).length; return tema({ n: i + 1, t: t.t, sub: t.sub, feitos: f, total: t.nos.length, aberto: t.k === aberto, k: t.k }, '<ul>' + t.nos.map(n => linhaTopico(d, { t, n })).join('') + '</ul>'); }).join('') + '</div>'
-      + '<div class="apr-con"><h2>Para consultar</h2><div class="fp-t">' + (d === 'mat' ? [['form', 'matematica', 'Fórmulas'], ['calc', 'alvo', 'Calculadora']] : [['tools', 'texto', 'Fichas e glossário']]).concat([['nex', 'lupa', 'Pergunta ao Nex']]).map(x => '<button type="button" data-con="' + x[0] + '">' + pxPeca(x[1], 44) + '<span>' + x[2] + '</span></button>').join('') + '</div></div>'
+      + '<div class="apr-con"><h2>Para consultar</h2><div class="fp-t">' + (d === 'mat' ? [['form', 'matematica', 'Fórmulas'], ['calc', 'calculadora', 'Calculadora']] : [['tools', 'texto', 'Fichas e glossário']]).concat([['nex', 'lupa', 'Pergunta ao Nex']]).map(x => '<button type="button" data-con="' + x[0] + '">' + pxPeca(x[1], 44) + '<span>' + x[2] + '</span></button>').join('') + '</div></div>'
       + '<p class="apr-nada" hidden>Nenhum tópico com esse nome neste ano. Experimenta outra palavra ou pergunta ao Nex.</p></div>';
     const q = s => el.querySelector(s);
     el.querySelectorAll('[data-topico]').forEach(b => b.onclick = () => { pxSom('abrir'); abrir(d, b.dataset.topico); });

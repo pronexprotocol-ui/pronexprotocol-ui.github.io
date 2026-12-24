@@ -254,6 +254,7 @@ const needLogin=()=>BACKEND==='firebase'&&!fbUser;
 
 /* ================= Atualizações e novidades ================= */
 const CHANGELOG=[
+ {v:'8.2.0',d:'24 dez 2026',items:['Capas, peças 3D e anúncios refeitos: já nada aparece cortado nem escondido.','A calculadora tem ícone próprio, e em Aprender o tema aberto usa a linha toda.','Sem internet, o Nex responde na mesma e a app diz quando não há ligação.']},
  {v:'8.1.0',d:'23 dez 2026',items:['O desenho da app voltou a ser o anterior, com as cores, as peças e o Nex de sempre.','Os casos estão em Praticar, e os objetivos e lembretes em Perfil, Definições.']},
  {v:'8.0.3',d:'23 dez 2026',items:['A fotografia de perfil passa a encher o círculo.']},
  {v:'8.0.2',d:'23 dez 2026',items:['Acertos de alinhamento em Aprender, Praticar e Perfil.','No computador, o menu já não sobe quando chegas ao fundo da página.']},

@@ -15,8 +15,8 @@ window.MATERIAS = {
     gancho: 'De onde vem o sentido da vida?', ideias: [['teologia', 'Antigo e Novo Testamento'], ['candeia', 'Fé, ética e sociedade'], ['quimica', 'Fé, razão e ciência']], fim: '47 conceitos, do 10.º ao 12.º ano', tom: -5, est: 'pad' },
   modelacao3d: { nome: 'Modelação 3D', cor: '#2DD4A0', ceu: ['#041A20', '#0A4A4A', '#22B08C'], chao: N('#062A30', '#0B5E58', '#1FA886', '#B6FFE4', '#1F7BFF'), cristal: N('#04483C', '#0DA67B', '#38E4B2', '#CBFFEB', '#1F7BFF'), sinais: ['x', 'y', 'z', '+'], tam: .90, alto: .46, heroi: ['modelacao3d', 'gira'], outras: ['inicio', 'comando', 'foguetao'],
     gancho: 'Tudo começa num cubo.', ideias: [['foguetao', 'Modelar, iluminar e animar'], ['inicio', 'Tarefas práticas no Blender'], ['comando', 'Do Blender ao motor de jogo']], fim: '71 conceitos, do 10.º ao 12.º ano', tom: 3, est: 'synth' },
-  python: { nome: 'Python', cor: '#4F8CFF', ceu: ['#050B24', '#0E2A7A', '#2E7BE0'], chao: N('#081042', '#0F3AA8', '#2A86EA', '#A6E2FF', '#8A3FFC'), cristal: N('#06137A', '#1450DC', '#22A6F7', '#A6F2FF', '#8A3FFC'), sinais: ['if', '()', '[]', 'for', '==', 'def', ':', '{}'], tam: .82, alto: .36, heroi: ['python', 'cai'], outras: ['robo', 'nuvem', 'foguetao'],
-    gancho: 'Escreve, executa e vê acontecer.', ideias: [['robo', 'Decisões, ciclos e funções'], ['python', 'O código corre no teu aparelho'], ['nuvem', 'Ficheiros, dados e um projeto teu']], fim: '73 conceitos, do 10.º ao 12.º ano', tom: 0, est: 'synth' },
+  python: { nome: 'Python', cor: '#4F8CFF', ceu: ['#050B24', '#0E2A7A', '#2E7BE0'], chao: N('#081042', '#0F3AA8', '#2A86EA', '#A6E2FF', '#8A3FFC'), cristal: N('#06137A', '#1450DC', '#22A6F7', '#A6F2FF', '#8A3FFC'), sinais: ['if', '()', '[]', 'for', '==', 'def', ':', '{}'], tam: .82, alto: .36, heroi: ['python', 'cai'], outras: ['robo', 'foguetao', 'comando'],
+    gancho: 'Escreve, executa e vê acontecer.', ideias: [['robo', 'Decisões, ciclos e funções'], ['python', 'O código corre no teu aparelho'], ['ficha', 'Ficheiros, dados e um projeto teu']], fim: '73 conceitos, do 10.º ao 12.º ano', tom: 0, est: 'synth' },
   psicologia: { nome: 'Psicologia', cor: '#FF8FB1', ceu: ['#120A2C', '#44206E', '#C85FA8'], chao: N('#1E0E40', '#552684', '#A04AA8', '#FFC0DC', '#22C8FF'), cristal: N('#250C80', '#5B34EA', '#9B7CFF', '#E3D8FF', '#FF6FA8'), sinais: null, tam: .92, alto: .42, heroi: ['psicologia', 'cai'], outras: ['neuronio', 'perfil', 'estudar'],
     gancho: 'Porque é que fazes o que fazes?', ideias: [['neuronio', 'Cérebro, emoção e memória'], ['perfil', 'Como aprendes e como cresces'], ['estudar', 'E as cadeiras da licenciatura']], fim: 'O 12.º ano e a licenciatura', tom: -2, est: 'pad' },
   hca: { nome: 'História da Cultura e das Artes', curto: 'História da Cultura e das Artes', cor: '#F2B45A', ceu: ['#170D1C', '#5A2A2E', '#E09A48'], chao: N('#2A1520', '#74402C', '#C07E3A', '#FFE0A0', '#7A2C9C'), cristal: N('#7A3A00', '#E08C0A', '#FFC63A', '#FFF0B0', '#D2480E'), sinais: null, heroi: ['hca', 'cai'], outras: ['templo', 'foto', 'design'],
@@ -46,5 +46,23 @@ Object.assign(MATERIAS, {
   _orcamento: { nome: 'Orçamento', cor: '#FFC63A', ceu: ['#0D0B26', '#3A2468', '#B8782E'], cristal: N('#7A3A00', '#E08C0A', '#FFC63A', '#FFF0B0', '#D2480E'), sinais: null, tam: .86, alto: .40, heroi: ['moeda'], outras: ['ficha', 'calendario', 'cartao_digital'] },
   _contacto: { nome: 'Contacto', cor: '#7FDDFF', ceu: ['#061030', '#12489A', '#3FA8E8'], cristal: N('#06137A', '#1450DC', '#22A6F7', '#A6F2FF', '#8A3FFC'), sinais: null, tam: .92, alto: .62, heroi: ['aviao'], outras: ['comunidade', 'sino', 'calendario'] },
   _sobre: { nome: 'Sobre', cor: '#9B7CFF', ceu: ['#090826', '#2C1C8A', '#7A50F0'], cristal: N('#250C80', '#5B34EA', '#9B7CFF', '#E3D8FF', '#22C8FF'), sinais: null, tam: .94, alto: .46, heroi: ['marca_site'], outras: ['foguetao', 'design', 'modelacao3d'] },
-  _seguranca: { nome: 'Segurança', cor: '#5B7BFF', ceu: ['#070A24', '#1C2A86', '#4A66E8'], cristal: N('#06137A', '#1450DC', '#22A6F7', '#A6F2FF', '#8A3FFC'), sinais: null, tam: .90, alto: .40, heroi: ['cadeado'], outras: ['ficha', 'nuvem', 'liga_safira'] }
+  _seguranca: { nome: 'Segurança', cor: '#5B7BFF', ceu: ['#070A24', '#1C2A86', '#4A66E8'], cristal: N('#06137A', '#1450DC', '#22A6F7', '#A6F2FF', '#8A3FFC'), sinais: null, tam: .90, alto: .40, heroi: ['cadeado'], outras: ['ficha', 'liga_safira', 'cartao_digital'] }
 });
+
+/* capas paradas (8.2). Cada formato tem o seu enquadramento, com as peças separadas umas das outras, assentes no chão e inteiras dentro da imagem.
+   c  1280×720  cartões e folhas · h  1440×810  topo das páginas e matéria de hoje no computador (texto à esquerda) · v  840×945  Hoje e escolha de matéria no telemóvel
+   q  900×660   topo das páginas do site no telemóvel · l  1440×420  faixa do perfil
+   Cada lugar é [x, y, meia altura]. O primeiro é o da peça principal. */
+window.FORMATOS = {
+  c: { px: [1280, 720], cam: { de: [0, -10.8, 2.5], para: [0, 0, .58], fov: .40 }, lugares: [[.85, 0, 1.48], [-1.72, 1.0, .82], [3.62, 1.9, .82], [-3.62, 2.1, .84]] },
+  h: { px: [1440, 810], cam: { de: [0, -10.8, 2.3], para: [0, 0, .36], fov: .525 }, lugares: [[2.78, 0, 1.30], [1.04, 1.5, .62], [5.30, 1.9, .68]] },
+  v: { px: [840, 945], cam: { de: [0, -12.2, 3.0], para: [0, 0, -.90], fov: .465 }, lugares: [[0, 0, 1.14], [-1.98, 1.1, .62], [1.98, 1.1, .62]] },
+  q: { px: [900, 660], cam: { de: [0, -10.8, 2.5], para: [0, 0, -.10], fov: .46 }, lugares: [[0, 0, 1.36], [-2.42, 1.0, .74], [2.42, 1.0, .74]] },
+  l: { px: [1440, 420], cam: { de: [0, -10.8, 1.5], para: [0, 0, -.44], fov: .22 }, lugares: [[1.62, 0, .55], [-.72, .3, .53], [.44, .2, .51], [2.80, .3, .52]] }
+};
+window.VOA = { aviao: .42, nuvem: .55, comunidade: .10, sino: .05 };
+window.capaParada = async function (M, f, semente) {
+  const { poe, medidas, Quadro, modelos } = CENA, F = FORMATOS[f], P = [M.heroi[0], ...M.outras].slice(0, F.lugares.length); await modelos(P); const L = [], S = [], livre = [];
+  P.forEach((k, i) => { const [x, y, h0] = F.lugares[i], q = medidas(k), yaw = i ? (x < (F.lugares[0][0]) ? -14 : -30) : -22, a = Math.abs(yaw) * Math.PI / 180, meia = (Math.cos(a) * (q.b[0] - q.a[0]) + Math.sin(a) * (q.b[1] - q.a[1])) / 2, alto = (q.b[2] - q.a[2]) / 2, e = h0 * (i ? 1 : (M.tam2 || 1)) * Math.min(1.12, 1 / Math.max(alto, meia)), z = -1.02 - q.a[2] * e + (VOA[k] || 0) * e;
+    L.push(poe(k, x, y, z, e, yaw, 2)); S.push([x, y + .12, -1.0, Math.max(.5, meia * e * 1.12), i ? .55 : .62]); livre.push([x * 10.8 / (10.8 + y), meia * e]); });
+  const [W, H] = F.px, Q = Quadro(W, H, { ...M, semente, livre }); Q.ceu(2.2, F.cam); Q.tres(2.2, F.cam, L, S); Q.vinheta(.34); return Q.cv; };
