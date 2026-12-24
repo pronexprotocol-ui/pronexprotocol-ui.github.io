@@ -280,10 +280,13 @@ const Nuvem = (function () {
       ['inscricoes', Q(C('link_inscricoes'), Fs.limit(5000))]
     ];
   }
+  let redeDepois = 0;
   function carregarRede(forcar) {
     if (!ativa || !user || estado !== 'dentro') return;
-    if (redeACarregar) { if (forcar) redeOutraVez = true; return; }
-    if (!forcar && Date.now() - redeEm < 5000) return;
+    if (redeACarregar && forcar) { redeOutraVez = true; return; }
+    // 9.0: quem abre um ecrã logo a seguir a outro não fica com o que foi lido antes: volta-se a ler quando passarem os 5 segundos (antes esperava até 90)
+    if (!forcar && (redeACarregar || Date.now() - redeEm < 5000)) { if (!redeDepois) redeDepois = setTimeout(() => { redeDepois = 0; if (document.visibilityState === 'visible') carregarRede(); }, Math.max(1500, 5050 - (Date.now() - redeEm))); return; }
+    clearTimeout(redeDepois); redeDepois = 0;
     redeACarregar = true; redeEm = Date.now();
     const fs2 = fontesRede(), cols = new Set();
     // uma leitura de cada vez: com muitas ao mesmo tempo, o emulador deixava de entregar as leituras em tempo real

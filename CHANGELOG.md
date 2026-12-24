@@ -13,7 +13,7 @@ Pedido do Kaizer em sete gravações do ecrã: «analisa, estuda, entende bastan
 - **Estudar:** um desenho por matéria; dez vídeos novos, um por matéria; avatares novos; Praticar com missões, calendário e semana em separadores; quando a pessoa erra lê «Erraste.», porquê e a resposta; estrelas em vez de coroas; voz mais natural em «Ouvir»; referências de universidade nas aulas de Psicologia.
 - **Nex:** responde sobre a app, as matérias, contas e datas, em frases curtas. Pede autorização antes de procurar na Wikipédia. Já não mostra o tamanho do ficheiro.
 - **Trabalhos e Comunidade:** pessoas por categoria com as áreas dentro, publicações da própria PRONEX, conversa geral em vez de «turma», avisos com ideias concretas de trabalhos e exercícios.
-- **Reparado pelo caminho:** título cortado no telemóvel com letra grande, menu que tapava as mensagens no computador, lembretes de sessão que não apareciam, aviso de nota em falta no pedido, ecrã de chegada que às vezes não abria.
+- **Reparado pelo caminho:** uma dúvida nova que podia demorar minuto e meio a aparecer, título cortado no telemóvel com letra grande, menu que tapava as mensagens no computador, lembretes de sessão que não apareciam, aviso de nota em falta no pedido, ecrã de chegada que às vezes não abria.
 - **Política de privacidade 1.5:** explica o pedido de autorização do Nex.
 - **Mais leve:** saíram o desenho 3D em tempo real e os modelos antigos.
 
