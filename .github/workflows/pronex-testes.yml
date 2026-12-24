@@ -61,6 +61,30 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund --silent
           npx --yes firebase-tools@13.35.1 emulators:exec --only auth,firestore --project demo-pronex --config regras/firebase.json "node teste-tarefas.mjs"
+      - name: Pronex_Link · código (ESLint)
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node link-lint.mjs
+      - name: Preservação dos dados (a versão nova por cima de dados de versões anteriores)
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node preservacao.mjs
+  # Com contas, no Firebase simulado: corre ao lado dos outros, para se saber mais depressa.
+  contas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Instalar as ferramentas dos ensaios
+        working-directory: .github/pronex/app
+        run: npm ci --ignore-scripts --no-audit --no-fund --silent && cd .. && npm ci --ignore-scripts --no-audit --no-fund --silent
       - name: Ensaio completo da app no Chrome
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
@@ -71,10 +95,30 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: npx --yes firebase-tools@13.35.1 emulators:exec --only auth,firestore --project demo-pronex --config ../regras/firebase.json "node entrada-iphone.mjs"
-      - name: Pronex_Link · código (ESLint)
+      - name: Pronex_Link com contas (duas pessoas, professor e administrador)
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
-        run: node link-lint.mjs
+        run: npx --yes firebase-tools@13.35.1 emulators:exec --only auth,firestore --project demo-pronex --config ../regras/firebase.json "node link-e2e.mjs && node ../link-auditoria.mjs --estrito && node ../link-limpeza.mjs"
+      - name: Guardar as capturas de uma falha
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: capturas-do-ensaio
+          path: .github/pronex/app/resultados
+          retention-days: 7
+          if-no-files-found: ignore
+  # Todos os ecrãs, sem servidor.
+  ecras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - name: Instalar as ferramentas dos ensaios
+        working-directory: .github/pronex/app
+        run: npm ci --ignore-scripts --no-audit --no-fund --silent
       - name: Pronex_Link sem servidor (modo de demonstração)
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
@@ -91,22 +135,6 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node defeitos.mjs
-      - name: Preservação dos dados (a versão nova por cima de dados de versões anteriores)
-        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
-        working-directory: .github/pronex/app
-        run: node preservacao.mjs
-      - name: Pronex_Link com contas (duas pessoas, professor e administrador)
-        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
-        working-directory: .github/pronex/app
-        run: npx --yes firebase-tools@13.35.1 emulators:exec --only auth,firestore --project demo-pronex --config ../regras/firebase.json "node link-e2e.mjs && node ../link-auditoria.mjs --estrito && node ../link-limpeza.mjs"
-      - name: Guardar as capturas de uma falha
-        if: failure()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: capturas-do-ensaio
-          path: .github/pronex/app/resultados
-          retention-days: 7
-          if-no-files-found: ignore
   # O WebKit do Playwright só existe para versões de Ubuntu que ele conhece: por isso corre à parte, em 24.04.
   webkit:
     runs-on: ubuntu-24.04
