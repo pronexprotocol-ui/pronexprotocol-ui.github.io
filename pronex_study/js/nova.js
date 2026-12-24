@@ -23,15 +23,16 @@
   }, true);
   /* 1.36: ações declaradas no HTML com data-*, sem onclick no meio do HTML (a política de segurança da página bloqueia-os) */
   document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('[data-foco],[data-recarregar],[data-ir]'); if (!b) return;
+    const b = e.target.closest && e.target.closest('[data-foco],[data-recarregar],[data-ir],[data-nex-instala]'); if (!b) return;
     if (b.hasAttribute('data-foco')) { const el = document.getElementById(b.dataset.foco); if (el) el.focus(); }
     else if (b.hasAttribute('data-recarregar')) location.reload();
+    else if (b.hasAttribute('data-nex-instala')) TNEX.agir({ a: 'inst' });
     else if (b.dataset.ir) { try { go(b.dataset.ir); } catch (x) { } }
   });
   /* 1.37: folhas que abrem por cima (.x11sh, .x8sheet, .nsheet) passam a ser janelas modais a sério:
      o resto da app fica inerte (o leitor de ecrã e a tecla Tab não saem da folha), o foco entra na folha
      e, ao fechar, volta ao botão que a abriu. O aviso (#toast) fica de fora para continuar a ser lido. */
-  const DLG = '.x11sh,.x8sheet,.nsheet', FORA = '.x8sheet-bg,.x11sh-bg,.sheet-bg,#toast,script,style,link,[aria-live]';
+  const DLG = '.x11sh,.x8sheet,.nsheet', FORA = 'dialog,.x8sheet-bg,.x11sh-bg,.sheet-bg,#toast,script,style,link,[aria-live]';
   let focoAntes = null, ultimoFora = null, inertes = [];
   document.addEventListener('focusin', e => { if (e.target && e.target.closest && !e.target.closest(DLG)) ultimoFora = e.target; }, true);
   // se o ecrã foi redesenhado enquanto a folha estava aberta, procura o botão equivalente

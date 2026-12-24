@@ -246,7 +246,7 @@ Object.assign(Loja, (function () {
   const vaga = id => DB.vagas.find(v => v.id === id) || null;
   const podeVagas = () => nuvem() ? (Nuvem.admin() || Nuvem.professor()) : !!eu() && eu().tipo === 'professor';
   const vagaAberta = v => !!v && !v.fechada && !v.oculto && (!v.ate || v.ate >= hojeISO());
-  const vagas = (f = {}) => DB.vagas.filter(v => (vagaAberta(v) || v.uid === DB.eu) && !bloq(v.uid) && (!f.tipo || v.tipo === f.tipo) && (!f.area || v.area === f.area)).sort((a, b) => b.em - a.em);
+  const vagas = (f = {}) => DB.vagas.filter(v => (vagaAberta(v) || v.uid === DB.eu) && !bloq(v.uid) && (!f.tipo || v.tipo === f.tipo) && naArea(f.area, v.area)).sort((a, b) => b.em - a.em);
   function publicarVaga(d) {
     if (!podeVagas()) return { erro: 'Só professores e a administração publicam vagas.' };
     const v = { titulo: limpa(d.titulo, 100), entidade: limpa(d.entidade, 80), tipo: TIPOS_VAGA.some(t => t[0] === d.tipo) ? d.tipo : 'projeto', area: AREAS.some(a => a.id === d.area) ? d.area : 'outra', local: limpa(d.local, 60), texto: limpa(d.texto, 1500), ate: d.ate || '', link: limpa(d.link, 300) };

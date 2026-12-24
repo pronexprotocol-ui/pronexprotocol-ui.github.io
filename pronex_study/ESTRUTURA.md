@@ -1,5 +1,9 @@
 # Pronex_Study · como o código está organizado
 
+> **Desde a 9.0** o menu, o estilo, as figuras, os sons, os vídeos e a pesquisa vêm de `../comum/`, e o mapa da app está em `../ESTRUTURA.md`.
+> O desenho de cristal, as facetas e a mascote em 3D já não existem: o que abaixo falar deles é história.
+
+
 A app é uma página só (`index.html`) que carrega folhas de estilo e ficheiros JavaScript normais, sem passo de compilação.
 Os ficheiros `js/` são *scripts* clássicos: correm pela ordem em que estão no `index.html` e partilham as mesmas variáveis globais.
 Por isso a ordem conta, e um ficheiro pode usar o que os anteriores definiram.

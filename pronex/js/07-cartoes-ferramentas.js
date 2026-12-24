@@ -34,17 +34,13 @@ const X10=(()=>{
   function ladder(){if(typeof TIERS==='undefined')return;const me=tierOf(stats().xp);document.querySelectorAll('.x10lad,.x10lad-bg').forEach(e=>e.remove());const bg=document.createElement('div');bg.className='x8sheet-bg x10lad-bg';const sh=document.createElement('div');sh.className='x8sheet x10lad';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Ligas');
     sh.innerHTML='<span class="grab"></span><h2 style="margin:4px 0 4px">As ligas</h2><p class="x8sub" style="margin:0 0 14px">Sobes de liga com o XP que ganhas esta semana. Tudo recomeça à segunda-feira.</p><div class="x10tiers">'+TIERS.map(t=>'<div class="x10tier'+(t[1]===me.name?' me':'')+'">'+emblem(t[1],52)+'<div><b style="color:'+t[2]+'">Liga '+t[1]+'</b><span>'+(t[0]?'a partir de '+t[0]+' XP':'onde todos começam')+'</span></div>'+(t[1]===me.name?'<em>Estás aqui</em>':'')+'</div>').join('')+'</div><button type="button" class="x8p w" style="width:100%;margin-top:14px" id="x10-lok">Percebi</button>';
     document.body.appendChild(bg);document.body.appendChild(sh);const cl=()=>{sh.remove();bg.remove();};bg.onclick=cl;sh.querySelector('#x10-lok').onclick=cl;}
-  /* --- Avatares do Nex --- */
-  const AV=[['#9178E6','#B3A2FF','#2A2350','normal'],['#2DD4A0','#8CF0CF','#0F3A30','festejar'],['#FF7A3D','#FFB08A','#3D1E10','incentivar'],['#E879C0','#F5B3DD','#3A1530','normal'],['#4F8CFF','#9DBFFF','#122650','festejar'],['#FFC93C','#FFE39A','#3D300B','incentivar'],['#7FE7FF','#C5F5FF','#0D3540','normal'],['#F4F2FF','#FFFFFF','#2A2D45','festejar']];
-  function avSvg(a){let s=NEX(a[3],200).replace(/#9178E6/gi,a[0]).replace(/#B3A2FF/gi,a[1]);if(a[0]==='#FFC93C')s=s.replace(/fill="#FFC93C"([^>]*stroke="#090C18" stroke-width="5")/,'fill="#FF7A3D"$1');
-    s=s.replace(/<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160"><rect width="160" height="160" fill="'+a[2]+'"/><svg x="14" y="12" width="132" height="136" viewBox="-8 -8 216 222">'+s+'</svg></svg>';}
-  function avPng(a){return new Promise((res,rej)=>{const u=URL.createObjectURL(new Blob([avSvg(a)],{type:'image/svg+xml'}));const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;c.getContext('2d').drawImage(im,0,0,160,160);URL.revokeObjectURL(u);let d=c.toDataURL('image/webp',.9);if(!/^data:image\/webp/.test(d))d=c.toDataURL('image/png');res(d);};im.onerror=e=>{URL.revokeObjectURL(u);rej(e);};im.src=u;});}
-  function avRow(){return'<div class="x10avs" role="group" aria-label="Avatares do Nex"><span class="x10avl">Ou escolhe um Nex</span>'+AV.map((a,i)=>'<button type="button" class="x10av" data-x10av="'+i+'" aria-label="Avatar Nex '+(i+1)+'" style="background:'+a[2]+'">'+NEX(a[3],40).replace(/#9178E6/gi,a[0]).replace(/#B3A2FF/gi,a[1])+'</button>').join('')+'</div>';}
-  function bindAv(el){el.querySelectorAll('[data-x10av]').forEach(b=>b.onclick=async()=>{try{b.disabled=true;ME.foto=await avPng(AV[+b.dataset.x10av]);saveMeLocal();lastSync='';syncProfile();if(typeof logEv==='function')logEv('avatar-nex');renderProfile();renderChrome();toast('Avatar atualizado.');}catch(e){b.disabled=false;toast('Não foi possível usar este avatar.');}});}
-  return{open,tileInfo,dueCount:()=>dueList().length,emblem,ladder,avRow,bindAv,avPng,AV};
+  /* --- Avatares prontos (comum/pronex.js, pxAvatares) --- */
+  const avRow=()=>pxAvataresHTML();
+  function bindAv(el){el.querySelectorAll('[data-pxav]').forEach(b=>b.onclick=async()=>{try{b.disabled=true;ME.foto=await pxAvatarImagem(b.dataset.pxav);saveMeLocal();lastSync='';syncProfile();if(typeof logEv==='function')logEv('avatar-nex');renderProfile();renderChrome();toast('Avatar atualizado.');}catch(e){b.disabled=false;toast('Não foi possível usar este avatar.');}});}
+  return{open,tileInfo,dueCount:()=>dueList().length,emblem,ladder,avRow,bindAv};
 })();
 {const _rc3=renderComm;renderComm=function(){const r=_rc3.apply(this,arguments);try{if(commTab==='rank'){const L=document.querySelector('#v-comm .card.league');if(L&&!L.querySelector('.x10emb')&&typeof tierOf==='function'){const t=tierOf(stats().xp);L.insertAdjacentHTML('afterbegin','<button type="button" class="x10embb" aria-label="Ver as ligas">'+X10.emblem(t.name,58)+'</button>');L.querySelector('.x10embb').onclick=X10.ladder;}}}catch(e){}return r;};}
-{const _rp=renderProfile;renderProfile=function(){const r=_rp.apply(this,arguments);try{const el=document.getElementById('v-profile');const ph=el&&el.querySelector('.phrow');if(ph&&!el.querySelector('.x10avs')){ph.insertAdjacentHTML('afterend',X10.avRow());X10.bindAv(el);}}catch(e){}return r;};}
+{const _rp=renderProfile;renderProfile=function(){const r=_rp.apply(this,arguments);try{const el=document.getElementById('v-profile');const ph=el&&el.querySelector('.phrow');if(ph&&!el.querySelector('.pxav')){ph.insertAdjacentHTML('afterend',X10.avRow());X10.bindAv(el);}}catch(e){}return r;};}
 
 /* ================= 1.11: ferramentas de estudo ================= */
 const X11=(()=>{
@@ -108,16 +104,16 @@ const X11=(()=>{
     s.sh.querySelector('#x11-fgo').onclick=()=>{if(FT)return;FT={end:Date.now()+min*6e4,min,iv:setInterval(()=>{if(!document.body.contains(t)){return;}show();if(Date.now()>=FT.end){clearInterval(FT.iv);const was=FT.min;FT=null;show();if(was>=25){const F=ls.get('x11-focus',{});F[today()]=(F[today()]||0)+1;ls.set('x11-focus',F);const c=s.sh.querySelector('#x11-fc');if(c)c.textContent=F[today()];}st_.textContent=was>=25?'Boa! Sessão de foco feita. Faz uma pausa de 5 minutos.':'Pausa acabada. Voltamos?';try{if(typeof tone==='function'&&typeof SND!=='undefined')tone(SND.win);}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){}if(X8.confetti&&was>=25)X8.confetti(40);}},500)};st_.textContent='A contar. Não mudes de app.';show();};
     s.sh.querySelector('#x11-fst').onclick=()=>{if(FT){clearInterval(FT.iv);FT=null;}st_.textContent='Parado.';show();};show();}
   /* --- pesquisa --- */
-  function search(){const s=sheet('Procurar','<input class="x11in" id="x11-sq" type="search" placeholder="Matéria, ecrãs, colegas, pedidos…" aria-label="Procurar" autofocus><div id="x11-sr" class="x11sr"></div>');const q=s.sh.querySelector('#x11-sq'),out=s.sh.querySelector('#x11-sr');
-    let vez=0;const run=async()=>{const v=q.value.trim().toLowerCase(),eu=++vez,aulas=v.length<2?[]:(await AULAS.procurar(v)).slice(0,12);if(eu!==vez)return;if(v.length<2){out.innerHTML='<p class="x8sub">Escreve pelo menos 2 letras.</p>';return;}const R=[],fora=pxDestinosHTML(q.value);
-      aulas.forEach(a=>R.push(['Aula',a.nome,FOCO.nome(a.d),'a'+a.d+'/'+a.id]));
-      active().forEach(t=>{const T=TYPES[t];if((T.n+' '+T.t).toLowerCase().includes(v))R.push(['Exercício',T.n,T.t,'t'+t]);});
-      Object.keys(HELP).forEach(k=>{const H=HELP[k];if((H.n+' '+strip(H.f)).toLowerCase().includes(v))R.push(['Fórmula',H.n,H.t,'h'+k]);});
-      if(typeof PERFIS!=='undefined')Object.keys(PERFIS).forEach(u=>{const p=PERFIS[u];if(p&&p.nick&&String(p.nick).toLowerCase().includes(v))R.push(['Colega',String(p.nick),p.curso||'','u'+u]);});
-      [['Aulas','aul'],['Fichas de treino','fic'],['Encontra o erro','err'],['Tema claro','defs'],['Cartões de memória','fc'],['Mapa de domínio','dom'],['Plano de estudo','plan'],['Calculadora','calc'],['Glossário','glo'],['Modo foco','foc'],['Retrospetiva do mês','ret'],['Nex, ajuda no estudo','tut'],['Definições','defs']].forEach(([n,k])=>{if(n.toLowerCase().includes(v))R.push(['Ferramenta',n,'','x'+k]);});
-      out.innerHTML=fora+R.slice(0,30).map(r=>'<button type="button" class="x11ri" data-r="'+esc(r[3])+'"><em>'+r[0]+'</em><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></button>').join('');
-      out.querySelectorAll('.pxr a').forEach(a=>a.addEventListener('click',()=>s.close()));out.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=b.dataset.r,k=r.slice(1);s.close();if(r[0]==='a'){const[d,id]=k.split('/');AULAS.abrir(d,id);}else if(r[0]==='t')startSess('tipo',+k);else if(r[0]==='h')formula(k);else if(r[0]==='u')openUser(k);else tool(k);});};
-    q.oninput=run;run();setTimeout(()=>q.focus(),50);}
+  /* 9.0: a pesquisa é a de toda a PRONEX (comum/procurar.js); aqui juntam-se os exercícios, as fórmulas, as ferramentas e as pessoas */
+  const FERR=[['Fichas de treino','fic','ficha'],['Encontra o erro','err','lupa'],['Mapa de domínio','dom','mapa'],['Plano de estudo','plan','calendario'],['Calculadora','calc','calculadora'],['Glossário','glo','livro'],['Modo foco','foc','cronometro'],['O teu mês','ret','calendario'],['Os teus pontos','pts','xp'],['Cartões de memória','fc','cartoes']];
+  function search(texto){pxProcurar({base:'../',study:/\/pronex_study\//.test(location.pathname)?'pronex_study/':'pronex/',texto:typeof texto==='string'?texto:'',extra:async v=>{
+    const R=[],n=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),L=v.length<2?[]:await AULAS.procurar(v);
+    L.filter(a=>a.d==='mat').slice(0,6).forEach(a=>R.push({g:'Aulas',t:a.nome,s:'Matemática',p:'mat',f:()=>AULAS.abrir('mat',a.id)}));
+    active().forEach(t=>{const T=TYPES[t];if(n(T.n+' '+T.t).includes(v))R.push({g:'Exercícios',t:T.n,s:'Matemática',p:'mat',f:()=>startSess('tipo',t)});});
+    Object.keys(HELP).forEach(k=>{if(n(HELP[k].n).includes(v))R.push({g:'Fórmulas',t:HELP[k].n,s:'',p:'calculadora',f:()=>formula(k)});});
+    FERR.forEach(([t,k,p])=>{if(n(t).includes(v))R.push({g:'Ferramentas',t,s:'',p,f:()=>tool(k)});});
+    if(typeof PERFIS!=='undefined')Object.keys(PERFIS).forEach(u=>{const p=PERFIS[u];if(p&&p.nick&&n(p.nick).includes(v))R.push({g:'Pessoas',t:String(p.nick),s:p.curso||'',p:'perfil',f:()=>openUser(u)});});
+    return R;}});}
   function formula(k){const H=HELP[k];sheet(esc(H.n),'<div class="fcard x11f">'+H.f+'</div>'+(H.steps?'<ol class="x11ol">'+H.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>':'')+(H.trap?'<p class="x11trap"><b>Cuidado:</b> '+H.trap+'</p>':''));}
   /* --- retrospetiva do mês --- */
   function retro(){const d=new Date(),ym=today().slice(0,7);const days=HIST.filter(x=>x.date&&x.date.startsWith(ym));const items=days.flatMap(x=>realItems?realItems(x.items||[]):(x.items||[]));const ok=items.filter(i=>i.ok).length;
@@ -154,7 +150,7 @@ const X11=(()=>{
   function medals(el){el.querySelectorAll('.badges .badge').forEach((b,i)=>{const B=BADGES[i],bi=b.querySelector('.bi');if(B&&bi)bi.outerHTML='<span class="pxcq">'+pxPeca(PCONQ[B.id]||'trofeu',64)+'</span>';});}
   /* --- atalhos do ícone (?a=) --- */
   function shortcut(){try{const a=new URLSearchParams(location.search).get('a');if(!a)return;history.replaceState(null,'',location.pathname);setTimeout(()=>{if(document.getElementById('x8onb'))return;if(a==='praticar')startSess(weakTypes(1).length?'weak':'mix');else if(a==='cartoes')X10.open();else if(a==='tutor'){commTab='ai';go('comm');}else if(a==='exame')exam();},1200);}catch(e){}}
-  return{tool,checkLevel,examTick:()=>{if(!EXI)EXI=setInterval(examTick,500);examTick();},a11yHTML,bindA11y,applyA11y,medals,shortcut,calcEval,sheet};
+  return{tool,procurar:search,checkLevel,examTick:()=>{if(!EXI)EXI=setInterval(examTick,500);examTick();},a11yHTML,bindA11y,applyA11y,medals,shortcut,calcEval,sheet};
 })();
 X11.applyA11y();
 {const _rp2=renderPlay;renderPlay=function(){const r=_rp2.apply(this,arguments);try{const S=st.sess,pc=document.getElementById('p-count');document.body.classList.toggle('x11exam',!!(S&&S.exam&&S.exam.end>Date.now()));if(S&&S.exam&&pc&&!document.getElementById('x11-et')){pc.insertAdjacentHTML('beforeend',' · <span class="x11et" id="x11-et"></span>');X11.examTick();}}catch(e){}return r;};}
@@ -166,8 +162,8 @@ X11.applyA11y();
   const r=_goP.call(this,v);try{renderChrome();}catch(e){}return r;};}
 {const _rcS=renderComm;renderComm=function(){if(commTab==='mural'||commTab==='chat')lastSocial=commTab;const r=_rcS.apply(this,arguments);try{
   const el=document.getElementById('v-comm'),ph=el.querySelector('.pagehead'),seg=el.querySelector('.sect > .seg');el.classList.toggle('x25chatmode',commTab==='chat');el.classList.toggle('nxmode',commTab==='ai');
-  if(commTab==='rank'||commTab==='ai'){if(seg)seg.remove();if(ph)ph.innerHTML=commTab==='rank'?'<h1>Ranking</h1><p class="muted">A tua liga desta semana e a classificação da turma.</p>':'<div class="eyebrow">O teu tutor</div><h1>Nex</h1><p class="muted">Responde com a matéria da app: definições, diferenças, exemplos e exercícios corrigidos.</p>';}
-  else{if(seg){seg.querySelectorAll('[data-ct="rank"],[data-ct="ai"]').forEach(b=>b.remove());const c=seg.querySelector('[data-ct="chat"]');if(c){c.textContent='Conversa da turma';seg.prepend(c);}}if(ph)ph.innerHTML='<div class="eyebrow">Turma</div><h1>Estuda com a turma</h1>';}
+  if(commTab==='rank'||commTab==='ai'){if(seg)seg.remove();if(ph)ph.remove();}
+  else{if(seg){seg.querySelectorAll('[data-ct="rank"],[data-ct="ai"]').forEach(b=>b.remove());const c=seg.querySelector('[data-ct="chat"]');if(c){seg.prepend(c);}}}
   try{renderChrome();}catch(e){}}catch(e){}return r;};}
 /* 1.25: ações de uma mensagem num menu (antes «apagar/denunciar» em texto pequeno em todas) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-more]');if(!b)return;e.preventDefault();const box=b.closest('.msg')||b.parentElement,del=box.querySelector('[data-del]'),rp=box.querySelector('[data-rep]');

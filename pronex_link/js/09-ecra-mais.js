@@ -129,11 +129,10 @@ function painelPin(g) {
 }
 // Entrada. Com o Firebase configurado, mostra o passo em que a conta está; sem ele (ou no modo de demonstração), o formulário local.
 let ERRO_NUVEM = '';
-const marca = () => '<a class="brand" href="../" aria-label="PRONEX, ir para o Início"><img src="icons/pronex-80.webp" alt="" width="40" height="41"><span class="px-marca">PRONEX</span></a>';
-const frase = '<h1>Pede ajuda a quem sabe. Mostra o que sabes fazer.</h1><p>Para alunos e professores da escola. Quem pede explica o que precisa. Quem faz ganha um trabalho real para o portefólio.</p>';
+const frase = '<h1>Pede ajuda. Mostra o que sabes.</h1><p>Um lugar para trabalhos a sério, entre pessoas que estão a aprender.</p>';
 function chaveEntrada() { return Nuvem.disponivel() && !Nuvem.modoDemo() ? 'n-' + (ERRO_NUVEM ? 'erro' : Nuvem.estado()) : 'demo'; }
 // o topo da entrada: a marca e a peça dos Trabalhos
-const topoEntrada = () => '<div class="entr-t">' + marca() + pxPeca('trabalhos', 104) + '</div>';
+const topoEntrada = () => '<div class="entr-t">' + pxPeca('trabalhos', 200) + '</div>';
 function ecraEntrada() {
   if (!Nuvem.disponivel() || Nuvem.modoDemo()) return ecraEntradaDemo();
   const demo = ''; // 0.20: sem demonstração no site publicado; entra-se só com a conta PRONEX
@@ -141,10 +140,10 @@ function ecraEntrada() {
   const e = Nuvem.estado();
   if (e === 'carregar') return '<div class="entrada">' + topoEntrada() + '<p class="muted" role="status">A abrir a ' + APP_NOME + '…</p></div>';
   if (e === 'confirmar') return '<div class="entrada">' + topoEntrada() + '<h1>Confirma o teu email</h1><p>Enviámos um link para <b>' + esc(Nuvem.email()) + '</b>. Abre o email, carrega no link e volta aqui.</p><button type="button" class="btn pri w" data-a="ja-confirmei">Já confirmei</button><button type="button" class="btn w" data-a="reenviar">Enviar o email outra vez</button><button type="button" class="ligacao" data-a="sair">Entrar com outra conta</button></div>';
-  if (e === 'anonimo') return '<div class="entrada">' + topoEntrada() + '<h1>Precisas de uma conta</h1><p>Estás a estudar sem conta. Para pedires ou fazeres trabalhos e falares com os outros, cria uma conta em Perfil (com Google ou com email) e volta.</p><a class="btn pri w" href="../pronex/#perfil">Abrir o Perfil</a><button type="button" class="ligacao" data-a="sair">Entrar com outra conta</button>' + demo + '</div>';
+  if (e === 'anonimo') return '<div class="entrada">' + topoEntrada() + '<h1>Precisas de uma conta</h1><p>Cria-a em Perfil, com o Google ou com o teu email.</p><a class="btn pri w" href="../pronex/#perfil">Abrir o Perfil</a><button type="button" class="ligacao" data-a="sair">Entrar com outra conta</button>' + demo + '</div>';
   // 0.26: um só registo. Quem já tem conta no Study não repete o nome, a foto nem a idade: confirma o ano e curso e aceita as regras dos trabalhos.
   const reg = e === 'dentro' ? Nuvem.doRegisto() : null;
-  if (e === 'dentro') return '<div class="entrada">' + topoEntrada() + (reg ? '<h1>Só falta confirmar</h1><p>A tua conta é a mesma em toda a PRONEX. Confirma isto uma vez para usares os Trabalhos e a Comunidade.</p><div class="quem">' + avatar(reg) + '<div><b>' + esc(reg.nome) + '</b><span>' + esc(Nuvem.email()) + '</span></div></div>' : '<h1>Cria o teu perfil</h1><p>Entraste como <b>' + esc(Nuvem.email()) + '</b>. Falta só o teu perfil.</p>')
+  if (e === 'dentro') return '<div class="entrada">' + topoEntrada() + (reg ? '<h1>Só falta confirmar</h1><p>A conta é a mesma em toda a PRONEX. Isto só se faz uma vez.</p><div class="quem">' + avatar(reg) + '<div><b>' + esc(reg.nome) + '</b><span>' + esc(Nuvem.email()) + '</span></div></div>' : '<h1>Cria o teu perfil</h1><p>Entraste como <b>' + esc(Nuvem.email()) + '</b>. Falta só o teu perfil.</p>')
     + '<form class="form" id="f-perfil" novalidate>' + (reg ? '<input type="hidden" id="en-nome" value="' + esc(reg.nome) + '">' : '<div class="campo"><label for="en-nome">Como te chamas?</label><input type="text" id="en-nome" maxlength="40" autocomplete="name" required></div>')
     + '<div class="campo"><span class="lb" id="en-tl">És aluno ou professor?</span><div class="opc" role="radiogroup" aria-labelledby="en-tl"><button type="button" role="radio" aria-checked="true" data-tipo="aluno"><b>Aluno</b></button><button type="button" role="radio" aria-checked="false" data-tipo="professor"><b>Professor</b></button></div><small id="en-prof" hidden>' + (Nuvem.professor() ? 'O teu email está confirmado como professor.' : 'Só entra como professor quem o administrador confirmou. Se não for o teu caso, entra como aluno.') + '</small></div>'
     + '<div class="campo"><label for="en-curso" id="en-cl">Ano e curso</label><input type="text" id="en-curso" maxlength="60" placeholder="11.º, Multimédia" value="' + esc(reg ? reg.curso : '') + '"></div>'
@@ -155,7 +154,7 @@ function ecraEntrada() {
   return '<div class="entrada">' + topoEntrada() + frase
     + '<button type="button" class="btn branco w" data-a="entrar-google">Entrar com Google</button>'
     + '<form class="form" id="f-email" novalidate><div class="campo"><label for="en-email">Email</label><input type="email" id="en-email" autocomplete="email" maxlength="120"></div><div class="campo"><label for="en-pass">Palavra-passe</label><input type="password" id="en-pass" autocomplete="current-password" maxlength="100"></div><p class="erro" id="en-erro" role="alert" hidden></p><button type="submit" class="btn pri w">Entrar com email</button><button type="button" class="ligacao" data-a="recuperar">Esqueci-me da palavra-passe</button></form>'
-    + '<p class="muted sm">Usa a tua conta PRONEX, a mesma com que estudas. Ainda não tens? <a href="../pronex/">Cria a conta em Estudar</a> e volta.</p>' + demo + '</div>';
+    + '<p class="muted sm">Ainda não tens conta? <a href="../pronex/">Cria uma em Estudar</a>.</p>' + demo + '</div>';
 }
 function ecraEntradaDemo() {
   return '<div class="entrada">' + topoEntrada() + frase

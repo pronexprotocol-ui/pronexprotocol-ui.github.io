@@ -46,7 +46,7 @@ function formPedido(d, editarId) {
   const grupoDe = t => (t === 'ajuda' ? 'materia' : 'projeto');
   folha(editarId ? 'Editar pedido' : 'Publicar um pedido', '<form class="form" novalidate>'
     + (editarId ? '' : (LISTA_LOCAL.ler('pl-rascunhos').length ? '<div class="campo"><span class="lb">Os teus rascunhos</span><div class="marcas">' + LISTA_LOCAL.ler('pl-rascunhos').map(r => '<button type="button" data-rascunho="' + esc(r.id) + '">' + esc(r.titulo || 'Sem título') + '</button>').join('') + '</div></div>' : '')
-      + '<div class="campo"><span class="lb">Começar com um modelo</span><div class="marcas">' + MODELOS.map(m => '<button type="button" data-modelo="' + m.id + '">' + m.nome + '</button>').join('') + LISTA_LOCAL.ler('pl-modelos').map(m => '<button type="button" class="meu" data-meu="' + esc(m.id) + '">' + esc(m.titulo || 'O meu modelo') + '</button>').join('') + '</div><small>Opcional. Preenche o pedido com as perguntas certas. Os teus modelos estão marcados.</small></div>')
+      + '<div class="campo"><span class="lb">Ou começa com um modelo</span><div class="marcas">' + MODELOS.map(m => '<button type="button" data-modelo="' + m.id + '">' + m.nome + '</button>').join('') + LISTA_LOCAL.ler('pl-modelos').map(m => '<button type="button" class="meu" data-meu="' + esc(m.id) + '">' + esc(m.titulo || 'O meu modelo') + '</button>').join('') + '</div></div>')
     + '<div class="campo"><span class="lb" id="np-tl">De que precisas?</span><div class="opc" role="radiogroup" aria-labelledby="np-tl">' + TIPOS_PEDIDO.map(t => '<button type="button" role="radio" aria-checked="' + (t.id === d.tipo) + '" data-tipo="' + t.id + '"><b>' + t.nome + '</b><small>' + t.desc + '</small></button>').join('') + '</div></div>'
     + campo('np-area', 'Área', '<select id="np-area">' + opcoesArea(d.area, grupoDe(d.tipo)) + '</select>')
     + campo('np-titulo', 'Título', '<input type="text" id="np-titulo" maxlength="90" value="' + esc(d.titulo) + '" placeholder="Logótipo para a minha marca de roupa">')
@@ -82,6 +82,14 @@ function formPedido(d, editarId) {
     const bg = $('#np-guardar', f), bm = $('#np-modelo', f);
     if (bg) bg.addEventListener('click', () => { if (guardarEm('pl-rascunhos', 5, 'Guardado para mais tarde. Está em «Os teus rascunhos».')) { clearTimeout(tempo); Loja.guardarRascunho(null); fecharFolha(); } });
     if (bm) bm.addEventListener('click', () => guardarEm('pl-modelos', 8, 'Modelo guardado. Aparece nos modelos da próxima vez.'));
+    // 9.0: uma pergunta de cada vez; ao editar, vê-se tudo junto
+    if (!editarId) {
+      const pai = id => '#' + id, C = id => { const e = $('#' + id, f).closest('.campo'); e.dataset.c = id; return '.campo[data-c="' + id + '"]'; };
+      $('[aria-labelledby=np-tl]', f).closest('.campo').dataset.c = 'tipo'; f.querySelectorAll('.marcas').forEach(m => { m.closest('.campo').dataset.c = 'modelo'; });
+      const P = passos(f, [['De que precisas?', ['.campo[data-c="tipo"]', '.campo[data-c="modelo"]']], ['Em que área?', [C('np-area')]], ['Explica o que precisas', [C('np-titulo'), C('np-precisa'), pai('np-aviso')], () => v('np-titulo').trim().length < 6 ? 'Dá um título um pouco mais completo.' : v('np-precisa').trim().length < 15 ? 'Explica um pouco melhor o que precisas.' : ''],
+        ['O que queres conseguir?', [C('np-objetivo'), C('np-finalidade')], () => v('np-objetivo').trim().length < 10 ? 'Diz o que queres alcançar.' : ''], ['Para quando?', ['.duas', pai('np-vagas-c'), C('np-rep')]], ['Está quase', [C('np-img')]]]);
+      f.addEventListener('click', e => { if (e.target.closest('[data-modelo],[data-meu],[data-rascunho]')) P.ver(2, true); }); if (d.titulo || d.precisa) P.ver(2);
+    }
     // aviso de trabalho para nota e rascunho guardado enquanto se escreve
     const pintarQ = () => { const q = qualidadePedido(ler()); $('#np-q', f).innerHTML = '<div class="qtopo"><b>' + q.nome + '</b><span class="muted sm">' + q.n + ' de ' + q.max + '</span></div><div class="qbar q' + Math.min(3, Math.ceil(q.n / 2)) + '">' + Array.from({ length: q.max }, (_, i) => '<i' + (i < q.n ? ' class="on"' : '') + '></i>').join('') + '</div><p class="muted sm">' + esc(q.dica) + '</p>'; };
     pintarQ(); $('#np-img', f).addEventListener('change', () => setTimeout(pintarQ, 600));
@@ -106,6 +114,7 @@ const ACOES = {
   'fechar-folha': () => fecharFolha(),
   ir: d => { if (d.v === 'perfil' && (NAV.v !== 'perfil' || NAV.sub)) F.perfTab = 'resumo'; ir(d.v); },
   voltar: () => voltar(),
+  'area-grupo': d => { F.areaG = d.g; desenhar(); },
   'ir-area': d => { F.pedArea = d.area; F.pedSeg = 'abertos'; ir('pedidos'); },
   renovar: d => { if (resultado(Loja.renovarPedido(d.id), null, 'O pedido fica aberto mais 30 dias')) desenhar(); },
   'fechar-parado': d => { if (resultado(Loja.cancelarPedido(d.id, 'Já não é preciso.'), null, 'Pedido fechado')) desenhar(); },

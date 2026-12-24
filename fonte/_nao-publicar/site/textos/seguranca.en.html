@@ -1,0 +1,40 @@
+<h2 id="resumo-titulo">In short</h2>
+<ul>
+<li>The website is public and needs no account. Study and Jobs only open after you sign in.</li>
+<li>Everything travels over HTTPS. Accounts are handled by Google's Firebase Authentication; PRONEX never sees your password.</li>
+<li>The database has rules that check who you are on every read and write: you can only change your own data.</li>
+<li>If you find a flaw, tell us privately. We reply and fix it as fast as we can.</li>
+</ul>
+<h2>1. Where an account is needed</h2>
+<p>The PRONEX website (home, services, portfolio, price request and contact) is open to everyone and uses no cookies. The <a href="../pronex/">Study</a> and <a href="../pronex_link/">Jobs</a> sections run inside the PRONEX app and only show content to signed-in users. There is no public demo mode: without an account, there is no access to data.</p>
+<h2>2. Accounts and passwords</h2>
+<ul>
+<li>You can sign in with email and password or with your Google account.</li>
+<li>Passwords need at least 8 characters, with letters and numbers. They are stored and checked by Firebase Authentication, never by PRONEX.</li>
+<li>With email sign-up, we ask you to confirm your address through a verification message.</li>
+<li>If you forget your password, you get a reset link by email.</li>
+<li>Before deleting your account, we ask you to confirm your identity again.</li>
+</ul>
+<h2>3. How data is protected</h2>
+<ul>
+<li><strong>In transit:</strong> the website and the apps are only served over HTTPS (GitHub Pages), and the connection to the database is encrypted too.</li>
+<li><strong>In the database:</strong> Cloud Firestore enforces security rules on the server. Every request is checked against your session: you can only read what you are allowed to and only change your own records. The rules also limit the size and format of what is saved.</li>
+<li><strong>On your device:</strong> to work offline, the app keeps a copy of your data in the browser's storage. On a shared device, sign out when you are done.</li>
+</ul>
+<h2>4. How the app is protected</h2>
+<ul>
+<li>Jobs has a content security policy (CSP) that only lets code run from PRONEX itself and the Google services needed to sign in and save data.</li>
+<li>Text written by other people is treated as text, never as code.</li>
+<li>Links to other websites do not pass on the full address of the page you were on.</li>
+<li>In Jobs you can block and report profiles.</li>
+</ul>
+<h2>5. What you can do</h2>
+<ul>
+<li>Use a password you don't use on other websites.</li>
+<li>Sign out when you use someone else's or a school computer.</li>
+<li>Be wary of messages asking for your password: PRONEX never asks for it.</li>
+</ul>
+<h2>6. Reporting a security flaw</h2>
+<p>If you find a vulnerability, write to <a href="mailto:pronex.protocol@gmail.com">pronex.protocol@gmail.com</a> with the subject "Security" and explain how to reproduce it. Please don't disclose it or access other people's data while we fix it. We reply as fast as we can. The contact is also in <a href="/.well-known/security.txt">security.txt</a>.</p>
+<h2>7. Changes to this policy</h2>
+<p>If anything changes, we update this page and the date at the top. How we handle personal data is in the <a href="privacy.html">privacy policy</a>.</p>

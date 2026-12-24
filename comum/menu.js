@@ -1,0 +1,66 @@
+/* PRONEX · comum/menu.js (9.0)
+   O menu de toda a app, num só sítio: site, Estudar, Trabalhos, Comunidade e Perfil.
+   · o site escreve-o nas páginas ao construir (fonte/_nao-publicar/gerar.js);
+   · Estudar e Trabalhos desenham-no ao abrir (js/marca.js).
+   Para juntar um ecrã: acrescenta-o em MENU. Os endereços que já existem não mudam.
+   Cada ecrã: [nome, nome em inglês, parte da app, ecrã dessa parte, endereço, endereço em inglês (só no site)] */
+(function (g) {
+  'use strict';
+  var MENU = [
+    { id: 'inicio', nome: 'Início', en: 'Home', subs: [['Serviços', 'Services', 'site', 'servicos', 'servicos.html', 'services.html'], ['Portfólio', 'Portfolio', 'site', 'portfolio', 'portfolio.html', 'portfolio.html'], ['Orçamento', 'Get a price', 'site', 'orcamento', 'orcamento.html', 'quote.html'], ['Sobre', 'About', 'site', 'sobre', 'sobre.html', 'about.html'], ['Contacto', 'Contact', 'site', 'contacto', 'contacto.html', 'contact.html']] },
+    { id: 'estudar', nome: 'Estudar', en: 'Study', subs: [['Hoje', 'Today', 'study', 'home', ''], ['Aprender', 'Learn', 'study', 'aprender', '#aprender'], ['Praticar', 'Practise', 'study', 'pratica', '#praticar'], ['Matérias', 'Subjects', 'study', 'study', '#disciplinas'], ['Nex', 'Nex', 'study', 'nex', '#nex'], ['Dúvidas', 'Questions', 'freelancer', 'estudo', '#estudo']] },
+    { id: 'trabalhos', nome: 'Trabalhos', en: 'Jobs', subs: [['Resumo', 'Overview', 'freelancer', 'trabalhos', '#trabalhos'], ['Pedidos', 'Requests', 'freelancer', 'pedidos', '#pedidos']] },
+    { id: 'comunidade', nome: 'Comunidade', en: 'Community', subs: [['Publicações', 'Posts', 'freelancer', 'inicio', '#inicio'], ['Conversa', 'Open chat', 'study', 'social', '#conversa'], ['Pessoas', 'People', 'freelancer', 'freelancers', '#freelancers'], ['Mensagens', 'Messages', 'freelancer', 'conversas', '#conversas']] },
+    { id: 'perfil', nome: 'Perfil', en: 'Profile', subs: [['Progresso', 'Progress', 'study', 'profile', '#perfil'], ['Ranking', 'Ranking', 'study', 'rank', '#ranking'], ['Portefólio', 'Portfolio', 'freelancer', 'perfil', '#perfil']] }
+  ];
+  var PASTA = { site: '', study: 'pronex/', freelancer: 'pronex_link/' };
+  var FLAG = {
+    pt: '<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path fill="#D8232F" d="M0 0h24v24H0z"/><path fill="#0B7A3E" d="M0 0h9.6v24H0z"/><circle cx="9.6" cy="12" r="4.4" fill="#FFCC33"/><path fill="#fff" stroke="#D8232F" stroke-width="1.5" d="M7.4 9.6h4.4v2.9a2.2 2.2 0 0 1-4.4 0z"/></svg>',
+    en: '<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1C2F7F" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="4.6" d="M0 0l24 24M24 0L0 24"/><path stroke="#D8232F" stroke-width="1.8" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="7" d="M12 0v24M0 12h24"/><path stroke="#D8232F" stroke-width="4" d="M12 0v24M0 12h24"/></svg>'
+  };
+  var T = {
+    pt: { menu: 'Menu da PRONEX', ini: 'PRONEX, ir para o início', proc: 'Procurar', avis: 'Avisos', tema: 'Mudar entre claro e escuro', abre: 'Abrir o menu', fecha: 'Fechar', ecras: 'Ecrãs de ', app: 'Leva a PRONEX no telemóvel', inst: 'Instalar a app', outra: 'English', ver: ' por ver' },
+    en: { menu: 'PRONEX menu', ini: 'PRONEX, go to home', proc: 'Search', avis: 'Notices', tema: 'Switch between light and dark', abre: 'Open the menu', fecha: 'Close', ecras: 'Screens in ', app: 'Take PRONEX on your phone', inst: 'Install the app', outra: 'Português', ver: ' unread' }
+  };
+  /* o = { raiz: caminho até à raiz do site, lingua, tab, sub (ecrã aberto), aqui: 'site' | 'study' | 'freelancer',
+           study: pasta do Estudar, pontos(sub) → número por ver, avisos: número ou null (sem avisos), outra: endereço da página na outra língua } */
+  function ponto(n, t) { return n ? '<span class="pxb">' + (n > 99 ? '99+' : n) + '<span class="pxsr">' + t.ver + '</span></span>' : ''; }
+  function morada(o, s) { return s[2] === 'site' ? o.raiz + (o.lingua === 'en' ? 'en/' + s[5] : s[4]) : o.raiz + (s[2] === 'study' && o.study || PASTA[s[2]]) + s[4]; }
+  function casa(o) { return o.raiz + (o.lingua === 'en' ? 'en/' : '') || './'; }
+  // o ecrã que um separador abre: Estudar abre em Hoje; os outros, no primeiro ecrã da parte em que a pessoa já está (não recarrega a página)
+  function entrada(o, t) { return t.id === 'estudar' ? t.subs[0] : t.subs.filter(function (s) { return s[2] === o.aqui; })[0] || t.subs[0]; }
+  function liga(o, s, dentro, atual, classe) { return '<a' + (classe ? ' class="' + classe + '"' : '') + ' href="' + morada(o, s) + '"' + (s[2] === o.aqui && s[2] !== 'site' ? ' data-px="' + s[3] + '"' : '') + (atual ? ' aria-current="' + atual + '"' : '') + '>' + dentro + '</a>'; }
+  var nome = function (o, x) { return o.lingua === 'en' ? (x.en || x[1]) : (x.nome || x[0]); };
+  function n(o, s) { return o.pontos ? o.pontos(s) : 0; }
+  function abas(o, comIcone) {
+    var t = T[o.lingua];
+    return MENU.map(function (m) {
+      var soma = m.subs.reduce(function (a, s) { return a + n(o, s); }, 0), at = m.id === o.tab, d = (comIcone ? pxIco(m.id, 0, at) : '') + '<span>' + nome(o, m) + '</span>' + ponto(soma, t);
+      return m.id === 'inicio' ? '<a href="' + casa(o) + '"' + (at ? ' aria-current="' + (o.sub ? 'true' : 'page') + '"' : '') + '>' + d + '</a>' : liga(o, entrada(o, m), d, at ? 'true' : '');
+    }).join('');
+  }
+  function filhos(o) { var m = MENU.filter(function (x) { return x.id === o.tab; })[0]; return m ? m.subs.map(function (s) { return liga(o, s, '<span>' + nome(o, s) + '</span>' + ponto(n(o, s), T[o.lingua]), s[3] === o.sub ? 'page' : ''); }).join('') : ''; }
+  function topo(o) {
+    var t = T[o.lingua], b = function (id, rot, ic, c, x) { return '<button type="button"' + (c ? ' class="' + c + '"' : '') + ' data-pxa="' + id + '" aria-label="' + rot + '"' + (x || '') + '>' + pxIco(ic) + '</button>'; };
+    return '<div class="pxh-b"><a class="pxh-l" href="' + casa(o) + '" aria-label="' + t.ini + '"><img src="' + o.raiz + 'comum/logo-p.webp" width="30" height="44" alt=""><span>PRONEX</span></a><nav class="pxh-n" id="snav" aria-label="' + t.menu + '">' + abas(o) + '</nav><div class="pxh-a">'
+      + b('procurar', t.proc, 'procurar') + (o.avisos == null ? '' : '<button type="button" data-pxa="avisos" id="pxavis" aria-label="' + t.avis + '">' + pxIco('avisos') + ponto(o.avisos, t) + '</button>')
+      + (o.outra ? '<a class="so-g" href="' + o.outra + '" hreflang="' + (o.lingua === 'en' ? 'pt' : 'en') + '" lang="' + (o.lingua === 'en' ? 'pt' : 'en') + '" aria-label="' + t.outra + '">' + FLAG[o.lingua] + '</a>' : '') + b('tema', t.tema, 'sol', 'so-g') + b('menu', t.abre, 'linhas', 'm', ' aria-haspopup="dialog"') + '</div></div>'
+      + '<nav class="pxn" id="pxn" aria-label="' + t.ecras + nome(o, MENU.filter(function (x) { return x.id === o.tab; })[0] || MENU[0]) + '">' + filhos(o) + '</nav>';
+  }
+  function baixo(o) { return abas(o, true); }
+  function gaveta(o) {
+    var t = T[o.lingua];
+    return '<div class="pxgav-t"><a class="pxh-l" href="' + casa(o) + '" aria-label="' + t.ini + '"><img src="' + o.raiz + 'comum/logo-p.webp" width="30" height="44" alt=""><span>PRONEX</span></a><button type="button" class="pxgav-x" data-pxa="fechar" aria-label="' + t.fecha + '">' + pxIco('fechar', 20) + '</button></div>'
+      + MENU.map(function (m) { return '<details name="pxgav"' + (m.id === o.tab ? ' open' : '') + '><summary>' + nome(o, m) + pxIco('baixo', 20) + '</summary><ul>' + m.subs.map(function (s) { return '<li>' + liga(o, s, nome(o, s), s[3] === o.sub && m.id === o.tab ? 'page' : '') + '</li>'; }).join('') + '</ul></details>'; }).join('')
+      + '<div class="pxgav-p">' + (o.outra ? '<a href="' + o.outra + '" hreflang="' + (o.lingua === 'en' ? 'pt' : 'en') + '" lang="' + (o.lingua === 'en' ? 'pt' : 'en') + '">' + FLAG[o.lingua === 'en' ? 'pt' : 'en'] + t.outra + '</a>' : '') + '<button type="button" data-pxa="tema">' + pxIco('sol', 18) + (o.lingua === 'en' ? 'Theme' : 'Tema') + '</button><button type="button" data-pxa="instalar">' + pxIco('telemovel', 18) + t.inst + '</button></div>'
+      + '<div class="pxgav-qr" aria-hidden="true"><img src="' + o.raiz + 'pronex/icons/qr.png" alt="" width="150" height="150" loading="lazy"><b>' + t.app + '</b></div>';
+  }
+  /* abrir e fechar a gaveta (só no navegador) */
+  function abrir(o) {
+    var d = document.getElementById('pxgav');
+    if (!d) { d = document.createElement('dialog'); d.id = 'pxgav'; d.className = 'pxgav'; d.setAttribute('aria-label', T[o.lingua].menu); document.body.appendChild(d); d.addEventListener('click', function (e) { if (e.target === d || (e.target.closest('a') && !e.defaultPrevented)) d.close(); }); }
+    d.innerHTML = gaveta(o); d.showModal();
+  }
+  g.pxBarra = { MENU: MENU, PASTA: PASTA, FLAG: FLAG, topo: topo, baixo: baixo, gaveta: gaveta, abrir: abrir, fechar: function () { var d = document.getElementById('pxgav'); if (d && d.open) d.close(); } };
+  if (typeof module !== 'undefined' && module.exports) { g.pxIco = require('./icones.js').pxIco; module.exports = g.pxBarra; }
+})(typeof window === 'undefined' ? globalThis : window);

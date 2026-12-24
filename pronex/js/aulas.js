@@ -41,7 +41,7 @@ const AULAS = (() => {
     TYPES.forEach((ty, t) => {
       const tema = temas.find(x => x.k === ty.t); if (!tema || !HELP[ty.h]) return;
       const c = crownsOf(ag[t]); let no = tema.nos.find(x => x.id === idMat(t));
-      if (!no) tema.nos.push(no = { id: idMat(t), lab: HELP[ty.h].n, ic: hexIcon(t), ficha: {}, formula: ty.h, n: 0, feito: true, coroas: 3, meio: false, apaga: false, dias: null, passos: [] });
+      if (!no) tema.nos.push(no = { id: idMat(t), lab: HELP[ty.h].n, ic: ty.h === 'maj' ? pxIco('voto', 22) : hexIcon(t), ficha: {}, formula: ty.h, n: 0, feito: true, coroas: 3, meio: false, apaga: false, dias: null, passos: [] });
       no.passos.push({ id: t, kind: 'c', nome: ty.n, n: CNT(t), min: Math.max(3, Math.round(CNT(t) * .9)), feito: c >= 1, coroas: c });
       no.n += CNT(t); no.coroas = Math.min(no.coroas, c); if (c < 1) no.feito = false; if (ag[t]) no.meio = true;
     });
@@ -123,8 +123,8 @@ const AULAS = (() => {
     el.querySelectorAll('.au-pg').forEach(c => c.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
       const p = P[+c.dataset.p], i = +b.dataset.o, ok = i === p.a, L = [...c.querySelectorAll('[data-o]')], limpa = s => E(String(s).replace(/^(Certo|Errado):\s*/i, ''));
       L.forEach((x, k) => { x.disabled = true; if (k === p.a) x.classList.add('ok'); else if (k === i) x.classList.add('mal'); });
-      c.querySelector('.au-re').innerHTML = '<b>' + (ok ? 'Certo.' : 'Ainda não.') + '</b> ' + (p.html ? '<ol>' + p.ex + '</ol>' : (!ok && p.pq && p.pq[i] ? limpa(p.pq[i]) + ' ' : '') + limpa(p.ex || (p.pq || [])[p.a] || ''));
-      pxSom(ok ? 'certo' : 'errado'); if (ok) pxEstilhacosDe(b, 14, ['#38E4B2', '#FFFFFF', '#7FDDFF']);
+      c.querySelector('.au-re').innerHTML = '<b>' + (ok ? 'Certo.' : 'Erraste.') + '</b> ' + (p.html ? '<ol>' + p.ex + '</ol>' : (!ok && p.pq && p.pq[i] ? limpa(p.pq[i]) + ' ' : '') + limpa(p.ex || (p.pq || [])[p.a] || ''));
+      pxSom(ok ? 'certo' : 'errado'); if (ok) pxEstilhacosDe(b, 14, ['#35D6A4', '#FFFFFF', '#FFCC33']);
     }));
   }
 
@@ -141,17 +141,17 @@ const AULAS = (() => {
 
   /* ================= 6. Ouvir a aula, com a voz do aparelho ================= */
   let aLer = false;
-  const calar = () => { aLer = false; try { speechSynthesis.cancel(); } catch (e) { /* sem voz */ } document.querySelectorAll('.au .lendo').forEach(x => x.classList.remove('lendo')); };
+  const calar = () => { aLer = false; pxCalar(); document.querySelectorAll('.au .lendo').forEach(x => x.classList.remove('lendo')); };
   const falado = (el, o) => { const c = el.cloneNode(true); c.querySelectorAll('pre,button,.au-re,small,table').forEach(x => x.remove()); c.querySelectorAll('li,p,h2').forEach(x => x.append('. ')); return c.textContent.replace(/\s+/g, ' ').replace(/([.!?:])\s*\./g, '$1').trim(); };
   function ouvir(bt, el) {
     if (aLer) { calar(); bt.querySelector('span').textContent = 'Ouvir'; return; }
-    const V = speechSynthesis.getVoices(), voz = V.find(v => /^pt[-_]PT/i.test(v.lang)) || V.find(v => /^pt/i.test(v.lang)), P = [...el.querySelectorAll('.au-q,.au-def,.au-b,.au-av')]; let i = 0;
+    const P = [...el.querySelectorAll('.au-q,.au-def,.au-b,.au-av')]; let i = 0;
     aLer = true; bt.querySelector('span').textContent = 'Parar';
     const proximo = () => {
       document.querySelectorAll('.au .lendo').forEach(x => x.classList.remove('lendo'));
       if (!aLer || i >= P.length) { aLer = false; if (bt.isConnected) bt.querySelector('span').textContent = 'Ouvir'; return; }
-      const p = P[i++], u = new SpeechSynthesisUtterance(falado(p)); u.lang = 'pt-PT'; u.rate = .97; if (voz) u.voice = voz;
-      p.classList.add('lendo'); if (!pxCalmo()) p.scrollIntoView({ block: 'center', behavior: 'smooth' }); u.onend = proximo; u.onerror = () => { if (aLer) { calar(); toast('Este dispositivo não consegue ler em voz alta.'); } }; speechSynthesis.speak(u);
+      const p = P[i++];
+      p.classList.add('lendo'); if (!pxCalmo()) p.scrollIntoView({ block: 'center', behavior: 'smooth' }); pxFalar(falado(p), 'pt-PT', proximo, () => { if (aLer) { calar(); if (bt.isConnected) bt.querySelector('span').textContent = 'Ouvir'; toast('Este dispositivo não consegue ler em voz alta.'); } });
     };
     proximo();
   }
@@ -169,17 +169,14 @@ const AULAS = (() => {
   /* ================= 8. A página de uma aula ================= */
   function pagina(el, d, I, X, a) {
     const n = X.n; S.ultima = { d, id: n.id, nome: n.lab }; const L = todos({ grupos: [X.g] }), i = L.findIndex(x => x.n.id === n.id), seg = L[i + 1], ant = L[i - 1], p = passoCerto(n);
-    const estado = [['aula', 'Aprender', lida(d, n.id) || n.feito, true], ['alvo', 'Praticar', n.feito, false], ['ampulheta', 'Rever', n.feito && !n.apaga, false]];
-    el.innerHTML = '<article class="au" style="--xd:' + cor(d) + '"><div class="au-barra" aria-hidden="true"><i></i></div>'
-      + '<header class="au-topo"><div class="au-nav"><button type="button" class="fc-vidro" id="au-volta">' + pxIco('voltar', 16) + ({ home: 'Hoje', disc: 'Trilho', module: 'Trilho', nex: 'Nex' }[S.volta] || 'Aulas') + '</button>' + ('speechSynthesis' in window && d !== 'ingles' ? '<button type="button" class="fc-vidro" id="au-ouvir">' + pxIco('som', 16) + '<span>Ouvir</span></button>' : '') + '</div>'
-      + '<div class="au-tit"><div><p>' + E(X.t.t) + '</p><h1>' + E(n.lab) + '</h1><p class="au-min">' + a.min + ' min de leitura · ' + pl(n.n, 'exercício', 'exercícios') + '</p></div>' + pxPeca((PXD[d] || ['estudar'])[0], 124) + '</div>'
-      + '<ol class="au-tres">' + estado.map(x => '<li class="' + (x[2] ? 'ja' : '') + (x[3] ? ' aqui' : '') + '">' + (x[2] ? pxIco('certo', 15) : '') + x[1] + '</li>').join('') + '</ol></header>'
+    el.innerHTML = '<article class="au" style="--xd:' + cor(d) + ';--k:' + cor(d) + '"><div class="au-barra" aria-hidden="true"><i></i></div>'
+      + pxPainel({ figura: d, nome: n.lab, classe: 'baixo', cima: '<div class="pxp9-a"><button type="button" class="pxvolta" id="au-volta">' + pxIco('voltar', 18) + ({ home: 'Hoje', disc: 'Temas', module: 'Temas', nex: 'Nex' }[S.volta] || 'Aulas') + '</button>' + ('speechSynthesis' in window && d !== 'ingles' ? '<button type="button" class="pxvolta" id="au-ouvir">' + pxIco('som', 18) + '<span>Ouvir</span></button>' : '') + '</div>', frase: a.min + ' min de leitura' })
       + '<div class="au-col"><div class="au-txt">'
-      + '<div id="au-video"></div><section class="au-q">' + pxPeca('pergunta', 72) + '<div><h2>' + E(a.q) + '</h2><p>Pensa numa resposta antes de continuares.</p></div></section>'
+      + '<div id="au-video"></div><section class="au-q">' + '<div><h2>' + E(a.q) + '</h2><p>Pensa numa resposta antes de continuares.</p></div></section>'
       + corpo(d, n, a, false) + '<div id="au-termos"></div><div id="au-pergs"></div><div class="au-fim" aria-hidden="true"></div>'
-      + '<section class="au-seg"><div class="au-fez">' + pxPeca('marcador', 64) + '<div><h2>Agora põe à prova</h2><p>' + (n.feito ? 'Já praticaste este tópico. Podes repetir com outra ordem.' : 'Quem pratica logo a seguir lembra-se mais tempo.') + '</p></div></div>'
-      + n.passos.map((x, k) => '<button type="button" class="btn ' + (x === p ? 'pri' : '') + '" data-pr="' + k + '">' + (x.kind === 'p' ? 'Fazer o projeto' : n.passos.length > 1 && x.nome ? E(x.nome) : 'Praticar este tópico') + ' · ' + (x.kind === 'p' ? pl(x.n, 'tarefa', 'tarefas') : pl(x.n, 'exercício', 'exercícios')) + '</button>').join('')
-      + '<button type="button" class="btn" id="au-nex">' + pxNex('cara', 30) + 'Tenho uma dúvida</button></section>'
+      + '<section class="au-seg">' + pxPeca('alvo', 180) + '<h2>Agora põe à prova</h2>'
+      + n.passos.map((x, k) => '<button type="button" class="btn ' + (x === p ? 'pri' : '') + '" data-pr="' + k + '">' + (x.kind === 'p' ? 'Fazer o projeto' : n.passos.length > 1 && x.nome ? E(x.nome) : 'Praticar') + '</button>').join('')
+      + '<button type="button" class="btn" id="au-nex">Perguntar ao Nex</button></section>'
       + (seg || ant ? '<nav class="au-vz" aria-label="Outras aulas">' + (ant ? '<button type="button" data-topico="' + E(ant.n.id) + '"><small>Antes desta</small><b>' + E(ant.n.lab) + '</b></button>' : '<span></span>') + (seg ? '<button type="button" class="d" data-topico="' + E(seg.n.id) + '"><small>A seguir</small><b>' + E(seg.n.lab) + '</b></button>' : '') + '</nav>' : '')
       + '<p class="au-font">Baseado em: ' + E(I.fonte) + '. Encontraste um erro? <button type="button" class="au-liga" data-xdrep="aula ' + E(n.id) + '" data-disc-rep="' + d + '">Avisa-nos</button></p></div>'
       + '<aside class="au-lado"><nav aria-label="Partes desta aula"><b>Nesta aula</b>' + a.b.filter(b => b.h).map(b => '<button type="button" data-p="' + a.b.indexOf(b) + '">' + linha(b.h) + '</button>').join('') + '</nav></aside></div></article>';
@@ -194,7 +191,7 @@ const AULAS = (() => {
     termos(d, n, a).then(T => { const c = q('#au-termos'); if (!c || !T.length) return; c.innerHTML = '<section class="au-gl"><h2>Palavras desta aula</h2>' + T.map(g => '<details><summary>' + E(g.termo) + '</summary><p>' + E(g.def) + '</p></details>').join('') + '</section>'; });
     perguntas(d, n).then(P => { const c = q('#au-pergs'); if (!c || !P.length) return; c.innerHTML = '<section class="au-ps"><h2>Confirma se percebeste</h2>' + P.map(perguntaHTML).join('') + '</section>'; ligarPerguntas(c, P); }).catch(() => { });
     video(d, n.id).then(v => { const c = q('#au-video'); if (c && v) mostrarVideo(c, v, n.lab); });
-    seguirLeitura(art, () => { if (marcar(d, n.id)) { const li = q('.au-tres li'); if (li) { li.classList.add('ja'); li.innerHTML = pxIco('certo', 15) + 'Aprender'; } } });
+    seguirLeitura(art, () => marcar(d, n.id));
   }
   /* A aula gravada. _aulas/videos.json diz que tópicos têm vídeo: { "matéria": { "tópico": { fonte: "youtube" | "ficheiro", id | src, capa, min, partes: [[segundos, nome]] } } }.
      Do YouTube só se carrega alguma coisa depois de se tocar no botão (youtube-nocookie.com). */
@@ -225,25 +222,22 @@ const AULAS = (() => {
 
   /* ================= 9. O índice ================= */
   // um tema que se abre e fecha; é o mesmo no índice das aulas e no trilho de cada matéria
-  const tema = (o, dentro) => '<details class="tm" data-tm="' + E(o.k) + '"' + (o.aberto ? ' open' : '') + '><summary><span class="tm-n">' + o.n + '</span><span><b>' + E(o.t) + '</b>' + (o.sub ? '<small>' + E(o.sub) + '</small>' : '') + '</span><em class="' + (o.feitos === o.total ? 'ja' : '') + '">' + o.feitos + ' de ' + o.total + '</em></summary>' + dentro + '</details>';
+  const tema = (o, dentro) => '<details class="tm" data-tm="' + E(o.k) + '"' + (o.aberto ? ' open' : '') + '><summary><span><b>' + E(o.t) + '</b>' + (o.sub ? '<small>' + E(o.sub) + '</small>' : '') + '</span><em class="' + (o.feitos === o.total ? 'ja' : '') + '">' + o.feitos + ' de ' + o.total + '</em>' + pxIco('baixo', 20) + '</summary>' + dentro + '</details>';
   // o convite para ler as aulas, no topo do trilho de cada matéria
-  const convite = d => '<button type="button" class="fc-guard" data-aulas="' + d + '">' + pxPeca('aula', 52) + '<span><b>Ler as aulas</b><small>A explicação de cada tópico, com exemplos</small></span>' + pxIco('seguinte', 18) + '</button>';
+  const convite = d => '<button type="button" class="fc-guard" data-aulas="' + d + '">' + pxPeca('aula', 60) + '<span><b>Aulas</b><small>Lê antes de treinar</small></span></button>';
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-aulas]'); if (b) abrirIndice(b.dataset.aulas); });
-  const cristal = (d, n) => { const m = n.feito ? 'done' : lida(d, n.id) || n.meio ? 'prog' : document.documentElement.classList.contains('x13light') ? 'claro' : 'new'; return '<i class="apr-c' + (m === 'done' || m === 'prog' ? ' on' : '') + (n.apaga ? ' apaga' : '') + '" style="--g:' + (window.CR ? CR.hexFacets(n.id, cor(d), m).replace(/"/g, "'") : cor(d)) + '" aria-hidden="true">' + n.ic + '</i>'; };
-  const estadoTxt = (d, n) => n.apaga ? 'Está na altura de rever' : n.feito ? 'Praticado · ' + n.coroas + ' de 3 coroas' : lida(d, n.id) ? 'Lida · falta praticar' : n.meio ? 'Prática a meio' : minutos(d, n.id) + ' min · ' + pl(n.n, 'exercício', 'exercícios');
-  const linhaTopico = (d, x) => '<li data-busca="' + E((x.n.lab + ' ' + x.t.t + ' ' + ((de(d, x.n.id) || {}).q || '')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')) + '"><button type="button" data-topico="' + E(x.n.id) + '">' + cristal(d, x.n) + '<span><b>' + E(x.n.lab) + '</b><small>' + estadoTxt(d, x.n) + '</small></span>' + pxIco('seguinte', 18) + '</button></li>';
+  const cristal = (d, n) => '<i class="apr-c' + (n.feito ? ' on' : lida(d, n.id) || n.meio ? ' meio' : '') + '" aria-hidden="true">' + (n.feito ? pxIco('certo', 24, true) : n.ic) + '</i>';
+  const estadoTxt = (d, n) => n.apaga ? 'Está na altura de rever' : n.feito ? n.coroas + ' de 3 estrelas' : lida(d, n.id) ? 'Lida, falta praticar' : minutos(d, n.id) + ' min';
+  const linhaTopico = (d, x) => '<li data-busca="' + E((x.n.lab + ' ' + x.t.t + ' ' + ((de(d, x.n.id) || {}).q || '')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')) + '"><button type="button" data-topico="' + E(x.n.id) + '">' + cristal(d, x.n) + '<span><b>' + E(x.n.lab) + '</b><small>' + estadoTxt(d, x.n) + '</small></span></button></li>';
   function paginaIndice(el, d, I) {
     const g = I.grupos.find(x => x.k === (S.grupo || I.atual)) || I.grupos[0], L = todos({ grupos: [g] }), feitas = L.filter(x => lida(d, x.n.id) || x.n.feito).length, seg = aSeguir(I, g), aberto = seg ? seg.t.k : g.temas[0] && g.temas[0].k;
-    el.innerHTML = '<div class="apr" style="--xd:' + cor(d) + '"><div class="pagehead"><h1>Aprender ' + E(FOCO.curto(d)) + '</h1><p class="muted">Primeiro percebes a matéria, depois praticas. Cada tópico tem a sua explicação.</p></div>'
-      + (seg ? '<button type="button" class="apr-seg" data-topico="' + E(seg.n.id) + '">' + pxPeca('aula', 116) + '<span><small>' + (feitas ? 'A seguir' : 'Começa aqui') + ' · ' + minutos(d, seg.n.id) + ' min</small><b>' + E(seg.n.lab) + '</b><em>' + E((de(d, seg.n.id) || {}).q || seg.t.t) + '</em><span class="apr-go">Ler a aula ' + pxIco('seta', 18) + '</span></span></button>'
-        : '<div class="apr-seg feito">' + pxPeca('marcador', 116) + '<span><b>Já leste ou praticaste tudo aqui</b><em>Volta aos tópicos que estão na altura de rever, ou escolhe outra matéria.</em></span></div>')
-      + '<div class="apr-bar"><label class="apr-pq">' + pxIco('procurar', 18) + '<input type="search" id="apr-q" placeholder="Procurar um tópico" aria-label="Procurar um tópico" value="' + E(S.filtro) + '"></label><button type="button" class="btn" id="apr-mud" aria-label="Mudar matéria">' + pxIco('baixo', 16) + 'Mudar</button></div>'
-      + (I.grupos.length > 1 ? '<div class="xdyears" role="tablist" aria-label="Ano">' + I.grupos.map(x => '<button type="button" role="tab" aria-selected="' + (x === g) + '" class="' + (x === g ? 'on' : '') + '" data-g="' + x.k + '">' + E(x.n) + '</button>').join('') + '</div>' : '')
-      + (g.nota ? '<p class="xdnote">' + E(g.nota) + '</p>' : '')
-      + '<p class="apr-prog"><span role="img" aria-label="' + feitas + ' de ' + L.length + ' aulas"><i style="--p:' + (L.length ? feitas / L.length : 0).toFixed(3) + '"></i></span>' + feitas + ' de ' + L.length + ' aulas</p>'
+    el.innerHTML = '<div class="apr" style="--xd:' + cor(d) + ';--k:' + cor(d) + '">'
+      + pxPainel({ figura: d, nome: 'Aprender', classe: 'baixo', cima: '<button type="button" class="pxvolta" id="apr-mud">' + pxIco('trocar', 18) + E(FOCO.curto(d)) + '</button>', meio: pxBarraDe(feitas, L.length, 'aulas'), acoes: seg ? '<button type="button" class="pxb1 g" data-topico="' + E(seg.n.id) + '">' + (feitas ? 'Continuar' : 'Começar') + '</button>' : '' })
+      + (I.grupos.length > 1 ? '<div class="pxs9" role="tablist" aria-label="Ano">' + I.grupos.map(x => '<button type="button" role="tab" aria-selected="' + (x === g) + '" data-g="' + x.k + '">' + E(x.n) + '</button>').join('') + '</div>' : '')
+      + '<label class="apr-pq">' + pxIco('procurar', 20) + '<input type="search" id="apr-q" placeholder="Procurar um tema" aria-label="Procurar um tema" value="' + E(S.filtro) + '"></label>'
       + '<div class="apr-temas">' + g.temas.map((t, i) => { const f = t.nos.filter(n => lida(d, n.id) || n.feito).length; return tema({ n: i + 1, t: t.t, sub: t.sub, feitos: f, total: t.nos.length, aberto: t.k === aberto, k: t.k }, '<ul>' + t.nos.map(n => linhaTopico(d, { t, n })).join('') + '</ul>'); }).join('') + '</div>'
-      + '<div class="apr-con"><h2>Para consultar</h2><div class="fp-t">' + (d === 'mat' ? [['form', 'matematica', 'Fórmulas'], ['calc', 'calculadora', 'Calculadora']] : [['tools', 'texto', 'Fichas e glossário']]).concat([['nex', 'lupa', 'Pergunta ao Nex']]).map(x => '<button type="button" data-con="' + x[0] + '">' + pxPeca(x[1], 44) + '<span>' + x[2] + '</span></button>').join('') + '</div></div>'
-      + '<p class="apr-nada" hidden>Nenhum tópico com esse nome neste ano. Experimenta outra palavra ou pergunta ao Nex.</p></div>';
+      + '<div class="apr-con pxpl">' + (d === 'mat' ? [['form', 'livro', 'Fórmulas'], ['calc', 'calculadora', 'Calculadora']] : [['tools', 'livro', 'Fichas e glossário']]).concat([['nex', 'pergunta', 'Perguntar ao Nex']]).map(x => '<button type="button" class="fc-guard" data-con="' + x[0] + '">' + pxPeca(x[1], 60) + '<span><b>' + x[2] + '</b></span></button>').join('') + '</div>' + (g.nota ? '<p class="xdnote">' + E(g.nota) + '</p>' : '')
+      + '<p class="apr-nada" hidden>Não há nenhum tema com esse nome neste ano.</p></div>';
     const q = s => el.querySelector(s);
     el.querySelectorAll('[data-topico]').forEach(b => b.onclick = () => { pxSom('abrir'); abrir(d, b.dataset.topico); });
     el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.grupo = b.dataset.g; desenhar(); });
@@ -254,12 +248,12 @@ const AULAS = (() => {
   }
 
   /* ================= 10. Navegação ================= */
-  const espera = (el, d, t) => { el.innerHTML = '<div class="pagehead"><h1>' + E(t) + '</h1><p class="muted" role="status">A abrir…</p></div>'; };
-  const semRede = el => { el.innerHTML = '<div class="card"><h2>Não foi possível abrir a aula</h2><p class="muted">Liga-te à internet uma vez. Depois as aulas ficam guardadas neste aparelho.</p><button type="button" class="btn pri" id="au-rep">Tentar outra vez</button></div>'; el.querySelector('#au-rep').onclick = desenhar; };
+  const espera = (el, d) => { el.innerHTML = pxPainel({ figura: d, nome: 'Aprender', classe: 'baixo', frase: E(FOCO.nome(d)) }) + '<div class="pxcarga" role="status"><i></i></div>'; };
+  const semRede = el => { el.innerHTML = '<div class="vazio">' + pxPeca('nuvem', 150) + '<b>Sem ligação</b><p class="muted">Liga-te à internet uma vez. Depois as aulas ficam guardadas neste aparelho.</p><button type="button" class="btn pri" id="au-rep">Tentar outra vez</button></div>'; el.querySelector('#au-rep').onclick = desenhar; };
   let vez = 0;
   function desenhar() {
     const el = document.getElementById('v-aprender'); if (!el) return; const eu = ++vez, A = S.aula, d = A ? A.d : S.d || (S.d = FOCO.id()); calar(); if (fimLeitura) fimLeitura();
-    if (A && !BD[d]) espera(el, d, 'Aula'); else if (!A && !INDICE[d]) espera(el, d, 'Aprender ' + FOCO.curto(d));
+    if (A ? !BD[d] : !INDICE[d]) espera(el, d);
     Promise.all([indice(d), carregar(d)]).then(([I]) => {
       if (eu !== vez || view !== 'aprender') return;
       if (!A) { paginaIndice(el, d, I); return; }
@@ -276,14 +270,15 @@ const AULAS = (() => {
   const doMenu = () => { S.aula = null; S.d = FOCO.id(); S.volta = ''; };
 
   /* ================= 11. O cartão de um tópico: Aprender, Praticar, Rever ================= */
+  const estrelasDe = c => '<span class="pxest" role="img" aria-label="' + c + ' de 3 estrelas">' + [0, 1, 2].map(i => pxIco('estrela', 18, true).replace('<svg', '<svg class="' + (i < c ? 'on' : '') + '"')).join('') + '</span>';
   function folha(d, id, passoId) {
     return Promise.all([indice(d), carregar(d).catch(() => null)]).then(([I]) => {
       const X = topico(I, String(id).replace(/~p$/, '')); if (!X) return; const n = X.n, a = de(d, n.id), jaLeu = lida(d, n.id), passo = n.passos.find(p => p.id === (passoId == null ? id : passoId)) || passoCerto(n), rec = n.apaga ? 2 : !jaLeu && !n.feito && !n.meio && a ? 0 : 1;
-      const linhaP = (k, peca, tit, txt, attr, off) => '<li class="' + (k === rec ? 'rec' : '') + '"><button type="button" ' + attr + (off ? ' disabled' : '') + '>' + pxPeca(peca, 52) + '<span><b>' + tit + '</b><small>' + txt + '</small></span>' + (off ? '' : pxIco(k === rec ? 'seta' : 'seguinte', 18)) + '</button></li>';
-      const s = X11.sheet(n.lab, '<div class="at" style="--xd:' + cor(d) + '"><p class="at-t">' + E(X.t.t) + (n.feito ? crownRow(n.coroas) : '') + '</p>' + (n.ficha.texto ? '<p class="at-d">' + E(n.ficha.texto) + '</p>' : a ? '<p class="at-d">' + E(a.q) + '</p>' : '')
-        + '<ol class="at-p">' + (a ? linhaP(0, 'aula', 'Aprender', (jaLeu ? 'Já leste. ' : '') + 'Explicação com exemplo, ' + a.min + ' min', 'id="at-ler"') : '')
+      const linhaP = (k, peca, tit, txt, attr, off) => '<li class="' + (k === rec ? 'rec' : '') + '"><button type="button" ' + attr + (off ? ' disabled' : '') + '>' + pxPeca(peca, 52) + '<span><b>' + tit + '</b><small>' + txt + '</small></span>' + '</button></li>';
+      const s = X11.sheet(n.lab, '<div class="at" style="--xd:' + cor(d) + '"><p class="at-t">' + E(X.t.t) + (n.feito ? estrelasDe(n.coroas) : '') + '</p>' + (n.ficha.texto ? '<p class="at-d">' + E(n.ficha.texto) + '</p>' : a ? '<p class="at-d">' + E(a.q) + '</p>' : '')
+        + '<ol class="at-p">' + (a ? linhaP(0, 'aula', 'Aprender', (jaLeu ? 'Já leste, ' : '') + a.min + ' min', 'id="at-ler"') : '')
         + linhaP(1, passo.kind === 'p' ? 'desenho' : 'alvo', n.feito ? 'Praticar outra vez' : 'Praticar', (passo.nome && n.passos.length > 1 ? E(passo.nome) + ', ' : '') + (passo.kind === 'p' ? pl(passo.n, 'tarefa', 'tarefas') : pl(passo.n, 'exercício', 'exercícios')) + ', ' + passo.min + ' min', 'id="xd-cgo"')
-        + linhaP(2, 'ampulheta', 'Rever', n.apaga ? 'Está a desvanecer: é hoje' : n.feito ? (n.dias ? 'Volta daqui a ' + pl(n.dias, 'dia', 'dias') + ' para não esqueceres' : 'Ainda está fresco') : 'Abre depois de praticares', 'id="at-rev"', !n.apaga) + '</ol>'
+        + linhaP(2, 'rever', 'Rever', n.apaga ? 'É hoje' : n.feito ? (n.dias ? 'Daqui a ' + pl(n.dias, 'dia', 'dias') : 'Ainda está fresco') : 'Abre depois de praticares', 'id="at-rev"', !n.apaga) + '</ol>'
         + (n.passos.length > 1 ? '<div class="at-o">' + n.passos.map((p, k) => '<button type="button" class="btn" data-pp="' + k + '">' + (p.kind === 'p' ? 'Projeto · ' + pl(p.n, 'tarefa', 'tarefas') : p.nome ? E(p.nome) : 'Exercícios · ' + p.n) + (p.feito ? ' ' + pxIco('certo', 14) : '') + '</button>').join('') + '</div>' : '')
         + '<button type="button" class="au-liga" id="at-nex">Pergunta ao Nex sobre isto</button></div>');
       const q = x => s.sh.querySelector(x), vai = p => { s.close(); praticar(d, p); };

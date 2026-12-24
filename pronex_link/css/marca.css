@@ -1,120 +1,36 @@
-/* PRONEX · marca.css
-   O que é igual em toda a app PRONEX, tanto no Study (pronex_study/) como no Freelancer (pronex_link/).
-   Este ficheiro é IGUAL nas duas pastas (pronex_study/css/marca.css e pronex_link/css/marca.css): muda os dois ao mesmo tempo.
-   O que tem:
-     · a letra da marca (Exo 2, a mesma do site) para o nome PRONEX;
-     · o topo: escudo e «PRONEX», que levam ao Início (o site);
-     · o menu único (criado por js/marca.js): barra de baixo, linha de ecrãs e barra lateral;
-     · a janela «Os meus registos e cópias» (.pxg).
-   Cores da marca: as do site (azul-noite #090B1A, ciano #7FE0FF, violeta #6F4FF2, lilás #B9A6FF).
-   No tema claro (html.x13light no Study, html.claro no Freelancer) os destaques passam a azul, para se lerem em fundo branco. */
+/* PRONEX · marca.css (9.0)
+   O que as duas secções da app têm em comum e não vem de comum/estilo.css: o corpo da página por baixo da barra de cima,
+   o nome PRONEX nos ecrãs de entrada e a janela «Os meus registos e cópias» (.pxg).
+   Este ficheiro é IGUAL nas duas pastas (pronex_study/css/marca.css e pronex_link/css/marca.css): muda os dois ao mesmo tempo. */
 
-@font-face{font-family:"Exo 2";font-style:normal;font-weight:800;font-display:swap;src:url(../../comum/marca-800.woff2) format("woff2")}
+/* ---------- O corpo da página ---------- */
+html body{padding:0;font-family:var(--corpo)}
+html body .shell{display:block;max-width:none;margin:0;padding:0}
+html body .main{display:block;max-width:var(--larg);width:min(100% - 32px,var(--larg));margin:0 auto;padding:0 0 calc(104px + env(safe-area-inset-bottom,0px))}
+@media (min-width:980px){html body .main{padding-bottom:80px;width:min(100% - 64px,var(--larg))}}
 
-:root{--px-noite:#090B1A;--px-ciano:#7FE0FF;--px-azul:#6F4FF2;--px-roxo:#B9A6FF;--px-sec:#7FE0FF;--px-f:"Exo 2","Segoe UI",system-ui,sans-serif}
-html.x13light,html.claro{--px-sec:#4A32D4}
-
-/* ---------- Topo: escudo + PRONEX (leva ao Início) ---------- */
-a.brand{color:inherit;text-decoration:none;border-radius:12px;min-height:44px}
-a.brand:focus-visible{outline:2px solid var(--px-sec);outline-offset:2px}
-.brand .px-marca{font:800 17px/1 var(--px-f);letter-spacing:.16em;color:var(--ink);white-space:nowrap}
-.topbar a.brand{flex:none;margin-right:auto}
-html body .topbar{margin-inline:-16px;padding-inline:16px}   /* o fundo do topo vai de lado a lado do ecrã */
-.side a.brand{flex:none}
-.side .brand .px-marca{font-size:20px}
-@media (max-width:429px){.topbar .brand{gap:8px}.topbar .brand .px-marca{font-size:15px;letter-spacing:.1em}}
-@media (max-width:340px){.topbar .brand .px-marca{display:none}}
-
-
-/* Ecrã de entrada (sem sessão, a abrir, sem ligação): o nome da marca maior */
-.entrada .brand .px-marca{font-size:24px}
-.entrada .brand img{width:44px;height:auto}
-
-/* ---------- O menu da PRONEX (1.55 / 0.26) ----------
-   Um só menu em toda a app: Início, Estudar, Trabalhos, Comunidade e Perfil (js/marca.js, pxMenu).
-   Telemóvel e tablet: barra de baixo (#tabbar) e, por baixo do topo, a linha com os ecrãs do separador aberto (.pxn).
-   Computador: barra lateral (#snav), com os ecrãs do separador aberto por baixo dele (.pxf). */
-:root{--px-ac:#33D6FF}
-html.x13light,html.claro{--px-ac:#4A32D4}
-.pxsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pxb{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#FF7D8E;color:#3A0811;font:700 11px/18px "Inter","Segoe UI",system-ui,sans-serif;text-align:center;flex:none}
-.pxn,.tabbar{display:none}
-.snav{display:flex;flex-direction:column;gap:4px}
-.pxn a,.tabbar a,.snav a{color:var(--muted,#A9B0D6);text-decoration:none;-webkit-tap-highlight-color:transparent}
-.pxn a:focus-visible,.tabbar a:focus-visible,.snav a:focus-visible,.snav button:focus-visible{outline:2px solid var(--px-ac);outline-offset:-2px}
-@media (max-width:900px){
-  html body .tabbar{position:fixed;inset:auto 0 0 0;z-index:40;display:grid;grid-template-columns:repeat(5,minmax(min-content,1fr));gap:0;justify-content:stretch;padding:6px max(4px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));
-    background:var(--bg2);border-top:1px solid var(--line);view-transition-name:px-barra}
-  html body .tabbar[hidden]{display:none}
-  .tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:50px;border-radius:14px;font:600 12px/1.2 "Inter","Segoe UI",system-ui,sans-serif}
-  .tabbar a>span:not(.pxb){white-space:nowrap}
-  .tabbar svg{width:23px;height:23px;flex:none}
-  .tabbar a[aria-current]{color:var(--px-ac);font-weight:700}
-  .tabbar a[aria-current]::before{content:"";position:absolute;top:-7px;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:var(--px-ac)}
-  .tabbar .pxb{position:absolute;top:0;left:calc(50% + 5px)}
-  /* linha com os ecrãs do separador aberto */
-  .pxn{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:0 10px;border-bottom:1px solid var(--line,#1E2345);flex:none}
-  .pxn[hidden]{display:none}
-  .pxn::-webkit-scrollbar{display:none}
-  .pxn.depois{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 46px),transparent)}
-  .pxn.antes{-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 46px),transparent)}
-  .pxn.antes.depois{-webkit-mask-image:linear-gradient(90deg,transparent,#000 46px calc(100% - 46px),transparent);mask-image:linear-gradient(90deg,transparent,#000 46px calc(100% - 46px),transparent)}
-  .pxn a{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;padding:0 10px;font:600 14px/1 "Inter","Segoe UI",system-ui,sans-serif;border-bottom:3px solid transparent;border-top:3px solid transparent}
-  .pxn a[aria-current]{color:var(--ink,#F2F4FF);border-bottom-color:var(--px-ac)}
-  html body .topbar{margin-bottom:0;border-bottom:0}
-  /* a meio de um exercício ou numa conversa aberta, o menu sai para dar espaço */
-  body.playing .pxn,body.playing .tabbar,body.modo-chat.chat-aberto .pxn{display:none}
-}
-@media (min-width:901px){
-  .snav a,.snav button{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:transparent;color:var(--muted,#A9B0D6);font:600 15px "Inter","Segoe UI",system-ui,sans-serif;text-align:left;cursor:pointer}
-  .snav a:hover,.snav button:hover{background:var(--surface,#12152B);color:var(--ink,#F2F4FF)}
-  .snav a[aria-current]{background:var(--surface2,#1A1E3A);color:var(--ink,#F2F4FF);box-shadow:inset 3px 0 0 var(--px-ac)}
-  .snav a[aria-current]>svg{color:var(--px-ac)}
-  .snav svg{width:21px;height:21px;flex:none}
-  .snav .pxb,.snav kbd{margin-left:auto}
-  .snav kbd{font:600 12px "Inter",sans-serif;padding:1px 6px;border-radius:6px;border:1px solid var(--line2,#2A3060)}
-  .snav hr{width:100%;height:1px;margin:6px 0;border:0;background:var(--line,#1E2345)}
-  .pxf{display:flex;flex-direction:column;gap:2px;margin:0 0 6px 24px;padding-left:8px;border-left:1px solid var(--line,#1E2345)}
-  .pxf a{min-height:40px;font-size:14px;padding:0 12px;border-radius:12px}
-  .pxf a[aria-current]{background:transparent;box-shadow:none;color:var(--px-ac)}
-  /* a mesma grelha em toda a app e no site: coluna de 250 px, 36 px de intervalo, 1320 px de largura máxima */
-  html body .shell{max-width:1320px;margin-inline:auto;grid-template-columns:250px minmax(0,1fr);gap:36px;padding-inline:24px;box-sizing:content-box}
-  html[data-secao="study"] body .shell{padding-inline:8px}   /* o corpo do Study já tem 16 px de cada lado */
-  html body .side{overflow-y:auto;scrollbar-width:none;view-transition-name:px-lado}
-}
-/* 8.2: em ecrãs baixos o menu aperta, para o cartão de quem és não ficar cortado */
-@media (min-width:901px) and (max-height:860px){
-  html body .shell>.side{padding-block:14px;gap:10px}html body .shell .snav{gap:2px}html body .shell .snav .pxf a{min-height:32px}.snav hr{margin:2px 0}   /* os separadores ficam com 44 px: é o mínimo para tocar */
-  html body .shell>.side .sidecard{padding:10px 12px}
-}
-@media (min-width:901px) and (max-height:740px){html body .shell>.side .sidecard>:nth-child(n+2){display:none}html body .shell>.side .sidecard>:first-child{margin-bottom:0!important}}   /* fica só quem és */
-/* Passar do Study para o Freelancer (ou para o site) é mudar de página: a transição faz com que pareça mudar de ecrã, com o menu parado. */
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* ---------- O nome PRONEX nos ecrãs de entrada ---------- */
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.brand img{width:34px;height:auto}
+.brand .px-marca{font:800 1.5rem/1 var(--titulo);letter-spacing:.02em;color:var(--txt)}
 
 /* ---------- guarda dos dados · janela «Os meus registos e cópias» (js/guarda.js) ---------- */
-.pxg{width:min(560px,calc(100vw - 24px));max-height:min(86vh,720px);padding:20px;border:1px solid var(--line,#1E2345);border-radius:24px;background:var(--surface,#12152B);color:var(--ink,#F2F4FF);font:400 15px/1.5 "Inter","Segoe UI",system-ui,sans-serif;overflow:auto}
+.pxg{width:min(560px,calc(100vw - 24px));max-height:min(86vh,720px);padding:24px;border:0;border-radius:var(--r3);background:var(--sup);color:var(--txt);font:500 1rem/1.5 var(--corpo);overflow:auto}
 .pxg::backdrop{background:rgba(5,6,16,.72)}
 .pxg-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
-.pxg h2{margin:0;font:800 1.25rem/1.2 "Bricolage Grotesque","Inter",sans-serif}
-.pxg h3{margin:18px 0 6px;font:700 1rem/1.3 "Bricolage Grotesque","Inter",sans-serif}
-.pxg-x{width:44px;height:44px;border:0;border-radius:50%;background:var(--surface2,#1A1E3A);color:inherit;font-size:22px;line-height:1;cursor:pointer}
-.pxg-nota{margin:0 0 8px;color:var(--muted,#A9B0D6);font-size:.9rem}
+.pxg h2{margin:0;font:800 1.5rem/1.1 var(--titulo)}
+.pxg h3{margin:22px 0 8px;font:800 1.1rem/1.3 var(--titulo)}
+.pxg-x{width:46px;height:46px;border:0;border-radius:50%;background:var(--sup2);color:inherit;font-size:22px;line-height:1;cursor:pointer}
+.pxg-nota{margin:0 0 8px;color:var(--txt2);font-size:.94rem}
 .pxg ul{list-style:none;margin:0;padding:0}
 .pxg-num{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-.pxg-num li{padding:10px 12px;border:1px solid var(--line,#1E2345);border-radius:14px;display:flex;flex-direction:column}
-.pxg-num b{font:800 1.4rem/1.1 "Bricolage Grotesque","Inter",sans-serif}
-.pxg-num span{color:var(--muted,#A9B0D6);font-size:.82rem}
-.pxg-lista li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line,#1E2345)}
+.pxg-num li{padding:14px 16px;border-radius:18px;background:var(--sup2);display:flex;flex-direction:column}
+.pxg-num b{font:800 1.5rem/1.1 var(--titulo)}
+.pxg-num span{color:var(--txt2);font-size:.86rem}
+.pxg-lista li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:12px 0;border-top:1px solid var(--fio)}
 .pxg-lista li>div:first-child{display:flex;flex-direction:column;min-width:0}
-.pxg-lista li span{color:var(--muted,#A9B0D6);font-size:.82rem}
+.pxg-lista li span{color:var(--txt2);font-size:.86rem}
 .pxg-ac{display:flex;gap:8px;flex-wrap:wrap}
-.pxg-b{min-height:44px;padding:0 14px;border:1px solid var(--line,#1E2345);border-radius:12px;background:var(--surface2,#1A1E3A);color:inherit;font:600 .9rem "Inter",sans-serif;cursor:pointer}
+.pxg-b{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--sup2);color:inherit;font:700 .95rem/1 var(--corpo);cursor:pointer}
 .pxg-b:disabled{opacity:.5}
-.pxg-b:focus-visible,.pxg-x:focus-visible{outline:2px solid var(--px-sec);outline-offset:2px}
 .pxg-fim{margin-top:14px}
-html.x13light .pxg,html.claro .pxg{background:#fff;color:#12143A;border-color:#DDE0EE}
-html.x13light .pxg-b,html.claro .pxg-b,html.x13light .pxg-x,html.claro .pxg-x{background:#EEF0F8;border-color:#DDE0EE}
-html.x13light .pxg-nota,html.claro .pxg-nota,html.x13light .pxg span,html.claro .pxg span{color:#474C76}
-html.x13light .pxg-num li,html.claro .pxg-num li,html.x13light .pxg-lista li,html.claro .pxg-lista li{border-color:#DDE0EE}

@@ -1,0 +1,40 @@
+<h2 id="resumo-titulo">Em resumo</h2>
+<ul>
+<li>O site é público e não pede conta. Estudar e Trabalhos só abrem depois de iniciares sessão.</li>
+<li>Tudo circula por HTTPS. As contas são geridas pelo Firebase Authentication, da Google; a PRONEX nunca vê a tua palavra-passe.</li>
+<li>A base de dados tem regras que verificam quem és em cada leitura e escrita: só mexes nos teus dados.</li>
+<li>Se encontrares uma falha, avisa-nos em privado. Respondemos e corrigimos o mais depressa possível.</li>
+</ul>
+<h2>1. Onde é preciso conta</h2>
+<p>O site da PRONEX (início, serviços, portfólio, orçamento e contactos) é aberto a todos e não usa cookies. As partes <a href="pronex/">Estudar</a> e <a href="pronex_link/">Trabalhos</a> funcionam dentro da app PRONEX e só mostram conteúdo a quem iniciou sessão. Não existe modo de demonstração público: sem conta, não há acesso aos dados.</p>
+<h2>2. Contas e palavras-passe</h2>
+<ul>
+<li>Podes entrar com email e palavra-passe ou com a tua conta Google.</li>
+<li>A palavra-passe tem de ter pelo menos 8 caracteres, com letras e números. É guardada e verificada pelo Firebase Authentication, nunca pela PRONEX.</li>
+<li>Com email, pedimos que confirmes o endereço através de uma mensagem de verificação.</li>
+<li>Se te esqueceres da palavra-passe, recebes um link para a redefinir no teu email.</li>
+<li>Antes de apagar a conta, pedimos que confirmes de novo a tua identidade.</li>
+</ul>
+<h2>3. Proteção dos dados</h2>
+<ul>
+<li><strong>Em trânsito:</strong> o site e as apps só são servidos por HTTPS (GitHub Pages) e a ligação à base de dados também é cifrada.</li>
+<li><strong>Na base de dados:</strong> o Cloud Firestore aplica regras de segurança no servidor. Cada pedido é verificado contra a tua sessão: só podes ler o que te é permitido e só podes alterar os teus próprios registos. As regras também limitam o tamanho e o formato do que é gravado.</li>
+<li><strong>No dispositivo:</strong> para funcionar sem rede, a app guarda uma cópia dos teus dados no armazenamento do navegador. Num dispositivo partilhado, termina sessão quando acabares.</li>
+</ul>
+<h2>4. Proteção da app</h2>
+<ul>
+<li>Trabalhos tem uma política de segurança de conteúdo (CSP) que só deixa correr código da própria PRONEX e dos serviços Google necessários para iniciar sessão e guardar dados.</li>
+<li>O texto escrito por outras pessoas é tratado como texto, nunca como código.</li>
+<li>Os links para outros sites não passam o endereço completo da página em que estavas.</li>
+<li>Em Trabalhos podes bloquear e denunciar perfis.</li>
+</ul>
+<h2>5. O que podes fazer</h2>
+<ul>
+<li>Usa uma palavra-passe que não uses noutros sites.</li>
+<li>Termina sessão quando usas um computador de outra pessoa ou da escola.</li>
+<li>Desconfia de mensagens que te peçam a palavra-passe: a PRONEX nunca a pede.</li>
+</ul>
+<h2>6. Reportar uma falha de segurança</h2>
+<p>Se encontrares uma vulnerabilidade, escreve para <a href="mailto:pronex.protocol@gmail.com">pronex.protocol@gmail.com</a> com o assunto «Segurança» e explica como a reproduzir. Pedimos que não a divulgues nem acedas a dados de outras pessoas enquanto a corrigimos. Respondemos o mais depressa possível. O contacto também está em <a href="/.well-known/security.txt">security.txt</a>.</p>
+<h2>7. Alterações a esta política</h2>
+<p>Se mudarmos alguma coisa, atualizamos esta página e a data no topo. A forma como tratamos os dados pessoais está na <a href="privacidade.html">política de privacidade</a>.</p>

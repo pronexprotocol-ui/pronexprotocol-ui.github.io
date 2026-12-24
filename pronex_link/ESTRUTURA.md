@@ -1,5 +1,9 @@
 # Pronex_Link · como o código está organizado
 
+> **Desde a 9.0** o menu, o estilo, as figuras, os sons, os vídeos e a pesquisa vêm de `../comum/`, e o mapa da app está em `../ESTRUTURA.md`.
+> O desenho de cristal, as facetas e a mascote em 3D já não existem: o que abaixo falar deles é história.
+
+
 App para alunos e professores da escola: quem precisa publica um pedido, quem sabe fazer responde, e o trabalho concluído entra no portefólio de quem o fez.
 Segue a mesma organização da Pronex_Study: uma página só (`index.html`), folhas de estilo e ficheiros JavaScript normais, sem passo de compilação.
 

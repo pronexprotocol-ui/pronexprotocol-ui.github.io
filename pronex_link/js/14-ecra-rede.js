@@ -3,11 +3,10 @@
    uma publicação aberta, as vagas (no separador Pedidos) e uma vaga aberta. */
 'use strict';
 const COMENTARIOS_ABERTOS = new Set();
-const SEG_REDE = [['pessoas', 'Freelancers'], ['ligacoes', 'Ligações'], ['grupos', 'Grupos']];
+const SEG_REDE = [['pessoas', 'Todas'], ['ligacoes', 'Ligações'], ['grupos', 'Grupos']];
 
 /* ---------- peças ---------- */
 function nomeCurto(p) { return p ? p.nome : 'Conta apagada'; }
-function subtituloPessoa(p) { return p ? (p.destaque || rotuloTipo(p)) : ''; }
 function videoCartao(url) {
   const host = /vimeo/.test(url) ? 'Vimeo' : /drive\.google/.test(url) ? 'Google Drive' : 'YouTube';
   return '<a class="video-c" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer nofollow ugc">' + ico('video') + '<span><b>Ver o vídeo</b><span class="muted sm">Abre no ' + host + '</span></span></a>';
@@ -22,44 +21,32 @@ function cabecaPost(p, q) {
   return '<div class="post-h">' + '<button type="button" class="pu" data-a="ver-pessoa" data-uid="' + esc(p.uid) + '" aria-label="Ver o perfil de ' + esc(nomeCurto(q)) + '">' + avatar(q) + '</button>'
     + '<div class="post-q"><span class="post-nome"><button type="button" class="ligacao" data-a="ver-pessoa" data-uid="' + esc(p.uid) + '"><b>' + esc(nomeCurto(q)) + '</b></button>'
     + (q && q.tipo === 'professor' ? '<span class="chip prof">Professor</span>' : '') + (q && q.uid !== DB.eu && Loja.estadoLigacao(q.uid) === 'ligado' ? '<span class="muted sm">· ligação</span>' : '') + '</span>'
-    + '<span class="muted sm sub1">' + esc(subtituloPessoa(q)) + '</span>'
     + '<span class="muted sm">' + quando(p.em) + (p.editadoEm ? ' · editado' : '') + (g ? ' · em <button type="button" class="ligacao sm" data-a="ver-grupo" data-id="' + esc(g.id) + '">' + esc(g.nome) + '</button>' : '') + (p.oculto ? ' · <b class="bad">ocultado pela moderação</b>' : '') + '</span></div>'
     + '<button type="button" class="mais" data-a="post-menu" data-id="' + esc(p.id) + '" aria-label="Mais opções da publicação">' + ico('mais3') + '</button></div>';
 }
 function cartaoPost(p, abrirComentarios) {
   const q = Loja.pessoa(p.uid), orig = p.partilhaDe ? Loja.post(p.partilhaDe) : null, r = Loja.reacoesDe(p.id), cs = Loja.comentariosDe(p.id);
   const aberto = abrirComentarios || COMENTARIOS_ABERTOS.has(p.id), minha = r.minha ? REACAO(r.minha) : null;
-  const topo = Object.entries(r.por).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => selaReacao(REACAO(x[0]))).join('');
   let h = '<article class="card post" id="post-' + esc(p.id) + '" aria-label="Publicação de ' + esc(nomeCurto(q)) + '">' + cabecaPost(p, q) + textoPost(p.texto, p.id)
     + (imgSegura(p.img) ? '<img loading="lazy" decoding="async" class="zoom post-img" tabindex="0" src="' + imgSegura(p.img) + '" alt="Imagem da publicação">' : '')
     + (p.video ? videoCartao(p.video) : '');
   if (p.partilhaDe) h += orig && Loja.podeVerPost(orig) ? '<div class="post-orig">' + cabecaPost(orig, Loja.pessoa(orig.uid)).replace('class="mais"', 'class="mais" hidden') + textoPost(orig.texto, orig.id + '-o') + (imgSegura(orig.img) ? '<img loading="lazy" decoding="async" class="zoom post-img" tabindex="0" src="' + imgSegura(orig.img) + '" alt="Imagem da publicação partilhada">' : '') + (orig.video ? videoCartao(orig.video) : '') + '<button type="button" class="ligacao sm" data-a="ver-post" data-id="' + esc(orig.id) + '">Abrir a publicação original</button></div>' : '<div class="post-orig muted">A publicação partilhada já não está disponível.</div>';
-  if (r.total || cs.length) h += '<div class="post-n">' + (r.total ? '<button type="button" class="ligacao sm" data-a="ver-reacoes" data-id="' + esc(p.id) + '">' + topo + ' ' + r.total + '</button>' : '<span></span>')
-    + (cs.length ? '<button type="button" class="ligacao sm" data-a="abrir-comentarios" data-id="' + esc(p.id) + '">' + cs.length + (cs.length === 1 ? ' comentário' : ' comentários') + '</button>' : '') + '</div>';
+  // 9.0: três ações com o número ao lado. As outras reações e a ligação para enviar estão nos três pontos
   if (!p.oculto) h += '<div class="post-a" role="group" aria-label="Ações da publicação">'
-    + '<button type="button" data-a="reagir" data-id="' + esc(p.id) + '" data-r="' + (minha ? minha[0] : 'gosto') + '" aria-pressed="' + !!minha + '">' + (minha ? '<span aria-hidden="true">' + minha[2] + '</span>' + minha[1] : ico('gosto') + 'Gosto') + '</button>'
-    + '<button type="button" class="post-r" data-a="escolher-reacao" data-id="' + esc(p.id) + '" aria-label="Escolher outra reação">' + ico('reagir') + '<span>Reagir</span></button>'
-    + '<button type="button" data-a="abrir-comentarios" data-id="' + esc(p.id) + '" aria-expanded="' + aberto + '">' + ico('conversas') + 'Comentar</button>'
-    + (!p.grupoId ? '<button type="button" data-a="partilhar-post" data-id="' + esc(p.partilhaDe || p.id) + '">' + ico('repetir') + 'Partilhar</button>' : '')
-    + '<button type="button" data-a="enviar-post" data-id="' + esc(p.id) + '">' + ico('partilhar') + 'Enviar</button></div>';
+    + '<button type="button" data-a="reagir" data-id="' + esc(p.id) + '" data-r="' + (minha ? minha[0] : 'gosto') + '" aria-pressed="' + !!minha + '" aria-label="' + (minha ? minha[1] : 'Gosto') + (r.total ? ', ' + r.total : '') + '">' + (minha && minha[0] !== 'gosto' ? '<span aria-hidden="true">' + minha[2] + '</span>' : pxIco('gosto', 22, !!minha)) + (r.total || '') + '</button>'
+    + '<button type="button" data-a="abrir-comentarios" data-id="' + esc(p.id) + '" aria-expanded="' + aberto + '" aria-label="Comentar' + (cs.length ? ', ' + cs.length : '') + '">' + pxIco('conversas', 22) + (cs.length || '') + '</button>'
+    + (!p.grupoId ? '<button type="button" data-a="partilhar-post" data-id="' + esc(p.partilhaDe || p.id) + '" aria-label="Partilhar">' + pxIco('repetir', 22) + '</button>' : '') + '</div>';
   if (aberto) h += '<div class="coms">' + cs.map(c => { const a = Loja.pessoa(c.uid), resp = c.resp && cs.find(x => x.id === c.resp); return '<div class="com">' + '<button type="button" class="pu" data-a="ver-pessoa" data-uid="' + esc(c.uid) + '" aria-label="Ver o perfil de ' + esc(nomeCurto(a)) + '">' + avatar(a, 'p') + '</button><div class="com-c"><div class="who"><b>' + esc(nomeCurto(a)) + '</b><span>' + quando(c.em) + '</span></div>' + (resp ? '<span class="muted sm">em resposta a ' + esc(nomeCurto(Loja.pessoa(resp.uid))) + '</span>' : '') + '<p>' + ligacoes(esc(c.texto)) + '</p><div class="com-a"><button type="button" class="ligacao sm" data-a="responder-com" data-id="' + esc(p.id) + '" data-c="' + esc(c.id) + '" data-n="' + esc(nomeCurto(a)) + '">Responder</button>' + (c.uid === DB.eu || p.uid === DB.eu || Loja.eAdmin() ? '<button type="button" class="ligacao sm" data-a="apagar-com" data-c="' + esc(c.id) + '">Apagar</button>' : '<button type="button" class="ligacao sm" data-a="denunciar" data-tipo="comentario" data-id="' + esc(c.id) + '">Denunciar</button>') + '</div></div></div>'; }).join('')
     + (!p.oculto ? '<form class="linhaf com-f" id="f-com" data-id="' + esc(p.id) + '">' + avatar(Loja.eu(), 'p') + '<label class="sr" for="com-' + esc(p.id) + '">Escrever um comentário</label><input type="text" id="com-' + esc(p.id) + '" maxlength="500" placeholder="Escreve um comentário" autocomplete="off"><button type="submit" class="btn mini pri">Comentar</button></form>' : '') + '</div>';
   return h + '</article>';
 }
 function compositor(gid) {
-  const eu = Loja.eu();
-  return '<div class="card compor">' + avatar(eu) + '<button type="button" class="compor-b" data-a="nova-publicacao"' + (gid ? ' data-g="' + esc(gid) + '"' : '') + '>Começar uma publicação</button>'
-    + '<div class="compor-a"><button type="button" data-a="nova-publicacao" data-m="img"' + (gid ? ' data-g="' + esc(gid) + '"' : '') + '>' + ico('imagem') + 'Imagem</button><button type="button" data-a="nova-publicacao" data-m="video"' + (gid ? ' data-g="' + esc(gid) + '"' : '') + '>' + ico('video') + 'Vídeo</button>' + (!gid ? '<button type="button" data-a="novo-pedido">' + ico('pedidos') + 'Pedido</button>' : '') + '</div></div>';
+  const g = gid ? ' data-g="' + esc(gid) + '"' : '', b = (m, i, t) => '<button type="button" class="compor-i" data-a="nova-publicacao" data-m="' + m + '"' + g + ' aria-label="' + t + '">' + pxIco(i, 24) + '</button>';
+  return '<div class="card compor">' + avatar(Loja.eu()) + '<button type="button" class="compor-b" data-a="nova-publicacao"' + g + '>Escreve aqui</button>' + b('img', 'imagem', 'Publicar uma imagem') + b('video', 'video', 'Publicar um vídeo') + '</div>';
 }
 function blocoFeed() {
   const l = Loja.feed().slice(0, 40);
-  return '<div class="col feed">' + compositor('') + (l.length ? l.map(p => cartaoPost(p)).join('') : vazio('Ainda não há publicações', 'Conta o que estás a fazer: um trabalho acabado, uma dica, uma dúvida. Quem te segue e as tuas ligações veem primeiro.', '', 'nex:convida')) + '</div>';
-}
-function cartaoMini() {
-  const eu = Loja.eu(), n = Loja.ligados().length, v = Loja.visitas().length;
-  return '<div class="card mini-perfil">' + (imgSegura(eu.capa) ? '<img class="capa-m" src="' + imgSegura(eu.capa) + '" alt="">' : '<div class="capa-m"' + ((eu.areas || []).length ? ' style="--ac:' + esc(AREA(eu.areas[0]).cor) + '"' : '') + '></div>') + avatar(eu, 'g')
-    + '<button type="button" class="ligacao" data-a="ir" data-v="perfil"><b>' + esc(eu.nome) + '</b></button><span class="muted sm">' + esc(eu.destaque || rotuloTipo(eu)) + '</span>'
-    + '<div class="mini-n"><button type="button" data-a="rede-seg" data-s="ligacoes"><span>Ligações</span><b>' + n + '</b></button><button type="button" data-a="ver-visitas"><span>Viram o teu perfil</span><b>' + v + '</b></button></div></div>';
+  return '<div class="col feed">' + compositor('') + (() => { const P = daPronex(), O = l.map(p => cartaoPost(p)); let h = P[0]; O.forEach((x, i) => { h += x; if (i % 2 === 1 && P[(i + 1) / 2]) h += P[(i + 1) / 2]; }); return h + P.slice(1 + Math.floor(O.length / 2)).join(''); })() + '</div>';
 }
 function cartaoSugestao(x) {
   const p = x.p;
@@ -84,7 +71,7 @@ function ecraRede() {
   if (NAV.sub && NAV.sub.t === 'grupo') return ecraGrupo(NAV.sub.id);
   if (NAV.sub && NAV.sub.t === 'pessoa') return ecraPessoa(NAV.sub.uid);
   const seg = SEG_REDE.some(s => s[0] === F.redeSeg) ? F.redeSeg : 'pessoas', nL = Loja.ligados().length, nC = Loja.convitesLigacao().length;
-  const topo = pagina('Pessoas') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_REDE.map(s => '<button type="button" data-a="rede-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + (s[0] === 'ligacoes' ? ' (' + nL + ')' + (nC ? ' <span class="bolha">' + nC + '</span>' : '') : '') + '</button>').join('') + '</div>';
+  const topo = pagina('Pessoas') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_REDE.map(s => '<button type="button" data-a="rede-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + (s[0] === 'ligacoes' ? (nL ? ' ' + nL : '') + (nC ? ' <span class="bolha">' + nC + '</span>' : '') : '') + '</button>').join('') + '</div>';
   if (seg === 'ligacoes') {
     const l = Loja.ligados().map(Loja.pessoa).sort((a, b) => a.nome.localeCompare(b.nome, 'pt')), sug = Loja.talvezConhecas(8);
     return topo + blocoConvites()
@@ -96,10 +83,10 @@ function ecraRede() {
     const g = Loja.grupos(), meus = g.filter(x => Loja.membro(x.id)), outros = g.filter(x => !Loja.membro(x.id));
     const cg = x => '<button type="button" class="card grupo-c" data-a="ver-grupo" data-id="' + esc(x.id) + '"><span class="grupo-i" style="--ac:' + esc(AREA(x.area || 'outra').cor) + '">' + ico(ICO_AREA[x.area] || 'pessoas') + '</span><span><b>' + esc(x.nome) + '</b><span class="muted sm">' + esc((TIPOS_GRUPO.find(t => t[0] === x.tipo) || ['', 'Grupo'])[1]) + ' · ' + Loja.membrosDe(x.id).length + (Loja.membrosDe(x.id).length === 1 ? ' membro' : ' membros') + '</span></span></button>';
     return topo + '<div class="acoes"><button type="button" class="btn pri" data-a="novo-grupo">' + ico('mais') + 'Criar um grupo</button></div>'
-      + '<div class="col"><h2 class="h2">Os teus grupos</h2>' + (meus.length ? '<div class="grelha">' + meus.map(cg).join('') + '</div>' : vazio('Ainda não estás em grupos', 'Entra no grupo do teu curso, da tua turma ou de um clube para veres o que lá se publica.', '', 'nex:ola')) + '</div>'
+      + '<div class="col"><h2 class="h2">Os teus grupos</h2>' + (meus.length ? '<div class="grelha">' + meus.map(cg).join('') + '</div>' : vazio('Ainda não estás em grupos', 'Entra num grupo para veres o que lá se publica.', '', 'nex:ola')) + '</div>'
       + (outros.length ? '<div class="col"><h2 class="h2">Descobrir grupos</h2><div class="grelha">' + outros.map(cg).join('') + '</div></div>' : '');
   }
-  return topo + blocoConvites() + ecraFreelancers().replace(pagina('Freelancers'), '');
+  return topo + blocoConvites() + ecraFreelancers();
 }
 function ecraGrupo(id) {
   const g = Loja.grupo(id); if (!g) return btnVoltar() + vazio('Grupo indisponível', 'Pode ter sido apagado.');
@@ -127,7 +114,7 @@ function blocoVagas() {
   return '<div class="linhaf"><label class="chk">Tipo <select id="vaga-tipo"><option value="">Todos</option>' + TIPOS_VAGA.map(t => '<option value="' + t[0] + '"' + (F.vagaTipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>').join('') + '</select></label>' + (Loja.podeVagas() ? '<button type="button" class="btn pri mini" data-a="nova-vaga">' + ico('mais') + 'Publicar uma vaga</button>' : '') + '</div>'
     + filtrosArea('ped-area', F.pedArea)
     + (minhas.length ? '<details class="recolher"><summary>As tuas candidaturas (' + minhas.length + ')</summary><div class="lista">' + minhas.map(c => { const v = Loja.vaga(c.vagaId); return v ? cartaoVaga(v) : ''; }).join('') + '</div></details>' : '')
-    + '<div id="vaga-lista" class="grelha">' + (l.length ? l.map(cartaoVaga).join('') : '<div class="tudo">' + vazio('Não há vagas abertas', 'Os professores e a escola publicam aqui estágios, projetos e voluntariado. Não há pagamentos na app.') + '</div>') + '</div>';
+    + '<div id="vaga-lista" class="grelha">' + (l.length ? l.map(cartaoVaga).join('') : '<div class="tudo">' + vazio('Não há vagas abertas', 'Estágios, projetos e voluntariado aparecem aqui.') + '</div>') + '</div>';
 }
 function ecraVaga(id) {
   const v = Loja.vaga(id); if (!v) return btnVoltar() + vazio('Vaga indisponível', 'Pode ter sido apagada.');
@@ -146,38 +133,38 @@ function ecraVaga(id) {
 /* ---------- Perfil: blocos da rede ---------- */
 function blocoCabecalhoRede(p, souEu) {
   const n = Loja.ligados(p.uid).length, ab = (p.aberto || []).map(a => (ABERTO_A.find(x => x[0] === a) || [])[1]).filter(Boolean);
-  return '<div class="rede-cab">' + (p.destaque ? '<p class="destaque">' + esc(p.destaque) + '</p>' : souEu ? '<button type="button" class="ligacao sm" data-a="editar-cabecalho">Escreve uma frase sobre ti (o que fazes e o que procuras)</button>' : '')
-    + '<span class="muted sm">' + (p.escola ? esc(p.escola) + ' · ' : '') + '<button type="button" class="ligacao sm" data-a="' + (souEu ? 'rede-seg' : 'ver-ligacoes') + '" data-s="ligacoes" data-uid="' + esc(p.uid) + '">' + n + (n === 1 ? ' ligação' : ' ligações') + '</button></span>'
-    + (ab.length ? '<div class="aberto">' + ico('selo') + '<span><b>Aberto a</b> ' + esc(ab.join(', ')) + '</span>' + (souEu ? '<button type="button" class="ligacao sm" data-a="editar-cabecalho">Mudar</button>' : '') + '</div>' : souEu ? '<button type="button" class="ligacao sm" data-a="editar-cabecalho">Diz ao que estás aberto (estágios, projetos…)</button>' : '')
-    + (!souEu ? '<div class="acoes">' + botaoLigacao(p.uid, true) + '</div>' : '') + '</div>';
+  if (!p.destaque && !n && !ab.length && souEu) return '';
+  return '<div class="rede-cab">' + (p.destaque ? '<p class="destaque">' + esc(p.destaque) + '</p>' : '') + (ab.length ? '<p>Aberto a ' + esc(ab.join(', ').toLowerCase()) + '</p>' : '')
+    + (n ? '<button type="button" class="ligacao" data-a="' + (souEu ? 'rede-seg' : 'ver-ligacoes') + '" data-s="ligacoes" data-uid="' + esc(p.uid) + '">' + n + (n === 1 ? ' ligação' : ' ligações') + '</button>' : '') + (!souEu ? '<div class="acoes">' + botaoLigacao(p.uid, true) + '</div>' : '') + '</div>';
 }
 function blocosPerfilRede(p, souEu) {
-  let h = blocoEstudoPerfil(p, souEu);
+  // 9.0: cada bloco vai para o separador do perfil a que pertence; o que está vazio não aparece
+  const B = { estudo: blocoEstudoPerfil(p, souEu), destaques: '', atividade: '', formacao: '', competencias: '', recomendacoes: '', visitas: '' };
   // destaques
   const ds = (p.destaques || []).map(x => x.t === 'post' ? (Loja.post(x.id) && Loja.podeVerPost(Loja.post(x.id)) ? { x, p: Loja.post(x.id) } : null) : (Loja.pedido(x.id) ? { x, ped: Loja.pedido(x.id) } : null)).filter(Boolean);
-  if (ds.length) h += '<div class="card"><h2>Destaques</h2><div class="destaques">' + ds.map(d => d.p ? '<button type="button" class="dest" data-a="ver-post" data-id="' + esc(d.p.id) + '">' + (imgSegura(d.p.img) ? '<img loading="lazy" src="' + imgSegura(d.p.img) + '" alt="">' : '') + '<span class="muted sm">Publicação</span><span>' + esc(d.p.texto.slice(0, 90)) + '</span></button>' : '<button type="button" class="dest" data-a="ver-pedido" data-id="' + esc(d.ped.id) + '"><span class="muted sm">Trabalho</span><span>' + esc(d.ped.titulo) + '</span></button>').join('') + '</div></div>';
+  if (ds.length) B.destaques = '<div class="card"><h2>Destaques</h2><div class="destaques">' + ds.map(d => d.p ? '<button type="button" class="dest" data-a="ver-post" data-id="' + esc(d.p.id) + '">' + (imgSegura(d.p.img) ? '<img loading="lazy" src="' + imgSegura(d.p.img) + '" alt="">' : '') + '<span class="muted sm">Publicação</span><span>' + esc(d.p.texto.slice(0, 90)) + '</span></button>' : '<button type="button" class="dest" data-a="ver-pedido" data-id="' + esc(d.ped.id) + '"><span class="muted sm">Trabalho</span><span>' + esc(d.ped.titulo) + '</span></button>').join('') + '</div></div>';
   // atividade
   const ps = Loja.postsDe(p.uid);
-  h += '<div class="card"><h2>Atividade</h2>' + (ps.length ? ps.slice(0, 2).map(x => '<button type="button" class="ativ" data-a="ver-post" data-id="' + esc(x.id) + '"><span class="muted sm">' + (x.partilhaDe ? 'Partilhou' : 'Publicou') + ' ' + quando(x.em) + '</span><span>' + esc((x.texto || 'Imagem').slice(0, 140)) + '</span></button>').join('') + (ps.length > 2 ? '<button type="button" class="ligacao sm" data-a="ver-atividade" data-uid="' + esc(p.uid) + '">Ver as ' + ps.length + ' publicações</button>' : '') : '<p class="muted">' + (souEu ? 'Ainda não publicaste. Conta um trabalho que acabaste ou uma dica.' : 'Ainda sem publicações.') + '</p>') + '</div>';
+  if (ps.length) B.atividade = '<div class="card"><h2>Publicações</h2>' + (ps.length ? ps.slice(0, 2).map(x => '<button type="button" class="ativ" data-a="ver-post" data-id="' + esc(x.id) + '"><span class="muted sm">' + (x.partilhaDe ? 'Partilhou' : 'Publicou') + ' ' + quando(x.em) + '</span><span>' + esc((x.texto || 'Imagem').slice(0, 140)) + '</span></button>').join('') + (ps.length > 2 ? '<button type="button" class="ligacao sm" data-a="ver-atividade" data-uid="' + esc(p.uid) + '">Ver as ' + ps.length + ' publicações</button>' : '') : '<p class="muted">' + (souEu ? 'Ainda não publicaste. Conta um trabalho que acabaste ou uma dica.' : 'Ainda sem publicações.') + '</p>') + '</div>';
   // formação
   const fo = p.formacao || [];
-  if (fo.length || souEu) h += '<div class="card"><h2 class="h2l">Formação' + (souEu ? '<button type="button" class="btn mini" data-a="nova-formacao">' + ico('mais') + 'Juntar</button>' : '') + '</h2>' + (fo.length ? fo.map(f => '<div class="exp"><span class="grupo-i">' + ico('selo') + '</span><div><b>' + esc(f.escola) + '</b>' + (f.curso ? '<span>' + esc(f.curso) + '</span>' : '') + (f.de || f.ate ? '<span class="muted sm">' + esc([f.de, f.ate || 'agora'].filter(Boolean).join(' – ')) + '</span>' : '') + '</div>' + (souEu ? '<button type="button" class="ligacao sm" data-a="tirar-formacao" data-id="' + esc(f.id) + '">Tirar</button>' : '') + '</div>').join('') : '<p class="muted">Junta a tua escola e o teu curso.</p>') + '</div>';
+  if (fo.length) B.formacao = '<div class="card"><h2 class="h2l">Formação' + (souEu ? '<button type="button" class="btn mini" data-a="nova-formacao">' + ico('mais') + 'Juntar</button>' : '') + '</h2>' + (fo.length ? fo.map(f => '<div class="exp"><span class="grupo-i">' + ico('selo') + '</span><div><b>' + esc(f.escola) + '</b>' + (f.curso ? '<span>' + esc(f.curso) + '</span>' : '') + (f.de || f.ate ? '<span class="muted sm">' + esc([f.de, f.ate || 'agora'].filter(Boolean).join(' – ')) + '</span>' : '') + '</div>' + (souEu ? '<button type="button" class="ligacao sm" data-a="tirar-formacao" data-id="' + esc(f.id) + '">Tirar</button>' : '') + '</div>').join('') : '<p class="muted">Junta a tua escola e o teu curso.</p>') + '</div>';
   // competências validadas
   const va = Loja.validacoesDe(p.uid), lig = Loja.estadoLigacao(p.uid) === 'ligado';
-  if ((p.areas || []).length) h += '<div class="card"><h2>Competências</h2>' + p.areas.map(a => { const l = va[a] || [], minha = l.includes(DB.eu); return '<div class="comp">' + chipArea(a) + '<span class="muted sm">' + (l.length ? 'Validada por ' + l.length + (l.length === 1 ? ' pessoa' : ' pessoas') : 'Ainda sem validações') + '</span>' + (lig ? '<button type="button" class="btn mini' + (minha ? '' : ' pri') + '" data-a="validar" data-uid="' + esc(p.uid) + '" data-area="' + a + '" aria-pressed="' + minha + '">' + (minha ? 'Validada' : 'Validar') + '</button>' : '') + '</div>'; }).join('') + (!souEu && !lig ? '<p class="muted sm">Liga-te a ' + esc(p.nome.split(' ')[0]) + ' para validares as competências.</p>' : '') + '</div>';
+  if ((p.areas || []).length && (lig || p.areas.some(a => (va[a] || []).length))) B.competencias = '<div class="card"><h2>Quem confirma</h2>' + p.areas.map(a => { const l = va[a] || [], minha = l.includes(DB.eu); return '<div class="comp">' + chipArea(a) + '<span class="muted sm">' + (l.length ? 'Validada por ' + l.length + (l.length === 1 ? ' pessoa' : ' pessoas') : 'Ainda sem validações') + '</span>' + (lig ? '<button type="button" class="btn mini' + (minha ? '' : ' pri') + '" data-a="validar" data-uid="' + esc(p.uid) + '" data-area="' + a + '" aria-pressed="' + minha + '">' + (minha ? 'Validada' : 'Validar') + '</button>' : '') + '</div>'; }).join('') + (!souEu && !lig ? '<p class="muted sm">Liga-te a ' + esc(p.nome.split(' ')[0]) + ' para validares as competências.</p>' : '') + '</div>';
   // recomendações escritas
   const ts = Loja.testemunhosDe(p.uid);
-  h += '<div class="card"><h2 class="h2l">Recomendações' + (lig && !souEu ? '<button type="button" class="btn mini" data-a="escrever-testemunho" data-uid="' + esc(p.uid) + '">Recomendar</button>' : '') + '</h2>' + (ts.length ? ts.map(t => { const a = Loja.pessoa(t.uid); return '<div class="aval">' + quemBtn(a, (RELACOES.find(r => r[0] === t.relacao) || ['', ''])[1]) + '<p>' + esc(t.texto) + '</p>' + (souEu ? '<div class="acoes"><button type="button" class="btn mini' + (t.visivel ? '' : ' pri') + '" data-a="mostrar-testemunho" data-id="' + esc(t.id) + '" data-v="' + (t.visivel ? '0' : '1') + '">' + (t.visivel ? 'Esconder do perfil' : 'Mostrar no perfil') + '</button><button type="button" class="btn mini" data-a="apagar-testemunho" data-id="' + esc(t.id) + '">Apagar</button></div>' : '') + '</div>'; }).join('') : '<p class="muted">' + (souEu ? 'As tuas ligações podem escrever-te recomendações. Tu escolhes quais aparecem.' : 'Ainda sem recomendações.') + '</p>') + '</div>';
+  if (ts.length || (lig && !souEu)) B.recomendacoes = '<div class="card"><h2 class="h2l">Recomendações' + (lig && !souEu ? '<button type="button" class="btn mini" data-a="escrever-testemunho" data-uid="' + esc(p.uid) + '">Recomendar</button>' : '') + '</h2>' + (ts.length ? ts.map(t => { const a = Loja.pessoa(t.uid); return '<div class="aval">' + quemBtn(a, (RELACOES.find(r => r[0] === t.relacao) || ['', ''])[1]) + '<p>' + esc(t.texto) + '</p>' + (souEu ? '<div class="acoes"><button type="button" class="btn mini' + (t.visivel ? '' : ' pri') + '" data-a="mostrar-testemunho" data-id="' + esc(t.id) + '" data-v="' + (t.visivel ? '0' : '1') + '">' + (t.visivel ? 'Esconder do perfil' : 'Mostrar no perfil') + '</button><button type="button" class="btn mini" data-a="apagar-testemunho" data-id="' + esc(t.id) + '">Apagar</button></div>' : '') + '</div>'; }).join('') : '<p class="muted">' + (souEu ? 'As tuas ligações podem escrever-te recomendações. Tu escolhes quais aparecem.' : 'Ainda sem recomendações.') + '</p>') + '</div>';
   // quem viu (só no meu)
-  if (souEu) { const v = Loja.visitas(); h += '<div class="card"><h2 class="h2l">Quem viu o teu perfil<button type="button" class="btn mini" data-a="ver-visitas">Ver</button></h2><p class="muted">' + (v.length ? v.length + (v.length === 1 ? ' pessoa viu' : ' pessoas viram') + ' o teu perfil nos últimos 90 dias.' : 'Ninguém viu o teu perfil nos últimos 90 dias.') + '</p></div>'; }
-  return h;
+  if (souEu) { const v = Loja.visitas(); if (v.length) B.visitas = '<button type="button" class="pxp" data-a="ver-visitas">' + pxPeca('perfil', 60) + '<span><b>' + v.length + (v.length === 1 ? ' pessoa viu' : ' pessoas viram') + ' o teu perfil</b><small>Nos últimos 90 dias</small></span>' + pxIco('seguinte', 20) + '</button>'; }
+  return B;
 }
 
 /* ---------- ações ---------- */
 function formPost(d) {
   const meus = Loja.grupos().filter(g => Loja.membro(g.id)), edit = d.editar ? Loja.post(d.editar) : null;
   folha(edit ? 'Editar publicação' : d.partilha ? 'Partilhar' : 'Nova publicação', '<form class="form" id="f-post" novalidate>'
-    + campo('po-t', d.partilha ? 'Diz alguma coisa sobre isto (opcional)' : 'O que queres partilhar?', '<textarea id="po-t" rows="5" maxlength="1500" placeholder="Um trabalho que acabaste, uma dica, uma pergunta para a comunidade">' + esc(edit ? edit.texto : '') + '</textarea>', 'Não partilhes moradas, telefones nem dados de outras pessoas.')
+    + campo('po-t', d.partilha ? 'Diz alguma coisa sobre isto (opcional)' : 'O que queres partilhar?', '<textarea id="po-t" rows="5" maxlength="1500" placeholder="Um trabalho, uma dica ou uma pergunta">' + esc(edit ? edit.texto : d.x || '') + '</textarea>', 'Não partilhes moradas, telefones nem dados de outras pessoas.')
     + (edit || d.partilha ? '' : htmlImagem('po-i', 'Imagem (opcional)') + campo('po-v', 'Ligação para um vídeo (opcional)', '<input type="url" id="po-v" maxlength="300" placeholder="https://www.youtube.com/watch?v=…">', 'YouTube, Vimeo ou Google Drive. O vídeo não fica guardado na app.')
       + (meus.length ? campo('po-g', 'Onde publicar', '<select id="po-g"><option value="">Para toda a gente</option>' + meus.map(g => '<option value="' + esc(g.id) + '"' + (d.g === g.id ? ' selected' : '') + '>No grupo «' + esc(g.nome) + '»</option>').join('') + '</select>') : ''))
     + (d.partilha ? '<div class="post-orig sm">' + esc(((Loja.post(d.partilha) || {}).texto || '').slice(0, 200)) + '</div>' : '')
@@ -196,7 +183,8 @@ function formPost(d) {
 }
 Object.assign(ACOES, {
   'rede-seg': d => { F.redeSeg = d.s; if (NAV.v !== 'freelancers' || NAV.sub) ir('freelancers'); else desenhar(); },
-  'nova-publicacao': d => formPost({ g: d.g || '', m: d.m || '' }),
+  'nova-publicacao': d => formPost({ g: d.g || '', m: d.m || '', x: d.x || '' }),
+  'ver-anuncio': d => pxVideo({ nome: 'materia-' + d.id, titulo: d.n, dois: true, ir: '../pronex/#disciplina/' + d.id, irTxt: 'Ver a matéria' }),
   'post-mais': d => { const p = document.getElementById('pt-' + d.id); if (p) p.classList.remove('corta'); const b = document.querySelector('[data-a="post-mais"][data-id="' + CSS.escape(d.id) + '"]'); if (b) b.remove(); },
   'ver-post': d => { fecharFolha(); abrir({ t: 'post', id: d.id }, 'inicio'); },
   'ver-grupo': d => { fecharFolha(); abrir({ t: 'grupo', id: d.id }, 'freelancers'); },
@@ -214,11 +202,12 @@ Object.assign(ACOES, {
   'post-menu': d => {
     const p = Loja.post(d.id); if (!p) return; const meu = p.uid === DB.eu, mod = Loja.eAdmin() && Nuvem.ativa() ? true : false, dest = meu && (Loja.eu().destaques || []).some(x => x.t === 'post' && x.id === p.id);
     const op = (id, t, s) => '<button type="button" class="conv" id="' + id + '"><div><b>' + t + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div></button>';
-    folha('Publicação', '<div class="lista">' + op('pm-ab', 'Abrir a publicação') + op('pm-cp', 'Copiar a ligação')
+    folha('Publicação', '<div class="lista">' + op('pm-ab', 'Abrir a publicação') + op('pm-re', 'Reagir de outra forma') + (Loja.reacoesDe(p.id).total ? op('pm-vr', 'Ver quem reagiu') : '') + op('pm-cp', 'Copiar a ligação')
       + (meu ? op('pm-ed', 'Editar') + op('pm-de', dest ? 'Tirar dos destaques do perfil' : 'Destacar no meu perfil', 'Até 3 destaques') + op('pm-ap', 'Apagar') : op('pm-dn', 'Denunciar', 'A moderação vê e decide.'))
       + (!meu && (mod || !Nuvem.ativa()) ? op('pm-oc', p.oculto ? 'Mostrar outra vez' : 'Ocultar (moderação)') : '') + '</div>', f => {
       const on = (id, fn) => { const b = $('#' + id, f); if (b) b.addEventListener('click', fn); };
       on('pm-ab', () => ACOES['ver-post']({ id: p.id }));
+      on('pm-re', () => ACOES['escolher-reacao']({ id: p.id })); on('pm-vr', () => ACOES['ver-reacoes']({ id: p.id }));
       on('pm-cp', () => { fecharFolha(); ACOES['enviar-post']({ id: p.id }); });
       on('pm-ed', () => formPost({ editar: p.id }));
       on('pm-de', () => { if (resultado(Loja.destacar('post', p.id), null, dest ? 'Tirado dos destaques' : 'Destacado no perfil')) desenhar(); });

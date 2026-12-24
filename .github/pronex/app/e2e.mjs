@@ -29,6 +29,7 @@ const servidor = createServer(async (req, res) => {
   if (p === '/' || p === '') p = '/index.html';
   // A app PRONEX usa o manifesto do site (../site.webmanifest), que no site publicado está na raiz: aqui serve-se o de fonte/.
   if (p === '/site.webmanifest') { res.writeHead(200, { 'content-type': 'application/manifest+json' }); res.end(await readFile(new URL('../../../fonte/site.webmanifest', import.meta.url))); return; }
+  if (p === '/favicon.ico') { res.writeHead(200, { 'content-type': 'image/x-icon' }); res.end(await readFile(new URL('../../../fonte/favicon.ico', import.meta.url))); return; }
   if (p === '/config.js') { res.writeHead(200, { 'content-type': TIPOS['.js'] }); res.end(CONFIG); return; }
   const f = path.join(APP, p.startsWith('/comum/') ? '..' : '', p);   // comum/ (peças, ícones, estilo) fica ao lado das apps
   if (!f.startsWith(p.startsWith('/comum/') ? path.join(APP, '../comum') : APP) || !existsSync(f)) { res.writeHead(404); res.end('não existe'); return; }
@@ -172,8 +173,8 @@ async function principal() {
     if (await opc.count()) await opc.first().click();
     else await alice.page.evaluate(() => { const b = [...document.querySelectorAll('#v-play article button')].find(x => /^[A-D]\s/.test(x.innerText.trim())); b && b.click(); });
     await alice.page.waitForTimeout(600);
-    assert(await alice.page.getByText('Resolução passo a passo').first().isVisible(), 'depois de responder devia aparecer a resolução');
-    passo('responder a um exercício mostra a resolução');
+    assert(await alice.page.locator('#v-play .fb').first().isVisible(), 'depois de responder devia aparecer se está certo e porquê');
+    passo('responder a um exercício mostra logo o resultado e a explicação');
     await irPara(alice.page, 'home');
     await alice.page.waitForFunction(async () => { const s = await FB.Fs.getDocs(FB.Fs.collection(FB.fs, 'data/users/' + uid)); return s.docs.some(d => d.id.startsWith('dia_')); }, null, { timeout: 15000, polling: 800 });
     passo('o exercício fica guardado na conta');
@@ -370,14 +371,12 @@ async function principal() {
     await alice.page.waitForSelector('#composer', { timeout: 10000 });
     await alice.page.waitForTimeout(300);
     const caixa = await alice.page.evaluate(() => { const c = document.getElementById('composer'), t = document.getElementById('tabbar'); return [Math.round(c.getBoundingClientRect().bottom), t && t.offsetHeight ? Math.round(t.getBoundingClientRect().top) : innerHeight]; });
-    assert(caixa[0] <= caixa[1] + 1, 'na Turma, a caixa de escrever fica por baixo da barra de navegação: ' + caixa);
-    passo('na Turma, a caixa de escrever fica à vista, acima da barra de navegação');
+    assert(caixa[0] <= caixa[1] + 1, 'na Conversa, a caixa de escrever fica por baixo da barra de navegação: ' + caixa);
+    passo('na Conversa, a caixa de escrever fica à vista, acima da barra de navegação');
 
-    const nova = await readFile(path.join(APP, 'css/nova.css'), 'utf8');
-    const dimNova = { escuro: /html:root\{[\s\S]*?--dim:(#[0-9A-Fa-f]{6})/.exec(nova)[1], claro: /html\.x13light:root\{[\s\S]*?--dim:(#[0-9A-Fa-f]{6})/.exec(nova)[1] };
-    const dimApp = await alice.page.evaluate(() => [document.documentElement.classList.contains('x13light') ? 'claro' : 'escuro', getComputedStyle(document.documentElement).getPropertyValue('--dim').trim()]);
-    assert.equal(dimApp[1].toLowerCase(), dimNova[dimApp[0]].toLowerCase(), 'as cores de css/nova.css têm de ganhar às de css/app.css (tema ' + dimApp[0] + ')');
-    passo('as cores do sistema visual atual são as que ficam aplicadas');
+    const cores = await alice.page.evaluate(() => { const r = getComputedStyle(document.documentElement), d = document.createElement('i'); d.style.color = 'var(--fundo)'; document.body.appendChild(d); const c = getComputedStyle(d).color; d.remove(); return [r.getPropertyValue('--fundo').trim(), c, getComputedStyle(document.body).backgroundColor]; });
+    assert(cores[0] && cores[1] === cores[2], 'o fundo da app devia ser o de comum/estilo.css: ' + JSON.stringify(cores));
+    passo('as cores de comum/estilo.css são as que ficam aplicadas');
 
     const nex = await alice.page.evaluate(async () => {
       const a = await TNEX.responder({ q: 'o que é a mediana?', est: {} });
@@ -387,7 +386,7 @@ async function principal() {
       return [a.text, b.text, c.text, d.text].map(t => String(t).replace(/[\u0002\u0003]/g, ''));
     });
     assert(/mediana/i.test(nex[0]) && !/Não encontrei/.test(nex[0]), 'o Nex devia responder à mediana com a matéria: ' + nex[0].slice(0, 120));
-    assert(/Não encontrei/.test(nex[1]), 'o Nex não deve inventar respostas fora da matéria: ' + nex[1].slice(0, 120));
+    assert(/Não encontrei|Wikip[ée]dia|internet/i.test(nex[1]), 'fora da matéria, o Nex diz de onde tirou a resposta ou admite que não sabe: ' + nex[1].slice(0, 160));
     assert(/Exercício|Verdadeiro ou falso/.test(nex[2]) && /resposta certa/i.test(nex[3]), 'o Nex devia dar um exercício e mostrar a resposta: ' + nex[2].slice(0, 80) + ' / ' + nex[3].slice(0, 80));
     passo('o Nex responde com a matéria, admite quando não sabe e corrige exercícios');
 
@@ -403,7 +402,7 @@ async function principal() {
     await alice.ctx.setOffline(false);
     await alice.page.fill('#msg-in', '');
     assert(semRede[0] === 'mensagem escrita sem rede' && /Sem ligação/.test(semRede[1]), 'sem rede, a mensagem não se pode perder: ' + JSON.stringify(semRede));
-    passo('sem rede, uma mensagem da Turma fica escrita e a pessoa é avisada');
+    passo('sem rede, uma mensagem da Conversa fica escrita e a pessoa é avisada');
 
     // ---------- 1.36: segurança e disciplinas novas ----------
     assert(await alice.page.evaluate(() => !!document.querySelector('meta[http-equiv="Content-Security-Policy"]')), 'a página devia ter a política de segurança (CSP)');
@@ -461,7 +460,7 @@ async function principal() {
     const uAlice = await alice.page.evaluate(() => uid);
     await escrever('link_avisos/ensaio_sino', { id: 'ensaio_sino', para: uAlice, de: 'outra_pessoa', texto: 'O Bruno enviou-te uma proposta', alvo: { t: 'pedido', id: 'pe_ensaio' }, em: Date.now(), lido: false });
     await fecharFolhas(alice.page);
-    await alice.page.waitForFunction(() => /por ler/.test((document.querySelector('[data-x8bell]') || {}).ariaLabel || ''), null, { timeout: 15000 });
+    await alice.page.waitForSelector('#pxavis .pxb', { timeout: 15000 });
     await alice.page.evaluate(() => X8.openNotifs());
     const linhaSino = alice.page.locator('.x8sheet.nt a.x8n:has-text("O Bruno enviou-te uma proposta")');
     assert.equal(await linhaSino.count(), 1, 'um aviso dos Trabalhos devia aparecer no sino do Study');

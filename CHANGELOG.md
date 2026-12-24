@@ -3,6 +3,20 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.0 · 24-12-2026 · a PRONEX refeita de alto a baixo (Study 9.0.0, Freelancer 9.0.0)
+Pedido do Kaizer em sete gravações do ecrã: «analisa, estuda, entende bastante, e executa tudo». Os dados de quem já usa a app não mudaram.
+- **Desenho novo:** painéis de cor sólida, letra grande, uma figura por ecrã e pouco texto. Saíram o cristal, as texturas, os degradês, o fundo só preto, os ícones em quadradinhos, as setas «→» e as listas de ✕. As figuras são 3D de cor sólida, com luz e sombra, ou 2D a traço.
+- **Um só menu**, em cima no computador e em baixo no telemóvel, escrito num só ficheiro para as três partes. Saíram «Boa tarde», «A aceitar projetos» e «Calcular orçamento». O separador do navegador diz só PRONEX e o ícone já não tem borda preta.
+- **Pesquisa** que encontra páginas, matérias, aulas, pedidos e pessoas a partir de qualquer ecrã.
+- **Início:** cena animada que se monta ao descer a página, vídeo da marca com música de banco de sons, serviços e preços mais baixos, sem prazos nos cartões. Saíram o botão de WhatsApp e «Pausar animações». A página inglesa sai do mesmo molde da portuguesa.
+- **Preços:** cartão digital 150 → 120 €, página única 350 → 290 €, site profissional 450 → 390 €, marca e site 650 → 560 €, renovar um site 400 → 340 €. Modelação 3D por orçamento.
+- **Estudar:** um desenho por matéria; dez vídeos novos, um por matéria; avatares novos; Praticar com missões, calendário e semana em separadores; quando a pessoa erra lê «Erraste.», porquê e a resposta; estrelas em vez de coroas; voz mais natural em «Ouvir»; referências de universidade nas aulas de Psicologia.
+- **Nex:** responde sobre a app, as matérias, contas e datas, em frases curtas. Pede autorização antes de procurar na Wikipédia. Já não mostra o tamanho do ficheiro.
+- **Trabalhos e Comunidade:** pessoas por categoria com as áreas dentro, publicações da própria PRONEX, conversa geral em vez de «turma», avisos com ideias concretas de trabalhos e exercícios.
+- **Reparado pelo caminho:** título cortado no telemóvel com letra grande, menu que tapava as mensagens no computador, lembretes de sessão que não apareciam, aviso de nota em falta no pedido, ecrã de chegada que às vezes não abria.
+- **Política de privacidade 1.5:** explica o pedido de autorização do Nex.
+- **Mais leve:** saíram o desenho 3D em tempo real e os modelos antigos.
+
 ## site-v8.4 · 24-12-2026 · a app abre em /pronex/ (Study 8.4.0, Freelancer 8.4.0)
 Pedido do Kaizer: «não quero que o nome do link tenha study, seja somente pronex».
 - **Endereço novo:** https://pronexprotocol-ui.github.io/pronex/. O menu, o site, o código QR, a partilha e os atalhos da app instalada usam-no.

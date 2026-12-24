@@ -50,6 +50,8 @@ function avatar(p, cls) {
 }
 // A peça 3D de uma área (comum/pecas/)
 const pecaArea = id => (PXA[id] || PXA.outra)[0];
+// a cor de fundo de cada área: a mesma em toda a app
+const CORES_AREA = { design: '#FF8CC6', desenho: '#A48BFF', foto: '#35D6A4', video: '#FF7F66', som: '#6DBBFF', sites: '#5CB8FF', '3d': '#4FE0A0', texto: '#FFCC33', fq: '#C0B2FF', exames: '#FF9A52', outra: '#C0B2FF' }, corArea = id => CORES_AREA[id] || pxCorDe(pecaArea(id));
 const chipArea = id => { const a = AREA(id); return '<span class="chip area" style="--ac:' + a.cor + '">' + ico(ICO_AREA[a.id]) + esc(a.nome) + '</span>'; };
 // Texto sem acentos e em minúsculas, para a pesquisa encontrar «musica» em «música».
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -107,6 +109,19 @@ function folha(titulo, corpo, aoAbrir) {
   if (alvo) setTimeout(() => { if (document.contains(alvo) && !f.contains(document.activeElement)) alvo.focus(); }, 30);
   if (aoAbrir) aoAbrir(f);
   return f;
+}
+/* 9.0: um formulário comprido mostra uma pergunta de cada vez.
+   P = [[título, [seletores dos campos], () => erro ou ''], …]; o botão de enviar só aparece no último passo. */
+function passos(f, P) {
+  const fm = $('form', f), G = P.map(p => { const d = document.createElement('div'); d.className = 'passo-c'; d.innerHTML = '<h3>' + p[0] + '</h3>'; p[1].forEach(s => fm.querySelectorAll(s).forEach(e => d.appendChild(e))); return d; });
+  const fim = document.createElement('div'), nav = document.createElement('div'), er = document.createElement('p'); fim.className = 'passo-f'; [...fm.children].forEach(e => fim.appendChild(e)); er.className = 'passo-e'; er.setAttribute('role', 'alert'); nav.className = 'passo-n';
+  nav.innerHTML = '<button type="button" class="btn" data-p="-1">Voltar</button><button type="button" class="btn pri" data-p="1">Continuar</button>';
+  const b = document.createElement('div'); b.className = 'barra'; b.innerHTML = '<i></i>'; fm.append(b, ...G); G[G.length - 1].appendChild(fim); fm.append(er, nav); let i = 0;
+  const ver = (n, foca) => { i = Math.max(0, Math.min(G.length - 1, n)); G.forEach((g, k) => { g.hidden = k !== i; }); b.firstChild.style.width = Math.round((i + 1) / G.length * 100) + '%'; b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'Passo ' + (i + 1) + ' de ' + G.length); er.textContent = ''; nav.firstChild.hidden = i === 0; nav.lastChild.hidden = i === G.length - 1; if (foca) { const c = G[i].querySelector('input:not([type=checkbox]):not([type=file]),textarea,select'); if (c && matchMedia('(min-width:761px)').matches) c.focus(); fm.closest('.folha').scrollTop = 0; } };
+  const andar = d => { if (d > 0 && P[i][2]) { const m = P[i][2](); if (m) { er.textContent = m; return; } } ver(i + d, true); };
+  nav.addEventListener('click', e => { const x = e.target.closest('[data-p]'); if (x) andar(+x.dataset.p); });
+  fm.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && i < G.length - 1) { e.preventDefault(); andar(1); } });
+  ver(0); return { ver, andar };
 }
 function fecharFolha() {
   if (!_folha) return;

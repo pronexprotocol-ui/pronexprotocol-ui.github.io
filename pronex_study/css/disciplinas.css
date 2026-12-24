@@ -48,7 +48,7 @@ body.x11rm .xdopt,body.x11rm .xdfb{animation:none!important}
 .xdsteps{margin:0;padding-left:22px;line-height:1.6;display:flex;flex-direction:column;gap:4px}
 .xdres{margin:0;line-height:1.5}
 .xdstep{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--x8-s2,rgba(255,255,255,.05))}
-.xdchk{display:flex;gap:10px;align-items:flex-start;line-height:1.45;cursor:pointer}.xdchk input{width:20px;height:20px;flex:none;margin-top:1px}
+
 .xdvq p{margin:4px 0 6px;font-weight:600}.xdvq{display:flex;flex-direction:column;gap:6px}
 .xdcanvas{display:flex;flex-direction:column;gap:6px}.xdcanvas canvas{position:static!important;inset:auto!important;display:block;width:100%!important;height:auto!important;max-width:100%;aspect-ratio:900/640;border-radius:12px;background:#fff;touch-action:none;border:1px solid var(--x8-line,rgba(255,255,255,.2))}
 .xdtools{display:flex;flex-wrap:wrap;gap:6px}.xdtools button{border:1px solid var(--x8-line,rgba(255,255,255,.2));background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font:600 13px inherit;cursor:pointer}
@@ -63,14 +63,13 @@ html.x13light .xded textarea{background:#0B1020}
 .subj.xdsubj .dim,.subj.xdsubj .meta span{color:rgba(10,15,43,.78)!important}
 .subj.xdsubj .ic{background:#0A0F2B!important;color:var(--xd)!important}
 html.x13light .xdtag.ex{color:#8A6100}
-.xdquick{display:flex;gap:8px;flex-wrap:wrap}.xdquick button{flex:1 1 70px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;border:1px solid var(--x8-line,rgba(255,255,255,.14));background:var(--x8-s1);color:inherit;cursor:pointer}
-.xdquick b{font:800 18px var(--x8-head);display:flex;align-items:center;justify-content:center;min-height:22px}.xdquick span{font-size:12px;color:var(--x8-ink2)}
+
 .xdtrail .node.s1 .hex,.xdtrail .node.s2 .hex,.xdtrail .node.s3 .hex{background:linear-gradient(160deg,var(--xd),color-mix(in srgb,var(--xd) 45%,#1a2a99))}
 .xdtrail .node.s3 .hex{box-shadow:0 0 0 3px #FFC93C inset}
 .xdtrail .node.prog .hex{background:var(--xd);color:#0A0F2B}.xdtrail .node.rec .ring2{background:var(--xd)}
 .xdtrail .node.lock{opacity:.55}.xdtrail .node.lock .hex{background:var(--x8-s2,rgba(255,255,255,.08))}
 .xdtrail .node.xdboss .hex{transform:scale(1.08)}
-.xdchap button{border:0;background:none;color:var(--xd);font:700 .74rem var(--f-mono,ui-monospace);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:normal;text-align:center;max-width:280px}
+
 .xdteach{padding:22px 20px;border-radius:24px;background:linear-gradient(150deg,color-mix(in srgb,var(--xd) 26%,var(--x8-s1)),var(--x8-s1));border:1px solid color-mix(in srgb,var(--xd) 45%,transparent);min-height:38vh;display:flex;flex-direction:column;justify-content:center;gap:12px}
 .xdteach p{font:600 clamp(18px,4.8vw,22px)/1.5 var(--x8-head);margin:0;text-wrap:pretty}.xdteach .eyebrow{color:var(--xd)}
 .xdflash p.xdhint{font:400 15px/1.5 inherit}
@@ -93,8 +92,7 @@ html.x13light .xdcombo,html.x13light .xdrq{color:#8A6100}
 .xdnm.u{align-self:flex-end;background:color-mix(in srgb,var(--x8-acc,#4F8CFF) 22%,transparent)}
 .xdnm.a{align-self:flex-start;background:var(--x8-s1);white-space:pre-wrap}
 .xdnchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.xdchip{border:1px solid var(--x8-line,rgba(255,255,255,.14));background:transparent;color:inherit;border-radius:999px;padding:7px 12px;font:600 13px var(--x8-body,inherit);cursor:pointer;text-align:left}
-.xdchip:disabled{opacity:.5}
+
 .xdnform{display:flex;gap:8px;margin-top:6px}.xdnform input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--x8-line,rgba(255,255,255,.14));background:var(--x8-s1);color:inherit;font-size:16px}
 .xdsrch{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid var(--x8-line,rgba(255,255,255,.14));background:var(--x8-s1);color:inherit;font-size:16px;margin-bottom:6px}
 .xdh3{font:800 14px var(--x8-head);text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin:16px 0 6px}
@@ -109,27 +107,22 @@ html.x13light .xdcombo,html.x13light .xdrq{color:#8A6100}
 @media (max-width:600px){.xdtbl table,.xdtbl tbody,.xdtbl tr,.xdtbl td{display:block;width:auto}.xdtbl thead{display:none}.xdtbl tr{padding:8px 4px;border-bottom:1px solid var(--x8-line,rgba(255,255,255,.08))}.xdtbl td{border:0;padding:2px 4px}.xdtbl td:first-child{min-width:0}}
 .xdglo{margin:0}.xdglo dt{font-weight:800;margin-top:10px}.xdglo dt small{font-weight:500;opacity:.6}.xdglo dd{margin:2px 0 0;opacity:.88;line-height:1.45}
 /* 1.24.1: contraste no tema claro, áreas de toque, prova sem correção visível */
-html.x13light .xdchap button{color:color-mix(in srgb,var(--xd) 45%,#111)}
+
 html.x13light .xdteach .eyebrow{color:color-mix(in srgb,var(--xd) 40%,#111)}
 html.x13light .xdwhy b{color:#B42318}html.x13light .xdwhy.ok b{color:#067647}
 html.x13light .xdpg{color:#4b5563}
 html.x13light .xdhero .eyebrow{color:#374151}
 .xdbar i.pick{background:var(--x8-ink2,#9aa3b2)}
-.xdtools button,.xdchk,.xdlink,.xdchip,.xdback{min-height:40px}
+.xdtools button,.xdlink,.xdback{min-height:40px}
 .xdtools button[aria-pressed="true"]{outline:2px solid var(--xd);outline-offset:1px}
 .xdrev{margin-top:12px;text-align:left}.xdrev summary{cursor:pointer;font-weight:800;padding:8px 0}
 .xdrev ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px}.xdrev li span,.xdrev li small{display:block;margin-top:3px}.xdrev li small{opacity:.75}
 .xdrev li.ok b{color:#2DD4A0}.xdrev li.bad b{color:#FF7A5C}html.x13light .xdrev li.ok b{color:#067647}html.x13light .xdrev li.bad b{color:#B42318}
 .xdfb:focus{outline:none}
 /* 1.25: trilho por conceitos (como a Matemática) */
-.xdyears{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px;padding-bottom:2px}
-.xdyears button{flex:0 0 auto;border:1px solid var(--x8-line);background:var(--x8-s1);color:inherit;border-radius:999px;padding:9px 16px;font:700 14px var(--x8-body,inherit);min-height:40px;cursor:pointer}
-.xdyears button.on{background:var(--xd,var(--x8-lil));color:#0B0D1A;border-color:transparent}
+
 .xdnote{font-size:14px;opacity:.8;margin:8px 2px}
-.xdchap{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
-.xdchap>span{font:800 12px var(--f-mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--xd)}
-.xdchap b{font:800 18px/1.25 var(--f-display);text-wrap:balance;max-width:30ch}.xdchap small{font-size:13px;opacity:.7}
-html.x13light .xdchap>span{color:color-mix(in srgb,var(--xd) 45%,#111)}
+
 .xdstars span svg{width:44px;height:44px}.xdstars span{color:var(--x8-line);display:inline-flex}.xdstars span.on{color:#FFC043}
 /* 1.25: cartão de disciplina neutro, com faixa da cor, «continuar» e anel */
 .subjects .subj.xdsubj{background:var(--x8-s1)!important;color:inherit!important;border:1px solid var(--x8-line)!important;flex-direction:row!important;align-items:center;gap:14px!important;min-height:0!important;padding:16px 14px 16px 20px!important;grid-column:1/-1}

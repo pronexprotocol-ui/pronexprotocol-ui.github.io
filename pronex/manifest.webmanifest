@@ -1,7 +1,7 @@
 {
-  "name": "Pronex_Study",
-  "short_name": "Pronex_Study",
-  "description": "A app de estudo da PRONEX: exercícios com números sempre novos, cartões de memória, modo exame, plano até ao teste, ranking da turma e o tutor Nex.",
+  "name": "PRONEX",
+  "short_name": "PRONEX",
+  "description": "Estuda, pede e oferece trabalho e fala com outros alunos, com uma só conta.",
   "lang": "pt-PT",
   "dir": "ltr",
   "id": "./",
@@ -13,8 +13,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "theme_color": "#090C18",
-  "background_color": "#090C18",
+  "theme_color": "#5B7CFF",
+  "background_color": "#5B7CFF",
   "categories": [
     "education",
     "productivity"
@@ -22,19 +22,19 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "icons/v3/icon-192.png",
+      "src": "/comum/marca/icone-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/v3/icon-512.png",
+      "src": "/comum/marca/icone-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/v3/maskable-512.png",
+      "src": "/comum/marca/mascara-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -48,8 +48,9 @@
       "url": "./?a=exame",
       "icons": [
         {
-          "src": "icons/v3/icon-192.png",
-          "sizes": "192x192"
+          "src": "/comum/marca/icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -60,8 +61,9 @@
       "url": "./?a=cartoes",
       "icons": [
         {
-          "src": "icons/v3/icon-192.png",
-          "sizes": "192x192"
+          "src": "/comum/marca/icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -72,8 +74,9 @@
       "url": "./?go=rev",
       "icons": [
         {
-          "src": "icons/v3/icon-192.png",
-          "sizes": "192x192"
+          "src": "/comum/marca/icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     },
@@ -84,40 +87,41 @@
       "url": "./?go=tutor",
       "icons": [
         {
-          "src": "icons/v3/icon-192.png",
-          "sizes": "192x192"
+          "src": "/comum/marca/icone-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
         }
       ]
     }
   ],
   "screenshots": [
     {
-      "src": "screens/inicio.png",
+      "src": "/comum/marca/ecra-estudar.png",
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Início: cursos, sequência e objetivo do dia"
+      "label": "Estudar: uma matéria de cada vez"
     },
     {
-      "src": "screens/exercicio.png",
+      "src": "/comum/marca/ecra-exercicio.png",
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Exercício com calculadora e explicação passo a passo"
+      "label": "Exercícios com a resposta explicada"
     },
     {
-      "src": "screens/trilho.png",
+      "src": "/comum/marca/ecra-trabalhos.png",
       "sizes": "780x1688",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Trilho de matérias com coroas"
+      "label": "Trabalhos: pede ou oferece ajuda"
     },
     {
-      "src": "screens/computador.png",
+      "src": "/comum/marca/ecra-computador.png",
       "sizes": "2560x1440",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Pronex_Study no computador"
+      "label": "PRONEX no computador"
     }
   ]
 }

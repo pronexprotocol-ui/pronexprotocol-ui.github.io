@@ -610,7 +610,7 @@ details.recolher[open] summary{margin-bottom:8px}
 .mnada{align-items:center;justify-content:center;text-align:center;color:var(--muted)}
 .mnada div{display:grid;gap:6px;justify-items:center}.mnada svg{width:44px;height:44px;color:var(--line2);margin-bottom:6px}.mnada b{font:700 18px var(--f-display);color:var(--ink)}
 @media (min-width:901px){
-  .modo-chat .main{padding:16px 0}
+  .modo-chat .main{padding:calc(var(--barra) + 76px) 0 16px}
   .mensageiro{border:1px solid var(--line);border-radius:var(--r-lg);background:color-mix(in srgb,var(--surface) 70%,var(--bg));overflow:hidden}
   .mensageiro.aberta .mlista,.mensageiro:not(.aberta) .mpainel{display:flex}
   .mlista{flex:0 0 340px;border-right:1px solid var(--line);background:var(--bg2)}

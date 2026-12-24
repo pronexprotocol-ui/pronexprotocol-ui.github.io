@@ -13,12 +13,12 @@ function itensConversas() {
 }
 function listaConversas(ativa) {
   const todos = itensConversas(), q = norm(F.cvQ || ''), l = q ? todos.filter(x => norm(x.nome + ' ' + x.sub).includes(q)) : todos;
-  return '<aside class="mlista" aria-label="As tuas conversas"><div class="mlista-h"><h1>Conversas</h1>' + (todos.length > 4 || q ? '<label class="sr" for="cv-q">Procurar uma conversa</label><input type="search" id="cv-q" placeholder="Procurar uma conversa" value="' + esc(F.cvQ || '') + '" autocomplete="off">' : '') + '</div>'
+  return '<aside class="mlista" aria-label="As tuas conversas"><div class="mlista-h"><h1>Mensagens</h1>' + (todos.length > 4 || q ? '<label class="sr" for="cv-q">Procurar uma conversa</label><input type="search" id="cv-q" placeholder="Procurar uma conversa" value="' + esc(F.cvQ || '') + '" autocomplete="off">' : '') + '</div>'
     + '<div class="mlista-l" id="cv-lista">' + (l.length ? l.map(x => '<button type="button" class="conv' + (x.n ? ' novo' : '') + '" data-a="' + (x.t === 'sala' ? 'ver-sala' : 'ver-conversa') + '" data-id="' + esc(x.id) + '"' + (ativa === x.id ? ' aria-current="true"' : '') + '>' + x.av
       + '<div><b>' + esc(x.nome) + '</b><span>' + esc(x.sub) + '</span><span class="ult">' + esc(x.ult) + '</span></div>'
       + '<span class="conv-m">' + (x.em ? '<span class="muted sm">' + quandoCurto(x.em) + '</span>' : '') + (x.n ? '<span class="dot"' + (x.ponto ? ' aria-label="Por ler"' : '') + '>' + (x.ponto ? '' : x.n) + '</span>' : '') + '</span></button>').join('')
       : q ? '<p class="muted mvazio">Nenhuma conversa com esse nome.</p>'
-        : vazio('Ainda não tens conversas', 'Uma conversa abre-se quando um trabalho começa, quando te ligas a alguém ou quando entras num grupo.', '<button type="button" class="btn pri" data-a="ir" data-v="pedidos">Ver pedidos abertos</button>', 'nex:convida')) + '</div></aside>';
+        : vazio('Ainda não tens mensagens', 'Liga-te a alguém para começares a falar.', '<button type="button" class="btn pri" data-a="ir" data-v="freelancers">Ver pessoas</button>', 'nex:aponta')) + '</div></aside>';
 }
 // Hora curta para a lista: a hora se foi hoje, «ontem», o dia da semana ou a data.
 function quandoCurto(ms) {
@@ -58,7 +58,7 @@ function painelConversa(id) {
     : linhasMsgs(c.msgs, { fixada: c.fixada && c.fixada.id, menu: m => 'data-a="msg-menu" data-c="' + esc(c.id) + '" data-m="' + esc(m.id) + '"', visto: ult && vist >= ult.em ? { id: ult.id, txt: 'Visto ' + (new Date(vist).toDateString() === new Date().toDateString() ? 'às ' + hora(vist) : dataLonga(vist)) } : null });
   return '<section class="mpainel" aria-label="Conversa com ' + esc(o ? o.nome : 'conta apagada') + '"><h1 class="sr">Conversa com ' + esc(o ? o.nome : 'conta apagada') + '</h1>'
     + topoPainel('<button type="button" class="mquem" data-a="ver-pessoa" data-uid="' + esc(ou) + '">' + avatar(o) + '<span><b>' + esc(o ? o.nome : 'Conta apagada') + tagExemplo(o) + '</b><span class="convh">' + esc(p ? p.titulo : !c.pedidoId ? 'Mensagem direta' : '') + '</span></span></button>',
-      (p ? '<button type="button" class="btn mini" data-a="ver-pedido" data-id="' + esc(p.id) + '">Ver pedido</button>' : '')
+      (p ? '<button type="button" class="icobtn vp" data-a="ver-pedido" data-id="' + esc(p.id) + '" title="Ver pedido">' + ico('pedidos') + '<span>Ver pedido</span></button>' : '')
       + (!fechada && ligado('reunioes') ? '<button type="button" class="icobtn" data-a="marcar-reuniao" data-c="' + esc(c.id) + '" aria-label="Marcar uma reunião" title="Marcar uma reunião">' + ico('calendario') + '</button>' : '')
       + '<button type="button" class="icobtn" data-a="denunciar" data-tipo="conversa" data-id="' + esc(c.id) + '" aria-label="Denunciar esta conversa" title="Denunciar esta conversa">' + ico('bandeira') + '</button>')
     + (c.fixada ? '<div class="fixada" role="note">' + ico('pino') + '<span><b>Mensagem fixada</b> ' + esc(c.fixada.texto) + '</span>' + (!fechada ? '<button type="button" class="x" data-a="desafixar" data-c="' + esc(c.id) + '" aria-label="Desafixar a mensagem">' + ico('fechar') + '</button>' : '') + '</div>' : '')

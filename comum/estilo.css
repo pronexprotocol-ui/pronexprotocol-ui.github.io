@@ -1,0 +1,201 @@
+/* PRONEX · comum/estilo.css (9.0)
+   O desenho de toda a app: site, Estudar, Trabalhos, Comunidade e Perfil usam este ficheiro.
+   Regras (Kaizer, 24-12-2026): cor sólida, uma peça por imagem, uma ideia por ecrã, pouco texto; o resto está a um toque.
+     1. cores e letra      4. barra de cima, separadores e gaveta     7. fila que desliza
+     2. botões             5. painel de cor                           8. rodapé
+     3. peças e figuras    6. cartões de cor                          9. abertura e carregamento */
+
+/* ---------- 1. Cores e letra ---------- */
+:root{
+  --fundo:#0A0F2C;--sup:#131A45;--sup2:#1C2558;--sup3:#28336F;--fio:rgba(190,203,255,.12);--txt:#F5F7FF;--txt2:#AFB9E8;
+  --tinta:#0A0F2C;--papel:#FFFFFF;--marca:#5B7CFF;--foca:#8CCBFF;
+  --azul:#5B7CFF;--ceu:#6DBBFF;--roxo:#A48BFF;--lilas:#C0B2FF;--menta:#35D6A4;--coral:#FF7F66;--laranja:#FF9A52;--sol:#FFCC33;--rosa:#FF8CC6;
+  --bem:#35D6A4;--mal:#FF6B7F;
+  --titulo:"Bricolage Grotesque","Inter","Segoe UI",system-ui,sans-serif;--corpo:"Inter","Segoe UI",system-ui,sans-serif;
+  --r1:12px;--r2:20px;--r3:28px;--r4:40px;--sai:cubic-bezier(.2,.8,.2,1);--mola:cubic-bezier(.3,1.5,.5,1);
+  --barra:64px;--larg:1180px;--acao:#FFFFFF;--acao-t:#0A0F2C
+}
+html.claro,html.x13light,html[data-theme="light"]{--fundo:#F4F6FF;--sup:#FFFFFF;--sup2:#E8EDFF;--sup3:#D6DEFF;--fio:rgba(20,30,90,.12);--txt:#0A0F2C;--txt2:#4C568C;--foca:#2F49E6;--acao:#0A0F2C;--acao-t:#FFFFFF}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+
+/* ---------- 2. Botões ---------- */
+.pxb1{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--papel);color:var(--tinta);font:800 1.06rem/1 var(--titulo);text-decoration:none;cursor:pointer;box-shadow:0 4px 0 rgba(10,15,44,.22);transition:transform .16s var(--sai),box-shadow .16s var(--sai),background .16s}
+.pxb1:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(10,15,44,.22)}
+.pxb1:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(10,15,44,.22)}
+.pxb1.g{min-height:64px;padding:0 36px;font-size:1.25rem}
+.pxb1.p{min-height:44px;padding:0 20px;font-size:.98rem}
+.pxb1.t{background:var(--tinta);color:#fff}
+.pxb1.s{background:var(--sup2);color:var(--txt);box-shadow:none}
+.pxb1.s:hover{background:var(--sup3)}
+.pxb1[disabled]{opacity:.45;pointer-events:none}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--foca);outline-offset:3px}
+
+/* ---------- 3. Peças e figuras ---------- */
+.px3d,.px2d{display:block;object-fit:contain;max-width:none;flex:none}
+.px2d{overflow:visible}
+
+/* o Nex em 2D: os olhos seguem o rato, pisca e muda de expressão (cada expressão liga e desliga partes do desenho) */
+.nx-def{position:absolute;width:0;height:0;overflow:hidden}
+.pxnex{display:inline-block;flex:none;max-width:100%;line-height:0}
+.pxnex svg{width:100%;height:auto}
+.n-pup{transform:translate(calc(var(--ox,0)*15px),calc(var(--oy,0)*13px));transition:transform .22s var(--sai)}
+.n-olhos{transform-origin:450px 450px;animation:pisca 5.2s infinite}
+.n-cabeca{transform-origin:450px 640px;transform:rotate(calc(var(--ox,0)*2.4deg)) translateY(calc(var(--oy,0)*6px));transition:transform .5s var(--sai)}
+.n-cr{transform-box:fill-box;transform-origin:50% 100%;animation:brota .7s var(--mola) calc(var(--i)*70ms + .2s) both}
+.n-e0{display:var(--e0,inline)}.n-e1{display:var(--e1,none)}.n-e2{display:var(--e2,none)}
+.n-b0{display:var(--b0,inline)}.n-b1{display:var(--b1,none)}.n-b2{display:var(--b2,none)}.n-b3{display:var(--b3,none)}
+.n-m1{display:var(--m1,none);transform-origin:770px 780px;animation:acena .42s ease-in-out infinite alternate}
+.n-m2{display:var(--m2,none);transform-origin:770px 780px;animation:brota2 .5s var(--mola) both}
+.n-se,.n-sd{transform-box:fill-box;transform-origin:50% 50%;transition:transform .3s var(--sai)}
+.n-se{transform:translateY(var(--sy,0)) rotate(var(--sr,0deg))}.n-sd{transform:translateY(var(--sy,0)) rotate(calc(-1*var(--sr,0deg)))}
+.nx:is(.ola,.festejar){--e0:none;--e1:inline;--b0:none;--b1:inline;--sy:-10px;--sr:-10deg}
+.nx.ola{--m1:inline}
+.nx:is(.aponta,.incentivar){--m2:inline;--b0:none;--b1:inline;--sy:-8px}
+.nx.pensar{--ox:.5;--oy:-1;--sy:-8px}
+.nx.triste{--b0:none;--b2:inline;--sr:-22deg;--sy:-4px;--oy:.6}
+.nx.dormir{--e0:none;--e2:inline;--b0:none;--b3:inline;--sr:-10deg}
+.nx.surpresa{--b0:none;--b3:inline;--sy:-22px;--sr:-8deg}
+@keyframes pisca{0%,94.5%,100%{transform:none}97%{transform:scaleY(.06)}}
+@keyframes brota{from{transform:scaleY(0)}}
+@keyframes brota2{from{transform:translateY(260px)}}
+@keyframes acena{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+
+/* ---------- 4. Barra de cima, separadores e gaveta ---------- */
+.pxh{position:sticky;top:0;z-index:60;padding:12px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));margin-bottom:calc(-1*(var(--barra) + 68px));pointer-events:none;view-transition-name:px-barra-cima}
+.pxh>*{pointer-events:auto}
+.pxh-b{display:flex;align-items:center;gap:6px;max-width:1240px;min-height:var(--barra);margin:0 auto;padding:0 10px 0 16px;border-radius:999px;background:var(--sup);color:var(--txt);box-shadow:0 1px 0 var(--fio),0 14px 34px -18px rgba(4,8,34,.7)}
+.pxh-l{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;color:inherit;text-decoration:none;border-radius:999px;font:800 1.12rem/1 var(--titulo);letter-spacing:.03em}
+.pxh-l img{width:30px;height:auto;display:block}
+.pxh-n{display:none;gap:2px;margin:0 auto}
+.pxh-n a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;color:var(--txt2);font:700 .98rem/1 var(--corpo);text-decoration:none;transition:background .16s,color .16s}
+.pxh-n a:hover{color:var(--txt);background:var(--sup2)}
+.pxh-n a[aria-current]{background:var(--txt);color:var(--fundo)}
+.pxh-a{display:flex;align-items:center;gap:2px}
+.pxh-a>:is(a,button){position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;text-decoration:none;transition:background .16s}
+.pxh-a>:is(a,button):hover{background:var(--sup2)}
+.pxh-a svg{width:21px;height:21px}
+.pxh-a .fl{width:24px;height:24px;border-radius:50%}
+.pxh-a .m{background:var(--sup2)}
+.pxh-a .so-g{display:none}
+.pxb{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--coral);color:var(--tinta);font:800 11px/18px var(--corpo);text-align:center;flex:none}
+.pxh-a .pxb{position:absolute;top:3px;right:1px}
+.pxsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pxn{display:flex;gap:4px;max-width:1240px;margin:8px auto 0;padding:2px 2px 4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.pxn::-webkit-scrollbar{display:none}
+.pxn[hidden]{display:none}
+.pxn a{position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--sup);color:var(--txt2);font:700 .92rem/1 var(--corpo);text-decoration:none;transition:background .16s,color .16s}
+.pxn a:hover{color:var(--txt)}
+.pxn a[aria-current]{background:var(--acao);color:var(--acao-t)}
+/* a descer, só fica a barra; a subir, os separadores voltam */
+.pxn{transition:transform .3s var(--sai),opacity .2s}
+.pxh.desce .pxn{transform:translateY(-64px);opacity:0;pointer-events:none}
+.pxh.desce .pxn:focus-within{transform:none;opacity:1;pointer-events:auto}
+@media (min-width:980px){
+  .pxh-n{display:flex}.pxh-l{margin-right:0}.pxh-a .so-g{display:grid}
+  .pxn{justify-content:center}.pxn a{min-height:38px}
+}
+/* no telemóvel, os cinco separadores ficam em baixo, ao alcance do polegar */
+.tabbar{position:fixed;inset:auto 0 0 0;z-index:58;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(4px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));background:var(--sup);box-shadow:0 -1px 0 var(--fio);view-transition-name:px-barra}
+.tabbar[hidden]{display:none}
+@media (max-width:350px){.tabbar{display:flex;justify-content:space-between}.tabbar[hidden]{display:none}.tabbar a{padding:0 3px;letter-spacing:-.03em}}
+.tabbar a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:50px;border-radius:16px;color:var(--txt2);font:700 12px/1.1 var(--corpo);letter-spacing:-.01em;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.tabbar svg{width:24px;height:24px}
+.tabbar a[aria-current]{color:var(--txt)}
+.tabbar a[aria-current] svg{color:var(--marca)}
+.tabbar .pxb{position:absolute;top:0;left:calc(50% + 6px)}
+@media (min-width:980px){.tabbar{display:none!important}}
+/* a gaveta: tudo o que há na app, por secções */
+.pxgav{position:fixed;inset:0 0 0 auto;width:min(420px,100vw);height:100dvh;max-width:none;max-height:none;margin:0;padding:18px 26px calc(26px + env(safe-area-inset-bottom,0px));border:0;border-radius:var(--r4) 0 0 var(--r4);background:var(--fundo);color:var(--txt);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .42s var(--sai),display .42s allow-discrete,overlay .42s allow-discrete}
+.pxgav[open]{transform:none}
+@starting-style{.pxgav[open]{transform:translateX(100%)}}
+.pxgav::backdrop{background:rgba(10,15,44,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pxgav-t{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pxgav-x{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--sup2);color:inherit;cursor:pointer}
+.pxgav details{border-bottom:1px solid var(--fio)}
+.pxgav summary,.pxgav .so{display:flex;align-items:center;justify-content:space-between;min-height:58px;font:800 1.32rem/1.1 var(--titulo);color:inherit;text-decoration:none;cursor:pointer;list-style:none}
+.pxgav summary::-webkit-details-marker{display:none}
+.pxgav summary svg{transition:transform .24s var(--sai);color:var(--txt2)}
+.pxgav details[open] summary svg{transform:rotate(180deg)}
+.pxgav ul{list-style:none;margin:0;padding:0 0 14px}
+.pxgav li a{display:flex;align-items:center;min-height:44px;color:var(--txt2);font:600 1.04rem/1.2 var(--corpo);text-decoration:none}
+.pxgav li a:hover,.pxgav li a[aria-current]{color:var(--txt)}
+.pxgav-p{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pxgav-p :is(a,button){display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border:0;border-radius:999px;background:var(--sup2);color:var(--txt);font:700 .95rem/1 var(--corpo);text-decoration:none;cursor:pointer}
+.pxgav-p .fl{width:20px;height:20px;border-radius:50%}
+.pxgav-qr{display:none}
+@media (min-width:900px) and (min-height:640px){
+  .pxgav-qr{position:fixed;left:calc((100vw - 420px)/2);top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:26px;color:#fff;pointer-events:none;opacity:0;transition:opacity .3s .12s}
+  .pxgav[open] .pxgav-qr{opacity:1}
+  .pxgav-qr img{width:150px;height:150px;border-radius:24px;background:#fff;padding:10px}
+  .pxgav-qr b{display:block;max-width:9em;font:800 1.7rem/1.1 var(--titulo)}
+}
+
+/* ---------- 5. Painel de cor: a primeira vista de cada página ---------- */
+[data-cor]{--k:var(--azul);--kt:var(--tinta)}
+[data-cor="ceu"]{--k:var(--ceu)}[data-cor="roxo"]{--k:var(--roxo)}[data-cor="lilas"]{--k:var(--lilas)}[data-cor="menta"]{--k:var(--menta)}[data-cor="coral"]{--k:var(--coral)}[data-cor="laranja"]{--k:var(--laranja)}[data-cor="sol"]{--k:var(--sol)}[data-cor="rosa"]{--k:var(--rosa)}
+.pxpn{position:relative;overflow:hidden;background:var(--k);color:var(--kt);border-radius:0 0 var(--r4) var(--r4)}
+.pxpn h1,.pxgr{margin:0;font:800 clamp(2.9rem,1.1rem + 7.6vw,7.4rem)/.9 var(--titulo);letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.pxpn p{margin:0;font:600 clamp(1.05rem,.95rem + .5vw,1.35rem)/1.4 var(--corpo);max-width:30ch;text-wrap:pretty}
+
+/* ---------- 6. Cartões de cor: título em cima, a peça em baixo ---------- */
+.pxcc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0;padding:26px 20px 22px;border:0;border-radius:var(--r3);background:var(--k);color:var(--kt);text-align:center;text-decoration:none;cursor:pointer;overflow:hidden;transition:transform .3s var(--sai)}
+.pxcc b{font:800 clamp(1.3rem,1.1rem + .7vw,1.7rem)/1.05 var(--titulo);letter-spacing:-.02em;text-wrap:balance}
+.pxcc small{font:700 .98rem/1.3 var(--corpo);opacity:.94}
+.pxcc :is(.px3d,.px2d){width:min(92%,300px);height:auto;margin:auto auto 0;transition:transform .5s var(--mola)}
+@media (hover:hover){.pxcc:hover{transform:translateY(-6px)}.pxcc:hover :is(.px3d,.px2d){transform:rotate(-4deg) scale(1.06)}}
+.pxcc:active{transform:scale(.98)}
+
+/* ---------- 7. Fila que desliza (cartões e etiquetas) ---------- */
+.pxfl{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:6px max(20px,calc((var(--vw,100vw) - var(--larg))/2)) 12px;scroll-padding-inline:max(20px,calc((var(--vw,100vw) - var(--larg))/2))}
+.pxfl::-webkit-scrollbar{display:none}
+.pxfl>*{flex:none;width:min(74vw,290px);aspect-ratio:4/5;scroll-snap-align:start}
+
+/* ---------- 9. Abertura e carregamento: iguais em toda a app ---------- */
+.pxs{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:26px;background:var(--marca);color:var(--tinta);transition:clip-path .62s cubic-bezier(.7,0,.2,1);clip-path:circle(150% at 50% 46%)}
+.visto .pxs{display:none}
+.pxs.fora{clip-path:circle(0% at 50% 46%);pointer-events:none}
+.pxs-n{display:flex;font:800 clamp(3rem,15vw,8rem)/1 var(--titulo);letter-spacing:-.03em;overflow:hidden;padding:.06em .04em .1em}
+.pxs-n i{font-style:normal;transform:translateY(118%);animation:pxLetra .62s var(--mola) calc(var(--i)*55ms + 60ms) forwards}
+.pxs-b{width:min(58vw,300px);height:14px;border-radius:999px;background:rgba(10,15,44,.2);overflow:hidden}
+.pxs-b i{display:block;height:100%;border-radius:999px;background:var(--papel);transform-origin:0 50%;transform:scaleX(.06);animation:pxBarra 1.25s cubic-bezier(.3,.1,.2,1) .12s forwards}
+.pxs-f{width:clamp(96px,22vw,150px);height:auto;transform:translateY(40%) scale(.6);opacity:0;animation:pxSobe .6s var(--mola) forwards}
+/* no iPhone a imagem de arranque já traz o logótipo no sítio: aqui só entram as letras e a barra */
+@supports (-webkit-touch-callout:none){@media (display-mode:standalone){.pxs-f{animation:none;opacity:1;transform:none}}}
+@keyframes pxLetra{to{transform:none}}
+@keyframes pxBarra{to{transform:none}}
+@keyframes pxSobe{to{transform:none;opacity:1}}
+/* enquanto um ecrã carrega: a mesma barra, pequena, no centro */
+.pxcarga{display:grid;justify-items:center;align-content:center;gap:18px;min-height:44vh;color:var(--txt2);font:700 1rem/1.3 var(--corpo)}
+.pxcarga i{width:180px;height:10px;border-radius:999px;background:var(--sup2);overflow:hidden}
+.pxcarga i::after{content:"";display:block;width:45%;height:100%;border-radius:999px;background:var(--marca);animation:pxVai 1s ease-in-out infinite alternate}
+@keyframes pxVai{from{transform:translateX(-10%)}to{transform:translateX(132%)}}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ---------- 10. Pesquisa ---------- */
+.pxprd{box-sizing:border-box;width:min(720px,100vw);max-width:none;height:min(760px,86dvh);max-height:none;margin:7dvh auto auto;padding:0;border:0;border-radius:var(--r3);background:var(--fundo);color:var(--txt);overflow:hidden}
+.pxprd[open]{display:flex;flex-direction:column;animation:pxSobe .26s var(--sai)}
+.pxprd::backdrop{background:rgba(5,8,28,.66)}
+@keyframes pxSobe{from{transform:translateY(24px);opacity:0}}
+.pxprd-t{display:flex;align-items:center;gap:10px;margin:0;padding:16px}
+.pxprd-t label{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:60px;padding:0 20px;border-radius:999px;background:var(--sup2);box-sizing:border-box}
+.pxprd-t label:focus-within{outline:3px solid var(--foca);outline-offset:1px}
+.pxprd-t svg{flex:none}
+.pxprd .pxprd-t input{flex:1;min-width:0;min-height:0;height:56px;padding:0!important;border:0!important;outline:0!important;background:none!important;color:var(--txt);font:600 1.15rem/1 var(--corpo);box-shadow:none!important;appearance:none;-webkit-appearance:none}
+.pxprd-t input::-webkit-search-cancel-button{display:none}
+.pxprd-t button{display:grid;place-items:center;flex:none;width:52px;height:52px;border:0;border-radius:50%;background:var(--sup2);color:var(--txt);cursor:pointer}
+.pxprd-r{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 24px}
+.pxprd-r h2{margin:20px 6px 8px;font:800 1.05rem/1 var(--titulo);color:var(--txt2)}
+.pxprd-r :is(a,button[data-f]){display:flex;align-items:center;gap:16px;width:100%;min-height:72px;box-sizing:border-box;margin:0 0 8px;padding:10px 18px 10px 12px;border:0;border-radius:var(--r2);background:var(--sup);color:var(--txt);text-align:left;text-decoration:none;cursor:pointer}
+.pxprd-r :is(a,button[data-f]):hover{background:var(--sup2)}
+.pxprd-r img{flex:none;width:48px;height:48px;object-fit:contain}
+.pxprd-r span{min-width:0}
+.pxprd-r b{display:block;font:800 1.08rem/1.2 var(--titulo)}
+.pxprd-r small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;font:500 .94rem/1.35 var(--corpo);color:var(--txt2)}
+.pxprd-s{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+.pxprd-s button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--sup);color:var(--txt);font:700 1rem/1 var(--corpo);cursor:pointer}
+.pxprd-v{margin:40px 10px;text-align:center;font:600 1.05rem/1.4 var(--corpo);color:var(--txt2)}
+@media (max-width:700px){.pxprd{width:100vw;height:100dvh;margin:0;border-radius:0}.pxprd-t{padding-top:max(14px,env(safe-area-inset-top))}}

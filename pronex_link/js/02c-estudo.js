@@ -22,7 +22,7 @@ Object.assign(Loja, (function () {
   function duvidas(f = {}) {
     const q = String(f.q || '').trim().toLowerCase();
     return DB.duvidas.filter(d => podeVerDuvida(d) && pessoa(d.uid)
-      && (!f.area || d.area === f.area) && (!f.exame || d.exame === f.exame)
+      && naArea(f.area, d.area) && (!f.exame || d.exame === f.exame)
       && (f.estado === 'abertas' ? !d.resolvida : f.estado === 'resolvidas' ? !!d.resolvida : f.estado === 'minhas' ? d.uid === DB.eu : f.estado === 'respondi' ? !!resposta(d.id + '_' + DB.eu) : true)
       && (!q || (d.titulo + ' ' + d.texto).toLowerCase().includes(q)))
       .sort((a, b) => (f.estado === 'abertas' ? respostasDe(a.id).length - respostasDe(b.id).length : 0) || b.em - a.em);
@@ -109,7 +109,7 @@ Object.assign(Loja, (function () {
   const podeVerSessao = s => !!s && (!s.oculto || s.uid === DB.eu || moderador()) && !bloq(s.uid);
   // f: { area, minhas }. As que já acabaram só ficam para quem as marcou ou se inscreveu (até um dia depois).
   function sessoes(f = {}) {
-    return DB.sessoes.filter(s => podeVerSessao(s) && pessoa(s.uid) && (!f.area || s.area === f.area)
+    return DB.sessoes.filter(s => podeVerSessao(s) && pessoa(s.uid) && naArea(f.area, s.area)
       && (f.minhas ? (s.uid === DB.eu || inscrito(s.id)) && fim(s) > Date.now() - DIA : !s.cancelada && fim(s) > Date.now()))
       .sort((a, b) => a.quando - b.quando);
   }

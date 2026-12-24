@@ -1,11 +1,13 @@
-# PRONEX · site e Pronex_Study
+# PRONEX · uma só app: site, Estudar, Trabalhos e Comunidade
 
 Publicado com GitHub Pages em https://pronexprotocol-ui.github.io/
 
 | Pasta / ficheiro | O que é |
 |---|---|
 | raiz (`index.html`, `servicos.html`, …) | Site da marca PRONEX |
-| `en/` | Versão inglesa do site |
+| `en/` | Versão inglesa do site, escrita a partir dos mesmos moldes |
+| `comum/` | O que é das três partes: menu, pesquisa, abertura, estilo, figuras, sons e vídeos |
+| `pronex_link/` | Trabalhos e Comunidade |
 | `fontes/`, `imagens/` | Fontes e imagens do site |
 | `pronex/` | O endereço da app: cópia automática de `pronex_study/`, feita por `fonte/_nao-publicar/espelho.mjs`. Não se edita à mão. |
 | `pronex_study/` | A app de estudo, onde se edita, instalável no telemóvel: https://pronexprotocol-ui.github.io/pronex/ |
@@ -20,12 +22,13 @@ Mudar a versão em `pronex_study/sw.js` (`NUMERO`) e em `pronex_study/js/04-ecra
 
 ## Site PRONEX: como trabalhar
 
-**Edita só a pasta `fonte/`** (HTML, CSS e JS com os comentários). Ao fazer commit, o workflow
+**Textos, preços e páginas editam-se em `fonte/_nao-publicar/site/`**; corre-se `node fonte/_nao-publicar/gerar.js`, que escreve os HTML de
+`fonte/`. O estilo e o código são `fonte/style.css` e `fonte/script.js`. O mapa completo está em `ESTRUTURA.md`. Ao fazer commit, o workflow
 `Site PRONEX · construir e publicar` faz o resto sozinho:
 
 1. corre `fonte/_nao-publicar/construir.js`, que tira os comentários, encolhe o CSS e o JS,
    calcula o carimbo `?v=` e junta a regra de segurança CSP a cada página;
-2. corre os testes (`.github/site/testes.js`): 20 páginas em 3 larguras e 2 temas, preços do
+2. corre os testes (`.github/site/testes.js`): todas as páginas em 3 larguras e 2 temas, preços do
    orçamento, acessibilidade (axe), CSP, referência, `_next` dos formulários e metadados das imagens;
 3. se tudo passar, escreve a versão publicada na raiz e o GitHub Pages põe-na no ar.
 

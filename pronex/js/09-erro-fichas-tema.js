@@ -11,8 +11,9 @@ const X13=(()=>{
   const mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
   function themePref(){return ls.get('x13-theme','escuro');}
   function applyTheme(){const p=themePref(),light=p==='claro'||(p==='auto'&&mq&&mq.matches);document.documentElement.classList.toggle('x13light',light);
-    document.documentElement.style.colorScheme=light?'light':'dark';const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',light?'#F6F5FB':'#090C18');}
+    document.documentElement.style.colorScheme=light?'light':'dark';const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',light?'#F4F6FF':'#0A0F2C');}
   if(mq&&mq.addEventListener)mq.addEventListener('change',applyTheme);
+  pxMenu.aoTema=v=>{ls.set('x13-theme',v);applyTheme();if(view!=='play')refresh();};   // o botão claro/escuro da barra de cima
   function themeHTML(){const p=themePref();return'<div class="x8card x13theme"><h3 aria-level="2">Aparência</h3><div class="x8row"><div><b>Tema</b><span>'+(p==='auto'?'Segue o tema do dispositivo':p==='claro'?'Fundo claro':'Fundo escuro')+'</span></div><div class="x11seg" role="group" aria-label="Tema">'+
     [['escuro','Escuro'],['claro','Claro'],['auto','Auto']].map(([k,n])=>'<button type="button" data-x13th="'+k+'" class="'+(p===k?'on':'')+'" aria-pressed="'+(p===k)+'">'+n+'</button>').join('')+'</div></div></div>';}
   function bindTheme(el){el.querySelectorAll('[data-x13th]').forEach(b=>b.onclick=()=>{ls.set('x13-theme',b.dataset.x13th);if(window.pxTema)window.pxTema(b.dataset.x13th);applyTheme();renderProfile();});}
@@ -176,7 +177,7 @@ const X13A=(()=>{
   function clHTML(n){return CHANGELOG.slice(0,n||CHANGELOG.length).map(c=>'<div class="x13cl"><div class="x13clh"><b>Versão '+esc(c.v)+'</b><span>'+esc(c.d)+'</span></div><ul>'+c.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div>').join('');}
   function news(all){X11.sheet(all?'Histórico de versões':'O que há de novo','<p class="x8sub">'+(all?'Tudo o que mudou no Study.':'Atualizaste para a versão '+esc(APP_VERSION)+'.')+'</p>'+clHTML(all?0:1)+(all?'':'<button type="button" class="x8p w" id="x13-nw-all" style="width:100%;margin-top:14px">Ver todas as versões</button>'),{wide:true});
     const b=document.getElementById('x13-nw-all');if(b)b.onclick=()=>news(true);}
-  async function share(){const data={title:'PRONEX',text:'Estuda comigo no PRONEX Study: a matéria explicada, exercícios como os do teste, cartões e ranking da turma.',url:SOBRE};
+  async function share(){const data={title:'PRONEX',text:'Estuda comigo no PRONEX Study: a matéria explicada, exercícios como os do teste e um ranking.',url:SOBRE};
     try{if(navigator.share){await navigator.share(data);return;}}catch(e){if(e&&e.name==='AbortError')return;}copy();}
   function copy(){const done=()=>toast('Link copiado.');try{navigator.clipboard.writeText(SOBRE).then(done,()=>toast(SOBRE));}catch(e){toast(SOBRE);}}
   function invite(){X11.sheet('Convidar colegas','<p class="x8sub">O código QR abre a app diretamente. O link leva à página de apresentação, com o que a app faz e como instalar.</p><div class="x13qr"><img src="icons/qr.png" alt="Código QR da PRONEX" width="168" height="168"></div><code class="x13lnk">'+esc(SOBRE)+'</code><div class="x8btns" style="margin-top:14px"><button type="button" class="x8p l sm" id="x13-sh">Partilhar</button><button type="button" class="x8p gh sm" id="x13-cp">Copiar link</button></div>');

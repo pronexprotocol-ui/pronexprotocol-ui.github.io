@@ -7,7 +7,7 @@ name: Site PRONEX · construir e publicar
 on:
   push:
     branches: [main]
-    paths: ['fonte/**', 'pronex_study/**', 'comum/icones.js', '.github/site/**', '.github/workflows/site-construir.yml', 'CHANGELOG.md']
+    paths: ['fonte/**', 'pronex_study/**', 'comum/**', '.github/site/**', '.github/workflows/site-construir.yml', 'CHANGELOG.md']
   workflow_dispatch:
 permissions:
   contents: write

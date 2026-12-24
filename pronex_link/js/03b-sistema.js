@@ -36,7 +36,7 @@ const AVISOS_SISTEMA = {
   desligar() { try { localStorage.removeItem('pl-push'); } catch (e) { /* sem espaço */ } },
   mostrar(titulo, texto, tag, hash) {
     if (!AVISOS_SISTEMA.ligado()) return;
-    const op = { body: texto, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag, lang: 'pt-PT', data: { hash: hash || '' } };
+    const op = { body: texto, icon: '../comum/marca/icone-192.png', badge: '../comum/marca/icone-192.png', tag, lang: 'pt-PT', data: { hash: hash || '' } };
     try { navigator.serviceWorker.ready.then(r => r.showNotification(titulo, op)).catch(() => { try { new Notification(titulo, op); } catch (x) { /* sem avisos */ } }); }
     catch (e) { try { new Notification(titulo, op); } catch (x) { /* sem avisos */ } }
   }

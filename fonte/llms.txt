@@ -1,0 +1,40 @@
+# PRONEX
+
+> Marca de modelação 3D e criação de sites, na Lousã (Coimbra, Portugal), criada por João Paiva (Kaizer). Preço combinado antes de começar. Isento de IVA (art. 53.º do CIVA).
+
+## Serviços e preços
+
+- [Cartão digital](https://pronexprotocol-ui.github.io/cartao-digital.html): 120 €. Tudo o que fazes, num só ecrã.
+- [Página única](https://pronexprotocol-ui.github.io/pagina-unica.html): 290 €. Um serviço, uma página, uma decisão.
+- [Site profissional](https://pronexprotocol-ui.github.io/site-profissional.html): 390 €. O teu negócio, bem apresentado.
+- [Marca e site](https://pronexprotocol-ui.github.io/marca-e-site.html): 560 €. Logótipo, cores e site, a falar a mesma língua.
+- [Renovar um site](https://pronexprotocol-ui.github.io/renovar-site.html): 340 €. O que já tens, com cara nova.
+- [Modelação 3D](https://pronexprotocol-ui.github.io/modelacao-3d.html): preço por orçamento. Da ideia ao objeto que se vê de todos os lados.
+
+## Páginas principais
+
+- [Preços e orçamento](https://pronexprotocol-ui.github.io/orcamento.html): escolhes o que precisas e vês o preço
+- [Portfólio](https://pronexprotocol-ui.github.io/portfolio.html): LifeCatch, Panificadora Lousanense e o jogo 3D Metro Drift
+- [Sobre](https://pronexprotocol-ui.github.io/sobre.html)
+- [Contacto](https://pronexprotocol-ui.github.io/contacto.html)
+- [Guias](https://pronexprotocol-ui.github.io/guias.html)
+
+## A app PRONEX (grátis, a partir dos 13 anos)
+
+- [Estudar](https://pronexprotocol-ui.github.io/pronex/): aulas, exercícios com números sempre novos e um tutor que corre no aparelho
+- [Trabalhos e Comunidade](https://pronexprotocol-ui.github.io/pronex_link/): pedidos, propostas, publicações e portefólio, sem pagamentos na app
+
+## English
+
+> 3D modelling and website creation, based in Lousã, Portugal. Price agreed before we start. VAT exempt.
+
+- [Digital card](https://pronexprotocol-ui.github.io/en/digital-card.html): €120. Everything you do, on one screen.
+- [One page](https://pronexprotocol-ui.github.io/en/one-page.html): €290. One service, one page, one decision.
+- [Professional site](https://pronexprotocol-ui.github.io/en/professional-site.html): €390. Your business, well presented.
+- [Brand and site](https://pronexprotocol-ui.github.io/en/brand-and-site.html): €560. Logo, colours and site, speaking the same language.
+- [Site refresh](https://pronexprotocol-ui.github.io/en/site-refresh.html): €340. What you already have, with a new face.
+- [3D modelling](https://pronexprotocol-ui.github.io/en/3d-modelling.html): price by quote. From an idea to an object you can see from every side.
+
+- [Prices and quote](https://pronexprotocol-ui.github.io/en/quote.html)
+- [Portfolio](https://pronexprotocol-ui.github.io/en/portfolio.html)
+- [Contact](https://pronexprotocol-ui.github.io/en/contact.html)

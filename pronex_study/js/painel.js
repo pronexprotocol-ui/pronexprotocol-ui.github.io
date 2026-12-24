@@ -54,7 +54,7 @@
     const t = ((e.matches('h2,h3') ? e : e.querySelector('h2,h3,.eyebrow')) || e).textContent || '';
     if (/Den[uú]ncias|auditoria|Sugest[oõ]es/i.test(t)) return 'mod';
     if (/Enviar notifica/i.test(t)) return 'avi';
-    if (/Aprendizagem da turma/i.test(t)) return 'res';
+    if (/Aprendizagem de todos/i.test(t)) return 'res';
     return 'sis';
   }
   function arruma(el) {
@@ -89,7 +89,7 @@
     const k = chave(nick); if (k.length < 2 || typeof PERFIS === 'undefined') return false;
     return Object.keys(PERFIS).some(u => u !== (typeof uid !== 'undefined' ? uid : null) && PERFIS[u] && chave(PERFIS[u].nick) === k);
   }
-  const aviso = n => { try { toast('Já há uma conta com o nome «' + n + '» na turma. Escolhe outro (por exemplo, junta a inicial do apelido).'); } catch (e) { } };
+  const aviso = n => { try { toast('Já há uma conta com o nome «' + n + '». Escolhe outro (por exemplo, junta a inicial do apelido).'); } catch (e) { } };
   document.addEventListener('click', e => {
     const bt = e.target.closest && e.target.closest('#x8-done'); if (!bt) return;
     const i = document.getElementById('x8-nick'), n = i ? i.value.trim().replace(/\s+/g, ' ') : '';

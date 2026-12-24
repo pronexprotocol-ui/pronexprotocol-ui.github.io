@@ -38,25 +38,17 @@ Object.assign(ACOES, {
       + (pf.length ? '<h2>Portefólio</h2>' + pf.map(x => '<div class="peca">' + (imgSegura(x.img) ? '<img src="' + imgSegura(x.img) + '" alt="">' : '') + '<div><b>' + esc(x.titulo) + '</b> <span class="m">· ' + esc(AREA(x.area).nome) + (x.origem === 'trabalho' ? ' · feito na ' + esc(APP_NOME) : '') + '</span>' + (x.desc ? '<br>' + esc(x.desc) : '') + (x.link ? '<br><span class="m">' + esc(x.link) + '</span>' : '') + '</div></div>').join('') : '')
       + (recs.length ? '<h2>Recomendações de professores</h2>' + recs.map(r => { const q = Loja.pessoa(r.de); return '<p>«' + esc(r.texto) + '»<br><span class="m">' + esc(q ? q.nome : 'Professor') + '</span></p>'; }).join('') : ''));
   },
+  // 9.0: a pesquisa é a de toda a PRONEX (comum/procurar.js); aqui juntam-se pedidos, pessoas, conversas e dúvidas
   procurar: () => {
-    folha('Procurar', '<div class="campo"><label class="sr" for="pg-q">Procurar em toda a app</label><input type="search" id="pg-q" maxlength="60" placeholder="Pedidos, pessoas, disciplinas, ecrãs…" autocomplete="off"></div><div id="pg-r" role="status" aria-live="polite"><p class="muted">Escreve pelo menos 2 letras.</p></div>', f => {
-      const q = $('#pg-q', f), r = $('#pg-r', f);
-      const linha = (a, attrs, t1, t2) => '<button type="button" class="conv" data-a="' + a + '" ' + attrs + '><div><b>' + esc(t1) + '</b><span>' + esc(t2) + '</span></div></button>';
-      if (PROCURA) { q.value = PROCURA; PROCURA = ''; }
-      const pintar = () => {
-        const v = norm(q.value.trim()); if (v.length < 2) { r.innerHTML = '<p class="muted">Escreve pelo menos 2 letras.</p>'; return; }
-        const ped = DB.pedidos.filter(p => Loja.visivel(p) && norm(p.titulo + ' ' + p.precisa + ' ' + AREA(p.area).nome).includes(v)).slice(0, 8);
-        const pes = Loja.pessoasVisiveis().filter(p => p.uid !== DB.eu && norm(p.nome + ' ' + (cursoVisivel(p) ? p.curso : '') + ' ' + p.areas.map(a => AREA(a).nome).join(' ') + ' ' + (p.ferramentas || []).join(' ')).includes(v)).slice(0, 8);
-        const cvs = Loja.minhasConversas().map(c => { const o = Loja.pessoa(c.uids.find(u => u !== DB.eu)), p = Loja.pedido(c.pedidoId), m = (c.msgs || []).slice().reverse().find(x => norm(x.texto || '').includes(v)); return { c, o, p, m, ok: m || norm((o ? o.nome : '') + ' ' + (p ? p.titulo : '')).includes(v) }; }).filter(x => x.ok).slice(0, 8);
-        const duv = Loja.duvidas({ q: q.value.trim(), estado: 'todas', area: '', exame: '' }).slice(0, 6);
-        r.innerHTML = pxDestinosHTML(q.value) + ((ped.length ? '<h3 class="h3">Pedidos</h3><div class="lista">' + ped.map(p => linha('ver-pedido', 'data-id="' + esc(p.id) + '"', p.titulo, AREA(p.area).nome + ' · ' + ESTADOS[p.estado].nome)).join('') + '</div>' : '')
-          + (pes.length ? '<h3 class="h3">Pessoas</h3><div class="lista">' + pes.map(p => linha('ver-pessoa', 'data-uid="' + esc(p.uid) + '"', p.nome, rotuloTipo(p) + (cursoVisivel(p) ? ' · ' + p.curso : ''))).join('') + '</div>' : '')
-          + (cvs.length ? '<h3 class="h3">Conversas</h3><div class="lista">' + cvs.map(x => linha('ver-conversa', 'data-id="' + esc(x.c.id) + '"', x.o ? x.o.nome : 'Conversa', x.m ? '«' + x.m.texto.slice(0, 80) + '»' : (x.p ? x.p.titulo : ''))).join('') + '</div>' : '')
-          + (duv.length ? '<h3 class="h3">Dúvidas</h3><div class="lista">' + duv.map(d => linha('ver-duvida', 'data-id="' + esc(d.id) + '"', d.titulo, AREA(d.area).nome)).join('') + '</div>' : '')
-          || '<p class="muted">Nada encontrado nos pedidos, pessoas e conversas para «' + esc(q.value.trim()) + '».</p>');
-      };
-      q.addEventListener('input', pintar); q.focus(); if (q.value) pintar();
-    });
+    const texto = PROCURA || ''; PROCURA = '';
+    pxProcurar({ base: '../', texto, extra: (v, cru) => {
+      const abre = (a, d) => () => { const b = document.createElement('button'); b.dataset.a = a; Object.assign(b.dataset, d); b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); };
+      const ped = DB.pedidos.filter(p => Loja.visivel(p) && norm(p.titulo + ' ' + p.precisa + ' ' + AREA(p.area).nome).includes(v)).map(p => ({ g: 'Pedidos', t: p.titulo, s: AREA(p.area).nome, p: 'trabalhos', f: abre('ver-pedido', { id: p.id }) }));
+      const pes = Loja.pessoasVisiveis().filter(p => p.uid !== DB.eu && norm(p.nome + ' ' + (cursoVisivel(p) ? p.curso : '') + ' ' + p.areas.map(a => AREA(a).nome).join(' ') + ' ' + (p.ferramentas || []).join(' ')).includes(v)).map(p => ({ g: 'Pessoas', t: p.nome, s: cursoVisivel(p) ? p.curso : '', p: 'perfil', f: abre('ver-pessoa', { uid: p.uid }) }));
+      const cvs = Loja.minhasConversas().map(c => { const o = Loja.pessoa(c.uids.find(u => u !== DB.eu)), p = Loja.pedido(c.pedidoId), m = (c.msgs || []).slice().reverse().find(x => norm(x.texto || '').includes(v)); return { c, o, p, m, ok: m || norm((o ? o.nome : '') + ' ' + (p ? p.titulo : '')).includes(v) }; }).filter(x => x.ok).map(x => ({ g: 'Conversas', t: x.o ? x.o.nome : 'Conversa', s: x.m ? x.m.texto.slice(0, 80) : (x.p ? x.p.titulo : ''), p: 'comunidade', f: abre('ver-conversa', { id: x.c.id }) }));
+      const duv = Loja.duvidas({ q: cru, estado: 'todas', area: '', exame: '' }).map(d => ({ g: 'Dúvidas', t: d.titulo, s: AREA(d.area).nome, p: 'pergunta', f: abre('ver-duvida', { id: d.id }) }));
+      return ped.concat(pes, cvs, duv);
+    } });
   },
   'avisos-sistema': async () => { if (AVISOS_SISTEMA.ligado()) { AVISOS_SISTEMA.desligar(); toast('Avisos no dispositivo desligados'); } else if (await AVISOS_SISTEMA.ligar()) { toast('Avisos ligados. Vais saber das mensagens e propostas mesmo com a app fechada no fundo.'); } desenhar(); },
 
@@ -182,6 +174,7 @@ Object.assign(ACOES, {
   },
   // O painel vive no separador «Painel» do meu perfil.
   moderacao: () => { F.perfTab = 'painel'; F.pnSep = 'mod'; ir('perfil'); },
+  'pes-tab': d => { F.pesSep = d.t; desenhar(); },
   'perf-tab': d => { F.perfTab = d.t; desenhar(); },
   'pn-sep': d => { F.perfTab = 'painel'; F.pnSep = d.s; if (d.s === 'reg' && Nuvem.ativa()) Nuvem.carregarRegisto(); if (d.s === 'uti' && Nuvem.ativa()) Nuvem.carregarSuspensoes(); if (NAV.v !== 'perfil' || NAV.sub) ir('perfil'); else desenhar(); },
   'pn-mod': d => { const x = DB.denuncias.find(k => k.id === d.id); const r = Loja.moderar(d.id, d.o); if (r.erro) return toast(r.erro); registar(d.o === 'ocultar' ? 'link_ocultar_pedido' : 'link_arquivar_denuncia', x ? x.alvo : '', x ? MOTIVO(x.motivo) : ''); toast(d.o === 'ocultar' ? 'Feito' : 'Denúncia arquivada'); desenhar(); },
@@ -217,7 +210,7 @@ Object.assign(ACOES, {
   avisos: () => {
     const l = Loja.avisos().map(a => ({ id: a.id, texto: a.texto, em: a.em, novo: !a.lido, a, peca: a.alvo && (a.alvo.t === 'pedido' || a.alvo.t === 'vaga') ? 'trabalhos' : 'comunidade', de: 'Trabalhos e Comunidade' }))
       .concat(AvisosStudy.lista().map(n => ({ id: n.id, texto: n.titulo, sub: n.texto, em: n.em, novo: n.novo, peca: 'estudar', de: 'Estudar' }))).sort((x, y) => y.em - x.em).slice(0, 40);
-    folha('Avisos', pxPonteEstudo() + (l.length ? '<div class="lista mt6">' + l.map(x => '<button type="button" class="conv av1' + (x.novo ? ' novo' : '') + '" data-av="' + esc(x.id) + '">' + pxPeca(x.peca, 44) + '<div><b class="wrap">' + esc(x.texto) + '</b>' + (x.sub ? '<span class="wrap">' + esc(x.sub) + '</span>' : '') + '<span>' + esc(x.de) + ' · ' + quando(x.em) + '</span></div></button>').join('') + '</div>' : vazio('Tudo em dia', 'Propostas, convites, entregas, respostas e avisos do estudo aparecem todos aqui.', '', 'nex:polegar')), f => {
+    folha('Avisos', pxPonteEstudo() + (l.length ? '<div class="lista mt6">' + l.map(x => '<button type="button" class="conv av1' + (x.novo ? ' novo' : '') + '" data-av="' + esc(x.id) + '">' + pxPeca(x.peca, 44) + '<div><b class="wrap">' + esc(x.texto) + '</b>' + (x.sub ? '<span class="wrap">' + esc(x.sub) + '</span>' : '') + '<span>' + esc(x.de) + ' · ' + quando(x.em) + '</span></div></button>').join('') + '</div>' : vazio('Tudo em dia', 'Propostas, convites, entregas, respostas e avisos do estudo aparecem todos aqui.', '', 'nex:festejar')), f => {
       f.addEventListener('click', e => { const b = e.target.closest('[data-av]'); if (!b) return; const x = l.find(y => y.id === b.dataset.av); fecharFolha(); if (x && x.a) irParaAlvo(x.a.alvo); else if (x) location.href = '../pronex/'; });
     });
     Loja.lerAvisos(); AvisosStudy.ler(); pintarBarras();

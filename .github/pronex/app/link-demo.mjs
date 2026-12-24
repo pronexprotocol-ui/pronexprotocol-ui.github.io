@@ -12,12 +12,14 @@ const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(AQUI, "../../../pronex_link");
 const IMG = path.join(APP, 'icons');
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const servidor = createServer(async (req, res) => {
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p === '/') p = '/index.html';
   // A app PRONEX usa o manifesto do site (../site.webmanifest), que no site publicado está na raiz: aqui serve-se o de fonte/.
   if (p === '/site.webmanifest') { res.writeHead(200, { 'content-type': 'application/manifest+json' }); res.end(await readFile(new URL('../../../fonte/site.webmanifest', import.meta.url))); return; }
+  if (p === '/favicon.ico') { res.writeHead(200, { 'content-type': 'image/x-icon' }); res.end(await readFile(new URL('../../../fonte/favicon.ico', import.meta.url))); return; }
   if (p === '/config.js') { res.writeHead(200, { 'content-type': TIPOS['.js'] }); res.end('/* ensaio sem servidor */'); return; }
+  if (/^\/pronex\/disc\/[a-z_]+\.json$/.test(p) && existsSync(path.join(APP, '..', p))) { res.writeHead(200, { 'content-type': 'application/json' }); res.end(await readFile(path.join(APP, '..', p))); return; }   // a pesquisa também lê o índice das aulas
   const f = path.join(APP, p.startsWith('/comum/') ? '..' : '', p);   // comum/ (peças, ícones, estilo) fica ao lado das apps
   if (!f.startsWith(p.startsWith('/comum/') ? path.join(APP, '../comum') : APP) || !existsSync(f)) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); res.end(await readFile(f));
@@ -34,23 +36,26 @@ const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleF
 await ctx.addInitScript(() => { try { localStorage.setItem('pronex-link-modo', 'demo'); } catch (e) {} });
 const p = await ctx.newPage();
 const erros = [];
-p.on('console', m => { if (m.type() === 'error') erros.push('console: ' + m.text()); });
+p.on('console', m => { if (m.type() === 'error') erros.push('console: ' + m.text() + ' ' + ((m.location() || {}).url || '')); });
 p.on('pageerror', e => erros.push('pageerror: ' + e.message));
 p.on('requestfailed', r => { const f = r.failure(); if (!f || !/ERR_ABORTED/.test(f.errorText)) erros.push('falhou: ' + r.url()); });
 const shot = async () => {};
 const ok = (c, msg) => { if (!c) { erros.push('FALHOU: ' + msg); console.log('  ✗ ' + msg); } else console.log('  ✓ ' + msg); };
 const nav = W > 900 ? '#snav' : '#tabbar';
-// O menu da PRONEX (js/marca.js): cada ecrã abre-se pelo separador e, dentro dele, pela linha de ecrãs (telemóvel) ou pela barra lateral (computador).
-const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Conversas'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
+// O menu da PRONEX (js/marca.js): cada ecrã abre-se pelo separador e, dentro dele, pela linha de ecrãs que fica por baixo dos separadores.
+const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Mensagens'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
 const tab = async nome => {
   const [t, e] = ECRAS[nome];
   if (nome === 'Estudo') return p.evaluate(() => ir('estudo'));   // «Estudar» abre no Study; as Dúvidas são o único ecrã dele que vive aqui
-  await p.click(`${nav} > a:has-text("${t}")`); await p.click(`${W > 900 ? '#snav .pxf' : '#pxn'} a:has-text("${e}")`);
+  await p.evaluate(() => window.scrollTo(0, 0)); await p.click(`${nav} > a:has-text("${t}")`); await p.click(`#pxn a:has-text("${e}")`);
 };
-const usarComo = async nome => { await p.keyboard.press('Escape'); await p.click('#demo button'); await p.click(`.folha .conv:has-text("${nome}")`); await p.waitForTimeout(120); };
-const overflow = async onde => { const o = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); ok(o <= 0, 'sem deslize horizontal em ' + onde + (o > 0 ? ' (+' + o + 'px)' : '')); };
+const usarComo = async nome => { await p.keyboard.press('Escape'); await p.evaluate(() => ir('trabalhos')); await p.click('#demo button'); await p.click(`.folha .conv:has-text("${nome}")`); await p.waitForTimeout(120); };
+const overflow = async onde => { const o = await p.evaluate(() => { const d = document.documentElement.scrollWidth - window.innerWidth; return d <= 0 ? '' : '+' + d + ' px: ' + [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.right <= innerWidth + 1) return false; for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) if (getComputedStyle(x).overflowX !== 'visible') return false; return true; }).slice(0, 4).map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + '.' + String(e.className.baseVal ?? e.className).slice(0, 40)).join(', '); }); ok(!o, 'sem deslize horizontal em ' + onde + (o ? ' (' + o + ')' : '')); };
 const erroFolha = async () => { try { return (await p.textContent('.folha .erro', { timeout: 5000 })) || ''; } catch (e) { return 'SEM FOLHA'; } };
 const enviar = () => p.click('.folha form .btn.pri');
+// 9.0: o pedido é uma pergunta de cada vez. Aqui mostram-se todas juntas, para ensaiar as regras; os passos ensaiam-se à parte.
+const novoPedido = async () => { await p.click('#vista .pxpn [data-a="novo-pedido"]'); await todosPassos(); };
+const todosPassos = () => p.evaluate(() => { document.querySelectorAll('.folha .passo-c').forEach(x => { x.hidden = false; }); const n = document.querySelector('.folha .passo-n'); if (n) n.remove(); });
 const abrirPedido = async titulo => { await p.click(`.pedb:has-text("${titulo}") >> nth=0`); };
 const T = 'Logótipo para o clube de música';
 // Acessibilidade (axe): nenhum problema sério ou crítico das regras WCAG 2 A/AA no ecrã atual.
@@ -59,10 +64,15 @@ const acess = async onde => {
   await p.evaluate(() => document.getAnimations().forEach(x => { try { x.finish(); } catch (e) { /* infinita */ } })); await p.waitForTimeout(350);
   // 0.20: o Freelancer tem CSP; o axe entra pelo protocolo do navegador (evaluate), que a CSP não bloqueia.
   await p.evaluate(await readFile(AXE, 'utf8'));
-  const v = await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] }).then(r => r.violations.filter(x => ['serious', 'critical'].includes(x.impact)).map(x => x.id + ' (' + x.nodes.length + '): ' + x.nodes[0].target.join(' '))));
+  const v = await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] }).then(r => r.violations.filter(x => ['serious', 'critical'].includes(x.impact)).map(x => x.id + ' (' + x.nodes.length + '): ' + x.nodes[0].target.join(' ') + ' ' + ((x.nodes[0].any[0] || {}).message || '').slice(0, 140))));
   ok(!v.length, 'acessibilidade em ' + onde + (v.length ? ' — ' + v.join(' | ') : ''));
 };
-const perfTab = async t => { await tab('Perfil'); await p.click(`[data-a="perf-tab"][data-t="${t}"]`); };
+// as Definições estão dobradas por assunto: antes de cada toque abrem-se todas, para se ensaiar cada opção
+const abreTudo = () => p.evaluate(() => { if (typeof NAV === 'undefined' || NAV.v !== 'perfil' || NAV.sub || !['defs', 'conta', 'painel'].includes(F.perfTab)) return; document.querySelectorAll('#vista details').forEach(d => { d.open = true; }); document.querySelectorAll('#vista .dob-c').forEach(d => { d.hidden = false; }); }).catch(() => {});
+for (const m of ['click', 'check', 'uncheck', 'fill', 'isVisible']) { const o = p[m].bind(p); p[m] = async (...x) => { await abreTudo(); return o(...x); }; }
+const abrirFiltro = async () => { if (!(await p.evaluate(() => document.querySelector('.afinar').open))) { await p.click('.afinar summary'); await p.waitForTimeout(80); } };
+const pesTab = async t => { await p.click(`[data-a="pes-tab"][data-t="${t}"]`); };   // o perfil de outra pessoa
+const perfTab = async t => { await tab('Perfil'); await p.click(`[data-a="perf-tab"][data-t="${t}"]`); await abreTudo(); };
 
 
 await p.goto(ENDERECO);
@@ -84,7 +94,8 @@ await p.goto(ENDERECO);
   // 5.0: 625 → 700 KB. Entrou comum/ (ícones, peças, perfil, pontes e estilo), que o Study também usa: descarrega-se uma vez para as duas partes (67 KB; 20 KB comprimidos).
   // 6.0: 700 → 750 KB. Entraram a abertura, o cartão único, as capas, o som e o leitor de vídeo (comum/), que as três partes partilham; o motor 3D do Nex só chega depois de o ecrã estar pronto.
   // 8.3: 750 → 756 KB (a versão leve do vídeo, a linha dos ecrãs que se esbate e os acertos desta versão); os ficheiros descarregam agora todos ao mesmo tempo, por isso a app abre quatro vezes mais depressa do que com 750.
-  ok(r.js + r.css < 756, 'JS e CSS juntos abaixo de 756 KB (' + (r.js + r.css) + ' KB)');
+  // 9.0: 756 → 800 KB. Entraram o menu, a pesquisa, as publicações da PRONEX e a folha de estilo única (comum/), que o site e Estudar também usam; saiu o motor 3D (120 KB, que se descarregava depois).
+  ok(r.js + r.css < 800, 'JS e CSS juntos abaixo de 800 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');
@@ -92,16 +103,16 @@ ok(await p.isVisible('#en-erro'), 'entrada recusa sem as confirmações');
 await p.fill('#en-curso', '11.º, Multimédia'); await p.check('#en-idade'); await p.check('#en-regras'); await p.click('#f-entrada .btn.pri');
 ok(await p.isVisible('.folha .passosg'), 'guia de boas-vindas aparece na primeira entrada'); await shot('guia');
 await p.click('.folha .btn.pri');
-ok(await p.isVisible('#vista .fc-trab') && await p.isVisible('#vista .fc-trab [data-a="novo-pedido"]'), 'Resumo com a capa de Trabalhos e o botão para pedir'); await overflow('Início'); await shot('inicio');
+ok(await p.isVisible('#vista .pxpn') && await p.isVisible('#vista .pxpn [data-a="novo-pedido"]'), 'Resumo com o painel de Trabalhos e o botão para pedir'); await overflow('Início'); await shot('inicio');
 
 // ---------- publicar: modelo, rascunho, aviso de nota, prazo ----------
-await p.click('#vista .fc-trab [data-a="novo-pedido"]');
+await novoPedido();
 await p.click('.folha [data-modelo="logo"]');
 ok((await p.inputValue('#np-titulo')).startsWith('Logótipo para') && (await p.inputValue('#np-precisa')).includes('Nome da marca'), 'modelo preenche o pedido');
 await p.fill('#np-titulo', T);
 await p.fill('#np-precisa', 'Preciso que façam o trabalho da disciplina de design, é para nota.');
 ok(await p.isVisible('#np-aviso'), 'aviso quando o texto parece trabalho para nota'); await shot('aviso-nota');
-await p.waitForTimeout(700); await p.keyboard.press('Escape'); await p.click('#vista .fc-trab [data-a="novo-pedido"]');
+await p.waitForTimeout(700); await p.keyboard.press('Escape'); await novoPedido();
 ok(await p.inputValue('#np-titulo') === T, 'rascunho recuperado depois de fechar a folha');
 await p.fill('#np-precisa', 'Um logótipo com uma nota musical, em versão a cores e a uma cor.');
 ok(!(await p.isVisible('#np-aviso')), 'aviso de nota desaparece com texto normal');
@@ -125,7 +136,7 @@ ok(await p.isVisible('.aviso:has-text("Convite enviado a")'), 'convite direto en
 // ---------- outra pessoa: pergunta e proposta ----------
 await usarComo('Tiago S.');
 await tab('Pedidos'); await overflow('lista de pedidos'); await shot('pedidos');
-await p.fill('#ped-q', 'musica'); ok(await p.locator('#ped-lista .ped').count() === 1, 'pesquisa ignora acentos');
+await abrirFiltro(); await p.fill('#ped-q', 'musica'); ok(await p.locator('#ped-lista .ped').count() === 1, 'pesquisa ignora acentos');
 ok(await p.evaluate(() => document.activeElement.id) === 'ped-q', 'a pesquisa mantém o foco');
 await abrirPedido(T);
 await p.fill('#pergunta-t', 'O logótipo é para imprimir ou só para ecrã?'); await p.click('#f-pergunta .btn');
@@ -139,8 +150,8 @@ ok(await p.locator('#ped-lista .ped').count() === 1, 'pedido guardado aparece em
 
 // ---------- dono: avisos, resposta, escolha ----------
 await usarComo('Kaizer');
-ok(await p.locator(W > 900 ? '#snav button:has-text("Avisos") .pxb' : '#sino .dot').isVisible(), 'sino mostra avisos por ler');
-await p.click(W > 900 ? '#snav button:has-text("Avisos")' : '#sino'); await shot('avisos');
+ok(await p.locator('#pxavis .pxb').isVisible(), 'sino mostra avisos por ler');
+await p.click('#pxavis'); await shot('avisos');
 ok(await p.locator('.folha .conv.novo').count() === 2, 'dois avisos novos (pergunta e proposta)');
 await p.click('.folha .conv >> nth=0'); ok(await p.isVisible('.passos'), 'aviso abre o pedido');
 await p.click('[data-a="responder"]'); await p.fill('#ft-t', 'Para as duas coisas.'); await enviar();
@@ -149,8 +160,8 @@ ok(await p.isVisible('.prop:has-text("Entrega em 5 dias")'), 'proposta mostra o 
 
 // ---------- convite aceite, conversa, tarefas, desistência ----------
 await usarComo('Rita M.');
-ok(await p.isVisible('.h2:has-text("Convites para ti")'), 'convite aparece no Início de quem foi convidado');
-await p.click('.prop [data-a="aceitar"]'); ok(await p.isVisible('#chat'), 'aceitar o convite abre a conversa');
+ok(await p.isVisible('.mao:has-text("convidou-te")'), 'convite aparece no Início de quem foi convidado');
+await p.click('.mao [data-a="aceitar"]'); ok(await p.isVisible('#chat'), 'aceitar o convite abre a conversa');
 await p.click('.rapidas button >> nth=0'); ok(await p.locator('.msg.eu').count() === 1, 'resposta rápida enviada');
 await p.setInputFiles('#msg-img', path.join(IMG, 'icon-192.png')); await p.waitForTimeout(400);
 ok(await p.locator('.msg.eu img').count() === 1, 'imagem enviada na conversa'); await overflow('conversa'); await shot('conversa');
@@ -167,58 +178,58 @@ await usarComo('Tiago S.');
 ok(await p.evaluate(() => Loja.avisos().some(a => a.texto.includes('entregue a outra pessoa'))), 'quem não foi escolhido é avisado');
 await tab('Pedidos'); await abrirPedido(T); await p.click('[data-a="propor"]'); await p.fill('#pp-t', 'Continuo disponível para fazer o logótipo.'); await p.fill('#pp-d', '4'); await enviar();
 await usarComo('Kaizer');
-await p.click(`.pedb:has-text("${T}")`); await p.click('.prop [data-a="aceitar"]');
+await p.click(`.mao .pxp:has-text("${T}")`); await p.click('.prop [data-a="aceitar"]');
 ok(await p.isVisible('#chat') && !(await p.isVisible('.msg.eu')), 'nova conversa com a pessoa nova, sem as mensagens antigas');
 await tab('Conversas'); await p.click('.conv:has-text("Rita M.")');
 ok(await p.isVisible('.aviso.warn:has-text("fechada")') && !(await p.isVisible('#escrever')), 'conversa antiga fica fechada');
 
 // ---------- entrega, alterações, fecho sem resposta, avaliações ----------
 await usarComo('Tiago S.');
-await p.click(`.pedb:has-text("${T}")`); await p.click('[data-a="entregar"]');
+await p.click(`.mao .pxp:has-text("${T}")`); await p.click('[data-a="entregar"]');
 await p.fill('#et-t', 'Primeira versão do logótipo.'); await p.fill('#et-l', 'drive.exemplo'); await enviar();
 ok(/https/.test(await erroFolha()), 'ligação sem https é recusada');
 await p.fill('#et-l', 'https://exemplo.pt/pasta'); await enviar();
-await usarComo('Kaizer'); await p.click(`.pedb:has-text("${T}")`);
+await usarComo('Kaizer'); await p.click(`.mao .pxp:has-text("${T}")`);
 await p.click('[data-a="alteracoes"]'); await p.fill('#ft-t', 'A nota musical devia ser maior.'); await enviar();
-await usarComo('Tiago S.'); await p.click(`.pedb:has-text("${T}")`); await p.click('[data-a="entregar"]');
+await usarComo('Tiago S.'); await p.click(`.mao .pxp:has-text("${T}")`); await p.click('[data-a="entregar"]');
 await p.fill('#et-t', 'Segunda versão, com a nota musical maior.'); await enviar();
 ok(await p.isVisible('summary:has-text("Versões anteriores (1)")'), 'histórico de entregas'); await shot('entregue');
 ok(!(await p.isVisible('[data-a="fechar-sozinho"]')), 'não dá para fechar sozinho antes dos 7 dias');
 await p.evaluate(() => { const x = DB.pedidos.find(q => q.titulo.includes('clube de música')); x.entrega.em -= 8 * 86400000; desenhar(); });
 ok(await p.isVisible('[data-a="fechar-sozinho"]'), 'ao fim de 7 dias sem resposta, quem fez pode fechar');
 await p.evaluate(() => { const x = DB.pedidos.find(q => q.titulo.includes('clube de música')); x.entrega.em += 8 * 86400000; desenhar(); });
-await usarComo('Kaizer'); await p.click(`.pedb:has-text("${T}")`);
+await usarComo('Kaizer'); await p.click(`.mao .pxp:has-text("${T}")`);
 await p.click('[data-a="concluir"]'); await enviar(); ok(/estrelas/.test(await erroFolha()), 'avaliação exige estrelas');
 await p.click('.folha [data-n="4"]'); await p.fill('#cc-t', 'Bom trabalho e boa comunicação.');
 await p.selectOption('#cc-qualidade', '5'); await p.selectOption('#cc-comunicacao', '4'); await acess('avaliação por critérios'); await enviar();
 ok(await p.isVisible('.passos li.feito:has-text("Concluído")'), 'pedido concluído');
 ok(await p.evaluate(() => { const x = DB.pedidos.find(q => q.titulo.includes('clube de música')); return x.avaliacao.criterios && x.avaliacao.criterios.qualidade === 5 && !('prazo' in x.avaliacao.criterios); }), 'critérios guardados (só os escolhidos)');
-await p.evaluate(() => { location.hash = '#pessoa/ex_tiago'; }); await p.waitForTimeout(200);
+await p.evaluate(() => { location.hash = '#pessoa/ex_tiago'; }); await p.waitForTimeout(200); await pesTab('aval');
 ok(await p.isVisible('.hbar.crit:has-text("Qualidade do trabalho")'), 'o perfil mostra a média por critério');
 await p.evaluate(() => { const x = DB.pedidos.find(q => q.titulo.includes('clube de música')); location.hash = '#pedido/' + x.id; }); await p.waitForTimeout(150);
 await p.click('[data-a="comprovativo"]'); ok(await p.isVisible('.comprov:has-text("Tiago S.")'), 'comprovativo do trabalho'); await shot('comprovativo'); await p.keyboard.press('Escape');
 await usarComo('Tiago S.');
-ok(await p.isVisible('.passo:has-text("Falta avaliares quem pediu")'), 'Início lembra de avaliar quem pediu');
-await p.click(`.pedb:has-text("${T}")`); await p.click('[data-a="avaliar-dono"]'); await p.click('.folha [data-n="5"]'); await enviar();
+ok(await p.isVisible('.mao:has-text("Falta avaliares quem pediu")'), 'Início lembra de avaliar quem pediu');
+await p.click(`.mao .pxp:has-text("${T}")`); await p.click('[data-a="avaliar-dono"]'); await p.click('.folha [data-n="5"]'); await enviar();
 ok(await p.isVisible('.card:has-text("Avaliação de quem pediu")'), 'quem fez avalia quem pediu');
-await tab('Perfil'); ok(await p.isVisible('.peca:has-text("clube de música")') && await p.isVisible('.selos:has-text("Primeiro trabalho")'), 'trabalho no portefólio e selo no perfil'); await overflow('perfil'); await shot('perfil-tiago');
+await tab('Perfil'); ok(await p.isVisible('.peca:has-text("clube de música")'), 'trabalho no portefólio'); await perfTab('sobre'); ok(await p.isVisible('.selos:has-text("Primeiro trabalho")'), 'selo no perfil'); await overflow('perfil'); await shot('perfil-tiago');
 
 // ---------- professor: recomendação ----------
 await usarComo('Prof. Helena C.');
 await tab('Rede'); await overflow('freelancers'); await p.click('.pesb:has-text("Rita M.")');
 await p.click('[data-a="recomendar"]'); await p.fill('#ft-t', 'curta'); await enviar(); ok(/frase/.test(await erroFolha()), 'recomendação exige texto');
 await p.fill('#ft-t', 'A Rita é muito cuidadosa e cumpre sempre os prazos que combina.'); await enviar();
-ok(await p.isVisible('.card:has-text("Recomendações de professores") >> text=cuidadosa') && await p.isVisible('.selos:has-text("Recomendado")'), 'recomendação e selo aparecem no perfil'); await shot('perfil-rita');
+await pesTab('aval'); ok(await p.isVisible('.card:has-text("Recomendações de professores") >> text=cuidadosa'), 'recomendação aparece no perfil'); await pesTab('sobre'); ok(await p.isVisible('.selos:has-text("Recomendado")'), 'selo de recomendado'); await shot('perfil-rita');
 await usarComo('Kaizer'); await tab('Rede'); await p.click('.pesb:has-text("Rita M.")');
 ok(!(await p.isVisible('[data-a="recomendar"]')), 'alunos não podem recomendar');
 
 // ---------- guardar pessoas, bloquear, denunciar, moderação ----------
-await p.click('.guard.solto'); await p.click('[data-a="voltar"]'); await p.check('#pes-guard');
+await p.click('.guard.solto'); await p.click('[data-a="voltar"]'); await abrirFiltro(); await p.check('#pes-guard');
 ok(await p.locator('#pes-lista .pes').count() === 1, 'filtro de pessoas guardadas'); await p.uncheck('#pes-guard');
 await p.click('.pesb:has-text("Inês F.")'); await p.click('[data-a="bloquear"]'); await p.click('#cf-ok');
 ok(!(await p.isVisible('.pesb:has-text("Inês F.")')), 'pessoa bloqueada sai da lista');
 await tab('Pedidos'); ok(!(await p.isVisible('.pedb:has-text("Dúvidas em funções")')), 'pedidos de quem bloqueei deixam de aparecer');
-await perfTab('defs'); await p.click('.card:has-text("Pessoas bloqueadas") [data-a="desbloquear"]');
+await perfTab('defs'); await p.click('#vista [data-a="desbloquear"] >> nth=0');
 await tab('Pedidos'); ok(await p.isVisible('.pedb:has-text("Dúvidas em funções")'), 'desbloquear repõe os pedidos');
 await abrirPedido('Dúvidas em funções'); await p.click('[data-a="denunciar"]'); await enviar(); ok(/motivo/.test(await erroFolha()), 'denúncia exige motivo');
 await p.click('.folha [role=radio] >> nth=0'); await enviar();
@@ -228,7 +239,7 @@ await p.click('[data-a="pn-mod"][data-o="ocultar"]');
 await tab('Pedidos'); ok(!(await p.isVisible('.pedb:has-text("Dúvidas em funções")')), 'pedido ocultado pela moderação sai da lista');
 
 // ---------- segurança igual à Pronex_Study ----------
-await tab('Início'); await p.click('#vista .fc-trab [data-a="novo-pedido"]');
+await tab('Início'); await novoPedido();
 await p.fill('#np-titulo', 'Isto é uma porcaria de puta de pedido'); await p.fill('#np-precisa', 'Texto com mais de quinze letras para passar.'); await p.fill('#np-objetivo', 'Um objetivo qualquer aqui.'); await p.check('#np-nota'); await enviar();
 ok(/insultos/.test(await erroFolha()), 'filtro de insultos da Pronex_Study');
 await p.fill('#np-titulo', 'Cartaz para a festa da turma'); await p.fill('#np-precisa', 'Liga-me para o 912 345 678 e combinamos o cartaz.'); await enviar();
@@ -253,17 +264,17 @@ await p.fill('#ep-bio', 'Modelação 3D em Blender e edição de vídeo.'); awai
 ok(/área/.test(await erroFolha()), 'disponível exige pelo menos uma área');
 ok(await p.locator('.folha .cores [data-cor]').count() >= 6, 'escolha da cor do avatar (as cores da Pronex_Study)');
 await p.click('.folha .cores [data-cor="3"]');
-await p.click('.folha [data-area="3d"]'); await p.selectOption('.folha [data-niv="3d"]', '2'); await p.fill('#ep-ferr', 'Blender, Premiere, Blender'); await p.fill('#ep-of', 'Cenas 3D simples para sites.'); await shot('editar-perfil'); await enviar();
-ok(await p.isVisible('.pxc .chip.ok') && await p.isVisible('.areasniv:has-text("Com prática")') && await p.locator('.card .chip:has-text("Blender")').count() === 1, 'perfil com área, nível e programas sem repetidos');
+await p.click('.folha [data-area="3d"]'); await p.selectOption('.folha [data-niv="3d"]', '2'); await p.fill('#ep-ferr', 'Blender, Premiere, Blender'); await p.fill('#ep-of', 'Cenas 3D simples para sites.'); await shot('editar-perfil'); await enviar(); await perfTab('sobre');
+ok(await p.isVisible('.areasniv:has-text("Com prática")') && await p.locator('.card .chip:has-text("Blender")').count() === 1, 'perfil com área, nível e programas sem repetidos');
 ok(await p.locator('.pxc .av img').count() === 1, 'fotografia de perfil');
 await p.click('[data-a="editar-exp"][data-id=""]'); await p.fill('#ex-t', 'Luzes de palco'); await enviar();
 await p.click('.exp [aria-label^="Editar a experiência"]'); await p.fill('#ex-t', 'Luzes de palco num espetáculo da escola'); await enviar();
-ok(await p.isVisible('.exp:has-text("num espetáculo da escola")'), 'experiência editada');
-await p.click('.h2 [data-a="editar-peca"]'); await p.fill('#pc-t', 'Cena 3D de um quarto'); await p.setInputFiles('#pc-i', path.join(IMG, 'icon-512.png')); await p.waitForTimeout(300); await enviar();
+ok(await p.isVisible('.exp:has-text("num espetáculo da escola")'), 'experiência editada'); await perfTab('resumo');
+await p.click('#vista [data-a="editar-peca"][data-id=""] >> nth=0'); await p.fill('#pc-t', 'Cena 3D de um quarto'); await p.setInputFiles('#pc-i', path.join(IMG, 'icon-512.png')); await p.waitForTimeout(300); await enviar();
 await p.click('.peca:has-text("Cena 3D")'); await p.click('.folha [data-a="editar-peca"]'); ok(await p.isVisible('#pc-i-pre'), 'editar peça mantém a imagem'); await p.fill('#pc-t', 'Cena 3D de um quarto de estudante'); await enviar();
 ok(await p.isVisible('.peca:has-text("quarto de estudante")'), 'peça editada');
 const barra = await p.evaluate(() => Loja.completo(DB.eu)); ok(barra.pct === 100, 'perfil 100% completo' + (barra.pct < 100 ? ' (falta: ' + barra.falta.join(', ') + ')' : '')); await overflow('o meu perfil'); await shot('perfil-meu');
-ok(await p.isVisible('.nums:has-text("5,0")'), 'nota de quando pede aparece no perfil');
+await perfTab('aval'); ok(await p.isVisible('.nums:has-text("5,0")'), 'nota de quando pede aparece no perfil');
 ok(await p.locator('.pxc .av.g3').count() === 1 || await p.locator('.pxc .av img').count() === 1, 'avatar com a cor escolhida');
 // painel: suspender uma pessoa e ver a faixa de conta suspensa
 await perfTab('painel'); await p.click('[data-a="pn-sep"][data-s="uti"]');
@@ -271,7 +282,7 @@ await p.click('.pnrow:has-text("Inês F.") [data-a="pn-suspender"]'); await p.fi
 ok(await p.isVisible('.pnrow:has-text("Inês F.") .chip.bad'), 'painel suspende uma pessoa');
 await p.click('[data-a="pn-sep"][data-s="reg"]'); ok(await p.isVisible('.aval:has-text("suspender")'), 'registo das ações do administrador');
 await usarComo('Inês F.'); ok(await p.isVisible('#demo.susp'), 'quem está suspenso vê a faixa da suspensão');
-await tab('Início'); await p.click('#vista .fc-trab [data-a="novo-pedido"]'); await p.fill('#np-titulo', 'Pedido de quem está suspenso'); await p.fill('#np-precisa', 'Texto com mais de quinze letras.'); await p.fill('#np-objetivo', 'Um objetivo qualquer.'); await p.check('#np-nota'); await enviar();
+await tab('Início'); await novoPedido(); await p.fill('#np-titulo', 'Pedido de quem está suspenso'); await p.fill('#np-precisa', 'Texto com mais de quinze letras.'); await p.fill('#np-objetivo', 'Um objetivo qualquer.'); await p.check('#np-nota'); await enviar();
 ok(/suspensa/.test(await erroFolha()), 'conta suspensa não publica'); await p.keyboard.press('Escape');
 await usarComo('Kaizer'); await perfTab('painel'); await p.click('[data-a="pn-sep"][data-s="uti"]'); await p.click('.pnrow:has-text("Inês F.") [data-a="pn-retirar"]');
 ok(!(await p.isVisible('.pnrow:has-text("Inês F.") .chip.bad')), 'retirar a suspensão');
@@ -279,28 +290,26 @@ ok(!(await p.isVisible('.pnrow:has-text("Inês F.") .chip.bad')), 'retirar a sus
 // ---------- 0.5: ligações diretas, partilhar, sem internet, avisos do dispositivo, título ----------
 const ab = await p.evaluate(() => { const x = DB.pedidos.find(q => q.estado === 'aberto' && !q.oculto && q.uid !== DB.eu && Loja.visivel(q)); return x ? { id: x.id, t: x.titulo } : null; });
 await tab('Início'); await p.evaluate(id => { location.hash = '#pedido/' + id; }, ab.id); await p.waitForTimeout(250);
-ok((await p.textContent('h1.titulo')) === ab.t, 'a ligação #pedido/… abre o pedido');
-ok((await p.title()).includes(ab.t), 'o título da página tem o nome do pedido');
+ok((await p.textContent('#vista h1')) === ab.t, 'a ligação #pedido/… abre o pedido');
+ok((await p.title()) === 'PRONEX', 'o separador do navegador diz só PRONEX');
 await p.click('[data-a="partilhar"]'); await p.waitForTimeout(300);
 ok(await p.isVisible('#toast:has-text("Ligação do pedido")') || await p.evaluate(() => !!navigator.share), 'partilhar um pedido copia a ligação');
 await p.reload(); await p.waitForTimeout(300);
-ok((await p.textContent('h1.titulo').catch(() => '')) === ab.t, 'abrir a app com a ligação vai direto ao pedido');
+ok((await p.textContent('#vista h1').catch(() => '')) === ab.t, 'abrir a app com a ligação vai direto ao pedido');
 await p.evaluate(() => { location.hash = '#pedido/nao_existe'; }); await p.waitForTimeout(250);
 ok(await p.isVisible('#toast:has-text("Não encontrei")'), 'ligação para algo que não existe avisa e não parte a app');
 await ctx.setOffline(true); await p.waitForTimeout(200); ok(await p.isVisible('#rede'), 'sem internet aparece o aviso');
 await ctx.setOffline(false); await p.waitForTimeout(200); ok(!(await p.isVisible('#rede')), 'com a ligação de volta o aviso desaparece');
 await perfTab('defs'); ok(await p.isVisible('[data-a="avisos-sistema"]') || await p.isVisible('text=não mostra avisos'), 'Definições tem os avisos do dispositivo');
-const tit = await p.evaluate(() => { const n = Loja.totalNaoLidas() + Loja.avisosPorLer(); return { n, t: document.title }; });
-ok(tit.n ? tit.t.startsWith('(' + tit.n + ')') : !/^\(/.test(tit.t), 'o título mostra quantas coisas há por ver');
 await perfTab('resumo'); await p.click('[data-a="editar-perfil"]'); ok(await p.isVisible('.folha .escolher'), 'escolher imagem com botão próprio'); await p.keyboard.press('Escape');
 await overflow('perfil (0.5)');
 
 // ---------- 0.6: pesquisa, atalhos, filtros, alertas, respostas, destaque, dias, números, PDF, anúncio, CSV, contraste, axe ----------
 await tab('Início'); await p.locator('body').click({ position: { x: 2, y: 400 } }).catch(() => {});
-await p.keyboard.press('/'); ok(await p.isVisible('.folha #pg-q'), 'a tecla / abre a pesquisa');
-await p.fill('#pg-q', 'logó'); await p.waitForTimeout(150); ok(await p.locator('#pg-r .conv').count() > 0, 'a pesquisa encontra pedidos, pessoas e conversas'); await acess('pesquisa'); await p.keyboard.press('Escape');
-await p.keyboard.press('n'); ok(await p.isVisible('.folha #np-titulo'), 'a tecla N abre um pedido novo'); await p.keyboard.press('Escape');
-await tab('Pedidos'); await p.selectOption('#ped-fmt', 'online'); await p.waitForTimeout(100);
+await p.keyboard.press('/'); await p.waitForTimeout(200); ok(await p.isVisible('.pxprd #pxprq'), 'a tecla / abre a pesquisa');
+await p.fill('#pxprq', 'logó'); await p.waitForTimeout(400); ok(await p.locator('.pxprd li:has-text("Logótipo"), .pxprd a:has-text("Logótipo"), .pxprd button:has-text("Logótipo")').count() > 0, 'a pesquisa encontra pedidos, pessoas e conversas'); await acess('pesquisa'); await p.keyboard.press('Escape');
+await p.keyboard.press('n'); ok(await p.isVisible('.folha .passo-c:not([hidden])'), 'a tecla N abre um pedido novo'); await p.keyboard.press('Escape');
+await tab('Pedidos'); await abrirFiltro(); await p.selectOption('#ped-fmt', 'online'); await p.waitForTimeout(100);
 ok(await p.evaluate(() => [...document.querySelectorAll('#ped-lista .pedb')].every(b => (Loja.pedido(b.dataset.id) || {}).formato === 'online')), 'filtro de formato (online)'); await p.selectOption('#ped-fmt', ''); await acess('pedidos');
 await perfTab('defs'); await p.evaluate(() => { const d = document.querySelector('details.recolher'); if (d) d.open = true; }); await p.click('[data-a="alerta-area"][data-area="som"]'); ok(await p.getAttribute('[data-a="alerta-area"][data-area="som"]', 'aria-pressed') === 'true', 'seguir uma área nos alertas');
 await acess('definições');
@@ -326,8 +335,8 @@ if (cv) {
   await acess('conversa');
 } else ok(false, 'havia uma conversa aberta para testar as respostas');
 await perfTab('resumo'); await p.click('[data-a="editar-perfil"]'); await p.click('.folha [data-dia="seg"]'); await p.click('.folha [data-dia="qua"]'); await enviar();
-ok(await p.isVisible('.pxc .chip:has-text("Seg, Qua")'), 'dias em que pode aparecem no perfil');
-ok(await p.isVisible('.card h2:has-text("Os teus números")'), 'números pessoais no perfil');
+ok(await p.evaluate(() => (Loja.eu().dias || []).length === 2), 'dias em que pode ficam guardados');
+await perfTab('aval'); ok(await p.isVisible('.nums.n3'), 'números pessoais no perfil'); await perfTab('resumo');
 const destaque = await p.evaluate(() => { const x = DB.pecas.find(k => k.uid === DB.eu); if (!x) return 'sem peça'; Loja.destacarPeca(x.id); return Loja.portefolio(DB.eu)[0].id === x.id ? 'ok' : 'não'; });
 ok(destaque === 'ok' || destaque === 'sem peça', 'peça em destaque aparece primeiro no portefólio');
 const [pop] = await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }).catch(() => null), p.click('[data-a="imprimir-portefolio"]')]);
@@ -342,7 +351,7 @@ await p.click('[data-a="fechar-anuncio"]'); ok(!(await p.isVisible('.aviso.anunc
 await perfTab('defs'); await p.click('[data-a="contraste"][data-t="1"]'); ok(await p.evaluate(() => document.documentElement.classList.contains('contraste')), 'contraste alto'); await acess('contraste alto');
 await p.click('[data-a="contraste"][data-t="0"]');
 const par = await p.evaluate(() => { const x = DB.pedidos.find(q => q.uid === DB.eu && q.estado === 'aberto'); if (!x) return ''; x.criadoEm = Date.now() - 40 * 864e5; delete x.editadoEm; DB.propostas.filter(r => r.pedidoId === x.id && r.estado === 'pendente').forEach(r => { r.estado = 'recusada'; }); desenhar(); return x.id; });
-if (par) { await tab('Início'); ok(await p.isVisible('h2:has-text("parados")'), 'pedido parado há mais de um mês pede decisão'); await p.click('[data-a="renovar"][data-id="' + par + '"]'); ok(!(await p.isVisible('[data-a="renovar"][data-id="' + par + '"]')), 'manter aberto renova o pedido'); }
+if (par) { await tab('Início'); ok(await p.isVisible('.mao:has-text("Aberto há mais de um mês")'), 'pedido parado há mais de um mês pede decisão'); await p.click('[data-a="renovar"][data-id="' + par + '"]'); ok(!(await p.isVisible('[data-a="renovar"][data-id="' + par + '"]')), 'manter aberto renova o pedido'); }
 await tab('Início'); await acess('início');
 
 // ---------- 0.7: «visto», modelos próprios, rascunhos ----------
@@ -352,19 +361,18 @@ await p.evaluate(id => { location.hash = '#conversa/' + id; }, cv); await p.wait
 ok(await p.isVisible('.mrow.eu .visto'), 'com as duas pessoas de acordo, aparece «Visto» na última mensagem');
 await perfTab('defs'); await p.click('[data-a="visto"]'); await p.evaluate(id => { location.hash = '#conversa/' + id; }, cv); await p.waitForTimeout(200);
 ok(!(await p.isVisible('.mrow.eu .visto')), 'sem o meu «visto» ligado, não vejo o dos outros');
-await tab('Início'); await p.click('#vista .fc-trab [data-a="novo-pedido"]');
+await tab('Início'); await novoPedido();
 await p.fill('#np-titulo', 'Cartaz para o torneio de xadrez'); await p.fill('#np-precisa', 'Cartaz A3 com o horário e o local do torneio.');
 await p.click('#np-modelo'); ok(await p.isVisible('#toast:has-text("Modelo guardado")'), 'guardar um pedido como modelo');
 await p.click('#np-guardar'); ok(!(await p.isVisible('.folha')), 'guardar para mais tarde fecha o formulário');
-await p.click('#vista .fc-trab [data-a="novo-pedido"]'); ok(await p.isVisible('.folha [data-rascunho]') && await p.isVisible('.folha [data-meu]'), 'rascunhos e modelos próprios aparecem no formulário');
+await novoPedido(); ok(await p.isVisible('.folha [data-rascunho]') && await p.isVisible('.folha [data-meu]'), 'rascunhos e modelos próprios aparecem no formulário');
 await p.fill('#np-titulo', ''); await p.click('.folha [data-rascunho] >> nth=0'); ok((await p.inputValue('#np-titulo')) === 'Cartaz para o torneio de xadrez', 'abrir um rascunho preenche o pedido');
 await p.keyboard.press('Escape');
 
 // ---------- 0.8: clareza (troca, glossário, primeiros passos, qualidade do pedido) ----------
-await tab('Início'); ok(await p.isVisible('.passos1') || (await p.evaluate(() => Loja.primeirosPassos(alertasArea().length).every(x => x.feito))), 'primeiros passos no Início');
 await perfTab('defs'); await p.click('[data-a="glossario"]'); ok(await p.locator('.folha .glossario dt').count() >= 8, 'palavras da app explicadas'); await acess('glossário'); await p.keyboard.press('Escape');
 await p.click('[data-a="como-funciona"]'); ok(await p.isVisible('.folha .aviso.troca'), 'como funciona explica a troca (sem dinheiro, sem nota)'); await p.keyboard.press('Escape');
-await tab('Início'); await p.click('#vista .fc-trab [data-a="novo-pedido"]');
+await tab('Início'); await novoPedido();
 ok(await p.isVisible('#np-q:has-text("Pouco claro")'), 'pedido vazio é «pouco claro»');
 await p.fill('#np-titulo', 'Logótipo para a banda da escola'); await p.fill('#np-precisa', 'Um logótipo com o nome da banda, que funcione a preto e a cores, para cartazes e redes sociais.');
 await p.fill('#np-objetivo', 'Ter uma imagem nossa nos concertos da escola.'); await p.fill('#np-finalidade', 'Banda da escola');
@@ -372,7 +380,7 @@ ok(await p.isVisible('#np-q:has-text("Claro")') && !(await p.isVisible('#np-q:ha
 await p.keyboard.press('Escape');
 
 // ---------- 0.10: pedidos de equipa ----------
-await tab('Início'); await p.click('#vista .fc-trab [data-a="novo-pedido"]');
+await tab('Início'); await novoPedido();
 await p.click('.folha [data-tipo="equipa"]'); ok(await p.isVisible('#np-vagas'), 'pedido de equipa pergunta quantas pessoas');
 await p.selectOption('#np-vagas', '3'); await p.fill('#np-titulo', 'Equipa para a curta-metragem da escola');
 await p.fill('#np-precisa', 'Procuro quem trate do som e da montagem de uma curta de cinco minutos.'); await p.fill('#np-objetivo', 'Apresentar a curta no festival da escola.');
@@ -391,7 +399,7 @@ ok(await p.isVisible('.card h2:has-text("Equipa · 2 de 3")') && await p.isVisib
 await acess('equipa');
 ok(await p.evaluate(id => { const c = Loja.conversaDe(id, 'ex_tiago'); return !!c && !Loja.conversaFechada(c); }, eq.id), 'cada membro tem a sua conversa');
 await p.evaluate(() => { location.hash = '#pedidos'; }); await p.waitForTimeout(150);
-ok(await p.isVisible('.pedb:has-text("Equipa para a curta") .chip:has-text("Falta 1 na equipa")'), 'a equipa com vagas continua nos pedidos abertos');
+ok(await p.isVisible('.pedb:has-text("Equipa para a curta") .chip:has-text("Falta 1 pessoa")'), 'a equipa com vagas continua nos pedidos abertos');
 const saiu = await p.evaluate(id => { const eu = DB.eu; Loja.usarComo('ex_tiago'); const r = Loja.sairEquipa(id); Loja.usarComo(eu); return r.ok && !Loja.membro(Loja.pedido(id), 'ex_tiago'); }, eq.id);
 ok(saiu, 'um membro pode sair da equipa');
 const port = await p.evaluate(id => { const x = Loja.pedido(id), eu = DB.eu; Loja.usarComo('ex_rita'); const pr = DB.propostas.find(r => r.pedidoId === id && r.uid === 'ex_tiago'); if (pr) pr.estado = 'pendente'; Loja.usarComo(eu); Loja.aceitar(pr.id);
@@ -485,9 +493,9 @@ await perfTab('painel'); if (await p.isVisible('[data-a="pn-sep"][data-s="res"]'
 ok(await p.isVisible('#f-desafio'), 'o painel tem o desafio do mês');
 if (await p.isVisible('#f-desafio')) {
   await p.fill('#ds-t', 'Cartaz para o Dia da Escola'); await p.fill('#ds-x', 'Um cartaz A3 com o programa do dia.'); await p.fill('#ds-d', '2030-01-31'); await p.click('#f-desafio .btn');
-  await tab('Início'); ok(await p.isVisible('.desafio:has-text("Dia da Escola")'), 'o desafio do mês aparece no Início');
+  await tab('Início'); ok(await p.isVisible('.des:has-text("Dia da Escola")'), 'o desafio do mês aparece no Início');
   await perfTab('painel'); await p.uncheck('[data-flag="desafio"]'); await p.waitForTimeout(100); await tab('Início');
-  ok(!(await p.isVisible('.desafio')), 'desligar o desafio esconde-o de imediato'); await perfTab('painel'); await p.check('[data-flag="desafio"]');
+  ok(!(await p.isVisible('#vista .des')), 'desligar o desafio esconde-o de imediato'); await perfTab('painel'); await p.check('[data-flag="desafio"]');
   await p.fill('#ds-t', ''); await p.click('#f-desafio .btn');
 }
 await p.evaluate(() => { const x = DB.pedidos.find(q => q.titulo === 'Logótipo para a rádio da escola'); if (x && ['aberto', 'em_curso'].includes(x.estado)) Loja.cancelarPedido(x.id, 'Fim do ensaio do lote B.'); desenhar(); });
@@ -495,18 +503,18 @@ await perfTab('defs'); await p.fill('#rr-l', 'Já vi, obrigado!\nPosso ligar-te 
 ok(await p.evaluate(() => respostasRapidas()[0] === 'Já vi, obrigado!'), 'respostas rápidas próprias vêm primeiro');
 
 // ---------- 0.12 (lote C): nível, linha do tempo, ligações, currículo, painel, anúncios, tema, poupança, SUS, funil, privacidade ----------
-await tab('Perfil'); await p.click('[data-a="perf-tab"][data-t="resumo"]').catch(() => {});
-ok(await p.isVisible('.card.nivel'), 'o perfil mostra o nível');
+await p.evaluate(() => { location.hash = '#pessoa/ex_tiago'; }); await p.waitForTimeout(150); await pesTab('aval');
+ok(await p.isVisible('.card.nivel'), 'o perfil de quem já fez trabalhos mostra o nível');
 ok(await p.evaluate(() => { const lt = Loja.linhaTempo(DB.eu); return lt.every((x, i) => i === 0 || lt[i - 1].em >= x.em); }), 'linha do tempo do mais recente para o mais antigo');
 ok(await p.evaluate(() => { const n = Loja.nivel('ex_rita'); return typeof n.nome === 'string' && n.n === Loja.concluidos('ex_rita'); }), 'nível calculado pelos trabalhos concluídos');
 ok(await p.evaluate(() => { const c = Loja.confirmadas('ex_rita'); return Object.values(c).every(n => n >= 1); }), 'competências confirmadas por avaliações de 4 ou 5');
-ok(await p.isVisible('[data-a="imprimir-cv"]'), 'há o botão do currículo em PDF');
+await perfTab('sobre'); ok(await p.isVisible('[data-a="imprimir-cv"]'), 'há o botão do currículo em PDF');
 ok(await p.evaluate(() => { const t = Loja.pessoa('ex_rita'); t.links = ['https://exemplo.pt/rita']; return true; }), 'preparar ligações');
-await p.evaluate(() => { location.hash = '#pessoa/ex_rita'; }); await p.waitForTimeout(150);
+await p.evaluate(() => { location.hash = '#pessoa/ex_rita'; }); await p.waitForTimeout(150); await pesTab('sobre');
 ok(await p.isVisible('.ligacoes-ext a[rel~="noopener"]'), 'ligações externas abrem à parte e sem passar dados');
-ok(await p.evaluate(() => [...document.querySelectorAll('.chip.area svg')].length > 0), 'as áreas têm ícone');
+ok(await p.evaluate(() => [...document.querySelectorAll('.areasniv img')].length > 0), 'cada área tem o seu desenho');
 await p.evaluate(() => { delete Loja.pessoa('ex_rita').links; });
-await tab('Rede'); await p.selectOption('#pes-ord', 'nome');
+await tab('Rede'); await abrirFiltro(); await p.selectOption('#pes-ord', 'nome');
 ok(await p.evaluate(() => { const n = [...document.querySelectorAll('#pes-lista .pes b')].map(x => x.textContent); return n.every((x, i) => i === 0 || n[i - 1].localeCompare(x, 'pt') <= 0); }), 'ordenar freelancers por nome');
 await p.selectOption('#pes-ord', 'sugeridos');
 await perfTab('painel'); if (await p.isVisible('[data-a="pn-sep"][data-s="res"]')) await p.click('[data-a="pn-sep"][data-s="res"]');
@@ -550,7 +558,7 @@ ok(await p.isVisible('.feed .post:has-text("exportar SVG")'), 'publicar aparece 
 ok(await p.evaluate(() => Loja.publicarPost({ texto: 'Vídeo', video: 'https://site-estranho.com/x' }).erro), 'vídeo só de YouTube, Vimeo ou Drive');
 { const prim = p.locator('.feed .post:has-text("Padaria do Largo")').first();
   await prim.locator('[data-a="reagir"]').click(); ok(await p.evaluate(() => Loja.reacoesDe('ps1').minha === 'gosto'), 'reagir com «Gosto»');
-  await p.locator('.feed .post:has-text("Padaria do Largo") [data-a="escolher-reacao"]').first().click(); await p.click('.reacoes-esc [data-r="bravo"]');
+  await prim.locator('[data-a="post-menu"]').click(); await p.click('#pm-re'); await p.click('.reacoes-esc [data-r="bravo"]');
   ok(await p.evaluate(() => Loja.reacoesDe('ps1').minha === 'bravo'), 'mudar para outra reação');
   await p.locator('.feed .post:has-text("Padaria do Largo") .post-a [data-a="abrir-comentarios"]').first().click();
   await p.fill('#com-ps1', 'Gosto muito das cores!'); await p.press('#com-ps1', 'Enter'); await p.waitForTimeout(150);
@@ -573,8 +581,8 @@ ok(await p.evaluate(() => Loja.enviadas().length === 1), 'pedido de ligação en
   ok(await p.evaluate(u => Loja.estadoLigacao(u) === 'ligado' && Loja.ligados().includes(u), alvo), 'a outra pessoa aceita e ficam ligados');
   await p.evaluate(u => { location.hash = '#pessoa/' + u; }, alvo); await p.waitForTimeout(200);
   ok(await p.isVisible('.rede-cab [data-a="mensagem-direta"]'), 'o perfil de uma ligação tem «Mensagem»');
-  if (await p.isVisible('.comp [data-a="validar"]')) { await p.locator('.comp [data-a="validar"]').first().click(); ok(await p.evaluate(u => Object.values(Loja.validacoesDe(u)).some(l => l.includes(DB.eu)), alvo), 'validar uma competência'); }
-  await p.click('[data-a="escrever-testemunho"]'); await p.fill('#ts-t', 'Trabalhámos juntos no jornal da escola e foi sempre pontual.'); await p.click('.folha .btn.pri');
+  await pesTab('sobre'); if (await p.isVisible('.comp [data-a="validar"]')) { await p.locator('.comp [data-a="validar"]').first().click(); ok(await p.evaluate(u => Object.values(Loja.validacoesDe(u)).some(l => l.includes(DB.eu)), alvo), 'validar uma competência'); }
+  await pesTab('aval'); await p.click('[data-a="escrever-testemunho"]'); await p.fill('#ts-t', 'Trabalhámos juntos no jornal da escola e foi sempre pontual.'); await p.click('.folha .btn.pri');
   ok(await p.evaluate(u => DB.testemunhos.some(t => t.alvo === u && t.uid === DB.eu && t.visivel === false), alvo), 'recomendação escrita fica escondida até a pessoa aceitar');
   ok(await p.evaluate(u => DB.visitas.some(v => v.alvo === u && v.uid === DB.eu), alvo), 'ver um perfil fica nas visitas da pessoa');
   await p.click('.rede-cab [data-a="mensagem-direta"]'); await p.waitForTimeout(150);
@@ -584,14 +592,14 @@ ok(await p.evaluate(() => Loja.enviadas().length === 1), 'pedido de ligação en
   ok(await p.evaluate(u => Loja.conversaFechada(DB.conversas.find(x => !x.pedidoId && x.uids.includes(u))), alvo), 'sem ligação, a conversa direta fecha');
 }
 // perfil
-await tab('Perfil'); await p.click('[data-a="perf-tab"][data-t="resumo"]').catch(() => {});
+await perfTab('sobre');
 await p.locator('[data-a="editar-cabecalho"]').first().click(); await p.fill('#cb-d', 'Estudante de Multimédia · Vídeo e 3D'); await p.check('[name="cb-a"][value="estagio"]'); await p.click('.folha .btn.pri');
-ok(await p.isVisible('.destaque:has-text("Vídeo e 3D")') && await p.isVisible('.aberto:has-text("Estágios")'), 'frase de destaque e «aberto a» no perfil');
+ok(await p.isVisible('.destaque:has-text("Vídeo e 3D")') && await p.isVisible('.rede-cab:has-text("estágios")'), 'frase de destaque e «aberto a» no perfil');
 await p.click('[data-a="nova-formacao"]'); await p.fill('#fo-e', 'Escola Profissional da Lousã'); await p.fill('#fo-c', 'Multimédia'); await p.fill('#fo-d', '2024'); await p.fill('#fo-a', '2027'); await p.click('.folha .btn.pri');
 ok(await p.isVisible('.exp:has-text("Escola Profissional da Lousã")'), 'formação no perfil');
 ok(await p.evaluate(() => !!Loja.guardarFormacao({ escola: 'X Y', de: '2027', ate: '2024' }).erro), 'ano de fim antes do início é recusado');
 ok(await p.evaluate(() => { const id = Loja.postsDe(DB.eu)[0].id; return !!Loja.destacar('post', id).ok; }), 'destacar uma publicação no perfil');
-await p.evaluate(() => desenhar()); ok(await p.isVisible('.destaques .dest'), 'os destaques aparecem no perfil');
+await p.evaluate(() => desenhar()); await perfTab('resumo'); ok(await p.isVisible('.destaques .dest'), 'os destaques aparecem no perfil');
 // grupos
 await tab('Rede'); await p.click('[data-a="rede-seg"][data-s="grupos"]');
 await p.click('[data-a="ver-grupo"][data-id="gr1"]'); await p.click('[data-a="entrar-grupo"]');
@@ -611,7 +619,7 @@ await p.evaluate(() => { F.pedSeg = 'abertos'; F.redeSeg = 'pessoas'; desenhar()
 
 // ---------- 0.14: estudo (dúvidas, sessões de estudo, conversas de grupo) ----------
 await tab('Estudo');
-ok(await p.locator('.duv-c').count() >= 3, 'o Estudo mostra as dúvidas de exemplo (tutorial)'); await overflow('Estudo'); await acess('estudo');
+ok(await p.locator('[data-a="ver-duvida"]').count() >= 3, 'o Estudo mostra as dúvidas de exemplo (tutorial)'); await overflow('Estudo'); await acess('estudo');
 await p.click('[data-a="nova-duvida"]'); await p.fill('#dv-t', 'Como se calcula a energia cinética de um corpo?'); await p.selectOption('#dv-a', 'fq'); await p.selectOption('#dv-e', '715'); await p.click('.folha .btn.pri');
 ok(await p.isVisible('h1:has-text("energia cinética")') && await p.isVisible('.chip.exame:has-text("715")'), 'fazer uma pergunta com disciplina e exame');
 ok(!(await p.isVisible('[data-a="responder-duvida"]')) && await p.evaluate(() => !!Loja.responderDuvida(Loja.duvidas({ estado: 'minhas' })[0].id, 'Uma resposta qualquer aqui.').erro), 'não se responde à própria dúvida');
@@ -629,9 +637,9 @@ ok(await p.evaluate(() => { const eu = DB.eu; Loja.usarComo('ex_tiago'); const r
 await p.evaluate(() => desenhar());
 ok(await p.isVisible('.dresp.escolhida:has-text("verbo haver")') && await p.locator('.dresp').first().evaluate(e => e.classList.contains('escolhida')), 'a resposta escolhida aparece primeiro');
 ok(await p.evaluate(() => Loja.numerosDuvidas(DB.eu).escolhidas === 1), 'o perfil conta as respostas escolhidas');
-await p.click('.back'); await p.selectOption('#dv-exame', '635');
-ok(await p.locator('.duv-c').count() === 1 && await p.isVisible('.duv-c:has-text("exponencial")'), 'filtrar dúvidas por exame nacional'); await p.selectOption('#dv-exame', '');
-ok(await p.isVisible('.duv-c:has-text("exponencial") .chip.ok'), 'a dúvida resolvida mostra «Resolvida»');
+await p.click('#vista [data-a="voltar"] >> nth=0'); await abrirFiltro(); await p.selectOption('#dv-exame', '635');
+ok(await p.locator('[data-a="ver-duvida"]').count() === 1 && await p.isVisible('[data-a="ver-duvida"]:has-text("exponencial")'), 'filtrar dúvidas por exame nacional'); await p.selectOption('#dv-exame', '');
+ok(await p.isVisible('[data-a="ver-duvida"]:has-text("exponencial") .chip.ok'), 'a dúvida resolvida mostra «Resolvida»');
 // sessões de estudo
 await p.click('[data-a="estudo-seg"][data-s="sessoes"]');
 ok(await p.locator('.ses-c').count() >= 2, 'as sessões de exemplo aparecem'); await overflow('sessões'); await acess('sessões');
@@ -650,7 +658,7 @@ ok(await p.evaluate(() => {
 }) === true, 'trabalho retirado do portefólio fica nos apagados e volta ao repor');
 ok(await p.evaluate(() => !!Loja.marcarSessao({ titulo: 'Sessão no passado', quando: Date.now() - 3600000, duracao: 60, formato: 'online', lugares: 4 }).erro), 'sessão no passado é recusada');
 ok(await p.evaluate(() => !!Loja.inscrever(Loja.sessoes({ minhas: true }).find(s => s.uid === DB.eu).id).erro), 'quem marca não se inscreve na própria sessão');
-await p.click('.back'); await p.click('.ses-c:has-text("Funções para o exame")'); await p.click('[data-a="inscrever"]');
+await p.click('#vista [data-a="voltar"] >> nth=0'); await p.click('.ses-c:has-text("Funções para o exame")'); await p.click('[data-a="inscrever"]');
 ok(await p.evaluate(() => Loja.inscrito('se1') && Loja.livres(Loja.sessao('se1')) === 9), 'inscrever-me numa sessão conta o lugar');
 ok(await p.evaluate(() => DB.avisos.some(a => a.para === 'ex_helena' && a.alvo.t === 'sessao')), 'quem marcou é avisado da inscrição');
 ok(await p.isVisible('[data-a="sessao-ics"]'), 'juntar a sessão ao calendário');
@@ -671,7 +679,7 @@ await p.evaluate(() => { F.estSeg = 'duvidas'; F.estEstado = 'todas'; desenhar()
 // ---------- definições, limites, dados e conta ----------
 await perfTab('defs'); await p.click('[data-a="texto"][data-t="grande"]'); ok(await p.evaluate(() => document.documentElement.classList.contains('grande')), 'texto maior'); await overflow('texto maior'); await p.click('[data-a="texto"][data-t="normal"]');
 await perfTab('defs'); await p.click('[data-a="tema"][data-t="claro"]'); await shot('perfil-claro'); await tab('Início'); await shot('inicio-claro');
-await p.reload(); ok(await p.isVisible('#vista .fc-trab') && await p.evaluate(() => document.documentElement.classList.contains('claro')), 'dados e tema ficam guardados');
+await p.reload(); ok(await p.isVisible('#vista .pxpn') && await p.evaluate(() => document.documentElement.classList.contains('claro')), 'dados e tema ficam guardados');
 for (const a of ['como-funciona', 'instalar', 'novidades', 'regras']) { await perfTab('defs'); await p.click(`[data-a="${a}"]`); ok(await p.isVisible('.folha'), 'abre ' + a); await p.keyboard.press('Escape'); }
 await perfTab('conta'); await p.click('[data-a="exportar"]'); await p.waitForTimeout(300); ok(await p.isVisible('#toast') || await p.isVisible('.folha textarea'), 'copiar os meus dados'); await p.keyboard.press('Escape');
 const lim = await p.evaluate(() => { let r; for (let i = 0; i < 6; i++) r = Loja.publicarPedido({ tipo: 'projeto', area: 'video', titulo: 'Pedido de teste ' + i, precisa: 'Texto com mais de quinze letras.', objetivo: 'Um objetivo qualquer.', naoNota: true }); return r.erro || ''; });

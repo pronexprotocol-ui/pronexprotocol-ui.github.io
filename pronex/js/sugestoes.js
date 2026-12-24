@@ -59,5 +59,8 @@ const SUG = (() => {
   // tocar num lembrete abre o que ele sugere
   const mostrar = id => { const i = P.IDEIAS.find(x => x.id === id); if (i) fazer(i); };
   { const h = () => { const m = /^#ideia\/([a-z0-9-]+)$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname + location.search); mostrar(m[1]); }; addEventListener('hashchange', h); addEventListener('load', () => setTimeout(h, 400)); if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.tipo === 'ideia') mostrar(e.data.id); }); }
-  return { quer, definir, objetivos, cartao, ligarCartao, atualizar };
+  // a ideia do dia, para o sino: muda à meia-noite e não repete as que a pessoa já abriu há pouco
+  const PECA = { logotipo: 'design', video: 'video', cartaz: 'design', modelo3d: 'modelacao3d', programa: 'python', pedido: 'trabalhos', perfil: 'foto', foto: 'foto', hca: 'quadro', 'curso-duvida': 'comunidade', 'ajudar-app': 'ideia', 'exame-treino': 'teste', 'exame-erros': 'rever', 'notas-cartoes': 'cartoes', 'notas-aula': 'aula' };
+  const deHoje = () => { const i = P.ordenar({ quer: quer(), vistas: ler().vistas, tem: {} })[0]; return i ? { id: i.id, t: P.texto(i.t, FOCO.nome(FOCO.id())), p: P.texto(i.p, FOCO.nome(FOCO.id())), b: i.b, peca: PECA[i.id] || 'ideia' } : null; };
+  return { quer, definir, objetivos, cartao, ligarCartao, atualizar, deHoje, mostrar };
 })();

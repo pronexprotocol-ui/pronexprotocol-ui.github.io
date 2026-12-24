@@ -16,7 +16,7 @@ const APP = path.resolve(AQUI, '../../../pronex_link');
 const SAIDA = path.join(AQUI, 'resultados');
 const PROJETO = 'demo-pronex', AUTH = 'http://127.0.0.1:9099', FS = 'http://127.0.0.1:8080', PORTA = 8798;
 const TEL = { width: 390, height: 844 }, PC = { width: 1280, height: 800 };
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const CONFIG = `window.FIREBASE_CONFIG={apiKey:"fake-api-key",authDomain:"${PROJETO}.firebaseapp.com",projectId:"${PROJETO}",appId:"1:1:web:1"};window.PRONEX_EMULADOR={auth:"${AUTH}",host:"127.0.0.1",porta:8080};`;
 // O email do administrador é o das regras (assim o ensaio não fica desatualizado).
 const ADMIN_EMAIL = (readFileSync(path.resolve(AQUI, '../regras/firestore.rules'), 'utf8').match(/token\.get\('email', ''\) == '([^']+)'/) || [])[1];
@@ -27,6 +27,8 @@ const servidor = createServer(async (req, res) => {
   // A app PRONEX usa o manifesto do site (../site.webmanifest), que no site publicado está na raiz: aqui serve-se o de fonte/.
   if (p === '/site.webmanifest') { res.writeHead(200, { 'content-type': 'application/manifest+json' }); res.end(await readFile(new URL('../../../fonte/site.webmanifest', import.meta.url))); return; }
   if (p === '/' || p === '') p = '/index.html';
+  if (p === '/favicon.ico') { res.writeHead(200, { 'content-type': 'image/x-icon' }); res.end(await readFile(new URL('../../../fonte/favicon.ico', import.meta.url))); return; }
+  if (/^\/pronex\/disc\/[a-z_]+\.json$/.test(p) && existsSync(path.join(APP, '..', p))) { res.writeHead(200, { 'content-type': 'application/json' }); res.end(await readFile(path.join(APP, '..', p))); return; }   // a pesquisa também lê o índice das aulas
   if (p === '/config.js') { res.writeHead(200, { 'content-type': TIPOS['.js'] }); res.end(CONFIG); return; }
   const f = path.join(APP, p.startsWith('/comum/') ? '..' : '', p);   // comum/ (peças, ícones, estilo) fica ao lado das apps
   if (!f.startsWith(p.startsWith('/comum/') ? path.join(APP, '../comum') : APP) || !existsSync(f)) { res.writeHead(404); res.end('não existe'); return; }
@@ -65,16 +67,20 @@ async function abrir(browser, tam, nome) {
   page.on('console', m => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|ERR_|net::/.test(t)) erros.push(`[${nome}] ${t.slice(0, 300)}`); if (/escrita recusada|leitura de/.test(t)) erros.push(`[${nome}] ${t.slice(0, 1500)}`);
     // uma recusa por ritmo que o reenvio automático resolveu (11 s depois) não é um problema: sai da lista
     const re = /reenvio aceite (.+)$/.exec(t); if (re) { const ks = re[1].split('|'); for (let i = erros.length - 1; i >= 0; i--) if (erros[i].startsWith(`[${nome}]`) && /escrita recusada/.test(erros[i]) && ks.every(k => erros[i].includes(k))) { erros.splice(i, 1); break; } } });
+  // as Definições e a Conta estão dobradas por assunto: antes de cada toque abrem-se todas
+  for (const m of ['click', 'fill', 'check']) { const o = page[m].bind(page); page[m] = async (...x) => { await page.evaluate(() => { if (typeof NAV !== 'undefined' && NAV.v === 'perfil' && !NAV.sub && ['defs', 'conta', 'painel'].includes(F.perfTab)) { document.querySelectorAll('#vista details').forEach(d => { d.open = true; }); document.querySelectorAll('#vista .dob-c').forEach(d => { d.hidden = false; }); } }).catch(() => {}); return o(...x); }; }
   await page.goto(`http://127.0.0.1:${PORTA}/`);
   return { ctx, page, nome };
 }
 const ve = (page, sel, t = 8000) => page.locator(sel).first().waitFor({ state: 'visible', timeout: t }).then(() => true).catch(() => false);
-// O menu da PRONEX (js/marca.js): cada ecrã abre-se pelo separador e, dentro dele, pela linha de ecrãs (telemóvel) ou pela barra lateral (computador).
-const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Conversas'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
+// O menu da PRONEX (js/marca.js): cada ecrã abre-se pelo separador e, dentro dele, pela linha de ecrãs que fica por baixo dos separadores.
+const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Mensagens'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
+// 9.0: o pedido é uma pergunta de cada vez; aqui mostram-se todas juntas
+const novoPedido = async page => { await page.click('#vista .pxpn [data-a="novo-pedido"]'); await page.evaluate(() => { document.querySelectorAll('.folha .passo-c').forEach(x => { x.hidden = false; }); const n = document.querySelector('.folha .passo-n'); if (n) n.remove(); }); };
 const nav = async (page, nome, pc) => {
   const [t, e] = ECRAS[nome];
   if (nome === 'Estudo') return page.evaluate(() => ir('estudo'));   // «Estudar» abre no Study; as Dúvidas são o único ecrã dele que vive aqui
-  await page.click(`${pc ? '#snav' : '#tabbar'} > a:has-text("${t}")`); await page.click(`${pc ? '#snav .pxf' : '#pxn'} a:has-text("${e}")`);
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.click(`${pc ? '#snav' : '#tabbar'} > a:has-text("${t}")`); await page.click(`#pxn a:has-text("${e}")`);
 };
 async function entrar(page, email, nome, tipo = 'aluno') {
   await page.waitForSelector('#f-email', { timeout: 30000 });
@@ -85,7 +91,7 @@ async function entrar(page, email, nome, tipo = 'aluno') {
   await page.fill('#en-curso', tipo === 'professor' ? 'Matemática' : '11.º, Multimédia');
   await page.check('#en-idade'); await page.check('#en-regras'); await page.click('#f-perfil .btn.pri');
   await page.waitForSelector('.folha .passosg', { timeout: 20000 }); await page.click('.folha .btn.pri');
-  await page.waitForSelector('#vista .fc-trab', { timeout: 20000 });
+  await page.waitForSelector('#vista .pxpn', { timeout: 20000 });
 }
 const foto = async (page, nome) => page.screenshot({ path: path.join(SAIDA, `link-${nome}.png`) });
 
@@ -139,7 +145,7 @@ async function principal() {
     ok(await ve(rui.page, '.pxc .av'), 'o perfil mostra o avatar ao estilo da Pronex_Study');
 
     // ---------- Ana publica ----------
-    await ana.page.click('#vista .fc-trab [data-a="novo-pedido"]');
+    await novoPedido(ana.page);
     await ana.page.fill('#np-titulo', T);
     await ana.page.fill('#np-precisa', 'Um logótipo com uma nota musical, a cores e a uma cor.');
     await ana.page.fill('#np-objetivo', 'Usar nos cartazes e nas redes sociais do clube.');
@@ -161,7 +167,7 @@ async function principal() {
     ok(await ve(rui.page, 'text=A tua proposta foi enviada'), 'Rui envia a proposta');
 
     // ---------- Ana recebe, responde e escolhe ----------
-    ok(await ve(ana.page, '#sino .dot', 15000), 'Ana recebe o aviso em tempo real');
+    ok(await ve(ana.page, '#pxavis .pxb', 15000), 'Ana recebe o aviso em tempo real');
     ok(await ve(ana.page, '.prop:has-text("Entrega em 5 dias")', 15000), 'a proposta aparece no pedido da Ana');
     // 5.0: um só sino. O que o professor manda no Study (coleção notifs) aparece ao lado da proposta do Rui
     await escrever('notifs/ensaio_sino', { titulo: 'Teste de Matemática na sexta', texto: 'Revê a matéria do módulo P1.', alvo: 'todos', tipo: 'aviso', por: 'equipa', criadoEm: new Date() });
@@ -206,8 +212,8 @@ async function principal() {
     ok(await ve(ana.page, '.passos li.feito:has-text("Concluído")'), 'Ana conclui e avalia');
     await nav(rui.page, 'Perfil', true);
     ok(await ve(rui.page, `.peca:has-text("${T}")`, 15000), 'o trabalho entra no portefólio do Rui');
-    ok(await ve(rui.page, '.selos:has-text("Primeiro trabalho")'), 'Rui ganha o selo do primeiro trabalho');
-    await nav(rui.page, 'Início', true); await rui.page.click('.passo:has-text("Falta avaliares quem pediu")');
+    await rui.page.click('[data-a="perf-tab"][data-t="sobre"]'); ok(await ve(rui.page, '.selos:has-text("Primeiro trabalho")'), 'Rui ganha o selo do primeiro trabalho');
+    await nav(rui.page, 'Início', true); await rui.page.click('.mao .pxp:has-text("Falta avaliares quem pediu")');
     await rui.page.click('[data-a="avaliar-dono"]'); await rui.page.click('.folha [data-n="5"]'); await rui.page.click('.folha form .btn.pri');
     ok(await ve(rui.page, '.card:has-text("Avaliação de quem pediu")'), 'Rui avalia quem pediu'); await foto(rui.page, '03-perfil');
 
@@ -216,7 +222,7 @@ async function principal() {
     await entrar(prof.page, PROF, 'Prof. Helena', 'professor'); ok(true, 'professor confirmado entra como professor');
     await nav(prof.page, 'Rede'); await prof.page.click('.pesb:has-text("Rui Matos")');
     await prof.page.click('[data-a="recomendar"]'); await prof.page.fill('#ft-t', 'O Rui é cuidadoso e cumpre os prazos que combina.'); await prof.page.click('.folha form .btn.pri');
-    ok(await ve(prof.page, '.card:has-text("Recomendações de professores")'), 'professor publica a recomendação');
+    await prof.page.click('[data-a="pes-tab"][data-t="aval"]'); ok(await ve(prof.page, '.card:has-text("Recomendações de professores")'), 'professor publica a recomendação');
 
     // ---------- «visto» (só com as duas pessoas de acordo) ----------
     await nav(ana.page, 'Perfil'); await ana.page.click('[data-a="perf-tab"][data-t="defs"]'); await ana.page.click('[data-a="visto"]');
@@ -228,7 +234,7 @@ async function principal() {
     // ---------- denúncia e moderação ----------
     await nav(ana.page, 'Pedidos'); await ana.page.click('[data-a="ped-seg"][data-s="abertos"]');
     await nav(prof.page, 'Início');
-    await prof.page.click('#vista .fc-trab [data-a="novo-pedido"]'); await prof.page.fill('#np-titulo', 'Vídeo do clube de Matemática');
+    await novoPedido(prof.page); await prof.page.fill('#np-titulo', 'Vídeo do clube de Matemática');
     await prof.page.fill('#np-precisa', 'Um vídeo curto com imagens das sessões do clube.'); await prof.page.fill('#np-objetivo', 'Mostrar o clube aos alunos novos.'); await prof.page.check('#np-nota'); await prof.page.click('.folha form .btn.pri');
     ok(await ve(ana.page, '.pedb:has-text("Vídeo do clube")', 15000), 'o pedido do professor aparece à Ana');
     await ana.page.click('.pedb:has-text("Vídeo do clube")');
@@ -277,7 +283,7 @@ async function principal() {
     ok(await ve(adm.page, '.pnrow:has-text("Prof. Rui Gomes")', 15000), 'o pedido de professor aparece no painel');
     await adm.page.click('.pnrow:has-text("Prof. Rui Gomes") [data-a="pn-prof"][data-ok="1"]');
     ok(await ate(async () => !!(await lerDoc('link_professores/' + PROF2))), 'o administrador confirma o professor');
-    await p2.page.reload(); await p2.page.waitForSelector('#vista .fc-trab', { timeout: 20000 });
+    await p2.page.reload(); await p2.page.waitForSelector('#vista .pxpn', { timeout: 20000 });
     await nav(p2.page, 'Perfil'); await p2.page.click('[data-a="perf-tab"][data-t="conta"]'); await p2.page.click('[data-a="passar-professor"]');
     ok(await ate(async () => { const d = await lerDoc('link_pessoas/' + uP2); return !!(d && d.fields.tipo.stringValue === 'professor'); }), 'depois de confirmado, passa a professor');
     await p2.ctx.close();
@@ -293,9 +299,9 @@ async function principal() {
     await adm.page.click('.pnrow:has-text("Rui Matos") [data-a="pn-suspender"]');
     await adm.page.click('.folha [data-dias="1"]'); await adm.page.fill('#sp-m', 'Ensaio de suspensão'); await adm.page.click('.folha .btn.perigo');
     ok(await ate(async () => !!(await lerDoc('bans/' + uRui))), 'a suspensão fica em bans/{uid}');
-    await rui.page.reload(); await rui.page.waitForSelector('#demo.susp, #vista .fc-trab', { timeout: 20000 });
+    await rui.page.reload(); await rui.page.waitForSelector('#demo.susp, #vista .pxpn', { timeout: 20000 });
     ok(await ve(rui.page, '#demo.susp', 10000), 'o Rui vê o aviso de conta suspensa');
-    await nav(rui.page, 'Início', true); await rui.page.click('#vista .fc-trab [data-a="novo-pedido"]');
+    await nav(rui.page, 'Início', true); await novoPedido(rui.page);
     await rui.page.fill('#np-titulo', 'Cartaz para a festa de Natal'); await rui.page.fill('#np-precisa', 'Um cartaz A3 com as horas e o local da festa.');
     await rui.page.fill('#np-objetivo', 'Afixar nos corredores da escola.'); await rui.page.check('#np-nota'); await rui.page.click('.folha form .btn.pri');
     ok(await ve(rui.page, '.folha .erro:has-text("suspensa")'), 'conta suspensa não publica');
@@ -304,8 +310,8 @@ async function principal() {
     ok(await ate(async () => !(await lerDoc('bans/' + uRui))), 'o administrador retira a suspensão');
 
     // ---------- equipa com contas: a Ana procura 2 pessoas, escolhe o Rui e junta a professora ----------
-    await rui.page.reload(); await rui.page.waitForSelector('#vista .fc-trab', { timeout: 20000 });
-    await nav(ana.page, 'Início'); await ana.page.click('#vista .fc-trab [data-a="novo-pedido"]'); await ana.page.click('.folha [data-tipo="equipa"]'); await ana.page.selectOption('#np-vagas', '2');
+    await rui.page.reload(); await rui.page.waitForSelector('#vista .pxpn', { timeout: 20000 });
+    await nav(ana.page, 'Início'); await novoPedido(ana.page); await ana.page.click('.folha [data-tipo="equipa"]'); await ana.page.selectOption('#np-vagas', '2');
     await ana.page.fill('#np-titulo', 'Equipa para o jornal da escola'); await ana.page.fill('#np-precisa', 'Procuro quem escreva e quem paginar o jornal do período.');
     await ana.page.fill('#np-objetivo', 'Publicar o jornal no fim do período.'); await ana.page.check('#np-nota'); await ana.page.click('.folha form .btn.pri');
     // ritmo das publicações: se a app pedir para esperar, espera os segundos indicados e tenta outra vez
@@ -347,7 +353,7 @@ async function principal() {
     await rui.page.click('#post-' + psId + ' [data-a="reagir"]');
     ok(await ate(async () => !!(await lerDoc('link_reacoes/' + psId + '_' + uRui)), 15000), 'o Rui reage (documento próprio no servidor)');
     await rui.page.click('#post-' + psId + ' .post-a [data-a="abrir-comentarios"]'); await rui.page.fill('#com-' + psId, 'Ficou mesmo bem!'); await rui.page.press('#com-' + psId, 'Enter');
-    ok(await ve(ana.page, '#post-' + psId + ' .post-n :text("1 comentário")', 20000), 'o comentário do Rui chega à Ana');
+    ok(await ve(ana.page, '#post-' + psId + ' [data-a="abrir-comentarios"][aria-label="Comentar, 1"]', 20000), 'o comentário do Rui chega à Ana');
     await rui.page.evaluate(u => Loja.pedirLigacao(u, 'Fizemos o cartaz juntos.'), uAna);
     await nav(ana.page, 'Rede'); await ana.page.click('[data-a="rede-seg"][data-s="ligacoes"]');
     ok(await ve(ana.page, '[data-a="aceitar-ligacao"]', 20000), 'o convite de ligação do Rui chega à Ana');
@@ -375,8 +381,8 @@ async function principal() {
     if (!dvId) console.log('  · ana (diag):', await ana.page.evaluate(() => JSON.stringify({ toast: (document.querySelector('#toast') || {}).textContent, folha: !!document.querySelector('.folha'), nav: NAV, duvidas: DB.duvidas.length })).catch(e => e.message));
     ok(!!dvId && await ate(async () => !!(await lerDoc('link_duvidas/' + dvId)), 25000), 'a Ana faz uma pergunta e fica no servidor');
     await nav(rui.page, 'Estudo', true);
-    ok(await ve(rui.page, '.duv-c:has-text("média ponderada")', 20000), 'a dúvida chega ao Rui ao abrir o Estudo');
-    await rui.page.click('.duv-c:has-text("média ponderada")'); await rui.page.click('[data-a="responder-duvida"]');
+    ok(await ve(rui.page, '[data-a="ver-duvida"]:has-text("média ponderada")', 20000), 'a dúvida chega ao Rui ao abrir o Estudo');
+    await rui.page.click('[data-a="ver-duvida"]:has-text("média ponderada")'); await rui.page.click('[data-a="responder-duvida"]');
     await rui.page.fill('#rd-t', 'Multiplica cada nota pelo seu peso, soma tudo e divide pela soma dos pesos.'); await rui.page.click('.folha form .btn.pri');
     ok(await ate(async () => !!(await lerDoc('link_respostas/' + dvId + '_' + uRui)), 15000), 'a resposta do Rui fica no servidor');
     ok(await ate(async () => ana.page.evaluate(id => DB.avisos.some(a => a.alvo && a.alvo.t === 'duvida' && a.alvo.id === id), dvId), 20000), 'a Ana é avisada da resposta');
@@ -416,7 +422,7 @@ async function principal() {
     await ana.page.click('[data-a="sair"]');
     ok(await ve(ana.page, '#f-email', 15000), 'sair volta ao ecrã de entrada');
     await ana.page.fill('#en-email', ANA); await ana.page.fill('#en-pass', PASS); await ana.page.click('#f-email .btn.pri');
-    ok(await ve(ana.page, '#vista .fc-trab', 20000), 'voltar a entrar abre a app com o perfil guardado');
+    ok(await ve(ana.page, '#vista .pxpn', 20000), 'voltar a entrar abre a app com o perfil guardado');
     await foto(ana.page, '04-inicio');
   } finally { await browser.close(); servidor.close(); }
   console.log(erros.length ? '\nPROBLEMAS:\n' + erros.join('\n') : '\nPronex_Link: ensaio sem erros.');

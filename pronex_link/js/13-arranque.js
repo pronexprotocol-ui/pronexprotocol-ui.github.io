@@ -10,17 +10,13 @@ function aplicarTema() {
   const claro = DB.tema === 'claro' || (DB.tema === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches), h = document.documentElement;
   h.classList.toggle('poupar', poupanca());
   h.classList.toggle('claro', claro); h.classList.toggle('grande', DB.texto === 'grande'); h.classList.toggle('contraste', altoContraste());
-  const m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', claro ? '#F4F5FA' : '#090B1A');
+  const m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', claro ? '#F4F6FF' : '#0A0F2C');
 }
 function pintarBarras() {
   const eu = Loja.eu(); if (!eu) return;
   const av = Loja.avisosPorLer() + AvisosStudy.porLer(), pontos = { conversas: Loja.totalNaoLidas() + Loja.salasPorLer(), trabalhos: Loja.convites().length };
-  const pq = $('#procurar'); if (pq && !pq.innerHTML) pq.innerHTML = ico('procurar');
   window.pxMenu.pintar({ v: NAV.v, pontos, avisos: av });
   guardarResumo(eu, pontos, av);
-  $('#sino').innerHTML = ico('sino') + (av ? '<span class="dot">' + av + '</span>' : '');
-  $('#sino').setAttribute('aria-label', av ? 'Avisos, ' + av + ' por ler' : 'Avisos');
-  $('#sidecard').innerHTML = avatar(eu) + '<div><b>' + esc(eu.nome) + '</b><span>' + esc(rotuloTipo(eu)) + '</span></div>';
   // Faixa no topo: na demonstração diz quem está a usar a app; com conta, só aparece se a conta estiver suspensa.
   const sp = Loja.bloqueadoPorSuspensao();
   $('#demo').hidden = Nuvem.ativa() && !sp;
@@ -43,8 +39,8 @@ window.addEventListener('hashchange', () => { if (/^#(perguntar|procurar|area\/[
 window.pxMenu.abrir = v => ACOES.ir({ v });   // a mesma ação dos outros botões: fecha folhas e repõe os separadores do ecrã
 window.pxMenu.procurar = () => ACOES.procurar({});
 window.pxMenu.avisos = () => ACOES.avisos({});
+window.pxMenu.aoTema = v => { if (DB) Loja.tema(v); document.documentElement.classList.toggle('claro', v === 'claro'); aplicarTema(); };
 // O nome que o ecrã tem no menu (js/marca.js)
-const nomeEcra = v => { for (const t of window.pxMenu.menu) for (const s of t.subs) if (s[1] === 'freelancer' && s[2] === v) return s[0] === 'Resumo' ? t.nome : s[0]; return 'PRONEX'; };
 // O resumo do dia, para o Início da PRONEX (o site) mostrar «O teu dia» (js/marca.js, pxResumo). Só números. Na demonstração não se guarda.
 function guardarResumo(eu, pontos, avisos) {
   if (!Nuvem.ativa()) return;
@@ -60,6 +56,8 @@ function talvezCarregarRede() {
   const k = NAV.v + '/' + (sub.t || '') + '/' + (sub.id || sub.uid || '') + '/' + F.pedSeg + '/' + F.redeSeg + '/' + F.estSeg;
   if (rede && k !== ultimoEcraRede) Nuvem.carregarRede(); ultimoEcraRede = k;
 }
+// 9.0: nas Definições e na Conta vê-se só a lista dos temas
+const TEMA = { tema: '' }, PECAD = { 'Aparência': 'design', 'Poupar dados': 'nuvem', 'O que achas da app?': 'ideia', Privacidade: 'cadeado', 'As tuas respostas rápidas': 'texto', 'Avisos no dispositivo': 'sino', '«Visto» nas conversas': 'comunidade', 'Alertas de pedidos novos': 'alvo', 'Pessoas bloqueadas': 'cuidado', Ajuda: 'pergunta', 'Precisas de ajuda?': 'comunidade', 'Cópia dos teus dados': 'nuvem', 'Apagar a conta': 'cuidado' };
 function desenhar(topo) {
   talvezCarregarRede();
   const eu = DB && (!Nuvem.ativa() || Nuvem.estado() === 'dentro') ? Loja.eu() : null, app = $('#app'), ent = $('#entrada');
@@ -84,17 +82,18 @@ function desenhar(topo) {
   document.body.classList.toggle('chat-aberto', emChat && !!NAV.sub);
   pintarBarras();
   v.innerHTML = NAV.v === 'pedidos' ? ecraPedidos() : NAV.v === 'freelancers' ? ecraRede() : NAV.v === 'estudo' ? ecraEstudo() : NAV.v === 'conversas' ? ecraConversas() : NAV.v === 'perfil' ? ecraPessoa(DB.eu) : NAV.v === 'trabalhos' ? ecraTrabalhos() : ecraInicio();
+  if (NAV.v === 'perfil' && !NAV.sub && (F.perfTab === 'defs' || F.perfTab === 'conta')) { if (F.alertasAbertos) TEMA.tema = 'Alertas de pedidos novos'; pxDobrar(v, [...v.querySelectorAll('.perfil-c .card')].filter(c => c.querySelector(':scope>h2')), PECAD, TEMA); }
   if (topo && !poupanca()) { v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); } // ao mudar de ecrã, o conteúdo entra com suavidade
   if (poupanca()) v.querySelectorAll('img[loading="lazy"]').forEach(im => { const b = document.createElement('button'); b.type = 'button'; b.className = 'img-poupada'; b.textContent = 'Mostrar imagem'; b.addEventListener('click', ev => { ev.stopPropagation(); b.replaceWith(im); }); im.replaceWith(b); });
-  const sub = NAV.sub, ped = sub && sub.t === 'pedido' ? Loja.pedido(sub.id) : null, pes = sub && sub.t === 'pessoa' ? Loja.pessoa(sub.uid) : null, n = pintarContagem();
-  document.title = (n ? '(' + n + ') ' : '') + (ped ? ped.titulo : pes ? pes.nome : sub && sub.t === 'conversa' ? 'Conversa' : sub && sub.t === 'post' ? 'Publicação' : sub && sub.t === 'grupo' ? ((Loja.grupo(sub.id) || {}).nome || 'Grupo') : sub && sub.t === 'vaga' ? ((Loja.vaga(sub.id) || {}).titulo || 'Vaga') : sub && sub.t === 'duvida' ? ((Loja.duvida(sub.id) || {}).titulo || 'Dúvida') : sub && sub.t === 'sessao' ? ((Loja.sessao(sub.id) || {}).titulo || 'Sessão de estudo') : sub && sub.t === 'sala' ? ((Loja.sala(sub.id) || {}).nome || 'Conversa de grupo') : nomeEcra(NAV.v)) + ' · PRONEX';
+  v.querySelectorAll('.seg,.filtros').forEach(l => { const a = l.querySelector('[aria-pressed="true"]'); if (a && l.scrollWidth > l.clientWidth) l.scrollLeft = Math.max(0, a.offsetLeft - l.offsetLeft - 20); });   // o separador escolhido fica à vista
+  pintarContagem(); document.title = 'PRONEX';
   try { const h = hashDe(NAV); if (location.hash !== h) history.replaceState(null, '', h); } catch (e) { /* sem histórico */ }
   verNovidades();
   if (!topo) Object.keys(porEnviar).forEach(id => { const el = document.getElementById(id); if (el) el.value = porEnviar[id]; });
   if (fid && !topo) { const el = document.getElementById(fid); if (el) { el.focus({ preventScroll: true }); if (pos != null) try { el.setSelectionRange(pos, pos); } catch (e) { /* campo sem cursor */ } } }
   if (emChat) {
     const ch = $('#chat'), lv = $('#cv-lista'); if (lv) lv.scrollTop = lvTop; window.scrollTo(0, 0);
-    if (ch) { const fim = topo || chFim || chId !== (NAV.sub ? NAV.sub.id : ''); ch.scrollTop = fim ? ch.scrollHeight : chTop; if (fim) requestAnimationFrame(() => { ch.scrollTop = ch.scrollHeight; }); }
+    if (ch) { const fim = topo || chFim || chId !== (NAV.sub ? NAV.sub.id : ''); ch.scrollTop = fim ? ch.scrollHeight : chTop; if (fim) { requestAnimationFrame(() => { ch.scrollTop = ch.scrollHeight; }); ch.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => { ch.scrollTop = ch.scrollHeight; }, { once: true }); }); } }
     if (NAV.sub && NAV.sub.t === 'conversa') Loja.marcarLida(NAV.sub.id); else if (NAV.sub && NAV.sub.t === 'sala') Loja.marcarLidaSala(NAV.sub.id);
   } else if (topo) window.scrollTo(0, 0);
   if (Loja.semEspaco()) toast('Este dispositivo está sem espaço: a última alteração pode não ter ficado guardada.');
@@ -285,4 +284,5 @@ pintarRede();
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha) mostrarVersaoNova(); });
   }
 })();
-
+// 9.0: «Filtrar» fica aberto enquanto a pessoa mexe nos filtros (o ecrã redesenha-se a cada escolha)
+document.addEventListener('toggle', e => { if (e.target && e.target.classList && e.target.classList.contains('afinar')) F.afinar = e.target.open; }, true);

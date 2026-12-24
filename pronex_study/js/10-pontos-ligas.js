@@ -67,7 +67,7 @@ const X16=(()=>{
   tierOf=function(){const t=myTier();return{name:TIERN[t],col:TIERC[t],next:TIERN[t+1]||null,need:0};};
   if(typeof TIERS!=='undefined'){TIERS.length=0;TIERN.forEach((n,i)=>TIERS.push([i,n,TIERC[i]]));}
   const medals=u=>{const m=(PREM[u]||{}).medalhas||{};return{o:N(m.ouro),p:N(m.prata),b:N(m.bronze)};};
-  const medalStr=u=>{const m=medals(u);return(m.o?'🥇'+m.o+' ':'')+(m.p?'🥈'+m.p+' ':'')+(m.b?'🥉'+m.b:'');};
+  const medalStr=u=>{const m=medals(u);const n=m.o+m.p+m.b;return n?n+(n===1?' medalha':' medalhas'):'';};
   function endsIn(){const now=new Date(),mon=new Date(weekId(now)+'T00:00:00');mon.setDate(mon.getDate()+7);const h=Math.max(0,Math.round((mon-now)/36e5));return h>=48?Math.floor(h/24)+' dias':h+' h';}
 
   /* ---------- ranking ---------- */
@@ -92,7 +92,9 @@ const X16=(()=>{
   function arrow(prev,u,i){if(!prev)return'';const a=prev[u];if(!a)return'<em class="x16ar new" title="Novo desde ontem">novo</em>';const d=a-(i+1);
     return d>0?'<em class="x16ar up" title="Subiu '+d+' desde ontem">▲'+d+'</em>':d<0?'<em class="x16ar down" title="Desceu '+(-d)+' desde ontem">▼'+(-d)+'</em>':'<em class="x16ar same" aria-hidden="true">–</em>';}
   function sub(u,p){return'Nível '+(N(p.nivel)||levelOf(N(p.xp)).n)+(N(p.streak)?' · '+N(p.streak)+' dia'+(N(p.streak)>1?'s':''):'')+(medalStr(u)?' · '+medalStr(u):'')+(p.curso&&p.curso!==ME.curso?' · '+esc(p.curso):'');}
-  const HINT={liga:'O teu grupo desta semana. Conta o XP ganho desde segunda-feira.',week:'XP ganho desde segunda-feira, por toda a turma. Os 3 primeiros ganham medalha e moedas.',month:'XP ganho desde o dia 1 deste mês.',all:'Ordenado pelo XP total.',acc:'Percentagem de respostas certas. Só entra quem já fez 20 ou mais exercícios.',seq:'Dias seguidos a cumprir o estudo.',tema:'XP ganho nesta disciplina.'};
+  const HINT={liga:'O teu grupo desta semana. Conta o XP ganho desde segunda-feira.',week:'XP ganho desde segunda-feira, por toda a gente. Os 3 primeiros ganham medalha e moedas.',month:'XP ganho desde o dia 1 deste mês.',all:'Ordenado pelo XP total.',acc:'Percentagem de respostas certas. Só entra quem já fez 20 ou mais exercícios.',seq:'Dias seguidos a cumprir o estudo.',tema:'XP ganho nesta disciplina.'};
+  /* 9.0: a cor do painel é a da liga em que estás */
+  const LGCOR=['#FF9A52','#C0B2FF','#FFCC33','#6DBBFF','#35D6A4'];
   function ligaCard(lst){const t=myTier(),g=myGroup(),n=lst.length,z=zona(n),me=lst.findIndex(x=>x.u===uid);
     let line;if(!g)line=LG?'Entras num grupo na próxima atualização das ligas (todas as madrugadas).':'As ligas começam com a primeira atualização (todas as madrugadas).';
     else if(me<0)line='Estás no grupo, mas o teu perfil ainda não carregou.';
@@ -101,31 +103,31 @@ const X16=(()=>{
       else if(t<4&&me>=z){const tgt=lst[z-1],gap=Math.max(1,tgt.s-lst[me].s+1);line='Faltam <b>'+gap+' XP</b> para entrares na zona de subida.';}
       else if(t===4)line='Estás na liga mais alta. Mantém-te fora dos '+z+' últimos.';
       if(down)line='<b>Zona de descida</b> · ganha XP para saíres dos '+z+' últimos.';}
-    return'<div class="card x16lgc"><button type="button" class="x16embb" id="x16-lad" aria-label="Como funcionam as ligas">'+X10.emblem(TIERN[t],62)+'</button><div class="x16lgt"><div class="eyebrow">A tua liga · acaba daqui a '+endsIn()+'</div><b class="x16tc" style="--tc:'+TIERC[t]+'">Liga '+TIERN[t]+'</b><span>'+line+'</span></div><button type="button" class="x15more x16pts" id="x16-pts">Os teus pontos</button><div class="pxlg" role="img" aria-label="As cinco ligas, da mais baixa para a mais alta: '+TIERN.join(', ')+'. Estás na Liga '+TIERN[t]+'.">'+TIERN.map((n,i)=>'<span class="'+(i===t?'eu':i<t?'ja':'')+'">'+pxPeca(PXL[n],i===t?56:44)+n+'</span>').join('')+'</div></div>';}
+    return pxPainel({cor:LGCOR[t],figura:PXL[TIERN[t]],nome:'Liga '+TIERN[t],frase:line,cima:'<span class="pxtag">Acaba daqui a '+endsIn()+'</span>',acoes:'<button type="button" class="pxb1 p" id="x16-lad">Como funciona</button><button type="button" class="pxb1 p v" id="x16-pts">Os meus pontos</button>'});}
   function syncLine(){const P=(typeof MYP!=='undefined'&&MYP)||PERFIS[uid],S=stats();
     /* 1.19: se o perfil não chegou ao servidor, a pessoa sabe porquê (antes via a sua linha e julgava que estava no ranking) */
     const why=c=>c==='permission-denied'?(fbUser&&!fbUser.emailVerified?'confirma o teu email':(!ME.ranking?'ativa «Aparecer no ranking» nas Definições':'confirma a hora do telemóvel (automática) e abre a app com internet')):'abre a app com internet';
-    if(!P){if(typeof MYP==='undefined'||MYP===undefined)return'';return'<div class="x16sync" role="status" style="border-color:var(--x8-warn,#f5a524)">Ainda não estás no ranking da turma: '+why(window.SYNC_ERR)+'. Os teus pontos ficam guardados e entram quando isso estiver resolvido.</div>';}
+    if(!P){if(typeof MYP==='undefined'||MYP===undefined)return'';return'<div class="x16sync" role="status" style="border-color:var(--x8-warn,#f5a524)">Ainda não estás no ranking: '+why(window.SYNC_ERR)+'. Os teus pontos ficam guardados e entram quando isso estiver resolvido.</div>';}
     if(window.SYNC_ERR&&window.SYNC_ERR!=='unavailable')return'<div class="x16sync" role="status">Os pontos não estão a chegar ao ranking: '+why(window.SYNC_ERR)+'. Não perdes nada: entram assim que der.</div>';
     const srv=N(P.xp);const wk=weekId(Date.now()),wsrv=P.wk===wk?N(P.wxp):0;
     if(srv>=S.xp&&wsrv<Math.min(week(),srv))return'<div class="x16sync" role="status">A enviar os pontos desta semana para o ranking: '+wsrv.toLocaleString('pt-PT')+' de '+week().toLocaleString('pt-PT')+' XP…</div>';
     if(srv<S.xp)return'<div class="x16sync" role="status">A enviar os teus pontos para o ranking: '+srv.toLocaleString('pt-PT')+' de '+S.xp.toLocaleString('pt-PT')+' XP…</div>';
-    return'<div class="x16sync ok" role="status">✓ Os teus pontos estão atualizados no ranking</div>';}
+    return'';}
   function rankHTML(){
     /* 1.33: sem grupo de liga (ainda não foi feito), mostra-se o ranking da turma desta semana em vez de um ecrã vazio */
-    let semGrupo='';if(R.mode==='liga'&&!list().length){R.mode='week';semGrupo='<div class="x16sync" role="status">O teu grupo da liga é feito de madrugada. Até lá, este é o ranking da turma desta semana.</div>';}
+    let semGrupo='';if(R.mode==='liga'&&!list().length){R.mode='week';semGrupo='<div class="x16sync" role="status">O teu grupo da liga é feito de madrugada. Até lá, vês o ranking desta semana.</div>';}
     const lst=list(),prev=snap(lst),me=lst.findIndex(x=>x.u===uid);
     if(R.mode==='week'&&me>=0)L.set('x16-wpos',{wk:weekId(Date.now()),p:me+1});
     let h=ligaCard(R.mode==='liga'?lst:ligaList());
     /* 1.20: separadores em dois níveis (antes 7 em duas linhas): Liga · Turma (semana/mês/sempre) · Recordes (acerto/sequência/tema) */
-    const GR=[['liga','A tua liga',['liga']],['turma','Turma',['week','month','all']],['rec','Recordes',['acc','seq','tema']]],gr=GR.find(g=>g[2].includes(R.mode))||GR[1];
+    const GR=[['liga','A tua liga',['liga']],['turma','Todos',['week','month','all']],['rec','Recordes',['acc','seq','tema']]],gr=GR.find(g=>g[2].includes(R.mode))||GR[1];
     h+='<div class="x16modes x20g" role="tablist" aria-label="Ranking">'+GR.map(([k,n,ms])=>'<button type="button" role="tab" data-x20g="'+k+'" aria-selected="'+(gr[0]===k)+'">'+n+'</button>').join('')+'</div>';
     if(gr[2].length>1)h+='<div class="x20sub" role="tablist" aria-label="'+gr[1]+'">'+gr[2].map(k=>'<button type="button" role="tab" data-x16m="'+k+'" aria-selected="'+(R.mode===k)+'">'+({week:'Esta semana',month:'Este mês',all:'Desde sempre',acc:'Acerto',seq:'Sequência',tema:'Por disciplina'})[k]+'</button>').join('')+'</div>';
     if(R.mode==='tema')h+='<div class="x16f">'+RDISC.map(t=>'<button type="button" class="x16c" data-x16t="'+t+'" aria-pressed="'+(R.tema===t)+'"'+(RCURTO[t]?' aria-label="'+t+'"':'')+'>'+(RCURTO[t]||t)+'</button>').join('')+'</div>';
     h+=semGrupo+syncLine();
-    if(!lst.length)h+='<div class="x8empty">'+NEX8('dormir',100)+'<b>'+(R.mode==='acc'?'Ainda ninguém tem 20 exercícios':R.mode==='liga'?'Ainda não tens grupo':'Ainda ninguém está aqui')+'</b><p>'+(R.mode==='acc'?'Quem fizer 20 exercícios entra neste ranking.':R.mode==='liga'?'Os grupos são feitos de madrugada. Entretanto vê o ranking da semana.':'Faz exercícios para ganhar XP e aparecer em primeiro.')+'</p><button class="x8p l sm" type="button" data-ir="home">Fazer exercícios agora</button></div>';
+    if(!lst.length)h+='<div class="x8empty">'+NEX8('dormir',100)+'<b>'+(R.mode==='acc'?'Ainda ninguém tem 20 exercícios':R.mode==='liga'?'Ainda não tens grupo':'Ainda ninguém está aqui')+'</b><p>'+(R.mode==='acc'?'Quem fizer 20 exercícios entra neste ranking.':R.mode==='liga'?'Os grupos são feitos de madrugada. Vê o ranking da semana.':'Faz exercícios para ganhar XP e aparecer em primeiro.')+'</p><button class="x8p l sm" type="button" data-ir="home">Fazer exercícios agora</button></div>';
     else{const n=lst.length,z=zona(n),t=myTier();
-      if(R.mode!=='liga'&&lst.length>=3&&lst[2].s>0){const pc=(x,i)=>'<button type="button" class="x16pc x16p'+(i+1)+'" data-user="'+esc(x.u)+'">'+(i===0?'<span class="x16crown" aria-hidden="true">♛</span>':'')+avatar(x.p.nick,x.p.cor,i===0?'lg':'',x.p.foto)+'<b>'+esc(x.p.nick)+(x.u===uid?' (tu)':'')+'</b><small>'+unit(x.s)+'</small><div class="x16step"><span>'+(i+1)+'</span></div></button>';
+      if(R.mode!=='liga'&&lst.length>=3&&lst[2].s>0){const pc=(x,i)=>'<button type="button" class="x16pc x16p'+(i+1)+'" data-user="'+esc(x.u)+'">'+(i===0?pxPeca('trofeu',54):'')+avatar(x.p.nick,x.p.cor,i===0?'lg':'',x.p.foto)+'<b>'+esc(x.p.nick)+(x.u===uid?' (tu)':'')+'</b><small>'+unit(x.s)+'</small><div class="x16step"><span>'+(i+1)+'</span></div></button>';
         h+='<div class="x16pod" aria-label="Pódio">'+pc(lst[1],1)+pc(lst[0],0)+pc(lst[2],2)+'</div>';}
       const zc=i=>R.mode!=='liga'?'':(t<4&&i<z?' zup':t>0&&i>=n-z?' zdown':'');
       const row=(x,i,cls)=>'<button type="button" class="x16row'+(x.u===uid?' me':'')+(i<3&&R.mode!=='liga'?' t'+(i+1):'')+zc(i)+(cls||'')+'" data-user="'+esc(x.u)+'"><span class="x16pos">'+(1+lst.filter(y=>y.s>x.s).length)+'</span>'+arrow(prev,x.u,i)+avatar(x.p.nick,x.p.cor,'',x.p.foto)+'<div class="x16nm"><b>'+esc(x.p.nick)+(x.u===uid?' (tu)':'')+'</b><span>'+sub(x.u,x.p)+'</span></div><span class="x16sc">'+unit(x.s)+'</span></button>';
@@ -135,14 +137,14 @@ const X16=(()=>{
       else if(me===0&&lst.length>1&&lst[0].s>0)h+='<div class="x20gap top"><b>Estás em 1.º</b> com '+unit(lst[0].s-lst[1].s)+' de vantagem sobre '+esc(lst[1].p.nick)+'.</div>';
       let rows='';lst.slice(0,100).forEach((x,i)=>{if(pod&&i<3)return;
         /* 1.25: as legendas das zonas ficam ANTES das linhas a que se referem */
-        if(R.mode==='liga'&&t<4&&i===0)rows+='<div class="x16zl up">▲ Zona de subida · os '+z+' primeiros sobem para a Liga '+TIERN[t+1]+'</div>';
+        if(R.mode==='liga'&&t<4&&i===0)rows+='<div class="x16zl up">Sobem para a Liga '+TIERN[t+1]+'</div>';
         if(R.mode==='liga'&&i===(t<4?z:0)&&n-(t>0?z:0)>i)rows+='<div class="x16zl mid">Ficam na Liga '+TIERN[t]+'</div>';
-        if(R.mode==='liga'&&t>0&&i===n-z&&n-z>0)rows+='<div class="x16zl down">▼ Zona de descida · os '+z+' últimos descem para a Liga '+TIERN[t-1]+'</div>';rows+=row(x,i);});
+        if(R.mode==='liga'&&t>0&&i===n-z&&n-z>0)rows+='<div class="x16zl down">Descem para a Liga '+TIERN[t-1]+'</div>';rows+=row(x,i);});
       h+='<div class="x16list">'+rows+'</div>';
       if(me>=0)h+='<div class="x16mine" aria-hidden="true">'+row(lst[me],me,' sticky').replace('<button type="button" ','<button type="button" tabindex="-1" ')+'</div>';}
-    h+='<p class="hint">'+HINT[R.mode]+' Os pontos atualizam-se sozinhos a cada exercício. Podes sair do ranking no teu perfil.</p>';
+    h+='<p class="hint">'+HINT[R.mode]+'</p>';
     /* 1.20: convidar a turma direto do ranking (código QR) */
-    h+='<button type="button" class="x20inv" id="x20-inv"><img src="icons/qr.png" alt="" width="56" height="56"><span><b>Falta alguém da turma?</b><small>Mostra o código QR ou envia o link da app.</small></span><i aria-hidden="true">›</i></button>';return h;}
+    h+='<button type="button" class="x20inv" id="x20-inv"><img src="icons/qr.png" alt="" width="56" height="56"><span><b>Convida alguém</b></span></button>';return h;}
   function bindRank(el){const r=()=>renderComm();
     el.querySelectorAll('[data-x16m]').forEach(b=>b.onclick=()=>{R.mode=b.dataset.x16m;L.set('x16-rmode',R.mode);L.set('x20-sub-'+(['acc','seq','tema'].includes(R.mode)?'rec':'turma'),R.mode);r();});
     el.querySelectorAll('[data-x20g]').forEach(b=>b.onclick=()=>{const g=b.dataset.x20g;R.mode=g==='liga'?'liga':L.get('x20-sub-'+g,g==='rec'?'acc':'week');L.set('x16-rmode',R.mode);r();});

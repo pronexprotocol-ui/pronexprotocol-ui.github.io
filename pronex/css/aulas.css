@@ -1,34 +1,15 @@
 /* Pronex_Study · aulas.css (7.0)
    1. índice de «Aprender»   2. página de uma aula   3. perguntas rápidas e glossário   4. cartão do tópico   5. pistas
    Usa as cores e os níveis de fundo de comum/pronex.css. --xd é a cor da matéria. */
-
 /* ---------- 1. Índice ---------- */
 .apr{display:grid;gap:16px;max-width:1180px}
-.apr .pagehead{margin:0}
-.apr-seg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;width:100%;padding:20px 14px 20px 20px;border:0;border-radius:26px;color:#fff;font:inherit;text-align:left;cursor:pointer;overflow:hidden;
-  background:radial-gradient(22rem 14rem at 100% 0,color-mix(in srgb,var(--xd) 82%,#fff 4%),transparent 70%),linear-gradient(135deg,#1B1F5C,#12143F);box-shadow:var(--luz),var(--sombra)}
-.apr-seg .px3d{grid-column:2;grid-row:1;width:116px;height:116px}
-.apr-seg>span{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
-.apr-seg small{font:600 13px/1.3 var(--f-body);color:#D9DEFF}
-.apr-seg b{font:800 clamp(21px,5.6vw,29px)/1.12 var(--f-display);letter-spacing:-.015em;text-wrap:balance}
-.apr-seg em{font:400 15px/1.45 var(--f-body);color:#E6E9FF;text-wrap:pretty}
-.apr-go{display:inline-flex;align-items:center;gap:8px;margin-top:9px;min-height:46px;padding:0 18px;border-radius:15px;background:#fff;color:#141A5A;font:800 16px/1 var(--f-display);box-shadow:0 4px 0 #B9C3EE;transition:transform .1s ease,box-shadow .1s ease}
-button.apr-seg:active .apr-go{transform:translateY(4px);box-shadow:0 0 0 #B9C3EE}
-.apr-seg.feito{cursor:default}
-.apr-bar{display:flex;gap:10px}
 .apr-pq{flex:1;min-width:0;position:relative;display:block}
 .apr-pq svg{position:absolute;left:15px;top:50%;margin-top:-9px;color:var(--muted);pointer-events:none}
 html body .apr-pq input{width:100%;min-height:48px;padding:0 14px 0 42px;border-radius:15px;background:var(--surface);color:var(--ink);font:400 16px/1.2 var(--f-body)}
-.apr-bar .btn{flex:none;white-space:nowrap}
-.apr .xdyears{margin:0}
-.apr-prog{display:flex;align-items:center;gap:12px;margin:0;font:600 14px/1.2 var(--f-body);color:var(--muted)}
-.apr-prog span{flex:1;height:9px;border-radius:99px;background:var(--surface2);overflow:hidden}
-.apr-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--xd),color-mix(in srgb,var(--xd) 55%,#7FDDFF));transform-origin:0 50%;transform:scaleX(var(--p))}
 .apr-temas{display:grid;gap:10px}
 .tm{border-radius:22px;background:var(--surface);box-shadow:var(--luz),var(--sombra)}
 .tm>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:72px;padding:12px 18px 12px 14px;border-radius:22px;cursor:pointer;list-style:none}
 .tm>summary::-webkit-details-marker{display:none}
-.tm-n{display:grid;place-items:center;width:42px;height:46px;font:800 17px/1 var(--f-display);color:#fff;background:linear-gradient(165deg,color-mix(in srgb,var(--xd) 72%,#1B1F5C),color-mix(in srgb,var(--xd) 34%,#1B1F5C));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .tm>summary b{display:block;font:700 17px/1.25 var(--f-display);color:var(--ink);text-wrap:balance}
 .tm>summary small{display:block;margin-top:2px;font:400 13.5px/1.4 var(--f-body);color:var(--muted)}
 .tm>summary em{font:600 13px/1 var(--f-body);color:var(--muted);white-space:nowrap}
@@ -41,38 +22,20 @@ html body .apr-pq input{width:100%;min-height:48px;padding:0 14px 0 42px;border-
 .apr-temas li small{display:block;margin-top:2px;font:400 13.5px/1.35 var(--f-body);color:var(--muted)}
 .apr-temas li>button>svg{color:var(--dim);flex:none}
 /* o cristal do tópico: apagado por ler, com cor depois de lido, com brilho depois de praticado */
-.apr-c{flex:none;display:grid;place-items:center;width:44px;height:50px;background:var(--g) center/100% 100% no-repeat;color:var(--dim)}
-.apr-c.on{color:#fff}
-.apr-c svg{width:20px;height:20px}
-.apr-c.apaga{filter:saturate(.35) brightness(.85)}
-.apr-con{display:grid;gap:10px;margin-top:8px}.apr-con h2{margin:0;font:800 19px/1.3 var(--f-display)}
 .apr-nada{margin:0;padding:18px;border-radius:18px;background:var(--surface);color:var(--muted)}
 @media (min-width:900px){
-  .apr-seg{padding:26px 30px;grid-template-columns:minmax(0,1fr) auto}.apr-seg .px3d{width:168px;height:168px;margin:-10px 6px -10px 0}
   .apr-temas{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .apr-temas>.tm[open]{grid-column:1/-1}.apr-temas>.tm[open]>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}   /* 8.2: o tema aberto usa a linha toda; antes ficava um buraco ao lado */
 }
-
 #v-module>.sect{display:grid;gap:14px}#v-module .pxp{margin-top:0}
 /* o mesmo tema, com o trilho de cristais lá dentro (página de cada matéria) */
 .tms{display:grid;gap:12px}
 .tms .trail{padding-top:4px;padding-bottom:18px;margin:0;overflow:hidden}
 @media (min-width:1100px){.tms.col{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
-
 /* ---------- 2. Uma aula ---------- */
 .au{--lado:0px;max-width:1080px;font:400 17px/1.62 var(--f-body);color:var(--ink)}
 .au-barra{position:fixed;left:0;right:0;top:0;height:4px;z-index:60;pointer-events:none}
-.au-barra i{display:block;height:100%;background:linear-gradient(90deg,var(--xd),#7FDDFF);transform-origin:0 50%;transform:scaleX(0)}
-.au-topo{display:grid;gap:14px;padding:14px 16px 16px;border-radius:26px;color:#fff;background:radial-gradient(24rem 16rem at 100% 10%,color-mix(in srgb,var(--xd) 80%,#fff 4%),transparent 72%),linear-gradient(135deg,#1B1F5C,#12143F);box-shadow:var(--luz),var(--sombra)}
-.au-nav{display:flex;justify-content:space-between;gap:8px}
-.au-tit{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:0 4px}
-.au-tit p{margin:0;font:600 13.5px/1.35 var(--f-body);color:#DDE2FF}
-.au-tit h1{margin:4px 0 6px;font:800 clamp(25px,7vw,40px)/1.08 var(--f-display);letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere;color:#fff}
-.au-tit .px3d{width:96px;height:96px;margin-right:-4px}
-.au-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0;padding:0;list-style:none}
-.au-tres li{display:flex;align-items:center;justify-content:center;gap:6px;min-height:34px;border-radius:11px;background:rgba(8,10,32,.42);font:600 13.5px/1 var(--f-body);color:#D3D9FF}
-.au-tres li.aqui{background:rgba(255,255,255,.18);color:#fff}
-.au-tres li.ja{color:#8BF2CF}
+.au-barra i{display:block;height:100%;background:var(--xd);transform-origin:0 50%;transform:scaleX(0)}
 .au-txt{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:18px;min-width:0}
 .au-txt>*,.au-f>*{min-width:0}
 .au h2{margin:0 0 6px;font:800 21px/1.25 var(--f-display);letter-spacing:-.01em;text-wrap:balance}
@@ -124,19 +87,15 @@ html body .apr-pq input{width:100%;min-height:48px;padding:0 14px 0 42px;border-
 .au .lendo{outline:2px solid color-mix(in srgb,var(--xd) 70%,#fff);outline-offset:6px;border-radius:18px}
 /* o fim: praticar, dúvida e aulas vizinhas */
 .au-seg{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:6px}
-.au-fez{display:flex;align-items:center;gap:14px}.au-fez h2{margin:0 0 2px}.au-fez p{color:var(--muted);font-size:15.5px;line-height:1.45}
 .au-seg .btn{justify-content:center;white-space:normal;text-align:center;line-height:1.25;padding-block:10px;min-height:52px;font-size:16.5px;gap:8px}
 .au-seg .btn .pxnex{margin:-4px 0}
-.au-vz{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.au-vz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .au-vz button{display:flex;flex-direction:column;gap:3px;min-height:70px;padding:12px 14px;border:0;border-radius:18px;background:var(--surface);box-shadow:var(--luz);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .au-vz button:hover{background:var(--surface2)}
 .au-vz .d{text-align:right;align-items:flex-end}
 .au-vz small{font:600 13px/1.2 var(--f-body);color:var(--muted)}.au-vz b{font:700 15.5px/1.3 var(--f-display);text-wrap:balance}
 .au-font{font-size:14px;color:var(--muted)}.au-font .au-liga{min-height:32px;font-size:14px}
 .au-lado{display:none}
-@media (min-width:900px){
-  .au-topo{padding:20px 24px 22px}.au-tit .px3d{width:148px;height:148px;margin:-14px 8px -8px 0}.au-tres{max-width:440px}
-}
 @media (min-width:1180px){
   .au-col{display:grid;grid-template-columns:minmax(0,720px) 240px;gap:56px;align-items:start}
   .au-lado{display:block;position:sticky;top:26px;margin-top:22px}
@@ -149,7 +108,6 @@ html body .apr-pq input{width:100%;min-height:48px;padding:0 14px 0 42px;border-
 .au-f{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;font-size:16.5px}
 .au-f .serve{outline:2px solid var(--xd);outline-offset:8px;border-radius:14px}
 .au-f .au-def.serve,.au-f .au-b.ex.serve{outline-offset:3px;border-radius:22px}
-
 /* ---------- 3. Perguntas rápidas e palavras ---------- */
 .au-ps,.au-gl{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.au-ps>h2,.au-gl>h2{margin:0}
 .au-pg{padding:16px 18px 18px;border-radius:22px;background:var(--surface);box-shadow:var(--luz),var(--sombra)}
@@ -163,7 +121,6 @@ html body .apr-pq input{width:100%;min-height:48px;padding:0 14px 0 42px;border-
 .au-op .ok{background:var(--ok-soft);box-shadow:inset 0 0 0 2px var(--ok)}
 .au-op .mal{background:var(--bad-soft);box-shadow:inset 0 0 0 2px var(--bad)}
 .au-re:not(:empty){margin-top:12px;font-size:16px}.au-re ol{margin:6px 0 0;padding-left:22px}
-
 /* ---------- 4. O cartão de um tópico ---------- */
 .at{display:grid;gap:14px}
 .at-t{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;font:600 14.5px/1.35 var(--f-body);color:var(--muted)}
@@ -178,7 +135,6 @@ html body .apr-pq input{width:100%;min-height:48px;padding:0 14px 0 42px;border-
 .at-p .rec small{color:#E7E3FF}
 .at-o{display:flex;flex-wrap:wrap;gap:8px}
 .at>.au-liga{justify-self:start}
-
 /* ---------- 5. Pistas durante um exercício ---------- */
 .aj-l{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
 #v-play .aj-l{margin:14px 0 0}
@@ -199,18 +155,7 @@ html body .xdopt.risca{opacity:.5;text-decoration:line-through}
   .au-passos .novo{animation:auEntra .34s cubic-bezier(.2,1,.3,1) both}
   @keyframes auEntra{from{opacity:0;transform:translateY(8px)}}
 }
-
 /* ---------- 6. O Nex: o que se pode pedir ---------- */
-.nxv{display:grid;gap:16px;padding:4px 0 8px;margin:auto 0}
-.nxv-o{display:flex;align-items:center;gap:12px}
-.nxv-o>:first-child{flex:none;margin:0}
-.nxv-o p{flex:1;margin:0;font:700 19px/1.3 var(--f-display);color:var(--ink);text-wrap:balance}
-.nxv-g{display:grid;gap:8px}
-.nxv-g button{display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 14px 6px 10px;border:0;border-radius:18px;background:var(--surface2);box-shadow:var(--luz);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:transform .12s ease}
-.nxv-g button:hover{background:var(--raise)}.nxv-g button:active{transform:scale(.985)}
-.nxv-g span{min-width:0;display:flex;flex-direction:column;gap:2px}
-.nxv-g b{font:700 16px/1.25 var(--f-display)}.nxv-g small{font:400 14px/1.35 var(--f-body);color:var(--muted)}
-@media (min-width:760px){.nxv-g{grid-template-columns:repeat(2,minmax(0,1fr))}.nxv{max-width:820px;margin:auto;width:100%}.nxv-o p{font-size:23px}}
 
 /* ---------- 9. Aulas gravadas, casos e objetivos (8.1) ---------- */
 #au-video:empty{display:none}

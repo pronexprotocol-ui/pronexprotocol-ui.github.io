@@ -18,13 +18,13 @@ for (const f of ordem.concat('sw.js')) {
   inicio.push([linha, f]); partes.push(t); linha += t.split('\n').length;
 }
 // O que é comum às duas partes (comum/pronex.js e comum/icones.js) define globais com window.X = … ou var X
-const COMUM = Object.fromEntries([...readFileSync(path.join(APP, '../comum/pronex.js'), 'utf8').matchAll(/window\.(px\w+|PX\w+) =/g)].map(m => m[1]).concat('PXNEX', 'pxAbertura', 'PXI', 'pxIco', 'pxMenu', 'module').map(k => [k, 'writable']));
+const COMUM = Object.fromEntries([...readFileSync(path.join(APP, '../comum/pronex.js'), 'utf8').matchAll(/window\.(px\w+|PX\w+) =/g)].map(m => m[1]).concat('PXNEX', 'pxAbertura', 'PXI', 'pxIco', 'pxMenu', 'pxBarra', 'pxProcurar', 'pxComunidade', 'module').map(k => [k, 'writable']));
 const regras = { 'no-undef': 'error', 'no-dupe-keys': 'error', 'no-redeclare': 'error', 'no-unreachable': 'error', 'no-self-assign': 'error', 'no-dupe-else-if': 'error', 'no-unsafe-finally': 'error', 'no-unused-vars': ['error', { vars: 'all', args: 'none', caughtErrors: 'none' }] };
 const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, ...COMUM } }, rules: regras }] });
 const sw = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.serviceworker } }, rules: regras }] });
 const [r] = await eslint.lintText(partes.join('\n'), { filePath: 'app.js' });
 // comum/ corre em módulos próprios (IIFE): verifica-se à parte
-const rc = await Promise.all(['icones.js', 'pronex.js'].map(f => eslint.lintText(readFileSync(path.join(APP, '../comum', f), 'utf8'), { filePath: f })));
+const rc = await Promise.all(['icones.js', 'pronex.js', 'comunidade.js'].map(f => eslint.lintText(readFileSync(path.join(APP, '../comum', f), 'utf8'), { filePath: f })));
 const [r2] = await sw.lintText(readFileSync(path.join(APP, 'sw.js'), 'utf8'), { filePath: 'sw.js' });
 const onde = n => { let f = '', b = 1; for (const [l, nome] of inicio) if (l <= n) { f = nome; b = l; } return f + ':' + (n - b + 1); };
 const msgs = r.messages.map(m => onde(m.line) + '  ' + m.message + ' (' + m.ruleId + ')').concat(rc.flatMap(([x]) => x.messages.filter(m => m.ruleId !== 'no-redeclare').map(m => 'comum/' + path.basename(x.filePath) + ':' + m.line + '  ' + m.message))).concat(r2.messages.map(m => 'sw.js:' + m.line + '  ' + m.message + ' (' + m.ruleId + ')'));

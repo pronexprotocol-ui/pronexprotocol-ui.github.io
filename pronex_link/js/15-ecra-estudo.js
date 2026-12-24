@@ -10,10 +10,8 @@ const quandoSessao = s => dataLonga(s.quando) + ', ' + hora(s.quando) + '–' + 
 
 /* ---------- peças ---------- */
 function cartaoDuvida(d) {
-  const q = Loja.pessoa(d.uid), n = Loja.respostasDe(d.id).length;
-  return '<button type="button" class="card duv-c" data-a="ver-duvida" data-id="' + esc(d.id) + '"><span class="duv-n' + (d.resolvida ? ' ok' : '') + '" aria-hidden="true"><b>' + n + '</b>' + (n === 1 ? 'resposta' : 'respostas') + '</span>'
-    + '<span class="duv-t"><b>' + esc(d.titulo) + '</b><span class="chips">' + chipArea(d.area) + chipExame(d.exame) + (d.resolvida ? '<span class="chip ok">' + ico('certo') + 'Resolvida</span>' : '') + (d.oculto ? '<span class="chip bad">Ocultada</span>' : '') + '</span>'
-    + '<span class="muted sm">' + esc(nomeCurto(q)) + ' · ' + quando(d.em) + '<span class="sr">, ' + nRespostas(n) + '</span></span></span></button>';
+  const n = Loja.respostasDe(d.id).length, pe = pecaArea(d.area);
+  return '<div class="ped"><button type="button" class="pedb" data-a="ver-duvida" data-id="' + esc(d.id) + '"><span class="ped-f" style="--k:' + corArea(d.area) + '">' + pxFigura(pe, 96) + '</span><span class="ped-t"><strong>' + esc(d.titulo) + '</strong><span>' + (n ? nRespostas(n) : 'Ainda sem resposta') + '</span><span class="chips">' + (d.resolvida ? '<span class="chip ok">Resolvida</span>' : '') + (d.exame ? '<span class="chip">Exame ' + esc(d.exame) + '</span>' : '') + (d.oculto ? '<span class="chip bad">Ocultada</span>' : '') + '</span></span></button></div>';
 }
 function cartaoSessao(s) {
   const q = Loja.pessoa(s.uid), l = Loja.livres(s), eu = Loja.inscrito(s.id), minha = s.uid === DB.eu, dt = new Date(s.quando);
@@ -25,14 +23,9 @@ function cartaoSessao(s) {
 // No perfil: o que a pessoa já ajudou nas dúvidas.
 function blocoEstudoPerfil(p, souEu) {
   const n = Loja.numerosDuvidas(p.uid);
-  if (!n.respostas && !souEu) return '';
+  if (!n.respostas) return '';
   return '<div class="card"><h2>Dúvidas</h2>' + (n.respostas ? '<div class="nums mini3"><div class="num"><b>' + n.respostas + '</b><span>' + (n.respostas === 1 ? 'resposta dada' : 'respostas dadas') + '</span></div><div class="num"><b>' + n.escolhidas + '</b><span>' + (n.escolhidas === 1 ? 'resolveu a dúvida' : 'resolveram a dúvida') + '</span></div><div class="num"><b>' + n.votos + '</b><span>' + (n.votos === 1 ? 'voto recebido' : 'votos recebidos') + '</span></div></div>'
     : '<p class="muted">Ainda não respondeste a dúvidas. Quem responde bem fica com a resposta no perfil.</p><button type="button" class="btn mini" data-a="ir-duvidas">Ver dúvidas por resolver</button>') + '</div>';
-}
-// Lembrete em Trabalhos > Resumo: as sessões das próximas 24 horas (e as canceladas em que estava inscrito).
-function blocoSessoesInicio() {
-  const l = Loja.proximasSessoes(); if (!l.length) return '';
-  return '<div class="card reunioes"><h2>Sessões de estudo</h2>' + l.slice(0, 3).map(s => '<button type="button" class="conv" data-a="ver-sessao" data-id="' + esc(s.id) + '">' + ico('calendario') + '<div><b>' + esc(s.titulo) + '</b><span>' + (s.cancelada ? 'Cancelada por quem a marcou' : Loja.aDecorrer(s) ? 'A decorrer · ' + esc(s.formato === 'online' ? 'Online' : s.onde) : esc(quandoSessao(s)) + ' · ' + esc(s.formato === 'online' ? 'Online' : s.onde)) + '</span></div></button>').join('') + '</div>';
 }
 
 /* ---------- ecrãs ---------- */
@@ -42,20 +35,18 @@ function ecraEstudo() {
   if (sub && sub.t === 'sessao') return ecraSessao(sub.id);
   if (sub && sub.t === 'pessoa') return ecraPessoa(sub.uid);
   const seg = SEG_ESTUDO.some(s => s[0] === F.estSeg) ? F.estSeg : 'duvidas';
-  const topo = pagina('Dúvidas e sessões') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_ESTUDO.map(s => '<button type="button" data-a="estudo-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
+  const topo = pagina('Dúvidas', '<button type="button" class="pxb1" data-a="' + (seg === 'sessoes' ? 'nova-sessao">Marcar uma sessão' : 'nova-duvida">Fazer uma pergunta') + '</button>') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_ESTUDO.map(s => '<button type="button" data-a="estudo-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
   if (seg === 'sessoes') {
     const minhas = Loja.sessoes({ minhas: true }), outras = Loja.sessoes({ area: F.estArea }).filter(s => !minhas.includes(s));
-    return topo + '<div class="acoes"><button type="button" class="btn pri" data-a="nova-sessao">' + ico('mais') + 'Marcar uma sessão</button></div>'
-      + '<p class="muted">Explicações e estudo em grupo, na escola ou online. Na app não há pagamentos: quem explica ganha experiência e reconhecimento no perfil.</p>'
+    return topo
       + (minhas.length ? '<div class="col"><h2 class="h2">As tuas sessões</h2><div class="lista">' + minhas.map(cartaoSessao).join('') + '</div></div>' : '')
       + '<div class="col"><h2 class="h2">Próximas sessões</h2>' + filtrosArea('est-area', F.estArea) + (outras.length ? '<div class="lista">' + outras.map(cartaoSessao).join('') + '</div>' : vazio('Não há sessões marcadas', 'Marca uma: escolhe a matéria, o dia, onde é e quantos lugares há.', '', 'calendario')) + '</div>';
   }
   const l = Loja.duvidas({ area: F.estArea, exame: F.estExame, estado: F.estEstado, q: F.estQ });
-  return topo + '<div class="acoes"><button type="button" class="btn pri" data-a="nova-duvida">' + ico('ajuda') + 'Fazer uma pergunta</button></div>' + ponteMateria(F.estArea)
-    + '<div class="linhaf"><label class="sr" for="dv-q">Procurar nas dúvidas</label><input type="search" id="dv-q" placeholder="Procurar nas dúvidas" value="' + esc(F.estQ) + '" autocomplete="off">'
-    + '<label class="chk">Exame <select id="dv-exame"><option value="">Todos</option>' + EXAMES.map(e => '<option value="' + e[0] + '"' + (F.estExame === e[0] ? ' selected' : '') + '>' + e[0] + ' · ' + esc(e[1]) + '</option>').join('') + '</select></label>'
-    + '<label class="chk">Mostrar <select id="dv-estado">' + ESTADOS_DUVIDA.map(e => '<option value="' + e[0] + '"' + (F.estEstado === e[0] ? ' selected' : '') + '>' + e[1] + '</option>').join('') + '</select></label></div>'
-    + filtrosArea('est-area', F.estArea)
+  return topo + filtrosArea('est-area', F.estArea)
+    + '<details class="afinar"' + (F.afinar ? ' open' : '') + '><summary>' + pxIco('filtro', 20) + 'Filtrar</summary><div><label class="procura"><span class="sr">Procurar nas dúvidas</span>' + ico('procurar') + '<input type="search" id="dv-q" placeholder="Procurar nas dúvidas" value="' + esc(F.estQ) + '" autocomplete="off"></label>'
+    + '<label class="sr" for="dv-exame">Exame</label><select id="dv-exame"><option value="">Todos os exames</option>' + EXAMES.map(e => '<option value="' + e[0] + '"' + (F.estExame === e[0] ? ' selected' : '') + '>' + e[0] + ' · ' + esc(e[1]) + '</option>').join('') + '</select>'
+    + '<label class="sr" for="dv-estado">Mostrar</label><select id="dv-estado">' + ESTADOS_DUVIDA.map(e => '<option value="' + e[0] + '"' + (F.estEstado === e[0] ? ' selected' : '') + '>' + e[1] + '</option>').join('') + '</select></div></details>' + ponteMateria(F.estArea)
     + '<div class="lista" id="duv-lista">' + (l.length ? l.slice(0, 80).map(cartaoDuvida).join('') : vazio(F.estQ || F.estExame || F.estArea || F.estEstado !== 'todas' ? 'Nenhuma dúvida com estes filtros' : 'Ainda não há dúvidas', 'Pergunta o que não percebeste numa aula ou num exame. Alunos e professores respondem.', '', 'comunidade')) + '</div>';
 }
 // 5.0: da dúvida para a matéria. Se a área tem disciplina no Study, há um cartão que abre o trilho dela.
