@@ -29,7 +29,7 @@ const browser = await chromium.launch({ executablePath: process.env.PW_EXE || un
 const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, serviceWorkers: 'block', reducedMotion: 'reduce', locale: 'pt-PT' });
 await ctx.addInitScript(() => { try { sessionStorage.setItem('pronex-splash', '1'); localStorage.setItem('x30-video', '1'); if (!localStorage.getItem('x30-foco')) localStorage.setItem('x30-foco', 'filosofia'); } catch (e) { /* sem armazenamento */ } });
 const page = await ctx.newPage(), erros = []; page.on('pageerror', e => erros.push(e.message));
-const entrar = async (h) => { await page.goto(`http://127.0.0.1:${PORTA}/pronex_study/${h || ''}`); await page.waitForFunction(() => window.XD && typeof AULAS !== 'undefined' && typeof FOCO !== 'undefined'); await page.waitForSelector('#x8onb', { timeout: 4000 }).catch(() => { }); /* a visita guiada da primeira vez não é o que se ensaia aqui */ await page.evaluate(() => { document.querySelectorAll('#x8onb').forEach(e => e.remove()); ME.nick = 'Rita'; hasProfile = true; st.onb = true; saveMeLocal(); save(); }); };
+const entrar = async (h) => { await page.goto(`http://127.0.0.1:${PORTA}/pronex/${h || ''}`); await page.waitForFunction(() => window.XD && typeof AULAS !== 'undefined' && typeof FOCO !== 'undefined'); await page.waitForSelector('#x8onb', { timeout: 4000 }).catch(() => { }); /* a visita guiada da primeira vez não é o que se ensaia aqui */ await page.evaluate(() => { document.querySelectorAll('#x8onb').forEach(e => e.remove()); ME.nick = 'Rita'; hasProfile = true; st.onb = true; saveMeLocal(); save(); }); };
 const passo = t => console.log('  ✓', t);
 try {
   await entrar();

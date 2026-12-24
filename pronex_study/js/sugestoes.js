@@ -13,7 +13,7 @@ const SUG = (() => {
   /* ---------- fazer o que o lembrete sugere ---------- */
   function fazer(i) {
     const o = ler(), v = Object.assign({}, o.vistas), x = FOCO.id(), mat = x === 'mat'; v[i.id] = Date.now(); guardar({ vistas: v });
-    if (i.vai) { const h = i.vai.replace(/^pronex_study\//, ''); if (h !== i.vai) location.hash = h; else location.href = '../' + i.vai; return; }
+    if (i.vai) { const h = i.vai.replace(/^pronex\//, ''); if (h !== i.vai) location.hash = h; else location.href = '../' + i.vai; return; }
     ({ teste: () => mat ? startSess('sim') : XD.fazer(x, 'teste'), rever: () => mat ? startSess('rev') : XD.fazer(x, 'rev'), cartoes: () => mat ? X10.open() : XD.fazer(x, 'cards'), desafios: () => DESAFIOS.abrir(x), aula: () => AULAS.abrirIndice(x), aprender: () => AULAS.abrirIndice(x), materias: () => go('study'), ideia: escrever })[i.faz]();
   }
   const escrever = () => { profTab = 'defs'; go('profile'); const t = document.querySelector('#x12-st'); if (t) t.focus(); else location.href = '../contacto.html'; };

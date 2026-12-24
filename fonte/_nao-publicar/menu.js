@@ -22,7 +22,7 @@ const SRC = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 // Os ícones vêm de comum/icones.js, o mesmo ficheiro que o Study e o Freelancer usam: mudar lá muda em toda a app.
 const { pxIco } = require(path.join(__dirname, '..', '..', 'comum', 'icones.js'));
 // separadores que levam às outras partes da app (o endereço é sempre a partir da raiz do site)
-const APP = [['estudar', 'pronex_study/'], ['trabalhos', 'pronex_link/#trabalhos'], ['comunidade', 'pronex_link/#inicio'], ['perfil', 'pronex_study/#perfil']];
+const APP = [['estudar', 'pronex/'], ['trabalhos', 'pronex_link/#trabalhos'], ['comunidade', 'pronex_link/#inicio'], ['perfil', 'pronex/#perfil']];
 const LINGUAS = {
   pt: { menu: 'Menu da PRONEX', paginas: 'Páginas do site', nomes: { inicio: 'Início', estudar: 'Estudar', trabalhos: 'Trabalhos', comunidade: 'Comunidade', perfil: 'Perfil' },
     site: [['servicos.html', 'Serviços'], ['portfolio.html', 'Portfólio'], ['orcamento.html', 'Orçamento'], ['guias.html', 'Guias'], ['sobre.html', 'Sobre'], ['contacto.html', 'Contacto']] },

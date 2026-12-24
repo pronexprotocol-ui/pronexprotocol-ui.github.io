@@ -7,7 +7,7 @@ name: Site PRONEX · construir e publicar
 on:
   push:
     branches: [main]
-    paths: ['fonte/**', 'comum/icones.js', '.github/site/**', '.github/workflows/site-construir.yml', 'CHANGELOG.md']
+    paths: ['fonte/**', 'pronex_study/**', 'comum/icones.js', '.github/site/**', '.github/workflows/site-construir.yml', 'CHANGELOG.md']
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,6 +29,7 @@ jobs:
         run: |
           node fonte/_nao-publicar/construir.js fonte /tmp/publicar
           cp -r /tmp/publicar/. .
+          node fonte/_nao-publicar/espelho.mjs   # a app edita-se em pronex_study/ e abre-se em /pronex/
       - name: Testar antes de publicar
         run: |
           npx playwright install --with-deps chromium

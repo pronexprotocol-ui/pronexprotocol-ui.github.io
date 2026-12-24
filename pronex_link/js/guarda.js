@@ -10,6 +10,15 @@
       deste aparelho, e deixa descarregar ou repor uma cópia. Repor nunca apaga: escreve por cima e guarda antes o estado atual.
 
    Não apaga nem altera dados da app. As chaves desta guarda começam por «pronex-guarda». */
+/* 8.4: a app abre em /pronex/ (pedido do Kaizer de 24-12-2026: o endereço sem «study»). Quem chega pelo endereço antigo, num separador e com
+   internet, passa para o novo. A app instalada antes no endereço antigo continua a abrir lá: mudá-la de sítio punha-a fora da janela dela.
+   Os dados são os mesmos nos dois, porque o navegador guarda-os por site e não por pasta. */
+(function () {
+  var l = location; if (l.pathname.replace(/index\.html$/, '') !== '/pronex_study/' || navigator.onLine === false) return;
+  try { if (navigator.standalone || matchMedia('(display-mode: standalone),(display-mode: minimal-ui),(display-mode: fullscreen)').matches) return; } catch (e) { /* segue */ }
+  l.replace('/pronex/' + l.search + l.hash);
+})();
+
 (function () {
   'use strict';
   var BD = 'pronex-guarda', LOJA = 'copias', MAX = 6, HORAS20 = 72e6;

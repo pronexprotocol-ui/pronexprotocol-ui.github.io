@@ -79,7 +79,7 @@ for (const [nome, W, H] of TAMANHOS) {
 
   const [c, p] = await contexto(DADOS);
   const partes = {};
-  for (const [parte, url] of [['site', '/'], ['Study', '/pronex_study/'], ['Freelancer', '/pronex_link/']]) { await p.goto(BASE + url); await p.waitForTimeout(700); await limpo(p); partes[parte] = await separadores(p); }
+  for (const [parte, url] of [['site', '/'], ['Study', '/pronex/'], ['Freelancer', '/pronex_link/']]) { await p.goto(BASE + url); await p.waitForTimeout(700); await limpo(p); partes[parte] = await separadores(p); }
   for (const k of Object.keys(partes)) {
     ok(partes[k].map(x => x.n).join() === NOMES.join(), k + ': os mesmos cinco separadores, pela mesma ordem');
     ok(partes[k].filter(x => x.atual).length === 1, k + ': um só separador marcado (' + (partes[k].find(x => x.atual) || {}).n + ')');
@@ -92,7 +92,7 @@ for (const [nome, W, H] of TAMANHOS) {
   ok(/exercício|Objetivo/.test(await p.textContent('.dia-grid')), '«O teu dia» diz o que falta estudar: ' + (await p.textContent('.dia-foco .dia-p')));
 
   // todos os ecrãs, a partir do Início, só com cliques no menu
-  const MENU = await (async () => { await p.goto(BASE + '/pronex_study/'); await p.waitForTimeout(500); return p.evaluate(() => pxMenu.menu.map(t => ({ n: t.nome, subs: t.subs.map(s => s[0]) }))); })();
+  const MENU = await (async () => { await p.goto(BASE + '/pronex/'); await p.waitForTimeout(500); return p.evaluate(() => pxMenu.menu.map(t => ({ n: t.nome, subs: t.subs.map(s => s[0]) }))); })();
   let vistos = 0;
   for (const t of MENU) for (const s of t.subs) {
     await p.goto(BASE + '/'); await p.waitForTimeout(150);
@@ -112,19 +112,19 @@ for (const [nome, W, H] of TAMANHOS) {
   await p.goto(BASE + '/'); await p.waitForTimeout(300);
   // 6.0: o Início mostra só a matéria em foco; o endereço de cada matéria continua a abrir a página dela
   ok(await p.evaluate(() => document.querySelectorAll('.dia-foco').length === 1 && !document.querySelector('.dia-d')), '«O teu dia» mostra uma só matéria');
-  await p.goto(BASE + '/pronex_study/#disciplina/psicologia'); await p.waitForFunction(() => /Psicologia/.test((document.querySelector('#v-disc h1') || {}).textContent || ''), null, { timeout: 15000 }).catch(() => {});
+  await p.goto(BASE + '/pronex/#disciplina/psicologia'); await p.waitForFunction(() => /Psicologia/.test((document.querySelector('#v-disc h1') || {}).textContent || ''), null, { timeout: 15000 }).catch(() => {});
   ok(/Psicologia/.test(await p.evaluate(() => (document.querySelector('#v-disc h1') || {}).textContent || '')), 'o endereço da matéria abre a página de Psicologia');
   await limpo(p); await p.click('#v-disc [data-pxperg]'); await p.waitForSelector('.folha #nd-titulo, .folha input', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   ok(await p.evaluate(() => location.pathname.includes('pronex_link') && /Fazer uma pergunta/.test(document.querySelector('.folha').innerText)), 'da disciplina, «Perguntar» abre a pergunta nas Dúvidas');
   await p.goto(BASE + '/#x'); await p.goto(BASE + '/pronex_link/#area/video'); await p.waitForFunction(() => typeof F !== 'undefined' && F.pedArea === 'video', null, { timeout: 15000 }).catch(() => {});
   ok(await p.evaluate(() => typeof F !== 'undefined' && F.pedArea === 'video' && NAV.v === 'pedidos'), 'o endereço da área de vídeo abre os pedidos dessa área');
-  await p.goto(BASE + '/pronex_study/'); await p.waitForTimeout(500); await limpo(p);
+  await p.goto(BASE + '/pronex/'); await p.waitForTimeout(500); await limpo(p);
   await p.evaluate(() => X11.tool('find')); await p.fill('#x11-sq', 'video'); await p.click('.pxr a[data-pxq]'); await p.waitForSelector('#pg-q', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(300);
   ok(await p.evaluate(() => (document.querySelector('#pg-q') || {}).value) === 'video', 'uma pesquisa feita no Study continua no Freelancer, com o mesmo texto');
   await p.evaluate(() => { const x = document.querySelector('.folha .x'); if (x) x.click(); });
 
   // 6.0: na primeira vez aparece o vídeo de boas-vindas, com os botões à vista, e depois a escolha da matéria; o que se escolhe fica à frente
-  await p.evaluate(() => { localStorage.removeItem('x30-video'); localStorage.removeItem('x30-foco'); }); await p.goto(BASE + '/pronex_link/'); await p.goto(BASE + '/pronex_study/'); await p.waitForFunction(() => !!localStorage.getItem('x30-foco'), null, { timeout: 9000 }).catch(() => {}); await p.waitForTimeout(1200);
+  await p.evaluate(() => { localStorage.removeItem('x30-video'); localStorage.removeItem('x30-foco'); }); await p.goto(BASE + '/pronex_link/'); await p.goto(BASE + '/pronex/'); await p.waitForFunction(() => !!localStorage.getItem('x30-foco'), null, { timeout: 9000 }).catch(() => {}); await p.waitForTimeout(1200);
   ok(await p.evaluate(() => !!localStorage.getItem('x30-foco') && !document.querySelector('.fe,.pxt')), 'quem já tem exercícios feitos noutro aparelho não vê outra vez o vídeo nem a escolha: abre na última matéria');   // 8.3
   await p.evaluate(() => { localStorage.removeItem('x30-foco'); FOCO.boasVindas(() => FOCO.escolher({ primeira: true })); }); await p.waitForSelector('.pxt video', { timeout: 15000 }).catch(() => {});
   ok(await p.evaluate(() => [...document.querySelectorAll('.pxt-b button')].every(b => { const r = b.getBoundingClientRect(); return r.height >= 44 && r.right <= innerWidth && b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })), 'primeira vez: o vídeo de boas-vindas abre e não tapa os botões');
@@ -145,7 +145,7 @@ for (const [nome, W, H] of TAMANHOS) {
   await p.emulateMedia({ reducedMotion: 'reduce' });
 
   // recarregar fica no mesmo ecrã; voltar atrás regressa ao ecrã anterior, também de uma parte para a outra
-  await p.goto(BASE + '/pronex_study/#ranking'); await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(500);
+  await p.goto(BASE + '/pronex/#ranking'); await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(500);
   ok(await p.evaluate(() => menuV()) === 'rank', 'recarregar no Ranking fica no Ranking');
   await p.click(`${pc ? '#snav' : '.tabbar'} > a:has-text("Trabalhos")`); await p.waitForFunction(() => typeof NAV !== 'undefined'); await p.waitForTimeout(400);
   await p.goBack(); await p.waitForFunction(() => typeof menuV === 'function'); await p.waitForTimeout(500);

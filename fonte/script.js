@@ -2194,7 +2194,7 @@
     // quem usa a app abre os outros separadores a partir daqui: os ficheiros deles ficam guardados para abrirem logo
     const rede = navigator.connection || {};
     if ('serviceWorker' in navigator && location.protocol === 'https:' && !rede.saveData && !/2g/.test(rede.effectiveType || '')) {
-      window.addEventListener('load', () => setTimeout(() => ['/pronex_study/sw.js', '/pronex_link/sw.js'].forEach((f) => navigator.serviceWorker.register(f).catch(() => {})), 5000));
+      window.addEventListener('load', () => setTimeout(() => ['/pronex/sw.js', '/pronex_link/sw.js'].forEach((f) => navigator.serviceWorker.register(f).catch(() => {})), 5000));
     }
     const sec = $('#teu-dia');
     if (!sec) return;                                        // só a página inicial tem «O teu dia»
@@ -2216,7 +2216,7 @@
     const temFoco = cid !== 'estudar', total = n(foco.total), ja = n(foco.feitos), img = el('img'), alta = el('source'), capa = el('picture', 'dia-capa', [alta, img]); alta.media = '(max-width: 599px)'; alta.srcset = 'comum/capas/' + cid + '-q.webp'; img.src = 'comum/capas/' + cid + '-h.webp'; img.alt = ''; img.width = 1440; img.height = 810; img.decoding = 'async';
     const barra = el('i', 'dia-b'); barra.style.setProperty('--p', total ? Math.min(1, ja / total) : Math.min(1, feitos / meta));
     const hojeTxt = !falta ? 'Objetivo de hoje cumprido' : feitos ? (falta === 1 ? 'Falta 1 exercício hoje' : 'Faltam ' + falta + ' exercícios hoje') : 'Hoje são ' + conta(meta, 'exercício', 'exercícios');
-    cartoes.push(liga('pronex_study/', 'dia-foco', [capa,
+    cartoes.push(liga('pronex/', 'dia-foco', [capa,
       el('span', 'dia-t', [el('b', '', temFoco ? String(foco.nome || '') : 'Estudar'), el('span', '', temFoco && foco.seg ? (foco.ja ? 'A seguir: ' : 'Começa por ') + foco.seg : hojeTxt),
         el('span', 'dia-p', [el('span', '', temFoco && foco.seg ? hojeTxt : 'Hoje'), el('span', '', total ? ja + ' de ' + total : feitos + ' de ' + meta)]), barra, el('span', 'dia-go', foco.ja || feitos ? 'Continuar' : 'Começar')])]));
     // 2. Trabalhos  3. Comunidade
@@ -2226,11 +2226,11 @@
     cartoes.push(linha(msgs ? 'pronex_link/#conversas' : 'pronex_link/#inicio', 'comunidade', msgs ? conta(msgs, 'conversa por ler', 'conversas por ler') : 'Comunidade', avisos ? conta(avisos, 'aviso por ler', 'avisos por ler') : msgs ? 'Abre para responderes' : 'Publicações, turma e dúvidas'));
     // 4. os números do perfil (os mesmos do cabeçalho do Perfil, nas duas partes)
     const p1 = s0.perfil || {}, p2 = f0.perfil || {};
-    const nums = el('div', 'dia-n', [['ofensiva', String(seguidos), seguidos === 1 ? 'dia seguido' : 'dias seguidos', 'pronex_study/#perfil'], ['xp', n(p1.xp).toLocaleString('pt-PT'), 'XP no total', 'pronex_study/#ranking'],
+    const nums = el('div', 'dia-n', [['ofensiva', String(seguidos), seguidos === 1 ? 'dia seguido' : 'dias seguidos', 'pronex/#perfil'], ['xp', n(p1.xp).toLocaleString('pt-PT'), 'XP no total', 'pronex/#ranking'],
       ['trabalhos', String(n(p2.concluidos)), n(p2.concluidos) === 1 ? 'trabalho feito' : 'trabalhos feitos', 'pronex_link/#perfil'], ['trofeu', Number(p2.media) ? Number(p2.media).toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '–', 'avaliação média', 'pronex_link/#perfil']]
       .map(([p, v, t, h]) => liga(h, '', [peca(p, 40), el('span', '', [el('b', '', v), el('small', '', t)])])));
     // 5. o que falta rever, ou o caminho para as matérias guardadas
-    const nRever = n(s0.rever); cartoes.push(linha(nRever ? 'pronex_study/#praticar' : 'pronex_study/#estudar', nRever ? 'alvo' : 'estudar', nRever ? conta(nRever, 'tema para rever', 'temas para rever') : 'As outras matérias', nRever ? notas[0] && /este/.test(notas[0]) ? notas[0] : 'Uns minutos e fica feito' : 'Estão guardadas em Estudar'));
+    const nRever = n(s0.rever); cartoes.push(linha(nRever ? 'pronex/#praticar' : 'pronex/#estudar', nRever ? 'alvo' : 'estudar', nRever ? conta(nRever, 'tema para rever', 'temas para rever') : 'As outras matérias', nRever ? notas[0] && /este/.test(notas[0]) ? notas[0] : 'Uns minutos e fica feito' : 'Estão guardadas em Estudar'));
     const nome = String(s0.nome || f0.nome || '').trim().split(' ')[0], h = agora.getHours();
     $('#dia-titulo').textContent = (h >= 6 && h < 12 ? 'Bom dia' : h >= 12 && h < 20 ? 'Boa tarde' : 'Boa noite') + (nome ? ', ' + nome : '');
     $('.dia-grid', sec).append(...cartoes); $('.container', sec).append(nums);

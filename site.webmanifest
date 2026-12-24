@@ -16,19 +16,19 @@
   ],
   "icons": [
     {
-      "src": "/pronex_study/icons/v3/icon-192.png",
+      "src": "/pronex/icons/v3/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pronex_study/icons/v3/icon-512.png",
+      "src": "/pronex/icons/v3/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/pronex_study/icons/v3/maskable-512.png",
+      "src": "/pronex/icons/v3/maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -39,10 +39,10 @@
       "name": "Estudar",
       "short_name": "Estudar",
       "description": "Estudar para os testes",
-      "url": "/pronex_study/",
+      "url": "/pronex/",
       "icons": [
         {
-          "src": "/pronex_study/icons/v3/icon-192.png",
+          "src": "/pronex/icons/v3/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -55,7 +55,7 @@
       "url": "/pronex_link/#trabalhos",
       "icons": [
         {
-          "src": "/pronex_study/icons/v3/icon-192.png",
+          "src": "/pronex/icons/v3/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -64,10 +64,10 @@
     {
       "name": "Modo exame",
       "short_name": "Exame",
-      "url": "/pronex_study/?a=exame",
+      "url": "/pronex/?a=exame",
       "icons": [
         {
-          "src": "/pronex_study/icons/v3/icon-192.png",
+          "src": "/pronex/icons/v3/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
@@ -79,7 +79,7 @@
       "url": "/pronex_link/#conversas",
       "icons": [
         {
-          "src": "/pronex_study/icons/v3/icon-192.png",
+          "src": "/pronex/icons/v3/icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

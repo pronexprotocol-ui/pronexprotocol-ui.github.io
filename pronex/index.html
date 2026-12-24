@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-PT" data-secao="study">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- 1.36: política de segurança. Só correm scripts da própria app e das CDN listadas; um script escrito numa mensagem,
+     num nome ou numa publicação não corre. Se mudares o script do tema (abaixo), atualiza o sha256 (ver ESTRUTURA.md). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7UjDnbKHZG4QYqxOqvZZ4ExZhA8J7WqURh88thfqYu4=' https://www.gstatic.com https://apis.google.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https: wss: http://localhost:* http://127.0.0.1:*; frame-src 'self' https://www.youtube-nocookie.com https://pronex-study.firebaseapp.com https://*.google.com https://apis.google.com http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Estudar · PRONEX</title>
+<meta name="description" content="PRONEX Study: estuda ao nível do teu objetivo. Exercícios, fórmulas, calculadora e progresso.">
+<meta name="theme-color" content="#090C18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PRONEX">
+<!-- 1.41: a app instalada é uma só, «PRONEX», com as secções Study e Freelancer. O manifesto é o do site (../site.webmanifest). -->
+<link rel="manifest" href="../site.webmanifest">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/comum/abertura/arranque-750x1334.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/comum/abertura/arranque-1242x2208.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/comum/abertura/arranque-1125x2436.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/comum/abertura/arranque-828x1792.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/comum/abertura/arranque-1242x2688.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/comum/abertura/arranque-1170x2532.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/comum/abertura/arranque-1284x2778.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/comum/abertura/arranque-1179x2556.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/comum/abertura/arranque-1290x2796.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/comum/abertura/arranque-1206x2622.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/comum/abertura/arranque-1320x2868.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/comum/abertura/arranque-1260x2736.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/comum/abertura/arranque-1640x2360.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/comum/abertura/arranque-1668x2388.jpg">
+<link rel="apple-touch-startup-image" media="screen and (device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/comum/abertura/arranque-2048x2732.jpg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/v3/icon-192.png">
+<link rel="apple-touch-icon" href="icons/v3/apple-touch-icon.png">
+<link rel="stylesheet" href="css/base.css">
+<!-- 8.3: os estilos do corpo pedem-se já aqui e os ficheiros da app têm todos «defer»: descarregam ao mesmo tempo e correm pela ordem em que estão escritos.
+     Sem isto, a política de segurança acima faz o navegador pedir um ficheiro de cada vez (27 seguidos). -->
+<link rel="preload" as="style" href="css/app.css"><link rel="preload" as="style" href="css/marca.css"><link rel="preload" as="style" href="../comum/pronex.css"><link rel="preload" as="style" href="css/aulas.css">
+<script defer src="config.js"></script>
+<script>/* 1.26: tema aplicado antes da primeira pintura */try{var _t=JSON.parse(localStorage.getItem('x13-theme')||'"escuro"'),_l=_t==='claro'||(_t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches);if(_l){document.documentElement.classList.add('x13light');document.documentElement.style.colorScheme='light';var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content','#F6F5FB');}}catch(e){}</script>
+<link rel="stylesheet" href="css/nova.css">
+<link rel="stylesheet" href="css/disciplinas.css">
+</head>
+<body>
+<!-- app.css fica no corpo de propósito: tem de vir depois dos estilos que js/cristal.js acrescenta ao cabeçalho. -->
+<link rel="stylesheet" href="css/app.css">
+<!-- 1.41: o que é igual em toda a app PRONEX (topo, menu e ecrã de arranque). Igual em pronex_link/css/marca.css. -->
+<link rel="stylesheet" href="css/marca.css">
+<link rel="stylesheet" href="../comum/pronex.css">
+<!-- 7.0: aulas, pistas e cartão do tópico -->
+<link rel="stylesheet" href="css/aulas.css">
+
+<div class="shell">
+  <aside class="side" aria-label="Navegação">
+    <a class="brand" href="../" aria-label="PRONEX, ir para o Início"><img src="icons/pronex-80.webp" alt="" width="40" height="41"><span class="px-marca">PRONEX</span></a>
+    <nav class="snav" id="snav" aria-label="Menu da PRONEX"></nav>
+    <div class="sidecard" id="sidecard"></div>
+  </aside>
+  <div class="main">
+    <header class="topbar"><a class="brand" href="../" aria-label="PRONEX, ir para o Início"><img src="icons/pronex-80.webp" alt="" width="40" height="41"><span class="px-marca">PRONEX</span></a><div id="topstats" style="display:flex;gap:6px"></div></header>
+    <main id="conteudo" style="display:contents">
+    <section data-view="home" id="v-home"></section>
+    <section data-view="aprender" id="v-aprender" hidden></section>
+    <section data-view="pratica" id="v-pratica" hidden></section>
+    <section data-view="study" id="v-study" hidden></section>
+    <section data-view="module" id="v-module" hidden></section>
+    <section data-view="comm" id="v-comm" hidden></section>
+    <section data-view="profile" id="v-profile" hidden></section>
+    <section data-view="play" id="v-play" hidden>
+      <div class="playtop"><button type="button" class="btn sm ghost" id="quit">← Sair</button><div class="ttl"><b id="p-title" role="heading" aria-level="1"></b><span id="p-count"></span></div></div>
+      <div class="segs" id="segs"></div>
+      <div class="toolrow" role="group" aria-label="Ferramentas">
+        <button type="button" class="tool" data-tool="calc" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Calculadora</button>
+        <button type="button" class="tool" data-tool="pad" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg>Rascunho</button>
+        <button type="button" class="tool" data-tool="help" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>Fórmula</button>
+      </div>
+      <div class="playgrid" id="playgrid">
+        <article class="card qcard" id="qcard" aria-live="polite"></article>
+        <aside class="card panel" id="panel" hidden>
+          <div class="ph"><h3 id="panel-t">Ferramenta</h3><button type="button" class="xbtn" id="panel-x" aria-label="Fechar">✕</button></div>
+          <div id="tp-calc">
+            <div style="display:flex;justify-content:flex-end"><div class="modeb" role="group" aria-label="Ângulos"><button type="button" id="deg" aria-pressed="true">DEG</button><button type="button" id="rad" aria-pressed="false">RAD</button></div></div>
+            <div class="disp"><div class="hist" id="hist"></div><input id="calc-in" type="text" autocomplete="off" spellcheck="false" aria-label="Expressão" placeholder="0"><div class="res" id="res"></div></div>
+            <div class="keys" id="keys">
+              <button type="button" class="key fn" data-i="sin(">sin</button><button type="button" class="key fn" data-i="cos(">cos</button><button type="button" class="key fn" data-i="tan(">tan</button><button type="button" class="key fn" data-i="log(">log</button><button type="button" class="key fn" data-i="ln(">ln</button>
+              <button type="button" class="key fn" data-i="²">x²</button><button type="button" class="key fn" data-i="^">xʸ</button><button type="button" class="key fn" data-i="√(">√</button><button type="button" class="key fn" data-a="inv">1/x</button><button type="button" class="key fn" data-i="π">π</button>
+              <button type="button" class="key fn" data-i="(">(</button><button type="button" class="key fn" data-i=")">)</button><button type="button" class="key fn" data-i="%">%</button><button type="button" class="key fn" data-i="!">n!</button><button type="button" class="key fn" data-i="e">e</button>
+              <button type="button" class="key" data-i="7">7</button><button type="button" class="key" data-i="8">8</button><button type="button" class="key" data-i="9">9</button><button type="button" class="key clr" data-a="del">⌫</button><button type="button" class="key clr" data-a="C">C</button>
+              <button type="button" class="key" data-i="4">4</button><button type="button" class="key" data-i="5">5</button><button type="button" class="key" data-i="6">6</button><button type="button" class="key op" data-i="×">×</button><button type="button" class="key op" data-i="÷">÷</button>
+              <button type="button" class="key" data-i="1">1</button><button type="button" class="key" data-i="2">2</button><button type="button" class="key" data-i="3">3</button><button type="button" class="key op" data-i="+">+</button><button type="button" class="key op" data-i="−">−</button>
+              <button type="button" class="key" data-i="0">0</button><button type="button" class="key" data-i=",">,</button><button type="button" class="key fn" data-i="Ans">Ans</button><button type="button" class="key fn" data-a="neg">(−)</button><button type="button" class="key eq" data-a="eq">=</button>
+            </div>
+            <div class="tpl"><button type="button" data-t="Ci×(1+r×n)">Juro simples</button><button type="button" data-t="Ci×(1+r)^n">Composto</button><button type="button" data-t="Ci×(1+r÷k)^(k×n)">Composto k</button><button type="button" data-t="a÷b×100">%</button></div>
+            <p class="hint">Escreve e carrega Enter. Toca numa conta anterior para usar o resultado.</p>
+            <div class="hlist" id="hlist"></div>
+          </div>
+          <div id="tp-pad" hidden>
+            <div class="padtools">
+              <div class="g"><button type="button" class="pt" id="t-draw" aria-pressed="true">Desenhar</button><button type="button" class="pt" id="t-write" aria-pressed="false">Escrever</button></div>
+              <div class="g" id="pen-g">
+                <button type="button" class="pt" data-pen="ink" aria-pressed="true" aria-label="Branco"><span class="sw" style="background:#fff"></span></button>
+                <button type="button" class="pt" data-pen="cyan" aria-pressed="false" aria-label="Ciano"><span class="sw" style="background:var(--cyan)"></span></button>
+                <button type="button" class="pt" data-pen="bad" aria-pressed="false" aria-label="Vermelho"><span class="sw" style="background:var(--bad)"></span></button>
+                <button type="button" class="pt" data-pen="erase" aria-pressed="false">Borracha</button>
+                <button type="button" class="pt" id="undo">Desfazer</button><button type="button" class="pt" id="clear">Limpar</button>
+              </div>
+            </div>
+            <div id="draw-area"><div class="padbox" id="padbox"><canvas id="pad"></canvas></div></div>
+            <div id="write-area" hidden><textarea id="notes" aria-label="Contas deste exercício" placeholder="Escreve aqui as contas deste exercício…"></textarea></div>
+          </div>
+          <div id="tp-help" hidden></div>
+        </aside>
+      </div>
+    </section>
+    </main>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Menu da PRONEX"></nav>
+<div class="appbar" id="appbar" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+<!-- Código da app. A ordem conta: ver ESTRUTURA.md -->
+<script defer src="js/guarda.js"></script>
+<!-- 5.0: o que é um só nas duas partes: ícones, peças 3D, perfil, pontes e pesquisa cruzada (pasta comum/) -->
+<script defer src="../comum/icones.js"></script>
+<script defer src="../comum/pronex.js"></script>
+<script defer src="../comum/abertura.js"></script>
+<script defer src="../comum/sugestoes.js"></script>
+<script defer src="js/marca.js"></script>
+<script defer src="js/01-matematica-geradores.js"></script>
+<script defer src="js/02-matematica-formulas.js"></script>
+<script defer src="js/03-nucleo.js"></script>
+<script defer src="js/04-ecras.js"></script>
+<script defer src="js/05-contas-mural-painel.js"></script>
+<script defer src="js/06-entrada-definicoes.js"></script>
+<script defer src="js/07-cartoes-ferramentas.js"></script>
+<script defer src="js/08-comunidade.js"></script>
+<script defer src="js/09-erro-fichas-tema.js"></script>
+<script defer src="js/10-pontos-ligas.js"></script>
+<script defer src="js/11-arranque.js"></script>
+<script defer src="js/disciplinas.js"></script>
+<script defer src="js/aulas.js"></script>
+<script defer src="js/ajuda.js"></script>
+<script defer src="js/nex.js"></script>
+<script defer src="js/cristal.js"></script>
+<script defer src="js/nova.js"></script>
+<script defer src="js/painel.js"></script>
+<script defer src="js/desafios.js"></script>
+<script defer src="js/sugestoes.js"></script>
+<script defer src="js/foco.js"></script>

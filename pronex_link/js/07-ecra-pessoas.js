@@ -29,7 +29,7 @@ function cabecalhoPessoa(p, souEu, feitos, av) {
     + (mp.liga ? '<span class="chip">' + pxPeca(PXL[mp.liga] || 'liga_bronze', 20) + 'Liga ' + esc(mp.liga) + '</span>' : '') + (p.exemplo ? '<span class="chip">Exemplo</span>' : '') + (souEu && p.cursoPrivado ? '<span class="chip">Curso: só quem trabalha contigo vê</span>' : '') + (Loja.suspensao(p.uid) && (souEu || Loja.eAdmin()) ? '<span class="chip bad">Suspensa</span>' : '');
   return pxCabecalho({ avatar: avatar(p, 'lg'), nome: p.nome, etiqueta: (p.tipo === 'professor' ? 'Professor' : 'Aluno') + (xp || st.nivel || mp.nivel ? ' · Nível ' + nivel : ''), linha: esc(curso), capa: imgSegura(p.capa), cor: (p.areas || []).length ? AREA(p.areas[0]).cor : '', fichas,
     acoes: souEu ? '<button type="button" class="btn pri" data-a="editar-perfil">' + ico('editar') + 'Editar perfil</button>' : '', extra: blocoCabecalhoRede(p, souEu),
-    nums: [[dias, dias === 1 ? 'dia seguido' : 'dias seguidos', 'ofensiva', souEu ? '../pronex_study/#perfil' : ''], [pxNum(xp), 'XP no total', 'xp', souEu ? '../pronex_study/#perfil' : ''], [feitos, feitos === 1 ? 'trabalho feito' : 'trabalhos feitos', 'trabalhos'], [av.length ? Loja.media(p.uid).toFixed(1).replace('.', ',') : '–', 'avaliação média', 'trofeu']] });
+    nums: [[dias, dias === 1 ? 'dia seguido' : 'dias seguidos', 'ofensiva', souEu ? '../pronex/#perfil' : ''], [pxNum(xp), 'XP no total', 'xp', souEu ? '../pronex/#perfil' : ''], [feitos, feitos === 1 ? 'trabalho feito' : 'trabalhos feitos', 'trabalhos'], [av.length ? Loja.media(p.uid).toFixed(1).replace('.', ',') : '–', 'avaliação média', 'trofeu']] });
 }
 function ecraPessoa(uid) {
   const p = Loja.pessoa(uid), souEu = uid === DB.eu, eu = Loja.eu();

@@ -6,12 +6,12 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 | Separador | Ecrãs | Onde está o código | Endereço |
 |---|---|---|---|
 | **Início** | a marca, «O teu dia», serviços e as páginas do estúdio | `fonte/` (o site; o GitHub constrói-o para a raiz) | `/` |
-| **Estudar** | Hoje · Aprender · Praticar · Matérias · Nex | `pronex_study/` | `/pronex_study/` + `#aprender` `#praticar` `#disciplinas` `#nex`; uma aula: `#aula/<matéria>/<tópico>` |
+| **Estudar** | Hoje · Aprender · Praticar · Matérias · Nex | `pronex_study/` | `/pronex/` + `#aprender` `#praticar` `#disciplinas` `#nex`; uma aula: `#aula/<matéria>/<tópico>` |
 | | Dúvidas | `pronex_link/` | `/pronex_link/#estudo` |
 | **Trabalhos** | Resumo · Pedidos | `pronex_link/` | `/pronex_link/#trabalhos` `#pedidos` |
 | **Comunidade** | Publicações · Pessoas · Conversas | `pronex_link/` | `/pronex_link/#inicio` `#freelancers` `#conversas` |
-| | Turma | `pronex_study/` | `/pronex_study/#turma` |
-| **Perfil** | Progresso · Ranking | `pronex_study/` | `/pronex_study/#perfil` `#ranking` |
+| | Turma | `pronex_study/` | `/pronex/#turma` |
+| **Perfil** | Progresso · Ranking | `pronex_study/` | `/pronex/#perfil` `#ranking` |
 | | Portefólio | `pronex_link/` | `/pronex_link/#perfil` |
 
 ## O que é comum

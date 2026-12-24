@@ -13,7 +13,7 @@
   var secao = document.documentElement.getAttribute('data-secao') || 'study';
   // de onde se chega à raiz: «../» no Study, no Freelancer e nas páginas em inglês; nada nas páginas do site; «/» na página 404
   var BASE = ((document.currentScript || {}).getAttribute ? document.currentScript.getAttribute('src') || '' : '../comum/pronex.js').replace(/comum\/pronex\.js.*$/, '');
-  var STUDY = BASE + 'pronex_study/', LINK = BASE + 'pronex_link/';
+  var STUDY = BASE + (/\/pronex_study\//.test(location.pathname) ? 'pronex_study/' : 'pronex/'), LINK = BASE + 'pronex_link/';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var norm = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
 

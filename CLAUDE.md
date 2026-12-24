@@ -19,6 +19,7 @@ Como se cumpre:
 
 ## Outras regras
 - A PRONEX é uma só app com um só menu (Início, Estudar, Trabalhos, Comunidade, Perfil). O mapa está em `ESTRUTURA.md`. Site, Study e Freelancer são tratados em conjunto: cada alteração é feita e testada nos três.
+- Endereço (24-12-2026, pedido do Kaizer: o link sem «study»): a app abre em `/pronex/`. Edita-se em `pronex_study/` e corre-se `node fonte/_nao-publicar/espelho.mjs`, que copia tudo para `pronex/`; nunca se edita `pronex/` à mão. Ligações novas usam `/pronex/`. `/pronex_study/` não se apaga: leva ao endereço novo e serve quem instalou lá a app. O ensaio é `morada.mjs`.
 - O menu muda-se em dois sítios: `js/marca.js` (Study e Freelancer) e `fonte/_nao-publicar/menu.js` (site, que o escreve em todas as páginas). O ensaio `menu.mjs` falha se ficarem diferentes.
 - `css/marca.css` e `js/marca.js` têm de ser iguais byte a byte no Study e no Freelancer.
 - As regras do Firestore só são publicadas pelo Kaizer ou com a autorização dele.

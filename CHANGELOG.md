@@ -3,6 +3,14 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v8.4 · 24-12-2026 · a app abre em /pronex/ (Study 8.4.0, Freelancer 8.4.0)
+Pedido do Kaizer: «não quero que o nome do link tenha study, seja somente pronex».
+- **Endereço novo:** https://pronexprotocol-ui.github.io/pronex/. O menu, o site, o código QR, a partilha e os atalhos da app instalada usam-no.
+- **Endereço antigo:** `/pronex_study/` continua a funcionar e leva ao novo, no mesmo ecrã. A app instalada antes nesse endereço continua a abrir lá. Os dados são os mesmos, porque o navegador guarda-os por site e não por pasta.
+- **Como está feito:** a app edita-se em `pronex_study/` e `fonte/_nao-publicar/espelho.mjs` copia-a para `pronex/`. O service worker dá uma cache a cada endereço.
+- **Ensaio novo:** `morada.mjs` confirma que as pastas são iguais, que o endereço antigo leva ao novo sem perder dados, que os dois abrem sem internet e que nenhuma ligação ficou no antigo.
+- **Saudação:** «Bom dia», «Boa tarde» e «Boa noite» mudam à mesma hora no site, no Study e nos Trabalhos.
+
 ## site-v8.3 · 24-12-2026 · cem pontos revistos (Study 8.3.0, Freelancer 8.3.0)
 Pedido do Kaizer: «quero 100 coisas para melhorar e concertar». A lista completa, com o estado de cada ponto, está no documento «100 melhorias da PRONEX». O desenho não mudou.
 - **Velocidade:** o Study e o Freelancer descarregavam os ficheiros um a um; agora vêm todos ao mesmo tempo (`defer` e `preload`). Na medição do estúdio, o Study passou de 7,7 s para 2,0 s e o Freelancer de 5,6 s para 1,4 s. A letra do nome PRONEX pesa 2 KB em vez de 40. O vídeo de boas-vindas tem uma versão de 4 MB para ligações fracas, e com a poupança de dados ligada não arranca sozinho nem se descarregam matérias por abrir.

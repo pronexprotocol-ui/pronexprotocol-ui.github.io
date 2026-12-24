@@ -16,7 +16,7 @@ jobs:
       - name: Abrir as páginas
         run: |
           falhas=0
-          for p in "" servicos.html orcamento.html contacto.html portfolio.html en/ en/quote.html sitemap.xml sw.js pronex_study/ pronex_study/sw.js pronex_study/js/foco.js pronex_study/disc/aulas_indice.json pronex_link/ pronex_link/sw.js comum/pronex.js comum/pronex.css comum/capas/mat-h.webp comum/videos/boas-vindas-leve.mp4; do
+          for p in "" servicos.html orcamento.html contacto.html portfolio.html en/ en/quote.html sitemap.xml sw.js pronex/ pronex/sw.js pronex/js/foco.js pronex/disc/aulas_indice.json pronex_study/ pronex_study/sw.js pronex_link/ pronex_link/sw.js comum/pronex.js comum/pronex.css comum/capas/mat-h.webp comum/videos/boas-vindas-leve.mp4; do
             c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://pronexprotocol-ui.github.io/$p")
             echo "$c  /$p"
             [ "$c" = "200" ] || falhas=$((falhas+1))

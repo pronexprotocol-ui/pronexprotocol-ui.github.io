@@ -8,7 +8,7 @@ let view='home',modTab='ex',profTab='stats';
 /* o ecrã aberto, com o nome do menu. Dentro da matéria em foco (trilho, exercício) o menu continua em «Hoje» */
 function menuV(){if(view==='comm')return commTab==='rank'?'rank':commTab==='ai'?'nex':'social';if(['home','profile','pratica','aprender'].includes(view))return view;
   const d=view==='disc'&&window.XD?XD.cur():view==='module'||view==='play'?'mat':'';return d&&typeof FOCO!=='undefined'&&FOCO.id()===d?'home':'study';}
-/* cada ecrã do menu tem um endereço (…/pronex_study/#ranking): serve para vir de fora, recarregar e partilhar */
+/* cada ecrã do menu tem um endereço (…/pronex/#ranking): serve para vir de fora, recarregar e partilhar */
 const MORADAS={home:'',aprender:'#aprender',pratica:'#praticar',study:'#disciplinas',nex:'#nex',rank:'#ranking',social:'#turma',profile:'#perfil'};
 const ecraDaMorada=h=>Object.keys(MORADAS).find(v=>MORADAS[v]&&MORADAS[v]===h)||'';
 /* 5.0: #disciplina/<id> abre o trilho de uma disciplina (vem do site, das Dúvidas e dos Trabalhos); #procurar abre a pesquisa com o texto que vem da outra parte */
@@ -458,7 +458,7 @@ dB.onclick=()=>{deg=true;dB.setAttribute('aria-pressed','true');rB.setAttribute(
 rB.onclick=()=>{deg=false;rB.setAttribute('aria-pressed','true');dB.setAttribute('aria-pressed','false');live();};
 
 /* ================= App instalável: instalação e atualizações ================= */
-const APP_VERSION='8.3.0';
+const APP_VERSION='8.4.0';
 let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];
@@ -495,7 +495,7 @@ if(IS_APP&&'serviceWorker' in navigator){
 }
 
 /* ================= Instalação fácil ================= */
-const APP_URL='https://pronexprotocol-ui.github.io/pronex_study/';
+const APP_URL='https://pronexprotocol-ui.github.io/pronex/';
 const UA=navigator.userAgent||'';
 const IS_IOS=/iP(hone|ad|od)/.test(UA)||(/Macintosh/.test(UA)&&'ontouchend' in document);
 const IS_IOS_SAFARI=IS_IOS&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(UA);
@@ -534,7 +534,7 @@ function openInstallGuide(){
 }
 function copyLink(){if(navigator.clipboard)navigator.clipboard.writeText(APP_URL).then(()=>toast('Link copiado.'),()=>toast(APP_URL));else toast(APP_URL);}
 async function shareApp(){
-  const data={title:'PRONEX',text:'Estuda comigo no PRONEX Study: exercícios, lições e ranking da turma.',url:APP_URL};
+  const data={title:'PRONEX',text:'Estuda comigo na PRONEX: exercícios, lições e ranking da turma.',url:APP_URL};
   try{if(navigator.share){await navigator.share(data);return;}}catch(e){if(e&&e.name==='AbortError')return;}
   copyLink();
 }

@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'pronex_study/**'
+      - 'pronex/**'
       - 'pronex_link/**'
       - 'comum/**'
       - 'fonte/**'
@@ -14,6 +15,7 @@ on:
   pull_request:
     paths:
       - 'pronex_study/**'
+      - 'pronex/**'
       - 'pronex_link/**'
       - 'comum/**'
       - 'fonte/**'
@@ -76,6 +78,9 @@ jobs:
       - name: Menu único (site, Study e Freelancer, nos três tamanhos)
         working-directory: .github/pronex/app
         run: node menu.mjs
+      - name: Endereço da app (/pronex/ e o antigo)
+        working-directory: .github/pronex/app
+        run: node morada.mjs
       - name: Defeitos à vista (todos os ecrãs, em seis larguras)
         working-directory: .github/pronex/app
         run: node defeitos.mjs

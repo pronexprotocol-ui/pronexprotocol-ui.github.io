@@ -67,7 +67,7 @@ Object.assign(ACOES, {
     const daStudy = Nuvem.ativa() && Nuvem.identidadeStudy();
     const cores = [0, 1, 2, 3, 4, 5].concat(p.cor > 5 ? [p.cor] : []);
     folha('Editar perfil', '<form class="form" novalidate>'
-      + (daStudy ? '<div class="aviso">' + avatar(p, 'p') + ' O nome, a foto e a cor são os do teu perfil no Study. <a href="../pronex_study/">Muda-os lá</a> e voltam iguais aqui.</div>'
+      + (daStudy ? '<div class="aviso">' + avatar(p, 'p') + ' O nome, a foto e a cor são os do teu perfil no Study. <a href="../pronex/">Muda-os lá</a> e voltam iguais aqui.</div>'
         : htmlImagem('ep-foto', 'Fotografia', 'Opcional. Aparece em vez das iniciais do teu nome.')
           + '<div class="campo"><span class="lb" id="ep-cl">Cor do avatar</span><div class="cores" role="radiogroup" aria-labelledby="ep-cl">' + cores.map(c => '<button type="button" role="radio" class="av g' + c + '" data-cor="' + c + '" aria-checked="' + ((p.cor || 0) === c) + '" aria-label="Cor ' + (c + 1) + '"></button>').join('') + '</div></div>')
       + (daStudy ? '<input type="hidden" id="ep-nome" value="' + esc(p.nome) + '">' : campo('ep-nome', 'Nome', '<input type="text" id="ep-nome" maxlength="40" autocomplete="name" value="' + esc(p.nome) + '">'))
@@ -218,7 +218,7 @@ Object.assign(ACOES, {
     const l = Loja.avisos().map(a => ({ id: a.id, texto: a.texto, em: a.em, novo: !a.lido, a, peca: a.alvo && (a.alvo.t === 'pedido' || a.alvo.t === 'vaga') ? 'trabalhos' : 'comunidade', de: 'Trabalhos e Comunidade' }))
       .concat(AvisosStudy.lista().map(n => ({ id: n.id, texto: n.titulo, sub: n.texto, em: n.em, novo: n.novo, peca: 'estudar', de: 'Estudar' }))).sort((x, y) => y.em - x.em).slice(0, 40);
     folha('Avisos', pxPonteEstudo() + (l.length ? '<div class="lista mt6">' + l.map(x => '<button type="button" class="conv av1' + (x.novo ? ' novo' : '') + '" data-av="' + esc(x.id) + '">' + pxPeca(x.peca, 44) + '<div><b class="wrap">' + esc(x.texto) + '</b>' + (x.sub ? '<span class="wrap">' + esc(x.sub) + '</span>' : '') + '<span>' + esc(x.de) + ' · ' + quando(x.em) + '</span></div></button>').join('') + '</div>' : vazio('Tudo em dia', 'Propostas, convites, entregas, respostas e avisos do estudo aparecem todos aqui.', '', 'nex:polegar')), f => {
-      f.addEventListener('click', e => { const b = e.target.closest('[data-av]'); if (!b) return; const x = l.find(y => y.id === b.dataset.av); fecharFolha(); if (x && x.a) irParaAlvo(x.a.alvo); else if (x) location.href = '../pronex_study/'; });
+      f.addEventListener('click', e => { const b = e.target.closest('[data-av]'); if (!b) return; const x = l.find(y => y.id === b.dataset.av); fecharFolha(); if (x && x.a) irParaAlvo(x.a.alvo); else if (x) location.href = '../pronex/'; });
     });
     Loja.lerAvisos(); AvisosStudy.ler(); pintarBarras();
   },

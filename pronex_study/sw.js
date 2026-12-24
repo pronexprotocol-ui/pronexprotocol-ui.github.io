@@ -1,8 +1,13 @@
 /* Pronex_Study · service worker
    Guarda a app no telemóvel para funcionar sem internet.
-   Para publicar uma atualização: muda VERSION. A app mostra "Nova versão disponível"
+   Para publicar uma atualização: muda NUMERO. A app mostra "Nova versão disponível"
    e só passa para a nova versão quando o utilizador carregar em "Atualizar". */
-const VERSION = 'pronex-study-8.3.0';
+const NUMERO = '8.4.0';
+// 8.4: este ficheiro está em /pronex/ (o endereço da app) e em /pronex_study/ (o antigo, para quem a instalou lá). Cada um tem a sua cache:
+// com o mesmo nome, a atualização de um apagava os ficheiros do outro.
+const ANTIGO = /\/pronex_study\/$/.test(new URL(self.registration.scope).pathname);
+const NOME = ANTIGO ? 'pronex-study-' : 'pronex-app-', MATERIAS = ANTIGO ? 'pronex-disc-' : 'pronex-materias-';
+const VERSION = NOME + NUMERO;
 const FILES = [
   './',
   './index.html',
@@ -95,19 +100,19 @@ self.addEventListener('message', (e) => {
 // para funcionar sem internet mesmo nas disciplinas que ainda não abriste (e já com o conteúdo novo).
 const DISC = ['filosofia', 'portugues', 'ingles', 'desenho', 'teologia', 'modelacao3d', 'python', 'psicologia', 'hca'];
 // 1.27: o conteúdo fica numa cache com a versão, para o código novo nunca correr com conteúdo antigo.
-const DC = 'pronex-disc-' + VERSION;
+const DC = MATERIAS + VERSION;
 // 6.0: as capas pequenas e altas das matérias também ficam guardadas, para a app ter imagem sem internet
 function prefetchCapas() { if (self.navigator.connection && self.navigator.connection.saveData) return Promise.resolve(); return caches.open('pronex-pecas-2').then((c) => Promise.all(['mat', ...DISC].flatMap((d) => ['p', 'v'].map((t) => { const u = new URL('../comum/capas/' + d + '-' + t + '.webp', self.registration.scope).href; return c.match(u).then((h) => h || fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); })).catch(() => { }); })))); }
 // 8.3: com a poupança de dados ligada não se descarrega nada em segundo plano; cada matéria guarda-se quando é aberta e a cópia da versão anterior fica para usar sem rede
 const POUPA = () => !!(self.navigator.connection && self.navigator.connection.saveData);
-function prefetchDisc() { if (POUPA()) return caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('pronex-disc') && x !== DC).slice(0, -1).map((x) => caches.delete(x)))).then(() => { throw new Error('poupança de dados'); }); return caches.open(DC).then((c) => Promise.all(['disc/aulas_mat.json', 'disc/aulas_indice.json', 'disc/desafios_mat.json', '_aulas/videos.json', ...DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json', 'disc/aulas_' + d + '.json', 'disc/desafios_' + d + '.json'])].map((f) => { const u = new URL(f, self.registration.scope).href; return fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); }).catch(() => { }); }))); }
+function prefetchDisc() { if (POUPA()) return caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith(MATERIAS) && x !== DC).slice(0, -1).map((x) => caches.delete(x)))).then(() => { throw new Error('poupança de dados'); }); return caches.open(DC).then((c) => Promise.all(['disc/aulas_mat.json', 'disc/aulas_indice.json', 'disc/desafios_mat.json', '_aulas/videos.json', ...DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json', 'disc/aulas_' + d + '.json', 'disc/desafios_' + d + '.json'])].map((f) => { const u = new URL(f, self.registration.scope).href; return fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); }).catch(() => { }); }))); }
 self.addEventListener('activate', (e) => {
   prefetchCapas().catch(() => { });
   caches.delete('pronex-pecas-1').catch(() => { });   // 8.2: capas e peças refeitas; só sai a cópia das imagens antigas, que se volta a guardar à medida que aparecem
-  prefetchDisc().then(() => caches.keys()).then((keys) => Promise.all(keys.filter((k) => k.startsWith('pronex-disc') && k !== DC).map((k) => caches.delete(k)))).catch(() => { });
+  prefetchDisc().then(() => caches.keys()).then((keys) => Promise.all(keys.filter((k) => k.startsWith(MATERIAS) && k !== DC).map((k) => caches.delete(k)))).catch(() => { });
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('pronex-study-') && k !== VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(NOME) && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

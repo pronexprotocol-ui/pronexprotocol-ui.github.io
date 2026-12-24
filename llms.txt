@@ -18,7 +18,7 @@
 - [Contactos e marcação de conversa](https://pronexprotocol-ui.github.io/contacto.html): WhatsApp e telefone +351 912 507 674, email pronex.protocol@gmail.com
 - [Guias](https://pronexprotocol-ui.github.io/guias.html): quanto custa um site em Portugal, Instagram vs site, domínio .pt
 - Dentro do site há duas secções com a mesma conta (instalado no telemóvel, é uma só app, «PRONEX», que abre no site):
-  - [Study](https://pronexprotocol-ui.github.io/study.html) (app: https://pronexprotocol-ui.github.io/pronex_study/): estudar para os testes, 10 disciplinas do secundário, exercícios com números sempre novos, cartões de memória, modo exame e o tutor Nex, que corre no dispositivo. A partir dos 13 anos
+  - [Study](https://pronexprotocol-ui.github.io/study.html) (app: https://pronexprotocol-ui.github.io/pronex/): estudar para os testes, 10 disciplinas do secundário, exercícios com números sempre novos, cartões de memória, modo exame e o tutor Nex, que corre no dispositivo. A partir dos 13 anos
   - [Freelancer](https://pronexprotocol-ui.github.io/freelancer.html) (app: https://pronexprotocol-ui.github.io/pronex_link/): pedidos, propostas, dúvidas, sessões de estudo e portefólio entre alunos e professores. Sem pagamentos na app. A partir dos 13 anos
 - [English version](https://pronexprotocol-ui.github.io/en/index.html)
 

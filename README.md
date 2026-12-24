@@ -7,7 +7,8 @@ Publicado com GitHub Pages em https://pronexprotocol-ui.github.io/
 | raiz (`index.html`, `servicos.html`, …) | Site da marca PRONEX |
 | `en/` | Versão inglesa do site |
 | `fontes/`, `imagens/` | Fontes e imagens do site |
-| `pronex_study/` | App de estudo Pronex_Study, instalável no telemóvel: https://pronexprotocol-ui.github.io/pronex_study/ |
+| `pronex/` | O endereço da app: cópia automática de `pronex_study/`, feita por `fonte/_nao-publicar/espelho.mjs`. Não se edita à mão. |
+| `pronex_study/` | A app de estudo, onde se edita, instalável no telemóvel: https://pronexprotocol-ui.github.io/pronex/ |
 | `pronex_study/config.js` | Ligação ao Firebase (contas, conversa, ranking e IA) |
 | `fonte/` | **Versão comentada do site** (a que se edita). O GitHub gera a partir dela a versão publicada na raiz |
 | `sw.js` (raiz) | Service worker do site: guarda as páginas para abrirem sem rede. Não toca nas apps |
@@ -15,7 +16,7 @@ Publicado com GitHub Pages em https://pronexprotocol-ui.github.io/
 | `.github/site/`, `.github/workflows/site-*.yml` | Testes, construção, vigia e análise de segurança do site |
 
 ## Atualizar a Pronex_Study
-Mudar a versão em `pronex_study/sw.js` (`VERSION`) e em `pronex_study/js/04-ecras.js` (`APP_VERSION`). Quem tem a app instalada vê o aviso "Nova versão disponível". A organização dos ficheiros da app está em `pronex_study/ESTRUTURA.md`.
+Mudar a versão em `pronex_study/sw.js` (`NUMERO`) e em `pronex_study/js/04-ecras.js` (`APP_VERSION`). Quem tem a app instalada vê o aviso "Nova versão disponível". A organização dos ficheiros da app está em `pronex_study/ESTRUTURA.md`.
 
 ## Site PRONEX: como trabalhar
 

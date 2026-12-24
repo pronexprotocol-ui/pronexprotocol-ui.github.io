@@ -1,5 +1,5 @@
 /* PRONEX · marca.js
-   A marca PRONEX dentro das duas secções da app: Study (pronex_study/) e Freelancer (pronex_link/).
+   A marca PRONEX dentro das duas secções da app: Study (pronex_study/, que se abre em /pronex/) e Freelancer (pronex_link/).
    Este ficheiro é IGUAL nas duas pastas (pronex_study/js/marca.js e pronex_link/js/marca.js): muda os dois ao mesmo tempo.
    Faz cinco coisas (o menu, o resumo do dia e a abertura rápida estão explicados mais abaixo):
      1. guarda no navegador a última secção aberta ("pronex-secao": "study" ou "freelancer"). A entrada da app (/app/)
@@ -54,7 +54,7 @@
     { id: 'comunidade', nome: 'Comunidade', subs: [['Publicações', 'freelancer', 'inicio', '#inicio'], ['Turma', 'study', 'social', '#turma'], ['Pessoas', 'freelancer', 'freelancers', '#freelancers'], ['Conversas', 'freelancer', 'conversas', '#conversas']] },
     { id: 'perfil', nome: 'Perfil', subs: [['Progresso', 'study', 'profile', '#perfil'], ['Ranking', 'study', 'rank', '#ranking'], ['Portefólio', 'freelancer', 'perfil', '#perfil']] }
   ];
-  var PASTA = { study: '../pronex_study/', freelancer: '../pronex_link/' };
+  var PASTA = { study: /\/pronex_study\//.test(location.pathname) ? '../pronex_study/' : '../pronex/', freelancer: '../pronex_link/' };   // 8.4: a app abre em /pronex/; só quem a instalou no endereço antigo continua nele
   // os ícones são os da biblioteca comum (comum/icones.js); o separador aberto usa a versão cheia
   var svg = function (id, cheio) { return pxIco(id, 0, cheio); };
   var morada = function (s) { return PASTA[s[1]] + s[3]; };
