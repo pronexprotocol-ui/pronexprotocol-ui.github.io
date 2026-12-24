@@ -36,7 +36,7 @@ Não quer dizer que cada um seja tão mau quanto podia ser. Quer dizer que o pec
 1. Pelágio: o pecado de Adão foi só mau exemplo. Condenado em 418.
 2. Semipelagianismo: estamos feridos, mas damos o primeiro passo.
 3. Reformados e arminianos: sem a graça, ninguém começa.
-! A Declaração da CADP não usa a expressão «graça preveniente». É o manual que a situa nessa tradição.
+! A Declaração da CADP não usa a expressão «graça preveniente». Quem a situa nessa tradição são os comentadores.
 ~ A ave que te passa por cima da cabeça não é culpa tua; deixá-la fazer ninho já é.
 
 @c-revelacao
@@ -295,7 +295,7 @@ A sexualidade é boa, criada por Deus, e envolve a pessoa toda. O contexto próp
 @c-casamento
 ? Um contrato ou uma aliança?
 # Fundamento
-Jesus junta Gn 1.27 e 2.24 (Mt 19.4-6). Na tradição exposta no manual, o casamento é aliança entre um homem e uma mulher.
+Jesus junta Gn 1.27 e 2.24 (Mt 19.4-6). Na tradição evangélica, o casamento é aliança entre um homem e uma mulher.
 # Efésios 5
 Complementarista: papéis diferentes, com o marido a liderar em serviço. Igualitária: submissão mútua (5.21). As duas excluem domínio e abuso.
 = Três posições sobre o divórcio
@@ -363,7 +363,7 @@ Profeta: revela o Pai. Sacerdote: oferece-se e intercede. Rei: governa e voltar�
 1. C. H. Dodd: expiação, apagar o pecado.
 2. Leon Morris: propiciação, afastar a ira.
 3. Muitos tradutores incluem as duas ideias.
-! Segundo o manual, as teorias não se excluem. A tradição evangélica vê a substituição como o centro que dá sentido às outras.
+! As teorias não se excluem. A tradição evangélica vê a substituição como o centro que dá sentido às outras.
 ~ Um diamante com seis faces: cada teoria descreve a que está virada para si.
 
 @c-teologia
@@ -415,7 +415,7 @@ Wesleyana: uma segunda obra da graça, a santificação inteira. Keswick: vida v
 1. Fala de santificação instantânea e progressiva.
 2. Leitura 1: instantânea é a posição recebida na conversão.
 3. Leitura 2: instantânea é a segunda bênção wesleyana.
-4. O manual mostra as duas e não força o texto.
+4. Aqui mostram-se as duas, sem forçar o texto.
 ! «Pode perder-se» (ponto 12) não quer dizer que cada falha faz perder a salvação: 1Jo 1.9 e 2.1.
 ~ Adotado num dia, parecido com a família ao fim de anos.
 
@@ -688,7 +688,7 @@ O sistema de valores oposto a Deus (1Jo 2.15-17), não a sociedade nem as pessoa
 1. Legalismo: regras humanas como lei de Deus (Mc 7.6-8).
 2. Licenciosidade: liberdade como desculpa (Gl 5.13).
 3. Pergunta que corrige os dois: isto torna-me mais parecido com Cristo?
-! A Declaração não formula uma doutrina do dízimo. O manual mostra as posições e recusa a oferta como investimento que obriga Deus.
+! A Declaração não formula uma doutrina do dízimo. Há várias posições; nenhuma delas aceita a oferta como investimento que obriga Deus.
 ~ Um barco vive na água; o perigo é a água entrar no barco.
 
 @x-pentecostal
@@ -711,7 +711,7 @@ Clássico: início do século XX, denominações próprias. Renovação carismá
 # Cronologia
 1901: Topeka. 1906: Azusa, com William Seymour. 1914: Assemblies of God organizadas em Hot Springs, Arkansas. 1916: Statement of Fundamental Truths, contra o unicismo.
 # Portugal
-Segundo Paulo Branco, o movimento começou em 1913, com emigrantes convertidos no Brasil. O manual avisa: é fonte única.
+Segundo Paulo Branco, o movimento começou em 1913, com emigrantes convertidos no Brasil. Atenção: é fonte única.
 = Autonomia
 1. Cada país tem as suas Assembleias.
 2. Cada uma tem a sua declaração.
@@ -874,7 +874,7 @@ Escreve «nos últimos dias», inverte jovens e velhos, junta «diz Deus» e «p
 Paulo: o Espírito dá vida nova, une ao corpo, santifica. João: fonte de vida e Paráclito que ensina. Lucas: poder profético para testemunhar.
 # Tradições
 Pentecostal: batismo no Espírito distinto. Reformada: dom recebido na conversão. Católica: dado no batismo e fortalecido na confirmação.
-= A síntese do manual
+= A síntese
 1. As três vozes completam-se.
 2. O crente recebe o Espírito na regeneração (Paulo, João).
 3. É capacitado para servir (Lucas).
@@ -885,7 +885,7 @@ Pentecostal: batismo no Espírito distinto. Reformada: dom recebido na conversã
 @x-cadp-texto
 ? Porque se escreve «actual» numa citação de hoje?
 # O documento
-14 pontos. As citações mantêm a grafia original. Não traz referências bíblicas: as que lês nos comentários são escolha do manual.
+14 pontos. As citações mantêm a grafia original. Não traz referências bíblicas: as que lês nos comentários foram acrescentadas aqui.
 # Duas versões
 No ponto 2: «grande princípios» (CADP), «grandes princípios» (MEIBAD). No ponto 5: «só aos crentes» (CADP), sem «só» (MEIBAD).
 = Ponto 1
@@ -909,7 +909,7 @@ Ceia: memorial da morte, da ressurreição e da segunda vinda; para crentes bati
 2. Ponto 12: pode perder-se se o crente não permanecer fiel.
 3. Natureza da salvação: eterna. Condição para estar nela: permanecer.
 4. Os reformados leem «eterna» como garantia de perseverança.
-! Ao expor, diz «segundo o manual»: a harmonização é interpretação, não texto.
+! Ao expor, diz de quem é a leitura: a harmonização é interpretação, não texto.
 ~ A ponte aguenta sempre; é preciso não sair dela.
 
 @x-cadp-8a14
@@ -931,7 +931,7 @@ A Declaração apoia-se em textos expressos da Bíblia. No que não diz, vale o 
 # O que se afirma
 Anjos servem a Deus. Satanás e demónios são criaturas caídas, vencidas na cruz (Cl 2.15). Ponto 11: os remidos não podem ser possuídos, no todo ou em parte, salvo se deixarem o Senhor.
 # Prudência
-Guerra espiritual estratégica (Wagner, anos 1990), com espíritos territoriais: o manual vê pouca base bíblica.
+Guerra espiritual estratégica (Wagner, anos 1990), com espíritos territoriais: a base bíblica é pouca.
 = «Cair no Espírito»
 1. Há quedas na Bíblia: At 9.4; Ap 1.17. Espontâneas.
 2. Nenhum texto as apresenta como prática ou sinal.
@@ -1060,7 +1060,7 @@ Geral: todos, à salvação e ao serviço. Específico: uma função. Confirma-s
 2. Contas separadas das pessoais.
 3. Relatório regular à igreja.
 4. «Honesto diante do Senhor e diante dos homens.»
-! Dom não substitui carácter, e o carácter vê-se com tempo: «não neófito» (1Tm 3.6). O manual não reproduz o Pacto Deontológico.
+! Dom não substitui carácter, e o carácter vê-se com tempo: «não neófito» (1Tm 3.6). O Pacto Deontológico não é público.
 ~ Os dons abrem portas; o carácter mantém-nas abertas.
 
 @x-etica-pastoral
@@ -1094,7 +1094,7 @@ Assunto: de que fala o texto? Complemento: o que diz sobre isso? Uma frase só.
 @x-sermao
 ? Um texto, um versículo ou um tema: por onde se começa?
 # Três tipos
-Expositivo: a estrutura vem da passagem. Textual: um ou dois versículos. Temático: vários textos sobre um assunto. O manual considera o expositivo o mais seguro.
+Expositivo: a estrutura vem da passagem. Textual: um ou dois versículos. Temático: vários textos sobre um assunto. O expositivo é o mais seguro, porque segue o texto.
 # Unção
 Capacitação do Espírito para proclamar. Não é volume nem emoção.
 = Escolher uma ilustração
@@ -1110,7 +1110,7 @@ Capacitação do Espírito para proclamar. Não é volume nem emoção.
 # Atitudes
 Escuta (Tg 1.19). Empatia (Rm 12.15). Discrição. Oração. Escritura sem receitas prontas. Conhecer os limites e encaminhar.
 # Psicologia
-O manual usa-a com critério, ao serviço da pessoa. Jay Adams (noutético) recusa-a; o manual expõe e não segue.
+Pode usar-se com critério, ao serviço da pessoa. Jay Adams (noutético) recusa-a.
 = Perdoar e reconciliar
 1. Perdoar: largar a vingança e entregar a Deus. Depende de mim.
 2. Reconciliar: refazer a relação. Depende também do arrependimento do outro e da segurança.
@@ -1158,7 +1158,7 @@ Edição de ensaio, primeiro número, registo legal, primeiros alunos, culto de 
 2. Perguntar o que mede cada data.
 3. Dizer que documento resolveria: o primeiro número da revista.
 4. Não escolher à sorte.
-! A data de constituição jurídica da CADP não está confirmada no manual. Deixa-a em aberto e diz porquê.
+! A data de constituição jurídica da CADP não está confirmada. Deixa-a em aberto e diz porquê.
 ~ Uma pessoa também tem data de nascimento e data de registo.
 
 @x-investig
@@ -1192,7 +1192,7 @@ Semelhança não prova cópia. É preciso documento que o mostre.
 @x-prova-a
 ? O que perde mais pontos numa prova de teologia?
 # Regras
-200 pontos em cinco grupos: 40, 50, 50, 30 e 30. É a prova do manual, para um curso de teologia. Não há exame nacional de EMR.
+200 pontos em cinco grupos: 40, 50, 50, 30 e 30. É a prova de um curso de teologia. Não há exame nacional de EMR.
 # Penalizações
 Atribuir à CADP o que o texto não diz. Citar versículos fora do contexto. Dar interpretação como se fosse texto.
 = Rm 3.21-26 em resumo

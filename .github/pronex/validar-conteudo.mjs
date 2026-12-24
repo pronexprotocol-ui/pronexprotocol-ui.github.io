@@ -35,6 +35,7 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
         const L = ops.map((o) => o.length), k = it.certa, outros = L.filter((_, i) => i !== k);
         pista.mc++;
         if (outros.length && L[k] >= 1.25 * Math.max(...outros)) pista.longa++;
+        if (outros.length && !/\bgap\b/.test(it.enunciado || '') && L[k] >= 45 && L[k] >= 1.5 * Math.max(...outros)) err(f, it.id + ': a opção certa vê-se pelo tamanho');   // 8.3
       }
     }
     if (it.tipo === 'vf' && typeof it.certa === 'boolean') pista[it.certa ? 'vfV' : 'vfF']++;
@@ -70,8 +71,20 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
 // 8.0: os casos (_aulas/casos/) têm de estar certos e passados para disc/desafios_*.json
 import { execFileSync } from 'node:child_process';
 try { execFileSync('node', [new URL('../../pronex_study/_aulas/casos.mjs', import.meta.url).pathname, '--ver'], { stdio: ['ignore', 'ignore', 'pipe'] }); } catch (e) { erros.push(...String(e.stderr || e.message).trim().split('\n').map((x) => 'casos: ' + x)); }
-// 8.0: as perguntas dizem tudo o que é preciso; o aluno não tem o manual de onde vieram
-{ const RX = /\b([Oo]|[Dd]o|[Nn]o|[Pp]elo|[Aa]o) manual\b/; for (const f of readdirSync(DIR).filter((x) => /^(desenho|filosofia|hca|modelacao3d|portugues|psicologia|python|teologia)\.json$/.test(x))) { const vai = (o) => { if (Array.isArray(o)) o.forEach(vai); else if (o && typeof o === 'object') { if (typeof o.enunciado === 'string' && RX.test(o.enunciado)) erros.push(f + ' ' + o.id + ': o enunciado fala de um manual'); Object.values(o).forEach(vai); } }; vai(JSON.parse(readFileSync(path.join(DIR, f), 'utf8'))); } }
+// 8.0: as perguntas dizem tudo o que é preciso; o aluno não tem o manual de onde vieram.
+// 8.3: vale também para as explicações, as pistas, as opções, os resumos, as fichas e as aulas; e não se remete para secções, páginas ou exercícios de um livro.
+{
+  const MANUAL = /(segundo|\b[Oo]|\b[Dd]o|\b[Nn]o|\b[Pp]elo|\b[Aa]o|\bneste|\beste) manual\b(?! (sobre um ficheiro|e recupera-se|a várias cores|de (instruções|psicologia|diagnóstico)|em linha))/, SECAO = /\((?:cf\.? |secção |tabela de |quadro de )?\d{1,2}\.\d{1,2}\.\d{1,2}\)|\b[Vv]er \d{1,2}\.\d|\((?:Exercício \d+\.\d+|[Uu]nidade \d+|pp?\. \d[^)]*)\)|\bsecção \d+\.\d|\b(?:exercício|exemplo) \d+\.\d/;
+  const fora = new Set(['id', 'fonte', 'chaves', 'titulo', 'refs', 'nota']);
+  for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json') && !/indice/.test(x))) {
+    const vai = (o, onde) => {
+      if (Array.isArray(o)) return o.forEach((x, i) => vai(x, (x && x.id) || onde + '/' + i));
+      if (o && typeof o === 'object') { for (const k in o) if (!fora.has(k)) vai(o[k], (o.id || onde.split('·')[0]) + '·' + k); return; }
+      if (typeof o === 'string') { const m = MANUAL.exec(o) || SECAO.exec(o); if (m) erros.push(f + ' ' + onde + ': remete para um livro que o aluno não vê («' + m[0] + '»)'); }
+    };
+    vai(JSON.parse(readFileSync(path.join(DIR, f), 'utf8')), f);
+  }
+}
 
 if (erros.length) {
   console.log(erros.slice(0, 80).join('\n'));

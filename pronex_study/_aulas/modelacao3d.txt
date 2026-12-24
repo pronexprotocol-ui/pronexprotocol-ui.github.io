@@ -1132,7 +1132,7 @@ Nota = nível × cotação ÷ 5. Nível 3 numa tarefa de 20: 12 pontos.
 3. 3:30: não se modela mais.
 4. 3:30 às 3:50: render final e exportações.
 5. 3:50: conferir nomes e pastas.
-! Esta prova é um modelo do manual, não é oficial. A avaliação do curso é modular, mais a PAP.
+! Esta prova é um modelo, não é oficial. A avaliação do curso é modular, mais a PAP.
 ~ Um modelo simples entregue vale mais do que um fantástico por exportar.
 
 @c-prova-itens
