@@ -196,7 +196,9 @@ function renderPlay(){
       +'<details class="xdmais"'+(aiState&&aiState.key===k?' open':'')+'><summary>Ver as contas'+pxIco('baixo',18)+'</summary><ol>'+E.s.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+(typeof TNEX==='undefined'?'':aiState&&aiState.key===k?'<div class="body nxt" id="ai-body">'+TNEX.fmt(aiState.text)+'</div>':'<div class="xdfba"><button type="button" class="btn sm" id="m-mat">Ler a aula</button><button type="button" class="btn sm" id="ai-btn">Perguntar ao Nex</button></div>')+'</details></div>';
   }
   h+='<div class="qnav"><button type="button" class="btn" id="prev"'+(S.i===0?' disabled':'')+'>Anterior</button>'+(given!==undefined&&given!==E.a&&['tipo','mix','weak','rev','redo'].includes(S.kind)?'<button type="button" class="btn ghost" id="twin">Outro igual</button>':given!==undefined&&S.kind==='tipo'?'<button type="button" class="btn ghost" id="retry">Tentar de novo</button>':'')+
-    '<button type="button" class="btn pri" id="next"'+(S.i===S.list.length-1?' disabled':'')+'>Seguinte</button></div>';
+    // na última pergunta, se alguma ficou por responder, o botão leva até ela (antes ficava apagado e o resultado nunca aparecia)
+    (()=>{const falta=S.i===S.list.length-1?S.list.map(([t,n],i)=>i!==S.i&&st.ans[K(t,n)]===undefined?i:-1).filter(i=>i>=0):[];
+      return falta.length?'<button type="button" class="btn pri" id="falta" data-i="'+falta[0]+'">'+(falta.length===1?'Falta responder a 1':'Faltam '+falta.length+' respostas')+'</button>':'<button type="button" class="btn pri" id="next"'+(S.i===S.list.length-1?' disabled':'')+'>Seguinte</button>';})()+'</div>';
   if(done.length===S.list.length){const p=Math.round(okN/done.length*100);
     const line=p===100?'Acertaste tudo.':'Toca em «Ver» para abrires a correção de cada um.';
     h+='<div class="fb summary '+(p>=80?'ok':'bad')+'" style="margin-top:18px"><div class="celebrate"><div><h3>'+esc(S.title)+': '+okN+' de '+done.length+' certas ('+p+'%)</h3><p class="muted" style="font-size:.9rem">'+line+(S.kind==='sim'&&done.length>=14?' Por fazeres o teste inteiro, ganhaste 50 XP de bónus.':'')+'</p></div></div><div class="slist">'+
@@ -212,7 +214,7 @@ function renderPlay(){
   const $=id=>card.querySelector('#'+id),mat=()=>AJUDA.materia({d:'mat',id:AULAS.idMat(c.t),texto:TY.n+' '+E.q}).catch(()=>toast('Não foi possível abrir a matéria. Verifica a internet.'));
   card.querySelectorAll('[data-pista]').forEach(b=>b.onclick=()=>AULAS.carregar('mat').catch(()=>null).then(()=>{S.pista=S.pista||{};S.pista[k]=Math.min(AJUDA.MAX,(S.pista[k]||0)+1);pxSom('abrir');save();renderPlay();}));
   if($('p-mat'))$('p-mat').onclick=mat;if($('m-mat'))$('m-mat').onclick=mat;
-  $('prev').onclick=()=>sessStep(-1);$('next').onclick=()=>sessStep(1);
+  $('prev').onclick=()=>sessStep(-1);if($('next'))$('next').onclick=()=>sessStep(1);if($('falta'))$('falta').onclick=()=>sessStep(+$('falta').dataset.i-S.i);
   if($('retry'))$('retry').onclick=()=>{delete st.ans[k];aiState=null;save();renderPlay();};
   /* 1.27: exercício gémeo (mesmo tipo, números novos) logo a seguir ao que errou */
   if($('twin'))$('twin').onclick=()=>{S.list.splice(S.i+1,0,[c.t,newN()]);S.i++;aiState=null;save();renderPlay();scrollTo(0,0);};

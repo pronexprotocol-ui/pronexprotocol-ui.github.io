@@ -18,6 +18,8 @@ Pedido do Kaizer com uma gravação de 5 minutos e a pasta «Reações» com des
 - **Letra que não se lia (já vinha da 9.0):** no tema escuro, a definição e o exemplo de cada aula, o que se escrevia ao Nex, a explicação de uma resposta certa e a lista das respostas de Matemática estavam da cor do fundo.
 - **Fim do treino:** no telemóvel os botões do resultado ficavam gigantes, por cima da nota e das respostas. Agora são uma coluna no fim; as respostas veem-se uma a uma e a matéria de cada uma abre só se a pessoa quiser.
 - **Cartões de memória:** o botão em Praticar não abria nada. Já abre e, no fim, volta a Praticar.
+- **Perguntas saltadas:** quem saltava uma pergunta de Matemática chegava à última com o botão apagado e nunca via o resultado. Agora o botão diz quantas faltam e leva até lá.
+- **Caixas de escolha** com a seta outra vez, para não parecerem caixas de texto.
 - **Subir de nível** já não interrompe um teste de Matemática a meio.
 - **Ensaio novo:** `treino.mjs` faz os treinos como uma pessoa, no telemóvel, em escuro e em claro, e falha se houver letra ilegível, botões gigantes, sobrepostos ou da cor do fundo.
 - **Já não se diz** «Lousã, Portugal» para identificar a PRONEX.
