@@ -213,7 +213,7 @@ html,html body{overflow-x:clip}
 /* a capa de um vídeo: inteira, com o botão no canto que o desenho deixa livre */
 .pxfil{position:relative;display:block;width:100%;max-width:720px;margin:0 0 18px;padding:0;border:0;border-radius:var(--r3);overflow:hidden;background:var(--k,#5B7CFF);cursor:pointer;text-align:left}
 .pxfil img{display:block;width:100%;height:auto;aspect-ratio:16/9;transition:transform .6s var(--sai)}
-.pxfil i{position:absolute;left:5.2%;bottom:9%;display:grid;place-items:center;width:clamp(52px,14%,84px);aspect-ratio:1;border-radius:50%;background:#FFF;color:#0A0F2C;box-shadow:0 5px 0 rgba(10,15,44,.24);transition:transform .3s var(--mola)}
+.pxfil i{position:absolute;left:5%;bottom:6.5%;display:grid;place-items:center;width:clamp(44px,13%,84px);aspect-ratio:1;border-radius:50%;background:#FFF;color:#0A0F2C;box-shadow:0 5px 0 rgba(10,15,44,.24);transition:transform .3s var(--mola)}
 .pxfil i svg{width:44%;height:44%}
 .pxfil:hover img{transform:scale(1.02)}.pxfil:hover i{transform:scale(1.1)}
 .pxfil:focus-visible{outline:3px solid var(--foco,#0A0F2C);outline-offset:3px}
