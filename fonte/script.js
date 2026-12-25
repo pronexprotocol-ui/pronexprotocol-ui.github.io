@@ -8,6 +8,7 @@
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, _ = (pt, en) => (EN ? en : pt);
   const guarda = { ler: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, por: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* navegação privada */ } }, tirar: k => { try { localStorage.removeItem(k); } catch (e) { /* idem */ } } };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const carimbo = ((d.currentScript || {}).src || '').replace(/^[^?]*/, '');   // o mesmo «?v=» deste ficheiro, para nunca juntar versões
   const base = ($('.pxh-l img') || {}).src ? $('.pxh-l img').src.replace(/comum\/.*$/, '') : '/';
 
   /* a barra de deslizar do computador não conta para «100vw» (o mesmo que comum/menu.js faz nas apps) */
@@ -30,7 +31,7 @@
   let pedido = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; });
   // a descer a página, os separadores escondem-se; a subir, voltam
   const topo = $('.pxh'); let antes = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - antes) < 6) return; topo.classList.toggle('desce', y > antes && y > 160); antes = y; }, { passive: true });
-  function carrega(f, fim) { const v = d.querySelector('script[data-f="' + f + '"]'); if (v) { fim(); return; } const s = d.createElement('script'); s.src = base + f; s.dataset.f = f; s.onload = fim; d.head.appendChild(s); }
+  function carrega(f, fim) { const v = d.querySelector('script[data-f="' + f + '"]'); if (v) { fim(); return; } const s = d.createElement('script'); s.src = base + f + carimbo; s.dataset.f = f; s.onload = fim; d.head.appendChild(s); }
   // a abertura, uma vez por visita e igual à das apps
   const abre = $('#pxs'); if (abre) { if (raiz.classList.contains('abre')) { try { sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* sem acesso */ } carrega('comum/abertura.js', () => window.pxAbertura()); } else abre.remove(); }
 

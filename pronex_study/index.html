@@ -34,24 +34,24 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="../comum/marca/icone-192.png">
 <link rel="apple-touch-icon" href="../comum/marca/icone-180.png">
-<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/base.css?v=9.1.0">
 <!-- 8.3: os estilos do corpo pedem-se já aqui e os ficheiros da app têm todos «defer»: descarregam ao mesmo tempo e correm pela ordem em que estão escritos.
      Sem isto, a política de segurança acima faz o navegador pedir um ficheiro de cada vez (27 seguidos). -->
-<link rel="preload" as="style" href="css/app.css"><link rel="preload" as="style" href="../comum/estilo.css"><link rel="preload" as="style" href="css/marca.css"><link rel="preload" as="style" href="../comum/pronex.css"><link rel="preload" as="style" href="css/aulas.css">
-<script defer src="config.js"></script>
+<link rel="preload" as="style" href="css/app.css?v=9.1.0"><link rel="preload" as="style" href="../comum/estilo.css?v=9.1.0"><link rel="preload" as="style" href="css/marca.css?v=9.1.0"><link rel="preload" as="style" href="../comum/pronex.css?v=9.1.0"><link rel="preload" as="style" href="css/aulas.css?v=9.1.0">
+<script defer src="config.js?v=9.1.0"></script>
 <script>/* 1.26: tema aplicado antes da primeira pintura */try{if(sessionStorage.getItem('pronex-splash')==='1')document.documentElement.classList.add('visto');var _t=JSON.parse(localStorage.getItem('x13-theme')||'"escuro"'),_l=_t==='claro'||(_t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches);if(_l){document.documentElement.classList.add('x13light');document.documentElement.style.colorScheme='light';var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content','#F4F6FF');}}catch(e){}</script>
-<link rel="stylesheet" href="css/nova.css">
-<link rel="stylesheet" href="css/disciplinas.css">
+<link rel="stylesheet" href="css/nova.css?v=9.1.0">
+<link rel="stylesheet" href="css/disciplinas.css?v=9.1.0">
 </head>
 <body>
 <!-- app.css fica no corpo de propósito: tem de vir depois dos estilos que js/cristal.js acrescenta ao cabeçalho. -->
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app.css?v=9.1.0">
 <!-- 1.41: o que é igual em toda a app PRONEX (topo, menu e ecrã de arranque). Igual em pronex_link/css/marca.css. -->
-<link rel="stylesheet" href="../comum/estilo.css">
-<link rel="stylesheet" href="css/marca.css">
+<link rel="stylesheet" href="../comum/estilo.css?v=9.1.0">
+<link rel="stylesheet" href="css/marca.css?v=9.1.0">
 <!-- 7.0: aulas, pistas e cartão do tópico -->
-<link rel="stylesheet" href="css/aulas.css">
-<link rel="stylesheet" href="../comum/pronex.css">
+<link rel="stylesheet" href="css/aulas.css?v=9.1.0">
+<link rel="stylesheet" href="../comum/pronex.css?v=9.1.0">
 <!-- a abertura: está no HTML para se ver logo; comum/abertura.js acaba-a -->
 <div class="pxs" id="pxs" aria-hidden="true"><img class="pxs-f" src="../comum/logo-p.webp" width="87" height="128" alt=""><b class="pxs-n"><i style="--i:0">P</i><i style="--i:1">R</i><i style="--i:2">O</i><i style="--i:3">N</i><i style="--i:4">E</i><i style="--i:5">X</i></b><span class="pxs-b"><i></i></span></div>
 <header class="pxh" id="pxh"></header>
@@ -120,34 +120,34 @@
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 
 <!-- Código da app. A ordem conta: ver ESTRUTURA.md -->
-<script defer src="js/guarda.js"></script>
+<script defer src="js/guarda.js?v=9.1.0"></script>
 <!-- 5.0: o que é um só nas duas partes: ícones, peças 3D, perfil, pontes e pesquisa cruzada (pasta comum/) -->
-<script defer src="../comum/icones.js"></script>
-<script defer src="../comum/menu.js"></script>
-<script defer src="../comum/procurar.js"></script>
-<script defer src="../comum/pronex.js"></script>
-<script defer src="../comum/abertura.js"></script>
-<script defer src="../comum/sugestoes.js"></script>
-<script defer src="js/marca.js"></script>
-<script defer src="js/01-matematica-geradores.js"></script>
-<script defer src="js/02-matematica-formulas.js"></script>
-<script defer src="js/03-nucleo.js"></script>
-<script defer src="js/04-ecras.js"></script>
-<script defer src="js/05-contas-mural-painel.js"></script>
-<script defer src="js/06-entrada-definicoes.js"></script>
-<script defer src="js/07-cartoes-ferramentas.js"></script>
-<script defer src="js/08-comunidade.js"></script>
-<script defer src="js/09-erro-fichas-tema.js"></script>
-<script defer src="js/10-pontos-ligas.js"></script>
-<script defer src="js/11-arranque.js"></script>
-<script defer src="js/disciplinas.js"></script>
-<script defer src="js/aulas.js"></script>
-<script defer src="js/ajuda.js"></script>
-<script defer src="js/nex-app.js"></script>
-<script defer src="js/nex.js"></script>
-<script defer src="js/nova.js"></script>
-<script defer src="js/painel.js"></script>
-<script defer src="js/desafios.js"></script>
-<script defer src="js/sugestoes.js"></script>
-<script defer src="js/sobre.js"></script>
-<script defer src="js/foco.js"></script>
+<script defer src="../comum/icones.js?v=9.1.0"></script>
+<script defer src="../comum/menu.js?v=9.1.0"></script>
+<script defer src="../comum/procurar.js?v=9.1.0"></script>
+<script defer src="../comum/pronex.js?v=9.1.0"></script>
+<script defer src="../comum/abertura.js?v=9.1.0"></script>
+<script defer src="../comum/sugestoes.js?v=9.1.0"></script>
+<script defer src="js/marca.js?v=9.1.0"></script>
+<script defer src="js/01-matematica-geradores.js?v=9.1.0"></script>
+<script defer src="js/02-matematica-formulas.js?v=9.1.0"></script>
+<script defer src="js/03-nucleo.js?v=9.1.0"></script>
+<script defer src="js/04-ecras.js?v=9.1.0"></script>
+<script defer src="js/05-contas-mural-painel.js?v=9.1.0"></script>
+<script defer src="js/06-entrada-definicoes.js?v=9.1.0"></script>
+<script defer src="js/07-cartoes-ferramentas.js?v=9.1.0"></script>
+<script defer src="js/08-comunidade.js?v=9.1.0"></script>
+<script defer src="js/09-erro-fichas-tema.js?v=9.1.0"></script>
+<script defer src="js/10-pontos-ligas.js?v=9.1.0"></script>
+<script defer src="js/11-arranque.js?v=9.1.0"></script>
+<script defer src="js/disciplinas.js?v=9.1.0"></script>
+<script defer src="js/aulas.js?v=9.1.0"></script>
+<script defer src="js/ajuda.js?v=9.1.0"></script>
+<script defer src="js/nex-app.js?v=9.1.0"></script>
+<script defer src="js/nex.js?v=9.1.0"></script>
+<script defer src="js/nova.js?v=9.1.0"></script>
+<script defer src="js/painel.js?v=9.1.0"></script>
+<script defer src="js/desafios.js?v=9.1.0"></script>
+<script defer src="js/sugestoes.js?v=9.1.0"></script>
+<script defer src="js/sobre.js?v=9.1.0"></script>
+<script defer src="js/foco.js?v=9.1.0"></script>

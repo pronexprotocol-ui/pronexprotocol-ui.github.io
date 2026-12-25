@@ -1,19 +1,13 @@
 /* PRONEX · Estudar · service worker
-   Guarda a app no telemóvel para funcionar sem internet.
-   Para publicar uma atualização: muda NUMERO. A app mostra "Nova versão disponível"
-   e só passa para a nova versão quando o utilizador carregar em "Atualizar". */
-const NUMERO = '9.0.1';
-// 8.4: este ficheiro está em /pronex/ (o endereço da app) e em /pronex_study/ (o antigo, para quem a instalou lá). Cada um tem a sua cache:
-// com o mesmo nome, a atualização de um apagava os ficheiros do outro.
+   Guarda a app no aparelho para funcionar sem internet. O modo de guardar está em comum/sw-apps.js, igual para as duas apps.
+   Para publicar uma atualização corre-se `node fonte/_nao-publicar/versao.mjs X.Y.Z`, que muda o número em todos os sítios. */
+const NUMERO = '9.1.0';
+importScripts('../comum/sw-apps.js?v=' + NUMERO);
+// 8.4: este ficheiro está em /pronex/ (o endereço da app) e em /pronex_study/ (o antigo, para quem a instalou lá). Cada um tem a sua cópia.
 const ANTIGO = /\/pronex_study\/$/.test(new URL(self.registration.scope).pathname);
-const NOME = ANTIGO ? 'pronex-study-' : 'pronex-app-', MATERIAS = ANTIGO ? 'pronex-disc-' : 'pronex-materias-';
-const VERSION = NOME + NUMERO;
+const NOME = ANTIGO ? 'pronex-study-' : 'pronex-app-', MATERIAS = ANTIGO ? 'pronex-disc-' : 'pronex-materias-', DC = MATERIAS + NUMERO;
+// indispensável para abrir
 const FILES = [
-  './',
-  './index.html',
-  '../site.webmanifest',
-  '../comum/marca/icone-192.png',
-  '../comum/marca/icone-180.png',
   './css/base.css',
   './css/app.css',
   '../comum/estilo.css',
@@ -23,7 +17,6 @@ const FILES = [
   './config.js',
   './css/nova.css',
   './css/disciplinas.css',
-  '../comum/logo-p.webp',
   './js/guarda.js',
   '../comum/icones.js',
   '../comum/menu.js',
@@ -53,13 +46,19 @@ const FILES = [
   './js/desafios.js',
   './js/sugestoes.js',
   './js/sobre.js',
-  './js/foco.js',
+  './js/foco.js'
+];
+// guarda-se depois de a app abrir
+const RESTO = [
+  '../site.webmanifest',
+  '../comum/marca/icone-192.png',
+  '../comum/marca/icone-180.png',
+  '../comum/logo-p.webp',
   './ia-worker.js',
   './py-worker.js',
   './js/lib/qrcode.min.js',
   './icons/qr.png',
   '../comum/marca/icone-512.png',
-  '../comum/nex2d/nex.svg',
   '../comum/marca-800.woff2',
   './fontes/inter-latin.woff2',
   './fontes/jetbrains-mono-latin.woff2',
@@ -70,16 +69,6 @@ const FILES = [
   './legal/privacidade.html',
   './legal/regras.html',
   './legal/licencas.html',
-  '../comum/materias/mat.svg',
-  '../comum/materias/filosofia.svg',
-  '../comum/materias/portugues.svg',
-  '../comum/materias/ingles.svg',
-  '../comum/materias/desenho.svg',
-  '../comum/materias/teologia.svg',
-  '../comum/materias/modelacao3d.svg',
-  '../comum/materias/python.svg',
-  '../comum/materias/psicologia.svg',
-  '../comum/materias/hca.svg',
   '../comum/sons/abrir.mp3',
   '../comum/sons/aviso.mp3',
   '../comum/sons/capa.mp3',
@@ -94,88 +83,29 @@ const FILES = [
   '../comum/sons/toque.mp3',
   '../comum/sons/vitoria.mp3'
 ];
-
-// Instala a nova versão em segundo plano, mas não a ativa sozinha.
-// Exceção: quem ainda tem a 1.0 ou 1.1 (cujo botão Atualizar falhava) passa logo para a versão nova.
-self.addEventListener('install', (e) => {
-  e.waitUntil(
-    // 1.33: cada ficheiro é confirmado com o servidor, para nunca juntar ficheiros de versões diferentes.
-    // 1.38: «no-cache» em vez de «reload»: o servidor responde «não mudou» (304) aos ficheiros iguais e só os que
-    // mudaram são descarregados outra vez. Antes, cada atualização voltava a descarregar a app inteira.
-    caches.open(VERSION).then((c) => Promise.all(FILES.map((f) => fetch(new Request(f, { cache: 'no-cache' })).then((r) => { if (!r.ok) throw new Error(f + ': ' + r.status); return c.put(f, r); }))))
-      .then(() => caches.keys())
-      .then((keys) => { if (keys.some((k) => /^pronex-study-1\.[01]\./.test(k))) return self.skipWaiting(); })
-  );
-});
-
-// Quando o utilizador carrega em "Atualizar", a app envia esta mensagem.
-self.addEventListener('message', (e) => {
-  if (e.data === 'skipWaiting') self.skipWaiting();
-});
-
-// Ao ativar, apaga as versões antigas guardadas.
-// Conteúdo das disciplinas e ferramentas: descarregado em segundo plano quando a versão nova fica ativa,
-// para funcionar sem internet mesmo nas disciplinas que ainda não abriste (e já com o conteúdo novo).
+const FIGURAS = [];
+// O conteúdo das matérias fica numa cópia com o número da versão, para o código novo nunca correr com conteúdo antigo.
 const DISC = ['filosofia', 'portugues', 'ingles', 'desenho', 'teologia', 'modelacao3d', 'python', 'psicologia', 'hca'];
-// 1.27: o conteúdo fica numa cache com a versão, para o código novo nunca correr com conteúdo antigo.
-const DC = MATERIAS + VERSION;
-const PECAS = ['aula', 'aula-g', 'alvo', 'alvo-g', 'comunidade', 'comunidade-g', 'trabalhos', 'trabalhos-g', 'perfil', 'perfil-g', 'ofensiva', 'xp', 'trofeu', 'trofeu-g', 'podio', 'podio-g', 'calendario', 'cartoes', 'cartoes-g', 'feito', 'cuidado', 'ideia', 'ideia-g', 'liga_bronze', 'liga_bronze-g'];
-// 9.0: as peças que aparecem em mais ecrãs também ficam guardadas, para a app ter imagem sem internet
-function prefetchCapas() { if (self.navigator.connection && self.navigator.connection.saveData) return Promise.resolve(); return caches.open('pronex-pecas-3').then((c) => Promise.all(PECAS.map((p) => { const u = new URL('../comum/objetos/' + p + '.webp', self.registration.scope).href; return c.match(u).then((h) => h || fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); })).catch(() => { }); }))); }
-// 8.3: com a poupança de dados ligada não se descarrega nada em segundo plano; cada matéria guarda-se quando é aberta e a cópia da versão anterior fica para usar sem rede
-const POUPA = () => !!(self.navigator.connection && self.navigator.connection.saveData);
-function prefetchDisc() { if (POUPA()) return caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith(MATERIAS) && x !== DC).slice(0, -1).map((x) => caches.delete(x)))).then(() => { throw new Error('poupança de dados'); }); return caches.open(DC).then((c) => Promise.all(['disc/aulas_mat.json', 'disc/aulas_indice.json', 'disc/desafios_mat.json', '_aulas/videos.json', ...DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json', 'disc/aulas_' + d + '.json', 'disc/desafios_' + d + '.json'])].map((f) => { const u = new URL(f, self.registration.scope).href; return fetch(u, { cache: 'no-cache' }).then((r) => { if (r.ok) return c.put(u, r); }).catch(() => { }); }))); }
-self.addEventListener('activate', (e) => {
-  prefetchCapas().catch(() => { });
-  ['pronex-pecas-1', 'pronex-pecas-2'].forEach((x) => caches.delete(x).catch(() => { }));   // 9.0: peças novas; só sai a cópia das imagens antigas, que se volta a guardar à medida que aparecem
-  prefetchDisc().then(() => caches.keys()).then((keys) => Promise.all(keys.filter((k) => k.startsWith(MATERIAS) && k !== DC).map((k) => caches.delete(k)))).catch(() => { });
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith(NOME) && k !== VERSION).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-// Serve primeiro o que está guardado; se não estiver, vai à internet.
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  // O Firebase (www.gstatic.com/firebasejs) fica guardado para a app abrir mesmo com rede fraca ou sem rede.
-  if (url.origin === 'https://www.gstatic.com' && url.pathname.startsWith('/firebasejs/')) {
-    e.respondWith(caches.open('pronex-sdk').then((c) => c.match(req).then((hit) => hit || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }))));
-    return;
+const CONTEUDO = ['disc/aulas_mat.json', 'disc/aulas_indice.json', 'disc/desafios_mat.json', '_aulas/videos.json', ...DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json', 'disc/aulas_' + d + '.json', 'disc/desafios_' + d + '.json'])];
+async function guardarMaterias() {
+  const c = await caches.open(DC);
+  for (const f of CONTEUDO) if (!await c.match(f)) { const r = await fetch(f, { cache: 'no-cache' }).catch(() => null); if (r && r.ok) await c.put(f, r); }
+  // só agora, com tudo guardado, sai a cópia da versão anterior
+  for (const k of await caches.keys()) if (k.startsWith(MATERIAS) && k !== DC) await caches.delete(k);
+}
+pxApp({
+  nome: NOME, versao: NUMERO, imagens: '91', codigo: FILES, resto: RESTO, figuras: FIGURAS, limpa: ANTIGO ? /^pronex-study-/ : /^pronex-app-/, depois: guardarMaterias,
+  fora: [
+    [(u) => u.origin === 'https://www.gstatic.com' && u.pathname.startsWith('/firebasejs/'), 'pronex-sdk'],   // o Firebase, para abrir com rede fraca
+    [(u) => u.origin === 'https://cdn.jsdelivr.net' && u.pathname.startsWith('/pyodide/'), 'pronex-py'],
+    [(u) => u.origin === 'https://cdn.jsdelivr.net' && u.pathname.startsWith('/npm/') && (u.pathname.startsWith('/npm/@mlc-ai/') || u.pathname.endsWith('/+esm')), 'pronex-ia']   // o motor do Nex
+  ],
+  trata: (e, u) => {
+    if (!(u.pathname.includes('/disc/') || u.pathname.includes('/_aulas/')) || !u.pathname.endsWith('.json')) return false;
+    // conteúdo desta versão; sem rede, o de qualquer versão guardada
+    e.respondWith(caches.open(DC).then((c) => c.match(e.request).then((h) => h || fetch(e.request).then((r) => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => caches.match(e.request).then((x) => x || Response.error())))));
+    return true;
   }
-  // Python (Pyodide em cdn.jsdelivr.net/pyodide) fica guardado depois da primeira vez.
-  if (url.origin === 'https://cdn.jsdelivr.net' && url.pathname.startsWith('/pyodide/')) {
-    e.respondWith(caches.open('pronex-py').then((c) => c.match(req).then((hit) => hit || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }))));
-    return;
-  }
-  // 1.26: o motor do Nex (WebLLM em cdn.jsdelivr.net/npm/…/+esm) também fica guardado, para o Nex funcionar sem internet.
-  if (url.origin === 'https://cdn.jsdelivr.net' && url.pathname.startsWith('/npm/') && (url.pathname.startsWith('/npm/@mlc-ai/') || url.pathname.endsWith('/+esm'))) {
-    e.respondWith(caches.open('pronex-ia').then((c) => c.match(req).then((hit) => hit || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }))));
-    return;
-  }
-  if (url.origin !== location.origin) return;
-  // 5.0: as peças (comum/objetos/) ficam numa cache comum ao Study, ao Freelancer e ao site; guardam-se à medida que aparecem.
-  // 6.0: também as capas, as poses e o modelo do Nex. Os vídeos passam sempre direto para a internet (são grandes e pedidos aos bocados).
-  if (url.pathname.includes('/comum/videos/')) return;
-  if (/\/comum\/(objetos|avatares|pecas|capas|nex)\//.test(url.pathname)) {
-    e.respondWith(caches.open('pronex-pecas-3').then((c) => c.match(req).then((hit) => hit || fetch(req, { cache: 'no-cache' }).then((r) => { if (r.ok) c.put(req, r.clone()); return r; }))));
-    return;
-  }
-  // Conteúdo das disciplinas (disc/*.json): usa o desta versão; sem rede, o de qualquer versão guardada.
-  if (url.pathname.includes('/disc/') && url.pathname.endsWith('.json')) {
-    e.respondWith(caches.open(DC).then((c) => c.match(req).then((hit) => hit || fetch(req).then((r) => { if (r.ok) c.put(req, r.clone()); return r; })
-      .catch(() => caches.match(req).then((old) => old || Response.error())))));
-    return;
-  }
-  e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).catch(() => (req.mode === 'navigate' ? caches.match('./index.html') : Response.error()));
-    })
-  );
 });
 
 // Aviso enviado pelo servidor (Firebase Cloud Messaging) com a app fechada.

@@ -23,7 +23,8 @@ Como se cumpre:
 - **O site** gera-se: textos e páginas em `fonte/_nao-publicar/site/`, `node fonte/_nao-publicar/gerar.js` escreve `fonte/*.html`, e o `construir.js` faz a versão publicada na raiz. Nunca se editam à mão os HTML de `fonte/` nem os da raiz.
 - Endereço (24-12-2026, pedido do Kaizer: o link sem «study»): a app abre em `/pronex/`. Edita-se em `pronex_study/` e corre-se `node fonte/_nao-publicar/espelho.mjs`, que copia tudo para `pronex/`; nunca se edita `pronex/` à mão. `/pronex_study/` não se apaga: leva ao endereço novo e serve quem instalou lá a app. O ensaio é `morada.mjs`.
 - `css/marca.css`, `js/marca.js` e `js/guarda.js` têm de ser iguais byte a byte em `pronex_study/` e `pronex_link/`.
-- O site, Estudar e Trabalhos têm o mesmo número de versão. Ao mudar `comum/`, sobe-se a versão dos três (`sw.js`, `APP_VERSION`); ao refazer figuras, sobe-se `pronex-pecas-N` nos dois `sw.js`.
+- O site, Estudar e Trabalhos têm o mesmo número de versão, que se muda só com `node fonte/_nao-publicar/versao.mjs X.Y.Z` (`--ver` confirma). Ao refazer figuras, sobe-se `imagens` nos dois `sw.js`.
+- **Guardar no aparelho** (`comum/sw-apps.js`): a página vem da internet, e cada ficheiro de código leva `?v=VERSÃO` e só se usa a cópia com esse endereço exato. Nunca se procura em todas as caches (`caches.match`): era isso que abria a app em branco depois de atualizar. O ensaio é `atualizar.mjs`; um ficheiro novo entra em `FILES` (indispensável) ou em `RESTO`.
 - As regras do Firestore só são publicadas pelo Kaizer ou com a autorização dele.
 - Sem IA na nuvem dentro da app; sem segredos no código. A Wikipédia só é consultada pelo Nex depois de a pessoa autorizar (`x90-wiki`).
 - Arranque: todos os `<script src>` das apps levam `defer`, e as folhas de estilo do corpo têm `preload` no `<head>`.
@@ -49,4 +50,4 @@ Como se cumpre:
 - As publicações que a PRONEX faz sozinha (`comum/comunidade.js`) aparecem sempre com o nome PRONEX, nunca como se fossem de uma pessoa.
 
 ## Antes de publicar
-`preservacao.mjs`, `menu.mjs`, `defeitos.mjs`, `aulas.mjs`, `morada.mjs`, `link-demo.mjs`, `study-lint.mjs`, `link-lint.mjs` e `.github/site/testes.js`, mais os que precisam do Firebase simulado (correm no GitHub: `e2e.mjs`, `link-e2e.mjs`, `entrada-iphone.mjs`).
+`preservacao.mjs`, `menu.mjs`, `defeitos.mjs`, `aulas.mjs`, `morada.mjs`, `atualizar.mjs`, `link-demo.mjs`, `study-lint.mjs`, `link-lint.mjs` e `.github/site/testes.js`, mais os que precisam do Firebase simulado (correm no GitHub: `e2e.mjs`, `link-e2e.mjs`, `entrada-iphone.mjs`).

@@ -19,11 +19,11 @@
 'use strict';
 
 // Mudar a versão (v2, v3...) obriga os navegadores a recomeçar a cache do zero
-const CACHE = 'pronex-site-v24';
+const CACHE = 'pronex-site-v25';
 
 // Primeira instalação: guarda já as páginas principais, para funcionarem sem rede
 // site-v2.3: também a entrada da app PRONEX (/app/), o escudo e o manifesto, para a app abrir sem internet.
-const ESSENCIAIS = ['/', '/index.html', '/servicos.html', '/portfolio.html', '/orcamento.html', '/contacto.html', '/en/', '/style.css', '/script.js', '/site.webmanifest', '/comum/estilo.css', '/comum/abertura.js', '/comum/icones.js', '/comum/menu.js', '/comum/procurar.js', '/comum/logo.webp', '/comum/logo-p.webp', '/comum/marca/icone-192.png', '/comum/objetos/site_pro-g.webp', '/comum/objetos/modelacao3d-g.webp'];
+const ESSENCIAIS = ['/', '/index.html', '/servicos.html', '/portfolio.html', '/orcamento.html', '/contacto.html', '/en/', '/site.webmanifest', '/comum/logo.webp', '/comum/logo-p.webp', '/comum/marca/icone-192.png', '/comum/objetos/site_pro-g.webp', '/comum/objetos/modelacao3d-g.webp'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -62,9 +62,21 @@ self.addEventListener('fetch', (event) => {
         if (fresh.ok) (await caches.open(CACHE)).put(req, fresh.clone());
         return fresh;
       } catch (e) {
-        const cached = await caches.match(req, { ignoreSearch: true });
-        return cached || caches.match('/index.html');
+        const cache = await caches.open(CACHE), cached = await cache.match(req, { ignoreSearch: true });
+        return cached || cache.match('/index.html');
       }
+    })());
+    return;
+  }
+
+  // 9.1: código e estilo trazem «?v=...» no endereço: só serve a cópia com esse endereço exato. Assim nunca se juntam ficheiros de versões diferentes.
+  if (url.search.startsWith('?v=')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE), cached = await cache.match(req);
+      if (cached) return cached;
+      const res = await fetch(req);
+      if (res.ok) cache.put(req, res.clone());
+      return res;
     })());
     return;
   }

@@ -13,6 +13,7 @@
   var secao = document.documentElement.getAttribute('data-secao') || 'study';
   // de onde se chega à raiz: «../» no Study, no Freelancer e nas páginas em inglês; nada nas páginas do site; «/» na página 404
   var BASE = ((document.currentScript || {}).getAttribute ? document.currentScript.getAttribute('src') || '' : '../comum/pronex.js').replace(/comum\/pronex\.js.*$/, '');
+  var CARIMBO = ((document.currentScript || {}).src || '').replace(/^[^?]*/, '');   // «?v=9.1.0»: o mesmo número dos ficheiros da página
   var STUDY = BASE + (/\/pronex_study\//.test(location.pathname) ? 'pronex_study/' : 'pronex/'), LINK = BASE + 'pronex_link/';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var norm = function (s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
@@ -149,7 +150,7 @@
   var POSES = { normal: 1, ola: 1, festejar: 1, incentivar: 1, pensar: 1, triste: 1, dormir: 1, aponta: 1, surpresa: 1, cara: 1 };
   // painel: num painel de cor o Nex assenta na borda de baixo, que lhe corta o manto; fora de um painel vê-se inteiro
   window.pxNex = function (pose, px, vivo, painel) { var p = POSES[pose] ? pose : 'normal', c = p === 'cara' || px <= 80; pedirNex(); return '<span class="pxnex" style="width:' + px + 'px"' + (vivo ? ' data-nexvivo="' + p + '"' : '') + '><svg class="px2d nx ' + p + (vivo ? ' segue' : '') + '" viewBox="' + (c ? '90 -50 720 720' : painel ? '0 -60 900 820' : '0 -60 900 1030') + '" aria-hidden="true"><use href="#nex2d"/></svg></span>'; };
-  var guioes = {}; window.pxGuiao = function (f) { return guioes[f] || (guioes[f] = new Promise(function (ok, mal) { var e = document.createElement('script'); e.src = BASE + 'comum/' + f; e.onload = ok; e.onerror = function () { delete guioes[f]; mal(); }; document.head.appendChild(e); })); };
+  var guioes = {}; window.pxGuiao = function (f) { return guioes[f] || (guioes[f] = new Promise(function (ok, mal) { var e = document.createElement('script'); e.src = BASE + 'comum/' + f + CARIMBO; e.onload = ok; e.onerror = function () { delete guioes[f]; mal(); }; document.head.appendChild(e); })); };
   var pedido = false; function pedirNex() {
     if (pedido || document.getElementById('nex2d')) return; pedido = true;
     fetch(BASE + 'comum/nex2d/nex.svg').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var d = document.createElement('div'); d.innerHTML = t.replace(/^<svg[^>]*>/, '<svg width="0" height="0" class="nx-def" aria-hidden="true"><symbol id="nex2d" overflow="visible">').replace(/<\/svg>\s*$/, '</symbol></svg>'); document.body.insertBefore(d.firstChild, document.body.firstChild); }).catch(function () { pedido = false; });

@@ -18,7 +18,7 @@ Publicado com GitHub Pages em https://pronexprotocol-ui.github.io/
 | `.github/site/`, `.github/workflows/site-*.yml` | Testes, construção, vigia e análise de segurança do site |
 
 ## Atualizar a Pronex_Study
-Mudar a versão em `pronex_study/sw.js` (`NUMERO`) e em `pronex_study/js/04-ecras.js` (`APP_VERSION`). Quem tem a app instalada vê o aviso "Nova versão disponível". A organização dos ficheiros da app está em `pronex_study/ESTRUTURA.md`.
+Mudar a versão com `node fonte/_nao-publicar/versao.mjs X.Y.Z`: escreve o número nos dois `sw.js`, nas duas `APP_VERSION` e no endereço de cada ficheiro (`?v=`). Quem tem a app instalada vê o aviso "Nova versão disponível". A organização dos ficheiros da app está em `pronex_study/ESTRUTURA.md`.
 
 ## Site PRONEX: como trabalhar
 

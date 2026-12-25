@@ -281,7 +281,8 @@ pintarRede();
     const tinha = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(r => { setInterval(() => r.update().catch(() => {}), 30 * 60000); }).catch(() => { /* sem service worker a app funciona na mesma */ });
     // Versão nova instalada: oferece recarregar (nunca recarrega a meio de uma escrita).
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha) mostrarVersaoNova(); });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('versao?'); });
+    navigator.serviceWorker.addEventListener('message', e => { const v = e.data && e.data.pxVersao; if (v && v !== APP_VERSION) mostrarVersaoNova(); });
   }
 })();
 // 9.0: «Filtrar» fica aberto enquanto a pessoa mexe nos filtros (o ecrã redesenha-se a cada escolha)

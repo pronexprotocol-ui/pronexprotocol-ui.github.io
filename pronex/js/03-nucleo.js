@@ -254,6 +254,7 @@ const needLogin=()=>BACKEND==='firebase'&&!fbUser;
 
 /* ================= Atualizações e novidades ================= */
 const CHANGELOG=[
+ {v:'9.1.0',d:'25 dez 2026',items:['A app deixou de abrir em branco ou na versão antiga depois de uma atualização.','Se alguma coisa falhar ao abrir, a app arranja-se sozinha, sem mexer nos teus dados.']},
  {v:'9.0.1',d:'24 dez 2026',items:['A PRONEX é agora uma só app, com o mesmo menu em cima, as mesmas cores e a mesma letra em todos os ecrãs.','Cada matéria tem um desenho seu e um vídeo novo, com música de um banco de sons.','Quando erras, vês logo porquê, em poucas palavras. As contas e o resto abrem só se quiseres.','O Nex responde na hora a perguntas sobre a app e também a perguntas gerais.','A pesquisa encontra ecrãs, definições, aulas e páginas do site.','Nada do que já fizeste mudou de sítio nem se perdeu.']},
  {v:'8.4.0',d:'24 dez 2026',items:['A app tem um endereço novo: pronexprotocol-ui.github.io/pronex. O antigo leva-te para lá, com tudo o que já fizeste.']},
  {v:'8.3.0',d:'24 dez 2026',items:['A app abre muito mais depressa.','Nenhuma pergunta ou explicação remete para um livro que não vês.','Depois de responderes, vês as opções e a explicação ao mesmo tempo.','O teu objetivo aparece em Hoje, por baixo do teu nome.']},

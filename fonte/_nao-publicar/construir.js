@@ -129,7 +129,7 @@ const report = [];
   await walk(SRC);
   // Carimbo dos ficheiros: os primeiros 8 caracteres do MD5 do CSS + JS publicados
   const stamp = crypto.createHash('md5')
-    .update(['style.css', 'script.js', 'extras.js'].map((f) => (fs.existsSync(path.join(OUT, f)) ? fs.readFileSync(path.join(OUT, f)) : '')).join(''))
+    .update(['style.css', 'script.js', 'extras.js', '../../../comum/menu.js', '../../../comum/procurar.js', '../../../comum/abertura.js', '../../../comum/icones.js', '../../../comum/kz.js'].map((f) => (fs.existsSync(path.join(OUT, f)) ? fs.readFileSync(path.join(OUT, f)) : '')).join(''))
     .digest('hex').slice(0, 8);
   for (const [rel] of report) {
     if (!rel.endsWith('.html')) continue;

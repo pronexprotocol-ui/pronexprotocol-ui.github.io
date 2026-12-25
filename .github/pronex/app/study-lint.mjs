@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../pronex_study');
-const ordem = [...readFileSync(path.join(APP, 'index.html'), 'utf8').matchAll(/src="(js\/[^"]+\.js)"/g)].map(m => m[1]);
+const ordem = [...readFileSync(path.join(APP, 'index.html'), 'utf8').matchAll(/src="(js\/[^"?]+\.js)(?:\?v=[\d.]+)?"/g)].map(m => m[1]);
 const partes = [], inicio = [];
 let linha = 1;
 for (const f of ordem.concat('sw.js')) {
@@ -23,7 +23,7 @@ const EXTRA = Object.fromEntries(['CR', 'PXNEX', 'PX3', 'ERRO_ENTRADA', 'ERRO_RE
 const COMUM = Object.fromEntries([...readFileSync(path.join(APP, '../comum/pronex.js'), 'utf8').matchAll(/window\.(px\w+|PX\w+) =/g)].map(m => m[1]).concat('PXI', 'pxIco', 'pxMenu', 'pxAbertura', 'pxAberturaHTML', 'pxBarra', 'pxProcurar', 'require', 'module').map(k => [k, 'writable']));
 const regras = { 'no-undef': 'error', 'no-dupe-keys': 'error', 'no-redeclare': 'error', 'no-unreachable': 'error', 'no-self-assign': 'error', 'no-dupe-else-if': 'error', 'no-unsafe-finally': 'error', 'no-unused-vars': 'off' };
 const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, ...EXTRA, ...COMUM } }, rules: regras }] });
-const sw = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.serviceworker } }, rules: regras }] });
+const sw = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.serviceworker, pxApp: 'readonly' } }, rules: regras }] });
 const [r] = await eslint.lintText(partes.join('\n'), { filePath: 'app.js' });
 // comum/ corre em módulos próprios (IIFE): verifica-se à parte
 const rc = await Promise.all(['icones.js', 'pronex.js', 'abertura.js', 'menu.js', 'procurar.js', 'sugestoes.js'].map(f => eslint.lintText(readFileSync(path.join(APP, '../comum', f), 'utf8'), { filePath: f })));

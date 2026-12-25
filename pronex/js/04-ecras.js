@@ -453,7 +453,7 @@ dB.onclick=()=>{deg=true;dB.setAttribute('aria-pressed','true');rB.setAttribute(
 rB.onclick=()=>{deg=false;rB.setAttribute('aria-pressed','true');dB.setAttribute('aria-pressed','false');live();};
 
 /* ================= App instalável: instalação e atualizações ================= */
-const APP_VERSION='9.0.1';
+const APP_VERSION='9.1.0';
 let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];
@@ -485,8 +485,11 @@ if(IS_APP&&'serviceWorker' in navigator){
   }).catch(()=>{});
   // 1.44.1: só recarrega quando uma versão nova substitui outra. Na primeira visita não havia controlador:
   // o service worker acabado de instalar toma conta da página e recarregar só fazia esperar (~6 s no telemóvel)
-  let reloading=false;const tinhaControlador=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading||!tinhaControlador)return;reloading=true;location.reload();});
+  // 9.1: a página vem sempre da internet, por isso quase nunca é preciso recarregar. Só se recarrega se o código aberto for de outra versão,
+  // e nunca a meio de um exercício nem de um texto.
+  let reloading=false;const tinhaControlador=!!navigator.serviceWorker.controller,ocupada=()=>document.body.classList.contains('playing')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')||!!(document.activeElement&&document.activeElement.isContentEditable);
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinhaControlador&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage('versao?');});
+  navigator.serviceWorker.addEventListener('message',e=>{const v=e.data&&e.data.pxVersao;if(!v||v===APP_VERSION||reloading)return;const ir=()=>{if(reloading||(document.visibilityState!=='hidden'&&ocupada()))return;reloading=true;location.reload();};ir();if(!reloading){document.addEventListener('visibilitychange',ir);setInterval(ir,8000);}});
 }
 
 /* ================= Instalação fácil ================= */

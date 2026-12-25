@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../pronex_link');
-const ordem = [...readFileSync(path.join(APP, 'index.html'), 'utf8').matchAll(/src="(js\/[^"]+\.js)"/g)].map(m => m[1]);
+const ordem = [...readFileSync(path.join(APP, 'index.html'), 'utf8').matchAll(/src="(js\/[^"?]+\.js)(?:\?v=[\d.]+)?"/g)].map(m => m[1]);
 const partes = [], inicio = [];
 let linha = 1;
 for (const f of ordem.concat('sw.js')) {
@@ -21,7 +21,7 @@ for (const f of ordem.concat('sw.js')) {
 const COMUM = Object.fromEntries([...readFileSync(path.join(APP, '../comum/pronex.js'), 'utf8').matchAll(/window\.(px\w+|PX\w+) =/g)].map(m => m[1]).concat('PXNEX', 'pxAbertura', 'PXI', 'pxIco', 'pxMenu', 'pxBarra', 'pxProcurar', 'pxComunidade', 'module').map(k => [k, 'writable']));
 const regras = { 'no-undef': 'error', 'no-dupe-keys': 'error', 'no-redeclare': 'error', 'no-unreachable': 'error', 'no-self-assign': 'error', 'no-dupe-else-if': 'error', 'no-unsafe-finally': 'error', 'no-unused-vars': ['error', { vars: 'all', args: 'none', caughtErrors: 'none' }] };
 const eslint = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser, ...COMUM } }, rules: regras }] });
-const sw = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.serviceworker } }, rules: regras }] });
+const sw = new ESLint({ overrideConfigFile: true, overrideConfig: [{ languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.serviceworker, pxApp: 'readonly' } }, rules: regras }] });
 const [r] = await eslint.lintText(partes.join('\n'), { filePath: 'app.js' });
 // comum/ corre em módulos próprios (IIFE): verifica-se à parte
 const rc = await Promise.all(['icones.js', 'pronex.js', 'comunidade.js'].map(f => eslint.lintText(readFileSync(path.join(APP, '../comum', f), 'utf8'), { filePath: f })));

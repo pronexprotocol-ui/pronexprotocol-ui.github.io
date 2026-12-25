@@ -25,7 +25,7 @@ const arranque = [
   'index.html',
   ...[...html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]),
   ...new Set([...html.matchAll(/<link[^>]*href="([^"]+\.css)"/g)].map((m) => m[1])),
-].filter((f) => !/^https?:/.test(f)).map((f) => f.replace(/^\.\//, ''));
+].filter((f) => !/^https?:/.test(f)).map((f) => f.replace(/^\.\//, '').replace(/\?v=.*$/, ''));
 
 let total = 0;
 for (const f of arranque) {
@@ -36,13 +36,17 @@ for (const f of arranque) {
 }
 if (total > LIMITE.arranque) falhas.push(`arranque: ${k(total)} comprimido (limite ${k(LIMITE.arranque)})`);
 
-const sw = readFileSync(path.join(APP, 'sw.js'), 'utf8');
-const lista = sw.slice(sw.indexOf('const FILES'), sw.indexOf('];', sw.indexOf('const FILES')));
+// O que cada app guarda no aparelho (FILES e RESTO do sw.js). Todo o código do index.html tem de estar em FILES: se faltasse um, a app não abria sem rede.
 let guardado = 0;
-for (const m of lista.matchAll(/'\.\/([^']*)'/g)) {
-  const f = m[1] || 'index.html';
-  if (!existsSync(path.join(APP, f))) { falhas.push('sw.js: guarda ' + f + ', que não existe'); continue; }
-  guardado += statSync(path.join(APP, f)).size;
+for (const app of ['pronex_study', 'pronex_link']) {
+  const raiz = path.join(APP, '..', app), sw = readFileSync(path.join(raiz, 'sw.js'), 'utf8');
+  const lista = (nome) => { const i = sw.indexOf('const ' + nome); return [...sw.slice(i, sw.indexOf('];', i)).matchAll(/'([^']+)'/g)].map((m) => m[1].replace(/^\.\//, '')); };
+  const files = lista('FILES'), pagina = readFileSync(path.join(raiz, 'index.html'), 'utf8');
+  for (const f of files.concat(lista('RESTO'))) {
+    if (!existsSync(path.join(raiz, f))) { falhas.push(`${app}/sw.js: guarda ${f}, que não existe`); continue; }
+    if (app === 'pronex_study') guardado += statSync(path.join(raiz, f)).size;
+  }
+  for (const m of pagina.matchAll(/(?:src|href)="((?!https?:)[^"?]+\.(?:js|css))\?v=/g)) if (!files.includes(m[1].replace(/^\.\//, ''))) falhas.push(`${app}/sw.js: falta ${m[1]} em FILES`);
 }
 if (guardado > LIMITE.guardado) falhas.push(`service worker: guarda ${k(guardado)} na instalação (limite ${k(LIMITE.guardado)})`);
 

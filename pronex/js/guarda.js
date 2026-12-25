@@ -19,6 +19,34 @@
   l.replace('/pronex/' + l.search + l.hash);
 })();
 
+/* 9.1: se a app abrir em branco ou lhe faltar um ficheiro, arranja-se sozinha: apaga as cópias dos FICHEIROS da app (nunca os dados) e abre outra vez.
+   Faz isto uma só vez por visita. Se nem assim abrir, explica o que se passa em vez de deixar o ecrã vazio. */
+(function () {
+  var K = 'pronex-arranjo', principal = function () { return document.querySelector('#vista') || document.querySelector('#conteudo'); };
+  function vazio() { var m = principal(); return !m || !(m.innerText || '').trim() && !m.querySelector('img,svg,canvas,video'); }
+  function arranjar() {
+    var ja = null; try { ja = sessionStorage.getItem(K); sessionStorage.setItem(K, '1'); } catch (e) { ja = '1'; }
+    if (ja || navigator.onLine === false) { if (vazio()) avisar(); return; }
+    var fim = function () { location.reload(); };
+    if (!window.caches) return fim();
+    setTimeout(fim, 3000);
+    caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return /^pronex-(app|study|link|site|pecas|imagens)-/.test(x); }).map(function (x) { return caches.delete(x); })); }).then(fim, fim);
+  }
+  function avisar() {
+    if (document.getElementById('pxav')) return; var s = document.getElementById('pxs'); if (s) s.remove();
+    var d = document.createElement('div'); d.id = 'pxav'; d.setAttribute('role', 'alert');
+    d.style.cssText = 'position:fixed;inset:0;z-index:9999;display:grid;place-content:center;gap:16px;padding:32px;text-align:center;background:#5B7CFF;color:#0A0F2C;font:500 17px/1.5 Inter,system-ui,sans-serif';
+    d.innerHTML = '<b style="font-size:26px;line-height:1.2">A PRONEX não conseguiu abrir</b><span>' + (navigator.onLine === false ? 'Estás sem internet. Liga-te e tenta outra vez.' : 'Pode ser da ligação. O que já fizeste está guardado.') + '</span><button type="button" style="justify-self:center;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:#fff;color:#0A0F2C;font:inherit;font-weight:700">Abrir outra vez</button>';
+    d.querySelector('button').onclick = function () { try { sessionStorage.removeItem(K); } catch (e) { /* segue */ } location.reload(); };
+    document.body.appendChild(d);
+  }
+  addEventListener('error', function (e) {
+    var t = e.target; if (!t || (t.tagName !== 'SCRIPT' && !(t.tagName === 'LINK' && t.rel === 'stylesheet'))) return;
+    var u = t.src || t.href || ''; if (u.indexOf(location.origin) === 0) arranjar();
+  }, true);
+  addEventListener('load', function () { setTimeout(function () { if (vazio()) arranjar(); }, 4000); });
+})();
+
 (function () {
   'use strict';
   var BD = 'pronex-guarda', LOJA = 'copias', MAX = 6, HORAS20 = 72e6;

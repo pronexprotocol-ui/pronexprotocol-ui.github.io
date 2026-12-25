@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '9.0.1';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
+const APP_VERSION = '9.1.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -192,6 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '9.1.0', d: 'dezembro de 2026', itens: ['A app deixou de abrir em branco ou na versão antiga depois de uma atualização.', 'Se alguma coisa falhar ao abrir, a app arranja-se sozinha, sem mexer nos teus dados.'] },
   { v: '9.0.1', d: 'dezembro de 2026', itens: ['A PRONEX é agora uma só app, com o mesmo menu em cima, as mesmas cores e a mesma letra em todos os ecrãs.', 'Fazer um pedido passou a ser uma pergunta de cada vez.', 'As pessoas e os pedidos filtram-se por área: Criar, Digital e Estudo.', 'A Comunidade tem um desafio por semana, uma pergunta por dia e vídeos.', 'Os teus pedidos, propostas, conversas e trabalhos estão todos como os deixaste.'] },
   { v: '8.4.0', d: 'dezembro de 2026', itens: ['Estudar passou a abrir em pronexprotocol-ui.github.io/pronex. O endereço antigo leva ao novo.', 'A saudação muda à mesma hora em toda a app.'] },
   { v: '8.3.0', d: 'dezembro de 2026', itens: ['A app abre muito mais depressa: os ficheiros descarregam ao mesmo tempo, em vez de um de cada vez.', 'No telemóvel, o autor de um pedido lê-se inteiro e a linha de cima mostra que há mais ecrãs para o lado.', 'O teu nível de trabalhos passou a chamar-se «Nível em Trabalhos», para não se confundir com o nível de estudo.', 'Fora isto, mais de sessenta acertos pequenos em textos, medidas e imagens.'] },

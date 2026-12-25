@@ -131,6 +131,10 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node morada.mjs
+      - name: Atualizar por cima das versões publicadas (8.4 e 9.0.1), sem página em branco
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: git fetch -q --depth=1 origin tag site-v8.4 tag site-v9.0.1 --no-tags && node ../../../fonte/_nao-publicar/versao.mjs --ver && node atualizar.mjs
       - name: Defeitos à vista (todos os ecrãs, em seis larguras)
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
