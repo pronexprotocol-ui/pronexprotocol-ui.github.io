@@ -323,6 +323,10 @@
     const texto = String(it.enunciado || '') + ' ' + (it.opcoes || []).join(' ') + (r ? ' ' + String(it.explicacao || '') + ' ' + certTxt(it) : '');
     AJUDA.materia({ d: D0.id, id: cx.c.id, texto, fichas, nexo: S.sess && !S.sess.duel ? () => nexOpen({ key: 's:' + KK(it) + ':' + (r ? 1 : 0), D: D0, m: M0, it: it.tipo === 'flash' ? null : it, r, conceito: cx.c }, 'simple') : null }).catch(fichas);
   }
+  // «Certo: o fenótipo é…» passa a «O fenótipo é…». Em Python só se a primeira palavra for portuguesa: «len» não pode virar «Len»
+  function semPrefixo(t) { t = String(t || ''); const x = t.replace(/^(Errado|Certo):\s*/i, ''); if (x === t || !/^[a-zà-ü]/.test(x)) return x;
+    if (S.disc === 'python' && !/^(os?|as?|uma?|é|são|não|se|em|n[oa]s?|d[oea]s?|com|sem|por|para|est[ea]s?|ess[ea]s?|isto|isso|quando|como|porque|cada|há|só|aqui|falta|faltam|dá|ao?s?|à)\s/.test(x)) return x;
+    return x[0].toUpperCase() + x.slice(1); }
   /* ---------- sessão de prática ---------- */
   function start(j, list, title, exam, opt) {
     if (!list.length) { T('Não há exercícios aqui por agora.'); return; }
@@ -388,7 +392,7 @@
     return '<button type="button" class="x8p l" id="xd-next">' + (last ? 'Ver resultado' : 'Seguinte') + '</button>';
   }
   function feedback(it, r) {
-    const { D0, J0, M0, cx } = ctxDe(it), f = (cx && cx.c.ficha) || {}, mcvf = it.tipo === 'mc' || it.tipo === 'vf', limpa = t => String(t).replace(/^(Errado|Certo):\s*/i, '');
+    const { D0, J0, M0, cx } = ctxDe(it), f = (cx && cx.c.ficha) || {}, mcvf = it.tipo === 'mc' || it.tipo === 'vf', limpa = t => semPrefixo(t);
     let h = '<div class="xdfb ' + (r.ok ? 'ok' : 'bad') + '" role="status" tabindex="-1">' + pxNex(r.ok ? 'festejar' : 'pensar', 48) + '<b>' + (r.ok ? 'Certo!' + (r.rt ? '' : ' <small>+' + (r.xp || 10) + ' XP</small>') : r.gaveup ? 'Vê como se faz' : 'Erraste.') + '</b>';
     // 1. porque falhou e qual era a resposta; o resto fica em «Saber mais»
     const pq = it.tipo === 'mc' && Array.isArray(it.porque) ? it.porque : null, porqueErra = pq && !r.ok && typeof r.ans === 'number' && pq[r.ans], porqueCerta = pq && pq[it.certa] ? limpa(pq[it.certa]) : it.explicacao || '';
@@ -551,8 +555,8 @@
         (r.ans != null && r.ans !== '' && !r.ok && !['desenho', 'tarefa3d'].includes(x.tipo) ? '<span class="rv-a">A tua resposta: ' + E(String(ansTxt(x, r.ans)).slice(0, 300)) + '</span>' : '') +
         (x.tipo === 'escrita' && r.g ? '<span>' + r.g.cr.map(c => (c.hit ? '✓ ' : '○ ') + E(c.c.ideia)).join(' · ') + '</span>' : '') +
         '<span class="rv-c">' + (r.ok ? 'Resposta: ' : 'Resposta certa: ') + E(String(x.tipo === 'mc' || x.tipo === 'vf' ? ansTxt(x, x.certa) : certTxt(x)).slice(0, 400)) + '</span>' +
-        (!r.ok && pq && typeof r.ans === 'number' && pq[r.ans] ? '<small>' + E(String(pq[r.ans]).replace(/^(Errado|Certo):\s*/i, '')) + '</small>' : '') +
-        (x.explicacao ? '<small>' + E(x.explicacao) + '</small>' : pq && pq[x.certa] ? '<small>' + E(String(pq[x.certa]).replace(/^(Errado|Certo):\s*/i, '')) + '</small>' : '') +
+        (!r.ok && pq && typeof r.ans === 'number' && pq[r.ans] ? '<small>' + E(semPrefixo(pq[r.ans])) + '</small>' : '') +
+        (x.explicacao ? '<small>' + E(x.explicacao) + '</small>' : pq && pq[x.certa] ? '<small>' + E(semPrefixo(pq[x.certa])) + '</small>' : '') +
         (!r.ok && cx && cx.c.ficha && cx.c.ficha.texto ? '<details class="rv-r"><summary>' + E(cx.c.nome) + ': rever a matéria</summary><p>' + E(cx.c.ficha.texto) + '</p></details>' : '') + '</li>'; }).join('') + '</ol></details>'; }
   /* ---------- revisão por um colega (desenhos e capturas do Blender) ---------- */
   function small(url) { return new Promise(res => { const im = new Image(); im.onload = () => { const k = Math.min(1, 640 / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); let q = .7, u = c.toDataURL('image/jpeg', q); while (u.length > 150000 && q > .3) { q -= .1; u = c.toDataURL('image/jpeg', q); } res(u); }; im.onerror = () => res(null); im.src = url; }); }
