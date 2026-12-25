@@ -144,17 +144,20 @@
   };
 
   /* ---------- 7. A figura ----------
-     O Kaizer em 2D, nos desenhos dele (comum/kz/). Em grande é vivo: respira, segue o dedo e pisca (comum/kz.js); em pequeno mostra só a cara.
-     pxNex(pose, px, vivo): as poses têm os nomes de sempre, para o resto da app não mudar. Dentro de um painel assenta na borda de baixo; fora, traz o seu próprio fundo.
-     pxNexVivo(el).then(n => n.fazer(pose)) muda a pose por instantes. */
-  var POSES = { normal: 'calmo', ola: 'ola', festejar: 'ri', incentivar: 'anima', pensar: 'pensa', triste: 'triste', dormir: 'sono', aponta: 'confiante', surpresa: 'surpresa', duvida: 'duvida', forca: 'forca', adora: 'adora', nao: 'nao', plano: 'plano', cara: 'cara' };
-  window.pxNex = function (pose, px, vivo) {
-    if (pose === 'cara' || px <= 80) return '<span class="pxnex cara" style="width:' + px + 'px"><img class="kz-c" src="' + BASE + 'comum/kz/' + (pose === 'pensar' ? 'cara-pensa' : pose === 'festejar' ? 'cara-ri' : 'cara') + '.webp" width="' + px + '" height="' + px + '" alt="" decoding="async"></span>';
-    var p = POSES[pose] || 'calmo';
-    return '<span class="pxnex kz" data-kz="' + p + '"' + (vivo ? ' data-vivo' : '') + ' style="width:' + px + 'px"><img src="' + BASE + 'comum/kz/' + p + (px > 460 ? '-g' : '') + '.webp" width="1200" height="920" alt="" decoding="async"></span>';
+     O Kaizer em 2D: um personagem próprio, desenhado e animado em comum/kz.js. Em pequeno (até 80 px) mostra só a cara; em grande é vivo.
+     pxNex(gesto, px, vivo, quadro): gesto é um dos de comum/kz.js («acenar», «certo», «ler»…); «acenar>falar» faz um e fica no outro; os nomes antigos continuam a servir. quadro é «meio» (da cintura para cima: só onde assenta
+     numa borda, num painel ou por trás de um cartão), «corpo» (inteiro, o normal até 300 px), «sentado» numa borda ou «cara» (viva). Mexe-se sempre, a não ser com vivo === false.
+     pxNexVivo(el).then(n => n.fazer(gesto)) faz um gesto uma vez e volta ao de sempre. */
+  var POSES = { normal: 'parado', ola: 'acenar', festejar: 'certo', incentivar: 'errado', pensar: 'pensar', triste: 'errado', dormir: 'parado', aponta: 'apontar', surpresa: 'mostrar', duvida: 'pensar', forca: 'certo', adora: 'mostrar', nao: 'errado', plano: 'parado', cara: 'parado' };
+  window.pxNex = function (pose, px, vivo, quadro) {
+    var L = String(pose).split('>').map(function (p) { return POSES[p] || p; }), g = L.pop();
+    if (!quadro && (pose === 'cara' || px <= 80)) return '<span class="pxnex cara" style="width:' + px + 'px"><img class="kz-c" src="' + BASE + 'comum/kz/' + (g === 'pensar' ? g : g === 'certo' ? 'mostrar' : 'parado') + '-cara.webp" width="' + px + '" height="' + px + '" alt="" decoding="async"></span>';
+    if (!quadro && px < 300) { quadro = 'corpo'; px = Math.round(px * .76); } if (quadro === 'meio') quadro = '';
+    var c = quadro === 'corpo', r = quadro === 'cara', m = c ? [820, 1312] : r ? [300, 300] : quadro === 'sentado' ? [600, 890] : [1200, 920];
+    return '<span class="pxnex kz' + (quadro ? ' q-' + quadro : '') + '" data-kz="' + g + '"' + (quadro ? ' data-quadro="' + quadro + '"' : '') + (vivo === false ? '' : ' data-vivo') + (L.length ? ' data-entrada="' + L.join() + '"' : '') + ' style="width:' + px + 'px"><img src="' + BASE + 'comum/kz/' + (r ? (g === 'pensar' ? g : 'parado') + '-cara' : (L.length && pxCalmo() ? L[0] : g) + (c ? '-c' + (px > 230 ? '-g' : '') : '')) + '.webp" width="' + m[0] + '" height="' + m[1] + '" alt="" decoding="async"></span>';
   };
   var guioes = {}; window.pxGuiao = function (f) { return guioes[f] || (guioes[f] = new Promise(function (ok, mal) { var e = document.createElement('script'); e.src = BASE + 'comum/' + f + CARIMBO; e.onload = ok; e.onerror = function () { delete guioes[f]; mal(); }; document.head.appendChild(e); })); };
-  window.pxNexVivo = function (el) { var v = window.pxKzVivo && el ? window.pxKzVivo(el) : null; return Promise.resolve(v ? { fazer: function (p) { v.fazer(POSES[p] || 'calmo', 1800); } } : null); };
+  window.pxNexVivo = function (el) { var v = window.pxKzVivo && el ? window.pxKzVivo(el) : null; return Promise.resolve(v ? { fazer: function (p, ms) { v.fazer(POSES[p] || p, ms || 2600); }, casa: function (p) { v.casa(POSES[p] || p); } } : null); };
   // as figuras que as apps desenham depois de a página abrir também ganham vida
   if (window.MutationObserver) { var aVer = 0; new MutationObserver(function () { if (!aVer) aVer = setTimeout(function () { aVer = 0; if (window.pxKzTodos) window.pxKzTodos(document); }, 120); }).observe(document.documentElement, { childList: true, subtree: true }); }
 

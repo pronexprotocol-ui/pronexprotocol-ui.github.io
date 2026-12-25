@@ -628,13 +628,14 @@
   }
   // o perfil deste aparelho chega um instante depois da página: mal chegue, o Nex aparece
   let esperas = 0; const relogio = setInterval(() => { const aqui = view === 'comm' && commTab === 'ai', pode = hasProfile || !needLogin(); if (aqui && pode) renderComm(); if (pode || ++esperas > 60) clearInterval(relogio); }, 200);
+  let falou = null;   // a resposta que acabou de chegar: a cara fala enquanto ela aparece
   window.tutorHTML = function () {
     if (needLogin() && !hasProfile) return emptyHTML(   // 9.0: quem já tem perfil neste aparelho não espera pela conta, porque o Nex trabalha aqui
       IC.spark, authErr ? 'Sem ligação ao servidor' : 'A preparar o Nex…', authErr ? 'Verifica a internet e abre a app outra vez.' : 'Só um momento.');
     M.ver().then(e0 => { if (e0 !== vistoM) { vistoM = e0; if (view === 'comm' && commTab === 'ai' && !tutorBusy) renderComm(); } });
     const foco = FOCO.id(), T0 = topicoAtual(foco), me = M.est, comM = me === 'pronto' || me === 'instalado'; TNEX.preparar(foco === 'mat' ? null : foco, false).catch(() => { });
     const ult = TUTOR.length - 1, sugs = TUTOR.length && TUTOR[ult].r === 'a' && !tutorBusy ? (TUTOR[ult].s || []) : [];
-    const msgs = TUTOR.map((m, i) => '<div class="msg' + (m.r === 'u' ? ' me' : '') + '">' + (m.r === 'u' ? avatar(ME.nick || '?', ME.cor, 'sm', ME.foto) : pxNex(m.t ? 'cara' : 'pensar', 44)) + '<div><div class="txt">' + (m.r === 'u' ? E(m.t) : TNEX.corpo(m, i)) + '</div></div></div>').join('');
+    const msgs = TUTOR.map((m, i) => '<div class="msg' + (m.r === 'u' ? ' me' : '') + '">' + (m.r === 'u' ? avatar(ME.nick || '?', ME.cor, 'sm', ME.foto) : pxNex(!m.t ? 'pensar' : m === falou ? 'falar>parado' : 'parado', 60, i === TUTOR.length - 1, 'cara')) + '<div><div class="txt">' + (m.r === 'u' ? E(m.t) : TNEX.corpo(m, i)) + '</div></div></div>').join('');
     const td = testDays();
     // o que se pode pedir, já com a matéria e o tópico em que a pessoa vai
     const G = (T0 ? [['Explica: ' + T0, 'Explica-me ' + T0], ['Um exemplo resolvido', 'Dá-me um exemplo de ' + T0], ['O erro mais comum', 'Qual é o erro mais comum em ' + T0 + '?']] : [['O que sabes fazer?', 'O que sabes fazer?']]).concat([['O que estudo hoje?', 'O que devo estudar hoje?'], ['Faz-me uma pergunta', foco === 'mat' ? 'Dá-me um exercício de Matemática' : 'Dá-me um exercício' + (T0 ? ' sobre ' + T0 : ' de ' + nomeDisc(foco))]]);
@@ -655,7 +656,7 @@
     try { r = await TNEX.responder({ q, est: EST, foco: FOCO.id(), onText: t => { const c = caixa(); if (c) { c.textContent = t; const bx = document.getElementById('tmsgs'); if (bx) bx.scrollTop = bx.scrollHeight; } }, onEstado: t => { const c = caixa(); if (c) c.textContent = t; } }); }
     catch (e) { r = { text: 'Não consegui responder a isso. Escreve a pergunta de outra forma.' }; }
     last.t = r.text; if (r.sugestoes && r.sugestoes.length) last.s = r.sugestoes; if (r.acoes && r.acoes.length) last.a = r.acoes; if (r.fx) last.fx = r.fx; if (r.fonte) last.f = r.fonte;
-    tutorBusy = false; saveTutor(); renderComm();
+    tutorBusy = false; saveTutor(); falou = last; renderComm(); falou = null;
   };
   // liga os botões de ação das respostas (ecrã do Nex)
   if (typeof renderComm === 'function') {

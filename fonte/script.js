@@ -33,7 +33,7 @@
   const topo = $('.pxh'); let antes = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - antes) < 6) return; topo.classList.toggle('desce', y > antes && y > 160); antes = y; }, { passive: true });
   function carrega(f, fim) { const v = d.querySelector('script[data-f="' + f + '"]'); if (v) { fim(); return; } const s = d.createElement('script'); s.src = base + f + carimbo; s.dataset.f = f; s.onload = fim; d.head.appendChild(s); }
   // a abertura, uma vez por visita e igual à das apps
-  const abre = $('#pxs'); if (abre) { if (raiz.classList.contains('abre')) { try { sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* sem acesso */ } carrega('comum/abertura.js', () => window.pxAbertura()); } else abre.remove(); }
+  const abre = $('#pxs'); if (abre) { if (raiz.classList.contains('abre')) { try { sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* sem acesso */ } const ele = $('.cena-n .kz'); if (ele && !calmo) { ele.classList.add('espera'); ele.removeAttribute('data-vivo'); } carrega('comum/abertura.js', () => window.pxAbertura(() => { if (!ele) return; ele.setAttribute('data-vivo', ''); if (window.pxKzTodos) window.pxKzTodos(); setTimeout(() => ele.classList.remove('espera'), 1600); })); } else { abre.remove(); const ele = $('.cena-n .kz'); if (ele) ele.dataset.entrada = 'acenar'; } }
 
   /* ---------- 2. O menu mostra os ecrãs da parte em que está o rato, as filas arrastam-se e o Kaizer mexe-se ---------- */
   { let volta = 0; const bloco = $('.pxh-b'), grupos = $$('.pxn-g', bloco), casa = ($('.pxh-n [aria-current]', bloco) || { dataset: { tab: 'inicio' } }).dataset.tab, mostra = id => grupos.forEach(g => { g.hidden = g.dataset.de !== id; });
@@ -57,15 +57,15 @@
   const cena = $('#cena');
   if (cena && !calmo) {
     const tela = $('.cena-c', cena), g = tela.getContext('2d'), leve = innerWidth < 900, N = 44, passo = leve ? 2 : 1, I = [], P = $$('.cena-p li', cena), eu = $('.cena-n', cena), kz = $('.kz', eu);
-    const cl = v => Math.max(0, Math.min(1, v)), su = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }; let ultimo = -1, pediu = false, pose = 'ola';
-    const pedir = () => { if (pediu) return; pediu = true; let i = 0; const mais = () => { if (i >= N) return; const k = i; i += passo; const im = new Image(); im.onload = () => { I[k] = im; if (k === 0 || Math.abs(k - ultimo) <= passo) pinta(ultimo < 0 ? 0 : ultimo, true); mais(); }; im.onerror = mais; im.src = base + 'comum/cena/' + (leve ? 'p' : 'g') + '/' + String(k).padStart(2, '0') + '.webp'; }; for (let j = 0; j < 4; j++) mais(); const s = new Image(); s.src = base + 'comum/kz/surpresa' + (leve ? '' : '-g') + '.webp'; };
+    const cl = v => Math.max(0, Math.min(1, v)), su = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }; let ultimo = -1, pediu = false, pose = '';
+    const pedir = () => { if (pediu) return; pediu = true; let i = 0; const mais = () => { if (i >= N) return; const k = i; i += passo; const im = new Image(); im.onload = () => { I[k] = im; if (k === 0 || Math.abs(k - ultimo) <= passo) pinta(ultimo < 0 ? 0 : ultimo, true); mais(); }; im.onerror = mais; im.src = base + 'comum/cena/' + (leve ? 'p' : 'g') + '/' + String(k).padStart(2, '0') + '.webp'; }; for (let j = 0; j < 4; j++) mais(); };
     const pinta = (k, forca) => { if (k === ultimo && !forca) return; ultimo = k; let im = null; for (let j = 0; j < N && !im; j++) im = I[k - j] || I[k + j]; if (!im) return; g.clearRect(0, 0, tela.width, tela.height); g.drawImage(im, 0, 0, tela.width, tela.height); };
-    const muda = n => { if (n === pose) return; pose = n; if (kz._kz) kz._kz.fazer(n); else $('img', kz).src = base + 'comum/kz/' + n + '.webp'; };
+    const muda = n => { if (n === pose || !kz._kz) return; pose = n; kz._kz.casa(n); if (n === 'mostrar') kz._kz.fazer(n); };
     const andar = () => {
       const r = cena.getBoundingClientRect(), p = cl(-r.top / Math.max(1, r.height - innerHeight)); if (p > 0) pedir();
-      const s = su(.05, .32, p), sai = su(.24, .42, p); cena.style.setProperty('--p', p.toFixed(4)); cena.style.setProperty('--n', sai.toFixed(3)); cena.classList.toggle('anda', p > .035); cena.classList.toggle('foi', p > .15); muda(p > .02 ? 'surpresa' : 'ola');
+      const s = su(.05, .32, p), sai = su(.24, .42, p); cena.style.setProperty('--p', p.toFixed(4)); cena.style.setProperty('--n', sai.toFixed(3)); cena.classList.toggle('anda', p > .035); cena.classList.toggle('foi', p > .15); if (p > .02) muda('mostrar'); else if (pose) muda('parado');
       // a peça nasce entre as mãos dele e cresce até ao seu lugar
-      const w = tela.offsetWidth, h = tela.offsetHeight, mx = eu.offsetLeft + eu.offsetWidth * .5, my = eu.offsetTop + kz.offsetTop + kz.offsetHeight * .62, cx = tela.offsetLeft + w / 2, cy = tela.offsetTop + h / 2; tela.style.transform = 'translate(' + ((mx - cx) * (1 - s)).toFixed(1) + 'px,' + ((my - cy) * (1 - s)).toFixed(1) + 'px) scale(' + (.06 + .94 * s).toFixed(3) + ')';
+      const w = tela.offsetWidth, h = tela.offsetHeight, mx = eu.offsetLeft + eu.offsetWidth * .5, my = eu.offsetTop + kz.offsetTop + kz.offsetHeight * .4, cx = tela.offsetLeft + w / 2, cy = tela.offsetTop + h / 2; tela.style.transform = 'translate(' + ((mx - cx) * (1 - s)).toFixed(1) + 'px,' + ((my - cy) * (1 - s)).toFixed(1) + 'px) scale(' + (.06 + .94 * s).toFixed(3) + ')';
       pinta(Math.round(cl((p - .2) / .72) * (N - 1))); const f = p < .2 ? -1 : p < .5 ? 0 : p < .76 ? 1 : 2; P.forEach((l, i) => l.classList.toggle('on', i === f));
     };
     let q = 0; addEventListener('scroll', () => { cancelAnimationFrame(q); q = requestAnimationFrame(andar); }, { passive: true }); addEventListener('resize', andar); andar();
