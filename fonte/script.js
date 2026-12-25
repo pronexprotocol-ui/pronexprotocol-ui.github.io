@@ -85,7 +85,8 @@
 
   /* ---------- 5. Vídeo ---------- */
   $$('[data-filme]').forEach(b => b.addEventListener('click', () => {
-    const j = d.createElement('dialog'); j.className = 'cinema'; j.setAttribute('aria-label', b.getAttribute('aria-label')); j.innerHTML = '<button type="button" aria-label="' + _('Fechar', 'Close') + '">×</button><video controls autoplay playsinline src="' + b.dataset.filme + '"></video>';
+    const F = innerHeight > innerWidth ? b.dataset.filme.replace('.mp4', '-v.mp4') : b.dataset.filme;   // telemóvel ao alto: a versão ao alto
+    const j = d.createElement('dialog'); j.className = 'cinema' + (/-v\.mp4$/.test(F) ? ' alto' : ''); j.setAttribute('aria-label', b.getAttribute('aria-label')); j.innerHTML = '<button type="button" aria-label="' + _('Fechar', 'Close') + '">×</button><video controls autoplay playsinline poster="' + F.replace('.mp4', '.webp') + '" src="' + F + '"></video>';
     d.body.appendChild(j); j.showModal(); $('button', j).onclick = () => j.close(); j.addEventListener('click', e => { if (e.target === j) j.close(); }); j.addEventListener('close', () => j.remove());
   }));
 

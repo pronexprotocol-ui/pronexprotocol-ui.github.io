@@ -49,7 +49,7 @@ function daPronex() {
   return [
     k('com', '#FF7F66', '<div><h2>' + esc(H.desafio.titulo) + '</h2><p>' + esc(H.desafio.texto) + '</p>' + b('Mostrar o meu', 'Desafio da semana: ' + H.desafio.titulo + '\n\n') + '<small>' + (H.desafio.fim === 1 ? 'Acaba hoje' : 'Faltam ' + H.desafio.fim + ' dias') + '</small></div>' + pxFigura(H.desafio.peca, 200)),
     k('', '#C0B2FF', '<h2>' + esc(H.pergunta) + '</h2>' + b('Responder', H.pergunta + '\n\n')),
-    k('com', pxCorDe(H.video.id), '<div><h2>' + esc(H.video.nome) + ' em 22 segundos</h2><button type="button" class="pxb1 p" data-a="ver-anuncio" data-id="' + H.video.id + '" data-n="' + esc(H.video.nome) + '">' + pxIco('tocar', 18, true) + 'Ver</button></div>' + pxFigura(H.video.id, 200)),
+    k('', '#FFCC33', '<h2>' + esc(H.video.nome) + ' em 22 segundos</h2>' + pxFilme('materia-' + H.video.id, H.video.nome, 'data-a="ver-anuncio" data-id="' + H.video.id + '" data-n="' + esc(H.video.nome) + '"')),
     k('com', '#35D6A4', '<div><h2>' + esc(H.dica.titulo) + '</h2><p>' + esc(H.dica.texto) + '</p></div>' + pxFigura(H.dica.peca, 200))
   ];
 }

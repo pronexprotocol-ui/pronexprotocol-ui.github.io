@@ -212,6 +212,8 @@
     v.ontimeupdate = function () { if (!mexe && v.duration) { r.value = v.currentTime / v.duration * 1000; r.style.setProperty('--p', r.value / 10 + '%'); } }; v.onplay = v.onpause = v.onvolumechange = pinta; v.onended = function () { d.classList.add('fim'); if (o.ir) { d.classList.add('parado'); d.querySelector('a.pxt-x').focus(); } else if (o.sozinho !== false) setTimeout(fechar, 500); }; v.onerror = function () { d.querySelector('.pxt-q').insertAdjacentHTML('beforeend', '<p>' + TXT.net + '</p>'); };
     if (!pxSomLigado()) v.muted = true; pinta(); if (!rede.saveData) tocar(); x.focus({ preventScroll: true }); return { fechar: fechar };
   };
+  // a capa de um vídeo, com o botão de tocar no canto que as capas deixam livre: o vídeo reconhece-se antes de o abrir
+  window.pxFilme = function (nome, titulo, atr) { return '<button type="button" class="pxfil" data-som="capa" aria-label="' + esc(TXT.video + ': ' + titulo) + '" ' + (atr || 'data-pxvideo="' + esc(nome) + '" data-titulo="' + esc(titulo) + '" data-dois') + '><img src="' + BASE + 'comum/videos/' + esc(nome) + '.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><i>' + pxIco('tocar', 26, true) + '</i></button>'; };
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pxvideo]'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (window.pxSom) pxSom('capa'); pxVideo({ nome: b.getAttribute('data-pxvideo'), titulo: b.getAttribute('data-titulo') || TXT.video, dois: b.hasAttribute('data-dois'), leve: b.hasAttribute('data-leve'), ir: b.hasAttribute('data-ir') ? b.getAttribute('href') : '', irTxt: b.getAttribute('data-ir') }); }, true);
 
   /* ---------- 11. Voz ----------

@@ -87,14 +87,9 @@ img,canvas{max-width:100%}h1,h2,h3,p{overflow-wrap:break-word}
 .pxcc.conta :is(.px3d){width:min(76%,220px);margin:0 auto 4px}
 .pxcc.conta p{margin:0;font:600 1rem/1.42 var(--corpo);text-wrap:pretty}
 @media (max-width:699px){.pxfl:has(.conta){--n:1}.pxfl .pxcc:not(.conta){padding:18px 10px 16px}.pxfl .pxcc b{font-size:1.14rem}.pxfl .pxcc small{font-size:.84rem}.pxfl .pxcc em{font-size:1.1rem}.pxfl .pxcc em i{font-size:.82rem}}
-.materias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (min-width:700px){.materias{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}}
-.materias .pxcc{padding:14px 12px 20px;font:inherit;color:var(--tinta)}
 @media (max-width:699px){.grelha .pxcc:not(.plano),.pxfl .pxcc:not(.conta){aspect-ratio:auto;height:100%;padding:18px 10px 14px}.grelha .pxcc>:is(.px3d,.px2d),.pxfl .pxcc:not(.conta)>:is(.px3d,.px2d){width:min(82%,190px);margin:auto auto 0}.grelha .pxcc small{font-size:.86rem}.grelha .pxcc b{font-size:1.16rem}.grelha .pxcc em{font-size:1.14rem;margin-top:6px}.grelha .pxcc em i{font-size:.84rem}}
 .todos{margin-top:18px}
 @media (min-width:700px){.todos ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}}
-.materias .pxcc .px2d{width:100%;margin:0}
-.materias .pxcc b{font-size:clamp(1.05rem,.9rem + .5vw,1.35rem)}
 :root{--m-mat:#8AA4FF;--m-portugues:#FFCC33;--m-ingles:#FF8CC6;--m-filosofia:#C0B2FF;--m-psicologia:#FF9A85;--m-hca:#FFB072;--m-desenho:#6DBBFF;--m-modelacao3d:#35D6A4;--m-python:#7ED0FF;--m-teologia:#B7E36A}
 @media (min-width:900px){.grelha{grid-template-columns:repeat(3,minmax(0,1fr))}.grelha.quatro{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:559px){.grelha:not(.tres){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grelha .pxcc{padding:20px 10px 16px;border-radius:24px}.grelha .pxcc b{font-size:1.16rem}.grelha .pxcc small{font-size:.84rem;overflow-wrap:anywhere}}
@@ -109,14 +104,12 @@ img,canvas{max-width:100%}h1,h2,h3,p{overflow-wrap:break-word}
 .pxcc.plano strong{font:800 1.3rem/1.2 var(--titulo)}
 .pxcc.plano p{margin:0;font-weight:700}
 .pxcc.plano ul{text-align:left;width:100%;margin-top:6px}
-.filme{position:relative;display:block;width:100%;padding:0;border:0;border-radius:var(--r3);overflow:hidden;background:var(--marca);cursor:pointer}
-.filme img{display:block;width:100%;height:auto;transition:transform .6s var(--sai)}
-.filme:hover img{transform:scale(1.025)}
-.filme span{position:absolute;inset:0;display:grid;place-items:center}
-.filme span svg{box-sizing:content-box;padding:26px;border-radius:50%;background:var(--papel);color:var(--tinta);box-shadow:0 6px 0 rgba(10,15,44,.25);transition:transform .3s var(--mola)}
-.filme:hover span svg{transform:scale(1.1)}
+.pxfil.filme{max-width:none;margin:0}
+.filmes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px 18px}
+.filmes figure{margin:0;min-width:0}.filmes figcaption{margin-top:12px}.filmes b{display:block;font:800 1.25rem/1.15 var(--titulo)}.filmes small{display:block;margin-top:4px;font:600 1rem/1.4 var(--corpo);color:var(--txt2)}
 .cinema{width:min(1100px,94vw);max-width:none;padding:0;border:0;border-radius:var(--r3);background:#000;overflow:hidden}
 .cinema video{display:block;width:100%;height:auto}
+.cinema.alto{width:min(94vw,calc(86dvh*9/16))}.cinema.alto video{aspect-ratio:9/16}
 .cinema::backdrop{background:rgba(10,15,44,.8);backdrop-filter:blur(10px)}
 .cinema button{position:absolute;right:12px;top:12px;z-index:1;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:var(--papel);color:var(--tinta);font:800 22px/1 var(--corpo);cursor:pointer}
 

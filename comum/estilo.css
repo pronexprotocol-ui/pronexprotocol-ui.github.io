@@ -40,7 +40,7 @@ html.claro,html.x13light,html[data-theme="light"]{--fundo:#F4F6FF;--sup:#FFFFFF;
 
 /* o Kaizer em 2D (comum/kz.js): a imagem está sempre lá; por cima, quando pode, a mesma imagem com movimento */
 .kz{position:relative;display:block;flex:none;width:100%;aspect-ratio:1200/920;line-height:0}
-.kz.q-corpo{aspect-ratio:660/1056}.kz.q-cara{aspect-ratio:1}.kz.q-sentado{aspect-ratio:600/890}
+.kz.q-corpo{aspect-ratio:600/960}.kz.q-cara{aspect-ratio:1}.kz.q-sentado{aspect-ratio:540/801}
 .kz>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:50% 100%}
 .kz>.kz-v{position:absolute;display:block;max-width:none;opacity:0;pointer-events:none}   /* a tela é maior do que o quadro, para um salto ou um objeto nunca ficar cortado */
 .kz.on .kz-v{opacity:1}
@@ -210,3 +210,10 @@ html,html body{overflow-x:clip}
 .pxprd-s button{min-height:46px;padding:0 20px;border:0;border-radius:999px;background:var(--sup);color:var(--txt);font:700 1rem/1 var(--corpo);cursor:pointer}
 .pxprd-v{margin:40px 10px;text-align:center;font:600 1.05rem/1.4 var(--corpo);color:var(--txt2)}
 @media (max-width:700px){.pxprd{width:100%;height:100dvh;margin:0;border-radius:0}.pxprd-t{padding-top:max(14px,env(safe-area-inset-top))}}
+/* a capa de um vídeo: inteira, com o botão no canto que o desenho deixa livre */
+.pxfil{position:relative;display:block;width:100%;max-width:720px;margin:0 0 18px;padding:0;border:0;border-radius:var(--r3);overflow:hidden;background:var(--k,#5B7CFF);cursor:pointer;text-align:left}
+.pxfil img{display:block;width:100%;height:auto;aspect-ratio:16/9;transition:transform .6s var(--sai)}
+.pxfil i{position:absolute;left:5.2%;bottom:9%;display:grid;place-items:center;width:clamp(52px,14%,84px);aspect-ratio:1;border-radius:50%;background:#FFF;color:#0A0F2C;box-shadow:0 5px 0 rgba(10,15,44,.24);transition:transform .3s var(--mola)}
+.pxfil i svg{width:44%;height:44%}
+.pxfil:hover img{transform:scale(1.02)}.pxfil:hover i{transform:scale(1.1)}
+.pxfil:focus-visible{outline:3px solid var(--foco,#0A0F2C);outline-offset:3px}
