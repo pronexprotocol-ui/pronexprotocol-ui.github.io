@@ -7,7 +7,7 @@ As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`)
 Visto na gravação do Kaizer: a versão antiga continuava a aparecer e, a seguir, uma página vazia durante uns 20 segundos.
 - **A causa:** cada app procurava os ficheiros em todas as cópias guardadas no aparelho, incluindo as de versões anteriores e as da outra app. Depois de uma atualização juntavam-se ficheiros de duas versões e o ecrã ficava em branco. O ensaio novo repetiu-o: da 8.4 para a 9.0.1, Estudar ficava 30 segundos vazia.
 - **O arranjo:** `comum/sw-apps.js`, igual para as duas apps. A página vem sempre da internet (só sem rede se usa a cópia) e cada ficheiro é pedido com o número da versão; nunca se juntam versões.
-- **Se falhar na mesma:** `js/guarda.js` dá por isso ao fim de 4 segundos, apaga só as cópias dos ficheiros (nunca os dados) e abre outra vez.
+- **Se falhar na mesma:** `js/guarda.js` dá por isso ao fim de 5 segundos sempre vazia (nunca depois de a app já ter mostrado alguma coisa), apaga só as cópias dos ficheiros (nunca os dados) e abre outra vez.
 - **Ensaio novo:** `atualizar.mjs` abre a 8.4 e a 9.0.1 publicadas, põe-lhes a versão nova por cima e confirma que cada parte abre logo, sem misturas, com os dados todos e sem internet.
 - **Mudar de versão:** `node fonte/_nao-publicar/versao.mjs X.Y.Z` muda o número em todos os sítios.
 

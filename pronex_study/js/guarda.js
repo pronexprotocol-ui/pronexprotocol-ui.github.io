@@ -40,11 +40,12 @@
     d.querySelector('button').onclick = function () { try { sessionStorage.removeItem(K); } catch (e) { /* segue */ } location.reload(); };
     document.body.appendChild(d);
   }
+  var abriu = false; // depois de a app ter mostrado alguma coisa, nunca mais se recarrega sozinha: a pessoa pode estar a escrever
   addEventListener('error', function (e) {
-    var t = e.target; if (!t || (t.tagName !== 'SCRIPT' && !(t.tagName === 'LINK' && t.rel === 'stylesheet'))) return;
+    var t = e.target; if (abriu || !t || (t.tagName !== 'SCRIPT' && !(t.tagName === 'LINK' && t.rel === 'stylesheet'))) return;
     var u = t.src || t.href || ''; if (u.indexOf(location.origin) === 0) arranjar();
   }, true);
-  addEventListener('load', function () { setTimeout(function () { if (vazio()) arranjar(); }, 4000); });
+  addEventListener('load', function () { var n = 0, r = setInterval(function () { if (!vazio()) { abriu = true; clearInterval(r); return; } if (++n >= 10) { clearInterval(r); arranjar(); } }, 500); });
 })();
 
 (function () {
