@@ -127,7 +127,11 @@ def letra(c, t, tam=1, h=.2, loc=(0, 0, 0), rot=(0, 0, 0), bis=.04, **k):
     xs = [v.co.z for v in me.vertices]; me.transform(Matrix.Translation((0, 0, -(max(xs) + min(xs)) / 2))); return poe(me, c, loc, rot, **k)
 def grupo(objs, loc=(0, 0, 0), rot=(0, 0, 0), esc=1):
     p = bpy.data.objects.new('g', None); bpy.context.collection.objects.link(p)
-    for o in objs: o.parent = p
+    pilha = list(objs)
+    while pilha:
+        o = pilha.pop()
+        if isinstance(o, (list, tuple)): pilha += o
+        else: o.parent = p
     p.location = loc; p.rotation_euler = Euler([math.radians(x) for x in rot]); p.scale = (esc,) * 3; bpy.context.view_layer.update()
     return p
 def limpa():

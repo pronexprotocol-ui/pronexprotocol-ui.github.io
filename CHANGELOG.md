@@ -3,6 +3,26 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.2 · 25-12-2026 · mais pormenor, mais conteúdo e o Kaizer em 2D (Study 9.2.0, Freelancer 9.2.0)
+Pedido do Kaizer com uma gravação de 5 minutos e a pasta «Reações» com desenhos dele. Os dados de quem já usa a app não mudaram.
+- **O Kaizer em 2D** (`comum/kz/`, `comum/kz.js`): 14 poses tiradas dos desenhos dele, limpas e recortadas, mais três caras para tamanhos pequenos. Em grande são vivas: respiram, seguem o rato ou o dedo, piscam e o brinco e o fio abanam. Substitui o Nex em todo o lado; o tutor continua a chamar-se Nex.
+- **3D:** os 65 objetos refeitos de raiz com costuras, parafusos, serrilhas, molas, pano e papel, e 7 novos (café, loja, beleza, saúde, ferramentas, mala, megafone). A cena do início passou a ser um comando que se monta e entra numa página à venda.
+- **2D:** as dez matérias e nove avatares desenhados de novo, a tinta, com três tons e luz de contorno (`toon.py`, `mat2d.py`, `av2d.py`).
+- **Conteúdo reposto e arrumado:** voltou tudo o que a 9.0 tinha resumido (serviços, extras, garantias, processo, perguntas, fichas dos trabalhos, tipos de negócio, textos dos botões, resumo e autor dos pedidos, apresentação das pessoas, primeiros passos, vagas, ligas), em separadores, dobras e filas para não encher o ecrã.
+- **Títulos e frases:** cada ecrã diz o que se faz lá («Treinar Psicologia», «Os meus trabalhos», «Seis serviços, com o preço à vista»).
+- **Menu:** um só bloco, em vez de duas barras. No telemóvel a segunda linha mostra só nomes inteiros e uma seta para os outros.
+- **Serviços no computador:** arrastam-se com o rato, têm botões para os lados e andam sempre cartões inteiros.
+- **Percurso do tema:** uma estrada contínua em vez de pontos soltos.
+- **Vídeos:** 60 imagens por segundo, passagens novas, frases concretas e o Kaizer a apresentar.
+- **Falhas de telemóvel corrigidas:** a barra de cima encolhia e crescia sem parar no fim das páginas (mudava a altura da página e fazia-a saltar); a página de entrada recarregava ao fim de 5 segundos e apagava o que a pessoa estava a escrever (só na 9.1, que não chegou a sair); filas de botões cortadas na margem; figuras e preços cortados nos cartões pequenos.
+- **Letra que não se lia (já vinha da 9.0):** no tema escuro, a definição e o exemplo de cada aula, o que se escrevia ao Nex, a explicação de uma resposta certa e a lista das respostas de Matemática estavam da cor do fundo.
+- **Fim do treino:** no telemóvel os botões do resultado ficavam gigantes, por cima da nota e das respostas. Agora são uma coluna no fim; as respostas veem-se uma a uma e a matéria de cada uma abre só se a pessoa quiser.
+- **Cartões de memória:** o botão em Praticar não abria nada. Já abre e, no fim, volta a Praticar.
+- **Subir de nível** já não interrompe um teste de Matemática a meio.
+- **Ensaio novo:** `treino.mjs` faz os treinos como uma pessoa, no telemóvel, em escuro e em claro, e falha se houver letra ilegível, botões gigantes, sobrepostos ou da cor do fundo.
+- **Já não se diz** «Lousã, Portugal» para identificar a PRONEX.
+- **Saíram** `comum/capas`, `comum/pecas`, `comum/nex` e `comum/nex2d`, que já nada usava.
+
 ## site-v9.1 · 25-12-2026 · a app deixa de abrir em branco depois de uma atualização (Study 9.1.0, Freelancer 9.1.0)
 Visto na gravação do Kaizer: a versão antiga continuava a aparecer e, a seguir, uma página vazia durante uns 20 segundos.
 - **A causa:** cada app procurava os ficheiros em todas as cópias guardadas no aparelho, incluindo as de versões anteriores e as da outra app. Depois de uma atualização juntavam-se ficheiros de duas versões e o ecrã ficava em branco. O ensaio novo repetiu-o: da 8.4 para a 9.0.1, Estudar ficava 30 segundos vazia.

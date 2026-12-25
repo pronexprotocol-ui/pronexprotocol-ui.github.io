@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '9.1.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
+const APP_VERSION = '9.2.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -192,6 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '9.2.0', d: 'dezembro de 2026', itens: ['Cada pedido mostra outra vez o resumo, quem o publicou e quando; cada pessoa mostra a apresentação e se tem tempo agora.', 'Voltaram os primeiros passos, as vagas e os estágios ao ecrã dos teus trabalhos.', 'Cada ecrã diz para que serve logo por baixo do título.', 'Objetos 3D, desenhos e avatares novos, com o Kaizer em 2D.', 'A entrada já não se recarrega enquanto escreves e a barra de cima deixou de tremer no fim da página.'] },
   { v: '9.1.0', d: 'dezembro de 2026', itens: ['A app deixou de abrir em branco ou na versão antiga depois de uma atualização.', 'Se alguma coisa falhar ao abrir, a app arranja-se sozinha, sem mexer nos teus dados.'] },
   { v: '9.0.1', d: 'dezembro de 2026', itens: ['A PRONEX é agora uma só app, com o mesmo menu em cima, as mesmas cores e a mesma letra em todos os ecrãs.', 'Fazer um pedido passou a ser uma pergunta de cada vez.', 'As pessoas e os pedidos filtram-se por área: Criar, Digital e Estudo.', 'A Comunidade tem um desafio por semana, uma pergunta por dia e vídeos.', 'Os teus pedidos, propostas, conversas e trabalhos estão todos como os deixaste.'] },
   { v: '8.4.0', d: 'dezembro de 2026', itens: ['Estudar passou a abrir em pronexprotocol-ui.github.io/pronex. O endereço antigo leva ao novo.', 'A saudação muda à mesma hora em toda a app.'] },
@@ -289,12 +290,12 @@ function dadosExemplo(agora) {
   // números da Pronex_Study (nível, sequência e XP), como a app os lê do perfil de lá
   const study = { ex_rita: { nivel: 6, streak: 4, xp: 980 }, ex_tiago: { nivel: 9, streak: 12, xp: 2310 }, ex_ines: { nivel: 3, streak: 0, xp: 240 } };
   // Rede (tutorial da demonstração): publicações, ligações, grupos e vagas de exemplo.
-  Object.assign(pessoas.ex_rita, { destaque: 'Designer em formação · Identidades visuais e cartazes', escola: 'Escola Profissional da Lousã', aberto: ['estagio', 'projetos'],
-    formacao: [{ id: 'f1', escola: 'Escola Profissional da Lousã', curso: 'Curso Profissional de Multimédia', de: '2024', ate: '2027' }], destaques: [{ t: 'post', id: 'ps1' }] });
-  Object.assign(pessoas.ex_tiago, { destaque: 'Programador júnior · Sites e Python', escola: 'Escola Profissional da Lousã', aberto: ['estagio', 'explicar'],
-    formacao: [{ id: 'f1', escola: 'Escola Profissional da Lousã', curso: 'Programação de Sistemas de Informação', de: '2023', ate: '2026' }] });
-  Object.assign(pessoas.ex_ines, { destaque: 'Vídeo e fotografia', escola: 'Escola Profissional da Lousã', aberto: ['projetos'] });
-  Object.assign(pessoas.ex_helena, { destaque: 'Professora de Matemática · Clube de Matemática', escola: 'Escola Profissional da Lousã', aberto: ['explicar'] });
+  Object.assign(pessoas.ex_rita, { destaque: 'Designer em formação · Identidades visuais e cartazes', escola: 'Escola Profissional', aberto: ['estagio', 'projetos'],
+    formacao: [{ id: 'f1', escola: 'Escola Profissional', curso: 'Curso Profissional de Multimédia', de: '2024', ate: '2027' }], destaques: [{ t: 'post', id: 'ps1' }] });
+  Object.assign(pessoas.ex_tiago, { destaque: 'Programador júnior · Sites e Python', escola: 'Escola Profissional', aberto: ['estagio', 'explicar'],
+    formacao: [{ id: 'f1', escola: 'Escola Profissional', curso: 'Programação de Sistemas de Informação', de: '2023', ate: '2026' }] });
+  Object.assign(pessoas.ex_ines, { destaque: 'Vídeo e fotografia', escola: 'Escola Profissional', aberto: ['projetos'] });
+  Object.assign(pessoas.ex_helena, { destaque: 'Professora de Matemática · Clube de Matemática', escola: 'Escola Profissional', aberto: ['explicar'] });
   const posts = [
     { id: 'ps1', uid: 'ex_rita', texto: 'Acabei a identidade visual da «Padaria do Largo»: símbolo, cores e tipo de letra. Foi o meu primeiro trabalho para um negócio a sério. O que mudariam?', img: '', video: '', grupoId: '', partilhaDe: '', em: t(2), oculto: false },
     { id: 'ps2', uid: 'ex_tiago', texto: 'Dica para quem está a começar em HTML: escrevam primeiro o conteúdo e só depois o estilo. O site fica mais fácil de ler e de manter.', img: '', video: '', grupoId: '', partilhaDe: '', em: t(1), oculto: false },
@@ -325,7 +326,7 @@ function dadosExemplo(agora) {
     { id: 'gr2_ex_rita', grupoId: 'gr2', uid: 'ex_rita', em: t(22) }, { id: 'gr2_ex_ines', grupoId: 'gr2', uid: 'ex_ines', em: t(21) }
   ];
   const vagas = [
-    { id: 'vg1', uid: 'ex_helena', titulo: 'Estágio em design gráfico (FCT)', entidade: 'Gráfica da vila', tipo: 'estagio', area: 'design', local: 'Lousã', texto: 'Estágio curricular de 3 meses: paginação, cartazes e preparação de ficheiros para impressão.', ate: isoDe(new Date(agora + 30 * dia)), link: '', em: t(4), oculto: false, fechada: false },
+    { id: 'vg1', uid: 'ex_helena', titulo: 'Estágio em design gráfico (FCT)', entidade: 'Gráfica da vila', tipo: 'estagio', area: 'design', local: 'Na empresa', texto: 'Estágio curricular de 3 meses: paginação, cartazes e preparação de ficheiros para impressão.', ate: isoDe(new Date(agora + 30 * dia)), link: '', em: t(4), oculto: false, fechada: false },
     { id: 'vg2', uid: 'ex_helena', titulo: 'Equipa para o vídeo do Dia da Escola', entidade: 'Escola', tipo: 'projeto', area: 'video', local: 'Na escola', texto: 'Procuramos 3 alunos para gravar e editar o vídeo de apresentação do Dia da Escola.', ate: isoDe(new Date(agora + 12 * dia)), link: '', em: t(2), oculto: false, fechada: false }
   ];
   const candidaturas = [{ id: 'vg2_ex_ines', vagaId: 'vg2', dono: 'ex_helena', uid: 'ex_ines', texto: 'Já editei o vídeo da visita de estudo e tenho câmara.', em: t(1), estado: 'enviada' }];

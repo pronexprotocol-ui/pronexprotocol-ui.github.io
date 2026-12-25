@@ -26,11 +26,18 @@ function emMaos() {
 function ecraTrabalhos() {
   const eu = Loja.eu(), L = emMaos(), paraTi = Loja.paraTi().slice(0, 3), comp = Loja.completo(DB.eu), des = Loja.desafio();
   const abertos = paraTi.length ? paraTi : DB.pedidos.filter(p => p.estado === 'aberto' && p.uid !== DB.eu && Loja.visivel(p)).slice(0, 3);
-  let h = pxPainel({ cor: '#FF9A52', figura: 'trabalhos', nome: 'Precisas de ajuda?', frase: 'Diz o que precisas. Quem sabe responde.', acoes: '<button type="button" class="pxb1 g" data-a="novo-pedido">Fazer um pedido</button><button type="button" class="pxb1 v" data-a="ir" data-v="pedidos">Ver pedidos</button>' }) + blocoAnuncio();
-  if (L.length) h += '<section class="px-s"><h2>Em mãos</h2><div class="pxpl um">' + L.join('') + '</div></section>';
-  h += '<section class="px-s"><h2>Escolhe uma área</h2>' + areasPecas() + '</section>';
-  h += '<section class="px-s"><div class="px-st"><h2>' + (paraTi.length ? 'Para ti' : 'Pedidos abertos') + '</h2><button type="button" data-a="ir" data-v="pedidos">Ver todos</button></div>' + (abertos.length ? '<div class="grelha">' + abertos.map(p => cartaoPedido(p)).join('') + '</div>' : vazio('Ainda não há pedidos', 'O primeiro pode ser o teu.', '', 'trabalhos')) + '</section>';
+  let h = pxPainel({ cor: '#FF9A52', figura: 'trabalhos', nome: 'Os meus trabalhos', frase: 'Pede ajuda a quem sabe ou faz um pedido de outra pessoa. Cada trabalho acabado fica no teu portefólio.', acoes: '<button type="button" class="pxb1 g" data-a="novo-pedido">Fazer um pedido</button><button type="button" class="pxb1 v" data-a="ir" data-v="pedidos">Ver pedidos abertos</button>' }) + blocoAnuncio();
+  if (L.length) h += '<section class="px-s"><h2>À tua espera</h2><div class="pxpl um">' + L.join('') + '</div></section>';
+  h += '<section class="px-s"><h2>Pedidos por área</h2>' + areasPecas() + '</section>';
+  h += '<section class="px-s"><div class="px-st"><h2>' + (paraTi.length ? 'Pedidos para as tuas áreas' : 'Os pedidos mais recentes') + '</h2><button type="button" data-a="ir" data-v="pedidos">Ver todos</button></div>' + (abertos.length ? '<div class="grelha">' + abertos.map(p => cartaoPedido(p)).join('') + '</div>' : vazio('Ainda não há pedidos', 'O primeiro pode ser o teu.', '', 'trabalhos')) + '</section>';
   if (des) h += '<section class="px-s"><button type="button" class="pxp des" data-a="novo-pedido-desafio">' + pxPeca('trofeu', 60) + '<span><b>' + esc(des.titulo) + '</b><small>Desafio do mês, até ' + esc(diaCurto(des.ate)) + '</small></span>' + pxIco('seguinte', 20) + '</button></section>';
+  { // o caminho até ao primeiro trabalho, com o que já está feito
+    const pp = Loja.primeirosPassos(alertasArea().length), f = pp.filter(x => x.feito).length; let esc_ = false; try { esc_ = localStorage.getItem('pl-passos-' + DB.eu) === '1'; } catch (e) { /* sem acesso */ }
+    if (f < pp.length && !esc_) h += '<section class="px-s"><div class="px-st"><h2>Os teus primeiros passos</h2><button type="button" data-a="esconder-passos">Esconder</button></div><p class="px-sp">' + f + ' de ' + pp.length + ' feitos</p><ol class="passos9">' + pp.map((x, i) => '<li class="' + (x.feito ? 'feito' : '') + '"><i>' + (x.feito ? pxIco('certo', 24, true) : i + 1) + '</i>' + (x.feito ? '<div>' : '<button type="button" data-a="' + x.a + '"' + (x.v ? ' data-v="' + x.v + '"' : '') + '>') + '<b>' + esc(x.t) + '</b><small>' + esc(x.d) + '</small>' + (x.feito ? '</div>' : '</button>') + '</li>').join('') + '</ol></section>';
+    const vg = Loja.vagas().filter(v => v.uid !== DB.eu && !Loja.candidatura(v.id)).slice(0, 2);
+    if (vg.length) h += '<section class="px-s"><div class="px-st"><h2>Vagas e estágios</h2><button type="button" data-a="ir-vagas">Ver todas</button></div><div class="grelha">' + vg.map(cartaoVaga).join('') + '</div></section>';
+    h += pxPonteEstudo() ? '<section class="px-s"><h2>Hoje em Estudar</h2>' + pxPonteEstudo() + '</section>' : '';
+  }
   if (!L.length && comp.pct < 100) h += '<section class="px-s"><button type="button" class="pxp" data-a="editar-perfil">' + pxPeca('perfil', 60) + '<span><b>' + (eu.disponivel ? 'Acaba o teu perfil' : 'Queres fazer trabalhos?') + '</b><small>' + (eu.disponivel ? comp.pct + '% feito' : 'Diz o que sabes fazer') + '</small></span>' + pxIco('seguinte', 20) + '</button></section>';
   let sus = false; try { sus = localStorage.getItem('pl-sus-fechado') === '1'; } catch (e) { /* sem acesso */ }
   if (!Loja.susFeito() && !sus && (Loja.concluidos(DB.eu) + DB.pedidos.filter(p => p.uid === DB.eu && p.estado === 'concluido').length) >= 1) h += '<section class="px-s"><div class="card"><h2>O que achaste da app?</h2><p class="muted">Dez frases, dois minutos. Só se vê a média.</p><div class="acoes"><button type="button" class="btn pri" data-a="sus">Responder</button><button type="button" class="btn" data-a="sus-depois">Agora não</button></div></div></section>';
@@ -42,7 +49,7 @@ function daPronex() {
   return [
     k('com', '#FF7F66', '<div><h2>' + esc(H.desafio.titulo) + '</h2><p>' + esc(H.desafio.texto) + '</p>' + b('Mostrar o meu', 'Desafio da semana: ' + H.desafio.titulo + '\n\n') + '<small>' + (H.desafio.fim === 1 ? 'Acaba hoje' : 'Faltam ' + H.desafio.fim + ' dias') + '</small></div>' + pxFigura(H.desafio.peca, 200)),
     k('', '#C0B2FF', '<h2>' + esc(H.pergunta) + '</h2>' + b('Responder', H.pergunta + '\n\n')),
-    k('com', pxCorDe(H.video.id), '<div><h2>' + esc(H.video.nome) + ' em 20 segundos</h2><button type="button" class="pxb1 p" data-a="ver-anuncio" data-id="' + H.video.id + '" data-n="' + esc(H.video.nome) + '">' + pxIco('tocar', 18, true) + 'Ver</button></div>' + pxFigura(H.video.id, 200)),
+    k('com', pxCorDe(H.video.id), '<div><h2>' + esc(H.video.nome) + ' em 22 segundos</h2><button type="button" class="pxb1 p" data-a="ver-anuncio" data-id="' + H.video.id + '" data-n="' + esc(H.video.nome) + '">' + pxIco('tocar', 18, true) + 'Ver</button></div>' + pxFigura(H.video.id, 200)),
     k('com', '#35D6A4', '<div><h2>' + esc(H.dica.titulo) + '</h2><p>' + esc(H.dica.texto) + '</p></div>' + pxFigura(H.dica.peca, 200))
   ];
 }

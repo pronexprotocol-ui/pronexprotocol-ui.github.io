@@ -1,6 +1,6 @@
 /* PRONEX · Trabalhos · service worker: guarda a app para abrir sem internet. O modo de guardar está em comum/sw-apps.js, igual para as duas apps.
    Para publicar uma versão nova: `node fonte/_nao-publicar/versao.mjs X.Y.Z`. */
-const NUMERO = '9.1.0';
+const NUMERO = '9.2.0';
 importScripts('../comum/sw-apps.js?v=' + NUMERO);
 const FILES = [
   'css/app.css',
@@ -12,6 +12,8 @@ const FILES = [
   '../comum/menu.js',
   '../comum/procurar.js',
   '../comum/pronex.js',
+  '../comum/fila.js',
+  '../comum/kz.js',
   '../comum/comunidade.js',
   '../comum/abertura.js',
   'js/marca.js',
@@ -48,7 +50,7 @@ const RESTO = [
   'fontes/inter-latin.woff2',
   '../comum/marca/icone-512.png'
 ];
-pxApp({ nome: 'pronex-link-', versao: NUMERO, imagens: '91', codigo: FILES, resto: RESTO, figuras: [], limpa: /^pronex-link-/, recarrega: true });
+pxApp({ nome: 'pronex-link-', versao: NUMERO, imagens: '92', codigo: FILES, resto: RESTO, figuras: [], limpa: /^pronex-link-/, recarrega: true });
 // Carregar num aviso do sistema abre (ou traz para a frente) a app no sítio certo.
 self.addEventListener('notificationclick', e => {
   e.notification.close();

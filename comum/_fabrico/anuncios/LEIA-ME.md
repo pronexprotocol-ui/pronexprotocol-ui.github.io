@@ -1,4 +1,4 @@
-# Os vídeos da PRONEX (9.0)
+# Os vídeos da PRONEX (9.2)
 
 `palco.js` desenha cada fotograma num canvas; `filma.mjs` grava-os com a música e os sons. Não há nada de bancos de imagens; a música e os sons vêm sempre de bancos de sons.
 
@@ -11,9 +11,12 @@
 Cada vídeo sai deitado (1280 × 720) e ao alto (720 × 1280, `-v`), com uma imagem parada (`.webp`). O de boas-vindas tem também a versão leve.
 
 ## Mudar o texto
-- Matérias: a lista `M` no `palco.js` (nome, cor, três palavras, pergunta, opções, a certa e os números). Os números têm de ser os verdadeiros: aulas e exercícios contam-se em `pronex_study/disc/`.
+- Matérias: a lista `M` no `palco.js` (nome, cor, a pergunta de abertura, o que há lá dentro, um exercício, opções, a certa e os números). Os números têm de ser os verdadeiros: aulas e exercícios contam-se em `pronex_study/disc/`.
 - Marca: `daMarca`. Boas-vindas: `boasVindas`.
 - `|` separa as linhas; o texto nunca parte sozinho e diminui para caber.
 
-## Regras (Kaizer, 24-12-2026)
-Uma figura de cada vez, cor sólida, sem texturas, sem personagem, sem traços de progresso, PRONEX sempre em cima, «Modelação 3D» numa só linha, música de banco de sons, cerca de 20 segundos.
+## A cena 3D do vídeo da marca
+`CENA=<pasta>` com os 173 fotogramas feitos por `figuras/interpola.py`. Sem ela, o vídeo da marca não se faz.
+
+## Regras (Kaizer, 24 e 25-12-2026)
+60 fotogramas por segundo e nada parado. Uma ideia de cada vez, cor sólida, sem texturas nem traços de progresso, PRONEX sempre em cima, «Modelação 3D» numa só linha, frases que dizem uma coisa concreta, o Kaizer em 2D a apresentar, música de banco de sons, cerca de 20 segundos. A PRONEX não se identifica por uma terra.

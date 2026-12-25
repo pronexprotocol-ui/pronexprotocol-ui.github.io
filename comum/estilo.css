@@ -31,43 +31,33 @@ html.claro,html.x13light,html[data-theme="light"]{--fundo:#F4F6FF;--sup:#FFFFFF;
 .pxb1[disabled]{opacity:.45;pointer-events:none}
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--foca);outline-offset:3px}
 
+.pxb1.c{background:transparent;color:inherit;box-shadow:inset 0 0 0 3px currentColor}
+.pxb1.c:hover{background:rgba(10,15,44,.1);box-shadow:inset 0 0 0 3px currentColor}
+
 /* ---------- 3. Peças e figuras ---------- */
 .px3d,.px2d{display:block;object-fit:contain;max-width:none;flex:none}
 .px2d{overflow:visible}
 
-/* o Nex em 2D: os olhos seguem o rato, pisca e muda de expressão (cada expressão liga e desliga partes do desenho) */
-.nx-def{position:absolute;width:0;height:0;overflow:hidden}
-.pxnex{display:inline-block;flex:none;max-width:100%;line-height:0}
-.pxnex svg{width:100%;height:auto}
-.n-pup{transform:translate(calc(var(--ox,0)*15px),calc(var(--oy,0)*13px));transition:transform .22s var(--sai)}
-.n-olhos{transform-origin:450px 450px;animation:pisca 5.2s infinite}
-.n-cabeca{transform-origin:450px 640px;transform:rotate(calc(var(--ox,0)*2.4deg)) translateY(calc(var(--oy,0)*6px));transition:transform .5s var(--sai)}
-.n-cr{transform-box:fill-box;transform-origin:50% 100%;animation:brota .7s var(--mola) calc(var(--i)*70ms + .2s) both}
-.n-e0{display:var(--e0,inline)}.n-e1{display:var(--e1,none)}.n-e2{display:var(--e2,none)}
-.n-b0{display:var(--b0,inline)}.n-b1{display:var(--b1,none)}.n-b2{display:var(--b2,none)}.n-b3{display:var(--b3,none)}
-.n-m1{display:var(--m1,none);transform-origin:770px 780px;animation:acena .42s ease-in-out infinite alternate}
-.n-m2{display:var(--m2,none);transform-origin:770px 780px;animation:brota2 .5s var(--mola) both}
-.n-se,.n-sd{transform-box:fill-box;transform-origin:50% 50%;transition:transform .3s var(--sai)}
-.n-se{transform:translateY(var(--sy,0)) rotate(var(--sr,0deg))}.n-sd{transform:translateY(var(--sy,0)) rotate(calc(-1*var(--sr,0deg)))}
-.nx:is(.ola,.festejar){--e0:none;--e1:inline;--b0:none;--b1:inline;--sy:-10px;--sr:-10deg}
-.nx.ola{--m1:inline}
-.nx:is(.aponta,.incentivar){--m2:inline;--b0:none;--b1:inline;--sy:-8px}
-.nx.pensar{--ox:.5;--oy:-1;--sy:-8px}
-.nx.triste{--b0:none;--b2:inline;--sr:-22deg;--sy:-4px;--oy:.6}
-.nx.dormir{--e0:none;--e2:inline;--b0:none;--b3:inline;--sr:-10deg}
-.nx.surpresa{--b0:none;--b3:inline;--sy:-22px;--sr:-8deg}
-@keyframes pisca{0%,94.5%,100%{transform:none}97%{transform:scaleY(.06)}}
-@keyframes brota{from{transform:scaleY(0)}}
-@keyframes brota2{from{transform:translateY(260px)}}
-@keyframes acena{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+/* o Kaizer em 2D (comum/kz.js): a imagem está sempre lá; por cima, quando pode, a mesma imagem com movimento */
+.kz{position:relative;display:block;flex:none;width:100%;aspect-ratio:1200/920;line-height:0}
+.kz>*{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:contain;object-position:50% 100%}
+.kz .kz-v{opacity:0}
+.kz.on .kz-v{opacity:1}
+.kz.on img{visibility:hidden}
+.kz-c{display:inline-block;flex:none;border-radius:50%;object-fit:contain;aspect-ratio:1}
 
+/* nada pode alargar a página: uma animação que passe da margem fazia o telemóvel encolher o ecrã todo. Com «clip» só no body, a regra passava para a janela e o body deixava de cortar */
+html,html body{overflow-x:clip}
 /* ---------- 4. Barra de cima, separadores e gaveta ---------- */
-.pxh{position:sticky;top:0;z-index:60;padding:12px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));margin-bottom:calc(-1*(var(--barra) + 68px));pointer-events:none;view-transition-name:px-barra-cima}
+.pxh{position:sticky;top:0;box-sizing:border-box;height:calc(var(--barra) + 63px);z-index:60;padding:12px max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));margin-bottom:calc(-1*(var(--barra) + 68px));pointer-events:none;view-transition-name:px-barra-cima}
 .pxh>*{pointer-events:auto}
-.pxh-b{display:flex;align-items:center;gap:6px;max-width:1240px;min-height:var(--barra);margin:0 auto;padding:0 10px 0 16px;border-radius:999px;background:var(--sup);color:var(--txt);box-shadow:0 1px 0 var(--fio),0 14px 34px -18px rgba(4,8,34,.7)}
+/* um só bloco: em cima a marca e as partes, em baixo os ecrãs da parte aberta */
+.pxh-b{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:6px;max-width:1240px;margin:0 auto;padding:0 10px 0 16px;border-radius:26px;background:var(--sup);color:var(--txt);box-shadow:0 1px 0 var(--fio),0 14px 34px -18px rgba(4,8,34,.7)}
+.pxh-b>*{min-height:var(--barra)}
+.pxh-a{grid-column:3}
 .pxh-l{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;color:inherit;text-decoration:none;border-radius:999px;font:800 1.12rem/1 var(--titulo);letter-spacing:.03em}
 .pxh-l img{width:30px;height:auto;display:block}
-.pxh-n{display:none;gap:2px;margin:0 auto}
+.pxh-n{display:none;gap:2px;margin:0 auto;align-items:center}
 .pxh-n a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;color:var(--txt2);font:700 .98rem/1 var(--corpo);text-decoration:none;transition:background .16s,color .16s}
 .pxh-n a:hover{color:var(--txt);background:var(--sup2)}
 .pxh-n a[aria-current]{background:var(--txt);color:var(--fundo)}
@@ -81,19 +71,27 @@ html.claro,html.x13light,html[data-theme="light"]{--fundo:#F4F6FF;--sup:#FFFFFF;
 .pxb{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--coral);color:var(--tinta);font:800 11px/18px var(--corpo);text-align:center;flex:none}
 .pxh-a .pxb{position:absolute;top:3px;right:1px}
 .pxsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pxn{display:flex;gap:4px;max-width:1240px;margin:8px auto 0;padding:2px 2px 4px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.pxh-b>.pxn{grid-column:1/-1;min-height:0;margin:0 -10px 0 -16px;border-top:1px solid var(--fio);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;transition:max-height .32s var(--sai),opacity .2s,visibility .32s;max-height:52px}
 .pxn::-webkit-scrollbar{display:none}
-.pxn[hidden]{display:none}
-.pxn a{position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--sup);color:var(--txt2);font:700 .92rem/1 var(--corpo);text-decoration:none;transition:background .16s,color .16s}
+.pxn[hidden],.pxn-g[hidden]{display:none}
+.pxn.emp{display:flex;align-items:center;overflow:hidden!important}
+.pxn.emp .pxn-g{width:auto;min-width:0;flex:1;gap:0;padding:2px 0 4px;margin-left:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pxn.emp .pxn-g::-webkit-scrollbar{display:none}
+.pxn.emp a{justify-content:center;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:normal}
+.pxn-m{flex:none;display:grid;place-items:center;width:42px;height:44px;border:0;background:none;color:var(--txt);cursor:pointer;touch-action:manipulation}
+.pxn-g{display:flex;gap:2px;width:max-content;min-width:100%;padding:2px 12px 4px}
+.pxn a{position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:14px;color:var(--txt2);font:700 .95rem/1 var(--corpo);text-decoration:none;transition:color .16s}
+.pxn a::after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:3px;border-radius:3px;background:transparent}
+@media (max-width:979px){.pxn a{padding:0 9px}.pxn a::after{left:9px;right:9px}}
+@media (max-width:430px){.pxn a{padding:0 6px}.pxn a::after{left:6px;right:6px}.pxn-m{width:38px}}
 .pxn a:hover{color:var(--txt)}
-.pxn a[aria-current]{background:var(--acao);color:var(--acao-t)}
-/* a descer, só fica a barra; a subir, os separadores voltam */
-.pxn{transition:transform .3s var(--sai),opacity .2s}
-.pxh.desce .pxn{transform:translateY(-64px);opacity:0;pointer-events:none}
-.pxh.desce .pxn:focus-within{transform:none;opacity:1;pointer-events:auto}
+.pxn a[aria-current]{color:var(--txt)}
+.pxn a[aria-current]::after{background:var(--marca)}
+/* a descer, o bloco encolhe para uma linha; a subir, os ecrãs voltam */
+.pxh.desce .pxn:not(:focus-within){max-height:0;opacity:0;visibility:hidden;border-top-color:transparent}
 @media (min-width:980px){
   .pxh-n{display:flex}.pxh-l{margin-right:0}.pxh-a .so-g{display:grid}
-  .pxn{justify-content:center}.pxn a{min-height:38px}
+  .pxn-g{justify-content:center}
 }
 /* no telemóvel, os cinco separadores ficam em baixo, ao alcance do polegar */
 .tabbar{position:fixed;inset:auto 0 0 0;z-index:58;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(4px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));background:var(--sup);box-shadow:0 -1px 0 var(--fio);view-transition-name:px-barra}
@@ -146,10 +144,22 @@ html.claro,html.x13light,html[data-theme="light"]{--fundo:#F4F6FF;--sup:#FFFFFF;
 @media (hover:hover){.pxcc:hover{transform:translateY(-6px)}.pxcc:hover :is(.px3d,.px2d){transform:rotate(-4deg) scale(1.06)}}
 .pxcc:active{transform:scale(.98)}
 
-/* ---------- 7. Fila que desliza (cartões e etiquetas) ---------- */
-.pxfl{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:6px max(20px,calc((var(--vw,100vw) - var(--larg))/2)) 12px;scroll-padding-inline:max(20px,calc((var(--vw,100vw) - var(--larg))/2))}
+/* ---------- 7. Fila que desliza: cartões inteiros, nunca cortados na borda (comum/fila.js) ---------- */
+.pxfl{--n:2;--gp:12px;display:flex;gap:var(--gp);width:min(100% - 32px,var(--larg));margin-inline:auto;padding:8px 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .pxfl::-webkit-scrollbar{display:none}
-.pxfl>*{flex:none;width:min(74vw,290px);aspect-ratio:4/5;scroll-snap-align:start}
+.pxfl>*{flex:none;width:calc((100% - (var(--n) - 1)*var(--gp))/var(--n));scroll-snap-align:start}
+.pxfl.puxa{scroll-snap-type:none;cursor:grabbing;user-select:none;-webkit-user-select:none}
+.pxfl.puxa *{pointer-events:none}
+@media (min-width:700px){.pxfl{--n:3;--gp:16px}}
+@media (min-width:1080px){.pxfl{--n:4}}
+@media (hover:hover){.pxfl{cursor:grab}}
+.pxfl-c{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 0;width:min(100% - 32px,420px)}
+.pxfl-c[hidden]{display:none}
+.pxfl-c button{display:grid;place-items:center;flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--sup2);color:var(--txt);cursor:pointer;transition:background .16s,opacity .16s}
+.pxfl-c button:hover{background:var(--sup3)}
+.pxfl-c button[disabled]{opacity:.35;cursor:default}
+.pxfl-c i{position:relative;flex:1;height:6px;border-radius:6px;background:var(--sup2);overflow:hidden}
+.pxfl-c b{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--marca)}
 
 /* ---------- 9. Abertura e carregamento: iguais em toda a app ---------- */
 .pxs{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;gap:26px;background:var(--marca);color:var(--tinta);transition:clip-path .62s cubic-bezier(.7,0,.2,1);clip-path:circle(150% at 50% 46%)}

@@ -34,8 +34,8 @@ p.on('pageerror', e => erros.push('pageerror: ' + e.message));
 p.on('console', m => { if (m.type() === 'error') erros.push('console: ' + m.text() + ' ' + ((m.location() || {}).url || '')); });
 const ok = (c, msg) => { if (!c) { erros.push('FALHOU: ' + msg); console.log('  ✗ ' + msg); } else console.log('  ✓ ' + msg); };
 // O menu da PRONEX (js/marca.js): separador na barra de baixo e, por baixo do topo, a linha com os ecrãs dele
-const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Mensagens'], Perfil: ['Perfil', 'Portefólio'] };
-const tab = async nome => { const [t, e] = ECRAS[nome]; await p.evaluate(() => window.scrollTo(0, 0)); await p.click(`#tabbar > a:has-text("${t}")`); await p.click(`#pxn a:has-text("${e}")`); };
+const ECRAS = { 'Início': ['Trabalhos', 'Os meus trabalhos'], Pedidos: ['Trabalhos', 'Pedidos abertos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Mensagens'], Perfil: ['Perfil', 'O meu portefólio'] };
+const tab = async nome => { const [t, e] = ECRAS[nome]; await p.evaluate(() => window.scrollTo(0, 0)); await p.click(`#tabbar > a:has-text("${t}")`); await p.click(`#pxn .pxn-g:not([hidden]) a:has-text("${e}")`); };
 const semDeslize = async onde => { const o = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); ok(o <= 0, 'sem deslize horizontal em ' + onde + (o > 0 ? ' (+' + o + 'px)' : '')); };
 
 console.log('== WebKit (iPhone) ==');

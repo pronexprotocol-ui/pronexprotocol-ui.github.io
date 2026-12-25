@@ -139,6 +139,10 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node defeitos.mjs
+      - name: Um treino do princípio ao fim e todos os ecrãs das apps, no telemóvel
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node treino.mjs
   # O WebKit do Playwright só existe para versões de Ubuntu que ele conhece: por isso corre à parte, em 24.04.
   webkit:
     runs-on: ubuntu-24.04

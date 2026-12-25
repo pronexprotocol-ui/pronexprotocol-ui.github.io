@@ -26,7 +26,7 @@
     ((en ? D.site.en : D.site.pt) || []).forEach(function (p) { junta(gS, p[0], p[1], 'marca_site', o.base + p[2], ''); });
     return R;
   }
-  function figura(p) { var m = MAT[p] ? 'comum/materias/' + p + '.svg' : 'comum/objetos/' + ({ inicio: 'inicio', estudar: 'estudar', trabalhos: 'trabalhos', comunidade: 'comunidade', perfil: 'perfil' }[p] || p) + '.webp'; return m; }
+  function figura(p) { var m = MAT[p] ? 'comum/materias/' + p + '.webp' : 'comum/objetos/' + ({ inicio: 'inicio', estudar: 'estudar', trabalhos: 'trabalhos', comunidade: 'comunidade', perfil: 'perfil' }[p] || p) + '.webp'; return m; }
   g.pxProcurar = function (o) {
     var en = o.lingua === 'en', d = document.getElementById('pxprd'), vez = 0;
     if (!d) {

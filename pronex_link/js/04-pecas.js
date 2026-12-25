@@ -35,11 +35,11 @@ function abrirLigacao() {
 function irParaAlvo(alvo) { if (!alvo) return; if (alvo.t === 'post') abrir({ t: 'post', id: alvo.id }, 'inicio'); else if (alvo.t === 'vaga') abrir({ t: 'vaga', id: alvo.id }, 'pedidos'); else if (alvo.t === 'ligacao') { F.redeSeg = 'ligacoes'; ir('freelancers'); } else if (alvo.t === 'pedido') abrir({ t: 'pedido', id: alvo.id }, 'pedidos'); else if (alvo.t === 'duvida' || alvo.t === 'sessao') abrir({ t: alvo.t, id: alvo.id }, 'estudo'); else if (alvo.t === 'pessoa') { if (alvo.id === DB.eu) ir('perfil'); else abrir({ t: 'pessoa', uid: alvo.id }, 'freelancers'); } }
 
 // 9.0: a primeira vista de cada ecrã: uma cor, um título e no máximo um botão
-const PAGINAS = { Pedidos: ['#FF9A52', 'trabalhos'], Pessoas: ['#FF8CC6', 'comunidade'], 'Publicações': ['#FF8CC6', 'aviao'], 'Dúvidas': ['#35D6A4', 'pergunta'] };
-const pagina = (titulo, extra, frase) => { const p = PAGINAS[titulo] || ['#5B7CFF', '']; return pxPainel({ cor: p[0], figura: p[1], nome: titulo, frase: frase || '', acoes: extra || '', classe: 'baixo' }); };
+const PAGINAS = { 'Pedidos abertos': ['#FF9A52', 'trabalhos', 'Trabalhos que alguém precisa que façam. Escolhe um e manda a tua proposta.'], Pessoas: ['#FF8CC6', 'comunidade', 'Quem está cá, o que sabe fazer e se tem tempo agora.'], 'Publicações': ['#FF8CC6', 'aviao', 'Mostra um trabalho, faz uma pergunta ou deixa uma dica.'], 'Dúvidas': ['#35D6A4', 'pergunta', 'Pergunta o que não percebeste. A melhor resposta sobe para o topo.'], 'Sessões de estudo': ['#35D6A4', 'quadro', 'Marca uma hora para estudar com outras pessoas, na escola ou online.'], Vagas: ['#FF9A52', 'bandeira', 'Estágios, projetos e equipas à procura de alguém como tu.'] };
+const pagina = (titulo, extra, frase) => { const p = PAGINAS[titulo] || ['#5B7CFF', '']; return pxPainel({ cor: p[0], figura: p[1], nome: titulo, frase: frase || p[2] || '', acoes: extra || '', classe: 'baixo' }); };
 const btnVoltar = () => '<button type="button" class="back" data-a="voltar">' + ico('voltar') + 'Voltar</button>';
 // peca: uma peça 3D; com «nex:» e o nome de uma animação, aparece o Nex a fazê-la
-const vazio = (t, p, btn, peca) => '<div class="vazio">' + (/^nex:/.test(peca || '') ? pxNex('normal', 148, true, peca.slice(4)) : pxPeca(peca || 'caixa_vazia', 104)) + '<b>' + esc(t) + '</b><p>' + esc(p) + '</p>' + (btn || '') + '</div>';
+const vazio = (t, p, btn, peca) => '<div class="vazio">' + (/^nex:/.test(peca || '') ? pxNex('normal', 240, true) : pxPeca(peca || 'caixa_vazia', 104)) + '<b>' + esc(t) + '</b><p>' + esc(p) + '</p>' + (btn || '') + '</div>';
 const tagExemplo = p => (p && p.exemplo ? ' <span class="chip">Exemplo</span>' : '');
 const btnGuardar = (t, id, nome) => { const on = Loja.guardado(t, id); return '<button type="button" class="guard" data-a="guardar" data-t="' + t + '" data-id="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Tirar dos guardados: ' : 'Guardar: ') + esc(nome) + '">' + ico('marcador') + '</button>'; };
 /* 9.0: as áreas em grupos: primeiro o grupo, depois a área lá dentro. Num filtro, «g:estudo» quer dizer o grupo inteiro. */
@@ -64,13 +64,15 @@ function proximoPasso(p) {
   if (p.estado === 'concluido' && !meu && !p.avalDono) return 'Falta avaliares quem pediu';
   return '';
 }
+// quem publicou e quando, na última linha de um cartão
+const quemPediu = (uid, em) => { const q = Loja.pessoa(uid); return '<span class="ped-q">' + avatar(q, 'p') + '<b>' + esc(q ? nomeCurto(q) : 'Conta apagada') + '</b><span>' + (q && q.tipo === 'professor' ? 'Professor, ' : '') + quando(em) + '</span></span>'; };
 function cartaoPedido(p, comPasso) {
   const passo = comPasso ? proximoPasso(p) : '', n = Loja.propostasDe(p.id).filter(x => x.estado === 'pendente' && x.origem === 'proposta').length, pe = pecaArea(p.area);
   return '<div class="ped">' + btnGuardar('pedidos', p.id, p.titulo) + '<button type="button" class="pedb" data-a="ver-pedido" data-id="' + esc(p.id) + '"><span class="ped-f" style="--k:' + corArea(p.area) + '">' + pxFigura(pe, 96) + '</span><span class="ped-t"><strong>' + esc(p.titulo) + '</strong><span>' + esc(passo || AREA(p.area).nome) + '</span>'
-    + '<span class="chips">' + (comPasso ? chipEstado(p.estado) : '') + chipPrazo(p) + (p.estado === 'aberto' && n && !comPasso ? '<span class="chip">' + (n === 1 ? '1 proposta' : n + ' propostas') + '</span>' : '') + (Loja.vagasLivres(p) > 0 && (p.vagas || 1) > 1 ? '<span class="chip ok">' + (Loja.vagasLivres(p) === 1 ? 'Falta 1 pessoa' : 'Faltam ' + Loja.vagasLivres(p) + ' pessoas') + '</span>' : '') + (p.oculto ? '<span class="chip bad">Oculto pela moderação</span>' : '') + '</span></span></button></div>';
+    + (comPasso ? '' : '<span class="ped-r">' + esc(p.precisa) + '</span>') + '<span class="chips">' + (comPasso ? chipEstado(p.estado) : '') + (p.tipo !== 'projeto' ? '<span class="chip">' + esc(TIPO(p.tipo).nome) + '</span>' : '') + chipPrazo(p) + (p.estado === 'aberto' && n && !comPasso ? '<span class="chip">' + (n === 1 ? '1 proposta' : n + ' propostas') + '</span>' : '') + (Loja.vagasLivres(p) > 0 && (p.vagas || 1) > 1 ? '<span class="chip ok">' + (Loja.vagasLivres(p) === 1 ? 'Falta 1 pessoa' : 'Faltam ' + Loja.vagasLivres(p) + ' pessoas') + '</span>' : '') + (p.oculto ? '<span class="chip bad">Oculto pela moderação</span>' : '') + '</span>' + (comPasso ? '' : quemPediu(p.uid, p.criadoEm)) + '</span></button></div>';
 }
 function cartaoPessoa(p) {
   const n = Loja.avaliacoes(p.uid).length;
-  return '<div class="pes">' + btnGuardar('pessoas', p.uid, p.nome) + '<button type="button" class="pesb" data-a="ver-pessoa" data-uid="' + esc(p.uid) + '">' + avatar(p, 'g') + '<b>' + esc(p.nome) + '</b><span>' + esc(p.areas.slice(0, 2).map(a => AREA(a).nome).join(', ') || rotuloTipo(p)) + '</span>'
-    + (n ? '<span class="pes-e">' + estrelas(Loja.media(p.uid)) + '</span>' : '') + (p.disponivel ? '<span class="pes-d">Disponível</span>' : '') + '</button></div>';
+  return '<div class="pes">' + btnGuardar('pessoas', p.uid, p.nome) + '<button type="button" class="pesb" data-a="ver-pessoa" data-uid="' + esc(p.uid) + '">' + avatar(p, 'g') + '<b>' + esc(p.nome) + '</b><span>' + esc(rotuloTipo(p)) + '</span>' + (p.areas.length ? '<span class="pes-a">' + esc(p.areas.slice(0, 3).map(a => AREA(a).nome).join(', ')) + '</span>' : '') + (p.bio ? '<span class="pes-b">' + esc(p.bio) + '</span>' : '')
+    + (n ? '<span class="pes-e">' + estrelas(Loja.media(p.uid)) + '<small>' + n + (n === 1 ? ' avaliação' : ' avaliações') + '</small></span>' : '<span class="pes-n">Ainda sem avaliações</span>') + (p.disponivel ? '<span class="pes-d">Tem tempo agora</span>' : '<span class="pes-d nao">Sem tempo agora</span>') + '</button></div>';
 }

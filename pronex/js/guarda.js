@@ -23,7 +23,9 @@
    Faz isto uma só vez por visita. Se nem assim abrir, explica o que se passa em vez de deixar o ecrã vazio. */
 (function () {
   var K = 'pronex-arranjo', principal = function () { return document.querySelector('#vista') || document.querySelector('#conteudo'); };
-  function vazio() { var m = principal(); return !m || !(m.innerText || '').trim() && !m.querySelector('img,svg,canvas,video'); }
+  // a página de entrada (nome, regras) também é a app aberta: recarregar aí apagava o que a pessoa estava a escrever
+  function entrada() { var e = document.querySelector('#entrada'); return !!e && !e.hidden && (!e.querySelector('.pxcarga') || typeof window.desenhar === 'function'); }
+  function vazio() { if (entrada()) return false; var m = principal(); return !m || !(m.innerText || '').trim() && !m.querySelector('img,svg,canvas,video'); }
   function arranjar() {
     var ja = null; try { ja = sessionStorage.getItem(K); sessionStorage.setItem(K, '1'); } catch (e) { ja = '1'; }
     if (ja || navigator.onLine === false) { if (vazio()) avisar(); return; }

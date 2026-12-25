@@ -6,7 +6,7 @@
      3. as pontes (pxPonte): cartões que levam de uma parte à outra, já no sítio certo;
      4. a pesquisa cruzada (pxDestinos): qualquer pesquisa encontra também os ecrãs e as disciplinas;
      5. as passagens entre partes: uma pergunta escrita no Study chega preenchida às Dúvidas (pxPerguntar / pxPerguntaLer);
-     6. os painéis e o cartão único (pxPainel, pxCapa, pxCartao); 7. o Nex (pxNex, pxNexVivo); 8. os sons (pxSom); 9. o movimento; 10. o leitor de vídeo (pxVideo).
+     6. os painéis e o cartão único (pxPainel, pxCapa, pxCartao); 7. a figura (pxNex, pxNexVivo); 8. os sons (pxSom); 9. o movimento; 10. o leitor de vídeo (pxVideo).
    Nada aqui guarda registos das pessoas: só lê o resumo do dia (pronex-resumo) e passa texto por sessionStorage. */
 (function () {
   'use strict';
@@ -20,14 +20,14 @@
 
   /* ---------- 1. Peças ----------
      Objetos 3D de cor sólida (comum/objetos/, feitos em Blender por comum/_fabrico/solido/) e, para as matérias, um desenho em 2D
-     (comum/materias/, feito por comum/_fabrico/nex2d/). Cada objeto existe em dois tamanhos: nome.webp (até 130 px no ecrã) e nome-g.webp. */
+     (comum/materias/, feito por comum/_fabrico/figuras/mat2d.py). Cada objeto existe em dois tamanhos: nome.webp (até 130 px no ecrã) e nome-g.webp. */
   // cada matéria: a cor do fundo e o desenho
   window.PXM = { mat: '#5B7CFF', filosofia: '#B7A8FF', portugues: '#FF9452', ingles: '#FF7D8B', desenho: '#FF8CC6', teologia: '#35D0B2', modelacao3d: '#4FE0A0', python: '#5CB8FF', psicologia: '#C79BFF', hca: '#FFB84D' };
   var EM2D = { filosofia: 'filosofia', portugues: 'portugues', ingles: 'ingles', psicologia: 'psicologia', hca: 'hca', teologia: 'teologia', matematica: 'mat', mat: 'mat', desenho: 'desenho', modelacao3d: 'modelacao3d', python: 'python' };
   var OUTRO = { balanca: 'degraus', candeia: 'ideia', caravela: 'livro', comando: 'dado', juntos: 'comunidade', neuronio: 'psicologia', robo: 'python', templo: 'filosofia', urna: 'ficha' };
   window.pxPeca = function (nome, px, classe) {
     nome = OUTRO[nome] || nome; var c = classe ? ' ' + classe : '', m = EM2D[nome];
-    if (m) return '<img class="px3d pxmat' + c + '" src="' + BASE + 'comum/materias/' + m + '.svg" width="' + px + '" height="' + px + '" alt="" style="background:' + PXM[m] + '" decoding="async">';
+    if (m) return '<img class="px3d pxmat' + c + '" src="' + BASE + 'comum/materias/' + m + '.webp" width="' + px + '" height="' + px + '" alt="" style="background:' + PXM[m] + '" decoding="async">';
     return '<img class="px3d' + c + '" src="' + BASE + 'comum/objetos/' + nome + (px > 130 ? '-g' : '') + '.webp" width="' + px + '" height="' + px + '" alt=""' + (px > 130 ? '' : ' loading="lazy"') + ' decoding="async">';
   };
   // sem internet, uma peça que ainda não foi guardada fica em branco em vez de mostrar o símbolo de imagem partida
@@ -124,12 +124,12 @@
   // a cor de cada peça quando está num cartão: a mesma peça tem sempre a mesma cor
   var CARTAO = { ficha: '#6DBBFF', teste: '#6DBBFF', renovar: '#35D6A4', rever: '#35D6A4', alvo: '#FF8CC6', dado: '#A48BFF', cartoes: '#FFCC33', texto: '#C0B2FF', lupa: '#FF9A52', calendario: '#FF7F66', cronometro: '#FF7F66', trofeu: '#A48BFF', podio: '#A48BFF', ideia: '#35D6A4', som: '#6DBBFF', fones: '#6DBBFF', ampulheta: '#FF9A52', aula: '#6DBBFF', livro: '#C0B2FF', quadro: '#FF7F66', calculadora: '#FF9A52', mapa: '#35D6A4', pergunta: '#FFCC33', video: '#FF7F66', foto: '#FF8CC6', design: '#FF8CC6', moeda: '#FFCC33' };
   window.pxCorDe = function (id) { return PXM[id] || (PARTE[id] || [])[0] || CARTAO[id] || '#5B7CFF'; };
-  window.pxFigura = function (id, px, classe) { return PXM[id] ? '<img class="px2d' + (classe ? ' ' + classe : '') + '" src="' + BASE + 'comum/materias/' + id + '.svg" width="' + px + '" height="' + px + '" alt="" decoding="async">' : pxPeca((PARTE[id] || [])[1] || id, px, classe); };
+  window.pxFigura = function (id, px, classe) { return PXM[id] ? '<img class="px2d' + (classe ? ' ' + classe : '') + '" src="' + BASE + 'comum/materias/' + id + '.webp" width="' + px + '" height="' + px + '" alt="" decoding="async">' : pxPeca((PARTE[id] || [])[1] || id, px, classe); };
   window.pxPainel = function (o) {
     return '<header class="pxpn pxp9' + (o.classe ? ' ' + o.classe : '') + '" style="--k:' + esc(o.cor || pxCorDe(o.figura)) + '"><div class="pxp9-l">' + (o.cima || '') + '<h1' + (o.idTitulo ? ' id="' + o.idTitulo + '"' : '') + (o.nome && o.nome.length > 14 ? ' class="longo"' : '') + ' style="--pl:' + Math.max.apply(null, String(o.nome || '').split(/\s+/).map(function (p) { return p.length; })) + '">' + esc(o.nome) + '</h1>' + (o.frase ? '<p>' + o.frase + '</p>' : '') + (o.meio || '') + (o.acoes ? '<div class="pxp9-a">' + o.acoes + '</div>' : '') + '</div>'
       + (o.fig != null ? o.fig : o.figura ? '<div class="pxp9-f">' + pxFigura(o.figura, 420) + '</div>' : '') + '</header>';
   };
-  window.pxCapaSrc = function (id) { return BASE + 'comum/materias/' + id + '.svg'; };
+  window.pxCapaSrc = function (id) { return BASE + 'comum/materias/' + id + '.webp'; };
   window.pxCapa = function (id, o) { return '<span class="pxcp' + (o && o.classe ? ' ' + o.classe : '') + '" style="--k:' + pxCorDe(id) + '">' + pxFigura(id, 300) + '</span>'; };
   // a barra que diz quanto já está feito
   window.pxBarraDe = function (feitos, total, nome) { return '<span class="pxpr" role="img" aria-label="' + feitos + ' de ' + total + (nome ? ' ' + nome : ' feitos') + '"><i style="--p:' + (total ? feitos / total : 0).toFixed(3) + '"></i><b>' + feitos + ' de ' + total + '</b></span>'; };
@@ -143,23 +143,23 @@
       + (o.barra != null ? '<span class="pxpr" role="img" aria-label="' + o.barra + '% feito"><i style="--p:' + (o.barra / 100) + '"></i></span>' : '') + (o.fim ? '<span class="pxk-f">' + o.fim + '</span>' : '') + '</' + t + '>';
   };
 
-  /* ---------- 7. O Nex ----------
-     Um desenho só (comum/nex2d/nex.svg), que fica uma vez na página e se usa em qualquer sítio. As expressões ligam-se por classe
-     (normal, ola, festejar, incentivar, pensar, triste, dormir, aponta, surpresa): estão em comum/estilo.css (.nx). Em pequeno mostra só a cara.
-     pxNex(pose, px, vivo): com «vivo», os olhos seguem o rato ou o dedo. pxNexVivo(el).then(n => n.fazer(pose)) muda a expressão por instantes. */
-  var POSES = { normal: 1, ola: 1, festejar: 1, incentivar: 1, pensar: 1, triste: 1, dormir: 1, aponta: 1, surpresa: 1, cara: 1 };
-  // painel: num painel de cor o Nex assenta na borda de baixo, que lhe corta o manto; fora de um painel vê-se inteiro
-  window.pxNex = function (pose, px, vivo, painel) { var p = POSES[pose] ? pose : 'normal', c = p === 'cara' || px <= 80; pedirNex(); return '<span class="pxnex" style="width:' + px + 'px"' + (vivo ? ' data-nexvivo="' + p + '"' : '') + '><svg class="px2d nx ' + p + (vivo ? ' segue' : '') + '" viewBox="' + (c ? '90 -50 720 720' : painel ? '0 -60 900 820' : '0 -60 900 1030') + '" aria-hidden="true"><use href="#nex2d"/></svg></span>'; };
+  /* ---------- 7. A figura ----------
+     O Kaizer em 2D, nos desenhos dele (comum/kz/). Em grande é vivo: respira, segue o dedo e pisca (comum/kz.js); em pequeno mostra só a cara.
+     pxNex(pose, px, vivo): as poses têm os nomes de sempre, para o resto da app não mudar. Dentro de um painel assenta na borda de baixo; fora, traz o seu próprio fundo.
+     pxNexVivo(el).then(n => n.fazer(pose)) muda a pose por instantes. */
+  var POSES = { normal: 'calmo', ola: 'ola', festejar: 'ri', incentivar: 'anima', pensar: 'pensa', triste: 'triste', dormir: 'sono', aponta: 'confiante', surpresa: 'surpresa', duvida: 'duvida', forca: 'forca', adora: 'adora', nao: 'nao', plano: 'plano', cara: 'cara' };
+  window.pxNex = function (pose, px, vivo) {
+    if (pose === 'cara' || px <= 80) return '<span class="pxnex cara" style="width:' + px + 'px"><img class="kz-c" src="' + BASE + 'comum/kz/' + (pose === 'pensar' ? 'cara-pensa' : pose === 'festejar' ? 'cara-ri' : 'cara') + '.webp" width="' + px + '" height="' + px + '" alt="" decoding="async"></span>';
+    var p = POSES[pose] || 'calmo';
+    return '<span class="pxnex kz" data-kz="' + p + '"' + (vivo ? ' data-vivo' : '') + ' style="width:' + px + 'px"><img src="' + BASE + 'comum/kz/' + p + (px > 460 ? '-g' : '') + '.webp" width="1200" height="920" alt="" decoding="async"></span>';
+  };
   var guioes = {}; window.pxGuiao = function (f) { return guioes[f] || (guioes[f] = new Promise(function (ok, mal) { var e = document.createElement('script'); e.src = BASE + 'comum/' + f + CARIMBO; e.onload = ok; e.onerror = function () { delete guioes[f]; mal(); }; document.head.appendChild(e); })); };
-  var pedido = false; function pedirNex() {
-    if (pedido || document.getElementById('nex2d')) return; pedido = true;
-    fetch(BASE + 'comum/nex2d/nex.svg').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var d = document.createElement('div'); d.innerHTML = t.replace(/^<svg[^>]*>/, '<svg width="0" height="0" class="nx-def" aria-hidden="true"><symbol id="nex2d" overflow="visible">').replace(/<\/svg>\s*$/, '</symbol></svg>'); document.body.insertBefore(d.firstChild, document.body.firstChild); }).catch(function () { pedido = false; });
-  }
-  window.pxNexVivo = function (el) { var s = el.querySelector('.nx'), base = el.getAttribute('data-nexvivo') || 'normal', t = 0; return Promise.resolve(s ? { fazer: function (p) { s.classList.remove.apply(s.classList, Object.keys(POSES)); s.classList.add(POSES[p] ? p : base); clearTimeout(t); t = setTimeout(function () { s.classList.remove.apply(s.classList, Object.keys(POSES)); s.classList.add(base); }, 1600); } } : null); };
-  var olhar = 0; addEventListener('pointermove', function (e) { cancelAnimationFrame(olhar); olhar = requestAnimationFrame(function () { [].forEach.call(document.querySelectorAll('.nx.segue'), function (n) { var r = n.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return; var c = function (v) { return Math.max(-1, Math.min(1, v / 240)).toFixed(2); }; n.style.setProperty('--ox', c(e.clientX - r.left - r.width / 2)); n.style.setProperty('--oy', c(e.clientY - r.top - r.height * .6)); }); }); }, { passive: true });
+  window.pxNexVivo = function (el) { var v = window.pxKzVivo && el ? window.pxKzVivo(el) : null; return Promise.resolve(v ? { fazer: function (p) { v.fazer(POSES[p] || 'calmo', 1800); } } : null); };
+  // as figuras que as apps desenham depois de a página abrir também ganham vida
+  if (window.MutationObserver) { var aVer = 0; new MutationObserver(function () { if (!aVer) aVer = setTimeout(function () { aVer = 0; if (window.pxKzTodos) window.pxKzTodos(document); }, 120); }).observe(document.documentElement, { childList: true, subtree: true }); }
 
   /* Avatares prontos (comum/avatares/), para quem não quer pôr uma fotografia. A escolha fica guardada como imagem no campo «foto», que já existia. */
-  window.pxAvatares = [['nex', 'Nex'], ['grifo', 'Grifo'], ['raposa', 'Raposa'], ['gato', 'Gato'], ['coruja', 'Coruja'], ['dragao', 'Dragão'], ['robo', 'Robô'], ['astronauta', 'Astronauta'], ['rita', 'Rita'], ['tomas', 'Tomás']];
+  window.pxAvatares = [['grifo', 'Grifo'], ['raposa', 'Raposa'], ['gato', 'Gato'], ['coruja', 'Coruja'], ['dragao', 'Dragão'], ['robo', 'Robô'], ['astronauta', 'Astronauta'], ['rita', 'Rita'], ['tomas', 'Tomás']];
   window.pxAvataresHTML = function () { return '<div class="pxav" role="group" aria-label="Avatares">' + pxAvatares.map(function (a) { return '<button type="button" data-pxav="' + a[0] + '" aria-label="' + a[1] + '"><img src="' + BASE + 'comum/avatares/' + a[0] + '.webp" width="72" height="72" alt="" loading="lazy"></button>'; }).join('') + '</div>'; };
   window.pxAvatarImagem = function (n) { return fetch(BASE + 'comum/avatares/' + n + '.webp').then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) { return new Promise(function (ok, mal) { var f = new FileReader(); f.onload = function () { ok(String(f.result).replace(/^data:[^;]*;/, 'data:image/webp;')); }; f.onerror = mal; f.readAsDataURL(b); }); }); };
 

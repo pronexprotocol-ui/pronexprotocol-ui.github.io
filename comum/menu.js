@@ -7,11 +7,11 @@
 (function (g) {
   'use strict';
   var MENU = [
-    { id: 'inicio', nome: 'Início', en: 'Home', subs: [['Serviços', 'Services', 'site', 'servicos', 'servicos.html', 'services.html'], ['Portfólio', 'Portfolio', 'site', 'portfolio', 'portfolio.html', 'portfolio.html'], ['Orçamento', 'Get a price', 'site', 'orcamento', 'orcamento.html', 'quote.html'], ['Sobre', 'About', 'site', 'sobre', 'sobre.html', 'about.html'], ['Contacto', 'Contact', 'site', 'contacto', 'contacto.html', 'contact.html']] },
-    { id: 'estudar', nome: 'Estudar', en: 'Study', subs: [['Hoje', 'Today', 'study', 'home', ''], ['Aprender', 'Learn', 'study', 'aprender', '#aprender'], ['Praticar', 'Practise', 'study', 'pratica', '#praticar'], ['Matérias', 'Subjects', 'study', 'study', '#disciplinas'], ['Nex', 'Nex', 'study', 'nex', '#nex'], ['Dúvidas', 'Questions', 'freelancer', 'estudo', '#estudo']] },
-    { id: 'trabalhos', nome: 'Trabalhos', en: 'Jobs', subs: [['Resumo', 'Overview', 'freelancer', 'trabalhos', '#trabalhos'], ['Pedidos', 'Requests', 'freelancer', 'pedidos', '#pedidos']] },
-    { id: 'comunidade', nome: 'Comunidade', en: 'Community', subs: [['Publicações', 'Posts', 'freelancer', 'inicio', '#inicio'], ['Conversa', 'Open chat', 'study', 'social', '#conversa'], ['Pessoas', 'People', 'freelancer', 'freelancers', '#freelancers'], ['Mensagens', 'Messages', 'freelancer', 'conversas', '#conversas']] },
-    { id: 'perfil', nome: 'Perfil', en: 'Profile', subs: [['Progresso', 'Progress', 'study', 'profile', '#perfil'], ['Ranking', 'Ranking', 'study', 'rank', '#ranking'], ['Portefólio', 'Portfolio', 'freelancer', 'perfil', '#perfil']] }
+    { id: 'inicio', nome: 'Início', en: 'Home', subs: [['Serviços e preços', 'Services and prices', 'site', 'servicos', 'servicos.html', 'services.html'], ['Trabalhos entregues', 'Our work', 'site', 'portfolio', 'portfolio.html', 'portfolio.html'], ['Calcular o preço', 'Get a price', 'site', 'orcamento', 'orcamento.html', 'quote.html'], ['Quem faz', 'Who makes it', 'site', 'sobre', 'sobre.html', 'about.html'], ['Contacto', 'Contact', 'site', 'contacto', 'contacto.html', 'contact.html']] },
+    { id: 'estudar', nome: 'Estudar', en: 'Study', subs: [['O meu estudo', 'My study', 'study', 'home', ''], ['Aprender', 'Learn', 'study', 'aprender', '#aprender'], ['Praticar', 'Practise', 'study', 'pratica', '#praticar'], ['Matérias', 'Subjects', 'study', 'study', '#disciplinas'], ['Tutor Nex', 'Nex tutor', 'study', 'nex', '#nex'], ['Dúvidas', 'Questions', 'freelancer', 'estudo', '#estudo']] },
+    { id: 'trabalhos', nome: 'Trabalhos', en: 'Jobs', subs: [['Os meus trabalhos', 'My jobs', 'freelancer', 'trabalhos', '#trabalhos'], ['Pedidos abertos', 'Open requests', 'freelancer', 'pedidos', '#pedidos']] },
+    { id: 'comunidade', nome: 'Comunidade', en: 'Community', subs: [['Publicações', 'Posts', 'freelancer', 'inicio', '#inicio'], ['Conversa geral', 'Open chat', 'study', 'social', '#conversa'], ['Pessoas', 'People', 'freelancer', 'freelancers', '#freelancers'], ['Mensagens', 'Messages', 'freelancer', 'conversas', '#conversas']] },
+    { id: 'perfil', nome: 'Perfil', en: 'Profile', subs: [['O meu progresso', 'My progress', 'study', 'profile', '#perfil'], ['Ranking da semana', 'Weekly ranking', 'study', 'rank', '#ranking'], ['O meu portefólio', 'My portfolio', 'freelancer', 'perfil', '#perfil']] }
   ];
   var PASTA = { site: '', study: 'pronex/', freelancer: 'pronex_link/' };
   var FLAG = {
@@ -19,8 +19,8 @@
     en: '<svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1C2F7F" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="4.6" d="M0 0l24 24M24 0L0 24"/><path stroke="#D8232F" stroke-width="1.8" d="M0 0l24 24M24 0L0 24"/><path stroke="#fff" stroke-width="7" d="M12 0v24M0 12h24"/><path stroke="#D8232F" stroke-width="4" d="M12 0v24M0 12h24"/></svg>'
   };
   var T = {
-    pt: { menu: 'Menu da PRONEX', ini: 'PRONEX, ir para o início', proc: 'Procurar', avis: 'Avisos', tema: 'Mudar entre claro e escuro', abre: 'Abrir o menu', fecha: 'Fechar', ecras: 'Ecrãs de ', app: 'Leva a PRONEX no telemóvel', inst: 'Instalar a app', outra: 'English', ver: ' por ver' },
-    en: { menu: 'PRONEX menu', ini: 'PRONEX, go to home', proc: 'Search', avis: 'Notices', tema: 'Switch between light and dark', abre: 'Open the menu', fecha: 'Close', ecras: 'Screens in ', app: 'Take PRONEX on your phone', inst: 'Install the app', outra: 'Português', ver: ' unread' }
+    pt: { menu: 'Menu da PRONEX', ini: 'PRONEX, ir para o início', proc: 'Procurar', avis: 'Avisos', tema: 'Mudar entre claro e escuro', abre: 'Abrir o menu', fecha: 'Fechar', ecras: 'Ecrãs de ', app: 'Aponta a câmara para abrires a PRONEX no telemóvel', inst: 'Instalar a app', outra: 'English', ver: ' por ver' },
+    en: { menu: 'PRONEX menu', ini: 'PRONEX, go to home', proc: 'Search', avis: 'Notices', tema: 'Switch between light and dark', abre: 'Open the menu', fecha: 'Close', ecras: 'Screens in ', app: 'Point your camera to open PRONEX on your phone', inst: 'Install the app', outra: 'Português', ver: ' unread' }
   };
   /* o = { raiz: caminho até à raiz do site, lingua, tab, sub (ecrã aberto), aqui: 'site' | 'study' | 'freelancer',
            study: pasta do Estudar, pontos(sub) → número por ver, avisos: número ou null (sem avisos), outra: endereço da página na outra língua } */
@@ -36,16 +36,17 @@
     var t = T[o.lingua];
     return MENU.map(function (m) {
       var soma = m.subs.reduce(function (a, s) { return a + n(o, s); }, 0), at = m.id === o.tab, d = (comIcone ? pxIco(m.id, 0, at) : '') + '<span>' + nome(o, m) + '</span>' + ponto(soma, t);
-      return m.id === 'inicio' ? '<a href="' + casa(o) + '"' + (at ? ' aria-current="' + (o.sub ? 'true' : 'page') + '"' : '') + '>' + d + '</a>' : liga(o, entrada(o, m), d, at ? 'true' : '');
+      return m.id === 'inicio' ? '<a data-tab="inicio" href="' + casa(o) + '"' + (at ? ' aria-current="' + (o.sub ? 'true' : 'page') + '"' : '') + '>' + d + '</a>' : liga(o, entrada(o, m), d, at ? 'true' : '').replace('<a', '<a data-tab="' + m.id + '"');
     }).join('');
   }
-  function filhos(o) { var m = MENU.filter(function (x) { return x.id === o.tab; })[0]; return m ? m.subs.map(function (s) { return liga(o, s, '<span>' + nome(o, s) + '</span>' + ponto(n(o, s), T[o.lingua]), s[3] === o.sub ? 'page' : ''); }).join('') : ''; }
+  // os ecrãs de todas as partes estão no menu; à vista ficam os da parte aberta e, ao passar o rato por outra, os dessa
+  function filhos(o) { return MENU.map(function (m) { return '<span class="pxn-g" data-de="' + m.id + '"' + (m.id === o.tab ? '' : ' hidden') + '>' + m.subs.map(function (s) { return liga(o, s, '<span>' + nome(o, s) + '</span>' + ponto(n(o, s), T[o.lingua]), s[3] === o.sub && m.id === o.tab ? 'page' : ''); }).join('') + '</span>'; }).join(''); }
   function topo(o) {
     var t = T[o.lingua], b = function (id, rot, ic, c, x) { return '<button type="button"' + (c ? ' class="' + c + '"' : '') + ' data-pxa="' + id + '" aria-label="' + rot + '"' + (x || '') + '>' + pxIco(ic) + '</button>'; };
     return '<div class="pxh-b"><a class="pxh-l" href="' + casa(o) + '" aria-label="' + t.ini + '"><img src="' + o.raiz + 'comum/logo-p.webp" width="30" height="44" alt=""><span>PRONEX</span></a><nav class="pxh-n" id="snav" aria-label="' + t.menu + '">' + abas(o) + '</nav><div class="pxh-a">'
       + b('procurar', t.proc, 'procurar') + (o.avisos == null ? '' : '<button type="button" data-pxa="avisos" id="pxavis" aria-label="' + t.avis + '">' + pxIco('avisos') + ponto(o.avisos, t) + '</button>')
-      + (o.outra ? '<a class="so-g" href="' + o.outra + '" hreflang="' + (o.lingua === 'en' ? 'pt' : 'en') + '" lang="' + (o.lingua === 'en' ? 'pt' : 'en') + '" aria-label="' + t.outra + '">' + FLAG[o.lingua] + '</a>' : '') + b('tema', t.tema, 'sol', 'so-g') + b('menu', t.abre, 'linhas', 'm', ' aria-haspopup="dialog"') + '</div></div>'
-      + '<nav class="pxn" id="pxn" aria-label="' + t.ecras + nome(o, MENU.filter(function (x) { return x.id === o.tab; })[0] || MENU[0]) + '">' + filhos(o) + '</nav>';
+      + (o.outra ? '<a class="so-g" href="' + o.outra + '" hreflang="' + (o.lingua === 'en' ? 'pt' : 'en') + '" lang="' + (o.lingua === 'en' ? 'pt' : 'en') + '" aria-label="' + t.outra + '">' + FLAG[o.lingua] + '</a>' : '') + b('tema', t.tema, 'sol', 'so-g') + b('menu', t.abre, 'linhas', 'm', ' aria-haspopup="dialog"') + '</div>'
+      + '<nav class="pxn" id="pxn" aria-label="' + t.ecras + nome(o, MENU.filter(function (x) { return x.id === o.tab; })[0] || MENU[0]) + '">' + filhos(o) + '</nav></div>';
   }
   function baixo(o) { return abas(o, true); }
   function gaveta(o) {
@@ -66,6 +67,11 @@
   if (typeof document !== 'undefined') {
     var barra = function () { var r = document.documentElement, b = innerWidth - r.clientWidth; r.style.setProperty('--sb', (b > 0 && b < 30 ? b : 0) + 'px'); };
     barra(); addEventListener('resize', barra); if (window.ResizeObserver) new ResizeObserver(barra).observe(document.documentElement);
+  }
+  /* no computador, passar o rato por uma parte mostra os ecrãs dela na segunda linha; ao sair, voltam os da parte aberta (o site tem o mesmo em script.js) */
+  if (typeof document !== 'undefined') {
+    var volta = 0, mostra = function (b, id) { [].forEach.call(b.querySelectorAll('.pxn-g'), function (x) { x.hidden = x.getAttribute('data-de') !== id; }); }, casaDe = function (b) { var a = b.querySelector('.pxh-n [aria-current]'); return a ? a.getAttribute('data-tab') : 'inicio'; };
+    document.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var b = e.target.closest && e.target.closest('.pxh-b'), t = b && e.target.closest('.pxh-n [data-tab]'); clearTimeout(volta); if (t) { var id = t.getAttribute('data-tab'); volta = setTimeout(function () { mostra(b, id); }, 90); } else if (!b) { var q = document.querySelector('.pxh-b'); if (q && q.querySelector('.pxn-g:not([hidden])') && q.querySelector('.pxn-g:not([hidden])').getAttribute('data-de') !== casaDe(q)) volta = setTimeout(function () { mostra(q, casaDe(q)); }, 260); } });
   }
   if (typeof module !== 'undefined' && module.exports) { g.pxIco = require('./icones.js').pxIco; module.exports = g.pxBarra; }
 })(typeof window === 'undefined' ? globalThis : window);

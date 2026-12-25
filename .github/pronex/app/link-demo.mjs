@@ -43,11 +43,11 @@ const shot = async () => {};
 const ok = (c, msg) => { if (!c) { erros.push('FALHOU: ' + msg); console.log('  ✗ ' + msg); } else console.log('  ✓ ' + msg); };
 const nav = W > 900 ? '#snav' : '#tabbar';
 // O menu da PRONEX (js/marca.js): cada ecrã abre-se pelo separador e, dentro dele, pela linha de ecrãs que fica por baixo dos separadores.
-const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Mensagens'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
+const ECRAS = { 'Início': ['Trabalhos', 'Os meus trabalhos'], Pedidos: ['Trabalhos', 'Pedidos abertos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Mensagens'], Perfil: ['Perfil', 'O meu portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
 const tab = async nome => {
   const [t, e] = ECRAS[nome];
   if (nome === 'Estudo') return p.evaluate(() => ir('estudo'));   // «Estudar» abre no Study; as Dúvidas são o único ecrã dele que vive aqui
-  await p.evaluate(() => window.scrollTo(0, 0)); await p.click(`${nav} > a:has-text("${t}")`); await p.click(`#pxn a:has-text("${e}")`);
+  await p.evaluate(() => window.scrollTo(0, 0)); await p.click(`${nav} > a:has-text("${t}")`); await p.click(`#pxn .pxn-g:not([hidden]) a:has-text("${e}")`);
 };
 const usarComo = async nome => { await p.keyboard.press('Escape'); await p.evaluate(() => ir('trabalhos')); await p.click('#demo button'); await p.click(`.folha .conv:has-text("${nome}")`); await p.waitForTimeout(120); };
 const overflow = async onde => { const o = await p.evaluate(() => { const d = document.documentElement.scrollWidth - window.innerWidth; return d <= 0 ? '' : '+' + d + ' px: ' + [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.right <= innerWidth + 1) return false; for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) if (getComputedStyle(x).overflowX !== 'visible') return false; return true; }).slice(0, 4).map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + '.' + String(e.className.baseVal ?? e.className).slice(0, 40)).join(', '); }); ok(!o, 'sem deslize horizontal em ' + onde + (o ? ' (' + o + ')' : '')); };
@@ -101,6 +101,7 @@ await p.goto(ENDERECO);
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');
 ok(await p.isVisible('#en-erro'), 'entrada recusa sem as confirmações');
+await p.waitForTimeout(6500); ok(await p.inputValue('#en-nome') === 'Kaizer', 'a entrada não se recarrega sozinha: o que a pessoa escreveu continua lá passados 6 s');
 await p.fill('#en-curso', '11.º, Multimédia'); await p.check('#en-idade'); await p.check('#en-regras'); await p.click('#f-entrada .btn.pri');
 ok(await p.isVisible('.folha .passosg'), 'guia de boas-vindas aparece na primeira entrada'); await shot('guia');
 await p.click('.folha .btn.pri');

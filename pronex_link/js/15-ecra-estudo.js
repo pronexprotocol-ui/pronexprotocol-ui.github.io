@@ -11,7 +11,7 @@ const quandoSessao = s => dataLonga(s.quando) + ', ' + hora(s.quando) + '–' + 
 /* ---------- peças ---------- */
 function cartaoDuvida(d) {
   const n = Loja.respostasDe(d.id).length, pe = pecaArea(d.area);
-  return '<div class="ped"><button type="button" class="pedb" data-a="ver-duvida" data-id="' + esc(d.id) + '"><span class="ped-f" style="--k:' + corArea(d.area) + '">' + pxFigura(pe, 96) + '</span><span class="ped-t"><strong>' + esc(d.titulo) + '</strong><span>' + (n ? nRespostas(n) : 'Ainda sem resposta') + '</span><span class="chips">' + (d.resolvida ? '<span class="chip ok">Resolvida</span>' : '') + (d.exame ? '<span class="chip">Exame ' + esc(d.exame) + '</span>' : '') + (d.oculto ? '<span class="chip bad">Ocultada</span>' : '') + '</span></span></button></div>';
+  return '<div class="ped"><button type="button" class="pedb" data-a="ver-duvida" data-id="' + esc(d.id) + '"><span class="ped-f" style="--k:' + corArea(d.area) + '">' + pxFigura(pe, 96) + '</span><span class="ped-t"><strong>' + esc(d.titulo) + '</strong><span>' + esc(AREA(d.area).nome) + ', ' + (n ? nRespostas(n) : 'ainda sem resposta') + '</span><span class="chips">' + (d.resolvida ? '<span class="chip ok">Resolvida</span>' : '') + (d.exame ? '<span class="chip">Exame ' + esc(d.exame) + '</span>' : '') + (d.oculto ? '<span class="chip bad">Ocultada</span>' : '') + '</span>' + quemPediu(d.uid, d.em) + '</span></button></div>';
 }
 function cartaoSessao(s) {
   const q = Loja.pessoa(s.uid), l = Loja.livres(s), eu = Loja.inscrito(s.id), minha = s.uid === DB.eu, dt = new Date(s.quando);
@@ -35,7 +35,7 @@ function ecraEstudo() {
   if (sub && sub.t === 'sessao') return ecraSessao(sub.id);
   if (sub && sub.t === 'pessoa') return ecraPessoa(sub.uid);
   const seg = SEG_ESTUDO.some(s => s[0] === F.estSeg) ? F.estSeg : 'duvidas';
-  const topo = pagina('Dúvidas', '<button type="button" class="pxb1" data-a="' + (seg === 'sessoes' ? 'nova-sessao">Marcar uma sessão' : 'nova-duvida">Fazer uma pergunta') + '</button>') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_ESTUDO.map(s => '<button type="button" data-a="estudo-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
+  const topo = pagina(seg === 'sessoes' ? 'Sessões de estudo' : 'Dúvidas', '<button type="button" class="pxb1" data-a="' + (seg === 'sessoes' ? 'nova-sessao">Marcar uma sessão' : 'nova-duvida">Fazer uma pergunta') + '</button>') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_ESTUDO.map(s => '<button type="button" data-a="estudo-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
   if (seg === 'sessoes') {
     const minhas = Loja.sessoes({ minhas: true }), outras = Loja.sessoes({ area: F.estArea }).filter(s => !minhas.includes(s));
     return topo

@@ -34,7 +34,7 @@ const DESAFIOS = (() => {
         corpo.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
           const k = +b.dataset.o, ok = registar(d, c, k); if (ok) { certas++; pxEstilhacosDe(b, 14, ['#38E4B2', '#FFFFFF', '#7FDDFF']); }
           corpo.querySelectorAll('[data-o]').forEach((x, j) => { x.disabled = true; if (j === c.a) x.classList.add('ok'); else if (j === k) x.classList.add('mal'); });
-          corpo.querySelector('.au-re').innerHTML = '<b>' + (ok ? 'Certo.' : 'Ainda não.') + '</b>' + (ok ? '' : ' ' + E(c.pq[k])) + '<p>' + E(c.pq[c.a]) + '</p>' + (c.f ? '<p>' + E(c.f) + '</p>' : '');
+          corpo.querySelector('.au-re').innerHTML = '<b>' + (ok ? 'Certo.' : 'Erraste.') + '</b>' + (ok ? '' : ' ' + E(c.pq[k])) + '<p>' + E(c.pq[c.a]) + '</p>' + (c.f ? '<p>' + E(c.f) + '</p>' : '');
           const a = corpo.querySelector('.caso-a'); a.innerHTML = '<button type="button" class="btn pri" data-s>' + (i + 1 < L.length ? 'Caso seguinte' : 'Ver o resultado') + '</button>' + (c.top ? '<button type="button" class="btn" data-aula>Ler a aula deste tema</button>' : '');
           a.querySelector('[data-s]').onclick = () => { i++; des(); }; const u = a.querySelector('[data-aula]'); if (u) u.onclick = () => { s.close(); AULAS.abrir(d, c.top); };
           a.scrollIntoView({ block: 'nearest', behavior: pxCalmo() ? 'auto' : 'smooth' });

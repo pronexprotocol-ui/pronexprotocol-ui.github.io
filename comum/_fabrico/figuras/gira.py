@@ -1,7 +1,7 @@
-# a peça «Modelação 3D» a rodar: 36 imagens, para se arrastar com o dedo no site
-import sys,os; sys.path.insert(0,'.')
-import objetos as O
-from solido import *
-os.makedirs('gira',exist_ok=True)
+# o comando a dar uma volta completa: 36 imagens para a peça que se arrasta na página de modelação 3D
+from cena import *
+os.makedirs('gira', exist_ok=True)
 for i in ([int(x) for x in sys.argv[1:]] or range(36)):
-    limpa(); O.T['modelacao3d'](); estudio(560,26); enquadra(yaw=i*10-24,alt=.5,zoom=.86); s=bpy.context.scene; s.render.filepath=os.path.abspath(f'gira/{i:03d}.png'); bpy.ops.render.render(write_still=True); print('gira',i,flush=True)
+    limpa(); g = comando(0); g.rotation_euler = (R(-10), 0, R(-i * 10 - 24)); estudio(720, 36); 
+    cam = bpy.data.cameras.new('c'); cam.lens = 85; co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); bpy.context.scene.camera = co; dv = Vector((0, -1, .3)).normalized(); co.location = dv * 10.9 + Vector((0, 0, -.28)); co.rotation_euler = (-dv).to_track_quat('-Z', 'Y').to_euler()
+    s = bpy.context.scene; s.render.filepath = f'{AQUI}/gira/{i:02d}.png'; bpy.ops.render.render(write_still=True); print('volta', i, flush=True)

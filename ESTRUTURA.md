@@ -5,14 +5,14 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 
 | Separador | Ecrãs | Onde está o código | Endereço |
 |---|---|---|---|
-| **Início** | a marca, serviços, portfólio, guias e contacto | `fonte/_nao-publicar/site/` (gera as páginas de `fonte/` e da raiz) | `/` e `/en/` |
-| **Estudar** | Hoje · Aprender · Praticar · Matérias · Nex | `pronex_study/` | `/pronex/` + `#aprender` `#praticar` `#disciplinas` `#nex`; uma aula: `#aula/<matéria>/<tópico>` |
+| **Início** | a marca, serviços, trabalhos entregues, guias e contacto | `fonte/_nao-publicar/site/` (gera as páginas de `fonte/` e da raiz) | `/` e `/en/` |
+| **Estudar** | O meu estudo · Aprender · Praticar · Matérias · Tutor Nex · Dúvidas | `pronex_study/` | `/pronex/` + `#aprender` `#praticar` `#disciplinas` `#nex`; uma aula: `#aula/<matéria>/<tópico>` |
 | | Dúvidas | `pronex_link/` | `/pronex_link/#estudo` |
-| **Trabalhos** | Resumo · Pedidos | `pronex_link/` | `/pronex_link/#trabalhos` `#pedidos` |
+| **Trabalhos** | Os meus trabalhos · Pedidos abertos | `pronex_link/` | `/pronex_link/#trabalhos` `#pedidos` |
 | **Comunidade** | Publicações · Pessoas · Mensagens | `pronex_link/` | `/pronex_link/#inicio` `#freelancers` `#conversas` |
-| | Conversa (geral, para todos) | `pronex_study/` | `/pronex/#conversa` |
-| **Perfil** | Progresso · Ranking | `pronex_study/` | `/pronex/#perfil` `#ranking` |
-| | Portefólio | `pronex_link/` | `/pronex_link/#perfil` |
+| | Conversa geral | `pronex_study/` | `/pronex/#conversa` |
+| **Perfil** | O meu progresso · Ranking da semana | `pronex_study/` | `/pronex/#perfil` `#ranking` |
+| | O meu portefólio | `pronex_link/` | `/pronex_link/#perfil` |
 
 O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, acrescenta-se lá; os endereços que já existem não mudam.
 
@@ -25,18 +25,17 @@ O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, a
 | `estilo.css` | Cores, letra, painéis, botões e menu, para tudo. |
 | `pronex.css` | O que é só das duas apps. É a última folha a carregar. |
 | `pronex.js` | Peças comuns das apps: `pxPainel`, `pxObj` (3D), `pxMat` (matérias em 2D), `pxVideo`, `pxCorDe`, cabeçalho do perfil, passagens entre partes. |
+| `kz.js` + `kz/` | O Kaizer em 2D: as poses, dos desenhos dele, e o movimento (respira, segue o dedo, pisca). `pxNex(pose, px, vivo)` desenha-o nas apps. |
+| `fila.js` | As filas de cartões (setas, arrastar com o rato, cartões inteiros) e a segunda linha do menu no telemóvel (só nomes inteiros). |
 | `comunidade.js` | As publicações que a PRONEX faz sozinha, sempre com o nome PRONEX. |
 | `sugestoes.js` | Ideias concretas para os Avisos («Faz um logótipo para…»). |
 | `icones.js` | Os ícones (gerado por `_fabrico/icones.mjs`). |
-| `objetos/`, `cena/` | 3D de cor sólida, com luz e sombra. `cena/` é o cubo que se monta no Início ao descer a página. |
-| `materias/`, `avatares/`, `nex2d/` | Desenhos 2D a traço. |
+| `objetos/`, `cena/` | 3D de cor sólida, com luz e sombra. `cena/` é o comando que se monta e entra numa página, no Início, ao descer. |
+| `materias/`, `avatares/` | Desenhos 2D a tinta, com três tons e luz de contorno. |
 | `marca/` | Ícones da app, imagens de arranque do iPhone e capturas para as lojas. |
 | `sons/` | Efeitos de banco de sons (CC0). Origem em `sons/ORIGEM.md`. |
 | `videos/` | `marca`, `boas-vindas` e `materia-<id>`, deitados e ao alto (`-v`). O service worker nunca os guarda. |
 | `_fabrico/` | Como tudo isto se faz. Começa pelo `LEIA-ME.md`. |
-
-**Ficam só até à 9.1:** `capas/`, `pecas/` e `nex/` eram do desenho anterior. Já nada os usa, mas quem ainda tem a 8.4 aberta vai buscá-los.
-Na versão a seguir saem.
 
 ## O site
 - Textos em `fonte/_nao-publicar/site/textos/` (um ficheiro por língua), serviços e preços em `dados.js`, páginas em `paginas.js`, moldura em `base.js`.
@@ -45,7 +44,7 @@ Na versão a seguir saem.
 
 ## Estudar
 - **Endereço:** edita-se em `pronex_study/` e `node fonte/_nao-publicar/espelho.mjs` copia para `pronex/`.
-- **Matéria em foco** (`js/foco.js`, `FOCO`): a pessoa escolhe uma matéria e só essa aparece em Hoje e em Praticar. As outras estão em Matérias, com o progresso intacto. A escolha fica em `x30-foco`.
+- **Matéria em foco** (`js/foco.js`, `FOCO`): a pessoa escolhe uma matéria e só essa aparece em «O meu estudo» e em Praticar. As outras estão em Matérias, com o progresso intacto. A escolha fica em `x30-foco`.
 - **Aulas** (`js/aulas.js`, textos em `_aulas/`): cada tópico com exercícios tem a sua explicação. As aulas gravadas pelo Kaizer entram por `_aulas/videos.json`.
 - **Pistas** (`js/ajuda.js`): três por exercício, da mais leve à mais forte, e «Matéria», que abre a aula na parte certa.
 - **Nex** (`js/nex-app.js` e o motor em `nex/`): responde sobre a app, as matérias, contas e datas, no aparelho. Só procura na Wikipédia se a pessoa autorizar (`x90-wiki`).
@@ -65,6 +64,7 @@ Na versão a seguir saem.
 
 ## Ensaios que guardam isto (`.github/pronex/app/`)
 - `menu.mjs`: o menu é o mesmo nas três partes, chega-se a todos os ecrãs por ele e as passagens funcionam, no telemóvel, no tablet e no computador.
+- `treino.mjs`: no telemóvel, em escuro e em claro, faz um treino, um teste, os cartões, os casos e as contas até ao resultado, abre todos os ecrãs das duas apps e uma aula, e confirma que se lê tudo, que nenhum botão está gigante, por cima de outro ou da cor do fundo.
 - `defeitos.mjs`: em todos os ecrãs e em seis larguras, nenhuma palavra partida, nada fora do sítio, nenhuma imagem em falta.
 - `preservacao.mjs`: nenhum registo se perde ao atualizar.
 - `aulas.mjs`: todos os tópicos têm aula, cabem num telemóvel pequeno e nenhuma pista diz a resposta.

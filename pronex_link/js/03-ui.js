@@ -48,7 +48,7 @@ function avatar(p, cls) {
   const ini = String(p.nome || '?').replace(/^Prof\.\s*/i, '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
   return '<span class="av ' + (cls || '') + ' g' + cor + (foto ? ' ph' : '') + '" aria-hidden="true">' + (foto ? '<img loading="lazy" decoding="async" src="' + foto + '" alt="">' : esc(ini)) + '</span>';
 }
-// A peça 3D de uma área (comum/pecas/)
+// A peça 3D de uma área (comum/objetos/)
 const pecaArea = id => (PXA[id] || PXA.outra)[0];
 // a cor de fundo de cada área: a mesma em toda a app
 const CORES_AREA = { design: '#FF8CC6', desenho: '#A48BFF', foto: '#35D6A4', video: '#FF7F66', som: '#6DBBFF', sites: '#5CB8FF', '3d': '#4FE0A0', texto: '#FFCC33', fq: '#C0B2FF', exames: '#FF9A52', outra: '#C0B2FF' }, corArea = id => CORES_AREA[id] || pxCorDe(pecaArea(id));

@@ -45,8 +45,8 @@ for (const [nome, W, H] of TAMANHOS) {
   // todos os ecrãs, a partir do Início, só com cliques
   let vistos = 0;
   for (const t of MENU) for (const s of t.subs) {
-    await p.goto(BASE + '/'); await p.waitForTimeout(150); await p.click(`${SEP}:has-text("${t.nome}")`); await p.waitForSelector('#pxn a', { timeout: 15000 }); await limpo();
-    await p.click(`#pxn a:nth-child(${t.subs.indexOf(s) + 1})`); await p.waitForSelector(`#pxn a[aria-current="page"]:has-text("${s[0]}")`, { timeout: 15000 }).catch(() => {}); await limpo();
+    await p.goto(BASE + '/'); await p.waitForTimeout(150); await p.click(`${SEP}:has-text("${t.nome}")`); await p.waitForSelector('#pxn .pxn-g:not([hidden]) a', { timeout: 15000 }); await limpo();
+    await p.click(`#pxn .pxn-g:not([hidden]) a:nth-child(${t.subs.indexOf(s) + 1})`); await p.waitForSelector(`#pxn a[aria-current="page"]:has-text("${s[0]}")`, { timeout: 15000 }).catch(() => {}); await limpo();
     const r = await p.evaluate(SEP => { const a = document.querySelector('#pxn a[aria-current="page"]'), t = document.querySelector(SEP + '[aria-current]'), v = [...document.querySelectorAll('[data-view]')].find(x => !x.hidden) || document.getElementById('vista') || document.querySelector('main'); return { s: a ? a.querySelector('span').textContent : '', t: t ? t.querySelector('span').textContent : '', texto: v ? v.innerText.trim().length : 0, sobra: document.documentElement.scrollWidth - innerWidth, onde: location.pathname + location.hash }; }, SEP);
     if (r.s === s[0] && r.t === t.nome && r.texto > 10 && r.sobra <= 0) vistos++; else ok(false, t.nome + ' › ' + s[0] + ' ' + JSON.stringify(r)); }
   ok(vistos === MENU.reduce((a, t) => a + t.subs.length, 0), 'chega-se a todos os ecrãs pelo menu (' + vistos + ')');

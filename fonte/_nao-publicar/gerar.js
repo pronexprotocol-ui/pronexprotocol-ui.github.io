@@ -22,7 +22,7 @@ fs.writeFileSync(path.join(SAI, '..', 'comum', 'procura-site.json'), JSON.string
 const D = require('./site/dados.js'), sv = (l) => D.SERVICOS.map(x => '- [' + x.nome[l] + '](' + u(l, x.url[l]) + '): ' + (x.preco ? (l === 'en' ? '€' + x.preco : x.preco + ' €') : l === 'en' ? 'price by quote' : 'preço por orçamento') + '. ' + x.frase[l]).join('\n');
 fs.writeFileSync(path.join(SAI, 'llms.txt'), `# PRONEX
 
-> Marca de modelação 3D e criação de sites, na Lousã (Coimbra, Portugal), criada por João Paiva (Kaizer). Preço combinado antes de começar. Isento de IVA (art. 53.º do CIVA).
+> Marca de modelação 3D e criação de sites, criada por João Paiva (Kaizer). Preço combinado antes de começar. Isento de IVA (art. 53.º do CIVA).
 
 ## Serviços e preços
 
@@ -43,7 +43,7 @@ ${sv('pt')}
 
 ## English
 
-> 3D modelling and website creation, based in Lousã, Portugal. Price agreed before we start. VAT exempt.
+> 3D modelling and website creation, by João Paiva (Kaizer), in Portugal. Price agreed before we start. VAT exempt.
 
 ${sv('en')}
 

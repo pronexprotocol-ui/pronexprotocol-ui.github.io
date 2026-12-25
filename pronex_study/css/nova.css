@@ -132,8 +132,6 @@ html body .seg button[aria-pressed="true"],html body .x16modes button[aria-selec
 /* cartão da Matemática igual aos das outras disciplinas */
 /* Início: sem buracos nem botões repetidos */
 /* modos do módulo de Matemática: a mesma superfície, uma faixa de cor à esquerda */
-html body .x8p.gh{background:transparent!important;color:var(--ink)!important;border:1.5px solid var(--line2)!important;box-shadow:none!important}
-html body .x8p.gh:hover{background:var(--surface2)!important}
 html body .x8p.sm{min-height:44px}
 
 /* ---------- 11. Entrada e boas-vindas: a mesma base da app ---------- */

@@ -27,20 +27,26 @@ Como se cumpre:
 - **Guardar no aparelho** (`comum/sw-apps.js`): a página vem da internet, e cada ficheiro de código leva `?v=VERSÃO` e só se usa a cópia com esse endereço exato. Nunca se procura em todas as caches (`caches.match`): era isso que abria a app em branco depois de atualizar. O ensaio é `atualizar.mjs`; um ficheiro novo entra em `FILES` (indispensável) ou em `RESTO`.
 - As regras do Firestore só são publicadas pelo Kaizer ou com a autorização dele.
 - Sem IA na nuvem dentro da app; sem segredos no código. A Wikipédia só é consultada pelo Nex depois de a pessoa autorizar (`x90-wiki`).
+- A barra de cima (`.pxh`) tem altura fixa na página: só o bloco lá dentro encolhe ao descer. Se a altura mudasse, a página tremia no fim.
+- `js/guarda.js` só recarrega uma app que nunca chegou a mostrar nada. A página de entrada conta como aberta.
 - Arranque: todos os `<script src>` das apps levam `defer`, e as folhas de estilo do corpo têm `preload` no `<head>`.
 
-## Desenho (palavras do Kaizer nas sete gravações de 24-12-2026; substitui todas as regras de desenho anteriores)
-- Painéis de cor sólida, letra grande, uma figura por ecrã, muito pouco texto; o resto só depois de carregar (filtros, separadores, dobras).
-- **Proibido:** cristal, texturas, degradês, brilhos, fundo só preto, ícones metidos em quadradinhos, setas «→» no fim dos botões, listas de ✕, travessões de progresso nos vídeos.
-- Figuras: 3D de cor sólida com luz e sombra (`comum/objetos/`) ou 2D a traço (`comum/materias/`, `comum/avatares/`, `comum/nex2d/`). Uma ideia por figura. Fazem-se com `comum/_fabrico/` (ver `LEIA-ME.md`). Nenhuma imagem é cortada.
+## Desenho (palavras do Kaizer nas gravações de 24 e 25-12-2026; substitui todas as regras de desenho anteriores)
+- Painéis de cor sólida, letra grande, uma figura por ecrã.
+- **Máximo de conteúdo, mas arrumado:** nunca resumir nem apagar conteúdo que já existe. Quando é muito, reparte-se por separadores, dobras e filas, para a pessoa ver uma coisa de cada vez. Antes de tirar um texto, confirmar que ele está noutro sítio.
+- **Proibido:** cristal, texturas, degradês, brilhos, fundo só preto, ícones metidos em quadradinhos, setas «→» no fim dos botões, listas de ✕, travessões de progresso nos vídeos, pontos soltos a fazer de caminho, figuras cortadas na margem de um painel.
+- Figuras 3D (`comum/objetos/`): cor sólida com luz e sombra e **muito pormenor** (costuras, parafusos, serrilhas, pano, papel), nunca só formas geométricas. Figuras 2D (`comum/materias/`, `comum/avatares/`): a tinta, com três tons e luz de contorno, a condizer com os desenhos dele. Cada figura mostra o assunto de que fala. Fazem-se com `comum/_fabrico/` (ver `LEIA-ME.md`). Nenhuma imagem é cortada.
 - Cada matéria e cada área têm a sua cor, sempre a mesma (`pxCorDe`, `corArea`).
 - O logótipo (escudo com coroa) nunca se redesenha. O nome do separador do navegador é sempre «PRONEX».
-- O Nex é a mascote, em 2D a traço. O Kaizer quer trocá-lo por ele próprio em 2D quando houver um retrato aprovado por ele.
+- A figura da PRONEX é o Kaizer em 2D, tirado dos desenhos dele (`comum/kz/`, `comum/kz.js`). Não se redesenha: uma pose nova é um desenho novo dele. O tutor chama-se Nex, mas não tem figura própria.
+- A PRONEX não se identifica por uma terra (nada de «Lousã, Portugal»).
+- O menu é um só bloco. No telemóvel mostra só nomes inteiros.
 - Som e música: sempre de bancos de sons (CC0), nunca feitos por código. A origem fica em `comum/sons/ORIGEM.md` e em `pronex_study/legal/licencas.html`.
-- Vídeos: `comum/_fabrico/anuncios/` (ver `LEIA-ME.md`), sempre pelo leitor `pxVideo`.
+- Vídeos: `comum/_fabrico/anuncios/` (ver `LEIA-ME.md`), a 60 imagens por segundo, sempre pelo leitor `pxVideo`.
 - Não se muda o desenho da app inteira sem lhe mostrar antes um ecrã e ter o sim dele, a não ser que ele o peça.
 
 ## Textos e conteúdo
+- **Títulos e frases:** o título diz o que é o ecrã ou o que se faz lá, com o nome do assunto («Treinar Psicologia», não «Praticar»); por baixo, uma frase diz para que serve. O título de um ecrã é o nome que está no menu. Nada de frases bonitas que não dizem nada.
 - PT-PT, tratar por tu, frases curtas. Não se diz «turma»: a comunidade é geral.
 - Perguntas: dizem tudo o que é preciso para responder e nunca falam de um manual, uma página ou um exercício que a pessoa não vê. Preferir uma situação concreta a pedir uma definição. A opção certa não pode ser muito mais comprida do que as outras (`validar-conteudo.mjs`). Os casos escrevem-se em `pronex_study/_aulas/casos/`.
 - Quando a pessoa erra: «Erraste.», porquê, a resposta. As contas e a matéria abrem só se quiser.
@@ -50,4 +56,4 @@ Como se cumpre:
 - As publicações que a PRONEX faz sozinha (`comum/comunidade.js`) aparecem sempre com o nome PRONEX, nunca como se fossem de uma pessoa.
 
 ## Antes de publicar
-`preservacao.mjs`, `menu.mjs`, `defeitos.mjs`, `aulas.mjs`, `morada.mjs`, `atualizar.mjs`, `link-demo.mjs`, `study-lint.mjs`, `link-lint.mjs` e `.github/site/testes.js`, mais os que precisam do Firebase simulado (correm no GitHub: `e2e.mjs`, `link-e2e.mjs`, `entrada-iphone.mjs`).
+`preservacao.mjs`, `menu.mjs`, `defeitos.mjs`, `treino.mjs`, `aulas.mjs`, `morada.mjs`, `atualizar.mjs`, `link-demo.mjs`, `study-lint.mjs`, `link-lint.mjs` e `.github/site/testes.js`, mais os que precisam do Firebase simulado (correm no GitHub: `e2e.mjs`, `link-e2e.mjs`, `entrada-iphone.mjs`).

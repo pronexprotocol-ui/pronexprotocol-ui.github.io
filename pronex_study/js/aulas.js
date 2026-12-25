@@ -170,7 +170,7 @@ const AULAS = (() => {
   function pagina(el, d, I, X, a) {
     const n = X.n; S.ultima = { d, id: n.id, nome: n.lab }; const L = todos({ grupos: [X.g] }), i = L.findIndex(x => x.n.id === n.id), seg = L[i + 1], ant = L[i - 1], p = passoCerto(n);
     el.innerHTML = '<article class="au" style="--xd:' + cor(d) + ';--k:' + cor(d) + '"><div class="au-barra" aria-hidden="true"><i></i></div>'
-      + pxPainel({ figura: d, nome: n.lab, classe: 'baixo', cima: '<div class="pxp9-a"><button type="button" class="pxvolta" id="au-volta">' + pxIco('voltar', 18) + ({ home: 'Hoje', disc: 'Temas', module: 'Temas', nex: 'Nex' }[S.volta] || 'Aulas') + '</button>' + ('speechSynthesis' in window && d !== 'ingles' ? '<button type="button" class="pxvolta" id="au-ouvir">' + pxIco('som', 18) + '<span>Ouvir</span></button>' : '') + '</div>', frase: a.min + ' min de leitura' })
+      + pxPainel({ figura: d, nome: n.lab, classe: 'baixo', cima: '<div class="pxp9-a"><button type="button" class="pxvolta" id="au-volta">' + pxIco('voltar', 18) + ({ home: 'O meu estudo', disc: 'Temas', module: 'Temas', nex: 'Nex' }[S.volta] || 'Aulas') + '</button>' + ('speechSynthesis' in window && d !== 'ingles' ? '<button type="button" class="pxvolta" id="au-ouvir">' + pxIco('som', 18) + '<span>Ouvir</span></button>' : '') + '</div>', frase: a.min + ' min de leitura' })
       + '<div class="au-col"><div class="au-txt">'
       + '<div id="au-video"></div><section class="au-q">' + '<div><h2>' + E(a.q) + '</h2><p>Pensa numa resposta antes de continuares.</p></div></section>'
       + corpo(d, n, a, false) + '<div id="au-termos"></div><div id="au-pergs"></div><div class="au-fim" aria-hidden="true"></div>'
@@ -224,19 +224,19 @@ const AULAS = (() => {
   // um tema que se abre e fecha; é o mesmo no índice das aulas e no trilho de cada matéria
   const tema = (o, dentro) => '<details class="tm" data-tm="' + E(o.k) + '"' + (o.aberto ? ' open' : '') + '><summary><span><b>' + E(o.t) + '</b>' + (o.sub ? '<small>' + E(o.sub) + '</small>' : '') + '</span><em class="' + (o.feitos === o.total ? 'ja' : '') + '">' + o.feitos + ' de ' + o.total + '</em>' + pxIco('baixo', 20) + '</summary>' + dentro + '</details>';
   // o convite para ler as aulas, no topo do trilho de cada matéria
-  const convite = d => '<button type="button" class="fc-guard" data-aulas="' + d + '">' + pxPeca('aula', 60) + '<span><b>Aulas</b><small>Lê antes de treinar</small></span></button>';
+  const convite = d => '<button type="button" class="fc-guard" data-aulas="' + d + '">' + pxPeca('aula', 60) + '<span><b>Ler as aulas</b><small>A explicação de cada tópico, com exemplos</small></span></button>';
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-aulas]'); if (b) abrirIndice(b.dataset.aulas); });
-  const cristal = (d, n) => '<i class="apr-c' + (n.feito ? ' on' : lida(d, n.id) || n.meio ? ' meio' : '') + '" aria-hidden="true">' + (n.feito ? pxIco('certo', 24, true) : n.ic) + '</i>';
-  const estadoTxt = (d, n) => n.apaga ? 'Está na altura de rever' : n.feito ? n.coroas + ' de 3 estrelas' : lida(d, n.id) ? 'Lida, falta praticar' : minutos(d, n.id) + ' min';
-  const linhaTopico = (d, x) => '<li data-busca="' + E((x.n.lab + ' ' + x.t.t + ' ' + ((de(d, x.n.id) || {}).q || '')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')) + '"><button type="button" data-topico="' + E(x.n.id) + '">' + cristal(d, x.n) + '<span><b>' + E(x.n.lab) + '</b><small>' + estadoTxt(d, x.n) + '</small></span></button></li>';
+  const cristal = (d, n, nr) => '<i class="apr-c' + (n.feito ? ' on' : lida(d, n.id) || n.meio ? ' meio' : '') + '" aria-hidden="true">' + (n.feito ? pxIco('certo', 24, true) : nr || n.ic) + '</i>';
+  const estadoTxt = (d, n) => n.apaga ? 'Está na altura de rever' : n.feito ? n.coroas + ' de 3 estrelas' : lida(d, n.id) ? 'Lida, falta praticar' : minutos(d, n.id) + ' min de leitura, ' + pl(n.n || 0, 'exercício', 'exercícios');
+  const linhaTopico = (d, x) => '<li data-busca="' + E((x.n.lab + ' ' + x.t.t + ' ' + ((de(d, x.n.id) || {}).q || '')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')) + '"><button type="button" data-topico="' + E(x.n.id) + '">' + cristal(d, x.n, x.i) + '<span><b>' + E(x.n.lab) + '</b><small>' + estadoTxt(d, x.n) + '</small></span></button></li>';
   function paginaIndice(el, d, I) {
     const g = I.grupos.find(x => x.k === (S.grupo || I.atual)) || I.grupos[0], L = todos({ grupos: [g] }), feitas = L.filter(x => lida(d, x.n.id) || x.n.feito).length, seg = aSeguir(I, g), aberto = seg ? seg.t.k : g.temas[0] && g.temas[0].k;
     el.innerHTML = '<div class="apr" style="--xd:' + cor(d) + ';--k:' + cor(d) + '">'
-      + pxPainel({ figura: d, nome: 'Aprender', classe: 'baixo', cima: '<button type="button" class="pxvolta" id="apr-mud">' + pxIco('trocar', 18) + E(FOCO.curto(d)) + '</button>', meio: pxBarraDe(feitas, L.length, 'aulas'), acoes: seg ? '<button type="button" class="pxb1 g" data-topico="' + E(seg.n.id) + '">' + (feitas ? 'Continuar' : 'Começar') + '</button>' : '' })
+      + pxPainel({ figura: d, nome: 'Aprender ' + FOCO.curto(d), classe: 'baixo', cima: '<button type="button" class="pxvolta" id="apr-mud">' + pxIco('trocar', 18) + 'Mudar de matéria</button>', frase: seg ? (feitas ? 'A seguir: ' : 'Primeira aula: ') + '<b>' + E(seg.n.lab) + '</b>. ' + E((de(d, seg.n.id) || {}).q || '') : 'Já leste todas as aulas deste ano.', meio: pxBarraDe(feitas, L.length, 'aulas'), acoes: seg ? '<button type="button" class="pxb1 g" data-topico="' + E(seg.n.id) + '">' + (feitas ? 'Ler a próxima aula' : 'Ler a primeira aula') + '</button>' : '' })
       + (I.grupos.length > 1 ? '<div class="pxs9" role="tablist" aria-label="Ano">' + I.grupos.map(x => '<button type="button" role="tab" aria-selected="' + (x === g) + '" data-g="' + x.k + '">' + E(x.n) + '</button>').join('') + '</div>' : '')
       + '<label class="apr-pq">' + pxIco('procurar', 20) + '<input type="search" id="apr-q" placeholder="Procurar um tema" aria-label="Procurar um tema" value="' + E(S.filtro) + '"></label>'
-      + '<div class="apr-temas">' + g.temas.map((t, i) => { const f = t.nos.filter(n => lida(d, n.id) || n.feito).length; return tema({ n: i + 1, t: t.t, sub: t.sub, feitos: f, total: t.nos.length, aberto: t.k === aberto, k: t.k }, '<ul>' + t.nos.map(n => linhaTopico(d, { t, n })).join('') + '</ul>'); }).join('') + '</div>'
-      + '<div class="apr-con pxpl">' + (d === 'mat' ? [['form', 'livro', 'Fórmulas'], ['calc', 'calculadora', 'Calculadora']] : [['tools', 'livro', 'Fichas e glossário']]).concat([['nex', 'pergunta', 'Perguntar ao Nex']]).map(x => '<button type="button" class="fc-guard" data-con="' + x[0] + '">' + pxPeca(x[1], 60) + '<span><b>' + x[2] + '</b></span></button>').join('') + '</div>' + (g.nota ? '<p class="xdnote">' + E(g.nota) + '</p>' : '')
+      + '<div class="apr-temas">' + g.temas.map((t, i) => { const f = t.nos.filter(n => lida(d, n.id) || n.feito).length; return tema({ n: i + 1, t: t.t, sub: t.sub, feitos: f, total: t.nos.length, aberto: t.k === aberto, k: t.k }, '<ul>' + t.nos.map((n, k) => linhaTopico(d, { t, n, i: k + 1 })).join('') + '</ul>'); }).join('') + '</div>'
+      + '<h2 class="apr-h">Para consultar</h2><div class="apr-con pxpl">' + (d === 'mat' ? [['form', 'livro', 'Fórmulas', 'Todas, com o que cada letra quer dizer'], ['calc', 'calculadora', 'Calculadora', 'Com os passos à vista']] : [['tools', 'livro', 'Fichas e glossário', 'Resumos e o significado de cada palavra']]).concat([['nex', 'pergunta', 'Perguntar ao Nex', 'O tutor explica de outra maneira']]).map(x => '<button type="button" class="fc-guard" data-con="' + x[0] + '">' + pxPeca(x[1], 60) + '<span><b>' + x[2] + '</b><small>' + x[3] + '</small></span></button>').join('') + '</div>' + (g.nota ? '<p class="xdnote">' + E(g.nota) + '</p>' : '')
       + '<p class="apr-nada" hidden>Não há nenhum tema com esse nome neste ano.</p></div>';
     const q = s => el.querySelector(s);
     el.querySelectorAll('[data-topico]').forEach(b => b.onclick = () => { pxSom('abrir'); abrir(d, b.dataset.topico); });
@@ -248,7 +248,7 @@ const AULAS = (() => {
   }
 
   /* ================= 10. Navegação ================= */
-  const espera = (el, d) => { el.innerHTML = pxPainel({ figura: d, nome: 'Aprender', classe: 'baixo', frase: E(FOCO.nome(d)) }) + '<div class="pxcarga" role="status"><i></i></div>'; };
+  const espera = (el, d) => { el.innerHTML = pxPainel({ figura: d, nome: 'Aprender ' + FOCO.curto(d), classe: 'baixo' }) + '<div class="pxcarga" role="status"><i></i></div>'; };
   const semRede = el => { el.innerHTML = '<div class="vazio">' + pxPeca('nuvem', 150) + '<b>Sem ligação</b><p class="muted">Liga-te à internet uma vez. Depois as aulas ficam guardadas neste aparelho.</p><button type="button" class="btn pri" id="au-rep">Tentar outra vez</button></div>'; el.querySelector('#au-rep').onclick = desenhar; };
   let vez = 0;
   function desenhar() {

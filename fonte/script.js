@@ -35,26 +35,38 @@
   // a abertura, uma vez por visita e igual à das apps
   const abre = $('#pxs'); if (abre) { if (raiz.classList.contains('abre')) { try { sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* sem acesso */ } carrega('comum/abertura.js', () => window.pxAbertura()); } else abre.remove(); }
 
-  /* ---------- 2. Os olhos do Nex seguem o rato (e, no telemóvel, o dedo) ---------- */
-  const nexes = $$('.nx');
-  if (nexes.length && !calmo) {
-    let q = 0; const olhar = (x, y) => { cancelAnimationFrame(q); q = requestAnimationFrame(() => nexes.forEach(n => { const r = n.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return; const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * .6), k = Math.max(1, Math.hypot(dx, dy) / 260); n.style.setProperty('--ox', Math.max(-1, Math.min(1, dx / 260 / k * Math.min(1, k))).toFixed(2)); n.style.setProperty('--oy', Math.max(-1, Math.min(1, dy / 260 / k * Math.min(1, k))).toFixed(2)); })); };
-    addEventListener('pointermove', e => olhar(e.clientX, e.clientY), { passive: true });
-  }
-  const rodape = $('.rod-n'); if (rodape) new IntersectionObserver(l => rodape.classList.toggle('on', l[0].isIntersecting), { threshold: .2 }).observe($('.rod-m'));
+  /* ---------- 2. O menu mostra os ecrãs da parte em que está o rato, as filas arrastam-se e o Kaizer mexe-se ---------- */
+  { let volta = 0; const bloco = $('.pxh-b'), grupos = $$('.pxn-g', bloco), casa = ($('.pxh-n [aria-current]', bloco) || { dataset: { tab: 'inicio' } }).dataset.tab, mostra = id => grupos.forEach(g => { g.hidden = g.dataset.de !== id; });
+    bloco.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest('.pxh-n [data-tab]'); clearTimeout(volta); if (t) volta = setTimeout(() => mostra(t.dataset.tab), 90); });
+    bloco.addEventListener('pointerleave', () => { clearTimeout(volta); volta = setTimeout(() => mostra(casa), 260); }); }
+  if ($('.pxfl') || ($('#pxn') && innerWidth < 980)) carrega('comum/fila.js', () => {});
+  if ($('.kz') && !calmo) { const ir = () => carrega('comum/kz.js', () => {}); if (d.readyState === 'complete') ir(); else addEventListener('load', ir); }
 
-  /* ---------- 3. A cena do início: arrastar a página faz andar a animação ---------- */
+  /* ---------- 2b. Separadores: um assunto de cada vez; #nome no endereço abre o certo ---------- */
+  const abreSep = (bt, foco) => { const s = bt.closest('.sepx'); [...s.firstElementChild.children].forEach(x => { const on = x === bt; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; const p = d.getElementById(x.getAttribute('aria-controls')); if (p) p.classList.toggle('on', on); }); if (foco) bt.focus(); };
+  $$('.sepx-b').forEach(b => { b.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) abreSep(t); }); b.addEventListener('keydown', e => { const L = [...b.children], i = L.indexOf(d.activeElement), n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (i < 0 || !n) return; e.preventDefault(); abreSep(L[(i + n + L.length) % L.length], true); }); });
+  const porEndereco = () => { const h = location.hash.slice(1); if (!/^[\w-]+$/.test(h)) return; const bt = $$('.sepx-b [role=tab]').find(x => x.getAttribute('aria-controls').replace(/^[^-]+-/, '') === h); if (bt) { abreSep(bt); setTimeout(() => bt.closest('.sepx').scrollIntoView({ block: 'start', behavior: 'instant' }), 60); } }; porEndereco(); addEventListener('hashchange', porEndereco);
+
+  /* ---------- 2c. «Qual é o meu?»: quatro perguntas e o formato certo ---------- */
+  const aj = $('#escolher');
+  if (aj) { const r = $('.ajuda-r', aj), T = JSON.parse(r.dataset.textos), F = JSON.parse(r.dataset.formatos), v = n => ($('[name="q-' + n + '"]:checked', aj) || {}).value;
+    const ver = () => { const a = v('faz'), m = v('marca'), s = v('site'), l = v('lingua'); if (!a || !m || !s || !l) { r.innerHTML = '<p>' + esc(T.falta) + '</p>'; return; } const id = s === 'sim' ? 'redesign' : m === 'nao' && a === 'varios' ? 'pack' : { mostrar: 'cartao', um: 'landing', varios: 'site' }[a], f = F[id]; r.innerHTML = '<small>' + esc(T.sug) + '</small><h3>' + esc(f[0]) + ' <b>' + esc(f[2]) + '</b></h3><p>' + esc(f[1]) + '</p><div class="botoes"><a class="pxb1" href="' + f[4] + (l === 'mais' ? '&extra=ingles' : '') + '">' + esc(T.calc) + '</a><a class="liga" href="' + f[3] + '">' + esc(T.ver) + '</a></div>'; };
+    aj.addEventListener('change', ver); aj.addEventListener('submit', e => e.preventDefault()); ver(); }
+
+  /* ---------- 3. A cena do início: o Kaizer abre as mãos, a peça sai de entre elas, monta-se e acaba numa página ---------- */
   const cena = $('#cena');
   if (cena && !calmo) {
-    const tela = $('.cena-c', cena), g = tela.getContext('2d'), leve = innerWidth < 900, N = 64, passo = leve ? 2 : 1, I = [], P = $$('.cena-p li', cena), nex = $('.cena-n', cena), nx = $('.nx', nex);
-    const cl = v => Math.max(0, Math.min(1, v)); let ultimo = -1, pediu = false;
-    const pedir = () => { if (pediu) return; pediu = true; let i = 0; const mais = () => { if (i >= N) return; const k = i; i += passo; const im = new Image(); im.onload = () => { I[k] = im; if (k === 0 || Math.abs(k - ultimo) <= passo) pinta(ultimo < 0 ? 0 : ultimo, true); mais(); }; im.onerror = mais; im.src = base + 'comum/cena/' + (leve ? 'p' : 'g') + '/' + String(k).padStart(2, '0') + '.webp'; }; for (let j = 0; j < 4; j++) mais(); };
+    const tela = $('.cena-c', cena), g = tela.getContext('2d'), leve = innerWidth < 900, N = 44, passo = leve ? 2 : 1, I = [], P = $$('.cena-p li', cena), eu = $('.cena-n', cena), kz = $('.kz', eu);
+    const cl = v => Math.max(0, Math.min(1, v)), su = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }; let ultimo = -1, pediu = false, pose = 'ola';
+    const pedir = () => { if (pediu) return; pediu = true; let i = 0; const mais = () => { if (i >= N) return; const k = i; i += passo; const im = new Image(); im.onload = () => { I[k] = im; if (k === 0 || Math.abs(k - ultimo) <= passo) pinta(ultimo < 0 ? 0 : ultimo, true); mais(); }; im.onerror = mais; im.src = base + 'comum/cena/' + (leve ? 'p' : 'g') + '/' + String(k).padStart(2, '0') + '.webp'; }; for (let j = 0; j < 4; j++) mais(); const s = new Image(); s.src = base + 'comum/kz/surpresa' + (leve ? '' : '-g') + '.webp'; };
     const pinta = (k, forca) => { if (k === ultimo && !forca) return; ultimo = k; let im = null; for (let j = 0; j < N && !im; j++) im = I[k - j] || I[k + j]; if (!im) return; g.clearRect(0, 0, tela.width, tela.height); g.drawImage(im, 0, 0, tela.width, tela.height); };
+    const muda = n => { if (n === pose) return; pose = n; if (kz._kz) kz._kz.fazer(n); else $('img', kz).src = base + 'comum/kz/' + n + '.webp'; };
     const andar = () => {
-      const r = cena.getBoundingClientRect(), p = cl(-r.top / (r.height - innerHeight)); if (p > 0) pedir();
-      const a = cl((p - .04) / .14); cena.style.setProperty('--p', p.toFixed(4)); cena.style.setProperty('--s', a.toFixed(3)); cena.style.setProperty('--n', cl((p - .02) / .3).toFixed(3)); cena.classList.toggle('anda', p > .045); cena.classList.toggle('foi', p > .16);
-      pinta(Math.round(cl((p - .1) / .82) * (N - 1))); const f = p < .12 ? -1 : p < .42 ? 0 : p < .72 ? 1 : 2; P.forEach((l, i) => l.classList.toggle('on', i === f));
-      if (nx && p > .04) { nx.style.setProperty('--oy', '-1'); nx.style.setProperty('--ox', '-.25'); }
+      const r = cena.getBoundingClientRect(), p = cl(-r.top / Math.max(1, r.height - innerHeight)); if (p > 0) pedir();
+      const s = su(.05, .32, p), sai = su(.24, .42, p); cena.style.setProperty('--p', p.toFixed(4)); cena.style.setProperty('--n', sai.toFixed(3)); cena.classList.toggle('anda', p > .035); cena.classList.toggle('foi', p > .15); muda(p > .02 ? 'surpresa' : 'ola');
+      // a peça nasce entre as mãos dele e cresce até ao seu lugar
+      const w = tela.offsetWidth, h = tela.offsetHeight, mx = eu.offsetLeft + eu.offsetWidth * .5, my = eu.offsetTop + kz.offsetTop + kz.offsetHeight * .62, cx = tela.offsetLeft + w / 2, cy = tela.offsetTop + h / 2; tela.style.transform = 'translate(' + ((mx - cx) * (1 - s)).toFixed(1) + 'px,' + ((my - cy) * (1 - s)).toFixed(1) + 'px) scale(' + (.06 + .94 * s).toFixed(3) + ')';
+      pinta(Math.round(cl((p - .2) / .72) * (N - 1))); const f = p < .2 ? -1 : p < .5 ? 0 : p < .76 ? 1 : 2; P.forEach((l, i) => l.classList.toggle('on', i === f));
     };
     let q = 0; addEventListener('scroll', () => { cancelAnimationFrame(q); q = requestAnimationFrame(andar); }, { passive: true }); addEventListener('resize', andar); andar();
     addEventListener('load', () => setTimeout(pedir, 900));

@@ -1,7 +1,7 @@
 /* PRONEX · Estudar · service worker
    Guarda a app no aparelho para funcionar sem internet. O modo de guardar está em comum/sw-apps.js, igual para as duas apps.
    Para publicar uma atualização corre-se `node fonte/_nao-publicar/versao.mjs X.Y.Z`, que muda o número em todos os sítios. */
-const NUMERO = '9.1.0';
+const NUMERO = '9.2.0';
 importScripts('../comum/sw-apps.js?v=' + NUMERO);
 // 8.4: este ficheiro está em /pronex/ (o endereço da app) e em /pronex_study/ (o antigo, para quem a instalou lá). Cada um tem a sua cópia.
 const ANTIGO = /\/pronex_study\/$/.test(new URL(self.registration.scope).pathname);
@@ -22,6 +22,8 @@ const FILES = [
   '../comum/menu.js',
   '../comum/procurar.js',
   '../comum/pronex.js',
+  '../comum/fila.js',
+  '../comum/kz.js',
   '../comum/abertura.js',
   '../comum/sugestoes.js',
   './js/marca.js',
@@ -94,7 +96,7 @@ async function guardarMaterias() {
   for (const k of await caches.keys()) if (k.startsWith(MATERIAS) && k !== DC) await caches.delete(k);
 }
 pxApp({
-  nome: NOME, versao: NUMERO, imagens: '91', codigo: FILES, resto: RESTO, figuras: FIGURAS, limpa: ANTIGO ? /^pronex-study-/ : /^pronex-app-/, depois: guardarMaterias,
+  nome: NOME, versao: NUMERO, imagens: '92', codigo: FILES, resto: RESTO, figuras: FIGURAS, limpa: ANTIGO ? /^pronex-study-/ : /^pronex-app-/, depois: guardarMaterias,
   fora: [
     [(u) => u.origin === 'https://www.gstatic.com' && u.pathname.startsWith('/firebasejs/'), 'pronex-sdk'],   // o Firebase, para abrir com rede fraca
     [(u) => u.origin === 'https://cdn.jsdelivr.net' && u.pathname.startsWith('/pyodide/'), 'pronex-py'],

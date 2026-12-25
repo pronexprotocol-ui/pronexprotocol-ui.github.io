@@ -74,13 +74,13 @@ async function abrir(browser, tam, nome) {
 }
 const ve = (page, sel, t = 8000) => page.locator(sel).first().waitFor({ state: 'visible', timeout: t }).then(() => true).catch(() => false);
 // O menu da PRONEX (js/marca.js): cada ecrã abre-se pelo separador e, dentro dele, pela linha de ecrãs que fica por baixo dos separadores.
-const ECRAS = { 'Início': ['Trabalhos', 'Resumo'], Pedidos: ['Trabalhos', 'Pedidos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Mensagens'], Perfil: ['Perfil', 'Portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
+const ECRAS = { 'Início': ['Trabalhos', 'Os meus trabalhos'], Pedidos: ['Trabalhos', 'Pedidos abertos'], 'Publicações': ['Comunidade', 'Publicações'], Rede: ['Comunidade', 'Pessoas'], Conversas: ['Comunidade', 'Mensagens'], Perfil: ['Perfil', 'O meu portefólio'], Estudo: ['Estudar', 'Dúvidas'] };
 // 9.0: o pedido é uma pergunta de cada vez; aqui mostram-se todas juntas
 const novoPedido = async page => { await page.click('#vista .pxpn [data-a="novo-pedido"]'); await page.evaluate(() => { document.querySelectorAll('.folha .passo-c').forEach(x => { x.hidden = false; }); const n = document.querySelector('.folha .passo-n'); if (n) n.remove(); }); };
 const nav = async (page, nome, pc) => {
   const [t, e] = ECRAS[nome];
   if (nome === 'Estudo') return page.evaluate(() => ir('estudo'));   // «Estudar» abre no Study; as Dúvidas são o único ecrã dele que vive aqui
-  await page.evaluate(() => window.scrollTo(0, 0)); await page.click(`${pc ? '#snav' : '#tabbar'} > a:has-text("${t}")`); await page.click(`#pxn a:has-text("${e}")`);
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.click(`${pc ? '#snav' : '#tabbar'} > a:has-text("${t}")`); await page.click(`#pxn .pxn-g:not([hidden]) a:has-text("${e}")`);
 };
 async function entrar(page, email, nome, tipo = 'aluno') {
   await page.waitForSelector('#f-email', { timeout: 30000 });

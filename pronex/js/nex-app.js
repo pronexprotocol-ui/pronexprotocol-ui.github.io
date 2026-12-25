@@ -12,7 +12,7 @@ const NEXAPP = (() => {
   const APP = [
     [/(o que|que) (e|es|faz|fazes|sabes)( a| tu| o)?( fazer| nex)?\??$|quem es( tu)?|ajuda-?me$|para que serves/, 'Sou o Nex. Explico a matéria, faço-te perguntas, digo o que estudar hoje e mostro onde está cada coisa na app.'],
     [/o que e (a )?pronex|para que serve (a )?(pronex|app)/, 'A PRONEX junta três coisas numa app: estudar, pedir ou fazer trabalhos e falar com outras pessoas. É de graça.'],
-    [/quem (fez|criou|e o dono|desenvolveu).*(pronex|app|isto)|dono da (app|pronex)/, 'Foi o João Paiva, da Lousã. A PRONEX também é a marca dele de sites e modelação 3D.', [lig('Sobre a PRONEX', '../sobre.html')]],
+    [/quem (fez|criou|e o dono|desenvolveu).*(pronex|app|isto)|dono da (app|pronex)/, 'Foi o João Paiva, o Kaizer. A PRONEX também é a marca dele de sites e modelação 3D.', [lig('Sobre a PRONEX', '../sobre.html')]],
     [/(quanto custa|preco|orcamento).*(site|logotipo|marca|3d|modelo)|fazer (um |o meu )?site/, 'Um cartão digital custa 120 €, uma página única 290 € e um site profissional 390 €. Em quatro perguntas tens o preço certo.', [lig('Pedir orçamento', '../orcamento.html')]],
     [/(quanto custa|e gratis|e gratuit|paga-?se|e pago|preco da app|assinatura|subscri)/, 'A app é de graça, sem anúncios e sem compras. Só se paga um site ou um modelo 3D feito pela PRONEX.', [lig('Preços dos sites', '../servicos.html')]],
     [/(instal|descarreg|baixar|play store|app store|no telemovel|no ecra principal)/, 'No Android, abre o menu e toca em Instalar a app. No iPhone, abre no Safari, toca em Partilhar e depois em Adicionar ao ecrã principal.', [lig('Ver como se instala', '../study.html#instalar')]],
