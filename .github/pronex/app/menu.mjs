@@ -16,8 +16,12 @@ ok(NOMES.join() === 'Início,Estudar,Trabalhos,Comunidade,Perfil', 'os cinco sep
 { const JS = [...ficheiros('comum', '.js'), ...ficheiros('pronex_study/js', '.js'), ...ficheiros('pronex_link/js', '.js')], T = JS.map(ler).join('\n');
   const pedidas = new Set([...T.matchAll(/(?:pxPeca|pxFigura)\('([a-z0-9_]+)'|(?:peca|figura): '([a-z0-9_]+)'/g)].map(m => m[1] || m[2])), faltam = [...pedidas].filter(n => !['objetos/' + n + '.webp', 'materias/' + n + '.svg'].some(f => existsSync(path.join(RAIZ, 'comum', f))));
   ok(pedidas.size > 12 && !faltam.length, pedidas.size + ' figuras pedidas pelo código, todas em comum/' + (faltam.length ? ': faltam ' + faltam.join(', ') : ''));
-  const poses = new Set([...ler('comum/pronex.js').match(/POSES = \{([^}]*)\}/)[1].matchAll(/(\w+):/g)].map(m => m[1])), usadas = new Set([...T.matchAll(/pxNex\('([a-z]+)'|'nex:([a-z]+)'/g)].map(m => m[1] || m[2])), sem = [...usadas].filter(p => !poses.has(p));
-  ok(usadas.size > 3 && !sem.length, usadas.size + ' poses do Nex pedidas, todas desenhadas' + (sem.length ? ': faltam ' + sem.join(', ') : '')); }
+  // cada gesto pedido (também os encadeados, «certo>parado») existe em comum/kz.js e tem a imagem parada que se mostra antes de ele se mexer
+  const kz = ler('comum/kz.js'), nomes = Object.fromEntries([...ler('comum/pronex.js').match(/POSES = \{([^}]*)\}/)[1].matchAll(/(\w+): '([\w-]+)'/g)].map(m => [m[1], m[2]])), gestos = new Set([...kz.matchAll(/^ {2}(\w+): \{ d: /gm)].map(m => m[1])); for (const m of kz.match(/for \(const n of \[([^\]]*)\]\) G\[n \+ '-e'\]/)[1].matchAll(/'(\w+)'/g)) gestos.add(m[1] + '-e');
+  const usadas = new Set(); for (const m of T.matchAll(/pxNex\(([^)]*?), ?\d+|'nex:([\w-]+)'|\.(?:fazer|casa)\('([\w-]+)'/g)) for (const q of m[1] ? [...m[1].matchAll(/'([\w>-]+)'/g)].flatMap(x => x[1].split('>')) : [m[2] || m[3]]) if (q !== 'cara') usadas.add(nomes[q] || q);
+  const sem = [...usadas].filter(g => !gestos.has(g)), semImg = [...usadas].filter(g => !/^(andar|certo)-e$/.test(g) && !existsSync(path.join(RAIZ, 'comum/kz', g + '-c.webp')));
+  ok(gestos.size > 15 && usadas.size > 8 && !sem.length && !semImg.length, usadas.size + ' gestos do Kaizer em 2D pedidos, todos desenhados e com imagem parada' + (sem.length ? ': faltam ' + sem.join(', ') : '') + (semImg.length ? '; sem imagem: ' + semImg.join(', ') : ''));
+  ok(!existsSync(path.join(RAIZ, 'comum/_fabrico/figuras/kz')) && !/recortad|warp/i.test(kz.slice(0, 1200)), 'nenhum desenho dele é usado como imagem: o personagem é todo de comum/kz.js'); }
 
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.avif': 'image/avif', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.ico': 'image/x-icon' };
 const servidor = createServer(async (req, res) => {
@@ -26,6 +30,10 @@ const servidor = createServer(async (req, res) => {
 await new Promise(r => servidor.listen(8798, '127.0.0.1', r)); const BASE = 'http://127.0.0.1:8798';
 const semente = n => { const j = JSON.parse(readFileSync(path.join(AQUI, 'dados-antigos', n), 'utf8')); return j.localStorage || j; }, DADOS = { ...semente('study-1.48.0.json'), ...semente('freelancer-0.22.0.json'), 'pronex-link-modo': 'demo', 'x8-inst': '1', 'x30-video': '1', 'x30-foco': 'psicologia' };
 const b = await chromium.launch(process.env.PW_EXE ? { executablePath: process.env.PW_EXE, headless: true } : { channel: 'chrome', headless: true });
+{ // o personagem (comum/kz.js): cada gesto desenha-se em qualquer instante e em qualquer quadro, sem erros
+  const p = await b.newPage(); await p.setContent('<canvas id="c" width="200" height="260"></canvas>'); await p.addScriptTag({ path: path.join(RAIZ, 'comum/kz.js') });
+  const r = await p.evaluate(() => { const g = document.getElementById('c').getContext('2d'), maus = new Set(); let n = 0; for (const G of pxKz.GESTOS) for (const q of Object.keys(pxKz.QUADROS)) for (let t = -1; t < 7; t += .61) try { const O = pxKz.instante(g, { gesto: G, t, quadro: q, x: 0, y: 0, w: 160, relogio: t * 3 }); n++; if (![...O.C, ...O.n].every(Number.isFinite)) maus.add(G); } catch (e) { maus.add(G + ' (' + e.message + ')'); } return { n, maus: [...maus] }; }); await p.close();
+  ok(r.n > 900 && !r.maus.length, 'os gestos do Kaizer desenham-se em ' + r.n + ' instantes sem erros' + (r.maus.length ? ': ' + r.maus.join(', ') : '')); }
 for (const [nome, W, H] of TAMANHOS) {
   console.log('\n== ' + nome + ' ==');
   const pc = W >= 900, erros = [], SEP = pc ? '#snav > a' : '#tabbar > a', c = await b.newContext({ viewport: { width: W, height: H }, locale: 'pt-PT', reducedMotion: 'reduce', serviceWorkers: 'block' });

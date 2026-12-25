@@ -14,7 +14,7 @@ O desenho atual é o da 9.2 (25-12-2026): figuras de cor sólida com muito porme
 | `figuras/toon.py` | transforma uma cena 3D num desenho a tinta: três tons, traço, luz de contorno | |
 | `figuras/mat2d.py` | o desenho de cada matéria (`mat2d.py psicologia`; depois `mat2d.py publica`) | `comum/materias/` |
 | `figuras/av2d.py`, `corta_av.py` | os avatares (`corta_av.py grava`) | `comum/avatares/` |
-| `figuras/kz/` | recorta e limpa os desenhos do Kaizer e exporta cada pose em dois tamanhos | `comum/kz/` |
+| `kz.mjs` | as imagens paradas do Kaizer em 2D, tiradas de `comum/kz.js` (é lá que ele se desenha e se anima) | `comum/kz/` |
 | `anuncios/` | os vídeos: matérias, boas-vindas e marca (ver o `LEIA-ME.md` da pasta) | `comum/videos/` |
 | `arranque.mjs` | a imagem que o iPhone mostra ao abrir | `comum/marca/arranque-*.png` |
 | `partilha.mjs` | a imagem que aparece ao partilhar uma ligação | `fonte/imagens/og-9*.jpg` |

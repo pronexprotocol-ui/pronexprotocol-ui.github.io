@@ -20,3 +20,8 @@ Cada vídeo sai deitado (1280 × 720) e ao alto (720 × 1280, `-v`), com uma ima
 
 ## Regras (Kaizer, 24 e 25-12-2026)
 60 fotogramas por segundo e nada parado. Uma ideia de cada vez, cor sólida, sem texturas nem traços de progresso, PRONEX sempre em cima, «Modelação 3D» numa só linha, frases que dizem uma coisa concreta, o Kaizer em 2D a apresentar, música de banco de sons, cerca de 20 segundos. A PRONEX não se identifica por uma terra.
+
+## Ele, nos vídeos
+`eu([[segundo, gesto], …], t, x, altura)` desenha o personagem de `comum/kz.js` no instante certo, sempre igual. Os gestos são os da app. Nunca se usam os desenhos da pasta «Reações».
+
+`SAI=<pasta> node filma.mjs personagem` grava um vídeo com todos os gestos e onde aparecem. É só para mostrar: não se põe em `comum/videos/`.
