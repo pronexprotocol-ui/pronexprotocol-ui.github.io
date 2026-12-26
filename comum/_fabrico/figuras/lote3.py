@@ -143,10 +143,25 @@ def marcador():
     toro('sol', .13, .04, (0, -.1, 1.12)); chapa('sol', redondo(estrela_(.38, .18), .03), .12, loc=(0, -.14, .28), bis=.045); [caixa('sol', (w, .05, .06), (0, -.12, -.3 - i * .15), bis=.02) for i, w in enumerate((.62, .38))]
     corda('azul', [(0, -.14, 1.12), (.15, -.2, 1.45), (.55, -.2, 1.55), (.92, -.2, 1.25), (1.0, -.2, .8)], .05, 'ceu', .14, 90); bola('azul', .1, (1.0, -.2, .74)); [tubo('azul' if i % 2 else 'ceu', [(1.0 + .06 * math.cos(R(a)), -.2 + .06 * math.sin(R(a)), .68), (1.0 + .13 * math.cos(R(a)), -.2 + .13 * math.sin(R(a)), .2)], .018) for i, a in enumerate(range(0, 360, 20))]; cil('sol', .085, .06, (1.0, -.2, .64), bis=.02); return dict(yaw=-24, alt=.18)
 @ob
+def euro_(c, loc=(0, 0, 0), e=1.0, h=.1, sai=.58):
+    """o símbolo do euro em relevo"""
+    from shapely.ops import unary_union
+    A = redondo([(.46 * math.cos(R(a)), .46 * math.sin(R(a))) for a in range(50, 311, 6)] + [(.29 * math.cos(R(a)), .29 * math.sin(R(a))) for a in range(310, 49, -6)], .03)
+    B = [redondo([(-sai, z - .05), (.1, z - .05), (.14, z + .05), (-sai + .04, z + .05)], .015) for z in (.095, -.095)]
+    return [chapa(c, unary_union([forma([(x * e, z * e) for x, z in q]).buffer(0) for q in [A] + B]), h, loc=loc, bis=.035 * e)]
+def moeda_(rosto):
+    def m(loc, rot, c1='sol', c2='#F0AE1E'): grupo([roda(c1, 1.05, .24, 64, .035, bis=.03), anel(c2, .93, .86, .27, bis=.02), disco(c2, .85, .2, bis=.02)] + rosto() + [bola(c1, .03, (.79 * math.cos(R(a)), -.105, .79 * math.sin(R(a)))) for a in range(0, 360, 15)], loc=loc, rot=rot)
+    for i in range(6): q = (.03 * (-1) ** i, .02 * (i % 3), -1.35 + i * .235); roda('sol' if i % 2 else '#F0AE1E', .98, .22, 60, .04, (.25 + q[0], .35 + q[1], q[2]), rot=(90, 0, 0), bis=.03)
+    cil('#F0AE1E', .8, .03, (.25, .35, -.05), bis=.01); m((-.35, -.75, -.3), (12, 0, -6)); return dict(yaw=-16, alt=.42)
+@ob
 def moeda():
     def m(loc, rot, c1='sol', c2='#F0AE1E'): grupo([roda(c1, 1.05, .24, 64, .035, bis=.03), anel(c2, .93, .86, .27, bis=.02), disco(c2, .85, .2, bis=.02), chapa('branco', redondo(estrela_(.46, .22), .04), .3, bis=.05), chapa('#FFE9A6', redondo(estrela_(.3, .145), .02), .34, bis=.04)] + [bola(c1, .03, (.79 * math.cos(R(a)), -.105, .79 * math.sin(R(a)))) for a in range(0, 360, 15)] + louro(c1, .66, -.12, -.02, 5, .34, talo=False), loc=loc, rot=rot)
     for i in range(6): q = (.03 * (-1) ** i, .02 * (i % 3), -1.35 + i * .235); roda('sol' if i % 2 else '#F0AE1E', .98, .22, 60, .04, (.25 + q[0], .35 + q[1], q[2]), rot=(90, 0, 0), bis=.03)
     cil('#F0AE1E', .8, .03, (.25, .35, -.05), bis=.01); m((-.35, -.75, -.3), (12, 0, -6)); [chapa('branco', redondo(estrela_(.17, .05, 4), .01), .07, loc=p, bis=.02) for p in ((-1.25, -.9, .75), (.85, -.8, .55))]; return dict(yaw=-16, alt=.42)
+@ob
+def euro(): return moeda_(lambda: euro_('branco', (.06, -.12, 0), 1.25, .16))
+@ob
+def gratis(): return moeda_(lambda: [chapa('branco', [(.25 * math.cos(R(a)), .42 * math.sin(R(a))) for a in range(0, 360, 6)], .16, loc=(-.4, -.12, 0), bis=.035, furos=[[(.1 * math.cos(R(a)), .26 * math.sin(R(a))) for a in range(0, 360, 6)]])] + euro_('branco', (.32, -.12, 0), .78, .16, .5))
 @ob
 def nuvem():
     massas('branco', [(0, 0, .25, .82), (-.85, .05, -.12, .56), (.85, .05, -.08, .62), (-1.35, .05, -.34, .36), (1.42, .05, -.32, .38), (0, 0, -.22, .7), (-.45, -.1, .55, .5), (.52, -.1, .5, .5)], .06)

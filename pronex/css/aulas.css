@@ -144,7 +144,7 @@ html body .apr-pq input{width:100%;min-height:48px;padding:0 14px 0 42px;border-
 .aj-b:disabled{opacity:.7;cursor:default}
 .aj-b em{font:500 13px/1 var(--f-body);color:var(--muted)}
 .aj-p{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;margin-top:14px;align-items:start}
-.aj-p>div{display:grid;gap:8px}
+.aj-p>div{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
 .aj-t{padding:12px 15px;border-radius:6px 18px 18px 18px;background:var(--surface2);box-shadow:var(--luz);font:400 15.5px/1.5 var(--f-body);overflow-wrap:anywhere}
 details.aj-t{padding:0}.aj-t summary{min-height:44px;padding:11px 15px;font-weight:600;color:var(--muted);cursor:pointer}details.aj-t>div{padding:0 15px 12px}
 .aj-t p{margin:0}.aj-t p+*,.aj-t pre+*{margin-top:7px}.aj-t ul,.aj-t ol{margin:7px 0 0;padding-left:21px}

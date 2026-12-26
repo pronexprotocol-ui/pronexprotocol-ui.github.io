@@ -50,7 +50,7 @@ const RESTO = [
   'fontes/inter-latin.woff2',
   '../comum/marca/icone-512.png'
 ];
-pxApp({ nome: 'pronex-link-', versao: NUMERO, imagens: '92', codigo: FILES, resto: RESTO, figuras: [], limpa: /^pronex-link-/, recarrega: true });
+pxApp({ nome: 'pronex-link-', versao: NUMERO, imagens: '93', codigo: FILES, resto: RESTO, figuras: [], limpa: /^pronex-link-/, recarrega: true });
 // Carregar num aviso do sistema abre (ou traz para a frente) a app no sítio certo.
 self.addEventListener('notificationclick', e => {
   e.notification.close();

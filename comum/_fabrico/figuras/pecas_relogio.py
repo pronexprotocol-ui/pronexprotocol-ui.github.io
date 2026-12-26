@@ -13,6 +13,7 @@ def dentada(c, r, n, h, loc=(0, 0, 0), raios=5, eixo='cinza', pedra='rosa', **k)
         a0, a1 = 360 * i / raios + 9, 360 * (i + 1) / raios - 9; F.append(circ(r * .7, 12, 0, 0, a0, a1) + list(reversed(circ(r * .3, 8, 0, 0, a0 + 8, a1 - 8))))
     o = [chapa(c, P, h, bis=h * .22, furos=F if raios else (), **k), anel(c, r * .3, r * .1, h * 1.5, bis=h * .2), disco(eixo, r * .1 + .012, h * 4.2, bis=.008, n=24), disco('cinza', max(.028, r * .2), h * 1.9, bis=.01, n=28), disco(pedra, max(.018, r * .11), h * 2.3, bis=.006, n=20)]
     return grupo(o, loc=loc)
+def rot2(p, a): a = R(a); return (p[0] * math.cos(a) - p[1] * math.sin(a), p[0] * math.sin(a) + p[1] * math.cos(a))
 def correia(s, n, x=0, f=0.0, lado=1):
     """ponto da pulseira: s de 0 a 1 ao longo do comprimento, x na largura, f para fora"""
     rb, a = 1.42, R(6 + 92 * s); return (x, .12 + rb * (1 - math.cos(a)) - f * math.cos(a), lado * (1.5 + rb * math.sin(a) + f * math.sin(a)))
@@ -52,7 +53,7 @@ def relogio():
         if i in (3, 6): continue
         a = R(i * 30); d = (.3 if i % 3 == 0 else .21); r = 1.0 - d / 2
         for dx in ((-.045, .045) if i == 0 else (0,)): o += [caixa('noite', (.075, .06, d), (r * math.sin(a) + dx * math.cos(a), -.06, r * math.cos(a)), rot=(0, i * 30, 0), bis=.015), caixa('menta', (.032, .06, d - .06), (r * math.sin(a) + dx * math.cos(a), -.068, r * math.cos(a)), rot=(0, i * 30, 0), bis=.008)]
-    o += [letra('noite', 'PRONEX', .165, .025, (0, -.05, .43), bis=.003), caixa('coral', (.2, .02, .022), (0, -.05, .31), bis=.004), chapa('noite', arred(.33, .25, .05), .05, loc=(.79, -.045, 0), bis=.012), chapa('branco', arred(.26, .18, .03), .05, loc=(.79, -.055, 0), bis=.008), letra('coral', '25', .15, .02, (.79, -.085, 0), bis=.002)]
+    o += [letra('noite', 'AUTOMÁTICO', .085, .02, (0, -.05, .4), bis=.002), chapa('coral', redondo([(-.09, .5), (0, .66), (.09, .5), (0, .55)], .012), .03, loc=(0, -.05, 0), bis=.004), chapa('noite', arred(.33, .25, .05), .05, loc=(.79, -.045, 0), bis=.012), chapa('branco', arred(.26, .18, .03), .05, loc=(.79, -.055, 0), bis=.008), letra('coral', '25', .15, .02, (.79, -.085, 0), bis=.002)]
     o += [anel('noite', .36, .33, .04, (0, -.05, -.53), bis=.008), disco('#DCE4FF', .33, .02, (0, -.04, -.53), bis=.005)] + [caixa('noite', (.012, .02, .05 if i % 3 else .08), (.27 * math.sin(R(i * 30)), -.055, -.53 + .27 * math.cos(R(i * 30))), rot=(0, i * 30, 0), bis=.003) for i in range(12)]
     G['mostrador'] = grupo(o); G['pequeno'] = grupo([chapa('coral', redondo([(-.022, -.07), (.022, -.07), (.01, .25), (-.01, .25)], .008), .025, bis=.006), disco('coral', .045, .035, bis=.01, n=24)], loc=(0, -.09, -.53)); G['pequeno'].parent = G['mostrador']
     # ponteiros
@@ -65,7 +66,7 @@ def relogio():
     o += [chapa('menta', LineString([(-.95, .35), (-.35, .78), (.25, .86)]).buffer(.14, 12), .09, loc=(0, -.2, 0), bis=.025), chapa('menta', LineString([(.98, .12), (.72, -.5), (.35, -.86)]).buffer(.12, 12), .09, loc=(0, -.2, 0), bis=.025), chapa('#8FF0CB', LineString([(-.96, -.32), (-.5, -.5)]).buffer(.1, 12), .08, loc=(0, -.26, 0), bis=.02)]
     for x, z, a in ((-.95, .35, 20), (.25, .86, 70), (.98, .12, 0), (.35, -.86, 110), (-.96, -.32, 45), (-.05, -1.02, 15), (.72, .72, 60), (-.72, .8, 5)): o += paraf((x, -.27 if (x, z) not in ((-.05, -1.02), (.72, .72), (-.72, .8)) else .03, z), .06, 'lilas', a)
     for x, z in ((-.35, .78), (.72, -.5), (-.5, -.5)): o += [anel('sol', .06, .035, .03, (x, -.26, z), bis=.006), disco('rosa', .034, .035, (x, -.262, z), bis=.008, n=20)]
-    o += [caixa('#8A6BFF', (.34, .12, .2), (.12, .0, -.58), bis=.02), letra('branco', 'PX 3D', .075, .012, (.12, -.066, -.58), bis=.001)] + [caixa('sol', (.03, .04, .05), (-.02 + i * .055, .0, -.7), bis=.004) for i in range(6)]
+    o += [caixa('#8A6BFF', (.34, .12, .2), (.12, .0, -.58), bis=.02), letra('branco', '21 RUBIS', .055, .012, (.12, -.066, -.58), bis=.001)] + [caixa('sol', (.03, .04, .05), (-.02 + i * .055, .0, -.7), bis=.004) for i in range(6)]
     G['movimento'] = grupo(o); D = [((-.42, .28), .47, 46, 'sol', 1), ((.3, .42), .33, 32, 'lilas', -1.42), ((.52, -.12), .27, 26, 'coral', 1.74), ((.12, -.1), .2, 18, 'ceu', -2.35)]; G['rodas'] = []
     for (x, z), r, n, c, v in D: g = dentada(c, r, n, .055, (x, -.06 - (.05 if r < .4 else 0), z), 5 if r > .22 else 4); g.parent = G['movimento']; G['rodas'].append((g, v))
     bal = grupo([anel('sol', .36, .3, .06, bis=.015), caixa('sol', (.62, .05, .05), bis=.015), caixa('sol', (.05, .05, .62), bis=.015), disco('cinza', .05, .12, bis=.015, n=24), disco('rosa', .028, .15, bis=.006, n=20)] + [disco('coral', .034, .05, (.33 * math.cos(R(a)), -.03, .33 * math.sin(R(a))), bis=.01, n=20) for a in range(0, 360, 45)], loc=(-.5, -.17, -.5)); bal.parent = G['movimento']; G['balanco'] = bal
@@ -73,7 +74,9 @@ def relogio():
     # tampa de trás
     o = [disco(az, 1.42, .16, bis=.05, n=96), anel(azc, 1.3, 1.16, .2, (0, .02, 0), bis=.02), disco('#1E33B8', .98, .19, (0, .02, 0), bis=.02, n=80)] + [caixa('noite', (.2, .1, .12), (1.36 * math.cos(R(a)), .07, 1.36 * math.sin(R(a))), rot=(0, -a, 0), bis=.02) for a in range(0, 360, 60)]
     for a in range(30, 390, 60): x, z = 1.23 * math.cos(R(a)), 1.23 * math.sin(R(a)); o += [disco('cinza', .06, .05, (x, .125, z), bis=.015, n=24), caixa('noite', (.09, .02, .02), (x, .15, z), rot=(0, a, 0), bis=.003)]
-    o += [letra('sol', 'PRONEX', .3, .04, (0, .13, .1), rot=(0, 0, 180), bis=.006), letra('ceu', 'MODELADO EM 3D', .12, .03, (0, .13, -.2), rot=(0, 0, 180), bis=.003)]; G['tampa'] = grupo(o)
+    # rosa dos ventos em relevo, com o friso recartilhado à volta
+    for i in range(8): a = i * 45; k = 1 if i % 2 == 0 else .62; o += [chapa(c, redondo([rot2((x_ * k, z_ * k), a) for x_, z_ in P_], .008), .05, loc=(0, .13, 0), bis=.008) for c, P_ in (('sol', [(0, .1), (.11, .17), (0, .74)]), ('#E0A915', [(0, .1), (-.11, .17), (0, .74)]))]
+    o += [disco('coral', .13, .08, (0, .13, 0), bis=.02, n=40), disco('sol', .06, .1, (0, .13, 0), bis=.015, n=28), roda('#6C86FF', .95, .035, 90, .02, (0, .125, 0), bis=.006, furo=.86)]; G['tampa'] = grupo(o)
     G['cima'], G['baixo'] = grupo(pulseira(1)), grupo(pulseira(-1)); return G
 CAM = [('vidro', -2.75), ('luneta', -2.1), ('ponteiros', -1.5), ('mostrador', -.98), ('movimento', -.1), ('tampa', 1.75), ('caixa', .82)]
 FIM = dict(vidro=-.2, luneta=-.24, ponteiros=-.13, mostrador=-.02, movimento=.18, tampa=.3, caixa=0)
@@ -96,17 +99,17 @@ def cenario(qual, camara, mira):
     G = relogio(); raiz = bpy.data.objects.new('raiz', None); bpy.context.collection.objects.link(raiz)
     for k in ('vidro', 'luneta', 'ponteiros', 'mostrador', 'movimento', 'tampa', 'caixa', 'cima', 'baixo'): G[k].parent = raiz
     if qual == 'relogio-volta':
-        pose(G, 1, False); cam = camara(19, .16, (0, .55, -.12))
-        def q(t, i, n): a = 360 * i / n; pose(G, 1, False, a); raiz.rotation_euler = (0, 0, R(-24 + a)); raiz.location = (0, 0, 0)
+        pose(G, 1, False); cam = camara(19, .05, (0, .55, 0))
+        def q(t, i, n): a = 360 * i / n; pose(G, 1, False, a); raiz.rotation_euler = (0, 0, R(a)); raiz.location = (0, 0, 0)
         return q
     cam = camara(17, .3)
     def q(t, i, n):
-        pose(G, t); raiz.rotation_euler = (R(L(-6, 0, S(.5, 1, t))), 0, R(L(L(-66, -54, S(0, .5, t)), -24, S(.55, .97, t)))); mira(cam, L(18.4, 19, S(.4, .95, t)), L(.3, .16, S(.4, .95, t)), (0, L(0, .55, S(.4, .95, t)), L(0, -.12, S(.4, .95, t))))
+        pose(G, t); raiz.rotation_euler = (R(L(-6, 0, S(.5, 1, t))), 0, R(L(L(-66, -54, S(0, .5, t)), 0, S(.5, .97, t)))); mira(cam, L(18.4, 19, S(.4, .95, t)), L(.3, .05, S(.4, .95, t)), (0, L(0, .55, S(.4, .95, t)), 0))
     return q
-def malha(sai):
+def malha(sai, aberto=True):
     """as arestas do relógio aberto, para o vídeo desenhar a malha de linhas por cima da mesma vista"""
     import json, base64, numpy as np
-    limpa(); G = relogio(); pose(G, 0); dg = bpy.context.evaluated_depsgraph_get(); P = []
+    limpa(); G = relogio(); pose(G, 0) if aberto else pose(G, 1, False); dg = bpy.context.evaluated_depsgraph_get(); P = []
     for o in list(bpy.data.objects):
         if o.type != 'MESH': continue
         for q in list(o.modifiers):
@@ -120,4 +123,4 @@ def malha(sai):
             a, b = V[e.vertices[0]], V[e.vertices[1]]
             if (a - b).length > .02: P.append((*a, *b))
     A = np.array(P); A = A[np.argsort(A[:, 1] + A[:, 4])]; q = np.clip(np.round(A * 5000), -32768, 32767).astype('<i2'); json.dump(dict(n=len(q), b=base64.b64encode(q.tobytes()).decode()), open(sai, 'w')); print(len(q), 'arestas')
-if __name__ == '__main__': malha(sys.argv[1])
+if __name__ == '__main__': malha(sys.argv[1], len(sys.argv) < 3)

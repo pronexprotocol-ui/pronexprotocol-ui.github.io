@@ -1,12 +1,16 @@
 # Os vídeos da PRONEX (9.2)
 
 ## As três apresentações: Serviços, Estudar e Trabalhos
-Cada uma tem um guião falado (`guiao-<nome>.json`, uma frase por cena) e as suas cenas (`apresenta-<nome>.js`). O que é comum às três está em `apresenta.js`: textos, etiquetas, telemóvel com ecrãs verdadeiros, página por camadas, malha de um modelo 3D e capas.
+Cada uma tem um guião falado (`guiao-<nome>.json`, uma frase por cena, às vezes duas) e as suas cenas (`apresenta-<nome>.js`). O que é comum às três está em `apresenta.js`:
+- `cenaV(frase, cor, desenha, passagem, pausa, opções)` faz a cena com a duração da frase. `dizer(título, t)` escreve o único título. `ele(gestos, t, boca)` põe o Nex, grande, no seu lugar; `APONTA()` é o gesto de apontar para o conteúdo (para o lado, deitado; para cima, ao alto). `D()` diz onde ficam as coisas em cada formato.
+- `liga` prende uma etiqueta a um ponto, pelo meio exato; `fila` centra uma linha de fichas com espaços iguais; `toque` e `anda` desenham o cursor e o caminho dele; `ecra`, `monitor` e `tablete` mostram ecrãs verdadeiros; `desliza` faz andar a página inteira de um cliente; `peca` e `quadro` mostram objetos e sequências 3D.
+- As pessoas de exemplo (a Rita e o Tomás) saem de `gente.mjs`, que troca as cores, o cabelo e a roupa ao motor do Nex e escreve `gente.js`. Em `eu(…, { quem: 'rita' })`.
+- Regras do Kaizer (26-12-2026): um título por cena, sem texto secundário; a voz não repete o título; nada pequeno, descentrado ou com espaço vazio.
 1. **Voz:** `python3 voz-guia.py estudar <pasta dos .wav>` grava as frases e escreve `voz-estudar.json`: a duração, o segundo de cada palavra e a boca dele, 60 vezes por segundo. É o modelo Kokoro treinado em português de Portugal (Apache-2.0), com o timbre `am_puck`. Não é a voz do Kaizer; se ele quiser gravar, trocam-se os `.wav` e refaz-se o `.json`.
-2. **Tempo:** cada cena dura o que dura a frase, e cada coisa entra quando ele diz a palavra (`P(frase, 'palavra', n)`). Mudar o guião obriga a rever essas palavras nas cenas.
+2. **Tempo:** cada cena dura o que dura a frase, e cada coisa entra quando ele diz a palavra (`P(frase, 'palavra', n)`). Mudar o guião obriga a rever essas palavras nas cenas. `como-se-diz.json` corrige sons (LifeCatch, Study, Freelancer).
 3. **3D:** as peças que se mexem (relógio, livro, mala, padaria) são feitas no Blender por `figuras/pecas.py` e chegam a 60 imagens por segundo com `figuras/interpola.py`. A malha do relógio é o modelo verdadeiro, exportado por `pecas_relogio.py`. Onde o movimento é rápido desenham-se fotogramas verdadeiros (`N=189`, juntos com `MAIS=<pasta>`), porque o fluxo ótico deixa fantasmas; `FOLGA=120` dá margem para nada sair do quadro. Confirmar sempre alguns fotogramas do meio antes de gravar.
 4. **Ecrãs:** são fotografias da app a funcionar, com pessoas e trabalhos de exemplo (`seq/ecras`). Se o ecrã mudar na app, tira-se outra fotografia.
-5. **Gravar:** `node filma-apresenta.mjs estudar h` (e `v`). Grava cena a cena a 1920 × 1080 e faz a versão mais leve do site, a capa e as legendas (`.vtt`). `SO=3,12` tira só fotografias; `CENAS=4` refaz uma cena.
+5. **Gravar:** `node filma-apresenta.mjs estudar h` (e `v`). Grava cena a cena a 1920 × 1080 e faz a versão mais leve do site, a capa e as legendas (`.vtt`). `SO=3,c12+4` tira só fotografias (`c12+4` é a cena 12, 4 s depois de começar); `CENAS=4` refaz uma cena.
 - O dos serviços vai para o site com o nome `marca` e sem a cena do desconto (`SEMOFERTA=1`). Essa cena só se publica quando houver uma data de fim verdadeira.
 - O número «40 % e 61 %» do vídeo de Estudar é do estudo de Roediger e Karpicke (2006, *Psychological Science*, 17(3), 249–255), com a fonte escrita no ecrã. Nenhum outro número entra sem fonte.
 

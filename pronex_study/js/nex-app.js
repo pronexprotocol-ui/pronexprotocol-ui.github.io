@@ -53,7 +53,7 @@ const NEXAPP = (() => {
     [/(onde|como|mandar|enviar|criar|entrar).*(grupo|conversa|chat|mensage)|falar com/, 'As mensagens entre duas pessoas estão em Comunidade, Mensagens. A conversa aberta a todos está em Comunidade, Conversa.', [lig('Abrir as mensagens', '../pronex_link/#conversas')]],
     [/(denunciar|bloquear|assedi|ofensiv)/, 'Em qualquer mensagem ou perfil, toca nos três pontos e escolhe Denunciar ou Bloquear.'],
     [/(ha um|encontrei um|tenho um|reportar).*(erro|problema)|\b(bug|avaria)\b|nao funciona|(dar uma|tenho uma) (sugestao|ideia)/, 'Diz-nos em Perfil, Reportar um problema. Se for num exercício, há um botão debaixo da resposta.', [ir('Abrir o perfil', 'profile')]],
-    [/(contacto|contactar|falar com a pronex|telefone|whatsapp|email da)/, 'Por WhatsApp (912 507 674) ou por email (pronex.protocol@gmail.com). Respondemos em 24 horas, nos dias úteis.', [lig('Contacto', '../contacto.html')]],
+    [/(contactar|^\s*contactos?\W*$|contactos?.{0,12}(pronex|voces|convosco)|(vossos?|qual e o|quais sao os) contactos?|falar com a pronex|(numero|telefone|telemovel).{0,16}pronex|vosso (numero|telefone|telemovel)|whatsapp|email da)/, 'Por WhatsApp (912 507 674) ou por email (pronex.protocol@gmail.com). Respondemos em 24 horas, nos dias úteis.', [lig('Contacto', '../contacto.html')]],
     [/(quem es|o que e|quem e) (o )?nex|es uma ia|inteligencia artificial/, 'Sou o ajudante da PRONEX. Trabalho no teu aparelho, com a matéria da app. Não mando as tuas conversas para lado nenhum.'],
     [/(versao|novidades|o que mudou|atualiza)/, 'As novidades aparecem quando a app se atualiza e ficam em Perfil, Definições, Sobre a app.', [{ t: 'Abrir as definições', a: 'defs' }]],
     [/(convidar|partilhar).*(amigo|colega|app)/, 'Em Perfil, Definições, Convidar colegas: há um link e um código QR.', [{ t: 'Abrir as definições', a: 'defs' }]],
@@ -88,7 +88,7 @@ const NEXAPP = (() => {
     return null;
   }
   // perguntas que são claramente sobre a app, mesmo com nome de matéria pelo meio
-  const daApp = q => { const k = verbos(nrm(q).replace(/^nex[, ]+/, '')); return /\b(app|pronex|perfil|definicoes|avatar|instalar?|ranking|palavra-?passe|portefolio|notificacoes)\b/.test(k) || /^(ola|oi|ei|boas|bom dia|boa (tarde|noite)|obrigad|que horas|que dia|adeus|xau|tchau|hey|fixe|ok)/.test(k) || !!rapido(k) || (/\b(como|onde|posso|consigo|quero|preciso|tens|ha|isto|aqui|minha|meu|meus|minhas|quanto custa|o que sabes|quem es|as|modo|tema)\b/.test(k) && APP.some(x => x[0].test(k))); };
+  const daApp = q => { const k = verbos(nrm(q).replace(/^nex[, ]+/, '')); return /\b(app|pronex|vossos?|vossas?|voces|whatsapp|perfil|definicoes|avatar|instalar?|ranking|palavra-?passe|portefolio|notificacoes)\b/.test(k) || /^contactos?\W*$/.test(k) || /^(ola|oi|ei|boas|bom dia|boa (tarde|noite)|obrigad|que horas|que dia|adeus|xau|tchau|hey|fixe|ok)/.test(k) || !!rapido(k) || (/\b(como|onde|posso|consigo|quero|preciso|tens|ha|isto|aqui|minha|meu|meus|minhas|quanto custa|o que sabes|quem es|as|modo|tema)\b/.test(k) && APP.some(x => x[0].test(k))); };
   /* cultura geral */
   const NAO = /\b(sexo|sexual|porno|nudes?|droga|cocaina|heroina|mdma|canabis|cannabis|bomba|explosiv|arma|pistola|matar|suicid|automutil|anorex|bulimi)\w*/;
   const TIRA = /^(o que (e|sao|foi|foram|significa)|que (e|sao)|quem (e|foi|era|sao|foram)|onde (fica|e|esta|nasceu)|quando (foi|nasceu|morreu|comecou|acabou)|fala-?me (de|do|da|sobre)|explica-?me|sabes (o que e|quem e|quem foi)|define|significado de|historia (de|do|da)|qual (e|foi) (a|o))\s+/;

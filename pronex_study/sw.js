@@ -96,7 +96,7 @@ async function guardarMaterias() {
   for (const k of await caches.keys()) if (k.startsWith(MATERIAS) && k !== DC) await caches.delete(k);
 }
 pxApp({
-  nome: NOME, versao: NUMERO, imagens: '92', codigo: FILES, resto: RESTO, figuras: FIGURAS, limpa: ANTIGO ? /^pronex-study-/ : /^pronex-app-/, depois: guardarMaterias,
+  nome: NOME, versao: NUMERO, imagens: '93', codigo: FILES, resto: RESTO, figuras: FIGURAS, limpa: ANTIGO ? /^pronex-study-/ : /^pronex-app-/, depois: guardarMaterias,
   fora: [
     [(u) => u.origin === 'https://www.gstatic.com' && u.pathname.startsWith('/firebasejs/'), 'pronex-sdk'],   // o Firebase, para abrir com rede fraca
     [(u) => u.origin === 'https://cdn.jsdelivr.net' && u.pathname.startsWith('/pyodide/'), 'pronex-py'],

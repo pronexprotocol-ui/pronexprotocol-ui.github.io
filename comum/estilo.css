@@ -134,7 +134,7 @@ html,html body{overflow-x:clip}
 [data-cor]{--k:var(--azul);--kt:var(--tinta)}
 [data-cor="ceu"]{--k:var(--ceu)}[data-cor="roxo"]{--k:var(--roxo)}[data-cor="lilas"]{--k:var(--lilas)}[data-cor="menta"]{--k:var(--menta)}[data-cor="coral"]{--k:var(--coral)}[data-cor="laranja"]{--k:var(--laranja)}[data-cor="sol"]{--k:var(--sol)}[data-cor="rosa"]{--k:var(--rosa)}
 .pxpn{position:relative;overflow:hidden;background:var(--k);color:var(--kt);border-radius:0 0 var(--r4) var(--r4)}
-.pxpn h1,.pxgr{margin:0;font:800 clamp(2.9rem,1.1rem + 7.6vw,7.4rem)/.9 var(--titulo);letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
+.pxpn h1,.pxgr{margin:0;font:800 clamp(2.9rem,1.1rem + 7.6vw,7.4rem)/1 var(--titulo);letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance}
 .pxpn p{margin:0;font:600 clamp(1.05rem,.95rem + .5vw,1.35rem)/1.4 var(--corpo);max-width:30ch;text-wrap:pretty}
 
 /* ---------- 6. Cartões de cor: título em cima, a peça em baixo ---------- */

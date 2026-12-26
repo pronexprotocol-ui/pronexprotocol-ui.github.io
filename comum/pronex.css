@@ -33,7 +33,7 @@ html body :is(h1,h2,h3){font-family:var(--titulo);letter-spacing:-.02em}
 /* ---------- 2. Painel: a primeira vista de cada ecrã ---------- */
 html body .main{padding-top:calc(var(--barra) + 88px)}
 .pxp9,html body .pagehead{position:relative;display:block;box-sizing:border-box;width:var(--vw,100vw);margin:calc(-1*(var(--barra) + 88px)) calc(50% - var(--vw,100vw)/2) 34px!important;padding:calc(var(--barra) + 118px) max(20px,calc((var(--vw,100vw) - var(--larg))/2)) 44px;border-radius:0 0 var(--r4) var(--r4);background:var(--k,var(--marca));color:var(--tinta);overflow:hidden}
-html body .pagehead h1,.pxp9 h1{margin:0;color:var(--tinta);font:800 clamp(2.5rem,1.2rem + 5.6vw,5.6rem)/.92 var(--titulo);letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
+html body .pagehead h1,.pxp9 h1{margin:0;color:var(--tinta);font:800 clamp(2.5rem,1.2rem + 5.6vw,5.6rem)/1.02 var(--titulo);letter-spacing:-.035em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word}
 .pxp9 h1.longo{font-size:clamp(2.1rem,1.1rem + 4.4vw,4.4rem)}
 /* a palavra mais comprida do título cabe sempre no telemóvel (--pl: quantas letras tem) */
 @media (max-width:760px){.pxp9 h1{font-size:min(clamp(2.9rem,1.1rem + 7.6vw,7.4rem),calc((var(--vw,100vw) - 44px)/(var(--pl,8)*.74)))}.pxp9 h1.longo{font-size:min(clamp(2.1rem,1.1rem + 4.4vw,4.4rem),calc((var(--vw,100vw) - 44px)/(var(--pl,8)*.74)))}}
@@ -529,7 +529,7 @@ html body .nxchat .msg{display:grid;grid-template-columns:60px minmax(0,1fr);gap
 html body .nxchat .msg.me{display:flex;justify-content:flex-end}
 html body .nxchat .msg.me>:first-child{display:none}
 html body .nxchat .msg .txt{display:block;max-width:none;padding:14px 18px;border-radius:8px 24px 24px 24px;background:var(--sup);color:var(--txt);font:500 1.04rem/1.5 var(--corpo)}
-html body .nxchat .msg.me .txt{border-radius:24px 24px 8px 24px;background:var(--marca);color:var(--tinta);font-weight:600}
+html body .nxchat .msg.me>div{max-width:86%}html body .nxchat .msg.me .txt{max-width:none;border-radius:24px 24px 8px 24px;background:var(--marca);color:var(--tinta);font-weight:600}
 html body .nxchat .nxt p{margin:0 0 .6em}html body .nxchat .nxt p:last-child{margin:0}
 html body .nxchat .nxacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 html body .nxchat .nxacts .x8p{min-height:44px;background:var(--acao);color:var(--acao-t)}
@@ -538,7 +538,7 @@ html body .nxchat .x11tq{display:flex;flex-wrap:nowrap!important;gap:8px;margin:
 html body .nxchat .x11tq button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--sup);color:var(--txt);font:700 .96rem/1 var(--corpo);white-space:nowrap}
 html body .composer{display:flex;align-items:center;gap:8px;padding:6px;border:0;border-radius:999px;background:var(--sup2)}
 html body .composer input{flex:1;min-width:0;min-height:48px;padding:0 18px;border:0!important;border-radius:999px;background:none;font:500 1.05rem/1 var(--corpo)}
-html body .composer:focus-within{outline:3px solid var(--foca);outline-offset:2px}
+html body .composer:focus-within{outline:3px solid var(--foca);outline-offset:2px}html body .composer input:focus-visible{outline:0!important}
 .pxenv{display:grid;place-items:center;flex:none;width:48px;height:48px;border:0;border-radius:50%;background:var(--acao);color:var(--acao-t);cursor:pointer;transition:transform .16s var(--sai)}
 .pxenv:active{transform:scale(.92)}.pxenv:disabled{opacity:.4}
 .nxpn .composer{width:min(100%,560px);box-sizing:border-box;background:var(--papel)!important}

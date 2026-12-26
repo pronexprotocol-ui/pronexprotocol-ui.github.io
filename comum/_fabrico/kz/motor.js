@@ -1,7 +1,7 @@
 /* ---------- o motor ---------- */
 // o que se vê do mundo dele: meio corpo (assenta na borda de baixo), corpo inteiro, sentado numa borda (a borda fica a 67,4% da altura) e cara
 const QUADROS = { meio: [-345, -912, 690, 529], corpo: [-300, -940, 600, 960], sentado: [-270, -540, 540, 801], cara: [-118, -896, 240, 240] };
-const FOTO = { parado: 0, entrar: 1.25, acenar: 1, mostrar: 1, apontar: .5, certo: 1.25, errado: 1.6, pensar: .5, falar: .9, vitoria: .95, coroa: 2.5, desenhar: 4.3, ler: 1, procurar: .6, andar: .5, sentar: 2, revelar: 1, apresentar: 0, confiante: 1, chamar: 0, uau: .85 }, OLHA = { ler: .1, desenhar: .15, procurar: .1, 'andar-e': .3, 'certo-e': .2, 'apontar-e': .4, apontar: .4, pensar: .35, andar: .3, vitoria: .2, certo: .2, coroa: .2, entrar: .2 };
+const FOTO = { parado: 0, entrar: 1.25, acenar: 1, mostrar: 1, apontar: .5, certo: 1.25, errado: 1.6, pensar: .5, falar: .9, vitoria: .95, coroa: 2.5, desenhar: 4.3, ler: 1, procurar: .6, andar: .5, sentar: 2, revelar: 1, apresentar: 0, confiante: 1, chamar: 0, uau: .85, explicar: 5.8, indicar: 2.6, cima: 2.4, um: 1, dois: 1, tres: 1, branca: 0, convidar: 0 }, OLHA = { ler: .1, desenhar: .15, procurar: .1, 'andar-e': .3, 'certo-e': .2, 'apontar-e': .4, apontar: .4, pensar: .35, andar: .3, vitoria: .2, certo: .2, coroa: .2, entrar: .2 };
 const novaMola = () => ({ cab: { x: 0, y: 0 }, br: 0, co: 0, fi: [0, 0], v: null });
 // cabelo, brinco, colar e cordões: ficam para trás e chegam depois
 function molas(S, O, dt) { const A = [O.C[0], O.C[1], O.n[0], O.n[1]]; if (!S.v) { S.v = { p: A.slice(), q: [0, 0, 0, 0], a: [0, 0, 0], w: [0, 0, 0] }; return; } const V = S.v; dt = min(dt, .05); const n = max(1, Math.ceil(dt * 120)), h = dt / n;

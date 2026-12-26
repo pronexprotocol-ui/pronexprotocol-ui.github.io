@@ -23,6 +23,8 @@ const AJUDA = (() => {
   // uma pista não pode dizer a resposta: vê se o texto tem lá escrita a opção certa e nenhuma das erradas
   const plano = t => ' ' + String(t || '').replace(/<[^>]+>/g, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9_]+/g, ' ').trim() + ' ';
   const revela = (it, texto, sozinha) => { if (it.tipo !== 'mc') return false; const T = plano(texto), tem = o => { const k = plano(o); return k.trim().length > 2 && (T.includes(k) || (sozinha && k.trim().length > 4 && k.includes(T))); }; return tem(it.opcoes[it.certa]) && (sozinha || !it.opcoes.some((o, i) => i !== it.certa && tem(o))); };
+  // nem numa linha de tabela ou numa frase que junte a opção certa a uma palavra da própria pergunta
+  const denuncia = (it, html) => { if (it.tipo !== 'mc') return false; const K = o => plano(o), certa = K(it.opcoes[it.certa]), P = plano(it.enunciado).trim().split(' ').filter(p => p.length > 5); return certa.trim().length > 2 && String(html).split(/<\/(?:tr|li|p|div)>|[.;](?:\s|<)/).some(x => { const T = K(x); return T.includes(certa) && !it.opcoes.some((o, i) => i !== it.certa && T.includes(K(o))) && P.some(p => !certa.includes(p) && T.includes(' ' + p)); }); };
 
   /* ---------- pistas das disciplinas ---------- */
   function pistas(it, cx, nivelMax) {
@@ -30,7 +32,7 @@ const AJUDA = (() => {
     const nomeia = c && !revela(it, c.nome, true), img = a && !revela(it, a.s, true) ? '<p>' + AULAS.linha(a.s) + '</p>' : '';
     L.push(nomeia ? '<p>Isto é sobre <b>' + E(c.nome) + '</b>.' + (img ? ' Imagina assim:</p>' + img : ' Que regra aprendeste sobre este tópico?</p>') : img ? '<p>Pensa nesta imagem:</p>' + img : '<p>Sublinha na pergunta a palavra que diz o que tens de fazer. Depois compara as opções duas a duas.</p>');
     const t = trecho(a, String(it.enunciado || '') + ' ' + (it.opcoes || []).join(' '), f.texto), onde = t && t.h && !revela(it, t.h, true) ? t.h : '';
-    L.push(!t ? '<p>Abre a matéria: a regra está na primeira parte.</p>' : revela(it, t.c) ? '<p>Abre «Matéria» e lê ' + (onde ? 'a parte <b>' + AULAS.linha(onde) + '</b>' : 'a definição') + '. Procura o que distingue as opções umas das outras.</p>' : '<p><b>' + (onde ? AULAS.linha(onde) : 'A regra') + '</b></p>' + t.c);
+    L.push(!t ? '<p>Abre a matéria: a regra está na primeira parte.</p>' : revela(it, t.c) || denuncia(it, t.c) ? '<p>Abre «Matéria» e lê ' + (onde ? 'a parte <b>' + AULAS.linha(onde) + '</b>' : 'a definição') + '. Procura o que distingue as opções umas das outras.</p>' : '<p><b>' + (onde ? AULAS.linha(onde) : 'A regra') + '</b></p>' + t.c);
     let risca = -1, u = '';
     if (it.tipo === 'mc') {
       const erradas = (it.opcoes || []).map((o, i) => i).filter(i => i !== it.certa), k = erradas.find(i => it.porque && it.porque[i] && !revela(it, it.porque[i], true)); risca = k == null ? erradas[0] : k;
