@@ -34,7 +34,7 @@ O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, a
 | `materias/`, `avatares/` | Desenhos 2D a tinta, com três tons e luz de contorno. |
 | `marca/` | Ícones da app, imagens de arranque do iPhone e capturas para as lojas. |
 | `sons/` | Efeitos de banco de sons (CC0). Origem em `sons/ORIGEM.md`. |
-| `videos/` | `marca`, `boas-vindas` e `materia-<id>`, deitados e ao alto (`-v`). O service worker nunca os guarda. |
+| `videos/` | As três apresentações com voz e legendas (`marca`, `estudar`, `trabalhos`), `boas-vindas` e `materia-<id>`, deitados e ao alto (`-v`). O service worker nunca os guarda. |
 | `_fabrico/` | Como tudo isto se faz. Começa pelo `LEIA-ME.md`. |
 
 ## O site

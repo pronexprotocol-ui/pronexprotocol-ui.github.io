@@ -27,6 +27,8 @@ function ecraTrabalhos() {
   const eu = Loja.eu(), L = emMaos(), paraTi = Loja.paraTi().slice(0, 3), comp = Loja.completo(DB.eu), des = Loja.desafio();
   const abertos = paraTi.length ? paraTi : DB.pedidos.filter(p => p.estado === 'aberto' && p.uid !== DB.eu && Loja.visivel(p)).slice(0, 3);
   let h = pxPainel({ cor: '#FF9A52', fig: '<div class="pxp9-f nex">' + pxNex('desenhar', 620, true) + '</div>', nome: 'Os meus trabalhos', frase: 'Pede ajuda a quem sabe ou faz um pedido de outra pessoa. Cada trabalho acabado fica no teu portefólio.', acoes: '<button type="button" class="pxb1 g" data-a="novo-pedido">Fazer um pedido</button><button type="button" class="pxb1 v" data-a="ir" data-v="pedidos">Ver pedidos abertos</button>' }) + blocoAnuncio();
+  const ver = '<section class="fc-ver"><div><h2>Como funcionam os Trabalhos</h2><p>Do pedido ao portefólio: como se publica, como se escolhe e o que ganha quem faz.</p></div>' + pxFilme('trabalhos', 'Como funcionam os Trabalhos') + '</section>', novo = !L.length;
+  if (novo) h += ver;
   if (L.length) h += '<section class="px-s"><h2>À tua espera</h2><div class="pxpl um">' + L.join('') + '</div></section>';
   h += '<section class="px-s"><h2>Pedidos por área</h2>' + areasPecas() + '</section>';
   h += '<section class="px-s"><div class="px-st"><h2>' + (paraTi.length ? 'Pedidos para as tuas áreas' : 'Os pedidos mais recentes') + '</h2><button type="button" data-a="ir" data-v="pedidos">Ver todos</button></div>' + (abertos.length ? '<div class="grelha">' + abertos.map(p => cartaoPedido(p)).join('') + '</div>' : vazio('Ainda não há pedidos', 'O primeiro pode ser o teu.', '', 'trabalhos')) + '</section>';
@@ -39,6 +41,7 @@ function ecraTrabalhos() {
     h += pxPonteEstudo() ? '<section class="px-s"><h2>Hoje em Estudar</h2>' + pxPonteEstudo() + '</section>' : '';
   }
   if (!L.length && comp.pct < 100) h += '<section class="px-s"><button type="button" class="pxp" data-a="editar-perfil">' + pxPeca('perfil', 60) + '<span><b>' + (eu.disponivel ? 'Acaba o teu perfil' : 'Queres fazer trabalhos?') + '</b><small>' + (eu.disponivel ? comp.pct + '% feito' : 'Diz o que sabes fazer') + '</small></span>' + pxIco('seguinte', 20) + '</button></section>';
+  if (!novo) h += ver;
   let sus = false; try { sus = localStorage.getItem('pl-sus-fechado') === '1'; } catch (e) { /* sem acesso */ }
   if (!Loja.susFeito() && !sus && (Loja.concluidos(DB.eu) + DB.pedidos.filter(p => p.uid === DB.eu && p.estado === 'concluido').length) >= 1) h += '<section class="px-s"><div class="card"><h2>O que achaste da app?</h2><p class="muted">Dez frases, dois minutos. Só se vê a média.</p><div class="acoes"><button type="button" class="btn pri" data-a="sus">Responder</button><button type="button" class="btn" data-a="sus-depois">Agora não</button></div></div></section>';
   return h;

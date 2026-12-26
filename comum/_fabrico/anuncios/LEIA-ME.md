@@ -1,5 +1,17 @@
 # Os vídeos da PRONEX (9.2)
 
+## As três apresentações: Serviços, Estudar e Trabalhos
+Cada uma tem um guião falado (`guiao-<nome>.json`, uma frase por cena) e as suas cenas (`apresenta-<nome>.js`). O que é comum às três está em `apresenta.js`: textos, etiquetas, telemóvel com ecrãs verdadeiros, página por camadas, malha de um modelo 3D e capas.
+1. **Voz:** `python3 voz-guia.py estudar <pasta dos .wav>` grava as frases e escreve `voz-estudar.json`: a duração, o segundo de cada palavra e a boca dele, 60 vezes por segundo. É o modelo Kokoro treinado em português de Portugal (Apache-2.0), com o timbre `am_puck`. Não é a voz do Kaizer; se ele quiser gravar, trocam-se os `.wav` e refaz-se o `.json`.
+2. **Tempo:** cada cena dura o que dura a frase, e cada coisa entra quando ele diz a palavra (`P(frase, 'palavra', n)`). Mudar o guião obriga a rever essas palavras nas cenas.
+3. **3D:** as peças que se mexem (relógio, livro, mala, padaria) são feitas no Blender por `figuras/pecas.py` e chegam a 60 imagens por segundo com `figuras/interpola.py`. A malha do relógio é o modelo verdadeiro, exportado por `pecas_relogio.py`. Onde o movimento é rápido desenham-se fotogramas verdadeiros (`N=189`, juntos com `MAIS=<pasta>`), porque o fluxo ótico deixa fantasmas; `FOLGA=120` dá margem para nada sair do quadro. Confirmar sempre alguns fotogramas do meio antes de gravar.
+4. **Ecrãs:** são fotografias da app a funcionar, com pessoas e trabalhos de exemplo (`seq/ecras`). Se o ecrã mudar na app, tira-se outra fotografia.
+5. **Gravar:** `node filma-apresenta.mjs estudar h` (e `v`). Grava cena a cena a 1920 × 1080 e faz a versão mais leve do site, a capa e as legendas (`.vtt`). `SO=3,12` tira só fotografias; `CENAS=4` refaz uma cena.
+- O dos serviços vai para o site com o nome `marca` e sem a cena do desconto (`SEMOFERTA=1`). Essa cena só se publica quando houver uma data de fim verdadeira.
+- O número «40 % e 61 %» do vídeo de Estudar é do estudo de Roediger e Karpicke (2006, *Psychological Science*, 17(3), 249–255), com a fonte escrita no ecrã. Nenhum outro número entra sem fonte.
+
+## Os outros vídeos
+
 `palco.js` desenha cada fotograma num canvas; `filma.mjs` grava-os com a música e os sons. Não há nada de bancos de imagens; a música e os sons vêm sempre de bancos de sons.
 
 ## Fazer um vídeo
@@ -12,18 +24,17 @@ Cada vídeo sai deitado (1280 × 720) e ao alto (720 × 1280, `-v`), com uma ima
 
 ## Mudar o texto
 - Matérias: a lista `M` no `palco.js` (nome, cor, a pergunta de abertura, o que há lá dentro, um exercício, opções, a certa e os números). Os números têm de ser os verdadeiros: aulas e exercícios contam-se em `pronex_study/disc/`.
-- Serviços (`marca`, `marca-en`, `marca-voz`): `servicos`. Boas-vindas: `boasVindas`.
+- Serviços em inglês (`marca-en`): `servicos`, no `palco.js`. Boas-vindas: `boasVindas`.
 - Capas: a lista `CAPAS` (cor, até quatro palavras, gesto). `CAPAS=1 node filma.mjs` refaz só as capas.
 - `|` separa as linhas; o texto nunca parte sozinho e diminui para caber.
 
-## O vídeo dos serviços
+## O vídeo dos serviços em inglês
 - `CENA=<pasta>` com os 173 fotogramas da peça a montar-se e `GIRA=<pasta>` com os 180 da peça a rodar, feitos por `figuras/interpola.py`. Sem eles, este vídeo não se faz.
 - O texto falado está em `guiao-marca.json`. `voz.py` grava-o e escreve `voz-marca.json`: a duração de cada cena, o segundo de cada palavra (as cenas usam `P(cena, palavra)`) e a boca dele a 60 por segundo. Mudar o guião obriga a rever esses números no `servicos`.
-- `marca-voz` leva a voz e a boca mexe com ela; é uma voz de guia, para ouvir a mensagem (`VOZES=<pasta dos .wav> SAI=<pasta> node filma.mjs marca-voz`). `marca` e `marca-en` são os que vão para o site, só com música e sons.
-- A voz é a «tugão» do projeto Piper: português de Portugal, dados CC0.
+- Os tempos vêm de uma gravação antiga em português; este vídeo leva só música e sons.
 
 ## Regras (Kaizer, 24 e 25-12-2026)
-60 fotogramas por segundo e nada parado. Uma ideia de cada vez, cor sólida, sem texturas nem traços de progresso, PRONEX sempre em cima, «Modelação 3D» numa só linha, frases que dizem uma coisa concreta, o Kaizer em 2D a apresentar, música de banco de sons, cerca de 20 segundos. A PRONEX não se identifica por uma terra.
+60 fotogramas por segundo e nada parado. Uma ideia de cada vez, cor sólida, sem texturas nem traços de progresso, PRONEX sempre em cima, «Modelação 3D» numa só linha, frases que dizem uma coisa concreta, o Kaizer em 2D a apresentar, música de banco de sons, cerca de 20 segundos (as três apresentações são mais longas, porque explicam). A PRONEX não se identifica por uma terra.
 
 ## Ele, nos vídeos
 `eu([[segundo, gesto], …], t, x, altura)` desenha o personagem de `comum/kz.js` no instante certo, sempre igual. Os gestos são os da app. Nunca se usam os desenhos da pasta «Reações».

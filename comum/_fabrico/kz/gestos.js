@@ -4,7 +4,7 @@ function junta(a, b) { if (b === undefined || b === 0 && typeof a === 'object') 
 function meio(a, b, t) { if (typeof a === 'number') return a + ((b === undefined ? a : b) - a) * t; if (Array.isArray(a)) return a.map((v, i) => meio(v, b[i], t)); const o = {}; for (const k in a) o[k] = meio(a[k], b[k], t); return o; }
 const mo = n => ({ ...MAO[n] }), bra = (x, y, z, d, n, m, polo) => { const o = { p: [x, y, z], d, n, m: mo(m) }; if (polo) o.polo = polo; return o; };
 const PE0 = PARADO.pe, noAr = (y, a = 0, b = 0) => [{ p: [-46, y + a, 12], v: -.12, b: .5 }, { p: [46, y + b, -16], v: .14, b: .62 }];
-const BO = { fechada: { w: 20, a: 0, c: .6 }, seria: { w: 15, a: 0, c: .05 }, sorri: { w: 23, a: .42, c: .95, g: .15 }, grande: { w: 26, a: .5, c: 1, g: 1 }, ri: { w: 27, a: .92, c: 1 }, o: { w: 11, a: .55, c: 0, r: 1, d: 0 }, tensa: { w: 19, a: .22, c: -.35 } }, bo = n => ({ x: 0, y: 0, t: 0, r: 0, d: 1, g: 0, ...BO[n] });
+const BO = { fechada: { w: 21, a: 0, c: .8 }, seria: { w: 15, a: 0, c: .05 }, sorri: { w: 22, a: .36, c: .9, g: .9 }, grande: { w: 26, a: .5, c: 1, g: 1 }, ri: { w: 25, a: 1, c: 1 }, o: { w: 11, a: .6, c: 0, r: 1, d: 0 }, tensa: { w: 19, a: .24, c: -.35 } }, bo = n => ({ x: 0, y: 0, t: 0, r: 0, d: 1, g: 0, ...BO[n] });
 cara0.boca.d = 1; cara0.boca.g = 0;
 // um salto como no mundo real: dobra, estica até à ponta dos pés, sobe a travar e cai a acelerar (gravidade de 5300 unidades por segundo ao quadrado, a escala dele), pousa na ponta e dobra outra vez
 const VOO = h => Math.sqrt(2 * h / 5300), NOCHAO = (b = 0) => [{ p: [-50, 0, 12], v: -.14, b }, { p: [50, 0, -2], v: .16, b }], PONTA = NOCHAO(.62), POUSA = NOCHAO(.3), CHAO = NOCHAO(0);

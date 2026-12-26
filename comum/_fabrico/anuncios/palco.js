@@ -3,7 +3,7 @@
    «Modelação 3D» em duas linhas, música e sons só de bancos de sons, e o Kaizer em 2D a apresentar (o personagem de comum/kz.js, desenhado aqui instante a instante).
    Um vídeo é uma lista de cenas: { dur, cor, faz(t, k), passa }. t = segundos dentro da cena; passa = a maneira de entrar.
    filma.mjs abre esta página, chama prepara(nome, formato) e depois pinta(segundo) para cada fotograma. */
-const TI = '#0A0F2C', BR = '#FFFFFF', C = document.getElementById('c'), g = C.getContext('2d'); let W = 1280, H = 720, V = false, CENAS = [], IMG = {}, DUR = 0, LOGO, EVENTOS = [];
+const TI = '#0A0F2C', BR = '#FFFFFF', C = document.getElementById('c'), g = C.getContext('2d'); const ESCALA = +(window.ESCALA || 1), APRESENTA = {}; let W = 1280, H = 720, V = false, CENAS = [], IMG = {}, DUR = 0, LOGO, EVENTOS = [];
 const cl = v => Math.max(0, Math.min(1, v)), fase = (t, a, b) => cl((t - a) / (b - a)), sai = x => 1 - Math.pow(1 - cl(x), 4), entra = x => Math.pow(cl(x), 3), meio = x => { x = cl(x); return x < .5 ? 16 * x ** 5 : 1 - Math.pow(-2 * x + 2, 5) / 2; };
 const mola = x => { x = cl(x); return x === 0 ? 0 : x === 1 ? 1 : Math.pow(2, -9 * x) * Math.sin((x * 7.5 - .75) * 2.0944) + 1; };
 const imagem = u => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { console.error('falta', u); ok(null); }; i.src = u; });
@@ -31,7 +31,7 @@ function peca(im, x, y, tam, o) {
    o.meio: só da cintura para cima, assente na borda de baixo; o.y: onde ficam os pés; o.desce: 0 a 1, sai por baixo */
 function eu(gestos, t, x, alt, o) {
   o = o || {}; const L = []; gestos.forEach((q, i) => { L.push(q); const fim = q[0] + pxKz.dura(q[1]), seg = gestos[i + 1]; if (!CICLO.has(q[1]) && (!seg || seg[0] > fim)) L.push([fim, 'parado']); }); let i = 0; while (i < L.length - 1 && t >= L[i + 1][0]) i++;
-  const Q = pxKz.QUADROS[o.meio ? 'meio' : 'corpo'], z = alt / 895, w = Q[2] * z, h = Q[3] * z, d = t - L[i][0], ant = L[i - 1], base = o.meio ? H + 2 : (o.y || H * .965) + 46 * z, sobe = L[0][1] === 'entrar' ? 1 : sai((t - (o.a || 0)) / .7);
+  const Q = pxKz.QUADROS[o.meio ? 'meio' : 'corpo'], z = alt / 895, w = Q[2] * z, h = Q[3] * z, d = t - L[i][0], ant = L[i - 1], base = o.meio ? H + 2 : (o.y || H * (V ? .952 : .945)) + 46 * z, sobe = L[0][1] === 'entrar' ? 1 : sai((t - (o.a || 0)) / .7);
   pxKz.instante(g, { gesto: L[i][1], t: Math.max(0, d), quadro: o.meio ? 'meio' : 'corpo', x: x - w / 2, y: base - h + (1 - sobe) * h * 1.1 + (o.desce || 0) * h * 1.15, w, relogio: 1.3, coroa: L.slice(0, i).some(q => q[1] === 'coroa'), fala: o.fala, ...(ant && d < .3 ? { de: ant[1], deT: L[i][0] - ant[0] + d, mistura: d / .3 } : {}) });
 }
 const CICLO = new Set(['parado', 'mostrar', 'apontar', 'apontar-e', 'pensar', 'falar', 'desenhar', 'ler', 'procurar', 'andar', 'andar-e', 'sentar', 'apresentar', 'apresentar-e', 'confiante', 'chamar']);
@@ -142,10 +142,10 @@ function servicos(en) {
   a = cenaVoz(8, '#5B7CFF', (t, b) => { const L = [[0, T('O teu negócio|merece um|site assim', 'Your business|deserves a site|like this')], [P(8, 8) - .1, T('Fala|connosco', 'Talk|to us')]]; if (V) { titulos(L, t, W / 2, H * .25, 150, W * .88); eu([[0, 'apresentar'], [P(8, 8) - .2, 'chamar']], t, W / 2, 980, { meio: 1, a: .05, fala: b }); } else { titulos(L, t, W * .07, H * .55, 150, W * .5, { al: 'left' }); eu([[0, 'confiante'], [P(8, 8) - .2, 'chamar']], t, W * .77, 1000, { meio: 1, a: .05, fala: b }); } }, 'porta', 1.5); som(a + .1, 'abrir'); som(a + P(8, 8), 'vitoria');
 }
 // a andar da esquerda para a direita, sem os pés escorregarem: x em píxeis
-function pxKzAnda(x, alt, gesto, t, b, d, de, deT) { const Q = pxKz.QUADROS.corpo, z = alt / 895, w = Q[2] * z, h = Q[3] * z; pxKz.instante(g, { gesto, t, quadro: 'corpo', x: x - w / 2, y: H * .965 + 46 * z - h, w, relogio: 1.3, fala: b, ...(d < .3 ? { de, deT, mistura: d / .3 } : {}) }); }
+function pxKzAnda(x, alt, gesto, t, b, d, de, deT) { const Q = pxKz.QUADROS.corpo, z = alt / 895, w = Q[2] * z, h = Q[3] * z; pxKz.instante(g, { gesto, t, quadro: 'corpo', x: x - w / 2, y: H * (V ? .952 : .945) + 46 * z - h, w, relogio: 1.3, fala: b, ...(d < .3 ? { de, deT, mistura: d / .3 } : {}) }); }
 /* ---------- boas-vindas: ele mostra o que há na app ---------- */
 function boasVindas() {
-  CENAS = []; const par = (cor, gestos, tit, sub, i) => junta(2.9, cor, t => { if (V) { texto(tit, W / 2, H * .2, 132, W * .88, { s: t - .15 }); texto(sub, W / 2, H * .305, 54, W * .86, { s: t - .4, ent: 1.12 }); eu(gestos, t, W / 2, i === 1 ? 580 : 760); } else { const d = i % 2; eu(gestos, t, d ? W * .24 : W * .77, 570); texto(tit, d ? W * .46 : W * .07, H * .46, 116, W * .46, { s: t - .15, al: 'left' }); texto(sub, d ? W * .46 : W * .07, H * .68, 44, W * .44, { s: t - .4, al: 'left', ent: 1.16 }); } });
+  CENAS = []; const par = (cor, gestos, tit, sub, i) => junta(2.9, cor, t => { if (V) { texto(tit, W / 2, H * .2, 132, W * .88, { s: t - .15 }); texto(sub, W / 2, H * .305, 54, W * .86, { s: t - .4, ent: 1.12 }); eu(gestos, t, W / 2, i === 1 ? 580 : i === 2 ? 700 : 760); } else { const d = i % 2; eu(gestos, t, d ? W * .24 : W * .77, 570); texto(tit, d ? W * .46 : W * .07, H * .46, 116, W * .46, { s: t - .15, al: 'left' }); texto(sub, d ? W * .46 : W * .07, H * .68, 44, W * .44, { s: t - .4, al: 'left', ent: 1.16 }); } });
   junta(3.4, '#5B7CFF', t => { if (V) { texto('Olá! Bem-vindo|à PRONEX', W / 2, H * .24, 124, W * .88, { s: t - .15 }); eu([[0, 'entrar'], [1.45, 'acenar']], t, W / 2, 760); } else { texto('Olá!|Bem-vindo|à PRONEX', W * .06, H * .55, 130, W * .47, { s: t - .15, al: 'left' }); eu([[0, 'entrar'], [1.45, 'acenar']], t, W * .77, 570); } });
   par('#6DBBFF', [[-2.2, 'ler']], 'Aprende', 'Aulas de 2 minutos,|com um exemplo resolvido', 0); par('#35D6A4', [[0, 'pensar'], [1, 'certo']], 'Treina', 'Exercícios com números|sempre novos', 1); par('#FFCC33', [[-.2, 'coroa']], 'Sobe de liga', 'Cada resposta certa|dá-te pontos', 2); par('#FF9A52', [[-1.7, 'desenhar']], 'Trabalha', 'Pede ajuda num projeto|ou faz o de outra pessoa', 3); par('#FF8CC6', [[0, 'procurar']], 'Pergunta', 'Alguém já teve|a mesma dúvida', 4);
   junta(3.4, '#5B7CFF', t => { if (V) { texto('Por onde|começas?', W / 2, H * .24, 160, W * .86, { s: t - .15 }); eu([[0, 'pensar'], [1.4, 'mostrar']], t, W / 2, 760); } else { texto('Por onde|começas?', W * .06, H * .55, 140, W * .42, { s: t - .15, al: 'left' }); eu([[0, 'pensar'], [1.4, 'apontar-e']], t, W * .77, 570); } });
@@ -163,6 +163,7 @@ function personagem() {
 /* ---------- as capas: o que se vê antes de carregar em «ver». Ele em grande, poucas palavras e uma figura; o canto de baixo, à esquerda, fica livre para o botão ---------- */
 const CAPAS = { 'marca': ['#5B7CFF', 'Pedidos|às 23 h?', 'certo'], 'marca-en': ['#5B7CFF', 'Orders|at 11 pm?', 'certo'], 'boas-vindas': ['#FFCC33', 'Começa|por aqui', 'acenar', 'foguetao'], mat: ['#5B7CFF', 'Quem é|eleito?', 'apontar-e'], filosofia: ['#B7A8FF', 'Escolheste|mesmo?', 'pensar'], portugues: ['#FF9452', 'Lê nas|entrelinhas', 'ler'], ingles: ['#FF7D8B', 'Let’s|talk!', 'chamar'], desenho: ['#FF8CC6', 'Aprende|a ver', 'desenhar'], teologia: ['#35D0B2', 'Fé ou|razão?', 'mostrar'], modelacao3d: ['#4FE0A0', 'Tudo em 3D', 'confiante'], python: ['#5CB8FF', 'O teu|programa', 'certo'], psicologia: ['#C79BFF', 'Porque|fizeste isso?', 'falar'], hca: ['#FFB84D', 'De que|época é?', 'procurar'] };
 function capa(nome) {
+  if (APRESENTA[nome]) return capaAP(nome);
   const k = nome.replace('-voz', '').replace('materia-', ''), [cor, tx, gesto] = CAPAS[k], t = pxKz.FOTO[gesto.replace('-e', '')], m = /^marca/.test(k); g.fillStyle = cor; g.fillRect(0, 0, W, H); marca();
   const L = gesto === 'desenhar' ? (V ? .66 : .77) : /-e$/.test(gesto) ? (V ? .64 : .77) : V ? .56 : .76, alt = V ? 1240 : 1080, tel = () => { const x = V ? W * .24 : W * .45, y = V ? H * .5 : H * .735, a = V ? 400 : 340; telemovel(x, y, a, (l, h) => { g.fillStyle = '#2B3BB5'; g.fillRect(0, 0, l, h); linha('23:00', l / 2, h * .27, l * .3, BR, '800 ', 'center'); peca(IMG.loja, l / 2, h * .74, l * .6, { s: 9, quieta: 1, semchao: 1 }); }, { r: -.09 }); aviso(x + (V ? 24 : 0), y - a * .02, V ? 300 : 290, /en$/.test(k) ? 'New order' : 'Pedido novo', /en$/.test(k) ? 'Just now' : 'Agora mesmo', 9); };
   if (V && m) { eu([[-t, gesto]], 0, W * .62, 1080, { meio: 1, a: -2 }); tel(); } else { if (m) tel(); else if (IMG.f) peca(IMG.f, V ? W * .22 : W * .42, V ? H * .47 : H * .74, V ? 270 : 300, { s: 9, quieta: 1, r: -6 }); eu([[-t, gesto]], 0, W * L, alt, { meio: 1, a: -2 }); }
@@ -170,18 +171,19 @@ function capa(nome) {
 }
 const fotoCapa = nome => { capa(nome); return C.toDataURL('image/png').slice(22); };
 async function prepara(nome, formato) {
-  V = formato === 'v'; W = C.width = V ? 720 : 1280; H = C.height = V ? 1280 : 720; g.imageSmoothingQuality = 'high'; EVENTOS = []; IMG = {}; await document.fonts.load('800 80px B', 'Aãç€∞'); await document.fonts.ready; LOGO = await imagem(R + 'comum/logo.webp');
+  V = formato === 'v'; W = V ? 720 : 1280; H = V ? 1280 : 720; C.width = W * ESCALA; C.height = H * ESCALA; g.setTransform(ESCALA, 0, 0, ESCALA, 0, 0); g.imageSmoothingQuality = 'high'; EVENTOS = []; IMG = {}; await document.fonts.load('800 80px B', 'Aãç€∞'); await document.fonts.load('600 30px I', 'Aãç'); await document.fonts.ready; LOGO = await imagem(R + 'comum/logo.webp');
   const id = nome.replace('materia-', '');
-  if (M[id]) { IMG.f = await imagem(mat(id)); for (const [i, d] of M[id].d.entries()) IMG['d' + i] = await imagem(obj(d[0])); materia(id); }
+  if (APRESENTA[nome]) { COMVOZ = true; FALAS = []; RELOGIO = 0; CENAS = []; VOZ = await (await fetch('voz-' + nome + '.json')).json(); await APRESENTA[nome].prepara(); APRESENTA[nome].cenas(); }
+  else if (M[id]) { IMG.f = await imagem(mat(id)); for (const [i, d] of M[id].d.entries()) IMG['d' + i] = await imagem(obj(d[0])); materia(id); }
   else if (/^marca/.test(nome)) { COMVOZ = /voz$/.test(nome); FALAS = []; VOZ = await (await fetch('voz-marca.json')).json(); const pasta = (u, n) => Promise.all(Array.from({ length: n }, (_, i) => imagem(u + String(i).padStart(3, '0') + '.webp'))); IMG.q = await pasta(CENA60, 173); IMG.g = await pasta(GIRA, 180); IMG.real = await imagem(R + 'imagens/projeto-lifecatch.jpg'); for (const [k, n] of Object.entries({ loja: 'loja', etiqueta: 'etiqueta', foguetao: 'foguetao', t0: 'cafe', t1: 'foto', t2: 'beleza', n0: 'cafe', n1: 'mala', n2: 'calendario' })) IMG[k] = await imagem(obj(n)); servicos(/en$/.test(nome)); }
   else if (nome === 'personagem') personagem(); else { IMG.f = await imagem(obj('foguetao')); boasVindas(); }
-  DUR = CENAS.reduce((a, c) => a + c.dur, 0); return { dur: DUR, w: W, h: H, eventos: EVENTOS, falas: COMVOZ && /^marca/.test(nome) ? FALAS : [], inicios: CENAS.map((c, i) => +CENAS.slice(0, i).reduce((a, q) => a + q.dur, 0).toFixed(2)) };
+  DUR = CENAS.reduce((a, c) => a + c.dur, 0); return { dur: DUR, w: W, h: H, eventos: EVENTOS, falas: COMVOZ && (/^marca/.test(nome) || APRESENTA[nome]) ? FALAS : [], inicios: CENAS.map((c, i) => +CENAS.slice(0, i).reduce((a, q) => a + q.dur, 0).toFixed(2)) };
 }
 // uma cena, com a câmara a aproximar-se devagar para nada ficar parado
-function cena(c, t, z) { g.fillStyle = c.cor; g.fillRect(0, 0, W, H); g.save(); const e = 1 + .028 * t / c.dur + (z || 0); g.translate(W / 2, H * .56); g.scale(e, e); g.translate(-W / 2, -H * .56); c.faz(t); g.restore(); }
+function cena(c, t, z) { g.fillStyle = c.cor; g.fillRect(0, 0, W, H); g.save(); const e = 1 + (c.fixo ? 0 : .028 * t / c.dur) + (z || 0); g.translate(W / 2, H * .56); g.scale(e, e); g.translate(-W / 2, -H * .56); c.faz(t); g.restore(); }
 function pinta(s) {
   let a = 0, i = 0; while (i < CENAS.length - 1 && s >= a + CENAS[i].dur) a += CENAS[i++].dur; const t = s - a, c = CENAS[i], ant = CENAS[i - 1], T = .58;
-  if (ant && t < T) { // a cena anterior continua por baixo e afasta-se enquanto a cor nova entra
+  if (ant && t < T && c.passa !== 'nada') { // a cena anterior continua por baixo e afasta-se enquanto a cor nova entra
     const k = t / T; cena(ant, ant.dur + t, .10 * meio(k)); marca(corMarca(ant)); g.save(); g.beginPath(); (PASSA[c.passa] || PASSA[ORDEM[i % ORDEM.length]])(k, i); g.clip(); cena(c, t); marca(corMarca(c)); g.restore();
   } else { cena(c, t); marca(corMarca(c)); }
 }

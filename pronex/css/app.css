@@ -947,7 +947,7 @@ input,select,textarea{border-radius:16px}
 .x10front{background:var(--x8-yel,#FFC93C);color:#090C18;box-shadow:0 8px 0 #C99A1E;justify-content:center;text-align:center}
 .x10front h2{font:800 clamp(26px,7vw,34px)/1.1 var(--x8-head,inherit);margin:0;text-wrap:balance}
 .x10front p{margin:0;font-weight:600;opacity:.75}.x10front em{font-style:normal;font-weight:800;font-size:13px;opacity:.6;margin-top:10px}
-.x10back{background:#1B1F38;color:#F4F2FF;box-shadow:0 8px 0 #9178E6;transform:rotateY(180deg)}
+.x10back{--c1:#4FE3F7;--c1b:rgba(0,229,255,.14);--c2:#4FEBB4;--c2b:rgba(46,230,166,.14);--c3:#FFCC5C;--c3b:rgba(254,188,46,.14);--c4:#DDA0FF;--c4b:rgba(180,110,255,.2);background:#1B1F38;color:#F4F2FF;box-shadow:0 8px 0 #9178E6;transform:rotateY(180deg)}
 .x10card.on .x10front{transform:rotateY(-180deg)}.x10card.on .x10back{transform:rotateY(0)}
 .x10t{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
 .x10form{font-size:18px;color:#F4F2FF}.x10form .ln{flex-wrap:wrap}

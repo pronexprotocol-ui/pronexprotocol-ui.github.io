@@ -107,7 +107,7 @@ img,canvas{max-width:100%}h1,h2,h3,p{overflow-wrap:break-word}
 .pxfil.filme{max-width:none;margin:0}
 .filmes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px 18px}
 .filmes figure{margin:0;min-width:0}.filmes figcaption{margin-top:12px}.filmes b{display:block;font:800 1.25rem/1.15 var(--titulo)}.filmes small{display:block;margin-top:4px;font:600 1rem/1.4 var(--corpo);color:var(--txt2)}
-.cinema{width:min(1100px,94vw);max-width:none;padding:0;border:0;border-radius:var(--r3);background:#000;overflow:hidden}
+.cinema{width:min(1100px,94vw,calc(92dvh*16/9));max-width:none;padding:0;border:0;border-radius:var(--r3);background:#000;overflow:hidden}
 .cinema video{display:block;width:100%;height:auto}
 .cinema.alto{width:min(94vw,calc(86dvh*9/16))}.cinema.alto video{aspect-ratio:9/16}
 .cinema::backdrop{background:rgba(10,15,44,.8);backdrop-filter:blur(10px)}

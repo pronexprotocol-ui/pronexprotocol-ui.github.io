@@ -1,7 +1,7 @@
 /* a cabeça: um volume a sério (secções por altura), por isso o queixo, a maçã do rosto e a orelha mudam de sítio certos quando ele roda */
 const HE = .86;   // tamanho da cabeça em relação ao corpo
 // altura, meia largura, profundidade à frente, centro
-const NIV = [[-66, 68, 70, -2], [-34, 71, 75, -2], [-8, 69.5, 69, -2], [12, 69, 72, 0], [34, 65, 67, 5], [54, 58, 56, 14], [70, 45.5, 43, 28], [83, 31, 29, 41], [91.5, 18.5, 18, 50], [96, 7, 10, 56]];
+const NIV = [[-66, 68, 70, -2], [-34, 71, 75, -2], [-8, 69.5, 69, -2], [12, 69, 72, 0], [33, 64.5, 67, 5], [52, 56.5, 56, 14], [68, 43, 43, 28], [82, 27.5, 29, 41], [91.5, 15, 18, 50], [96.5, 5.5, 10, 56]];
 function nivel(y) { let i = 0; while (i < NIV.length - 2 && y > NIV[i + 1][0]) i++; const a = NIV[i], b = NIV[i + 1], k = clamp((y - a[0]) / (b[0] - a[0]), 0, 1); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; }
 function faceZ(x, y) { const [w, d, z] = nivel(y), u = min(.985, abs(x) / w); return z + d * Math.pow(1 - Math.pow(u, 2.3), 1 / 2.3); }
 function cabeca(g, M, C, f, mola) {
@@ -47,27 +47,32 @@ function rosto(g, K, f) {
   for (const s of [-1, 1]) olho(g, K, f, s);
   boca(g, K, f);
 }
-// 5. olhos: amêndoa, pálpebra de cima cheia, íris roxa meio coberta. Quem lhes dá a expressão são as sobrancelhas
+// 5. olhos: redondos em cima, com os dois cantos à mesma altura (nunca puxados para cima); a pestana engrossa para fora e acaba num bico curto
 function olho(g, K, f, s) {
   const { pinta, risca, dentro, F } = K, i = s < 0 ? 0 : 1, a = f.olho[i], h = suave((f.rir - .3) / .4), E = (x, y) => F(s * x, y);
-  const X = [17, 24, 34, 44.5, 53], C = [6, -3, -8, -7.2, 0], B = [6.6, 10, 10.8, 7.8, 1.2], fe = [7, 9.6, 10.4, 8, 3], ri = [8, 1, -4, -1.2, 6];   // cima, baixo, fechado, a rir
-  const cy = X.map((_, k) => lerp(lerp(fe[k], C[k] - max(0, a - 1) * [0, 14, 20, 16, 4][k], min(1, a)), ri[k], h)), cima = X.map((x, k) => E(x, cy[k])), baixo = X.map((x, k) => E(x, lerp(lerp(fe[k], B[k] + max(0, a - 1) * [0, 6, 8, 6, 0][k], min(1, a * 1.4)), ri[k] + 1, h))), aberto = a * (1 - h), pele = '#5E2C17';
-  if (aberto > .12) { const c = forma([[...cima[0], 1], cima[1], cima[2], cima[3], [...cima[4], 1], baixo[3], baixo[2], baixo[1]]); pinta(c, '#F6F2FB'); dentro(c, () => {
-      const ix = 35 + f.olhar[0] * 9.5 * s, iy = .8 + f.olhar[1] * 5, [cx, y0] = E(ix, iy), l = E(ix - 11, iy), r = E(ix + 11, iy), rx = hyp(r[0] - l[0], r[1] - l[1]) / 2 * .8, ry = 9.8 * HE; g.save(); g.translate(cx, y0); g.rotate(Math.atan2(r[1] - l[1], r[0] - l[0]) + (s < 0 ? PI : 0));
+  const X = [14.5, 22, 33, 45, 54], C = [4, -6.2, -10.6, -8.4, 2.6], B = [6.2, 10.2, 11.8, 10, 4.6], fe = [6.6, 9.6, 11, 9.8, 6], ri = [7, -.6, -5.4, -2.6, 6.4];   // cima, baixo, fechado, a rir
+  const cy = X.map((_, k) => lerp(lerp(fe[k], C[k] - max(0, a - 1) * [0, 16, 22, 18, 4][k], min(1, a)), ri[k], h)), cima = X.map((x, k) => E(x, cy[k])), baixo = X.map((x, k) => E(x, lerp(lerp(fe[k], B[k] + max(0, a - 1) * [0, 6, 8, 6, 0][k], min(1, a * 1.4)), ri[k] + 1, h))), aberto = a * (1 - h), pele = '#5E2C17';
+  if (aberto > .12) { const c = forma([[...cima[0], 1], cima[1], cima[2], cima[3], [...cima[4], 1], baixo[3], baixo[2], baixo[1]]); pinta(c, '#F7F4FB'); dentro(c, () => {
+      const ix = 33.5 + f.olhar[0] * 9 * s, iy = .2 + f.olhar[1] * 5.5, [cx, y0] = E(ix, iy), l = E(ix - 11, iy), r = E(ix + 11, iy), rx = hyp(r[0] - l[0], r[1] - l[1]) / 2 * .9, ry = 12.2 * HE; g.save(); g.translate(cx, y0); g.rotate(Math.atan2(r[1] - l[1], r[0] - l[0]) + (s < 0 ? PI : 0));
       const el = (x, y, a, b, cor) => { g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fillStyle = cor; g.fill(); };
-      el(0, 0, rx + 1.3, ry + 1.3, T); el(0, 0, rx, ry, COR.iris[0]); el(0, ry * .3, rx * .84, ry * .66, COR.iris[1]); el(0, ry * .66, rx * .5, ry * .26, COR.iris[2]); el(0, 0, rx * .42, ry * .46, T); el(-rx * .36, -ry * .4, rx * .3, ry * .27, '#fff'); el(rx * .42, ry * .36, rx * .15, ry * .13, '#fff'); g.restore();
-      pinta(forma([E(12, -26), E(60, -26)].concat(X.map((x, k) => E(x, cy[k] + 4.2)).reverse())), 'rgba(34,16,70,.42)'); }); }
-  // pálpebra de cima: fina no canto de dentro, cheia no de fora, com uma ponta curta
-  risca([E(13.5, cy[0] + .8), cima[0], cima[1], cima[2], cima[3], cima[4], E(56, cy[4] - .6)], h > .5 || aberto < .15 ? [0, 2.4, 4.2, 5, 4.6, 3, 0] : [0, 1.8, 4, 5, 4.8, 3.4, 0]);
-  if (aberto > .3) { risca([baixo[4], baixo[3], baixo[2], E(27, 11.8)], [1, 1.8, 1.2, 0], pele); risca([E(26, cy[1] - 6), E(36, cy[2] - 5.4), E(50, cy[3] - 4.4)], [0, 1.6, 0], pele); }
-  const b = f.sobr[i], ang = f.sobA[i], S = (x, y, c) => [...E(x, y - b * 8 + ang * (36 - x) * .3), c]; pinta(forma([S(12, -13.5, 1), S(11.5, -21.5, 1), S(28, -27.5), S(45, -30.5), S(56, -27), S(65, -17.5, 1), S(53, -21.6), S(42, -22.6), S(27, -18.6)]), '#1A1012');
+      el(0, 0, rx + 1.2, ry + 1.2, T); el(0, 0, rx, ry, COR.iris[0]); el(0, ry * .28, rx * .86, ry * .68, COR.iris[1]); el(0, ry * .62, rx * .56, ry * .3, COR.iris[2]); el(0, ry * .04, rx * .4, ry * .42, T); el(-rx * .34, -ry * .4, rx * .3, ry * .25, '#fff'); el(rx * .4, ry * .42, rx * .15, ry * .12, '#fff'); g.restore();
+      pinta(forma([E(9, -30), E(62, -30)].concat(X.map((x, k) => E(x, cy[k] + 4.4)).reverse())), 'rgba(24,18,60,.34)'); }); }
+  // pestana de cima: fina no canto de dentro, cheia no de fora, e o bico sai para o lado, não para cima
+  const ab = h > .5 || aberto < .15; risca([E(12.5, cy[0] + 1.4), cima[0], cima[1], cima[2], cima[3], cima[4], E(59.5, cy[4] + (ab ? 1.6 : -.4))], ab ? [0, 2.2, 4.4, 5.2, 4.8, 3.2, 0] : [0, 1.8, 4, 5.2, 5.6, 4.8, 0]);
+  if (!ab) risca([E(50, cy[3] + 3), E(55, cy[4] - 2.4), E(58.5, cy[4] + 1)], [0, 3.6, 0]);
+  if (aberto > .3) { risca([baixo[4], baixo[3], baixo[2], E(24, 11.6)], [2, 2, 1.2, 0], '#3A1A10'); risca([E(20, cy[1] - 6.4), E(33, cy[2] - 6.4), E(47, cy[3] - 5.6), E(55, cy[3] + .4)], [0, 1.7, 1.5, 0], pele); }
+  const b = f.sobr[i], ang = f.sobA[i], S = (x, y, c) => [...E(x, y - b * 7 + ang * (36 - x) * .3), c]; pinta(forma([S(10.5, -15.5, 1), S(10, -25, 1), S(26, -30), S(43, -32), S(56, -28.4), S(68, -18.4, 1), S(54, -23), S(41, -24.6), S(25, -21.6)]), '#1A1012');
 }
+// boca: a linha de cima é quase direita, os cantos são vincos curtos e um lado sobe mais do que o outro; em baixo a curva é larga e baixa, nunca um «U»
 function boca(g, K, f) {
-  const { pinta, risca, dentro, F } = K, b = f.boca, w = b.w, y = 60 + (b.y || 0), t = b.t || 0, U = (x, dy, k) => { const p = F(x + (b.x || 0), y + dy + x * t); return k ? [...p, 1] : p; }, pele = '#5E2C17';
-  if (b.a < .06) { risca([U(-w, -b.c * 6), U(-w * .55, b.c * 1.4), U(0, b.c * 2.6), U(w * .55, b.c * 1.2), U(w, -b.c * 6.5)], [1.2, 3, 2.6, 3.2, 1.4]); if (b.c > .2) { risca([U(w + 1.5, -b.c * 8 - 4), U(w + 3.5, -b.c * 6), U(w + 1, -b.c * 3)], [0, 2.4, 0], pele); } risca([U(-6, 11), U(0, 12.2), U(6, 11)], [0, 2.2, 0], pele); return; }
-  const h = b.a * 27, r = b.r || 0, d = b.g || 0, cima = [U(-w, -b.c * 7, r <= .5), U(-w * .55, -b.c * 1 - r * 4), U(0, b.c * 1.6 - r * 7), U(w * .55, -b.c * 1 - r * 4), U(w, -b.c * 7.6, r <= .5)], baixo = [U(w * .8, h * .42), U(w * .42, h * .9), U(0, h), U(-w * .42, h * .9), U(-w * .8, h * .42)];
-  const c = forma(cima.concat(baixo)); g.strokeStyle = T; g.lineWidth = 5; g.lineJoin = 'round'; g.stroke(c); pinta(c, '#3E0E1F'); dentro(c, () => { if (h > 9 && d < .7) pinta(forma([U(-w * .5, h * .74), U(0, h * .6), U(w * .5, h * .74), U(w * .5, h * 1.3), U(-w * .5, h * 1.3)]), '#D9566B'); if (b.d !== 0) { const l = lerp(min(h * .42, 7.5), h + 6, d); pinta(forma([U(-w * 1.1, -16), U(-w * 1.02, -b.c * 7 + l * .7), U(-w * .5, l), U(0, l + 1.4), U(w * .5, l), U(w * 1.02, -b.c * 7 + l * .7), U(w * 1.1, -16)]), '#FBF7F2'); if (d > .5) { risca([U(-w * .86, -b.c * 2 + h * .2), U(-w * .4, h * .5), U(0, h * .56), U(w * .4, h * .5), U(w * .86, -b.c * 2 + h * .2)], [0, 1.6, 1.8, 1.6, 0], '#B7A9B4'); } } });
-  if (h > 5) risca([U(-7, h + 8), U(0, h + 9.2), U(7, h + 8)], [0, 2.2, 0], pele); if (b.c > .5) { risca([U(-w - 2, -b.c * 9 - 3), U(-w - 4, -b.c * 6.5), U(-w - 2, -b.c * 3)], [0, 2.4, 0], pele); risca([U(w + 2, -b.c * 9.6 - 3), U(w + 4, -b.c * 7), U(w + 2, -b.c * 3.6)], [0, 2.4, 0], pele); }
+  const { pinta, risca, dentro, F } = K, b = f.boca, w = b.w, y = 59 + (b.y || 0), t = (b.t || 0) - .045 * max(0, b.c), U = (x, dy, k) => { const p = F(x + (b.x || 0) + 1.5, y + dy + x * t); return k ? [...p, 1] : p; }, pele = '#5E2C17', v = b.c;
+  if (b.a < .06) { risca([U(-w, -v * 2.2), U(-w * .5, v * .9), U(0, v * 1.7), U(w * .55, v * .3), U(w, -v * 3.6)], [1, 2.8, 2.6, 3, 1.2]); if (v > .2) { risca([U(w - 1.5, -v * 5.6), U(w + 1.8, -v * 4), U(w + .8, -v * 1.2)], [0, 3, 0], T); risca([U(-w + 1, -v * 3.6), U(-w - 1.4, -v * 2.4), U(-w - .4, -v * .2)], [0, 2.4, 0], T); } risca([U(-6, 11.4), U(0, 12.6), U(6, 11.4)], [0, 2.4, 0], pele); return; }
+  const h = b.a * 24, r = b.r || 0, d = b.g || 0, k = r <= .5, cima = [U(-w, -v * 2.6, k), U(-w * .5, -v * .4 - r * 4), U(0, v * .6 - r * 6.5), U(w * .5, -v * 1 - r * 4), U(w, -v * 4, k)], q = lerp(.87, .8, r), baixo = [U(w * q, h * .4), U(w * .5, h * .9), U(0, h * 1.03), U(-w * .5, h * .92), U(-w * q, h * .46)];
+  const c = r > .6 ? forma(Array.from({ length: 12 }, (_, i) => { const e = i / 12 * 2 * PI; return U(cos(e) * w * .92, h * .36 + sin(e) * h * (sin(e) > 0 ? .72 : .66)); })) : forma(cima.concat(baixo)); g.strokeStyle = T; g.lineWidth = 4.6; g.lineJoin = 'round'; g.stroke(c); pinta(c, '#3E0E1F'); dentro(c, () => {
+    if (h > 9 && d < .7) { pinta(forma([U(-w * .56, h * .8), U(-w * .2, h * .6), U(w * .24, h * .6), U(w * .58, h * .8), U(w * .5, h * 1.4), U(-w * .5, h * 1.4)]), '#D9566B'); if (h > 17 && r < .4) pinta(forma([U(-w * .8, h * .84), U(0, h * .97), U(w * .8, h * .84), U(w * .7, h * 1.4), U(-w * .7, h * 1.4)]), '#EFE7E4'); }
+    if (b.d !== 0) { const l = lerp(min(h * .38, 7), h + 6, d); pinta(forma([U(-w * 1.1, -18), U(-w * 1.04, -v * 2 + l * .72), U(-w * .5, l * .98), U(0, l * 1.04), U(w * .5, l * .96), U(w * 1.04, -v * 3 + l * .7), U(w * 1.1, -18)]), '#FBF8F4'); if (d > .5) { risca([U(-w * .9, h * .34), U(-w * .4, h * .5), U(0, h * .55), U(w * .4, h * .48), U(w * .92, h * .26)], [0, 1.4, 1.7, 1.4, 0], '#B9ADB6'); for (const x of [-.44, -.15, .15, .44]) risca([U(w * x, h * .02), U(w * x * 1.02, h * .34)], [0, 1, 0], '#D8CED2'); risca([U(-w * .7, h * .86), U(0, h * .98), U(w * .7, h * .84)], [0, 3, 0], '#DCD0D3'); } } });
+  if (v > .3 && r < .5) { risca([U(-w + .5, -v * 5.4), U(-w - 2.2, -v * 2.8), U(-w - .6, -v * .2)], [0, 3, 0], T); risca([U(w - .5, -v * 7.4), U(w + 2.6, -v * 4.4), U(w + .8, -v * 1.2)], [0, 3.4, 0], T); }
+  if (h > 5) risca([U(-7, h + 7.6), U(0, h + 9), U(7, h + 7.4)], [0, 2.4, 0], pele);
 }
 function topo(g, K, f) {
   const { pinta, risca, contorno, dentro, faixa, Q, F, H, cap, arco, yaw } = K, v0 = -PI / 2 - yaw, v1 = PI / 2 - yaw, perto = yaw < 0 ? 1 : -1;

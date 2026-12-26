@@ -5,14 +5,14 @@ import { createRequire } from 'node:module'; import { spawn, execFileSync } from
 const AQUI = path.dirname(new URL(import.meta.url).pathname), RAIZ = path.resolve(AQUI, '../../..'), SAI = process.env.SAI || path.join(RAIZ, 'comum/videos'), { chromium } = createRequire(RAIZ + '/.github/pronex/app/')('playwright-core'), VOZES = process.env.VOZES || '/home/claude/voz/marca', MUS = process.env.MUSICAS || '/home/claude/som/cc0/freepd.com';
 // [música, segundo em que entra]
 const MUSICA = { 'materia-mat': ['Beat One', 0], 'materia-filosofia': ['Think About It', 0], 'materia-portugues': ['Be Chillin', 0], 'materia-ingles': ['City Sunshine', 0], 'materia-desenho': ['Painting Room', 0], 'materia-teologia': ['Inspiration', 0], 'materia-modelacao3d': ['Circuit', 0], 'materia-python': ['Bit Bit Loop', 0], 'materia-psicologia': ['Big Eyes', 0], 'materia-hca': ['The Celebrated Minuet', 0], marca: ['Funkeriffic', 0], 'marca-en': ['Funkeriffic', 0], 'marca-voz': ['Funkeriffic', 0], 'boas-vindas': ['Take the Ride', 0], personagem: ['City Sunshine', 0] };
-const nomes = (process.argv[2] || Object.keys(MUSICA).filter(n => n !== 'personagem' && n !== 'marca-voz').join(',')).split(','), FPS = 60, SO = process.env.SO, PORTA = process.env.PORTA || 8000;
+const nomes = (process.argv[2] || Object.keys(MUSICA).filter(n => !['personagem', 'marca', 'marca-voz'].includes(n)).join(',')).split(','), FPS = 60, SO = process.env.SO, PORTA = process.env.PORTA || 8000;
 // CENA: pasta com os 173 fotogramas da peça a montar-se (figuras/interpola.py); serve-se à parte porque não vai para o site
 const CENA = process.env.CENA || '/home/claude/an/cena60', GIRA = process.env.GIRA || '/home/claude/an/gira180';
 const b = await chromium.launch({ executablePath: process.env.PW_EXE || '/usr/bin/google-chrome' }), p = await (await b.newContext()).newPage(); p.on('console', m => { if (m.type() === 'error') console.log('!', m.text()); }); for (const [d, de] of [['cena60', CENA], ['gira180', GIRA]]) await p.route('**/' + d + '/*', r => r.fulfill({ path: path.join(de, path.basename(new URL(r.request().url()).pathname)), contentType: 'image/webp' })); p.on('pageerror', e => console.log('ERRO', e.message));
 await p.goto(`http://localhost:${PORTA}/comum/_fabrico/anuncios/palco.html`); mkdirSync(SAI, { recursive: true });
 // a capa: um desenho próprio, não um fotograma apanhado a meio
 const capa = async (nome, sai) => { if (nome === 'personagem') return; const x = sai + '.png'; writeFileSync(x, Buffer.from(await p.evaluate(n => fotoCapa(n), nome), 'base64')); execFileSync('python3', ['-c', `from PIL import Image; Image.open('${x}').convert('RGB').save('${sai}.webp', quality=86, method=6)`]); rmSync(x); };
-for (const nome of nomes) for (const f of ['h', 'v']) {
+for (const nome of nomes) for (const f of (process.env.FORMATO || 'h,v').split(',')) {
   const I = await p.evaluate(([n, f]) => prepara(n, f), [nome, f]), sai = path.join(SAI, nome + (f === 'v' ? '-v' : ''));
   if (process.env.CAPAS) { await capa(nome, sai); continue; }
   if (SO) { mkdirSync(AQUI + '/prova', { recursive: true }); for (const s of SO.split(',')) writeFileSync(`${AQUI}/prova/${nome}-${f}-${s}.jpg`, Buffer.from(await p.evaluate(s => foto(s), +s), 'base64')); continue; }
