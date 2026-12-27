@@ -75,4 +75,4 @@ Como se cumpre:
 - As publicações que a PRONEX faz sozinha (`comum/comunidade.js`) aparecem sempre com o nome PRONEX, nunca como se fossem de uma pessoa.
 
 ## Antes de publicar
-`preservacao.mjs`, `toques.mjs`, `movimento.mjs`, `instrumentos.mjs`, `menu.mjs`, `defeitos.mjs`, `treino.mjs`, `aulas.mjs`, `morada.mjs`, `atualizar.mjs`, `link-demo.mjs`, `study-lint.mjs`, `link-lint.mjs` e `.github/site/testes.js`, mais os que precisam do Firebase simulado (correm no GitHub: `e2e.mjs`, `link-e2e.mjs`, `entrada-iphone.mjs`).
+`preservacao.mjs`, `toques.mjs`, `movimento.mjs`, `instrumentos.mjs`, `menu.mjs`, `defeitos.mjs`, `treino.mjs`, `aulas.mjs`, `morada.mjs`, `atualizar.mjs`, `link-demo.mjs`, `study-lint.mjs`, `link-lint.mjs`, `.github/pronex/orcamento.mjs`, `validar-conteudo.mjs`, `verificar-seguranca.mjs` e `.github/site/testes.js`, mais os que precisam do Firebase simulado (correm no GitHub: `e2e.mjs`, `link-e2e.mjs`, `entrada-iphone.mjs`).

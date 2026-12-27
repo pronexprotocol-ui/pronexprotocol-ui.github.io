@@ -57,7 +57,16 @@ const FILES = [
 ];
 // guarda-se depois de a app abrir
 const RESTO = [
-  ...['argumento', 'verbos', 'portugues', 'ingles', 'desenho', 'biblia', 'modelo3d', 'consola', 'psicologia', 'artes'].map((n) => './js/instr/' + n + '.js'),
+  './js/instr/argumento.js',
+  './js/instr/verbos.js',
+  './js/instr/portugues.js',
+  './js/instr/ingles.js',
+  './js/instr/desenho.js',
+  './js/instr/biblia.js',
+  './js/instr/modelo3d.js',
+  './js/instr/consola.js',
+  './js/instr/psicologia.js',
+  './js/instr/artes.js',
   '../site.webmanifest',
   '../comum/marca/icone-192.png',
   '../comum/marca/icone-180.png',
