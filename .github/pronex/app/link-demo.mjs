@@ -97,7 +97,8 @@ await p.goto(ENDERECO);
   // 9.0: 756 → 800 KB. Entraram o menu, a pesquisa, as publicações da PRONEX e a folha de estilo única (comum/), que o site e Estudar também usam; saiu o motor 3D (120 KB, que se descarregava depois).
   // 9.1: 800 → 900 KB. Entraram o arranjo ao abrir, a figura do Kaizer com movimento e os textos que a 9.0 tinha resumido; são ficheiros sem compressão (a rede leva cerca de um quarto).
   // 9.3: 900 → 920 KB. Entraram a volta guiada do Nex, o que ele diz em cada ecrã e as figuras que se arrastam (comum/guia.js, 7 KB comprimidos); saíram 6 KB de estilos que nada usava. Com compressão, tudo junto fica em cerca de 290 KB.
-  ok(r.js + r.css < 920, 'JS e CSS juntos abaixo de 920 KB (' + (r.js + r.css) + ' KB)');
+  // 9.4: 920 → 940 KB. Entraram as legendas próprias, o Nex numa linha de trabalho só dele, o que mexe ao deslizar e a espera pelo dedo (cerca de 5 KB comprimidos).
+  ok(r.js + r.css < 940, 'JS e CSS juntos abaixo de 940 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');
@@ -550,7 +551,7 @@ ok(await p.evaluate(() => Loja.uso().some(x => x.id.endsWith('_publicar')) && Lo
   const pequenos = [];
   for (const s of ['Início', 'Pedidos', 'Publicações', 'Rede', 'Conversas', 'Perfil']) {
     await tab(s);
-    pequenos.push(...await p.evaluate(nome => [...document.querySelectorAll('#vista button, #vista input:not([type=checkbox]):not([type=radio]):not([type=file]), #vista select, #vista a[href], nav button')].filter(e => e.offsetParent !== null).filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && Math.max(r.height, r.width >= 44 && r.height >= 32 ? 44 : r.height) < 44 && !e.closest('.chat'); }).slice(0, 5).map(e => nome + ': ' + (e.getAttribute('aria-label') || e.textContent || e.className).trim().slice(0, 40) + ' (' + Math.round(e.getBoundingClientRect().height) + ' px)'), s));
+    pequenos.push(...await p.evaluate(nome => [...document.querySelectorAll('#vista button, #vista input:not([type=checkbox]):not([type=radio]):not([type=file]), #vista select, #vista a[href], nav button')].filter(e => e.offsetParent !== null).filter(e => { const r = { width: e.offsetWidth, height: e.offsetHeight }; return r.width > 0 && Math.max(r.height, r.width >= 44 && r.height >= 32 ? 44 : r.height) < 44 && !e.closest('.chat'); }).slice(0, 5).map(e => nome + ': ' + (e.getAttribute('aria-label') || e.textContent || e.className).trim().slice(0, 40) + ' (' + Math.round(e.getBoundingClientRect().height) + ' px)'), s));
   }
   if (pequenos.length) console.log('  · zonas de toque pequenas:\n    ' + pequenos.join('\n    '));
   ok(pequenos.length === 0, 'zonas de toque com 44 px');
@@ -573,7 +574,7 @@ ok(await p.evaluate(() => Loja.publicarPost({ texto: 'Vídeo', video: 'https://s
   ok(await p.evaluate(() => DB.avisos.some(a => a.para === 'ex_rita' && a.alvo.t === 'post')), 'quem publicou é avisado do comentário'); }
 ok(await p.evaluate(() => { const r = Loja.publicarPost({ texto: '', partilhaDe: 'ps2' }); return !!r.ok && Loja.post(r.id).partilhaDe === 'ps2'; }), 'partilhar uma publicação');
 ok(await p.evaluate(() => { const id = Loja.feed().find(x => x.partilhaDe === 'ps2').id; return !!Loja.publicarPost({ texto: 'x', partilhaDe: id }).erro; }), 'partilha-se o original, não a partilha');
-await p.evaluate(() => desenhar());
+await p.evaluate(() => new Promise(ok => { desenhar(); setTimeout(ok, 350); }));
 ok(await p.isVisible('.post-orig'), 'a partilha mostra a publicação original');
 // ligações
 ok(await p.evaluate(() => Loja.talvezConhecas().length > 0), 'pessoas que talvez conheças');
@@ -606,7 +607,7 @@ await p.click('[data-a="nova-formacao"]'); await p.fill('#fo-e', 'Escola Profiss
 ok(await p.isVisible('.exp:has-text("Escola Profissional da Lousã")'), 'formação no perfil');
 ok(await p.evaluate(() => !!Loja.guardarFormacao({ escola: 'X Y', de: '2027', ate: '2024' }).erro), 'ano de fim antes do início é recusado');
 ok(await p.evaluate(() => { const id = Loja.postsDe(DB.eu)[0].id; return !!Loja.destacar('post', id).ok; }), 'destacar uma publicação no perfil');
-await p.evaluate(() => desenhar()); await perfTab('resumo'); ok(await p.isVisible('.destaques .dest'), 'os destaques aparecem no perfil');
+await p.evaluate(() => new Promise(ok => { desenhar(); setTimeout(ok, 350); })); await perfTab('resumo'); ok(await p.isVisible('.destaques .dest'), 'os destaques aparecem no perfil');
 // grupos
 await tab('Rede'); await p.click('[data-a="rede-seg"][data-s="grupos"]');
 await p.click('[data-a="ver-grupo"][data-id="gr1"]'); await p.click('[data-a="entrar-grupo"]');
@@ -641,7 +642,7 @@ await p.click('.dresp:has-text("Rita M.") [data-a="votar-resposta"]');
 ok(await p.evaluate(() => Loja.votei('dv2_ex_rita') && Loja.votosDe('dv2_ex_rita') === 2), 'votar numa resposta que ajudou');
 ok(await p.evaluate(() => !!Loja.votar('dv2_' + DB.eu).erro), 'não se vota na própria resposta');
 ok(await p.evaluate(() => { const eu = DB.eu; Loja.usarComo('ex_tiago'); const r = Loja.escolherResposta('dv2', 'dv2_' + eu); Loja.usarComo(eu); return !!r.ok && Loja.duvida('dv2').resolvida === 'dv2_' + eu && DB.avisos.some(a => a.para === eu && a.alvo.t === 'duvida'); }), 'quem perguntou escolhe a resposta e quem respondeu é avisado');
-await p.evaluate(() => desenhar());
+await p.evaluate(() => new Promise(ok => { desenhar(); setTimeout(ok, 350); }));
 ok(await p.isVisible('.dresp.escolhida:has-text("verbo haver")') && await p.locator('.dresp').first().evaluate(e => e.classList.contains('escolhida')), 'a resposta escolhida aparece primeiro');
 ok(await p.evaluate(() => Loja.numerosDuvidas(DB.eu).escolhidas === 1), 'o perfil conta as respostas escolhidas');
 await p.click('#vista [data-a="voltar"] >> nth=0'); await abrirFiltro(); await p.selectOption('#dv-exame', '635');

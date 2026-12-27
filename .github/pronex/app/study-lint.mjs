@@ -29,6 +29,6 @@ const [r] = await eslint.lintText(partes.join('\n'), { filePath: 'app.js' });
 const rc = await Promise.all(['icones.js', 'pronex.js', 'leitor.js', 'guia.js', 'abertura.js', 'menu.js', 'procurar.js', 'sugestoes.js'].map(f => eslint.lintText(readFileSync(path.join(APP, '../comum', f), 'utf8'), { filePath: f })));
 const [r2] = await sw.lintText(readFileSync(path.join(APP, 'sw.js'), 'utf8'), { filePath: 'sw.js' });
 const onde = n => { let f = '', b = 1; for (const [l, nome] of inicio) if (l <= n) { f = nome; b = l; } return f + ':' + (n - b + 1); };
-const msgs = r.messages.map(m => onde(m.line) + '  ' + m.message + ' (' + m.ruleId + ')').concat(rc.flatMap(([x]) => x.messages.filter(m => m.ruleId !== 'no-redeclare').map(m => 'comum/' + path.basename(x.filePath) + ':' + m.line + '  ' + m.message))).concat(r2.messages.map(m => 'sw.js:' + m.line + '  ' + m.message + ' (' + m.ruleId + ')'));
+const msgs = r.messages.map(m => onde(m.line) + '  ' + m.message + ' (' + m.ruleId + ')').concat(rc.flatMap(([x]) => x.messages.filter(m => m.ruleId !== 'no-redeclare' || !/built-in|global variable/.test(m.message)).map(m => 'comum/' + path.basename(x.filePath) + ':' + m.line + '  ' + m.message))).concat(r2.messages.map(m => 'sw.js:' + m.line + '  ' + m.message + ' (' + m.ruleId + ')'));
 console.log(msgs.length ? 'Problemas no código:\n  ' + msgs.join('\n  ') : 'Código da Pronex_Study sem problemas (' + ordem.length + ' ficheiros + sw.js).');
 process.exit(msgs.length ? 1 : 0);

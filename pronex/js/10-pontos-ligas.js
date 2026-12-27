@@ -148,7 +148,7 @@ const X16=(()=>{
   function bindRank(el){const r=()=>renderComm();
     el.querySelectorAll('[data-x16m]').forEach(b=>b.onclick=()=>{R.mode=b.dataset.x16m;L.set('x16-rmode',R.mode);L.set('x20-sub-'+(['acc','seq','tema'].includes(R.mode)?'rec':'turma'),R.mode);r();});
     el.querySelectorAll('[data-x20g]').forEach(b=>b.onclick=()=>{const g=b.dataset.x20g;R.mode=g==='liga'?'liga':L.get('x20-sub-'+g,g==='rec'?'acc':'week');L.set('x16-rmode',R.mode);r();});
-    const inv=el.querySelector('#x20-inv');if(inv)inv.onclick=()=>{if(typeof X13!=='undefined'&&X13.invite)X13.invite();};
+    const inv=el.querySelector('#x20-inv');if(inv)inv.onclick=()=>{X13A.invite();};
     el.querySelectorAll('[data-x16t]').forEach(b=>b.onclick=()=>{R.tema=b.dataset.x16t;r();});
     el.querySelectorAll('.x16pod [data-user],.x16row[data-user]').forEach(b=>b.onclick=()=>openUser(b.dataset.user));
     const lad=el.querySelector('#x16-lad');if(lad)lad.onclick=ladder;const pt=el.querySelector('#x16-pts');if(pt)pt.onclick=points;}

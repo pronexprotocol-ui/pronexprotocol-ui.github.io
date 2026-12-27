@@ -39,8 +39,7 @@ img,canvas{max-width:100%}h1,h2,h3,p{overflow-wrap:break-word}
 .cena.foi .cena-t{visibility:hidden}
 .cena-t h1{font-size:clamp(2.6rem,1.2rem + 5vw,6rem)}
 .cena-p{list-style:none;margin:0;padding:0;position:absolute;left:0;top:14%;z-index:2}
-.cena-p li{text-wrap:balance;position:absolute;left:0;top:0;width:min(88vw,9.4em);font:800 clamp(2.1rem,1.1rem + 4.4vw,4.8rem)/.96 var(--titulo);letter-spacing:-.035em;text-transform:uppercase;opacity:0;transform:translateY(40px);transition:opacity .3s,transform .5s var(--sai)}
-.cena-p li.on{opacity:1;transform:none}
+.cena-p li{text-wrap:balance;position:absolute;left:0;top:0;width:min(88vw,9.4em);font:800 clamp(2.1rem,1.1rem + 4.4vw,4.8rem)/.96 var(--titulo);letter-spacing:-.035em;text-transform:uppercase;opacity:0;will-change:transform,opacity}
 .cena-c{position:absolute;z-index:1;right:0;top:26%;width:min(100%,620px);height:auto;opacity:0;transition:opacity .18s;will-change:transform}
 .cena.anda .cena-c{opacity:1}
 /* com a abertura à frente, ele só aparece quando ela acaba: cai no ecrã e acena */
@@ -52,7 +51,7 @@ img,canvas{max-width:100%}h1,h2,h3,p{overflow-wrap:break-word}
   .cena-c{right:0;top:calc(50svh - min(24vw,41svh,378px) - 4svh);width:min(57vw,98svh,900px)}
   .cena-p{top:26%}.cena-p li{width:min(36vw,9.4em);font-size:clamp(2.1rem,3.6vw,4.3rem)}
 }
-@media (max-width:899px){.cena-t h1{font-size:clamp(2.2rem,10.6vw,4.4rem)}.cena-c{top:30%;right:50%;margin-right:max(-50%,-310px)}.cena-p{top:6%}
+@media (max-width:899px){.cena-t h1{font-size:clamp(2.2rem,10.6vw,4.4rem)}.cena-c{width:min(120%,690px);max-width:none;top:27%;right:50%;margin-right:max(-60%,-345px)}.cena-p{top:6%}
   /* ele ocupa o que sobra por baixo do texto, inteiro, em qualquer altura de ecrã; o menu de baixo não o tapa */
   .palco>.lin{display:flex;flex-direction:column}.cena-t{flex:none}
   .cena-n{position:relative;right:auto;bottom:auto;flex:1 1 0;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;margin:10px 0 calc(68px + env(safe-area-inset-bottom,0px))}.cena-n .kz{width:auto;height:min(100%,560px);max-width:none}}
@@ -202,6 +201,11 @@ html:not(.js) .sepx-b{display:none}
 .ajuda-r .botoes{margin-top:18px}
 .centro{text-align:center}
 
+/* avisos curtos e a espera por um ficheiro que o botão pediu */
+.avisa{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:90;width:max-content;max-width:calc(100vw - 40px);margin:0;padding:14px 22px;border-radius:999px;background:var(--papel);color:var(--tinta);font:700 1rem/1.3 var(--corpo);text-align:center;transform:translateX(-50%);transition:opacity .2s,visibility .2s}
+.avisa.foi{opacity:0;visibility:hidden}
+.a-carregar,.a-carregar *{cursor:progress!important}
+
 /* perguntas */
 .faq{display:grid;gap:10px}
 .faq details{border-radius:22px;background:var(--sup);overflow:clip}
@@ -313,7 +317,7 @@ html:not(.js) .sepx-b{display:none}
 .fases .feita{background:var(--menta);color:var(--tinta)}
 
 /* rodapé: o mapa do site, o Kaizer encostado ao nome e o nome inteiro, de lado a lado */
-.rod{position:relative;margin-top:clamp(72px,10vw,132px);background:var(--k);color:var(--kt);border-radius:var(--r4) var(--r4) 0 0;overflow:hidden;padding-top:clamp(40px,5vw,68px)}
+.rod{position:relative;margin-top:clamp(72px,10vw,132px);background:var(--k);color:var(--kt);border-radius:var(--r4) var(--r4) 0 0;overflow:clip;padding-top:clamp(40px,5vw,68px)}
 .convite+*{margin-top:0}
 main:has(>.convite:last-child)+.rod{margin-top:clamp(20px,3vw,36px)}
 main:has(>.pg)+.rod{display:none}

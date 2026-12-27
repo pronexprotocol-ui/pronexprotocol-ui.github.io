@@ -31,7 +31,17 @@
   let pedido = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; });
   // a descer a página, os separadores escondem-se; a subir, voltam
   const topo = $('.pxh'); let antes = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - antes) < 6) return; topo.classList.toggle('desce', y > antes && y > 160); antes = y; }, { passive: true });
-  function carrega(f, fim) { const v = d.querySelector('script[data-f="' + f + '"]'); if (v) { if (v.dataset.ok) fim(); else v.addEventListener('load', fim); return; } const s = d.createElement('script'); s.src = base + f + carimbo; s.dataset.f = f; s.addEventListener('load', () => { s.dataset.ok = '1'; fim(); }); d.head.appendChild(s); }
+  // carrega um ficheiro só quando faz falta. Se a rede falhar, o botão não fica avariado: diz o que se passou e o toque seguinte tenta outra vez
+  let clique = -1e9; d.addEventListener('click', () => { clique = performance.now(); }, true);
+  const avisa = t => { let a = $('.avisa'); if (!a) { a = d.createElement('p'); a.className = 'avisa'; a.setAttribute('role', 'status'); d.body.append(a); } a.textContent = t; a.classList.remove('foi'); clearTimeout(a._t); a._t = setTimeout(() => a.classList.add('foi'), 4200); };
+  function carrega(f, fim) {
+    const v = d.querySelector('script[data-f="' + f + '"]'); if (v) { if (v.dataset.ok) fim(); else v.addEventListener('load', fim); return; }
+    const s = d.createElement('script'), meu = performance.now() - clique < 900, demora = meu ? setTimeout(() => raiz.classList.add('a-carregar'), 250) : 0, pronto = () => { clearTimeout(demora); raiz.classList.remove('a-carregar'); };
+    s.src = base + f + carimbo; s.dataset.f = f; s.addEventListener('load', () => { s.dataset.ok = '1'; pronto(); fim(); });
+    s.addEventListener('error', () => { pronto(); s.remove(); if (meu || performance.now() - clique < 9000) avisa(_('Sem ligação à internet. Toca outra vez.', 'No internet connection. Tap again.')); }); d.head.appendChild(s);
+  }
+  // o que os botões pedem desce logo a seguir à página, quando não há mais nada para fazer: assim abrem no momento
+  addEventListener('load', () => { if ((navigator.connection || {}).saveData) return; (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => ['icones', 'menu', 'procurar', 'leitor', 'guia'].forEach(n => { const l = d.createElement('link'); l.rel = 'prefetch'; l.href = base + 'comum/' + n + '.js' + carimbo; d.head.append(l); }), { timeout: 4000 }); });
   // a abertura, uma vez por visita e igual à das apps
   const abre = $('#pxs'); if (abre) { if (raiz.classList.contains('abre')) { try { sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* sem acesso */ } const ele = $('.cena-n .kz'); if (ele && !calmo) { ele.classList.add('espera'); ele.removeAttribute('data-vivo'); } carrega('comum/abertura.js', () => window.pxAbertura(() => { if (!ele) return; ele.setAttribute('data-vivo', ''); if (window.pxKzTodos) window.pxKzTodos(); setTimeout(() => ele.classList.remove('espera'), 1600); })); } else { abre.remove(); const ele = $('.cena-n .kz'); if (ele) ele.dataset.entrada = 'acenar'; } }
 
@@ -53,35 +63,61 @@
     const ver = () => { const a = v('faz'), m = v('marca'), s = v('site'), l = v('lingua'); if (!a || !m || !s || !l) { r.innerHTML = '<p>' + esc(T.falta) + '</p>'; return; } const id = s === 'sim' ? 'redesign' : m === 'nao' && a === 'varios' ? 'pack' : { mostrar: 'cartao', um: 'landing', varios: 'site' }[a], f = F[id]; r.innerHTML = '<small>' + esc(T.sug) + '</small><h3>' + esc(f[0]) + ' <b>' + esc(f[2]) + '</b></h3><p>' + esc(f[1]) + '</p><div class="botoes"><a class="pxb1" href="' + f[4] + (l === 'mais' ? '&extra=ingles' : '') + '">' + esc(T.calc) + '</a><a class="liga" href="' + f[3] + '">' + esc(T.ver) + '</a></div>'; };
     aj.addEventListener('change', ver); aj.addEventListener('submit', e => e.preventDefault()); ver(); }
 
-  /* ---------- 3. A cena do início: o Kaizer abre as mãos, a peça sai de entre elas, monta-se e acaba numa página ---------- */
+  /* ---------- 3 e 4. Filas de imagens (a cena do início e a peça que roda) ----------
+     Uma animação feita de imagens só corre bem se cada uma já estiver descodificada quando chega a sua vez. Por isso: os ficheiros descem por ordem de utilidade (primeiro uma em cada oito, depois as do meio),
+     ficam comprimidos em memória, e só as que estão perto da imagem atual se descodificam, fora da linha principal (createImageBitmap). Enquanto uma não chega, mostra-se a mais próxima. */
+  const pelicula = ({ tela, n, ficheiro, volta, perto = 12 }) => {
+    const g = tela.getContext('2d'), B = [], M = new Map(), aFazer = new Set(), podeBm = !!window.createImageBitmap; let agora = -1, posto = -1, sentido = 1;
+    const dentro = k => volta ? (k % n + n) % n : k, longe = (a, b) => { const x = Math.abs(a - b); return volta ? Math.min(x, n - x) : x; };
+    const pinta = forca => { if (agora < 0) return; let bom = -1, d = 1e9; for (const k of M.keys()) { const x = longe(k, agora); if (x < d) { d = x; bom = k; } } if (bom < 0 || bom === posto && !forca) return; posto = bom; g.clearRect(0, 0, tela.width, tela.height); g.drawImage(M.get(bom), 0, 0, tela.width, tela.height); };
+    const chega = (k, im) => { aFazer.delete(k); if (longe(k, agora < 0 ? 0 : agora) > perto * 2 + 4) { if (im.close) im.close(); return; } M.set(k, im); pinta(); };
+    const abre = k => { if (M.has(k) || aFazer.has(k) || !B[k]) return; aFazer.add(k); if (podeBm) createImageBitmap(B[k]).then(im => chega(k, im), () => aFazer.delete(k)); else { const im = new Image(), u = URL.createObjectURL(B[k]); im.onload = () => { URL.revokeObjectURL(u); chega(k, im); }; im.src = u; } };
+    const prepara = () => { const c = agora < 0 ? 0 : agora; for (let i = 0; i <= perto && aFazer.size < 5; i++) for (const k of i ? [c + i * sentido, c - i * sentido] : [c]) { const q = dentro(k); if (q >= 0 && q < n) abre(q); } for (const [k, im] of M) if (longe(k, c) > perto * 2 + 4) { M.delete(k); if (im.close) im.close(); } };
+    const ordem = []; for (const p of [8, 4, 2, 1]) for (let k = 0; k < n; k += p) if (!ordem.includes(k)) ordem.push(k);
+    let prox = 0, limite = 0, aDescer = 0; const desce = () => { while (aDescer < 5 && prox < limite) { const k = ordem[prox++]; aDescer++; fetch(ficheiro(k)).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => { B[k] = b; prepara(); }).catch(() => { /* sem rede: fica a mais próxima */ }).finally(() => { aDescer--; desce(); }); } };
+    return { pede(parte) { limite = Math.max(limite, Math.ceil(n * parte)); desce(); }, vai(k) { k = dentro(Math.round(k)); if (k === agora) return; if (!volta && agora >= 0) sentido = k > agora ? 1 : -1; agora = k; prepara(); pinta(); } };
+  }, rede = navigator.connection || {}, poupa = !!rede.saveData || /2g|3g/.test(rede.effectiveType || '');
+
+  // a cena do início: o Nex abre as mãos, a peça sai de entre elas, monta-se e acaba numa página. O movimento persegue a posição da página com suavidade, por isso não salta com a roda do rato nem com um gesto rápido
   const cena = $('#cena');
   if (cena && !calmo) {
-    const tela = $('.cena-c', cena), g = tela.getContext('2d'), leve = innerWidth < 900, N = 44, passo = leve ? 2 : 1, I = [], P = $$('.cena-p li', cena), eu = $('.cena-n', cena), kz = $('.kz', eu);
-    const cl = v => Math.max(0, Math.min(1, v)), su = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); }; let ultimo = -1, pediu = false, pose = '';
-    const pedir = () => { if (pediu) return; pediu = true; let i = 0; const mais = () => { if (i >= N) return; const k = i; i += passo; const im = new Image(); im.onload = () => { I[k] = im; if (k === 0 || Math.abs(k - ultimo) <= passo) pinta(ultimo < 0 ? 0 : ultimo, true); mais(); }; im.onerror = mais; im.src = base + 'comum/cena/' + (leve ? 'p' : 'g') + '/' + String(k).padStart(2, '0') + '.webp'; }; for (let j = 0; j < 4; j++) mais(); };
-    const pinta = (k, forca) => { if (k === ultimo && !forca) return; ultimo = k; let im = null; for (let j = 0; j < N && !im; j++) im = I[k - j] || I[k + j]; if (!im) return; g.clearRect(0, 0, tela.width, tela.height); g.drawImage(im, 0, 0, tela.width, tela.height); };
+    const tela = $('.cena-c', cena), leve = innerWidth < 900, N = 87, P = $$('.cena-p li', cena), eu = $('.cena-n', cena), kz = $('.kz', eu), titulo = $('.cena-t', cena), filme = pelicula({ tela, n: N, perto: leve ? 9 : 14, ficheiro: k => base + 'comum/cena/' + (leve ? 'p' : 'g') + '/' + String(k).padStart(2, '0') + '.webp' + carimbo });
+    if (leve) { tela.width = 720; tela.height = 605; }   // no telemóvel a tela tem o tamanho exato das imagens: nada se redimensiona ao desenhar
+    const cl = v => Math.max(0, Math.min(1, v)), su = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+    const JAN = [.12, .5, .76];   // onde começa cada frase; uma sai por cima antes de a seguinte entrar por baixo
+    let pose = '', alvo = 0, p = -1, quadro = 0, antes_ = 0, m = null;
     const muda = n => { if (n === pose || !kz._kz) return; pose = n; kz._kz.casa(n); if (n === 'mostrar') kz._kz.fazer(n); };
-    const andar = () => {
-      const r = cena.getBoundingClientRect(), p = cl(-r.top / Math.max(1, r.height - innerHeight)); if (p > 0) pedir();
-      const s = su(.05, .32, p), sai = su(.24, .42, p); cena.style.setProperty('--p', p.toFixed(4)); cena.style.setProperty('--n', sai.toFixed(3)); cena.classList.toggle('anda', p > .035); cena.classList.toggle('foi', p > .15); if (p > .02) muda('mostrar'); else if (pose) muda('parado');
+    const mede = () => { m = { h: Math.max(1, cena.offsetHeight - innerHeight), y: cena.getBoundingClientRect().top + scrollY, dx: eu.offsetLeft + eu.offsetWidth * .5 - tela.offsetLeft - tela.offsetWidth / 2, dy: eu.offsetTop + kz.offsetTop + kz.offsetHeight * .4 - tela.offsetTop - tela.offsetHeight / 2 }; };
+    const poe = () => {
+      const s = su(.05, .32, p), sai = su(.24, .42, p); titulo.style.opacity = cl(1 - p * 9); titulo.style.transform = 'translate3d(0,' + (-140 * p).toFixed(1) + 'px,0)'; eu.style.transform = 'translate3d(0,calc(' + (104 * sai).toFixed(2) + '% + ' + (150 * sai).toFixed(1) + 'px),0)';   // sai mesmo do ecrã (e deixa de se desenhar), também no telemóvel, onde há menu por baixo
+     
+      cena.classList.toggle('anda', p > .035); cena.classList.toggle('foi', p > .15); if (p > .02) muda('mostrar'); else if (pose) muda('parado');
       // a peça nasce entre as mãos dele e cresce até ao seu lugar
-      const w = tela.offsetWidth, h = tela.offsetHeight, mx = eu.offsetLeft + eu.offsetWidth * .5, my = eu.offsetTop + kz.offsetTop + kz.offsetHeight * .4, cx = tela.offsetLeft + w / 2, cy = tela.offsetTop + h / 2; tela.style.transform = 'translate(' + ((mx - cx) * (1 - s)).toFixed(1) + 'px,' + ((my - cy) * (1 - s)).toFixed(1) + 'px) scale(' + (.06 + .94 * s).toFixed(3) + ')';
-      pinta(Math.round(cl((p - .2) / .72) * (N - 1))); const f = p < .2 ? -1 : p < .5 ? 0 : p < .76 ? 1 : 2; P.forEach((l, i) => l.classList.toggle('on', i === f));
+      tela.style.transform = 'translate3d(' + (m.dx * (1 - s)).toFixed(1) + 'px,' + (m.dy * (1 - s)).toFixed(1) + 'px,0) scale(' + (.06 + .94 * s).toFixed(4) + ')';
+      filme.vai(cl((p - .2) / .72) * (N - 1)); P.forEach((l, i) => { const e = su(JAN[i], JAN[i] + .05, p), v = i < 2 ? su(JAN[i + 1] - .045, JAN[i + 1], p) : 0; l.style.opacity = (e * (1 - v)).toFixed(3); l.style.transform = 'translate3d(0,' + (54 * (1 - e) - 54 * v).toFixed(1) + 'px,0)'; });
     };
-    let q = 0; addEventListener('scroll', () => { cancelAnimationFrame(q); q = requestAnimationFrame(andar); }, { passive: true }); addEventListener('resize', andar); andar();
-    addEventListener('load', () => setTimeout(pedir, 900));
+    const anda = t => { quadro = 0; const dt = Math.min(.05, (t - (antes_ || t - 16)) / 1000); antes_ = t; const falta = alvo - p; if (Math.abs(falta) < .0004) p = alvo; else p += falta * (1 - Math.exp(-dt * 13)); poe(); if (p !== alvo) quadro = requestAnimationFrame(anda); else antes_ = 0; };
+    const rola = () => { alvo = cl((scrollY - m.y) / m.h); if (alvo > 0) filme.pede(1); if (p < 0) { p = alvo; poe(); return; } if (alvo !== p && !quadro) quadro = requestAnimationFrame(anda); };
+    mede(); rola(); addEventListener('scroll', rola, { passive: true }); const refaz = () => { mede(); p = -1; rola(); }; addEventListener('resize', refaz); addEventListener('load', () => { refaz(); setTimeout(() => filme.pede(poupa ? .13 : .26), 700); if (!poupa) setTimeout(() => filme.pede(1), 3200); });
   }
 
-  /* ---------- 4. Uma peça que roda ao arrastar ---------- */
+  // uma peça que roda ao arrastar; sozinha, dá uma volta devagar, e só enquanto está à vista
   $$('[data-gira]').forEach(c => {
-    const t = $('canvas', c), g = t.getContext('2d'), N = 36, I = []; let a = 0, vel = calmo ? 0 : .12, x0 = null;
-    for (let i = 0; i < N; i++) { const im = new Image(); im.onload = () => { I[i] = im; if (i === 0) pinta(); }; im.src = base + 'comum/objetos/gira/' + String(i).padStart(2, '0') + '.webp'; }
-    const pinta = () => { const im = I[((Math.round(a) % N) + N) % N]; if (im) { g.clearRect(0, 0, 720, 720); g.drawImage(im, 0, 0, 720, 720); } };
-    const roda = () => { if (x0 === null) { a += vel; vel += ((calmo ? 0 : .12) - vel) * .04; if (Math.abs(vel) > .001) pinta(); } requestAnimationFrame(roda); }; roda();
-    c.addEventListener('pointerdown', e => { x0 = e.clientX; c.setPointerCapture(e.pointerId); });
-    c.addEventListener('pointermove', e => { if (x0 === null) return; vel = (e.clientX - x0) / 14; a += vel; x0 = e.clientX; pinta(); });
-    ['pointerup', 'pointercancel'].forEach(n => c.addEventListener(n, () => { x0 = null; }));
+    const N = 108, f = pelicula({ tela: $('canvas', c), n: N, volta: true, perto: 12, ficheiro: k => base + 'comum/objetos/gira/' + String(k).padStart(3, '0') + '.webp' + carimbo }), POR_SI = calmo ? 0 : N / 7; let a = 0, vel = POR_SI, x0 = null, t0 = 0, quadro = 0, visto = false;
+    f.vai(0); f.pede(poupa ? .26 : 1);
+    const roda = t => { quadro = 0; if (!visto) return; const dt = Math.min(.05, (t - (t0 || t)) / 1000); t0 = t; if (x0 === null) { vel += (POR_SI - vel) * (1 - Math.exp(-dt * 2.4)); a += vel * dt; f.vai(a); } if (x0 !== null || Math.abs(vel) > .05) quadro = requestAnimationFrame(roda); }, anda = () => { if (!quadro && visto) { t0 = 0; quadro = requestAnimationFrame(roda); } };
+    if (window.IntersectionObserver) new IntersectionObserver(l => { visto = l[l.length - 1].isIntersecting; anda(); }).observe(c); else { visto = true; anda(); }
+    let tm = 0; c.addEventListener('pointerdown', e => { x0 = e.clientX; tm = e.timeStamp; vel = 0; try { c.setPointerCapture(e.pointerId); } catch (x) { /* dedo já levantado */ } });
+    c.addEventListener('pointermove', e => { if (x0 === null) return; const d = (e.clientX - x0) * N / 460, dt = Math.max(.004, (e.timeStamp - tm) / 1000); tm = e.timeStamp; x0 = e.clientX; a += d; vel = vel * .6 + Math.max(-260, Math.min(260, d / dt)) * .4; f.vai(a); });
+    ['pointerup', 'pointercancel'].forEach(n => c.addEventListener(n, () => { x0 = null; anda(); }));
   });
+
+  /* ---------- 4b. O que mexe ao deslizar ----------
+     É estilo (comum/estilo.css, parte 12) e não gasta código. Só onde o navegador não sabe ligar uma animação ao deslizar é que cada peça entra uma vez, por aqui. */
+  if (!calmo && window.IntersectionObserver && !CSS.supports('animation-timeline: view()')) {
+    const io = new IntersectionObserver(l => l.forEach(x => { const e = x.target; if (!e._r) { e._r = 1; if (x.boundingClientRect.top > innerHeight) e.classList.add('r-antes'); else io.unobserve(e); return; } if (!x.isIntersecting) return; io.unobserve(e); e.classList.add('r-vem'); e.classList.remove('r-antes'); setTimeout(() => e.classList.remove('r-vem'), 800); }));
+    $$('.sec-c,.grelha>*,.obras3>*,.setor,.sec .pxfil,.convite,.faq>details,.pxfl').forEach(e => io.observe(e));
+  }
 
   /* ---------- 5. Vídeo ---------- */
   // o leitor é o mesmo das apps (comum/leitor.js); carrega-se quando faz falta

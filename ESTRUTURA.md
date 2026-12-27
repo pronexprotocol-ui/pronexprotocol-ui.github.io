@@ -26,7 +26,7 @@ O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, a
 | `pronex.css` | O que é só das duas apps. É a última folha a carregar. |
 | `pronex.js` | Peças comuns das apps: `pxPainel`, `pxObj` (3D), `pxMat` (matérias em 2D), `pxFotos` (fotografias prontas), `pxCorDe`, cabeçalho do perfil, passagens entre partes. |
 | `kz.js` + `kz/` | O Kaizer em 2D: um boneco articulado, desenhado a tinta por código, com 21 gestos (entrar, acenar, mostrar, apontar, certo, errado, pensar, falar, vitória, coroa, desenhar, ler, procurar, andar, sentar, parado e os de apresentador: revelar, apresentar, confiante, chamar, uau). O código que se edita está em `_fabrico/kz/`; `kz.js` é a versão compactada. `pxNex(gesto, px, vivo, quadro)` desenha-o nas apps. Em `kz/` ficam só as imagens paradas, tiradas do mesmo código por `_fabrico/kz.mjs`. |
-| `leitor.js` | O leitor de vídeo das três partes (`pxVideo`, `pxFilme`): sons, legendas, «Passar à frente». No site carrega-se só quando faz falta. |
+| `leitor.js` | O leitor de vídeo das três partes (`pxVideo`, `pxFilme`): sons, legendas próprias numa placa sólida (as palavras acendem-se com a voz), «Passar à frente». No site carrega-se só quando faz falta. |
 | `guia.js` | O Nex recebe a pessoa (`pxGuia`): o vídeo da primeira vez, a volta guiada, o que ele diz quando se toca nele (`FALAS`) e as figuras 3D que se arrastam e saltam. O que já se viu fica em `x93-guia`. |
 | `fila.js` | As filas de cartões (setas, arrastar com o rato, cartões inteiros) e a segunda linha do menu no telemóvel (só nomes inteiros). |
 | `comunidade.js` | As publicações que a PRONEX faz sozinha, sempre com o nome PRONEX. |

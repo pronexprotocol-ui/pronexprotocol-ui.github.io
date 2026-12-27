@@ -51,9 +51,12 @@ html.claro,html.x13light,html[data-theme="light"]{--fundo:#F4F6FF;--sup:#FFFFFF;
 html,html body{overflow-x:clip}
 /* ---------- 4. Barra de cima, separadores e gaveta ---------- */
 .pxh{position:sticky;top:0;box-sizing:border-box;height:calc(var(--barra) + 63px);z-index:60;padding:12px max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));margin-bottom:calc(-1*(var(--barra) + 68px));pointer-events:none;view-transition-name:px-barra-cima}
-.pxh>*{pointer-events:auto}
-/* um só bloco: em cima a marca e as partes, em baixo os ecrãs da parte aberta */
-.pxh-b{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:6px;max-width:1240px;margin:0 auto;padding:0 10px 0 16px;border-radius:26px;background:var(--sup);color:var(--txt);box-shadow:0 1px 0 var(--fio),0 14px 34px -18px rgba(4,8,34,.7)}
+.pxh-b>*{pointer-events:auto}
+/* Um só bloco à vista, feito de duas placas da mesma cor: em cima a marca e as partes, em baixo os ecrãs da parte aberta. A de baixo recolhe para trás da de cima.
+   Mexe-se só a posição (transform), que é a placa gráfica a fazer: encolher a altura obrigava a página a refazer contas a meio do deslizar. */
+.pxh-b{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:6px;max-width:1240px;margin:0 auto;padding:0 10px 0 16px;position:relative;isolation:isolate;color:var(--txt)}
+.pxh-b::before{content:"";position:absolute;inset:0 0 auto;z-index:-1;height:var(--barra);border-radius:26px;background:var(--sup);box-shadow:0 1px 0 var(--fio),0 14px 34px -18px rgba(4,8,34,.7)}
+.pxh:not(.desce) .pxh-b:has(>.pxn:not([hidden]))::before{box-shadow:none}
 .pxh-b>*{min-height:var(--barra)}
 .pxh-a{grid-column:3}
 .pxh-l{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto;color:inherit;text-decoration:none;border-radius:999px;font:800 1.12rem/1 var(--titulo);letter-spacing:.03em}
@@ -73,7 +76,7 @@ html,html body{overflow-x:clip}
 .pxb{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--coral);color:var(--tinta);font:800 11px/18px var(--corpo);text-align:center;flex:none}
 .pxh-a .pxb{position:absolute;top:3px;right:1px}
 .pxsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.pxh-b>.pxn{grid-column:1/-1;min-height:0;margin:0 -10px 0 -16px;border-top:1px solid var(--fio);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;transition:max-height .32s var(--sai),opacity .2s,visibility .32s;max-height:52px}
+.pxh-b>.pxn{position:relative;z-index:-2;grid-column:1/-1;min-height:0;margin:-27px -10px 0 -16px;padding-top:28px;border-radius:0 0 26px 26px;background:linear-gradient(var(--fio),var(--fio)) 0 27px/100% 1px no-repeat var(--sup);box-shadow:0 1px 0 var(--fio),0 14px 34px -18px rgba(4,8,34,.7);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;transition:transform .34s var(--sai),opacity .1s,visibility 0s}
 .pxn::-webkit-scrollbar{display:none}
 .pxn[hidden],.pxn-g[hidden]{display:none}
 .pxn.emp{display:flex;align-items:center;overflow:hidden!important}
@@ -90,7 +93,7 @@ html,html body{overflow-x:clip}
 .pxn a[aria-current]{color:var(--txt)}
 .pxn a[aria-current]::after{background:var(--marca)}
 /* a descer, o bloco encolhe para uma linha; a subir, os ecrãs voltam */
-.pxh.desce .pxn:not(:focus-within){max-height:0;opacity:0;visibility:hidden;border-top-color:transparent}
+.pxh.desce .pxn:not(:focus-within){transform:translateY(-51px);opacity:0;visibility:hidden;transition:transform .3s cubic-bezier(.4,0,.6,1),opacity .14s .1s,visibility 0s .3s}
 @media (min-width:980px){
   .pxh-n{display:flex}.pxh-l{margin-right:0}.pxh-a .so-g{display:grid}
   .pxn-g{justify-content:center}
@@ -223,7 +226,13 @@ html,html body{overflow-x:clip}
 /* ---------- 10. O leitor de vídeo (comum/leitor.js), igual em toda a app ---------- */
 .pxt{position:fixed;inset:0;z-index:2147482000;background:#05071A;display:flex;flex-direction:column;animation:pxtEntra .28s ease both}
 .pxt.fora{opacity:0;transition:opacity .25s ease}
-.pxt video::cue{background:rgba(5,7,26,.86);color:#fff;font:600 1rem/1.35 Inter,sans-serif}.pxt-b button[aria-pressed=true]{background:#FFCC33;color:#0A0F2C}
+.pxt-b button[aria-pressed=true]{background:#FFCC33;color:#0A0F2C}
+/* a legenda: uma placa inteira, com folga à volta do texto. As palavras acendem à medida que são ditas */
+.pxt-q .pxt-l{position:absolute;left:0;right:0;bottom:5%;width:max-content;max-width:min(calc(var(--lw,100vw) * .88),30em);margin:0 auto;box-sizing:border-box;padding:.66em 1.15em .72em;border-radius:1.1em;background:#0A0F2C;color:#A4AEDF;font:700 clamp(1.1rem,calc(var(--lw,100vw) * .0235),1.75rem)/1.3 var(--corpo,system-ui);letter-spacing:-.008em;text-align:center;text-wrap:balance;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .16s ease,transform .22s var(--sai)}
+.pxt-q .pxt-l.on{opacity:1;transform:none}
+.pxt-l span{transition:color .14s linear}.pxt-l .dito{color:#fff}
+.pxt:focus{outline:0}.pxt-b button.pxt-sem{background:#5B7CFF;color:#0A0F2C;animation:pxtSom .9s var(--mola) .5s 2}
+@keyframes pxtSom{40%{transform:scale(1.12)}}
 .pxt-q{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
 .pxt video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#05071A}
 .pxt-g{position:absolute;width:92px;height:92px;border:0;border-radius:50%;background:#fff;color:#0A0F2C;display:none;place-items:center;cursor:pointer}
@@ -232,7 +241,10 @@ html,html body{overflow-x:clip}
 .pxt-b{position:relative;flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px max(12px,env(safe-area-inset-bottom));background:#0A0F2C}
 .pxt-b button{min-width:46px;height:46px;border:0;border-radius:999px;background:#1C2558;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;font:700 .95rem/1 var(--corpo,system-ui);cursor:pointer}
 .pxt-b button:hover{background:#28336F}
-@media(max-width:560px){.pxt.leg .pxt-b{flex-wrap:wrap}.pxt.leg .pxt-b input{order:-1;flex:1 0 100%}.pxt.leg .pxt-b button{white-space:nowrap}.pxt.leg .pxt-b button:last-child{margin-left:auto}}
+.pxt-b .pxt-f{background:#fff;color:#0A0F2C;padding:0 20px;font:800 1rem/1 var(--titulo,system-ui);white-space:nowrap}.pxt-b .pxt-f:hover{background:#DCE4FF}
+.pxt-b button:active{transform:scale(.94)}
+@media(max-width:560px){.pxt-b{flex-wrap:wrap;gap:4px 6px;padding:4px 12px max(12px,env(safe-area-inset-bottom))}.pxt-b input{order:-1;flex:1 0 100%!important}.pxt-b button{padding:0 11px}.pxt-b button.pxt-sem{padding:0 13px 0 11px}.pxt-b .pxt-f,.pxt-b .pxt-x{margin-left:auto;padding:0 15px;font-size:.96rem}.pxt-b .pxt-f+.pxt-x{margin-left:0}}
+@media(max-width:379px){.pxt-b button.pxt-sem{padding:0 11px}.pxt-b button.pxt-sem span{display:none}}
 .pxt-b .pxt-x{display:inline-flex;align-items:center;height:46px;border-radius:999px;background:#fff;color:#0A0F2C;padding:0 20px;font:800 1rem/1 var(--titulo,system-ui);text-decoration:none;white-space:nowrap}
 html body .pxt-b input[type=range]{flex:1;min-width:0;height:44px;min-height:0;appearance:none;-webkit-appearance:none;background:none;margin:0;padding:0;border:0;box-shadow:none;cursor:pointer}
 .pxt-b input::-webkit-slider-runnable-track{height:8px;border-radius:999px;background:linear-gradient(90deg,#5B7CFF var(--p,0%),#28336F var(--p,0%))}
@@ -240,13 +252,13 @@ html body .pxt-b input[type=range]{flex:1;min-width:0;height:44px;min-height:0;a
 .pxt-b input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin-top:-6px;border-radius:50%;background:#fff}
 .pxt-b input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff}
 @keyframes pxtEntra{from{opacity:0}}
-.pxt.primeira .pxt-f{background:#fff;color:#0A0F2C;font:800 1rem/1 var(--titulo,system-ui);padding:0 20px}
-.pxt.primeira [data-t=s]:has(span){background:#FFCC33;color:#0A0F2C}
+
 
 /* ---------- 11. A volta guiada (comum/guia.js): o Nex atrás de um cartão e uma janela à volta do que está a mostrar ---------- */
 .pxgu{position:fixed;inset:0;z-index:2147481000;color:var(--tinta,#0A0F2C)}
 .pxgu-f{position:absolute;left:50%;top:40%;width:0;height:0;border-radius:28px;box-shadow:0 0 0 200vmax rgba(5,7,26,.72);outline:4px solid #FFCC33;transition:left .38s cubic-bezier(.3,.9,.3,1),top .38s cubic-bezier(.3,.9,.3,1),width .38s cubic-bezier(.3,.9,.3,1),height .38s cubic-bezier(.3,.9,.3,1)}
 .pxgu.meio .pxgu-f{outline:0}
+html:has(.pxgu.meio) .kz:not(.pxgu .kz){visibility:hidden}  /* enquanto o Nex se apresenta, há só um no ecrã */
 .pxgu-c{position:absolute;left:max(12px,calc(50% - 250px));right:max(12px,calc(50% - 250px));bottom:max(18px,calc(env(safe-area-inset-bottom) + 14px));padding-top:min(236px,52vw)}
 .pxgu.acima .pxgu-c{bottom:auto;top:max(18px,env(safe-area-inset-top))}
 .pxgu.meio .pxgu-c{bottom:auto;top:50%;transform:translateY(-50%)}
@@ -270,4 +282,33 @@ html body .pxgu-a button:focus-visible{outline:3px solid #5B7CFF;outline-offset:
 .pxfala.lado::after{left:auto;right:-8px;bottom:auto;top:50%;margin:-11px 0 0}
 .pxfala.fora{opacity:0;transition:opacity .2s ease}
 .kz[data-vivo]{cursor:pointer}:is(.pxp9-f,.pxpn-f)>img{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
-@media(prefers-reduced-motion:reduce){.pxfala{animation:none}}
+@media(prefers-reduced-motion:reduce){.pxfala{animation:none}.pxt-q .pxt-l,.pxt-l span{transition:none}.pxt-b button.pxt-sem{animation:none}}
+
+/* ---------- 12. O que mexe ao deslizar a página ----------
+   A posição de cada peça sai do próprio deslizar (animation-timeline), sem código a correr: é a placa gráfica que faz as contas, por isso acompanha o dedo mesmo num telemóvel fraco.
+   Só mudam o sítio e o tamanho, nunca a transparência: nada fica à espera para aparecer, e quem parar a meio vê tudo na mesma.
+   Usam-se «translate» e «scale» (e não «transform») para não apagar o movimento de tocar ou de passar com o rato. Uma peça dentro de um painel que corta («overflow:hidden») segue a linha do painel (--px…), senão não andava.
+   Onde o navegador ainda não sabe fazer isto, comum/pronex.js e fonte/script.js fazem a entrada uma vez (.r-antes, .r-vem). */
+@keyframes rSobe{from{translate:0 var(--ry,56px);scale:var(--rs,.95)}}
+@keyframes rPeca{from{translate:0 var(--rpy,10px);scale:var(--rps,.72);rotate:var(--rr,-7deg)}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()) and (animation-range:entry 0% cover 30%){
+    .sec-c,.grelha>*,.obras3>*,.faq>details,.linhas>li,.passo-l>li,.duas>*,.factos>*,.filmes>*,.setor,.sec .pxfil,.convite,.tem>li,.cheia>li,.pxk,.pxp,.rod-w{animation:rSobe cubic-bezier(.25,.65,.35,1) both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    .sec-c{--ry:72px;--rs:.9;animation-range:entry 0% cover 26%}
+    .sec .pxfil,.setor{--ry:90px;--rs:.86;animation-range:entry 0% cover 40%}.setor{--ry:20px;--rs:.88}  /* tem uma nota logo por baixo: cresce sem a tapar */
+    .convite{--ry:70px;--rs:.9;animation-range:entry 0% entry 92%}
+    .grelha>:nth-child(even),.obras3>:nth-child(2){--ry:104px}.obras3>:nth-child(3){--ry:150px}
+    @media (min-width:900px){.grelha>:nth-child(3n+1){--ry:60px}.grelha>:nth-child(3n+2){--ry:110px}.grelha>:nth-child(3n){--ry:160px}}
+    .pxk,.pxp{--ry:30px;--rs:.97}
+    .faq>details,.linhas>li,.tem>li,.cheia>li{--ry:34px;--rs:.97}
+    .rod-w{--ry:62%;--rs:1}
+    /* a peça de cada cartão cresce e endireita-se um pouco depois de o cartão chegar */
+    .pxcc,.setor,.passo-l>li{view-timeline:--pxc block}
+    .pxcc :is(.px3d,.px2d),.setor .px3d,.passo-l .px3d{animation:rPeca cubic-bezier(.2,.7,.3,1.15) both;animation-timeline:--pxc;animation-range:entry 30% cover 48%}
+    /* uma fila que desliza para o lado sobe inteira (mexer nos cartões um a um desacertava o sítio onde ela pára); as peças seguem a linha da fila */
+    .pxfl{view-timeline:--pxfl block;animation:rSobe cubic-bezier(.25,.65,.35,1) both;animation-timeline:view();animation-range:entry 0% entry 100%;--ry:84px;--rs:.94}
+    .pxfl .pxcc{view-timeline:none}.pxfl .pxcc :is(.px3d,.px2d){animation-timeline:--pxfl;animation-range:entry 30% cover 42%}
+  }
+  .r-antes{translate:0 52px;scale:.95}
+  .r-vem{transition:translate .7s var(--sai),scale .7s var(--sai)}
+}

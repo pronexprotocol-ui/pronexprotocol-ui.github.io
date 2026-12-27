@@ -188,13 +188,31 @@
   // confetes a partir de um ponto (botão certo, moeda, escolha)
   window.pxEstilhacos = function (x, y, n, cores) { if (pxCalmo()) return; cores = cores || ['#5B7CFF', '#FFCC33', '#FFFFFF', '#FF7F66', '#35D6A4']; var c = document.createElement('div'); c.className = 'pxe'; c.setAttribute('aria-hidden', 'true'); for (var i = 0; i < (n || 16); i++) { var a = Math.random() * 6.283, d = 50 + Math.random() * 110, s = 6 + Math.random() * 11, p = document.createElement('i'); p.style.cssText = 'width:' + s + 'px;height:' + (i % 3 ? s : s * 1.7) + 'px;border-radius:' + (i % 3 ? '50%' : '3px') + ';background:' + cores[i % cores.length]; c.appendChild(p); p.animate([{ transform: 'translate(-50%,-50%) rotate(0) scale(.3)', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * d + 'px,' + (Math.sin(a) * d - 34) + 'px) rotate(' + (Math.random() * 300 - 150) + 'deg) scale(1)', opacity: 1, offset: .55 }, { transform: 'translate(' + Math.cos(a) * d * 1.15 + 'px,' + (Math.sin(a) * d + 60) + 'px) rotate(' + (Math.random() * 500 - 250) + 'deg) scale(.2)', opacity: 0 }], { duration: 620 + Math.random() * 380, easing: 'cubic-bezier(.15,.7,.4,1)', fill: 'forwards' }); } c.style.left = x + 'px'; c.style.top = y + 'px'; document.body.appendChild(c); setTimeout(function () { c.remove(); }, 1100); };
   window.pxEstilhacosDe = function (el, n, cores) { var r = el.getBoundingClientRect(); pxEstilhacos(r.left + r.width / 2, r.top + r.height / 2, n, cores); };
-  // cartões e blocos entram quando chegam ao ecrã, um a seguir ao outro (só os que estão abaixo do primeiro ecrã)
-  var entra = window.IntersectionObserver ? new IntersectionObserver(function (l) { var k = 0; l.forEach(function (x) { if (x.target._ent === 1) { x.target._ent = 2; if (x.boundingClientRect.top > innerHeight * .92) x.target.classList.add('pxesp'); else entra.unobserve(x.target); return; } if (!x.isIntersecting) return; entra.unobserve(x.target); x.target.style.setProperty('--ent', (k++ * 60) + 'ms'); x.target.classList.add('pxja'); }); }, { rootMargin: '0px 0px -6% 0px' }) : null;
-  function preparar(r) {
-    if (!r.querySelectorAll) return;
-    if (!entra || pxCalmo()) return; [].slice.call(r.querySelectorAll('.pxk,.pxp,[data-entra]')).forEach(function (e) { if (e._ent) return; e._ent = 1; entra.observe(e); }); } // 6.2: quem mede é o observador, sem obrigar a página a calcular as posições a meio do trabalho
-  function vigia() { preparar(document.body); new MutationObserver(function (l) { l.forEach(function (m) { [].slice.call(m.addedNodes).forEach(function (n) { if (n.nodeType === 1) preparar(n); }); }); }).observe(document.body, { childList: true, subtree: true }); }
+  /* Os cartões entram com o próprio deslizar da página: é tudo estilo (comum/estilo.css, parte 12), sem código a correr. Só onde o navegador não o sabe fazer é que entram uma vez, por aqui. */
+  var SABE = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  var entra = !SABE && window.IntersectionObserver ? new IntersectionObserver(function (l) { l.forEach(function (x) { var e = x.target; if (e._ent === 1) { e._ent = 2; if (x.boundingClientRect.top > innerHeight) e.classList.add('r-antes'); else entra.unobserve(e); return; } if (!x.isIntersecting) return; entra.unobserve(e); e.classList.add('r-vem'); e.classList.remove('r-antes'); setTimeout(function () { e.classList.remove('r-vem'); }, 800); }); }) : null;
+  function preparar(r) { if (!r.querySelectorAll || pxCalmo()) return; [].slice.call(r.querySelectorAll('.pxk,.pxp')).forEach(function (e) { if (e._ent) return; e._ent = 1; entra.observe(e); }); }
+  function vigia() { if (!entra) return; preparar(document.body); new MutationObserver(function (l) { l.forEach(function (m) { [].slice.call(m.addedNodes).forEach(function (n) { if (n.nodeType === 1) preparar(n); }); }); }).observe(document.body, { childList: true, subtree: true }); }
   if (document.body) vigia(); else document.addEventListener('DOMContentLoaded', vigia);
+
+  /* ---------- 9b. O que chega da rede não estraga um toque ----------
+     Um ecrã volta a desenhar-se quando chega uma mensagem, um voto ou um ponto de outra pessoa. Se isso calhar com o dedo em cima de um botão, o botão é trocado por outro igual a meio do toque
+     e o toque perde-se: parece um botão avariado. A meio de um deslizar, o mesmo desenho faz a página dar um salto. Por isso o desenho espera que o dedo levante e que a página pare.
+     O que a própria pessoa pede (um clique, uma tecla) desenha-se logo. Uso: if (pxSossego('nome', desenhar)) return; */
+  var dedo = 0, rolou = 0, porDesenhar = {}, olhar = 0, ja = function () { return performance.now(); }, solta = function () { dedo = rolou = 0; }, passivo = { capture: true, passive: true };
+  var ocupado = function () { var t = ja(); return dedo && t - dedo < 4000 || t - rolou < 140; };
+  addEventListener('pointerdown', function () { dedo = ja(); }, passivo); addEventListener('pointerup', function () { setTimeout(function () { dedo = 0; }, 80); }, passivo); addEventListener('pointercancel', function () { dedo = 0; rolou = ja(); }, passivo);
+  ['click', 'keydown', 'input', 'change', 'submit', 'hashchange', 'popstate'].forEach(function (n) { addEventListener(n, solta, passivo); }); addEventListener('scroll', function () { rolou = ja(); }, passivo);
+  var espreita = function () { olhar = 0; if (ocupado()) { olhar = setTimeout(espreita, 60); return; } var L = porDesenhar; porDesenhar = {}; Object.keys(L).forEach(function (k) { try { L[k](); } catch (e) { console.error(e); } }); };
+  window.pxSossego = function (nome, f) { if (!ocupado()) return false; porDesenhar[nome] = f; if (!olhar) olhar = setTimeout(espreita, 60); return true; };
+
+  /* ---------- 10. Enviar sem ter escrito nada ----------
+     Um botão que não responde parece avariado: o campo fica à espera do texto e abana uma vez. */
+  document.addEventListener('submit', function (e) {
+    var f = e.target, c = f.matches && f.matches('.composer,.xdnform,.linhaf,.escrever') && f.querySelector('input:not([type=hidden]):not([type=file]):not([type=date]):not([type=checkbox]),textarea');
+    if (!c || c.disabled || c.value.trim()) return;
+    e.preventDefault(); e.stopImmediatePropagation(); c.focus(); c.classList.remove('pxfalta'); void c.offsetWidth; c.classList.add('pxfalta'); setTimeout(function () { c.classList.remove('pxfalta'); }, 700);
+  }, true);
 
   /* ---------- 11. Voz ----------
      Ler em voz alta com a melhor voz que o aparelho tiver: primeiro a que a pessoa escolheu, depois as vozes naturais de Portugal.

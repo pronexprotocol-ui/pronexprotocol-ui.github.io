@@ -4,7 +4,7 @@ const HE = .86;   // tamanho da cabeça em relação ao corpo
 const NIV = [[-66, 68, 70, -2], [-34, 71, 75, -2], [-8, 69.5, 69, -2], [12, 69, 72, 0], [33, 64.5, 67, 5], [52, 56.5, 56, 14], [68, 43, 43, 28], [82, 27.5, 29, 41], [91.5, 15, 18, 50], [96.5, 5.5, 10, 56]];
 function nivel(y) { let i = 0; while (i < NIV.length - 2 && y > NIV[i + 1][0]) i++; const a = NIV[i], b = NIV[i + 1], k = clamp((y - a[0]) / (b[0] - a[0]), 0, 1); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), lerp(a[3], b[3], k)]; }
 function faceZ(x, y) { const [w, d, z] = nivel(y), u = min(.985, abs(x) / w); return z + d * Math.pow(1 - Math.pow(u, 2.3), 1 / 2.3); }
-function cabeca(g, M, C, f, mola) {
+function cabeca(g, M, C, f, mola, desenha = 1) {
   const Q = (x, y, z) => { const p = ap(M, [x * HE, y * HE, z * HE]); return [C[0] + p[0], C[1] + p[1]]; }, F = (x, y, k = 0) => Q(x, y, faceZ(x, y) + k), yaw = Math.atan2(M[2], M[8]);
   const S = mola || { x: 0, y: 0 }, H = (x, y, z, w = 0, b = 0) => { const p = Q(x, y, z); return [p[0] + S.x * w, p[1] + S.y * w, b]; };
   const pinta = (c, cor) => { g.fillStyle = cor; g.fill(c); }, risca = (P, W, cor = T) => pinta(traco(P, W), cor), contorno = (c, w = 6, bico) => { g.strokeStyle = T; g.lineWidth = w; g.lineJoin = bico ? 'miter' : 'round'; g.miterLimit = 4; g.lineCap = 'round'; g.stroke(c); };
@@ -16,13 +16,13 @@ function cabeca(g, M, C, f, mola) {
   const arco = (a0, a1, v, n = 8) => Array.from({ length: n + 1 }, (_, i) => cap(lerp(a0, a1, i / n), v));
   // 1. o que está atrás: a pala (curta, curva, a sair da borda do boné) e o cabelo da nuca
   const pb = (x, z, y) => Q(x, y + abs(x) * .16, z), pala = forma([pb(-60, -66, -8), pb(-60, -106, 4), pb(-46, -138, 16), pb(0, -149, 20), pb(46, -138, 16), pb(60, -106, 4), pb(60, -66, -8), pb(0, -60, -14)]);
-  contorno(pala, 7); pinta(pala, COR.bone[1]); faixa(pala, -2, -6, COR.bone[0]); faixa(pala, 0, 3.5, COR.bone[2]);
+  if (desenha) { contorno(pala, 7); pinta(pala, COR.bone[1]); faixa(pala, -2, -6, COR.bone[0]); faixa(pala, 0, 3.5, COR.bone[2]); }
   // cabelo curto e desalinhado: cada madeixa sai da borda do boné e vira para fora
   const LE = [[-74, -40, -8, 0], [-99, -45, -14, .26, 1], [-84, -24, -16, -.14, .2], [-106, -14, -20, .26, 1], [-85, 1, -24, -.14, .2], [-98, 20, -28, .24, 1], [-78, 26, -32, -.14, .2], [-84, 50, -36, .22, 1], [-64, 46, -42, -.12, .2], [-62, 68, -48, .20, .9], [-44, 58, -56, -.10, .2], [-34, 74, -60, .16, .8]],
     LD = [[74, -36, -8, 0], [95, -26, -16, .22, 1], [84, -12, -18, -.12, .2], [101, 4, -22, .26, 1], [82, 14, -26, -.12, .2], [91, 36, -32, .24, 1], [73, 36, -36, -.12, .2], [76, 60, -42, .22, 1], [55, 54, -50, -.10, .2], [49, 74, -56, .18, .9], [30, 62, -62, -.1, .2]];
   const L = LE.map(p => { const q = H(p[0], p[1], p[2], p[4]); return [q[0], q[1], -p[3]]; }), R = LD.map((p, i) => { const q = H(p[0], p[1], p[2], p[4]); return [q[0], q[1], i < LD.length - 1 ? -LD[i + 1][3] : 0]; }).reverse();
   const nuca = curvas(L.concat([[...H(0, 60, -66, .2).slice(0, 2), .1]], R));
-  contorno(nuca, 7, 1); pinta(nuca, COR.cab[1]); dentro(nuca, () => { for (const [a, b, c, d, k] of [[-76, -36, -95, -42, 2], [-78, -16, -100, -13, 2], [-76, 8, -92, 19, 2], [-70, 30, -80, 47, 2], [76, -28, 92, -23, 0], [77, -4, 97, 4, 0], [74, 20, 87, 34, 0], [66, 42, 72, 57, 0]]) risca([H(a, b, -20, .2), H((a + c) / 2, (b + d) / 2 - 4, -24, .6), H(c, d, -26, 1)], [0, 4.5, 0], COR.cab[k]); });
+  if (desenha) { contorno(nuca, 7, 1); pinta(nuca, COR.cab[1]); dentro(nuca, () => { for (const [a, b, c, d, k] of [[-76, -36, -95, -42, 2], [-78, -16, -100, -13, 2], [-76, 8, -92, 19, 2], [-70, 30, -80, 47, 2], [76, -28, 92, -23, 0], [77, -4, 97, 4, 0], [74, 20, 87, 34, 0], [66, 42, 72, 57, 0]]) risca([H(a, b, -20, .2), H((a + c) / 2, (b + d) / 2 - 4, -24, .6), H(c, d, -26, 1)], [0, 4.5, 0], COR.cab[k]); }); }
   return { pinta, risca, contorno, dentro, faixa, Q, F, H, cap, arco, orla, yaw, S, nuca };
 }
 // uma madeixa que pertence ao cabelo de trás: o contorno fica só sobre a pele e por fora da silhueta; onde o cabelo toca no cabelo não há linha

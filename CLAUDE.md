@@ -27,7 +27,9 @@ Como se cumpre:
 - **Guardar no aparelho** (`comum/sw-apps.js`): a página vem da internet, e cada ficheiro de código leva `?v=VERSÃO` e só se usa a cópia com esse endereço exato. Nunca se procura em todas as caches (`caches.match`): era isso que abria a app em branco depois de atualizar. O ensaio é `atualizar.mjs`; um ficheiro novo entra em `FILES` (indispensável) ou em `RESTO`.
 - As regras do Firestore só são publicadas pelo Kaizer ou com a autorização dele.
 - Sem IA na nuvem dentro da app; sem segredos no código. A Wikipédia só é consultada pelo Nex depois de a pessoa autorizar (`x90-wiki`).
-- A barra de cima (`.pxh`) tem altura fixa na página: só o bloco lá dentro encolhe ao descer. Se a altura mudasse, a página tremia no fim.
+- A barra de cima (`.pxh`) tem altura fixa na página. O bloco são duas placas; a descer, a de baixo recolhe para trás da de cima só com `transform`. Se a altura mudasse, a página tremia.
+- **Um toque conta sempre (27-12-2026).** Um ecrã que se redesenha com dados da rede troca o botão a meio do toque e o toque perde-se. Toda a função que desenha um ecrã passa por `pxSossego` (`comum/pronex.js`, 9b): espera que o dedo levante e que a página pare. O que a pessoa pede desenha-se logo. Ensaio: `toques.mjs`.
+- **Nenhum botão fica calado.** Um botão que não pode fazer nada explica porquê; não se deixa apagado (`disabled`) sem texto ao lado. Enviar sem texto leva à caixa. Um ficheiro que falhe a carregar avisa e tenta outra vez no toque seguinte.
 - `js/guarda.js` só recarrega uma app que nunca chegou a mostrar nada. A página de entrada conta como aberta.
 - Arranque: todos os `<script src>` das apps levam `defer`, e as folhas de estilo do corpo têm `preload` no `<head>`.
 
@@ -42,6 +44,9 @@ Como se cumpre:
 - **Como ele é e como se mexe (25-12-2026, 18:22):** calças pretas, boné justo à cabeça, colar por baixo do casaco e por cima da t-shirt (atenção à ordem das camadas), olhos direitos (nunca puxados), sorriso largo e quase plano (nunca redondo, em «U»), pés a apontar para a frente e nunca um para cada lado. O movimento tem de fazer sentido na física: dobra antes de saltar, sobe a travar e cai a acelerar (`VOO`), pousa na ponta do pé, os joelhos absorvem, o pé de apoio não escorrega. Ver sempre a sequência em fotogramas antes de entregar. Chama-se Nex, como o tutor (o Kaizer trata-o assim desde 26-12-2026). A gola da t-shirt sai do capuz sem falhas, o fio dá a volta ao pescoço e, quando lê, o livro fica à frente do casaco.
 - A PRONEX não se identifica por uma terra (nada de «Lousã, Portugal»).
 - O menu é um só bloco. No telemóvel mostra só nomes inteiros.
+- **Movimento (27-12-2026):** anima-se só `transform`, `translate`, `scale`, `rotate` e `opacity`; nunca altura, largura, margens, sombras ou degradês. O que entra ao deslizar é estilo (`comum/estilo.css`, parte 12, `animation-timeline`), nunca código a ouvir o `scroll`, e nada fica transparente à espera. O Nex desenha-se num `Worker` (`comum/_fabrico/kz/motor.js`); não voltar a pô-lo na linha principal. Mede-se com o processador a um quarto da velocidade: 55 imagens por segundo ou mais, parado e a deslizar. Ensaio: `movimento.mjs`.
+- **A cena do Início** tem 87 imagens (`figuras/cena.py`) e a peça que roda 108 (`figuras/gira.py`). O movimento persegue o dedo com suavidade; uma frase sai antes de a seguinte entrar.
+- **Legendas dos vídeos (27-12-2026):** placa azul-noite sólida, de cantos redondos, à medida do texto e dentro da imagem, com as palavras a acender ao ritmo da voz (`comum/leitor.js`). Nunca as do navegador.
 - Som e música: sempre de bancos de sons (CC0), nunca feitos por código. A origem fica em `comum/sons/ORIGEM.md` e em `pronex_study/legal/licencas.html`.
 - Vídeos: `comum/_fabrico/anuncios/` (ver `LEIA-ME.md`), a 60 imagens por segundo, sempre pelo leitor `pxVideo`. Cada vídeo tem uma capa desenhada (`CAPAS`), que se mostra com `pxFilme`.
 - **As três apresentações (25-12-2026, 21:21):** uma para os Serviços (sites e modelação 3D), uma para Estudar e uma para Trabalhos. Explicam como funciona e o que melhora na vida da pessoa, com 3D detalhado, textos, ecrãs verdadeiros da app, sons e voz, sempre com legendas. Fazem-se com `filma-apresenta.mjs`. Qualidade de coisa que ele mostraria a um chefe: ver as cenas todas, deitadas e ao alto, antes de entregar.
@@ -64,4 +69,4 @@ Como se cumpre:
 - As publicações que a PRONEX faz sozinha (`comum/comunidade.js`) aparecem sempre com o nome PRONEX, nunca como se fossem de uma pessoa.
 
 ## Antes de publicar
-`preservacao.mjs`, `menu.mjs`, `defeitos.mjs`, `treino.mjs`, `aulas.mjs`, `morada.mjs`, `atualizar.mjs`, `link-demo.mjs`, `study-lint.mjs`, `link-lint.mjs` e `.github/site/testes.js`, mais os que precisam do Firebase simulado (correm no GitHub: `e2e.mjs`, `link-e2e.mjs`, `entrada-iphone.mjs`).
+`preservacao.mjs`, `toques.mjs`, `movimento.mjs`, `menu.mjs`, `defeitos.mjs`, `treino.mjs`, `aulas.mjs`, `morada.mjs`, `atualizar.mjs`, `link-demo.mjs`, `study-lint.mjs`, `link-lint.mjs` e `.github/site/testes.js`, mais os que precisam do Firebase simulado (correm no GitHub: `e2e.mjs`, `link-e2e.mjs`, `entrada-iphone.mjs`).

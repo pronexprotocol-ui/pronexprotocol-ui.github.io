@@ -3,6 +3,14 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.4 · 27-12-2026 · botões que respondem sempre, movimento fluido, cena nova e legendas novas (Study 9.4.0, Freelancer 9.4.0)
+Pedido do Kaizer de 27-12, 11:12. Os dados de quem já usa a app não mudaram; entrou uma chave nova (`pronex-legendas`, se as legendas estão ligadas neste aparelho). A lista completa está em `fonte/_nao-publicar/MELHORIAS-9.4.md`.
+- **Botões.** Um toque deixou de se perder quando chegavam dados da rede a meio. O convite do Ranking, o ecrã de instalar, as regras e o envio sem texto respondem. No site, um botão recupera de uma falha de rede.
+- **Fluidez.** O Nex desenha-se fora da linha principal e com um oitavo do trabalho: num telemóvel lento, os ecrãs passaram de cerca de 10 para 60 imagens por segundo.
+- **Deslizar.** A cena do Início tem 87 imagens e segue o dedo sem saltos; o comando que roda tem 108; em todas as páginas as peças entram com o próprio deslizar.
+- **Legendas.** Uma placa sólida à medida do texto, com as palavras a acender ao ritmo da voz.
+- **Ensaios novos:** `toques.mjs` e `movimento.mjs`.
+
 ## site-v9.3 · 27-12-2026 · vídeos refeitos, três promocionais, jogos e o Nex que acompanha (Study 9.3.0, Freelancer 9.3.0)
 Pedido do Kaizer com quatro gravações (26-12, 21:48). Os dados de quem já usa a app não mudaram; entraram duas chaves novas (`x93-guia` e `x93-jogos`). A lista completa do que se analisou e mudou está em `fonte/_nao-publicar/MELHORIAS-9.3.md`.
 - **As três apresentações, terceira volta.** Estudar: título novo, um cérebro em 3D com pormenor que mostra porque é que ler não chega (o que se lê sai, o que se treina fica) e cenas de Matemática. Trabalhos: a mala arrumada por dentro, as propostas com fotografia, «Alunos desde os 13». Serviços: a loja fecha de seguida, com o letreiro sempre a rodar, e o vídeo deixou de ficar mudo a meio.

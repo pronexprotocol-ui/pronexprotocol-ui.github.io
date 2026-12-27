@@ -306,9 +306,9 @@ html.grande body{zoom:1.12}
 .mais{width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:var(--dim);display:grid;place-items:center;cursor:pointer}
 .mais:hover,.mais:focus-visible{background:var(--surface2);color:var(--ink)}.mais svg{width:18px;height:18px}
 .mrow .msg{max-width:100%}
-.skel{height:44px;width:60%;border-radius:16px;background:linear-gradient(90deg,var(--surface),var(--surface2),var(--surface));background-size:200% 100%;animation:brilho 1.2s linear infinite}
+.skel{height:44px;width:60%;border-radius:16px;background:var(--sup2);animation:brilho .9s ease-in-out infinite alternate}
 .skel.eu{align-self:flex-end;width:45%}
-@keyframes brilho{to{background-position:-200% 0}}
+@keyframes brilho{from{opacity:.95}to{opacity:.45}}
 .escrever .btn.enviar{width:auto;padding:0 18px}
 .citacao{padding:10px 12px;border-left:3px solid var(--line2);background:var(--bg2);border-radius:0 10px 10px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
 .marcas.col1{flex-direction:column;align-items:stretch}.marcas.col1 button{text-align:left;border-radius:14px}

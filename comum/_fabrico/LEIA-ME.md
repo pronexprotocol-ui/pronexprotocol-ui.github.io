@@ -8,8 +8,8 @@ O desenho atual é o da 9.3 (27-12-2026): figuras de cor sólida com muito porme
 | `figuras/solido.py`, `detalhe.py` | as formas e o pormenor (costuras, parafusos, serrilhas, molas, pano, papel), as cores, a luz e a sombra (Blender, `pip install bpy`) | |
 | `figuras/lote1.py` a `lote5.py` + `corre.sh` | os 71 objetos 3D, um por função; `bash corre.sh 640 56 lote3 telefone` faz só um; `ver.py` junta-os numa folha | `gde/*.png` |
 | `figuras/publica.py` | passa os PNG para WebP, em dois tamanhos | `comum/objetos/` |
-| `figuras/gira.py` | a peça que se roda com o dedo na página de Modelação 3D | `comum/objetos/gira/` |
-| `figuras/cena.py` | o comando que se monta e entra numa página, no Início (44 imagens); `cena.py publica` põe-as no sítio | `comum/cena/g/` e `p/` |
+| `figuras/gira.py` | a peça que se roda com o dedo na página de Modelação 3D (108 imagens) | `comum/objetos/gira/` |
+| `figuras/cena.py` | o comando que se monta e entra numa página, no Início (87 imagens); `cena.py publica` põe-as no sítio | `comum/cena/g/` e `p/` |
 | `figuras/interpola.py` | mais fotogramas entre os da cena (173), para o vídeo da marca correr sem saltos | fora do repositório |
 | `figuras/toon.py` | transforma uma cena 3D num desenho a tinta: três tons, traço, luz de contorno | |
 | `figuras/mat2d.py` | o desenho de cada matéria (`mat2d.py psicologia`; depois `mat2d.py publica`) | `comum/materias/` |

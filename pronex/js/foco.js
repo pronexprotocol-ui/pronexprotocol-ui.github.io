@@ -211,5 +211,7 @@ const FOCO = (() => {
   return { id, IDS, nome, curto, cor, sobre, modelo, hoje, praticar, materias, folha, anuncio, mudar, escolher, chegada, boasVindas, resumo, escolhida };
 })();
 renderHome = FOCO.hoje; renderStudy = FOCO.materias; function renderPratica() { FOCO.praticar(); }
+/* o que chega da rede espera que o dedo levante (comum/pronex.js, 9b); o que a pessoa pede desenha-se logo */
+[['renderHome', f => renderHome = f, renderHome], ['renderStudy', f => renderStudy = f, renderStudy], ['renderModule', f => renderModule = f, renderModule], ['renderComm', f => renderComm = f, renderComm], ['renderProfile', f => renderProfile = f, renderProfile], ['renderPlay', f => renderPlay = f, renderPlay], ['renderChrome', f => renderChrome = f, renderChrome]].forEach(([nome, por, antes]) => { const nova = function () { const a = arguments, eu = this; if (window.pxSossego && pxSossego(nome, () => nova.apply(eu, a))) return; return antes.apply(eu, a); }; por(nova); });
 /* este é o último script: o primeiro ecrã já foi pedido antes de estas funções existirem, por isso desenha-se agora, sem esperar pela rede */
 try { if (hasProfile && /^(home|aprender|pratica|study|module|profile)$/.test(view)) refresh(); } catch (e) { }

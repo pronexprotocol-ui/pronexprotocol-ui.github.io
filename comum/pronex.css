@@ -394,6 +394,9 @@ html body .pxc-f>*{background:rgba(10,15,44,.12);color:var(--tinta)}html body .p
   .x11enter>:not(.pxp9):not(.pagehead),.view.entra>:not(.pxp9):not(.pagehead):not(.pxc){animation:pxSobe9 .46s var(--sai) both}
   .fc-no.ago i{animation:pxBate 2.2s ease-in-out infinite}
 }
+html body .pxfalta{outline:3px solid var(--foca)!important;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.pxfalta{animation:pxFalta .38s ease}}
+@keyframes pxFalta{25%{translate:-7px 0}50%{translate:6px 0}75%{translate:-3px 0}}
 @keyframes pxSobe9{from{opacity:0;transform:translateY(24px)}}
 @keyframes pxBate{0%,100%{transform:none}50%{transform:translateY(-6px)}}
 body.x11rm *,body.x11rm *::before,body.x11rm *::after{animation:none!important}
@@ -765,6 +768,8 @@ html body .x8g .x8rule{display:flex;align-items:center;gap:16px;padding:14px 18p
 html body .x8g .x8rule b{display:block;color:var(--tinta);font:800 1.12rem/1.2 var(--titulo)}html body .x8g .x8rule p{margin:3px 0 0;color:var(--tinta);font:500 1rem/1.35 var(--corpo)}
 html body .x8g .x8chk{display:flex;align-items:center;gap:14px;color:var(--tinta);font:600 1rem/1.4 var(--corpo)}html body .x8g .x8chk a{color:var(--tinta)}
 html body .x8g .x8chk i{border:2px solid var(--tinta);background:var(--papel)}
+html body .x8g .x8chk{padding:10px 14px;margin:0 -14px;border-radius:18px;min-height:32px}html body .x8g .x8chk.falta{background:var(--papel);animation:pxErro .42s ease}
+html body .x8g .x8ler{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:-6px 0 0;padding-left:40px;color:var(--tinta);font:600 1rem/1.4 var(--corpo)}html body .x8g .x8ler a{display:inline-flex;align-items:center;min-height:44px;color:var(--tinta);font-weight:700;text-underline-offset:3px}
 html body .x8g .x8goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 html body .x8g .x8goal{padding:16px;border:3px solid transparent;border-radius:var(--r2);background:rgba(255,255,255,.34);color:var(--tinta);box-shadow:none}
 html body .x8g .x8goal *{color:var(--tinta);opacity:1}html body .x8g .x8goal[aria-pressed="true"]{background:var(--papel);border-color:var(--tinta)}

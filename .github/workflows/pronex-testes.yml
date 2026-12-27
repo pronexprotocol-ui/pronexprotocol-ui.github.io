@@ -139,6 +139,14 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node defeitos.mjs
+      - name: Um toque conta sempre (mesmo com dados a chegar a meio) e nenhuma chamada a uma função que não existe
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node toques.mjs
+      - name: Movimento (cena do Início, peças ao deslizar, legendas, Nex fora da linha principal, primeira entrada)
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node movimento.mjs
       - name: Um treino do princípio ao fim e todos os ecrãs das apps, no telemóvel
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app

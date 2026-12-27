@@ -59,6 +59,7 @@ function talvezCarregarRede() {
 // 9.0: nas Definições e na Conta vê-se só a lista dos temas
 const TEMA = { tema: '' }, PECAD = { 'Aparência': 'design', 'Poupar dados': 'nuvem', 'O que achas da app?': 'ideia', Privacidade: 'cadeado', 'As tuas respostas rápidas': 'texto', 'Avisos no dispositivo': 'sino', '«Visto» nas conversas': 'comunidade', 'Alertas de pedidos novos': 'alvo', 'Pessoas bloqueadas': 'cuidado', Ajuda: 'pergunta', 'Precisas de ajuda?': 'comunidade', 'Cópia dos teus dados': 'nuvem', 'Apagar a conta': 'cuidado' };
 function desenhar(topo) {
+  if (!topo && window.pxSossego && pxSossego('desenhar', () => desenhar())) return;   // dados que chegam da rede não trocam o botão debaixo do dedo
   talvezCarregarRede();
   const eu = DB && (!Nuvem.ativa() || Nuvem.estado() === 'dentro') ? Loja.eu() : null, app = $('#app'), ent = $('#entrada');
   if (!eu) {
@@ -108,6 +109,9 @@ function talvezGuia() {
 function ligarEntrada() {
   const tipoRadios = f => { const g = $('[role=radiogroup]', f); if (!g) return null; radios(g); g.addEventListener('mudou', e => { const prof = e.detail.dataset.tipo === 'professor'; $('#en-cl').textContent = prof ? 'Disciplina ou área' : 'Ano e curso'; $('#en-curso').placeholder = prof ? 'Matemática' : '11.º, Multimédia'; const pr = $('#en-prof'); if (pr) pr.hidden = !prof; }); return g; };
   const erro = t => { const er = $('#en-erro'); if (er) { er.textContent = t; er.hidden = !t; } else toast(t); };
+  // o aviso leva ao campo que falta e desaparece assim que a pessoa o corrige
+  const faltaEm = t => { const e = /nome/i.test(t) ? $('#en-nome') : /13|idade/i.test(t) ? $('#en-idade') : /regras/i.test(t) ? $('#en-regras') : /email/i.test(t) ? $('#en-email') : null; if (e) e.focus(); };
+  { const f = $('#entrada form'); if (f) f.addEventListener('input', () => { const er = $('#en-erro'); if (er && !er.hidden) { er.textContent = ''; er.hidden = true; } }); }
   // modo de demonstração
   const fd = $('#f-entrada');
   if (fd) {
@@ -115,7 +119,7 @@ function ligarEntrada() {
     fd.addEventListener('submit', e => {
       e.preventDefault();
       const r = Loja.criarPerfil({ nome: $('#en-nome').value, tipo: $('[aria-checked=true]', g).dataset.tipo, curso: $('#en-curso').value, idade: $('#en-idade').checked, regras: $('#en-regras').checked });
-      if (r.erro) return erro(r.erro);
+      if (r.erro) { faltaEm(r.erro); return erro(r.erro); }
       ir(CASA); if (!Loja.guiaVisto()) { Loja.verGuia(); ACOES.guia(); }
     });
   }
@@ -134,7 +138,7 @@ function ligarEntrada() {
       e.preventDefault(); const b = $('.btn.pri', fp); b.disabled = true; erro('');
       try {
         const r = await Nuvem.criarPerfil({ nome: $('#en-nome').value, tipo: $('[aria-checked=true]', g).dataset.tipo, curso: $('#en-curso').value, idade: $('#en-idade').checked, regras: $('#en-regras').checked });
-        if (r.erro) erro(r.erro); else { ir(CASA); if (!Loja.guiaVisto()) { Loja.verGuia(); ACOES.guia(); } }
+        if (r.erro) { faltaEm(r.erro); erro(r.erro); } else { ir(CASA); if (!Loja.guiaVisto()) { Loja.verGuia(); ACOES.guia(); } }
       } catch (x) { erro('Não foi possível criar o perfil (' + ((x && x.code) || 'erro') + ').'); }
       b.disabled = false;
     });

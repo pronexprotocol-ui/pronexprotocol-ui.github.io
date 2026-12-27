@@ -1,5 +1,5 @@
 /* PRONEX · anuncios/filma-apresenta.mjs — grava os três vídeos de apresentação, cena a cena.
-   Uso: node filma-apresenta.mjs servicos|estudar|trabalhos h|v        SO=segundos,… → fotografias em prova/ (c3+2.1 = a cena 3, 2,1 s depois de começar)   CAPAS=1 → só a capa
+   Uso: node filma-apresenta.mjs servicos|estudar|trabalhos h|v        SO=segundos,… → fotografias em prova/ (c3+2.1 = a cena 3, 2,1 s depois de começar)   CAPAS=1 → só a capa   LEGENDAS=1 → só o .vtt
         PARTE=0/2 → grava só metade das cenas (para dois processos ao mesmo tempo)   CENAS=0,3 → só essas   SALTA=relogio → não carrega essa sequência 3D (poupa memória nas cenas que não a usam)   JUNTA=1 → não grava: junta as cenas, mistura o som e faz a versão do site
         SEMSITE=1 → ao juntar, faz só o original (a versão leve do site fica para o fim)
         SEMOFERTA=1 → a versão sem a cena do desconto (a que vai para o site enquanto não houver uma data de fim)
@@ -18,6 +18,7 @@ const confere = v => { const [i, a] = ['v', 'a'].map(t => +execFileSync('ffprobe
 const capa = async sai => { writeFileSync(sai + '.png', Buffer.from(await p.evaluate(n => fotoCapa(n), nome), 'base64')); execFileSync('python3', ['-c', `from PIL import Image; Image.open('${sai}.png').convert('RGB').save('${sai}.webp', quality=88, method=6)`]); rmSync(sai + '.png'); }, noSite = path.join(SAI, (NOSITE[nome] || nome) + suf);
 if (E.SO) { mkdirSync(AQUI + '/prova', { recursive: true }); for (const s of E.SO.split(',')) { const m = s.match(/^c(\d+)\+([\d.]+)$/), q = m ? I.inicios[+m[1]] + +m[2] : +s; writeFileSync(`${AQUI}/prova/${nome}-${f}-${s}.jpg`, Buffer.from(await p.evaluate(s => foto(s), q), 'base64')); } console.log('cenas', I.inicios.map((x, i) => i + ':' + (INI[i + 1] - x).toFixed(1)).join(' '), 'total', I.dur.toFixed(1)); }
 else if (E.CAPAS) await capa(noSite);
+else if (E.LEGENDAS) writeFileSync(noSite + '.vtt', await p.evaluate(() => legendas()));
 else {
   const oferta = I.oferta == null ? 99 : I.oferta, parte = i => `${MESTRE}/partes/${nome}${suf}-${sem && i >= oferta ? 's' : ''}${String(i).padStart(2, '0')}.mp4`, [k, n] = (E.PARTE || '0/1').split('/').map(Number), C = I.inicios.map((_, i) => i), so = E.CENAS ? E.CENAS.split(',').map(Number) : C;
   if (!E.JUNTA) for (const i of so.filter(i => i % n === k && !existsSync(parte(i)))) { const a = q0(INI[i]), z = q0(INI[i + 1]), tmp = parte(i).replace('.mp4', '-tmp.mp4'), t0 = Date.now(), x = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', FPS, '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', 18, '-tune', 'animation', '-pix_fmt', 'yuv420p', '-video_track_timescale', 15360, tmp].map(String), { stdio: ['pipe', 'inherit', 'inherit'] }), acaba = new Promise((ok, mal) => x.on('close', c => (c ? mal(new Error('ffmpeg ' + c)) : ok())));

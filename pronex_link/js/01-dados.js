@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '9.3.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
+const APP_VERSION = '9.4.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -192,6 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '9.4.0', d: 'dezembro de 2026', itens: ['Os botões respondem sempre. Um toque perdia-se quando chegava uma mensagem ou um pedido nesse instante.', 'A app corre muito mais lisa, sobretudo nos telemóveis mais lentos.', 'Os cartões entram ao ritmo do teu dedo quando deslizas a página, e um ecrã já não salta a meio.', 'Os vídeos têm legendas novas: uma placa sólida, com as palavras a acender ao ritmo da voz.', 'Enviar sem ter escrito nada leva-te à caixa de texto, e a entrada mostra o campo que falta.'] },
   { v: '9.3.0', d: 'dezembro de 2026', itens: ['Oito fotografias prontas para o teu perfil e para os teus pedidos: gato, guaxinim, foguetão, café e outras.', 'O Nex mostra-te como se pede e como se faz um trabalho: a volta guiada abre no menu quando quiseres.', 'Toca no Nex em qualquer ecrã: ele reage e dá-te uma ideia. As figuras 3D também se arrastam e saltam.', 'O vídeo dos Trabalhos foi refeito: a mala arrumada, as propostas com fotografia e a voz com mais vida.', 'O Nex, a Rita e o Tomás foram redesenhados: mãos, olhos e cabelo novos.', 'A app só aceita imagens que estejam nela ou que tu escolhas do teu aparelho. Nada vem de sites de fora.'] },
   { v: '9.2.0', d: 'dezembro de 2026', itens: ['Cada pedido mostra outra vez o resumo, quem o publicou e quando; cada pessoa mostra a apresentação e se tem tempo agora.', 'Voltaram os primeiros passos, as vagas e os estágios ao ecrã dos teus trabalhos.', 'Cada ecrã diz para que serve logo por baixo do título.', 'Objetos 3D, desenhos e avatares novos, e o Nex de corpo inteiro: desenha, lê, procura e festeja contigo.', 'Um vídeo com voz e legendas que explica como funcionam os Trabalhos, do pedido ao portefólio.', 'Os vídeos têm capa: vês logo do que falam antes de os abrir.', 'A entrada já não se recarrega enquanto escreves e a barra de cima deixou de tremer no fim da página.'] },
   { v: '9.1.0', d: 'dezembro de 2026', itens: ['A app deixou de abrir em branco ou na versão antiga depois de uma atualização.', 'Se alguma coisa falhar ao abrir, a app arranja-se sozinha, sem mexer nos teus dados.'] },

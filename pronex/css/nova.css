@@ -138,9 +138,6 @@ html body .x8g .x8p.w{background:linear-gradient(180deg,#7E5FFB,#6240EA)!importa
 html body .x8g .x8lk{color:var(--nv-acc);font:600 15px var(--f-body)}
 html body .x8prog i{background:var(--surface2)}
 html body .x8prog i.on{background:var(--nv-acc)}
-html body .x8g.blue p,html body .x8g.blue small,html body .x8g.blue .x8fine,html body .x8g.blue .x8sub{color:var(--muted)!important}
-html body .x8g.blue .x8lk,html body .x8g .x8lk{color:var(--nv-acc)!important}
-html body .x8g.blue h1{color:var(--ink)}
 
 /* ---------- 12. Computador: páginas com colunas ---------- */
 html body .x8empty .x8p{margin-top:6px}
@@ -364,9 +361,9 @@ html body .jg-x{margin-left:auto;width:48px;height:48px;min-height:0;border:0;bo
 .jg-b{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
 html body .jg .pxb1.s{background:#E6ECFF;color:#0A0F2C;box-shadow:none}html body .jg :is(.jg-cx,.jg-r) .pxb1:not(.s){background:#0A0F2C;color:#fff;box-shadow:none}
 .jg-pista{flex:none;position:relative;padding:14px 84px 14px 14px;border-radius:28px;background:rgba(10,15,44,.13);display:grid;gap:8px;margin-bottom:18px}
-.jg-f{position:relative;height:66px;border-radius:20px;background:rgba(255,255,255,.5)}
-.jg-q{position:absolute;left:calc((100% - 64px)*var(--p,0));top:0;width:64px;height:66px;display:grid;place-items:center;transition:left .42s cubic-bezier(.3,1.2,.4,1)}
-.dele .jg-q{transition:left .12s linear;align-items:end;overflow:visible}.dele .pxnex{width:58px!important;margin-top:-30px}
+.jg-f{position:relative;container-type:inline-size;height:66px;border-radius:20px;background:rgba(255,255,255,.5)}
+.jg-q{position:absolute;left:0;top:0;width:64px;height:66px;display:grid;place-items:center;transform:translateX(calc((100cqi - 64px)*var(--p,0)));transition:transform .42s cubic-bezier(.3,1.2,.4,1)}
+.dele .jg-q{transition:none;align-items:end;overflow:visible}.dele .pxnex{width:58px!important;margin-top:-30px}
 .eu .jg-q>b,.eu .jg-q>img{width:52px;height:52px;border-radius:50%;background:#6B47F0;color:#fff;display:grid;place-items:center;font:800 1.4rem/1 var(--titulo);object-fit:cover;outline:4px solid #fff}
 .jg-q.salta>*{animation:jgSalta .46s cubic-bezier(.3,.8,.4,1)}
 @keyframes jgSalta{0%{transform:scale(1.1,.86)}45%{transform:translateY(-26px) scale(.95,1.08)}80%{transform:scale(1.08,.9)}}

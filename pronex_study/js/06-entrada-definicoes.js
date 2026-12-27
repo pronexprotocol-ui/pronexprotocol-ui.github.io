@@ -80,7 +80,7 @@ function render(){const o=G.o;if(!o)return;const step=G.list[0];o.className='x8g
     const guide=IOS?'<b>No iPhone ou iPad (Safari):</b> toca em <b>Partilhar</b> e depois em <b>Adicionar ao ecrã principal</b>.':ANDROID?'<b>No Android (Chrome):</b> toca no menu <b>⋮</b> e depois em <b>Instalar app</b> ou <b>Adicionar ao ecrã principal</b>.':'<b>No computador (Chrome ou Edge):</b> clica no ícone de instalar na barra de endereço, à direita.';
     h='<div class="x8box"><div class="x8mid x8c">'+nex('festejar',176,'x8jump')+'<h1>Leva a PRONEX contigo</h1><p class="x8sub">Abre num toque e funciona sem internet.</p>'+
       (G.showGuide?'<p class="x8sub" style="background:rgba(255,255,255,.35);border-radius:18px;padding:14px 16px;text-align:left">'+guide+'</p>':'')+'</div>'+
-      '<div class="x8dock"><button type="button"class="x8p w" id="x8-inst">'+ic('download')+'Instalar a app</button><button type="button"class="x8lk" id="x8-skip">Continuar aqui</button></div></div>';}
+      '<div class="x8dock">'+(G.showGuide?'<button type="button"class="x8p w" id="x8-skip">Continuar</button>':'<button type="button"class="x8p w" id="x8-inst">'+ic('download')+'Instalar a app</button><button type="button"class="x8lk" id="x8-skip">Continuar aqui</button>')+'</div></div>';}
   else if(step==='hi'){
     h='<div class="x8box'+(G.back?' back':'')+'">'+top(false)+'<div class="x8mid x8c">'+pxNex('ola',300,true)+'<h1>Olá! Sou o Nex.</h1><p class="x8sub">Vou estudar contigo.</p></div>'+
       '<div class="x8dock"><button type="button"class="x8p w" id="x8-go">Vamos a isso</button>'+(HAS_FB()?'<button type="button"class="x8lk" id="x8-have">Já tenho conta</button>':'')+'</div></div>';}
@@ -102,8 +102,9 @@ function render(){const o=G.o;if(!o)return;const step=G.list[0];o.className='x8g
       '<div class="x8rule">'+pxPeca('comunidade',56)+'<div><b>Respeito</b><p>Sem insultos nem dados de outras pessoas.</p></div></div>'+
       '<div class="x8rule">'+pxPeca('ideia',56)+'<div><b>O Nex pode errar</b><p>Na dúvida, confirma com o professor.</p></div></div>'+
       '<label class="x8chk"><input type="checkbox" id="x8-a1"><i></i><span>Tenho 13 anos ou mais.</span></label>'+
-      '<label class="x8chk"><input type="checkbox" id="x8-a2"><i></i><span>Li e aceito os <a href="'+LEGAL_BASE+'termos.html" target="_blank" rel="noopener">Termos</a>, a <a href="'+LEGAL_BASE+'privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e as <a href="'+LEGAL_BASE+'regras.html" target="_blank" rel="noopener">Regras da comunidade</a>.</span></label></div>'+
-      '<div class="x8dock"><button type="button"class="x8p w" id="x8-acc" disabled>Aceitar e continuar</button><p class="x8fine">Termos e privacidade, versão '+LEGAL.v+' · '+LEGAL.data+'</p></div></div>';}
+      '<label class="x8chk"><input type="checkbox" id="x8-a2"><i></i><span>Li e aceito os termos, a política de privacidade e as regras da comunidade.</span></label>'+
+      '<p class="x8ler">Ler: <a href="'+LEGAL_BASE+'termos.html" target="_blank" rel="noopener">Termos</a> <a href="'+LEGAL_BASE+'privacidade.html" target="_blank" rel="noopener">Privacidade</a> <a href="'+LEGAL_BASE+'regras.html" target="_blank" rel="noopener">Regras</a></p><p class="x8err" role="alert"></p></div>'+
+      '<div class="x8dock"><button type="button"class="x8p w" id="x8-acc">Aceitar e continuar</button><p class="x8fine">Termos e privacidade, versão '+LEGAL.v+' · '+LEGAL.data+'</p></div></div>';}
   else if(step==='turma'){
     h='<div class="x8box">'+top(false)+'<div class="x8mid x8c"><span class="x8bigi">'+ic('lock',38)+'</span><h1>Código da turma</h1><p class="x8sub">Pede-o ao teu professor ou ao delegado de turma.</p>'+
       '<div class="x8otp" id="x8-otp">'+Array.from({length:6},(_,i)=>'<input maxlength="1" inputmode="text" autocomplete="one-time-code" aria-label="Carácter '+(i+1)+'" autocapitalize="characters">').join('')+'</div><p class="x8err" role="alert">'+esc(G.err)+'</p><p class="x8fine">Assim só entra quem é da tua turma.</p></div>'+
@@ -118,7 +119,7 @@ function render(){const o=G.o;if(!o)return;const step=G.list[0];o.className='x8g
   const f=o.querySelector('#x8-go,#x8-inst,#x8-e,#x8-vok,#x8-a1,#x8-otp input,#x8-nick');if(f&&!('ontouchstart' in window))f.focus();}
 function bind(step){const o=G.o,$=id=>o.querySelector('#'+id);
   const bk=$('x8-back');if(bk)bk.onclick=()=>{if(step==='acc'){LS.del('x8-hi');G.back=true;G.list=needs();render();}};
-  if(step==='inst'){$('x8-inst').onclick=async()=>{if(typeof installEvt!=='undefined'&&installEvt){await doInstall();LS.set('x8-inst','1');next();}else{G.showGuide=true;render();}};$('x8-skip').onclick=()=>{LS.set('x8-inst','1');tone(SND.tap);next();};}
+  if(step==='inst'){if($('x8-inst'))$('x8-inst').onclick=async()=>{if(typeof installEvt!=='undefined'&&installEvt){await doInstall();LS.set('x8-inst','1');next();}else{G.showGuide=true;render();}};$('x8-skip').onclick=()=>{LS.set('x8-inst','1');tone(SND.tap);next();};}
   if(step==='hi'){$('x8-go').onclick=()=>{LS.set('x8-hi','1');G.mode='new';tone(SND.tap);next();};const hv=$('x8-have');if(hv)hv.onclick=()=>{LS.set('x8-hi','1');G.mode='in';next();};}
   if(step==='acc'){
     o.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{G.mode=b.dataset.m;G.err='';render();});
@@ -139,8 +140,10 @@ function bind(step){const o=G.o,$=id=>o.querySelector('#'+id);
     $('x8-vok').onclick=async()=>{G.busy=true;render();try{await FB.auth.currentUser.reload();await FB.auth.currentUser.getIdToken(true);}catch(e){}onUserUpdate();G.busy=false;if(FB.auth.currentUser&&FB.auth.currentUser.emailVerified){toast('Email confirmado.');next();}else{G.err='Ainda não está confirmado. Abre o link que te enviámos.';render();}};
     $('x8-vre').onclick=async()=>{try{await FB.Au.sendEmailVerification(FB.auth.currentUser);toast('Enviámos outro email.');}catch(e){toast(e&&e.code==='auth/too-many-requests'?'Espera um pouco antes de pedir outro email.':'Não foi possível enviar o email.');}};
     $('x8-vlater').onclick=()=>{LS.set('x8-vlater',fbUser.uid);next();};}
-  if(step==='ok'){const a1=$('x8-a1'),a2=$('x8-a2'),b=$('x8-acc');const upd=()=>{b.disabled=!(a1.checked&&a2.checked);};a1.onchange=a2.onchange=()=>{upd();haptic(8);};
-    b.onclick=async()=>{LS.set('x8-consent',LEGAL.v);LS.set('x8-consent-em',Date.now());logEv('consentimento',{v:LEGAL.v});tone(SND.tap);b.disabled=true;await pushConsent();next();};}
+  if(step==='ok'){const a1=$('x8-a1'),a2=$('x8-a2'),b=$('x8-acc'),er=o.querySelector('.x8err');a1.onchange=a2.onchange=e=>{haptic(8);e.target.closest('.x8chk').classList.remove('falta');if(er.textContent)er.textContent=oFalta();};
+    const oFalta=()=>a1.checked&&a2.checked?'':!a1.checked&&!a2.checked?'Falta marcar as duas caixas.':a1.checked?'Falta aceitar os termos.':'Falta confirmar a idade.';
+    /* 9.4: o botão responde sempre: se faltar marcar alguma coisa, diz o quê e aponta para lá (antes ficava apagado, sem explicar) */
+    b.onclick=async()=>{const falta=[a1,a2].filter(x=>!x.checked);if(falta.length){er.textContent=oFalta();falta.forEach(x=>{const l=x.closest('.x8chk');l.classList.remove('falta');void l.offsetWidth;l.classList.add('falta');});falta[0].closest('.x8chk').scrollIntoView({block:'nearest'});haptic([30,40,30]);return;}LS.set('x8-consent',LEGAL.v);LS.set('x8-consent-em',Date.now());logEv('consentimento',{v:LEGAL.v});tone(SND.tap);b.disabled=true;await pushConsent();next();};}
   if(step==='turma'){const ins=[...o.querySelectorAll('#x8-otp input')];
     ins.forEach((inp,i)=>{inp.oninput=()=>{inp.value=inp.value.replace(/[^0-9a-z]/gi,'').slice(-1).toUpperCase();if(inp.value&&ins[i+1])ins[i+1].focus();};
       inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value&&ins[i-1])ins[i-1].focus();if(e.key==='Enter')$('x8-tok').click();};

@@ -1,6 +1,6 @@
-# A cena do início (9.2): um comando de jogos, peça a peça, que se monta e fica a ser o produto de uma página. Uma imagem por passo.
+# A cena do início (9.2): um comando de jogos, peça a peça, que se monta e fica a ser o produto de uma página. Uma imagem por passo (87: as pares são as 44 da 9.2).
 from detalhe import *
-N = int(os.environ.get('N', 44)); PX = int(os.environ.get('PX', 960)); AM = int(os.environ.get('AM', 32)); so = [int(x) for x in sys.argv[1:] if x.isdigit()] or range(N)
+N = int(os.environ.get('N', 87)); PX = int(os.environ.get('PX', 960)); AM = int(os.environ.get('AM', 32)); so = [int(x) for x in sys.argv[1:] if x.isdigit()] or range(N)
 S = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(max(0, min(1, (x - a) / (b - a)))); L = lambda a, b, t: a + (b - a) * t
 def mola(a, b, x): t = max(0, min(1, (x - a) / (b - a))); return 0 if t == 0 else 1 if t == 1 else 2 ** (-9 * t) * math.sin((t * 7.2 - .75) * 2.0944) + 1
 from shapely.geometry import Point, LineString
@@ -61,11 +61,10 @@ def monta(t):
     cam = bpy.data.cameras.new('c'); cam.lens = 85; co = bpy.data.objects.new('c', cam); bpy.context.collection.objects.link(co); bpy.context.scene.camera = co
     alt = L(.34, .14, S(.3, .7, t)); dv = Vector((0, -1, alt)).normalized(); d = L(14.2, 11.0, S(.05, .46, t)); d = L(d, 12.9, S(.36, .52, t)); co.location = dv * d + Vector((0, 0, L(-.18, 0, pg))); co.rotation_euler = (-dv).to_track_quat('-Z', 'Y').to_euler()
 def publica():
-    """os 44 fotogramas para comum/cena/g/ (computador) e os pares para comum/cena/p/ (telemóvel)"""
+    """os 87 fotogramas para comum/cena/g/ (computador) e p/ (telemóvel)"""
     from PIL import Image; import glob; D = os.path.join(AQUI, '../../cena')
     for i, f in enumerate(sorted(glob.glob('cena/*.png'))):
-        a = Image.open(f).convert('RGBA'); a.save(f'{D}/g/{i:02d}.webp', quality=80, method=6, alpha_quality=88)
-        if i % 2 == 0: a.resize((600, 504), Image.LANCZOS).save(f'{D}/p/{i:02d}.webp', quality=78, method=6, alpha_quality=86)
+        a = Image.open(f).convert('RGBA'); a.save(f'{D}/g/{i:02d}.webp', quality=70, method=6, alpha_quality=88); a.resize((720, 605), Image.LANCZOS).save(f'{D}/p/{i:02d}.webp', quality=60, method=6, alpha_quality=80)
 if __name__ == '__main__' and 'publica' in sys.argv: publica()
 elif __name__ == '__main__':
     P = os.environ.get('PASTA', 'cena'); os.makedirs(P, exist_ok=True)

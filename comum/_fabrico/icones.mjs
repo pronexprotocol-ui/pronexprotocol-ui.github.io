@@ -14,7 +14,7 @@ const NOMES = {
   ajuda: 'question', info: 'info', imagem: 'image', copiar: 'copy', selo: 'medal', documento: 'file-text', conversas: 'chat-circle-dots', enviar: 'paper-plane-tilt', bandeira: 'flag', lixo: 'trash', sol: 'sun', lua: 'moon', ligacao: 'link',
   livro: 'book-open', calculadora: 'calculator', cerebro: 'brain', colunas: 'bank', trofeu: 'trophy', alvo: 'target', '*estrela': 'star', '*coroa': 'crown', brilho: 'sparkle', floco: 'snowflake', '*ideia': 'lightbulb', descarregar: 'download-simple', coracao: 'heart',
   cartoes: 'cards', alerta: 'warning', olho: 'eye', correio: 'envelope-simple', atualizar: 'arrows-clockwise', sair: 'sign-out', telemovel: 'device-mobile', frasco: 'flask', prova: 'exam', grelha: 'squares-four', relogio: 'clock', aplicar: 'arrow-up-right', filtro: 'sliders-horizontal', local: 'map-pin',
-  '*tocar': 'play', '*pausa': 'pause', som: 'speaker-high', semsom: 'speaker-slash', baixo: 'caret-down', avancar: 'skip-forward', guardado: 'archive', praticar: 'barbell', filme: 'film-slate', mapa: 'path', ecra: 'arrows-out',
+  '*tocar': 'play', '*pausa': 'pause', som: 'speaker-high', semsom: 'speaker-slash', legendas: 'subtitles', baixo: 'caret-down', avancar: 'skip-forward', guardado: 'archive', praticar: 'barbell', filme: 'film-slate', mapa: 'path', ecra: 'arrows-out',
   voto: 'check-square-offset', percentagem: 'percent', lista: 'list-numbers', fatia: 'chart-pie-slice', carteira: 'wallet', recibo: 'receipt', subida: 'trend-up', balanca: 'scales', cartao: 'credit-card', trocar: 'arrows-left-right', portatil: 'laptop',
   arvore: 'tree-structure', auscultadores: 'headphones', letras: 'text-aa', paleta: 'palette', perspetiva: 'perspective', barras: 'chart-bar', cruz: 'cross', pergaminho: 'scroll', trincha: 'paint-brush', ferramenta: 'wrench', reagir: 'smiley', linhas: 'list', telefone: 'phone', bandeirola: 'flag-banner'
 };
@@ -25,6 +25,7 @@ let s = '/* PRONEX · icones.js\n   Os ícones de toda a app (Study, Freelancer 
 s += Object.keys(NOMES).map(k => { const n = k.replace('*', ''); return '  ' + n + ": ['" + ler(MENU.includes(k) ? 'regular' : 'bold', NOMES[k]) + "'" + (k[0] === '*' ? ",\n    '" + ler('fill', NOMES[k]) + "'" : '') + ']'; }).join(',\n') + '\n};\n';
 s += `// pxIco(nome, tamanho em px ou nada, cheio): o desenho pronto a pôr no HTML; herda a cor do texto
 function pxIco(n, px, cheio) { var i = PXI[n]; return i ? '<svg data-pxi viewBox="0 0 256 256" ' + (px ? 'width="' + px + '" height="' + px + '" ' : '') + 'fill="currentColor" aria-hidden="true"><path d="' + (cheio && i[1] || i[0]) + '"/></svg>' : ''; }
-if (typeof module !== 'undefined') module.exports = { PXI: PXI, pxIco: pxIco };
 `;
-writeFileSync(path.join(AQUI, '..', 'icones.js'), s); console.log(Object.keys(NOMES).length + ' ícones, ' + (s.length / 1024).toFixed(1) + ' KB');
+// o nome PRONEX na letra do logótipo não vem da biblioteca: guarda-se tal como está no ficheiro
+const SAI = path.join(AQUI, '..', 'icones.js'), antigo = readFileSync(SAI, 'utf8'), nome = antigo.indexOf('/* o nome PRONEX'); if (nome < 0) throw new Error('icones.js perdeu o nome PRONEX: não se escreve por cima'); s += antigo.slice(nome);
+writeFileSync(SAI, s); console.log(Object.keys(NOMES).length + ' ícones, ' + (s.length / 1024).toFixed(1) + ' KB');
