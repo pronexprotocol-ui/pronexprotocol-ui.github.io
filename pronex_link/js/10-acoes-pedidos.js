@@ -30,6 +30,7 @@ function campoImagem(f, id, inicial, max) { // devolve uma função que dá a im
     pintar();
   });
   x.addEventListener('click', () => { img = ''; inp.value = ''; pintar(); });
+  f.querySelectorAll('[data-pxav]').forEach(b => b.addEventListener('click', async () => { try { img = await pxAvatarImagem(b.dataset.pxav); inp.value = ''; pintar(); toast('Imagem escolhida. Falta guardar o perfil.'); } catch (e) { toast('Não foi possível usar esta imagem.'); } }));   // imagens prontas (pxAvataresHTML)
   pintar(); return () => img;
 }
 const htmlEstrelas = (id, rotulo) => '<div class="campo"><span class="lb" id="' + id + '">' + rotulo + '</span><div class="marcas" role="radiogroup" aria-labelledby="' + id + '">' + [1, 2, 3, 4, 5].map(n => '<button type="button" role="radio" aria-checked="false" data-n="' + n + '">' + n + (n === 1 ? ' estrela' : ' estrelas') + '</button>').join('') + '</div></div>';

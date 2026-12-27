@@ -1,20 +1,23 @@
 # PRONEX · a voz de guia dos vídeos de apresentação e os movimentos da boca do personagem, som a som.
 # Uso: VOZ=<pasta do Kokoro pt-PT> python3 voz-guia.py servicos|estudar|trabalhos <pasta para os .wav>
-# Voz: Kokoro em português de Portugal (modelo logus2k/kokoro_tts_eu_pt, licença Apache-2.0) com o timbre «am_puck» do Kokoro oficial (Apache-2.0).
+# Voz: Kokoro em português de Portugal (modelo logus2k/kokoro_tts_eu_pt, licença Apache-2.0) com o timbre «am_puck» e a maneira de falar «am_fenrir» do Kokoro oficial (Apache-2.0).
+# A entoação (perguntas que soam a perguntas, exclamações, pausas) vem de entoa.py. No guião, *palavra* leva mais força.
 # O modelo diz quanto dura cada som: daí saem o segundo em que começa cada palavra e a boca a 60 por segundo.
 import sys, os, json, re, subprocess, numpy as np, soundfile as sf
-A = os.path.dirname(os.path.abspath(__file__)); nome, sai = sys.argv[1], sys.argv[2]; os.makedirs(sai, exist_ok=True); D = os.environ.get('VOZ', '/home/claude/voz2'); sys.path.insert(0, D); import fala
-fala.P = np.load(D + '/ko/voices-v1.0.bin')[os.environ.get('TIMBRE', 'am_puck')]; RITMO = float(os.environ.get('RITMO', .9))
+A = os.path.dirname(os.path.abspath(__file__)); nome, sai = sys.argv[1], sys.argv[2]; os.makedirs(sai, exist_ok=True); D = os.environ.get('VOZ', '/home/claude/voz2'); sys.path[:0] = [D, A]; import fala
+from entoa import entoa
+Z = np.load(D + '/ko/voices-v1.0.bin'); fala.P = Z[os.environ.get('TIMBRE', 'am_puck')].copy(); fala.P[..., 128:] = Z[os.environ.get('MODO', 'am_fenrir')][..., 128:]; RITMO = float(os.environ.get('RITMO', .96)); VIDA = float(os.environ.get('VIDA', 1.18))
 # como se dizem as palavras que o conversor de sons não conhece bem
 DIZ = json.load(open(A + '/como-se-diz.json')) if os.path.exists(A + '/como-se-diz.json') else {}
 B = {}
 for sons, b in [('pbm', (17, 0, .3, 0, 0)), ('fv', (17, .1, .3, 0, 1)), ('szʃʒ', (20, .12, .4, 0, 1)), ('tdnlɾɹrʎɲɫ', (19, .2, .4, 0, 0)), ('kɡgʁŋRx', (18, .24, .35, 0, 0)), ('aɐ', (21, .66, .45, 0, 0)), ('ɛ', (22, .5, .5, 0, 0)), ('eə', (21, .36, .5, 0, 0)), ('ɨ', (18, .16, .35, 0, 1)), ('i', (22, .24, .6, 0, 1)), ('j', (20, .22, .5, 0, 1)), ('ɔ', (16, .62, .1, .5, 0)), ('o', (13, .5, 0, .85, 0)), ('uʊw', (11, .32, 0, 1, 0))]:
     for s in sons: B[s] = b
 FE = (21, 0, .8, 0, 0); out = []; T = json.load(open(f'{A}/guiao-{nome}.json'))
-for i, t in enumerate(T):
-    ps = fala.G.phonemize(t)
+for i, t0 in enumerate(T):
+    t = t0.replace('*', ''); ps = fala.G.phonemize(t)
     for k, v in DIZ.items(): ps = ps.replace(k, v)
     x, sr, ps, ids, d = fala.fala(t, RITMO, ps); tk = [0, *fala.G.phonemes_to_input_ids(ps), 0] if len(ids) != len(d) else ids; q = np.concatenate([[0], np.cumsum(d)]); desl = 1 if len(d) >= len(ps) + 2 else 0
+    tt = [(q[min(len(q) - 1, j + desl)], q[min(len(q) - 1, j + desl + 1)]) for j in range(len(ps))]; x, novo = entoa(x, sr, ps, tt, t0, VIDA, [k for k, w in enumerate(re.findall(r'[^\s-]+-?', t0)) if '*' in w]); q = np.array([novo(z) for z in q])
     ev, pal, nova = [], [], True
     for j, f in enumerate(ps):
         s = q[min(len(q) - 1, j + desl)]

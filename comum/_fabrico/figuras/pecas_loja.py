@@ -5,7 +5,7 @@ from pecas_mala import apanha
 from shapely.geometry import Point, LineString, Polygon, box
 S = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(max(0, min(1, (x - a) / (b - a)))); L = lambda a, b, t: a + (b - a) * t
 def mola(a, b, x): t = max(0, min(1, (x - a) / (b - a))); return 0 if t == 0 else 1 if t == 1 else 2 ** (-8 * t) * math.sin((t * 6.2 - .75) * 2.0944) + 1
-ALTO = .98; W, F = 5.0, -1.0   # largura e plano da fachada
+PARTES = {}; ALTO = .98; W, F = 5.0, -1.0   # largura e plano da fachada
 def cenario(qual, camara, mira):
     limpa(); q_ = random.Random(7); O = []
     # passeio de lajes, lancil e estrada
@@ -66,7 +66,7 @@ def cenario(qual, camara, mira):
     raiz = bpy.data.objects.new('raiz', None); bpy.context.collection.objects.link(raiz)
     for o in list(bpy.data.objects):
         if o.parent is None and o is not raiz and o.type in ('MESH', 'EMPTY'): o.parent = raiz
-    cam = camara(24, .3)
+    cam = camara(24, .3); PARTES.update(grade=GR, placa=pl, lam=lam, dentro=dentro)
     def q(t, i, n):
         u = S(.06, .52, t); z1 = .52 + 1.86 * u
         for k, g in enumerate(GR):   # as réguas enrolam na caixa de cima

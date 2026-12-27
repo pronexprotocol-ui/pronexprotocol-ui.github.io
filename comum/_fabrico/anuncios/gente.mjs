@@ -9,7 +9,7 @@ const PESSOAS = {
     cima: `const D = (a, v) => { const r = Math.pow(max(0, cos(v * PI / 2)), .62), y0 = -60 + (1 - cos(a)) / 2 * 70; return Q(85 * sin(a) * r, y0 + (-126 - y0) * Math.pow(sin(v * PI / 2), .9), (cos(a) > 0 ? 78 : 88) * cos(a) * r - 3); }, ar = (a, b, v, n = 9) => Array.from({ length: n + 1 }, (_, i) => D(lerp(a, b, i / n), v)), la = (a, n = 7) => Array.from({ length: n }, (_, i) => D(a, i / n));
       const dome = forma([[...D(v0, 0), 1]].concat(la(v0).slice(1), [D(0, 1)], la(v1).reverse().slice(0, -1), [[...D(v1, 0), 1]], ar(v1, v0, 0, 10).slice(1, -1))); contorno(dome, 7); pinta(dome, COR.cab[1]);
       const fr = forma([H(-26, -116, 34), H(-22, -86, 62), H(0, -58, 73), H(28, -43, 71, .1), H(54, -24, 55, .2), H(70, 14, 32, .5), H(77, 62, 16, .8), [...H(74, 96, 14, 1), 1], H(94, 66, 2, .8), H(97, 10, -2, .4), H(92, -46, 0, .1), H(66, -100, 10), H(16, -126, 10)]), fl = forma([H(-26, -116, 34), H(-33, -86, 62), H(-48, -56, 57), H(-65, -26, 42, .1), H(-75, 12, 26, .4), H(-79, 56, 14, .7), [...H(-76, 92, 12, 1), 1], H(-94, 60, 0, .8), H(-98, 6, -2, .4), H(-92, -48, 0, .1), H(-72, -96, 8)]);
-      for (const [c, k] of [[fr, -4], [fl, -4]]) { contorno(c, 6); pinta(c, COR.cab[1]); }
+      const atras = new Path2D(); atras.addPath(K.nuca); for (const c of [fr, fl]) { g.save(); g.clip(contornoCara(K)); contorno(c, 5.4); g.restore(); const fo = new Path2D(); fo.rect(-3000, -3000, 6000, 6000); fo.addPath(atras); g.save(); g.clip(fo, 'evenodd'); const fd = new Path2D(); fd.rect(-3000, -3000, 6000, 6000); fd.addPath(dome); g.clip(fd, 'evenodd'); contorno(c, 6); g.restore(); } for (const c of [fr, fl]) pinta(c, COR.cab[1]);
       dentro(fr, () => { risca([H(-14, -112, 40), H(16, -80, 66), H(52, -48, 52, .1), H(76, 0, 22, .4), H(83, 60, 10, .8)], [0, 8, 9, 6, 0], COR.cab[2]); risca([H(4, -118, 24), H(56, -86, 34), H(84, -30, 8, .2), H(90, 40, 2, .6)], [0, 4, 5, 0], COR.cab[0]); }); dentro(fl, () => { risca([H(-34, -108, 40), H(-62, -66, 44), H(-80, -10, 20, .3), H(-86, 54, 8, .7)], [0, 5, 6, 0], COR.cab[2]); });
       risca([H(-26, -116, 34), H(-22, -124, 14), H(-14, -128, -8)], [3.4, 3, 0]); ` },
   tomas: { cor: { pele: ['#6E3B22', '#9A5B37', '#C98656'], cab: ['#0F0B0C', '#231A1B', '#4F3B36'], cas: ['#0B7A5B', '#17B586', '#6BE3BE'], tee: ['#C9491F', '#FF7F4D', '#FFB08C'], calca: ['#23222F', '#3A394C', '#66647E'], iris: ['#3A1F0E', '#6B3D1D', '#C08A55'] },
@@ -23,15 +23,14 @@ const PESSOAS = {
 let fora = '/* escrito por gente.mjs: não se edita à mão */\nwindow.pxGente = {};\n';
 for (const [nome, P] of Object.entries(PESSOAS)) {
   let [base, cab, corpo, gestos, motor] = M;
-  base = base.replace(/COR = \{([^;]*)\};/, (_, c) => `COR = Object.assign({${c}}, ${JSON.stringify({ ...P.cor, luva: P.cor.pele })});`); if (!base.includes('Object.assign')) throw new Error('cores');
+  base = base.replace(/COR = \{([^;]*)\}(?=, LUVAS)/, (_, c) => `COR = Object.assign({${c}}, ${JSON.stringify({ ...P.cor, risco: nome === 'rita' ? '#8E4A2C' : '#45210F' })})`); if (!base.includes('Object.assign')) throw new Error('cores');
   // sem pala e sem nuca do Nex; por trás, o cabelo desta pessoa
   let i = cab.indexOf('  const pb = (x, z, y)'), j = cab.indexOf('  // cabelo curto e desalinhado'); cab = cab.slice(0, i) + '  ' + P.tras + '\n' + cab.slice(j); if (P.tras) cab = troca(cab, 'contorno(nuca, 7, 1); pinta(nuca, COR.cab[1]); dentro(nuca,', 'dentro(new Path2D(),', 1); else cab = troca(cab, 'contorno(nuca, 7, 1); pinta(nuca, COR.cab[1]); dentro(nuca,', 'dentro(new Path2D(),', 1);
   i = cab.indexOf('  // 6. madeixas que saem'); j = cab.indexOf('// 8. brinco'); cab = cab.slice(0, i) + '  ' + P.cima + '\n}\n' + cab.slice(j);
   cab = cab.replace(/function brinco\(g, K, an\) \{/, 'function brinco(g, K, an) { return;'); cab = troca(cab, "'#1A1012'", 'COR.cab[0]', 1); for (const q of [0]) { cab = troca(cab, "'#5E2C17'", "'" + (nome === 'rita' ? '#7E3B22' : '#3F1D10') + "'"); }
+  if (nome === 'rita') cab = troca(cab, 'yaw, S, nuca };', 'yaw, S, nuca: lg };', 1);
   // sem luvas: os dedos e a palma são pele
-  corpo = troca(corpo, 'membro([Q[0], Q[1], mixP(Q[1], Q[2], .5)], [r + 3, r + 1.6, r + 1.1], LU, ...luz, 4.6);', '', 1); corpo = troca(corpo, 'membro(Q.slice(1), [r, r * .97, r * .88, r * .7], PE, ...luz, 4.6); membro([Q[0], Q[1], mixP(Q[1], Q[2], .6)], [r * .9, r + 1.2, r + 1], LU, ...luz, 4.6);', 'membro(Q, [r, r, r * .95, r * .86, r * .7], PE, ...luz, 4.6);', 1);
-  i = corpo.indexOf("dentro(c, () => { if (!ver && abs(n[2]) > .28)"); j = corpo.indexOf('else if (ver)', i); if (i < 0 || j < 0) throw new Error('costas'); corpo = corpo.slice(0, i) + 'dentro(c, () => { if (ver)' + corpo.slice(j + 'else if (ver)'.length);
-  i = corpo.indexOf('  { const a = PR(at(-13, 0)), b = PR(at(2, 0))'); j = corpo.indexOf('\n', i); corpo = corpo.slice(0, i) + corpo.slice(j + 1); if (i < 0) throw new Error('punho');
+  base = troca(base, 'LUVAS = true', 'LUVAS = false', 1);
   // sem o fio da lua
   i = corpo.indexOf('  // 3.º o fio da lua'); j = corpo.indexOf('  // 4.º o casaco aberto'); corpo = corpo.slice(0, i) + corpo.slice(j); corpo = troca(corpo, "'#7C4024'", "'" + (nome === 'rita' ? '#A9613F' : '#552C18') + "'"); corpo = troca(corpo, "'#383448'", 'COR.cas[1]');
   // no gesto de desenhar fica só o lápis: o que se desenha está na cena

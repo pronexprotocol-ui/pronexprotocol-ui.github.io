@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const RAIZ = path.join(__dirname, '..', '..', '..');
-const { pxIco } = require(path.join(RAIZ, 'comum', 'icones.js')), barra = require(path.join(RAIZ, 'comum', 'menu.js'));
+const { pxIco, pxNome, pxNomeLetras } = require(path.join(RAIZ, 'comum', 'icones.js')), barra = require(path.join(RAIZ, 'comum', 'menu.js'));
 const SITE = 'https://pronexprotocol-ui.github.io/';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -24,7 +24,7 @@ const figura = (C, gesto, classe, o) => { o = o || {}; const q = o.quadro, c = q
   return `<span class="kz${q ? ' q-' + q : ''}${classe ? ' ' + classe : ''}" data-kz="${gesto}"${q ? ` data-quadro="${q}"` : ''}${o.entrada ? ` data-entrada="${o.entrada}"` : ''} data-vivo aria-hidden="true"><img src="${n}.webp"${c ? ` srcset="${n}.webp 360w, ${n}-g.webp 820w" sizes="(max-width:899px) 56vw, 520px"` : ''} width="${m[0]}" height="${m[1]}" alt=""${o.ja ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}></span>`; };
 // separadores: tudo o que há está na página, mas à vista fica um assunto de cada vez. Sem JavaScript aparecem todos seguidos.
 const separadores = (id, L, classe) => `<div class="sepx${classe ? ' ' + classe : ''}" data-sepx="${id}"><div class="sepx-b" role="tablist">${L.map((x, i) => `<button type="button" role="tab" id="t-${id}-${x[0]}" aria-controls="${id}-${x[0]}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${x[1]}</button>`).join('')}</div>${L.map((x, i) => `<div role="tabpanel" id="${id}-${x[0]}" aria-labelledby="t-${id}-${x[0]}"${i ? '' : ' class="on"'}>${x[2]}</div>`).join('')}</div>`;
-const NOME = '<svg class="rod-w" viewBox="69 -674 3975 688" aria-hidden="true"><path d="M187 -181V-305H334Q399 -305 431 -332Q463 -359 463 -423Q463 -479 434 -508Q404 -537 340 -537H187V-660H345Q409 -660 460 -645Q512 -630 549 -600Q586 -571 606 -526Q625 -480 625 -419Q625 -341 590 -288Q554 -235 484 -208Q415 -181 311 -181ZM69 0V-660H230V0ZM693 0V-660H974Q1029 -660 1074 -652Q1119 -643 1154 -626Q1188 -610 1212 -586Q1236 -563 1248 -532Q1260 -502 1260 -465Q1260 -430 1249 -402Q1238 -374 1216 -353Q1193 -332 1159 -319Q1125 -306 1080 -300V-285Q1137 -279 1168 -260Q1200 -240 1217 -208Q1234 -176 1247 -131L1285 0H1106L1077 -121Q1068 -161 1052 -183Q1037 -205 1013 -214Q989 -222 953 -222H854V0ZM854 -341H963Q1024 -341 1058 -365Q1092 -389 1092 -440Q1092 -490 1061 -514Q1030 -538 967 -538H854ZM1642 14Q1570 14 1512 -8Q1454 -30 1412 -73Q1371 -116 1349 -180Q1327 -243 1327 -327Q1327 -445 1368 -522Q1410 -598 1483 -636Q1556 -674 1648 -674Q1719 -674 1777 -652Q1835 -630 1876 -587Q1918 -544 1940 -480Q1963 -415 1963 -331Q1963 -244 1940 -180Q1916 -115 1874 -72Q1831 -29 1772 -8Q1713 14 1642 14ZM1647 -112Q1696 -112 1730 -136Q1763 -161 1780 -208Q1798 -254 1798 -321Q1798 -392 1780 -442Q1762 -491 1728 -516Q1693 -542 1643 -542Q1595 -542 1562 -518Q1528 -493 1510 -446Q1492 -398 1492 -329Q1492 -277 1502 -236Q1513 -196 1532 -168Q1551 -141 1580 -126Q1610 -112 1647 -112ZM2046 0V-660H2255L2538 -217H2550L2540 -660H2697V0H2508L2205 -468H2194L2203 0ZM2806 0V-660H2968V0ZM2923 0V-130H3330V0ZM2923 -274V-391H3279V-274ZM2923 -531V-660H3327V-531ZM3353 0 3583 -331 3360 -660H3548L3694 -416H3700L3848 -660H4037L3811 -335L4044 0H3856L3700 -252H3694L3541 0Z"/></svg>';
+const NOME = pxNome('rod-w');   // a letra do logótipo
 
 function rodape(C) {
   const L = (h, n) => `<li><a href="${h}">${n}</a></li>`, e = C.l === 'en';
@@ -44,7 +44,7 @@ function rodape(C) {
 }
 
 // a abertura é a mesma das apps (comum/abertura.js) e aparece uma vez por visita; sem JavaScript nunca se mostra (classe «abre»)
-const ABERTURA = r => `<div class="pxs" id="pxs" aria-hidden="true"><img class="pxs-f" src="${r}comum/logo-p.webp" width="87" height="128" alt=""><b class="pxs-n">${'PRONEX'.split('').map((l, i) => `<i style="--i:${i}">${l}</i>`).join('')}</b><span class="pxs-b"><i></i></span></div>`;
+const ABERTURA = r => `<div class="pxs" id="pxs" aria-hidden="true"><img class="pxs-f" src="${r}comum/logo-p.webp" width="87" height="128" alt=""><b class="pxs-n">${pxNomeLetras()}</b><span class="pxs-b"><i></i></span></div>`;
 const TEMA = "(function(){var d=document.documentElement,t;try{t=localStorage.getItem('pronex-tema-comum')||localStorage.getItem('pronex-tema')}catch(e){}if(t==='claro'||t==='light'||(t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light');try{d.classList.add('js');if(sessionStorage.getItem('pronex-splash')!=='1')d.classList.add('abre')}catch(e){}})()";
 function pagina(C, o) {
   const e = C.l === 'en', _ = C._, M = { raiz: C.r, lingua: C.l, tab: 'inicio', sub: o.sub || '', aqui: 'site', avisos: null, outra: C.outra }, url = SITE + (e ? 'en/' : '') + (o.ficheiro === 'index.html' ? '' : o.ficheiro), irma = SITE + (e ? '' : 'en/') + (o.irma === 'index.html' ? '' : o.irma);
@@ -79,6 +79,6 @@ ${rodape(C)}
 <dialog class="pxgav" id="pxgav" aria-label="${e ? 'PRONEX menu' : 'Menu da PRONEX'}">${barra.gaveta(M)}</dialog>
 </body>
 </html>
-`;
+`.replace(/(<h[123]\b[^>]*>)([^<]*)PRONEX([^<]*)(<\/h[123]>)/g, (m, a, b, c, d) => a + b + pxNome('pxnt') + '<span class="pxsr">PRONEX</span>' + c + d);   // nos títulos, o nome vai sempre com a letra do logótipo
 }
 module.exports = { RAIZ, SITE, esc, contexto, peca, euros, dias, painel, convite, cabeca, pagina, figura, separadores, pxIco, barra };

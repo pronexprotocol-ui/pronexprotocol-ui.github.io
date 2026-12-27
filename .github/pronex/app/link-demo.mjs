@@ -96,7 +96,8 @@ await p.goto(ENDERECO);
   // 8.3: 750 → 756 KB (a versão leve do vídeo, a linha dos ecrãs que se esbate e os acertos desta versão); os ficheiros descarregam agora todos ao mesmo tempo, por isso a app abre quatro vezes mais depressa do que com 750.
   // 9.0: 756 → 800 KB. Entraram o menu, a pesquisa, as publicações da PRONEX e a folha de estilo única (comum/), que o site e Estudar também usam; saiu o motor 3D (120 KB, que se descarregava depois).
   // 9.1: 800 → 900 KB. Entraram o arranjo ao abrir, a figura do Kaizer com movimento e os textos que a 9.0 tinha resumido; são ficheiros sem compressão (a rede leva cerca de um quarto).
-  ok(r.js + r.css < 900, 'JS e CSS juntos abaixo de 900 KB (' + (r.js + r.css) + ' KB)');
+  // 9.3: 900 → 920 KB. Entraram a volta guiada do Nex, o que ele diz em cada ecrã e as figuras que se arrastam (comum/guia.js, 7 KB comprimidos); saíram 6 KB de estilos que nada usava. Com compressão, tudo junto fica em cerca de 290 KB.
+  ok(r.js + r.css < 920, 'JS e CSS juntos abaixo de 920 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');
@@ -358,6 +359,10 @@ await tab('Início'); await acess('início');
 
 // ---------- 0.7: «visto», modelos próprios, rascunhos ----------
 await p.evaluate(id => { const eu = DB.eu, c = Loja.conversa(id), o = c.uids.find(u => u !== eu); Loja.usarComo(o); Loja.ligarVisto(true); Loja.marcarLida(id); Loja.usarComo(eu); desenhar(); }, cv);
+// um assunto que a pessoa abriu continua aberto quando chegam dados e o ecrã se redesenha
+await p.evaluate(() => { F.perfTab = 'defs'; NAV.v = 'perfil'; NAV.sub = null; desenhar(); });
+ok(await p.evaluate(() => { const b = () => [...document.querySelectorAll('#vista .dob-b')].find(x => /Visto/.test(x.textContent)), aberto = () => !b().closest('.dob').lastChild.hidden; if (aberto()) return 'já estava aberto'; b().click(); if (!aberto()) return 'não abriu'; desenhar(); return aberto() || 'fechou-se ao redesenhar'; }) === true, 'um assunto aberto nas Definições continua aberto quando o ecrã se redesenha');
+await p.evaluate(() => { const b = document.querySelector('#vista .dob-b[aria-expanded="true"]'); if (b) b.click(); });
 await perfTab('defs'); await p.click('[data-a="visto"]'); ok(await p.evaluate(() => !!Loja.eu().visto), 'ligar o «visto»');
 await p.evaluate(id => { location.hash = '#conversa/' + id; }, cv); await p.waitForTimeout(200);
 ok(await p.isVisible('.mrow.eu .visto'), 'com as duas pessoas de acordo, aparece «Visto» na última mensagem');

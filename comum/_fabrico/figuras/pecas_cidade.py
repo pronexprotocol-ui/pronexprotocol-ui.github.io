@@ -100,7 +100,7 @@ def cenario(qual, camara, mira):
     cam = bpy.context.scene.camera; cam.data.lens = 60 if alto else 46; luzes = []
     for x, y, e in ((-3.3, -3.3, 95), (10.6, -3.3, 95), (-14.2, -3.3, 95), (2.66, -1.45, 18)):
         l = bpy.data.lights.new('l', 'POINT'); l.energy = e; l.color = (1, .82, .5); l.shadow_soft_size = .16; o = bpy.data.objects.new('l', l); bpy.context.collection.objects.link(o); o.location = (x, y, 3.95 if y < -2 else 1.9); luzes.append(o)
-    mont = bpy.data.lights.new('m', 'AREA'); mont.energy = 0; mont.size = 2.6; mont.color = (1, .85, .58); mo = bpy.data.objects.new('m', mont); bpy.context.collection.objects.link(mo); mo.location = (-.5, -1.7, 1.7); mo.rotation_euler = (R(62), 0, 0); feito = []
+    mont = bpy.data.lights.new('m', 'AREA'); mont.energy = 0; mont.size = 2.6; mont.color = (1, .85, .58); mo = bpy.data.objects.new('m', mont); bpy.context.collection.objects.link(mo); mo.location = (-.5, -1.7, 1.7); mo.rotation_euler = (R(62), 0, 0); feito = []; LJ.PARTES.update(mont=mont, raiz=raiz)
     def q(t, i, n):
         if not feito:   # de noite: a luz do estúdio fica fraca e azul, e quem ilumina são os candeeiros
             feito.append(1); s = bpy.context.scene; bg = s.world.node_tree.nodes['Background']; bg.inputs[0].default_value = (.2, .27, .78, 1); bg.inputs[1].default_value = .62

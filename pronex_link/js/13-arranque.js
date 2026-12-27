@@ -67,6 +67,7 @@ function desenhar(topo) {
     const k = chaveEntrada(); if (ent.dataset.k !== k) { ent.dataset.k = k; ent.innerHTML = ecraEntrada(); ligarEntrada(); window.scrollTo(0, 0); }
     return;
   }
+  talvezGuia();
   ent.hidden = true; ent.innerHTML = ''; ent.dataset.k = ''; app.hidden = false; $('#tabbar').hidden = false;
   if (verApagarAgendado()) { desenhar(true); return; }
   if (abrirLigacao()) topo = true;
@@ -82,7 +83,7 @@ function desenhar(topo) {
   document.body.classList.toggle('chat-aberto', emChat && !!NAV.sub);
   pintarBarras();
   v.innerHTML = NAV.v === 'pedidos' ? ecraPedidos() : NAV.v === 'freelancers' ? ecraRede() : NAV.v === 'estudo' ? ecraEstudo() : NAV.v === 'conversas' ? ecraConversas() : NAV.v === 'perfil' ? ecraPessoa(DB.eu) : NAV.v === 'trabalhos' ? ecraTrabalhos() : ecraInicio();
-  if (NAV.v === 'perfil' && !NAV.sub && (F.perfTab === 'defs' || F.perfTab === 'conta')) { if (F.alertasAbertos) TEMA.tema = 'Alertas de pedidos novos'; pxDobrar(v, [...v.querySelectorAll('.perfil-c .card')].filter(c => c.querySelector(':scope>h2')), PECAD, TEMA); }
+  if (NAV.v === 'perfil' && !NAV.sub && (F.perfTab === 'defs' || F.perfTab === 'conta')) pxDobrar(v, [...v.querySelectorAll('.perfil-c .card')].filter(c => c.querySelector(':scope>h2')), PECAD, TEMA);
   if (topo && !poupanca()) { v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); } // ao mudar de ecrã, o conteúdo entra com suavidade
   if (poupanca()) v.querySelectorAll('img[loading="lazy"]').forEach(im => { const b = document.createElement('button'); b.type = 'button'; b.className = 'img-poupada'; b.textContent = 'Mostrar imagem'; b.addEventListener('click', ev => { ev.stopPropagation(); b.replaceWith(im); }); im.replaceWith(b); });
   v.querySelectorAll('.seg,.filtros').forEach(l => { const a = l.querySelector('[aria-pressed="true"]'); if (a && l.scrollWidth > l.clientWidth) l.scrollLeft = Math.max(0, a.offsetLeft - l.offsetLeft - 20); });   // o separador escolhido fica à vista
@@ -97,6 +98,12 @@ function desenhar(topo) {
     if (NAV.sub && NAV.sub.t === 'conversa') Loja.marcarLida(NAV.sub.id); else if (NAV.sub && NAV.sub.t === 'sala') Loja.marcarLidaSala(NAV.sub.id);
   } else if (topo) window.scrollTo(0, 0);
   if (Loja.semEspaco()) toast('Este dispositivo está sem espaço: a última alteração pode não ter ficado guardada.');
+}
+// 9.3: em Trabalhos, da primeira vez: o vídeo (com «Passar à frente») e a seguir a volta guiada pelo Nex. Espera que não haja nenhuma folha aberta
+let guiaPedido = false;
+function talvezGuia() {
+  if (guiaPedido || !window.pxGuia || !['trabalhos', 'pedidos'].includes(NAV.v) || NAV.sub || pxGuia.visto('v', 'trabalhos') || document.querySelector('.folha,.pxt,.pxgu')) return; guiaPedido = true;
+  setTimeout(() => { if (document.querySelector('.folha,.pxt,.pxgu') || !DB || !Loja.eu()) { guiaPedido = false; return; } pxGuia.primeira({ id: 'trabalhos', video: 'trabalhos', titulo: 'Como funcionam os Trabalhos', depois: viu => { if (viu) setTimeout(() => pxGuia.volta('freelancer'), 350); } }); }, 2200);
 }
 function ligarEntrada() {
   const tipoRadios = f => { const g = $('[role=radiogroup]', f); if (!g) return null; radios(g); g.addEventListener('mudou', e => { const prof = e.detail.dataset.tipo === 'professor'; $('#en-cl').textContent = prof ? 'Disciplina ou área' : 'Ano e curso'; $('#en-curso').placeholder = prof ? 'Matemática' : '11.º, Multimédia'; const pr = $('#en-prof'); if (pr) pr.hidden = !prof; }); return g; };

@@ -86,6 +86,17 @@ for (const [nome, W, H] of TAMANHOS) {
   await p.evaluate(() => document.querySelector('.fe .fe-g button, .fe .fe-g [data-m], .fe .pxk, .fe .pxcc').click()); await p.waitForTimeout(400); await p.evaluate(() => { const b = [...document.querySelectorAll('.fe button')].find(x => /^Escolher|^Continuar|^Começar/.test(x.textContent.trim())); if (b) b.click(); }); await p.waitForTimeout(700);
   ok(await p.evaluate(() => !!localStorage.getItem('x30-foco') && document.querySelectorAll('#fc-go').length === 1 && !document.querySelector('.fe,.pxt')), 'a matéria escolhida fica à frente em Hoje');
 
+  // 9.3: da primeira vez, cada parte mostra o seu vídeo (com «Passar à frente») e a seguir o Nex dá a volta guiada; à segunda já não aparecem
+  for (const [ir, nome] of [['/pronex/', 'Estudar'], ['/pronex_link/', 'Trabalhos'], ['/', 'Início']]) {
+    await p.goto(BASE + '/pronex_study/legal/licencas.html'); await p.evaluate(() => { localStorage.removeItem('x93-guia'); sessionStorage.setItem('px-guia', '1'); }); await p.goto(BASE + ir); await p.waitForSelector('.pxt video', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => { const b = document.querySelector('.pxt [data-t=x]'); if (!b) return false; const r = b.getBoundingClientRect(); return r.height >= 44 && r.right <= innerWidth && /Passar à frente/.test(b.textContent); }), nome + ': o vídeo de apresentação abre da primeira vez, com «Passar à frente»');
+    await p.click('.pxt [data-t=x]', { timeout: 5000 }).catch(() => {}); await p.waitForSelector('.pxgu', { timeout: 9000 }).catch(() => {}); await p.waitForTimeout(500); let n = 0;
+    while (n < 14 && await p.evaluate(() => !!document.querySelector('.pxgu'))) { const bem = await p.evaluate(() => { const c = document.querySelector('.pxgu-c'), r = c && c.getBoundingClientRect(); return !!r && r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1; }); if (!bem) { ok(false, nome + ': o passo ' + (n + 1) + ' da volta guiada cabe no ecrã'); break; } await p.click('.pxgu [data-g=n]', { timeout: 4000 }).catch(() => {}); n++; await p.waitForTimeout(450); }
+    ok(n >= 5, nome + ': a volta guiada vai até ao fim (' + n + ' passos)');
+    await p.reload(); await p.waitForTimeout(2600); ok(await p.evaluate(() => !document.querySelector('.pxt,.pxgu')), nome + ': à segunda vez, nem o vídeo nem a volta voltam a abrir');
+  }
+  await p.evaluate(() => sessionStorage.removeItem('px-guia'));
+
   // recarregar fica no mesmo ecrã; voltar atrás regressa ao ecrã anterior, também entre partes
   await p.goto(BASE + '/pronex/#ranking'); await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(500); ok(await p.evaluate(() => menuV()) === 'rank', 'recarregar no Ranking fica no Ranking');
   await p.click(`${SEP}:has-text("Trabalhos")`); await p.waitForFunction(() => typeof NAV !== 'undefined'); await p.waitForTimeout(400); await p.goBack(); await p.waitForFunction(() => typeof menuV === 'function'); await p.waitForTimeout(500); ok(await p.evaluate(() => menuV()) === 'rank', 'voltar atrás, de Trabalhos, regressa ao Ranking');

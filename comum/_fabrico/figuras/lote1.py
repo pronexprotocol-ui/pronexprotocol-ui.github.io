@@ -123,11 +123,11 @@ def aula():
 @ob
 def calculadora():
     chapa('noite', arred(2.15, 3.2, .3), .5, bis=.13); chapa('#1B2460', arred(1.96, 3.02, .22), .06, loc=(0, -.25, 0), bis=.02); chapa('tinta', arred(1.8, .84, .12), .08, loc=(0, -.28, .98), bis=.03); chapa('menta', arred(1.66, .54, .07), .06, loc=(0, -.32, .9), bis=.02)
-    letra('noite', '3,1415', .36, .03, (.22, -.36, .9), bis=.006); [chapa('#0B3A5E', arred(.18, .15, .02), .05, loc=(.36 + i * .2, -.33, 1.28), bis=.01) for i in range(3)]; letra('cinza', 'PRONEX', .13, .03, (-.5, -.33, 1.28), bis=.004)
-    K = [['C', '(', ')', '÷'], ['7', '8', '9', '×'], ['4', '5', '6', '−'], ['1', '2', '3', '+'], ['0', ',', '√', '=']]
+    letra('noite', '3,1415', .36, .03, (.22, -.36, .9), bis=.006); [chapa('#0B3A5E', arred(.18, .15, .02), .05, loc=(.36 + i * .2, -.33, 1.28), bis=.01) for i in range(3)]; letra('cinza', 'CÁLCULO', .13, .03, (-.5, -.33, 1.28), bis=.004)
+    K = [['C', '(', ')', '÷'], ['7', '8', '9', '×'], ['4', '5', '6', '−'], ['1', '2', '3', '+'], ['0', ',', '%', '=']]
     for i, l in enumerate(K):
         for j, t in enumerate(l):
-            c = 'coral' if t in 'C' else 'sol' if j == 3 else '#2C3A8C' if i == 0 or t == '√' else 'branco'; x, z = -.69 + j * .46, .2 - i * .365
+            c = 'coral' if t in 'C' else 'sol' if j == 3 else '#2C3A8C' if i == 0 or t == '%' else 'branco'; x, z = -.69 + j * .46, .2 - i * .365
             caixa('tinta', (.42, .1, .33), (x, -.27, z), bis=.03); caixa(c, (.37, .16, .28), (x, -.36, z), bis=.055); letra('branco' if c in ('coral', '#2C3A8C') else 'noite', t, .22, .03, (x, -.445, z), bis=.004)
     [paraf((x, -.27, z), .04) for x, z in ((-.93, 1.44), (.93, 1.44), (-.93, -1.46), (.93, -1.46))]
     return dict(yaw=-24, alt=.24)

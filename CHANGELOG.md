@@ -3,6 +3,21 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.3 · 27-12-2026 · vídeos refeitos, três promocionais, jogos e o Nex que acompanha (Study 9.3.0, Freelancer 9.3.0)
+Pedido do Kaizer com quatro gravações (26-12, 21:48). Os dados de quem já usa a app não mudaram; entraram duas chaves novas (`x93-guia` e `x93-jogos`). A lista completa do que se analisou e mudou está em `fonte/_nao-publicar/MELHORIAS-9.3.md`.
+- **As três apresentações, terceira volta.** Estudar: título novo, um cérebro em 3D com pormenor que mostra porque é que ler não chega (o que se lê sai, o que se treina fica) e cenas de Matemática. Trabalhos: a mala arrumada por dentro, as propostas com fotografia, «Alunos desde os 13». Serviços: a loja fecha de seguida, com o letreiro sempre a rodar, e o vídeo deixou de ficar mudo a meio.
+- **Três vídeos promocionais**, um para Estudar, um para Trabalhos e um para os serviços: percebem-se em cinco segundos. São para publicar fora do site.
+- **O logótipo tem espaço à volta** em todas as cenas de todos os vídeos, e há um ensaio que o mede. O nome PRONEX escreve-se sempre com a letra do logótipo, também na app.
+- **A voz** respeita a pontuação: as perguntas sobem, as exclamações têm força, as vírgulas suspendem.
+- **As pessoas:** mãos novas, ligadas ao braço e por baixo da manga, cabelo numa só massa, olhos com íris e pálpebras. O Nex, a Rita e o Tomás.
+- **A primeira vez:** ao abrir a app, ao entrar em Estudar e ao entrar em Trabalhos vê-se o vídeo dessa parte, com «Passar à frente», e depois o Nex dá uma volta guiada. Volta-se a abrir no menu.
+- **Jogar:** corrida com o Nex, ligar os pares e um minuto de verdadeiro ou falso, com a matéria escolhida.
+- **Brincar:** tocar no Nex, em qualquer ecrã, fá-lo reagir e dizer uma coisa útil sobre esse ecrã; as figuras 3D dos painéis arrastam-se, saltam e pousam.
+- **Fotografias prontas** para o perfil e para os pedidos (gato, guaxinim, café, foguetão, espaço, flor, barco e montanha), de domínio público.
+- **Corrigido:** as respostas aos casos reais tinham deixado de contar desde a 8.1; no computador, o Nex aparecia muito pequeno em Aprender.
+- **Segurança:** Trabalhos deixou de aceitar imagens de endereços de fora, e o verificador passou a ver as 67 páginas (antes, só Estudar).
+- **Código:** o leitor de vídeo é um só para o site e para as duas apps, e saíram os estilos que nada usava.
+
 ## site-v9.2 · 25-12-2026 · mais pormenor, mais conteúdo e o Kaizer em 2D (Study 9.2.0, Freelancer 9.2.0)
 Pedido do Kaizer com uma gravação de 5 minutos e a pasta «Reações» com desenhos dele. Os dados de quem já usa a app não mudaram.
 - **O Kaizer em 2D** (`comum/kz.js`): um personagem próprio, desenhado e animado por código. Os desenhos da pasta «Reações» serviram só de referência; nenhum é usado (pedido dele às 14:02). Tem corpo inteiro, dedos, cabelo, brinco e colar com peso, 16 gestos, pisca, olha para o dedo e passa de um gesto para o outro sem saltos. Substitui o Nex em todo o lado; o tutor continua a chamar-se Nex.

@@ -11,7 +11,7 @@ Object.assign(ACOES, {
   // ----- definições, pesquisa, portefólio e painel (0.5–0.8) -----
   'passar-professor': () => { if (resultado(Loja.passarProfessor(), null, 'Agora entras como professor')) desenhar(); },
   'pn-prof': async d => { try { await Nuvem.aprovarProfessor(d.uid, d.ok === '1'); registar(d.ok === '1' ? 'link_aprovar_professor' : 'link_recusar_professor', d.uid, ''); toast(d.ok === '1' ? 'Professor confirmado' : 'Pedido recusado'); desenhar(); } catch (e) { toast('Não foi possível guardar.'); } },
-  'ir-alertas': () => { F.perfTab = 'defs'; F.alertasAbertos = true; ir('perfil'); },
+  'ir-alertas': () => { F.perfTab = 'defs'; F.alertasAbertos = true; TEMA.tema = 'Alertas de pedidos novos'; ir('perfil'); },
   'esconder-passos': () => { try { localStorage.setItem('pl-passos-' + DB.eu, '1'); } catch (e) { /* sem acesso */ } desenhar(); },
   visto: () => { const on = !Loja.eu().visto; Loja.ligarVisto(on); toast(on ? '«Visto» ligado' : '«Visto» desligado'); desenhar(); },
   contraste: d => { try { if (d.t === '1') localStorage.setItem('pl-contraste', '1'); else localStorage.removeItem('pl-contraste'); } catch (e) { /* sem espaço */ } aplicarTema(); desenhar(); },
@@ -28,7 +28,7 @@ Object.assign(ACOES, {
     registar('link_exportar_csv', 'números', ''); toast('CSV descarregado');
   },
   'destacar-peca': d => { const r = Loja.destacarPeca(d.id); if (r.erro) return toast(r.erro); fecharFolha(); toast(r.on ? 'Trabalho em destaque no teu portefólio' : 'Destaque retirado'); desenhar(); },
-  'alerta-area': d => { F.alertasAbertos = true; let l = alertasArea(); l = l.includes(d.area) ? l.filter(x => x !== d.area) : l.concat(d.area); try { localStorage.setItem('pl-alertas', JSON.stringify(l)); } catch (e) { /* sem espaço */ } desenhar(); },
+  'alerta-area': d => { F.alertasAbertos = true; TEMA.tema = 'Alertas de pedidos novos'; let l = alertasArea(); l = l.includes(d.area) ? l.filter(x => x !== d.area) : l.concat(d.area); try { localStorage.setItem('pl-alertas', JSON.stringify(l)); } catch (e) { /* sem espaço */ } desenhar(); },
   'imprimir-portefolio': d => {
     const p = Loja.pessoa(d.uid || DB.eu); if (!p) return; const pf = Loja.portefolio(p.uid), st = Loja.estatisticas(p.uid), recs = Loja.recsDe ? Loja.recsDe(p.uid) : [];
     imprimirHTML('Portefólio · ' + p.nome, '<h1>' + esc(p.nome) + '</h1><p class="m">' + esc(rotuloTipo(p)) + (p.curso ? ' · ' + esc(p.curso) : '') + '</p>'
@@ -61,6 +61,7 @@ Object.assign(ACOES, {
     folha('Editar perfil', '<form class="form" novalidate>'
       + (daStudy ? '<div class="aviso">' + avatar(p, 'p') + ' O nome, a foto e a cor são os do teu perfil no Study. <a href="../pronex/">Muda-os lá</a> e voltam iguais aqui.</div>'
         : htmlImagem('ep-foto', 'Fotografia', 'Opcional. Aparece em vez das iniciais do teu nome.')
+          + '<details class="afinar"><summary>Escolher uma imagem pronta</summary>' + pxAvataresHTML() + '</details>'
           + '<div class="campo"><span class="lb" id="ep-cl">Cor do avatar</span><div class="cores" role="radiogroup" aria-labelledby="ep-cl">' + cores.map(c => '<button type="button" role="radio" class="av g' + c + '" data-cor="' + c + '" aria-checked="' + ((p.cor || 0) === c) + '" aria-label="Cor ' + (c + 1) + '"></button>').join('') + '</div></div>')
       + (daStudy ? '<input type="hidden" id="ep-nome" value="' + esc(p.nome) + '">' : campo('ep-nome', 'Nome', '<input type="text" id="ep-nome" maxlength="40" autocomplete="name" value="' + esc(p.nome) + '">'))
       + campo('ep-curso', p.tipo === 'professor' ? 'Disciplina ou área' : 'Ano e curso', '<input type="text" id="ep-curso" maxlength="60" value="' + esc(p.curso) + '">')

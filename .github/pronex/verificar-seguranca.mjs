@@ -11,23 +11,25 @@ import path from 'node:path';
 
 const APP = path.join(path.dirname(new URL(import.meta.url).pathname), '../../pronex_study');
 const falhas = [];
-const html = readFileSync(path.join(APP, 'index.html'), 'utf8');
-
-const meta = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
-if (!meta) falhas.push('index.html: falta a política de segurança (meta Content-Security-Policy)');
-else {
-  const csp = meta[1];
-  const script = (csp.match(/script-src ([^;]+)/) || [])[1] || '';
-  if (/'unsafe-inline'|'unsafe-eval'/.test(script)) falhas.push("CSP: script-src não pode ter 'unsafe-inline' nem 'unsafe-eval'");
-  if (!/object-src 'none'/.test(csp)) falhas.push("CSP: falta object-src 'none'");
-  if (!/base-uri 'self'/.test(csp)) falhas.push("CSP: falta base-uri 'self'");
-  if (html.indexOf(meta[0]) > html.indexOf('<script')) falhas.push('index.html: a CSP tem de vir antes do primeiro <script>');
+// 9.3: as mesmas regras para Estudar, para Trabalhos e para todas as páginas do site
+const RAIZ = path.join(APP, '..'), PAGINAS = [['pronex_study/index.html', {}], ['pronex/index.html', {}], ['pronex_link/index.html', { sofora: 1 }], ...readdirSync(RAIZ).filter((f) => f.endsWith('.html')).map((f) => [f, { site: 1, sofora: 1 }]), ...readdirSync(path.join(RAIZ, 'en')).filter((f) => f.endsWith('.html')).map((f) => ['en/' + f, { site: 1, sofora: 1 }])];
+for (const [nome, o] of PAGINAS) {
+  const html = readFileSync(path.join(RAIZ, nome), 'utf8'), meta = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+  if (!meta) { if (!/http-equiv="refresh"/i.test(html)) falhas.push(nome + ': falta a política de segurança (meta Content-Security-Policy)'); continue; }
+  const csp = meta[1], script = (csp.match(/script-src ([^;]+)/) || [])[1] || '';
+  if (/'unsafe-inline'|'unsafe-eval'/.test(script)) falhas.push(nome + ": CSP: script-src não pode ter 'unsafe-inline' nem 'unsafe-eval'");
+  if (!/object-src 'none'/.test(csp)) falhas.push(nome + ": CSP: falta object-src 'none'");
+  if (!/base-uri 'self'/.test(csp)) falhas.push(nome + ": CSP: falta base-uri 'self'");
+  // Trabalhos e o site só mostram imagens da própria PRONEX, e só falam com endereços escritos na política
+  if (o.sofora) for (const d of ['img-src', 'connect-src']) if (new RegExp(d + "[^;]*\\shttps:(?=[\\s;]|$)").test(csp)) falhas.push(nome + ': CSP: ' + d + ' está aberto a qualquer endereço');
+  if (html.indexOf(meta[0]) > html.indexOf('<script') && html.includes('<script')) falhas.push(nome + ': a CSP tem de vir antes do primeiro <script>');
   for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     const h = "'sha256-" + createHash('sha256').update(m[1], 'utf8').digest('base64') + "'";
-    if (!script.includes(h)) falhas.push('index.html: um script dentro da página mudou; atualiza a CSP com ' + h);
+    if (!script.includes(h)) falhas.push(nome + ': um script dentro da página mudou; atualiza a CSP com ' + h);
   }
 }
-const ficheiros = ['index.html', ...readdirSync(path.join(APP, 'js')).filter((f) => f.endsWith('.js')).map((f) => 'js/' + f), '../comum/pronex.js', '../comum/icones.js'];
+
+const ficheiros = ['index.html', ...readdirSync(path.join(APP, 'js')).filter((f) => f.endsWith('.js')).map((f) => 'js/' + f), ...readdirSync(path.join(APP, '../comum')).filter((f) => f.endsWith('.js')).map((f) => '../comum/' + f), ...readdirSync(path.join(APP, '../pronex_link/js')).filter((f) => f.endsWith('.js')).map((f) => '../pronex_link/js/' + f), '../fonte/script.js'];
 let guarda = false;
 for (const f of ficheiros) {
   const s = readFileSync(path.join(APP, f), 'utf8');
@@ -51,4 +53,4 @@ for (const f of [...ficheiros, ...readdirSync(APP).filter((x) => x.endsWith('.js
 // 6. Proteção contra a app ser posta dentro de outra página.
 if (!guarda) falhas.push('js: falta a proteção contra a app abrir dentro de outra página (data-emoldurada)');
 if (falhas.length) { console.log(falhas.join('\n')); console.log(`\nSegurança da página: ${falhas.length} problema(s).`); process.exit(1); }
-console.log(`Segurança da página: CSP certa, ${ficheiros.length} ficheiros sem atributos on…=, sem IA na nuvem e sem javascript:, ${nCdn} endereços de CDN com versão fixa e proteção contra iframes.`);
+console.log(`Segurança da página: CSP certa em ${PAGINAS.length} páginas, ${ficheiros.length} ficheiros sem atributos on…=, sem IA na nuvem e sem javascript:, ${nCdn} endereços de CDN com versão fixa e proteção contra iframes.`);

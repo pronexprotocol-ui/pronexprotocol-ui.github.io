@@ -37,14 +37,16 @@ const Facetas = (function () {
   return { svg };
 })();
 // Imagem de uma peça do portefólio: a fotografia, se houver; se não, facetas na cor da área.
-// Só entram imagens criadas pela própria app (data:image). Qualquer outro valor é ignorado.
-const imgSegura = v => (typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)) ? v : '';
+// Só entram imagens criadas pela própria app (data:image) e as fotografias prontas de comum/avatares (as pessoas de exemplo usam-nas). Qualquer outro valor é ignorado.
+const imgSegura = v => (typeof v === 'string' && (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) || /^\.\.\/comum\/avatares\/foto-[a-z]+\.webp$/.test(v))) ? v : '';
 const capaDe = peca => imgSegura(peca.img) ? 'url(' + imgSegura(peca.img) + ')' : Facetas.svg(peca.id + peca.titulo, AREA(peca.area).cor, 5, 4);
 
+// as pessoas de exemplo têm uma fotografia, para se ver como fica um perfil acabado (são animais e coisas: não se inventam caras)
+const EX_FOTO = { ex_tiago: 'gato', ex_rita: 'cafe', ex_ines: 'foguetao', ex_helena: 'flor' }; Object.keys(EX_FOTO).forEach(k => { EX_FOTO[k] = '../comum/avatares/foto-' + EX_FOTO[k] + '.webp'; });
 /* Avatar igual ao da Pronex_Study: redondo, com a cor escolhida (g0 a g11) e as iniciais, ou a fotografia. */
 function avatar(p, cls) {
   if (!p) return '<span class="av ' + (cls || '') + ' g5" aria-hidden="true">?</span>';
-  const foto = imgSegura(p.foto), cor = p.cor >= 0 && p.cor < CORES ? p.cor : Loja.corInicial(p.uid);
+  const foto = imgSegura(p.foto || EX_FOTO[p.uid]), cor = p.cor >= 0 && p.cor < CORES ? p.cor : Loja.corInicial(p.uid);
   const ini = String(p.nome || '?').replace(/^Prof\.\s*/i, '').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
   return '<span class="av ' + (cls || '') + ' g' + cor + (foto ? ' ph' : '') + '" aria-hidden="true">' + (foto ? '<img loading="lazy" decoding="async" src="' + foto + '" alt="">' : esc(ini)) + '</span>';
 }
@@ -125,7 +127,7 @@ function passos(f, P) {
 }
 function fecharFolha() {
   if (!_folha) return;
-  _folha.el.remove(); const a = _folha.antes; _folha = null;
+  _folha.el.remove(); const a = _folha.antes; _folha = null; if (typeof talvezGuia === 'function') talvezGuia();
   if (a && document.contains(a)) a.focus();
 }
 document.addEventListener('keydown', e => {

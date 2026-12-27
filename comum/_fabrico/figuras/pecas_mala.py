@@ -12,6 +12,9 @@ def apanha(f, esc, cent=True):
     g = bpy.data.objects.new('g', None); bpy.context.collection.objects.link(g)
     for o in tops: o.parent = g; o.location = Vector(o.location) - c
     p = bpy.data.objects.new('p', None); bpy.context.collection.objects.link(p); g.parent = p; g.scale = (esc,) * 3; return p
+def fam_(o):
+    yield o
+    for f in o.children: yield from fam_(f)
 def casco(h, tampa=False):
     """metade da mala, de boca para cima: paredes com nervuras, cantoneiras com rebites, vedante"""
     o = [chapa('azul', arred(W, D, .32), h, loc=(0, 0, h / 2), rot=(-90, 0, 0), bis=.022, furos=[arred(W - .3, D - .3, .22)]), chapa('#2A43D6', arred(W - .1, D - .1, .28), .16, loc=(0, 0, .08), rot=(-90, 0, 0), bis=.05), chapa('noite', arred(W - .1, D - .1, .28), .06, loc=(0, 0, h - .01), rot=(-90, 0, 0), bis=.02, furos=[arred(W - .24, D - .24, .22)])]
@@ -26,13 +29,16 @@ def casco(h, tampa=False):
     return o
 LUG = dict(foto=(-1.6, .55, 1.02), video=(.35, .6, .92), fones=(1.75, .35, .9), design=(-.55, -.95, .8), som=(1.65, -.95, .0))
 def cenario(qual, camara, mira):
-    limpa(); base = casco(A)
-    # espuma em camadas com os recortes
-    cort = [forma(arred(1.75, 1.1, .16)).buffer(0)]; from shapely import affinity as af
-    rec = [af.translate(forma(arred(1.7, 1.2, .2)), -1.62, -.62), af.translate(forma(arred(1.45, 1.15, .14)), .2, -.62), af.translate(forma(circ(.78, 48)), 1.72, -.36), af.translate(af.rotate(forma(arred(2.9, .56, .24)), 0), -.95, .92), af.translate(forma(arred(1.2, .5, .2)), 1.6, .95)]
-    base += [chapa('noite', arred(W - .34, D - .34, .2), .1, loc=(0, 0, .2), rot=(-90, 0, 0), bis=.01)]
-    for i, c in enumerate(('#28336F', '#323F86', '#28336F')): base.append(chapa(c, arred(W - .34, D - .34, .2), .14, loc=(0, 0, .33 + i * .145), rot=(-90, 0, 0), bis=.025, furos=rec))
-    for x, y, t in ((-1.62, 1.33, 'FOTOGRAFIA'), (.2, 1.33, 'VÍDEO'), (1.72, 1.33, 'SOM'), (-1.62, -1.33, 'DESIGN'), (1.6, -1.33, 'PROGRAMAÇÃO')): base += [caixa('sol', (.13 * len(t) + .14, .2, .03), (x, y * .985 - (.06 if y > 0 else -.05), .7), bis=.012), grupo([letra('noite', t, .13, .02, bis=.002)], loc=(x, y * .985 - (.06 if y > 0 else -.05), .72), rot=(-90, 0, 0))]
+    limpa(); base = casco(A); import lote3
+    # as ferramentas primeiro: cada uma deitada no seu sítio; a espuma é recortada à medida de cada uma, com folga, e nenhuma toca noutra nem na mala
+    IT = {n: apanha(fu, e) for n, fu, e in (('foto', lote1.foto, .42), ('video', lote1.video, .4), ('fones', lote1.fones, .43), ('design', lote1.design, .5), ('som', lote3.python, .36))}
+    LG = dict(foto=(-1.62, .7, .86, 0), video=(.12, .68, .8, 0), fones=(1.68, .68, .8, 0), design=(-1.2, -.76, .66, 0), som=(1.06, -.78, .98, 0)); BA = {}; rec = []; CH = .27
+    from shapely.geometry import MultiPoint
+    for n, (x, y, k, rz) in LG.items():
+        g = IT[n]; g.rotation_euler = (R(-90), 0, R(rz)); g.scale = (k,) * 3; g.location = (0, 0, 0); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); vs = [o.matrix_world @ v.co for o in fam_(g) if o.type == 'MESH' for v in o.evaluated_get(dg).data.vertices][::3]
+        x0, x1, y0, y1, z0 = min(v.x for v in vs), max(v.x for v in vs), min(v.y for v in vs), max(v.y for v in vs), min(v.z for v in vs); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; BA[n] = ((x - cx, y - cy), CH - z0, k); rec.append(MultiPoint([(v.x + x - cx, v.y + y - cy) for v in vs]).convex_hull.buffer(.06, 12).simplify(.004))
+    base += [chapa('#1B2458', arred(W - .34, D - .34, .2), .1, loc=(0, 0, .2), rot=(-90, 0, 0), bis=.01)]
+    for i, c in enumerate(('#2F3C86', '#3C4BA0', '#2F3C86')): base.append(chapa(c, arred(W - .34, D - .34, .2), .14, loc=(0, 0, .33 + i * .145), rot=(-90, 0, 0), bis=.025, furos=rec))
     # fechos, asa e pés
     fe = []
     for s in (-1, 1): base += [caixa('cinza', (.62, .1, .36), (s * 1.45, -D / 2 - .06, .5), bis=.03)] + [cil('noite', .03, .11, (s * 1.45 + dx, -D / 2 - .07, .4), rot=(90, 0, 0), bis=.006, n=20) for dx in (-.24, .24)]; g = grupo([caixa('sol', (.44, .09, .5), (0, -.03, .16), bis=.04), caixa('#E0A915', (.3, .06, .12), (0, -.09, .26), bis=.03), cil('cinza', .05, .5, (0, 0, -.06), rot=(0, 90, 0), bis=.01, n=24)], loc=(s * 1.45, -D / 2 - .13, .5)); fe.append(g)
@@ -40,25 +46,22 @@ def cenario(qual, camara, mira):
     G = grupo(base + fe)
     # tampa com dobradiças, bolsa e autocolantes
     ta = casco(.5); ta += [chapa('#323F86', arred(W - .34, D - .34, .2), .1, loc=(0, 0, .24), rot=(-90, 0, 0), bis=.02)] + [grupo([caixa('noite', (.42, .07, .3), bis=.02), cil('cinza', .06, .46, (0, 0, -.16), rot=(0, 90, 0), bis=.01, n=24)], loc=(s * 1.4, -D / 2 - .04, .46)) for s in (-1, 1)]
-    x = [grupo([chapa('coral', arred(2.5, 1.5, .1), .06, bis=.02)] + costura(em3(arred(2.36, 1.36, .08), -.045), 'sol', .14, .016, fecha=True) + [chapa('branco', arred(1.0, 1.24, .04), .05, loc=(-.5, .06, .3), bis=.01), chapa('ceu', arred(1.0, 1.24, .04), .05, loc=(.4, .09, .42), rot=(0, 6, 0), bis=.01)] + [caixa('cinza', (.5, .02, .05), (-.55, .02, .8 - i * .1), bis=.01) for i in range(2)], loc=(-.95, .05, -.1))]
-    ta += [grupo([chapa('#6C86FF', arred(W - .9, D - .9, .2), .03, bis=.01, furos=[arred(W - 1.05, D - 1.05, .16)]), letra('branco', 'TRABALHOS', .62, .05, (0, 0, .16), bis=.01), letra('sol', 'FREELANCER', .42, .05, (0, 0, -.52), bis=.008)], loc=(0, 0, -.015), rot=(90, 0, 0))]; xx = grupo(x, loc=(0, 0, .43), rot=(-90, 0, 0)); ta.append(xx); T_ = grupo(ta); piv = bpy.data.objects.new('piv', None); bpy.context.collection.objects.link(piv); piv.location = (0, D / 2, A); T_.parent = piv; T_.location = (0, D / 2, 0)
-    # as ferramentas
-    IT = dict(foto=apanha(lote1.foto, .42), video=apanha(lote1.video, .4), fones=apanha(lote1.fones, .43), design=apanha(lote1.design, .5), som=None); import lote3; IT['som'] = apanha(lote3.python, .36)
-    BA = dict(foto=((-1.62, .62), .62, (0, 0, 0)), video=((.2, .62), .6, (0, 0, 0)), fones=((1.72, .36), .6, (0, 0, 0)), design=((-1.0, -.92), .6, (0, 0, 0)), som=((1.6, -.95), .55, (0, 0, 0)))
-    SO = dict(foto=((-2.05, -.1, 2.5), -8, .30), video=((-.1, .5, 3.05), 6, .36), fones=((1.95, .1, 2.95), -14, .42), design=((-1.0, -1.0, 1.45), -6, .48), som=((.95, -1.05, 1.02), 8, .54))   # cada peça tem o seu lugar no ar: nenhuma tapa outra
+    # por dentro, a tampa é de espuma às ondas, com duas correias: nada que se confunda com as ferramentas
+    ta += [caixa('#3C4BA0', (W - .62, .16, .1), (0, -D / 2 + .42 + i * .272, .31), bis=.045) for i in range(10)]
+    ta += [grupo([chapa('#6C86FF', arred(W - .9, D - .9, .2), .03, bis=.01, furos=[arred(W - 1.05, D - 1.05, .16)]), letra('branco', 'TRABALHOS', .62, .05, (0, 0, .16), bis=.01), letra('sol', 'FREELANCER', .42, .05, (0, 0, -.52), bis=.008)], loc=(0, 0, -.015), rot=(90, 0, 0))]; T_ = grupo(ta); piv = bpy.data.objects.new('piv', None); bpy.context.collection.objects.link(piv); piv.location = (0, D / 2, A); T_.parent = piv; T_.location = (0, D / 2, 0)
+    # no ar: um arco à frente da tampa, com espaço entre todas
+    SO = dict(foto=((-1.95, -.5, 2.86), -8, .30, .98), video=((-.02, -.25, 3.3), 4, .36, .98), fones=((1.95, -.5, 2.86), -12, .42, .98), design=((-1.05, -1.2, 1.62), -6, .48, .84), som=((1.12, -1.2, 1.56), 8, .54, 1.12))
     raiz = bpy.data.objects.new('raiz', None); bpy.context.collection.objects.link(raiz)
     for o in [G, piv] + list(IT.values()): o.parent = raiz
     cam = camara(20, .5)
-    def fam(o):
-        yield o
-        for f in o.children: yield from fam(f)
+    fam = fam_
     def q(t, i, n):
         for k, g in enumerate(fe): u = mola(.04 + k * .04, .14 + k * .04, t); g.rotation_euler = (R(115 * u), 0, 0)
         ab = S(.14, .34, t) + .05 * math.sin(math.pi * S(.3, .46, t)); piv.rotation_euler = (R(180 - 0 - 108 * ab) if False else 0, 0, 0); piv.rotation_euler = (R(L(180, 72, ab)), 0, 0); T_.location = (0, -D / 2 * -1, 0)
         for g in IT.values():
             for o in fam(g): o.hide_render = ab < .06
         for nome, g in IT.items():
-            (bx, by), bz, _ = BA[nome]; (fx, fy, fz), yw, d = SO[nome]; u = mola(d, d + .26, t); v = S(d, d + .2, t); bal = S(d + .2, d + .3, t) * .05 * math.sin((t - d) * 16 + fx)
-            g.location = (L(bx, fx, u), L(by, fy, u), L(bz, fz, u) + bal); g.rotation_euler = (R(L(-90, 0, v)), 0, R(L(0, yw + 14, v) + 3 * math.sin((t - d) * 11) * v)); k = L(.86, 1.06, v); g.scale = (k,) * 3
+            (bx, by), bz, k0 = BA[nome]; (fx, fy, fz), yw, d, k1 = SO[nome]; u = mola(d, d + .26, t); v = S(d, d + .2, t); bal = S(d + .2, d + .3, t) * .05 * math.sin((t - d) * 16 + fx)
+            g.location = (L(bx, fx, u), L(by, fy, u), L(bz, fz, u) + bal); g.rotation_euler = (R(L(-90, 0, v)), 0, R(L(0, yw + 14, v) + 3 * math.sin((t - d) * 11) * v)); k = L(k0, k1, v); g.scale = (k,) * 3
         raiz.rotation_euler = (0, 0, R(L(-30, -14, S(0, .8, t)))); mira(cam, L(17.6, 20.6, S(.02, .2, t)), L(.62, .36, S(.12, .6, t)), (0, L(0, .3, S(.1, .5, t)), L(.35, 1.76, S(.05, .24, t))))
     return q

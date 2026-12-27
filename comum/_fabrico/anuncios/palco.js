@@ -13,12 +13,14 @@ const letras = l => { const X = []; for (let i = 0; i <= l.length; i++) X.push(g
 /* texto numa ou mais linhas («|» separa as linhas; nunca parte sozinho); o tamanho ajusta-se para caber na largura.
    o.s: segundos desde que começou a entrar. Cada letra salta de trás da linha de baixo, uma a seguir à outra. */
 function texto(s, x, y, tam, larg, o) {
-  o = o || {}; const L = s.split('|'); let t = tam; const fonte = () => { g.font = '800 ' + t + 'px B'; g.letterSpacing = -t * .03 + 'px'; }; fonte(); const m = Math.max(...L.map(l => g.measureText(l).width)); if (m > larg) { t = t * larg / m; fonte(); }
+  o = o || {}; const L = s.split('|'); let t = tam; const fonte = () => { g.font = '800 ' + t + 'px B'; g.letterSpacing = -t * .03 + 'px'; }; fonte(); const larga = l => l.split(/(PRONEX)/).reduce((w, q) => w + (q === 'PRONEX' ? t * .69 * 6.458 : q ? g.measureText(q).width : 0), 0); const m = Math.max(...L.map(larga)); if (m > larg) { t = t * larg / m; fonte(); }   // o nome PRONEX desenha-se sempre com a letra do logótipo
   g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = o.cor || TI; const al = t * (o.ent || .98), y0 = y - (L.length - 1) * al / 2 + t * .34, S = o.s == null ? 99 : o.s; let n = 0; const passo = Math.min(.028, .5 / Math.max(1, s.length));
-  L.forEach((l, i) => { const X = letras(l), lw = X[l.length], xx = (o.al || 'center') === 'center' ? x - lw / 2 : x, yy = y0 + i * al; g.save(); g.beginPath(); g.rect(-9999, yy - t * 1.06, 99999, t * 1.4); g.clip();
+  L.forEach((lin, i) => { let xx = (o.al || 'center') === 'center' ? x - larga(lin) / 2 : x; const yy = y0 + i * al; for (const l of lin.split(/(PRONEX)/)) { if (!l) continue;
+    if (l === 'PRONEX') { const k = sai((S - n * passo) / .55), a = t * .69; if (k > 0) { g.save(); g.beginPath(); g.rect(-9999, yy - t * 1.06, 99999, t * 1.4); g.clip(); g.translate(xx, yy - a + (1 - k) * t * 1.25); g.scale(a / 100, a / 100); g.fill(NOME_P); g.restore(); } n += 6; xx += a * 6.458; continue; }
+    const X = letras(l); g.save(); g.beginPath(); g.rect(-9999, yy - t * 1.06, 99999, t * 1.4); g.clip();
     if (S > n * passo + l.length * passo + .62) { g.fillText(l, xx, yy); n += l.length; }
     else for (let j = 0; j < l.length; j++, n++) { const k = sai((S - n * passo) / .55); if (k <= 0 || l[j] === ' ') continue; g.save(); g.translate(xx + X[j], yy + (1 - k) * t * 1.25); g.rotate((1 - k) * .22); g.fillText(l[j], 0, 0); g.restore(); }
-    g.restore(); });
+    g.restore(); xx += g.measureText(l).width; } });
   return { t, alt: al * L.length };
 }
 // uma figura: entra com um salto e depois fica a pairar devagar; a sombra no chão acompanha
@@ -36,8 +38,10 @@ function eu(gestos, t, x, alt, o) {
 }
 const CICLO = new Set(['parado', 'mostrar', 'apontar', 'apontar-e', 'pensar', 'falar', 'desenhar', 'ler', 'procurar', 'andar', 'andar-e', 'sentar', 'apresentar', 'apresentar-e', 'confiante', 'chamar', 'explicar', 'explicar-e', 'indicar', 'indicar-e', 'cima', 'cima-e', 'um', 'dois', 'tres', 'um-e', 'dois-e', 'tres-e', 'branca', 'convidar', 'convidar-e']);
 function caixa(x, y, l, a, r, cor) { g.fillStyle = cor; g.beginPath(); g.roundRect(x, y, l, a, r); g.fill(); }
-// a marca, sempre em cima e ao meio
-function marca(cor) { const h = V ? 74 : 56, w = h * LOGO.width / LOGO.height; g.font = '800 ' + h * .56 + 'px B'; g.letterSpacing = '0px'; const tw = g.measureText('PRONEX').width, x = W / 2 - (w + h * .24 + tw) / 2, y = V ? 84 : 40; g.drawImage(LOGO, x, y, w, h); g.fillStyle = cor || TI; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('PRONEX', x + w + h * .24, y + h * .54); }
+// a marca, sempre em cima e ao meio, com o nome na letra do próprio logótipo. À volta fica uma zona livre onde nada entra (pedido de 26-12-2026; quem confirma é confere-marca.mjs)
+const NOME_P = new Path2D('M0 1.52L0 98.61L32.47 98.61L32.47 62.81L65.89 62.81C83.22 62.81 98.92 49.37 98.92 32.29C98.92 12.87 86.95 1.52 67.27 1.52ZM61.16 27.18C64.24 27.18 66.45 28.7 66.45 32.03C66.45 35.07 64.24 37.15 61.16 37.15L32.47 37.15L32.47 27.18ZM107.21 1.52L107.21 98.61L139.68 98.61L139.68 62.68L154.94 62.68L175.44 98.61L210.68 98.61L187.4 60.21C198.89 55.61 207.52 45.21 207.52 32.29C207.52 12.87 195.55 1.52 175.87 1.52ZM169.76 27.05C172.84 27.05 175.05 28.57 175.05 32.03C175.05 35.24 172.84 37.32 169.76 37.32L139.68 37.32L139.68 27.05ZM267.68 100C295.29 100 317.75 77.68 317.75 49.93C317.75 22.32 295.29 0 267.68 0C240.07 0 217.62 22.32 217.62 49.93C217.62 77.68 240.07 100 267.68 100ZM267.68 67.97C257.84 67.97 249.78 59.9 249.78 49.93C249.78 40.1 257.84 32.03 267.68 32.03C277.52 32.03 285.58 40.1 285.58 49.93C285.58 59.9 277.52 67.97 267.68 67.97ZM328.16 1.52L328.16 98.61L360.62 98.61L360.62 49.8L361.71 49.8L400.16 98.61L432.62 98.61L432.62 1.52L400.16 1.52L400.16 52.02L399.16 52.02L360.62 1.52ZM446.47 1.52L446.47 98.61L532.2 98.61L532.2 73.08L478.93 73.08L478.93 62.81L532.2 62.81L532.2 37.15L478.93 37.15L478.93 27.05L532.2 27.05L532.2 1.52ZM608.47 1.52L593.08 23.02L592.26 23.02L577 1.52L539.11 1.52L573.79 50.07L539.11 98.61L577 98.61L592.08 77.24L593.21 77.24L608.47 98.61L645.79 98.61L611.37 50.07L645.79 1.52Z');
+function medeMarca() { const h = V ? 72 : 50, w = h * LOGO.width / LOGO.height, a = h * .4, tw = a * 6.4579, gap = h * .27, x = W / 2 - (w + gap + tw) / 2, y = V ? 66 : 24; return { h, w, a, x, y, xn: x + w + gap, yn: y + h * .54 - a / 2, livre: [x - h * .5, 0, w + gap + tw + h, y + h * 1.42] }; }
+function marca(cor) { if (window.SEMMARCA) return; const m = medeMarca(); g.drawImage(LOGO, m.x, m.y, m.w, m.h); g.save(); g.translate(m.xn, m.yn); g.scale(m.a / 100, m.a / 100); g.fillStyle = cor || TI; g.fill(NOME_P); g.restore(); }
 const som = (t, n) => EVENTOS.push([t, n]);
 /* ---------- as passagens entre cenas (k = 0 a 1): desenham a forma onde a cor nova já se vê ---------- */
 const PASSA = {
@@ -184,8 +188,8 @@ function cena(c, t, z) { g.fillStyle = c.cor; g.fillRect(0, 0, W, H); g.save(); 
 function pinta(s) {
   let a = 0, i = 0; while (i < CENAS.length - 1 && s >= a + CENAS[i].dur) a += CENAS[i++].dur; const t = s - a, c = CENAS[i], ant = CENAS[i - 1], T = .58;
   if (ant && t < T && c.passa !== 'nada') { // a cena anterior continua por baixo e afasta-se enquanto a cor nova entra
-    const k = t / T; cena(ant, ant.dur + t, .10 * meio(k)); marca(corMarca(ant)); g.save(); g.beginPath(); (PASSA[c.passa] || PASSA[ORDEM[i % ORDEM.length]])(k, i); g.clip(); cena(c, t); marca(corMarca(c)); g.restore();
-  } else { cena(c, t); marca(corMarca(c)); }
+    const k = t / T; cena(ant, ant.dur + t, .10 * meio(k)); if (!ant.semmarca) marca(corMarca(ant)); g.save(); g.beginPath(); (PASSA[c.passa] || PASSA[ORDEM[i % ORDEM.length]])(k, i); g.clip(); cena(c, t); if (!c.semmarca) marca(corMarca(c)); g.restore();
+  } else { cena(c, t); if (!c.semmarca) marca(corMarca(c)); }
 }
 const corMarca = c => c.cor === '#10143A' ? BR : TI;
 const foto = (s, q) => { pinta(s); return C.toDataURL('image/jpeg', q || .93).slice(23); };

@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var base = ((document.currentScript || {}).getAttribute ? document.currentScript.getAttribute('src') || '' : '').replace(/comum\/abertura\.js.*$/, '');
-  window.pxAberturaHTML = function (b) { return '<img class="pxs-f" src="' + b + 'comum/logo-p.webp" width="87" height="128" alt=""><b class="pxs-n">' + 'PRONEX'.split('').map(function (l, i) { return '<i style="--i:' + i + '">' + l + '</i>'; }).join('') + '</b><span class="pxs-b"><i></i></span>'; };
+  window.pxAberturaHTML = function (b) { return '<img class="pxs-f" src="' + b + 'comum/logo-p.webp" width="87" height="128" alt=""><b class="pxs-n">' + pxNomeLetras() + '</b><span class="pxs-b"><i></i></span>'; };
   window.pxAbertura = function (fim) {
     var d = document.getElementById('pxs'), feito = false, v = d && performance.getEntriesByName && performance.getEntriesByName('first-contentful-paint')[0], t0 = d ? (v ? v.startTime : performance.now() - 200) : 0, calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!d) { d = document.createElement('div'); d.id = 'pxs'; d.className = 'pxs'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = window.pxAberturaHTML(base); document.body.appendChild(d); t0 = performance.now(); }

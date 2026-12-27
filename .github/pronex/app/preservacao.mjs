@@ -21,7 +21,7 @@ const ok = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ ') + m); if (!c) falha
 console.log('\n== código ==');
 const ler = f => readFileSync(path.join(RAIZ, f), 'utf8');
 const js = d => readdirSync(path.join(RAIZ, d)).filter(f => f.endsWith('.js')).map(f => d + '/' + f);
-const codigo = { study: js('pronex_study/js').concat('pronex_study/index.html', js('comum')).map(ler).join('\n'), freelancer: js('pronex_link/js').concat('pronex_link/index.html').map(ler).join('\n') };
+const codigo = { study: js('pronex_study/js').concat('pronex_study/index.html', js('comum')).map(ler).join('\n'), freelancer: js('pronex_link/js').concat('pronex_link/index.html', js('comum')).map(ler).join('\n') };
 for (const s of ['study', 'freelancer']) for (const k of CONG.localStorage[s]) ok(codigo[s].includes("'" + k + "'") || codigo[s].includes('"' + k + '"'), s + ': a chave «' + k + '» continua a ser usada');
 const regras = ler('.github/pronex/regras/firestore.rules');
 for (const c of CONG.firestore) ok(new RegExp('match /' + c + '/\\{').test(regras), 'regras: a coleção «' + c + '» continua a existir');

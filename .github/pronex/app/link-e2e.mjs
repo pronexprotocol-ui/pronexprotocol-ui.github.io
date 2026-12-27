@@ -67,8 +67,9 @@ async function abrir(browser, tam, nome) {
   page.on('console', m => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|ERR_|net::/.test(t)) erros.push(`[${nome}] ${t.slice(0, 300)}`); if (/escrita recusada|leitura de/.test(t)) erros.push(`[${nome}] ${t.slice(0, 1500)}`);
     // uma recusa por ritmo que o reenvio automático resolveu (11 s depois) não é um problema: sai da lista
     const re = /reenvio aceite (.+)$/.exec(t); if (re) { const ks = re[1].split('|'); for (let i = erros.length - 1; i >= 0; i--) if (erros[i].startsWith(`[${nome}]`) && /escrita recusada/.test(erros[i]) && ks.every(k => erros[i].includes(k))) { erros.splice(i, 1); break; } } });
-  // as Definições e a Conta estão dobradas por assunto: antes de cada toque abrem-se todas
-  for (const m of ['click', 'fill', 'check']) { const o = page[m].bind(page); page[m] = async (...x) => { await page.evaluate(() => { if (typeof NAV !== 'undefined' && NAV.v === 'perfil' && !NAV.sub && ['defs', 'conta', 'painel'].includes(F.perfTab)) { document.querySelectorAll('#vista details').forEach(d => { d.open = true; }); document.querySelectorAll('#vista .dob-c').forEach(d => { d.hidden = false; }); } }).catch(() => {}); return o(...x); }; }
+  // as Definições e a Conta estão dobradas por assunto: antes de cada toque abrem-se todas. Se entretanto chegarem dados e o ecrã se redesenhar, voltam a dobrar-se: abre-se e tenta-se outra vez
+  const abre = () => page.evaluate(() => { if (typeof NAV === 'undefined' || NAV.v !== 'perfil' || NAV.sub || !['defs', 'conta', 'painel'].includes(F.perfTab)) return false; document.querySelectorAll('#vista details').forEach(d => { d.open = true; }); document.querySelectorAll('#vista .dob-c').forEach(d => { d.hidden = false; }); return true; }).catch(() => false);
+  for (const m of ['click', 'fill', 'check']) { const o = page[m].bind(page), n = m === 'fill' ? 2 : 1; page[m] = async (...x) => { if (!await abre()) return o(...x); for (let k = 0; ; k++) { try { return await o(...x.slice(0, n), { timeout: 5000, ...x[n] }); } catch (e) { if (k > 4 || !/Timeout/.test(e.message)) throw e; await abre(); } } }; }
   await page.goto(`http://127.0.0.1:${PORTA}/`);
   return { ctx, page, nome };
 }

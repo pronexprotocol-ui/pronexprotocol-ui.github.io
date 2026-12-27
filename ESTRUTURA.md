@@ -24,14 +24,16 @@ O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, a
 | `abertura.js` | A abertura da marca, com a barra de progresso. Uma vez por visita. |
 | `estilo.css` | Cores, letra, painéis, botões e menu, para tudo. |
 | `pronex.css` | O que é só das duas apps. É a última folha a carregar. |
-| `pronex.js` | Peças comuns das apps: `pxPainel`, `pxObj` (3D), `pxMat` (matérias em 2D), `pxVideo`, `pxCorDe`, cabeçalho do perfil, passagens entre partes. |
+| `pronex.js` | Peças comuns das apps: `pxPainel`, `pxObj` (3D), `pxMat` (matérias em 2D), `pxFotos` (fotografias prontas), `pxCorDe`, cabeçalho do perfil, passagens entre partes. |
 | `kz.js` + `kz/` | O Kaizer em 2D: um boneco articulado, desenhado a tinta por código, com 21 gestos (entrar, acenar, mostrar, apontar, certo, errado, pensar, falar, vitória, coroa, desenhar, ler, procurar, andar, sentar, parado e os de apresentador: revelar, apresentar, confiante, chamar, uau). O código que se edita está em `_fabrico/kz/`; `kz.js` é a versão compactada. `pxNex(gesto, px, vivo, quadro)` desenha-o nas apps. Em `kz/` ficam só as imagens paradas, tiradas do mesmo código por `_fabrico/kz.mjs`. |
+| `leitor.js` | O leitor de vídeo das três partes (`pxVideo`, `pxFilme`): sons, legendas, «Passar à frente». No site carrega-se só quando faz falta. |
+| `guia.js` | O Nex recebe a pessoa (`pxGuia`): o vídeo da primeira vez, a volta guiada, o que ele diz quando se toca nele (`FALAS`) e as figuras 3D que se arrastam e saltam. O que já se viu fica em `x93-guia`. |
 | `fila.js` | As filas de cartões (setas, arrastar com o rato, cartões inteiros) e a segunda linha do menu no telemóvel (só nomes inteiros). |
 | `comunidade.js` | As publicações que a PRONEX faz sozinha, sempre com o nome PRONEX. |
 | `sugestoes.js` | Ideias concretas para os Avisos («Faz um logótipo para…»). |
 | `icones.js` | Os ícones (gerado por `_fabrico/icones.mjs`). |
 | `objetos/`, `cena/` | 3D de cor sólida, com luz e sombra. `cena/` é o comando que se monta e entra numa página, no Início, ao descer. |
-| `materias/`, `avatares/` | Desenhos 2D a tinta, com três tons e luz de contorno. |
+| `materias/`, `avatares/` | Desenhos 2D a tinta, com três tons e luz de contorno. `avatares/foto-*.webp` são fotografias de domínio público (autores em `pronex_study/legal/licencas.html`). |
 | `marca/` | Ícones da app, imagens de arranque do iPhone e capturas para as lojas. |
 | `sons/` | Efeitos de banco de sons (CC0). Origem em `sons/ORIGEM.md`. |
 | `videos/` | As três apresentações com voz e legendas (`marca`, `estudar`, `trabalhos`), `boas-vindas` e `materia-<id>`, deitados e ao alto (`-v`). O service worker nunca os guarda. |
@@ -45,6 +47,7 @@ O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, a
 ## Estudar
 - **Endereço:** edita-se em `pronex_study/` e `node fonte/_nao-publicar/espelho.mjs` copia para `pronex/`.
 - **Matéria em foco** (`js/foco.js`, `FOCO`): a pessoa escolhe uma matéria e só essa aparece em «O meu estudo» e em Praticar. As outras estão em Matérias, com o progresso intacto. A escolha fica em `x30-foco`.
+- **Jogar** (`js/jogos.js`, `JOGOS`): corrida com o Nex, ligar os pares e um minuto de verdadeiro ou falso, com a matéria escolhida. Os recordes ficam em `x93-jogos`.
 - **Aulas** (`js/aulas.js`, textos em `_aulas/`): cada tópico com exercícios tem a sua explicação. As aulas gravadas pelo Kaizer entram por `_aulas/videos.json`.
 - **Pistas** (`js/ajuda.js`): três por exercício, da mais leve à mais forte, e «Matéria», que abre a aula na parte certa.
 - **Nex** (`js/nex-app.js` e o motor em `nex/`): responde sobre a app, as matérias, contas e datas, no aparelho. Só procura na Wikipédia se a pessoa autorizar (`x90-wiki`).

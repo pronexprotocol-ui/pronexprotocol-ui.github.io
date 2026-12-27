@@ -31,7 +31,7 @@
   let pedido = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; });
   // a descer a página, os separadores escondem-se; a subir, voltam
   const topo = $('.pxh'); let antes = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - antes) < 6) return; topo.classList.toggle('desce', y > antes && y > 160); antes = y; }, { passive: true });
-  function carrega(f, fim) { const v = d.querySelector('script[data-f="' + f + '"]'); if (v) { fim(); return; } const s = d.createElement('script'); s.src = base + f + carimbo; s.dataset.f = f; s.onload = fim; d.head.appendChild(s); }
+  function carrega(f, fim) { const v = d.querySelector('script[data-f="' + f + '"]'); if (v) { if (v.dataset.ok) fim(); else v.addEventListener('load', fim); return; } const s = d.createElement('script'); s.src = base + f + carimbo; s.dataset.f = f; s.addEventListener('load', () => { s.dataset.ok = '1'; fim(); }); d.head.appendChild(s); }
   // a abertura, uma vez por visita e igual à das apps
   const abre = $('#pxs'); if (abre) { if (raiz.classList.contains('abre')) { try { sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* sem acesso */ } const ele = $('.cena-n .kz'); if (ele && !calmo) { ele.classList.add('espera'); ele.removeAttribute('data-vivo'); } carrega('comum/abertura.js', () => window.pxAbertura(() => { if (!ele) return; ele.setAttribute('data-vivo', ''); if (window.pxKzTodos) window.pxKzTodos(); setTimeout(() => ele.classList.remove('espera'), 1600); })); } else { abre.remove(); const ele = $('.cena-n .kz'); if (ele) ele.dataset.entrada = 'acenar'; } }
 
@@ -84,11 +84,15 @@
   });
 
   /* ---------- 5. Vídeo ---------- */
-  $$('[data-filme]').forEach(b => b.addEventListener('click', () => {
-    const F = innerHeight > innerWidth ? b.dataset.filme.replace('.mp4', '-v.mp4') : b.dataset.filme;   // telemóvel ao alto: a versão ao alto
-    const j = d.createElement('dialog'); j.className = 'cinema' + (/-v\.mp4$/.test(F) ? ' alto' : ''); j.setAttribute('aria-label', b.getAttribute('aria-label')); j.innerHTML = '<button type="button" aria-label="' + _('Fechar', 'Close') + '">×</button><video controls autoplay playsinline poster="' + F.replace('.mp4', '.webp') + '" src="' + F + '">' + (/\/(marca|estudar|trabalhos)\.mp4$/.test(b.dataset.filme) ? '<track kind="captions" srclang="pt" label="Português" src="' + b.dataset.filme.replace('.mp4', '.vtt') + '">' : '') + '</video>';
-    d.body.appendChild(j); j.showModal(); $('button', j).onclick = () => j.close(); j.addEventListener('click', e => { if (e.target === j) j.close(); }); j.addEventListener('close', () => j.remove());
-  }));
+  // o leitor é o mesmo das apps (comum/leitor.js); carrega-se quando faz falta
+  const leitor = fim => carrega('comum/icones.js', () => carrega('comum/leitor.js', fim)), guia = fim => leitor(() => carrega('comum/kz.js', () => carrega('comum/guia.js', fim)));
+  $$('[data-filme]').forEach(b => b.addEventListener('click', () => { const n = b.dataset.filme.replace(/^.*\/|\.mp4$/g, ''); leitor(() => window.pxVideo({ nome: n, titulo: b.getAttribute('aria-label'), dois: true })); }));
+  acoes.volta = () => { gaveta.close(); guia(() => window.pxGuia.volta('site')); };
+  // tocar no Nex e nas figuras (comum/guia.js) chega depois de a página estar pronta
+  addEventListener('load', () => setTimeout(() => { if ($('.kz[data-vivo],.pxpn-f>img')) carrega('comum/guia.js', () => {}); }, 900));
+  // a primeira vez que alguém chega ao Início: o vídeo dos serviços (salta-se com um toque) e, a seguir, a volta guiada
+  let conhece = true; try { conhece = !!((JSON.parse(localStorage.getItem('x93-guia')) || {}).v || {}).marca; } catch (e) { conhece = false; }
+  if ($('#cena') && !conhece && !location.hash && (!navigator.webdriver || sessionStorage.getItem('px-guia') === '1')) { const abre = () => guia(() => window.pxGuia.primeira({ id: 'marca', video: EN ? 'marca-en' : 'marca', titulo: _('O que a PRONEX faz', 'What PRONEX makes'), depois: viu => { if (viu) window.pxGuia.volta('site'); } })); const ver = n => { if (!d.getElementById('pxs')) abre(); else if (n < 40) setTimeout(() => ver(n + 1), 150); }; addEventListener('load', () => setTimeout(() => ver(0), 500)); }
 
   /* ---------- 6 e 7. Perguntas uma de cada vez: o orçamento e a marcação ---------- */
   const WA = 'https://wa.me/351912507674?text=', MAIL = 'pronex.protocol@gmail.com', euro = n => (EN ? '€' + Math.round(n) : Math.round(n) + ' €');

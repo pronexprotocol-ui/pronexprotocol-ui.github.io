@@ -86,7 +86,7 @@ def texto():
     cil('noite', .2, 3.1, (0, .42, .92), rot=(0, 90, 0), bis=.03); [roda('sol', .27, .16, 20, .08, (s * 1.66, .42, .92), rot=(0, 0, 90)) for s in (-1, 1)]; tubo('cinza', [(-1.62, .3, 1.0), (-1.95, .0, 1.2), (-2.05, -.1, 1.22)], .04); bola('coral', .08, (-2.08, -.12, 1.22)); [caixa('cinza', (.1, .3, .34), (s * 1.42, .42, .84), bis=.03) for s in (-1, 1)]
     f = lambda u, v: ((u - .5) * 1.9, .24 + .16 * v + .22 * math.sin(v * 2.2), .95 + 1.75 * v); superf('branco', f, 6, 24, .035); [cil('coral', .05, .06, (x, .2, 1.08), rot=(0, 90, 0), bis=.01) for x in (-.5, .5)]; letra('azul', 'Era uma vez', .24, .03, (-.12, .53, 2.36), rot=(-8, 0, 0), bis=.003)
     for i, w in enumerate((1.5, 1.42, 1.5, .8)): v = .62 - i * .11; p = f(0, v); caixa('cinza', (w, .03, .055), (-.76 + w / 2, p[1] - .035, p[2]), bis=.015)
-    letra('branco', 'PRONEX', .15, .02, (1.02, -1.0, -.44), rot=(8, 0, 0), bis=.002) if False else None; return dict(yaw=-24, alt=.5)
+    letra('branco', 'CONTO', .15, .02, (1.02, -1.0, -.44), rot=(8, 0, 0), bis=.002) if False else None; return dict(yaw=-24, alt=.5)
 @ob
 def foguetao():
     g = [torno('branco', [(.38, -1.0), (.56, -.8), (.7, -.3), (.72, .2), (.6, .78), (.42, 1.15), (.4, 1.18), (0, 1.2)]), torno('coral', [(.41, 1.17), (.27, 1.5), (.1, 1.76), (0, 1.82)]), cil('cinza', .02, .3, (0, 0, 1.95), bis=.004), bola('sol', .06, (0, 0, 2.1)), toro('#D94F35', .405, .03, (0, 0, 1.18), rot=(90, 0, 0))]
@@ -161,7 +161,7 @@ def moeda():
 @ob
 def euro(): return moeda_(lambda: euro_('branco', (.06, -.12, 0), 1.25, .16))
 @ob
-def gratis(): return moeda_(lambda: [chapa('branco', [(.25 * math.cos(R(a)), .42 * math.sin(R(a))) for a in range(0, 360, 6)], .16, loc=(-.4, -.12, 0), bis=.035, furos=[[(.1 * math.cos(R(a)), .26 * math.sin(R(a))) for a in range(0, 360, 6)]])] + euro_('branco', (.32, -.12, 0), .78, .16, .5))
+def gratis(): return moeda_(lambda: [letra('branco', '0', .96, .16, (-.33, -.12, 0), bis=.03), letra('branco', '€', .96, .16, (.35, -.12, 0), bis=.03)])
 @ob
 def nuvem():
     massas('branco', [(0, 0, .25, .82), (-.85, .05, -.12, .56), (.85, .05, -.08, .62), (-1.35, .05, -.34, .36), (1.42, .05, -.32, .38), (0, 0, -.22, .7), (-.45, -.1, .55, .5), (.52, -.1, .5, .5)], .06)

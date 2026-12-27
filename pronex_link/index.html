@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- 0.20: política de segurança do conteúdo (como no Study): só corre código desta pasta, do Firebase e do login Google. O sha256 é o do script do tema logo abaixo; muda-o se mudares esse script. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lEAIvVOMNlbps4598Akm3Lev1FQEBdFS0jGQZ2XE48A=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com wss://*.firebaseio.com http://localhost:* http://127.0.0.1:*; frame-src 'self' https://pronex-study.firebaseapp.com https://*.google.com https://apis.google.com http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lEAIvVOMNlbps4598Akm3Lev1FQEBdFS0jGQZ2XE48A=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google.com/images/; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com wss://*.firebaseio.com http://localhost:* http://127.0.0.1:*; frame-src 'self' https://pronex-study.firebaseapp.com https://*.google.com https://apis.google.com http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>PRONEX</title>
 <meta name="description" content="PRONEX, trabalhos e comunidade: pede ajuda a quem sabe e mostra o que sabes fazer. Pedidos, freelancers e portefólio para alunos e professores.">
@@ -19,15 +19,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../comum/marca/icone-192.png">
 <link rel="apple-touch-icon" href="../comum/marca/icone-180.png">
 <script>/* tema aplicado antes da primeira pintura */try{if(sessionStorage.getItem('pronex-splash')==='1')document.documentElement.classList.add('visto');if(JSON.parse(localStorage.getItem('pronex-link-v1')||'{}').tema==='claro')document.documentElement.classList.add('claro');}catch(e){}</script>
-<link rel="stylesheet" href="css/app.css?v=9.2.0">
+<link rel="stylesheet" href="css/app.css?v=9.3.0">
 <!-- 0.16: o que é igual em toda a app PRONEX (topo, menu e ecrã de arranque). Igual em pronex_study/css/marca.css. -->
-<link rel="stylesheet" href="../comum/estilo.css?v=9.2.0">
-<link rel="stylesheet" href="css/marca.css?v=9.2.0">
-<link rel="stylesheet" href="../comum/pronex.css?v=9.2.0">
+<link rel="stylesheet" href="../comum/estilo.css?v=9.3.0">
+<link rel="stylesheet" href="css/marca.css?v=9.3.0">
+<link rel="stylesheet" href="../comum/pronex.css?v=9.3.0">
 </head>
 <body>
 <!-- a abertura: está no HTML para se ver logo; comum/abertura.js acaba-a -->
-<div class="pxs" id="pxs" aria-hidden="true"><img class="pxs-f" src="../comum/logo-p.webp" width="87" height="128" alt=""><b class="pxs-n"><i style="--i:0">P</i><i style="--i:1">R</i><i style="--i:2">O</i><i style="--i:3">N</i><i style="--i:4">E</i><i style="--i:5">X</i></b><span class="pxs-b"><i></i></span></div>
+<div class="pxs" id="pxs" aria-hidden="true"><img class="pxs-f" src="../comum/logo-p.webp" width="87" height="128" alt=""><b class="pxs-n"><i style="--i:0"><svg viewBox="0 0 107.2 100" fill="currentColor"><path d="M0 1.5L0 98.6L32.5 98.6L32.5 62.8L65.9 62.8C83.2 62.8 98.9 49.4 98.9 32.3C98.9 12.9 87 1.5 67.3 1.5ZM61.2 27.2C64.2 27.2 66.5 28.7 66.5 32C66.5 35.1 64.2 37.1 61.2 37.1L32.5 37.1L32.5 27.2Z"/></svg></i><i style="--i:1"><svg viewBox="107.2 0 110.4 100" fill="currentColor"><path d="M107.2 1.5L107.2 98.6L139.7 98.6L139.7 62.7L154.9 62.7L175.4 98.6L210.7 98.6L187.4 60.2C198.9 55.6 207.5 45.2 207.5 32.3C207.5 12.9 195.6 1.5 175.9 1.5ZM169.8 27.1C172.8 27.1 175.1 28.6 175.1 32C175.1 35.2 172.8 37.3 169.8 37.3L139.7 37.3L139.7 27.1Z"/></svg></i><i style="--i:2"><svg viewBox="217.6 0 110.5 100" fill="currentColor"><path d="M267.7 100C295.3 100 317.8 77.7 317.8 49.9C317.8 22.3 295.3 0 267.7 0C240.1 0 217.6 22.3 217.6 49.9C217.6 77.7 240.1 100 267.7 100ZM267.7 68C257.8 68 249.8 59.9 249.8 49.9C249.8 40.1 257.8 32 267.7 32C277.5 32 285.6 40.1 285.6 49.9C285.6 59.9 277.5 68 267.7 68Z"/></svg></i><i style="--i:3"><svg viewBox="328.2 0 118.3 100" fill="currentColor"><path d="M328.2 1.5L328.2 98.6L360.6 98.6L360.6 49.8L361.7 49.8L400.2 98.6L432.6 98.6L432.6 1.5L400.2 1.5L400.2 52L399.2 52L360.6 1.5Z"/></svg></i><i style="--i:4"><svg viewBox="446.5 0 92.6 100" fill="currentColor"><path d="M446.5 1.5L446.5 98.6L532.2 98.6L532.2 73.1L478.9 73.1L478.9 62.8L532.2 62.8L532.2 37.1L478.9 37.1L478.9 27.1L532.2 27.1L532.2 1.5Z"/></svg></i><i style="--i:5"><svg viewBox="539.1 0 106.7 100" fill="currentColor"><path d="M608.5 1.5L593.1 23L592.3 23L577 1.5L539.1 1.5L573.8 50.1L539.1 98.6L577 98.6L592.1 77.2L593.2 77.2L608.5 98.6L645.8 98.6L611.4 50.1L645.8 1.5Z"/></svg></i></b><span class="pxs-b"><i></i></span></div>
 <header class="pxh" id="pxh"></header>
 <!-- 0.26: aparece logo, enquanto o código carrega (antes o ecrã ficava vazio). O 13-arranque.js troca-o pelo ecrã certo. -->
 <main id="entrada" aria-label="Entrada"><div class="pxcarga" role="status"><i></i>A abrir</div></main>
@@ -43,35 +43,37 @@
 
 <!-- Configuração do Firebase (a mesma da Pronex_Study) e código da app. A ordem conta: ver ESTRUTURA.md.
      8.3: todos com «defer»: descarregam ao mesmo tempo e correm por esta ordem. -->
-<script defer src="js/guarda.js?v=9.2.0"></script>
+<script defer src="js/guarda.js?v=9.3.0"></script>
 <!-- 5.0: o que é um só nas duas partes: ícones, peças 3D, perfil, pontes e pesquisa cruzada (pasta comum/) -->
-<script defer src="../comum/icones.js?v=9.2.0"></script>
-<script defer src="../comum/menu.js?v=9.2.0"></script>
-<script defer src="../comum/procurar.js?v=9.2.0"></script>
-<script defer src="../comum/pronex.js?v=9.2.0"></script>
-<script defer src="../comum/fila.js?v=9.2.0"></script>
-<script defer src="../comum/kz.js?v=9.2.0"></script>
-<script defer src="../comum/comunidade.js?v=9.2.0"></script>
-<script defer src="../comum/abertura.js?v=9.2.0"></script>
-<script defer src="js/marca.js?v=9.2.0"></script>
-<script defer src="config.js?v=9.2.0"></script>
-<script defer src="js/01-dados.js?v=9.2.0"></script>
-<script defer src="js/02-loja.js?v=9.2.0"></script>
-<script defer src="js/02b-rede.js?v=9.2.0"></script>
-<script defer src="js/02c-estudo.js?v=9.2.0"></script>
-<script defer src="js/03-ui.js?v=9.2.0"></script>
-  <script defer src="js/03b-sistema.js?v=9.2.0"></script>
-<script defer src="js/04-pecas.js?v=9.2.0"></script>
-<script defer src="js/05-ecra-inicio.js?v=9.2.0"></script>
-<script defer src="js/06-ecra-pedidos.js?v=9.2.0"></script>
-<script defer src="js/07-ecra-pessoas.js?v=9.2.0"></script>
-<script defer src="js/08-ecra-conversas.js?v=9.2.0"></script>
-<script defer src="js/09-ecra-mais.js?v=9.2.0"></script>
-<script defer src="js/10-acoes-pedidos.js?v=9.2.0"></script>
-<script defer src="js/11-acoes-perfil.js?v=9.2.0"></script>
-<script defer src="js/12-nuvem.js?v=9.2.0"></script>
-<script defer src="js/14-ecra-rede.js?v=9.2.0"></script>
-<script defer src="js/15-ecra-estudo.js?v=9.2.0"></script>
-<script defer src="js/13-arranque.js?v=9.2.0"></script>
+<script defer src="../comum/icones.js?v=9.3.0"></script>
+<script defer src="../comum/menu.js?v=9.3.0"></script>
+<script defer src="../comum/procurar.js?v=9.3.0"></script>
+<script defer src="../comum/pronex.js?v=9.3.0"></script>
+<script defer src="../comum/leitor.js?v=9.3.0"></script>
+<script defer src="../comum/guia.js?v=9.3.0"></script>
+<script defer src="../comum/fila.js?v=9.3.0"></script>
+<script defer src="../comum/kz.js?v=9.3.0"></script>
+<script defer src="../comum/comunidade.js?v=9.3.0"></script>
+<script defer src="../comum/abertura.js?v=9.3.0"></script>
+<script defer src="js/marca.js?v=9.3.0"></script>
+<script defer src="config.js?v=9.3.0"></script>
+<script defer src="js/01-dados.js?v=9.3.0"></script>
+<script defer src="js/02-loja.js?v=9.3.0"></script>
+<script defer src="js/02b-rede.js?v=9.3.0"></script>
+<script defer src="js/02c-estudo.js?v=9.3.0"></script>
+<script defer src="js/03-ui.js?v=9.3.0"></script>
+  <script defer src="js/03b-sistema.js?v=9.3.0"></script>
+<script defer src="js/04-pecas.js?v=9.3.0"></script>
+<script defer src="js/05-ecra-inicio.js?v=9.3.0"></script>
+<script defer src="js/06-ecra-pedidos.js?v=9.3.0"></script>
+<script defer src="js/07-ecra-pessoas.js?v=9.3.0"></script>
+<script defer src="js/08-ecra-conversas.js?v=9.3.0"></script>
+<script defer src="js/09-ecra-mais.js?v=9.3.0"></script>
+<script defer src="js/10-acoes-pedidos.js?v=9.3.0"></script>
+<script defer src="js/11-acoes-perfil.js?v=9.3.0"></script>
+<script defer src="js/12-nuvem.js?v=9.3.0"></script>
+<script defer src="js/14-ecra-rede.js?v=9.3.0"></script>
+<script defer src="js/15-ecra-estudo.js?v=9.3.0"></script>
+<script defer src="js/13-arranque.js?v=9.3.0"></script>
 </body>
 </html>
