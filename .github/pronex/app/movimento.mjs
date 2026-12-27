@@ -2,7 +2,7 @@
    - as imagens da cena do Início (87) e da peça que roda (108) estão todas lá;
    - no fim do deslizar, cada cartão fica direito, inteiro e opaco; a barra de cima recolhe sem mexer na altura de nada;
    - o Nex desenha-se fora da linha principal, para não prender a página;
-   - as legendas têm uma placa de cor sólida, dentro da imagem do vídeo;
+   - as legendas têm uma barra de cor sólida só para elas, por baixo da imagem do vídeo, com a linha guia na palavra que se ouve;
    - a primeira entrada lê-se e explica o que falta.
    PW_EXE=/usr/bin/google-chrome node .github/pronex/app/movimento.mjs */
 import { chromium } from 'playwright-core'; import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { readdirSync } from 'node:fs'; import { extname, join, normalize } from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -13,9 +13,9 @@ await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const BASE = 'http://12
 let maus = 0; const ver = (ok, t) => { console.log((ok ? 'ok    ' : 'FALHA ') + t); if (!ok) { maus++; if (process.env.GITHUB_ACTIONS) console.log('::error title=Movimento::' + t); } };
 const conta = d => readdirSync(join(RAIZ, d)).filter(f => f.endsWith('.webp')).length;
 ver(conta('comum/cena/g') === 87 && conta('comum/cena/p') === 87, 'cena do Início: 87 imagens para o computador e 87 para o telemóvel');
-ver(conta('comum/objetos/gira') === 108, 'peça que roda: 108 imagens');
+const gira = readdirSync(join(RAIZ, 'comum/objetos/gira')); ver(gira.filter(f => /^\d{3}\.webp$/.test(f)).length === 108, 'peça que roda: 108 imagens'); ver(gira.filter(f => /^\d\d\.webp$/.test(f)).length === 36, 'as 36 imagens que a versão 9.3 ainda pede continuam cá');
 const b = await chromium.launch({ ...(process.env.PW_EXE ? { executablePath: process.env.PW_EXE } : { channel: 'chrome' }), args: ['--autoplay-policy=no-user-gesture-required'] });
-const VISTO = JSON.stringify({ v: { marca: 1, estudar: 1, trabalhos: 1 }, t: { site: 1, study: 1, freelancer: 1 } });
+const VISTO = JSON.stringify({ v: { marca: 1, estudar: 1, trabalhos: 1, comunidade: 1 }, t: { site: 1, study: 1, freelancer: 1 } });
 async function nova(w, h, dados) { const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: w < 700, hasTouch: w < 1000, serviceWorkers: 'block', locale: 'pt-PT' }); await c.route(u => u.hostname !== '127.0.0.1', r => r.abort()); await c.route(/config\.js/, r => r.fulfill({ contentType: 'text/javascript', body: '' })); await c.addInitScript(d => { sessionStorage.setItem('pronex-splash', '1'); for (const k in d) if (localStorage.getItem(k) === null) localStorage.setItem(k, d[k]); }, dados); const p = await c.newPage(); p.erros = []; p.on('pageerror', e => p.erros.push(e.message)); return p; }
 for (const [w, h] of [[390, 844], [1280, 800]]) {
   const p = await nova(w, h, { 'x93-guia': VISTO }); await p.goto(BASE + 'index.html'); await p.waitForTimeout(900);
@@ -38,8 +38,8 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
   const p = await nova(390, 844, { 'x93-guia': VISTO }); await p.goto(BASE + 'pronex/'); await p.waitForFunction(() => window.pxVideo); await p.evaluate(() => { window.pxVideo({ nome: 'estudar', titulo: 'Estudar', dois: true }); }); await p.waitForTimeout(1500);
   if (await p.evaluate(() => !document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"'))) console.log('--    legendas: este navegador não lê os vídeos');
   else {
-    const l = await p.evaluate(async () => { const v = document.querySelector('.pxt video'); for (let i = 0; i < 40 && v.readyState < 2; i++) await new Promise(ok => setTimeout(ok, 150)); const bt = [...document.querySelectorAll('.pxt button')].find(x => /legenda/i.test(x.getAttribute('aria-label') || x.innerText)); if (bt && bt.getAttribute('aria-pressed') === 'false') bt.click(); v.currentTime = 2.2; for (let i = 0; i < 40; i++) { await new Promise(ok => setTimeout(ok, 120)); const e = document.querySelector('.pxt .pxt-l'); if (e && e.innerText.trim() && e.checkVisibility() && +getComputedStyle(e).opacity > .9) { const a = e.getBoundingClientRect(), V = v.getBoundingClientRect(), s = getComputedStyle(e); return { fundo: s.backgroundColor, img: s.backgroundImage, dentro: a.left >= V.left && a.right <= V.right && a.bottom <= V.bottom + 1 && a.top >= V.top, t: e.innerText }; } } return null; });
-    ver(l && /^rgb\(/.test(l.fundo) && l.img === 'none' && l.dentro, 'Legendas: placa de cor sólida, dentro da imagem' + (l ? ` («${l.t.trim().slice(0, 40)}», ${l.fundo})` : ' (não apareceram)'));
+    const l = await p.evaluate(async () => { const v = document.querySelector('.pxt video'); for (let i = 0; i < 40 && v.readyState < 2; i++) await new Promise(ok => setTimeout(ok, 150)); const bt = [...document.querySelectorAll('.pxt button')].find(x => /legenda/i.test(x.getAttribute('aria-label') || x.innerText)); if (bt && bt.getAttribute('aria-pressed') === 'false') bt.click(); v.currentTime = 2.2; for (let i = 0; i < 40; i++) { await new Promise(ok => setTimeout(ok, 120)); const e = document.querySelector('.pxt .pxt-l'), f = e && e.firstChild; if (f && e.innerText.trim() && e.checkVisibility() && +getComputedStyle(f).opacity > .9 && e.querySelector('.guia')) { const a = e.getBoundingClientRect(), V = v.getBoundingClientRect(), s = getComputedStyle(e); return { fundo: s.backgroundColor, img: s.backgroundImage, fora: a.top >= V.bottom - 1 && f.getBoundingClientRect().bottom <= a.bottom, letra: parseFloat(s.fontSize), guia: e.querySelector('.guia').innerText, t: e.innerText }; } } return null; });
+    ver(l && /^rgb\(/.test(l.fundo) && l.img === 'none' && l.fora && l.letra >= 18, 'Legendas: barra própria por baixo da imagem, com a linha guia' + (l ? ` («${l.t.trim().slice(0, 40)}», guia em «${l.guia}», letra ${l.letra})` : ' (não apareceram)'));
   } await p.context().close();
 }
 { // a primeira entrada em Estudar
@@ -50,4 +50,7 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
   if (await p.locator('text=Aceitar e continuar').count()) { m = await contraste(); ver(!m.length, 'Estudar, regras: tudo se lê' + (m.length ? ' · ' + m.join(' | ') : '')); await p.locator('text=Aceitar e continuar').first().tap(); await p.waitForTimeout(250); ver(/Falta marcar/.test(await p.locator('#x8onb').innerText()), 'Estudar, regras: o botão diz o que falta'); } else ver(false, 'Estudar: não cheguei às regras');
   await p.context().close();
 }
+// um aparelho com as animações desligadas: a PRONEX pergunta uma vez, e «Ligar» põe tudo a mexer
+{ const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: 'pt-PT', reducedMotion: 'reduce' }); await c.route(u => u.hostname !== '127.0.0.1', r => r.abort()); await c.addInitScript(v => { sessionStorage.setItem('pronex-splash', '1'); sessionStorage.setItem('px-mov', '1'); if (!localStorage.getItem('x93-guia')) localStorage.setItem('x93-guia', v); }, VISTO); const p = await c.newPage(); await p.goto(BASE + 'index.html'); const q = await p.waitForSelector('.pxmov-s', { timeout: 9000 }).catch(() => null); ver(!!q, 'Animações desligadas no aparelho: a PRONEX pergunta se as quer ligar'); const alto = () => p.evaluate(() => document.querySelector('#cena').offsetHeight);
+  if (q) { const antes = await alto(); await Promise.all([p.waitForNavigation(), q.click()]); await p.waitForTimeout(2500); const depois = await alto(), n = await p.evaluate(() => [document.querySelectorAll('.pxmov').length, matchMedia('(prefers-reduced-motion: reduce)').matches]); ver(depois > antes * 1.5 && !n[0] && !n[1], 'Depois de «Ligar»: a cena do Início volta a rodar e a pergunta não se repete (' + antes + ' para ' + depois + ' px)'); } await c.close(); }
 await b.close(); srv.close(); console.log(maus ? maus + ' falha(s)' : 'Tudo mexe como deve.'); process.exit(maus ? 1 : 0);

@@ -100,11 +100,12 @@ function desenhar(topo) {
   } else if (topo) window.scrollTo(0, 0);
   if (Loja.semEspaco()) toast('Este dispositivo está sem espaço: a última alteração pode não ter ficado guardada.');
 }
-// 9.3: em Trabalhos, da primeira vez: o vídeo (com «Passar à frente») e a seguir a volta guiada pelo Nex. Espera que não haja nenhuma folha aberta
+// 9.3: da primeira vez em Trabalhos e em Comunidade: o vídeo (com «Passar à frente») e, em Trabalhos, a volta guiada pelo Nex. Espera que não haja nenhuma folha aberta
+const FILMES1 = { trabalhos: ['trabalhos', 'Como funcionam os Trabalhos'], pedidos: ['trabalhos', 'Como funcionam os Trabalhos'], inicio: ['comunidade', 'Para que serve a Comunidade'] };
 let guiaPedido = false;
 function talvezGuia() {
-  if (guiaPedido || !window.pxGuia || !['trabalhos', 'pedidos'].includes(NAV.v) || NAV.sub || pxGuia.visto('v', 'trabalhos') || document.querySelector('.folha,.pxt,.pxgu')) return; guiaPedido = true;
-  setTimeout(() => { if (document.querySelector('.folha,.pxt,.pxgu') || !DB || !Loja.eu()) { guiaPedido = false; return; } pxGuia.primeira({ id: 'trabalhos', video: 'trabalhos', titulo: 'Como funcionam os Trabalhos', depois: viu => { if (viu) setTimeout(() => pxGuia.volta('freelancer'), 350); } }); }, 2200);
+  const f = FILMES1[NAV.v], ocupado = () => document.querySelector('.folha,.pxt,.pxgu,.pxmov'); if (guiaPedido || !window.pxGuia || !f || NAV.sub || pxGuia.visto('v', f[0]) || ocupado()) return; guiaPedido = true;
+  setTimeout(() => { guiaPedido = false; if (ocupado() || !DB || !Loja.eu() || FILMES1[NAV.v] !== f || NAV.sub) return; pxGuia.primeira({ id: f[0], video: f[0], titulo: f[1], depois: viu => { if (viu && f[0] === 'trabalhos') setTimeout(() => pxGuia.volta('freelancer'), 350); } }); }, 2200);
 }
 function ligarEntrada() {
   const tipoRadios = f => { const g = $('[role=radiogroup]', f); if (!g) return null; radios(g); g.addEventListener('mudou', e => { const prof = e.detail.dataset.tipo === 'professor'; $('#en-cl').textContent = prof ? 'Disciplina ou área' : 'Ano e curso'; $('#en-curso').placeholder = prof ? 'Matemática' : '11.º, Multimédia'; const pr = $('#en-prof'); if (pr) pr.hidden = !prof; }); return g; };

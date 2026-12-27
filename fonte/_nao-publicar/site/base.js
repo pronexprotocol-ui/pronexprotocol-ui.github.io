@@ -61,10 +61,11 @@ ${o.fora ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hre
 <link rel="alternate" hreflang="${e ? 'en' : 'pt-PT'}" href="${url}"><link rel="alternate" hreflang="${e ? 'pt-PT' : 'en'}" href="${irma}"><link rel="alternate" hreflang="x-default" href="${e ? irma : url}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="PRONEX"><meta property="og:title" content="${esc(o.og || 'PRONEX')}"><meta property="og:description" content="${esc(o.descricao)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}imagens/og-9${e ? '-en' : ''}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${e ? 'en_GB' : 'pt_PT'}"><meta name="twitter:card" content="summary_large_image">`}
 <meta name="theme-color" content="#0A0F2C">
-<link rel="icon" href="${C.abs ? '/' : C.r}favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="${C.r}comum/marca/icone-192.png"><link rel="apple-touch-icon" href="${C.r}comum/marca/icone-180.png"><link rel="manifest" href="${C.r}site.webmanifest">
+<link rel="icon" href="${C.abs ? '/' : C.r}favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="${C.r}comum/marca/favicon-96.png"><link rel="apple-touch-icon" href="${C.r}comum/marca/icone-180.png"><link rel="manifest" href="${C.r}site.webmanifest">
 <link rel="preload" as="font" type="font/woff2" href="${C.r}fontes/bricolage-latin-800.woff2" crossorigin>
 <script>${TEMA}</script>
 <link rel="stylesheet" href="${C.r}style.css${v}">
+<script defer src="${C.r}comum/movimento.js${v}"></script>
 <script defer src="${C.r}script.js${v}"></script>${(o.scripts || []).map(s => `\n<script defer src="${C.r}${s}"></script>`).join('')}
 ${o.dados ? `<script type="application/ld+json">${JSON.stringify(o.dados)}</script>` : ''}</head>
 <body${o.corpo ? ` class="${o.corpo}"` : ''}>

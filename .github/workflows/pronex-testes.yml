@@ -147,6 +147,10 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node movimento.mjs
+      - name: Ferramentas das dez matérias e a barra de ajuda, igual em todas
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node instrumentos.mjs
       - name: Um treino do princípio ao fim e todos os ecrãs das apps, no telemóvel
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app

@@ -129,12 +129,12 @@ const report = [];
   await walk(SRC);
   // Carimbo dos ficheiros: os primeiros 8 caracteres do MD5 do CSS + JS publicados
   const stamp = crypto.createHash('md5')
-    .update(['style.css', 'script.js', 'extras.js', '../../../comum/menu.js', '../../../comum/procurar.js', '../../../comum/abertura.js', '../../../comum/icones.js', '../../../comum/kz.js', '../../../comum/fila.js'].map((f) => (fs.existsSync(path.join(OUT, f)) ? fs.readFileSync(path.join(OUT, f)) : '')).join(''))
+    .update([...['style.css', 'script.js', 'extras.js'].map((f) => path.join(OUT, f)), ...['movimento.js', 'menu.js', 'leitor.js', 'guia.js', 'estilo.css', 'procurar.js', 'abertura.js', 'icones.js', 'kz.js', 'fila.js'].map((f) => path.resolve(__dirname, '../../comum', f))].map((f) => (fs.existsSync(f) ? fs.readFileSync(f) : '')).join(''))
     .digest('hex').slice(0, 8);
   for (const [rel] of report) {
     if (!rel.endsWith('.html')) continue;
     const file = path.join(OUT, rel);
-    let html = fs.readFileSync(file, 'utf8').replace(/((?:style|script|extras)\.(?:css|js))\?v=[a-z0-9]+/g, '$1?v=' + stamp);
+    let html = fs.readFileSync(file, 'utf8').replace(/((?:style|script|extras|movimento)\.(?:css|js))\?v=[a-z0-9]+/g, '$1?v=' + stamp);
     html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\s*/i, '');
     html = html.replace(/(<meta charset="utf-8">\s*)/i, '$1<meta http-equiv="Content-Security-Policy" content="' + csp(html) + '">\n  ');
     fs.writeFileSync(file, html);

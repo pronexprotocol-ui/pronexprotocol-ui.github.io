@@ -25,7 +25,7 @@ self.pxApp = function (o) {
     }));
     // o resto fica para depois, devagar, e só se a pessoa não estiver a poupar dados
     if (!poupa()) setTimeout(() => {
-      caches.open(CACHE).then(c => aosPoucos(o.resto || [], 2, f => c.match(url(f)).then(h => h || buscar(c, f, false)).catch(() => { /* fica para quando for preciso */ })))
+      caches.open(CACHE).then(c => aosPoucos(o.resto || [], 2, f => { const v = /^\.\/js\//.test(f); return c.match(url(f) + (v ? V : '')).then(h => h || buscar(c, f, v)).catch(() => { /* fica para quando for preciso */ }); }))
         .then(() => caches.open(IMAGENS)).then(c => aosPoucos(o.figuras || [], 2, f => c.match(url(f)).then(h => h || buscar(c, f, false)).catch(() => { /* idem */ }))).then(() => o.depois && o.depois()).catch(() => { /* sem espaço ou sem rede */ });
     }, 4000);
   });

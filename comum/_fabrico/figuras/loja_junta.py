@@ -20,4 +20,10 @@ for i in range(1, n):
     x, y, w, h, a = st[i]
     if a > 160 and y + h > alt * .62: keep[L == i] = 1   # só o que assenta em baixo (quadro, mesa, vaso); o toldo já vem no próprio desenho da grade
 keep = cv2.morphologyEx(keep, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); al = cv2.GaussianBlur(keep.astype(np.float32), (3, 3), 0); fr = np.dstack([A.astype(np.uint8), (al * 255).astype(np.uint8)]); Image.fromarray(fr).save(f'{S}/frente.webp', quality=95)
+# o toldo, sozinho: também não muda com a grade, mas está em cima. Desenha-se por fim, para a barra de baixo da grade só aparecer do toldo para baixo (27-12-2026)
+tol = np.zeros_like(m); tol[:max(2, int((np.array(Z['grade'])[2:, 1].max() * H) - bg[1]) + 2)] = 1
+for i in range(1, n):
+    x, y, w, h, a = st[i]
+    if a > 160 and y < alt * .12: tol[L == i] = 1
+tol = cv2.morphologyEx(tol, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); Image.fromarray(np.dstack([A.astype(np.uint8), (cv2.GaussianBlur(tol.astype(np.float32), (3, 3), 0) * 255).astype(np.uint8)])).save(f'{S}/toldo.webp', quality=95)
 json.dump({'w': W, 'h': H, 'bp': [int(v) for v in bp], 'bg': [int(v) for v in bg], 'grade': [[a * W, b * H] for a, b in Z['grade']], 'regua': Z['regua'], 'alto': Z['alto']}, open(f'{S}/dados.json', 'w')); print(bp, bg, 'frente', round(keep.mean(), 3))

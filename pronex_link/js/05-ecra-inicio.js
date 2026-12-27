@@ -64,5 +64,7 @@ function ecraInicio() {
   const mural = Loja.mural();
   if (mural.length) dir += '<div class="col"><h2 class="h2">Mural da comunidade</h2><div class="mural">' + mural.map(p => '<button type="button" class="mural-i" data-a="ver-pedido" data-id="' + esc(p.id) + '"><img loading="lazy" decoding="async" src="' + imgSegura(p.entrega.img) + '" alt=""><span>' + esc(p.titulo) + '</span></button>').join('') + '</div></div>';
   if (dest.length) dir += '<div class="card"><h2>Quem mais ajudou este mês</h2>' + dest.map((d, i) => '<div class="exp"><span class="lugar">' + (i + 1) + '</span>' + quemBtn(d.p, d.n === 1 ? '1 trabalho concluído' : d.n + ' trabalhos concluídos') + '</div>').join('') + '</div>';
-  return pagina('Publicações') + '<div class="two"><div class="col g22">' + blocoAnuncio() + blocoFeed() + '</div><div class="col g22 lado">' + dir + '</div></div>';
+  // o vídeo da Comunidade: em cima para quem ainda não publicou nada; depois disso fica no fim da página
+  const ver = '<section class="fc-ver"><div><h2>Para que serve a Comunidade</h2><p>Tiras dúvidas, mostras o que fazes e conheces quem estuda o mesmo que tu.</p></div>' + pxFilme('comunidade', 'Para que serve a Comunidade') + '</section>', nova = !Loja.feed().some(x => x.uid === DB.eu);
+  return pagina('Publicações') + (nova ? ver : '') + '<div class="two"><div class="col g22">' + blocoAnuncio() + blocoFeed() + '</div><div class="col g22 lado">' + dir + '</div></div>' + (nova ? '' : ver);
 }

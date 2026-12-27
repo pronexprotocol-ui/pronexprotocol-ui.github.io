@@ -1,7 +1,7 @@
 /* PRONEX · Estudar · service worker
    Guarda a app no aparelho para funcionar sem internet. O modo de guardar está em comum/sw-apps.js, igual para as duas apps.
    Para publicar uma atualização corre-se `node fonte/_nao-publicar/versao.mjs X.Y.Z`, que muda o número em todos os sítios. */
-const NUMERO = '9.4.0';
+const NUMERO = '9.5.0';
 importScripts('../comum/sw-apps.js?v=' + NUMERO);
 // 8.4: este ficheiro está em /pronex/ (o endereço da app) e em /pronex_study/ (o antigo, para quem a instalou lá). Cada um tem a sua cópia.
 const ANTIGO = /\/pronex_study\/$/.test(new URL(self.registration.scope).pathname);
@@ -19,6 +19,7 @@ const FILES = [
   './css/disciplinas.css',
   './js/guarda.js',
   '../comum/icones.js',
+  '../comum/movimento.js',
   '../comum/menu.js',
   '../comum/procurar.js',
   '../comum/pronex.js',
@@ -43,6 +44,7 @@ const FILES = [
   './js/disciplinas.js',
   './js/aulas.js',
   './js/ajuda.js',
+  './js/instrumentos.js',
   './js/nex-app.js',
   './js/nex.js',
   './js/nova.js',
@@ -55,6 +57,7 @@ const FILES = [
 ];
 // guarda-se depois de a app abrir
 const RESTO = [
+  ...['argumento', 'verbos', 'portugues', 'ingles', 'desenho', 'biblia', 'modelo3d', 'consola', 'psicologia', 'artes'].map((n) => './js/instr/' + n + '.js'),
   '../site.webmanifest',
   '../comum/marca/icone-192.png',
   '../comum/marca/icone-180.png',
@@ -95,11 +98,14 @@ const CONTEUDO = ['disc/aulas_mat.json', 'disc/aulas_indice.json', 'disc/desafio
 async function guardarMaterias() {
   const c = await caches.open(DC);
   for (const f of CONTEUDO) if (!await c.match(f)) { const r = await fetch(f, { cache: 'no-cache' }).catch(() => null); if (r && r.ok) await c.put(f, r); }
-  // só agora, com tudo guardado, sai a cópia da versão anterior
-  for (const k of await caches.keys()) if (k.startsWith(MATERIAS) && k !== DC) await caches.delete(k);
+  // só agora, com tudo guardado, sai a cópia da versão anterior. Quem já usava o dicionário sem internet continua a tê-lo
+  for (const k of await caches.keys()) if (k.startsWith(MATERIAS) && k !== DC) {
+    for (const q of await (await caches.open(k)).keys()) if (q.url.includes('/disc/dic/') && !await c.match(q)) { const r = await fetch(q.url, { cache: 'no-cache' }).catch(() => null); if (r && r.ok) await c.put(q, r); }
+    await caches.delete(k);
+  }
 }
 pxApp({
-  nome: NOME, versao: NUMERO, imagens: '94', codigo: FILES, resto: RESTO, figuras: FIGURAS, limpa: ANTIGO ? /^pronex-study-/ : /^pronex-app-/, depois: guardarMaterias,
+  nome: NOME, versao: NUMERO, imagens: '95', codigo: FILES, resto: RESTO, figuras: FIGURAS, limpa: ANTIGO ? /^pronex-study-/ : /^pronex-app-/, depois: guardarMaterias,
   fora: [
     [(u) => u.origin === 'https://www.gstatic.com' && u.pathname.startsWith('/firebasejs/'), 'pronex-sdk'],   // o Firebase, para abrir com rede fraca
     [(u) => u.origin === 'https://cdn.jsdelivr.net' && u.pathname.startsWith('/pyodide/'), 'pronex-py'],

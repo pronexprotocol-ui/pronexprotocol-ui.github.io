@@ -83,7 +83,7 @@ a{color:var(--acc)}
 .btn.perigo{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line2))}
 .btn.w{width:100%}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
-.btn svg{width:18px;height:18px}
+.btn svg{width:18px;height:18px;flex:none}
 .acoes{display:flex;gap:10px;flex-wrap:wrap}.acoes .btn{flex:1 1 150px}
 
 /* ---------- 5. Superfícies ---------- */
@@ -475,7 +475,7 @@ details.recolher[open] summary{margin-bottom:8px}
 .grupo-i{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--ac,var(--pri)) 22%,transparent);color:var(--ac,var(--pri-t))}
 .grupo-i svg{width:24px;height:24px}.grupo-i.g{width:72px;height:72px;border-radius:20px}.grupo-i.g svg{width:34px;height:34px}
 .grupo-h{flex-direction:row;flex-wrap:wrap;gap:16px;align-items:flex-start}.grupo-h > div:nth-child(2){flex:1;min-width:220px;display:grid;gap:6px}.grupo-h h1{margin:0}
-.grupo-h .acoes{width:100%}
+.grupo-h .acoes{width:100%}.grupo-h .acoes .btn{flex:1 1 190px}
 .destaques{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
 .dest,.ativ{display:grid;gap:4px;padding:12px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:44px}
 .dest img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}

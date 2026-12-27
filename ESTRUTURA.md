@@ -50,6 +50,7 @@ O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, a
 - **Jogar** (`js/jogos.js`, `JOGOS`): corrida com o Nex, ligar os pares e um minuto de verdadeiro ou falso, com a matéria escolhida. Os recordes ficam em `x93-jogos`.
 - **Aulas** (`js/aulas.js`, textos em `_aulas/`): cada tópico com exercícios tem a sua explicação. As aulas gravadas pelo Kaizer entram por `_aulas/videos.json`.
 - **Pistas** (`js/ajuda.js`): três por exercício, da mais leve à mais forte, e «Matéria», que abre a aula na parte certa.
+- **Ferramentas** (`js/instrumentos.js` e `js/instr/`): a barra igual em todas as matérias (Pista, Matéria, Fichas, a ferramenta da matéria e Rascunho). Cada ferramenta só se descarrega quando se abre.
 - **Nex** (`js/nex-app.js` e o motor em `nex/`): responde sobre a app, as matérias, contas e datas, no aparelho. Só procura na Wikipédia se a pessoa autorizar (`x90-wiki`).
 
 ## O que é comum às três partes

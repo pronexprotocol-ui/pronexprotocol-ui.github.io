@@ -3,6 +3,15 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.5 · 27-12-2026 · a mesma ajuda em todas as matérias, vídeos em inglês e a cena do Início com o Nex (Study 9.5.0, Freelancer 9.5.0)
+Pedido do Kaizer de 27-12, 13:37, com uma gravação de 17 minutos. Os dados de quem já usa a app não mudaram; entrou uma chave nova (`pronex-movimento`, se a pessoa quer as animações neste aparelho). A lista completa está em `fonte/_nao-publicar/MELHORIAS-9.5.md`.
+- **Ferramentas.** A barra de um exercício é igual nas dez matérias (Pista, Matéria, Fichas, a ferramenta da matéria e Rascunho) e cada matéria tem a sua ferramenta (`pronex_study/js/instrumentos.js` e `js/instr/`).
+- **Início.** O Nex, grande, ao canto, dá a peça 3D que entra na página enquanto se desliza.
+- **Desenhos.** As figuras das matérias são 3D, sem linhas pretas; o Nex senta-se e brinca com as letras no caminho dos tópicos.
+- **Vídeos.** Voz mais fluida, um vídeo da Comunidade e as quatro apresentações também em inglês.
+- **Animações em todos os aparelhos** (`comum/movimento.js`): a PRONEX pergunta quando o telemóvel as tem desligadas.
+- **Ensaio novo:** `instrumentos.mjs`.
+
 ## site-v9.4 · 27-12-2026 · botões que respondem sempre, movimento fluido, cena nova e legendas novas (Study 9.4.0, Freelancer 9.4.0)
 Pedido do Kaizer de 27-12, 11:12. Os dados de quem já usa a app não mudaram; entrou uma chave nova (`pronex-legendas`, se as legendas estão ligadas neste aparelho). A lista completa está em `fonte/_nao-publicar/MELHORIAS-9.4.md`.
 - **Botões.** Um toque deixou de se perder quando chegavam dados da rede a meio. O convite do Ranking, o ecrã de instalar, as regras e o envio sem texto respondem. No site, um botão recupera de uma falha de rede.

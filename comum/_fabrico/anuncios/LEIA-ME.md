@@ -1,6 +1,7 @@
-# Os vídeos da PRONEX (9.3)
+# Os vídeos da PRONEX (9.5)
 
-## As três apresentações: Serviços, Estudar e Trabalhos
+## As quatro apresentações: Serviços, Estudar, Trabalhos e Comunidade
+Cada uma existe em português e em inglês (`-en`). As cenas são as mesmas: `ingles.js` troca os textos que aparecem no ecrã, o guião falado está em `guiao-<nome>-en.json` e a voz inglesa faz-se com `fala_en.py`.
 Cada uma tem um guião falado (`guiao-<nome>.json`, uma frase por cena, às vezes duas) e as suas cenas (`apresenta-<nome>.js`). O que é comum às três está em `apresenta.js`:
 - `cenaV(frase, cor, desenha, passagem, pausa, opções)` faz a cena com a duração da frase. `dizer(título, t)` escreve o único título. `ele(gestos, t, boca)` põe o Nex, grande, no seu lugar; `APONTA()` é o gesto de apontar para o conteúdo (para o lado, deitado; para cima, ao alto). `D()` diz onde ficam as coisas em cada formato.
 - `liga` prende uma etiqueta a um ponto, pelo meio exato; `fila` centra uma linha de fichas com espaços iguais; `toque` e `anda` desenham o cursor e o caminho dele; `ecra`, `monitor` e `tablete` mostram ecrãs verdadeiros; `desliza` faz andar a página inteira de um cliente; `peca` e `quadro` mostram objetos e sequências 3D.

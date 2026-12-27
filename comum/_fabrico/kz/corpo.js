@@ -43,7 +43,7 @@ function ossos(p) {
   const Mk = mul(mul(Mc, mat(0, 0, 0)), mat(p.cab[0], p.cab[1], p.cab[2])), pesc = som(n, ap(Mc, [0, -28, 5])), C = som(pesc, ap(Mk, [0, -69, 12])); if (p.bal) { C[0] += p.bal[0]; C[1] += p.bal[1]; }
   // o ombro sobe sozinho quando a mão passa acima dele, como num corpo a sério
   const br = [-1, 1].map((s, i) => { const b = p.br[i], alto = suave((60 - b.p[1]) / 210) * .75, O = som(n, ap(Mc, [s * (88 - alto * 10), 42 - max(p.ombro[i], alto) * 26, -4])), Z = som(n, ap(Mc, b.p)), [E, W] = ik(O, Z, 122, 112, ap(Mc, b.polo || [s * .55, .7, -.55])); return { O, E, W, d: ap(Mc, b.d), n: ap(Mc, b.n), m: b.m }; });
-  const pe = [-1, 1].map((s, i) => { const q = p.pe[i], A = som(h, ap(Mh, [s * 38, 8, 0])), R = mat(q.v, q.b, 0), Ry = mat(q.v, 0, 0), pv = [0, 0, q.b > 0 ? 42 : -24], base = som(q.p, ap(Ry, pv)), f = u => som(base, ap(R, sub(u, pv))), [J, K] = ik(A, f([0, -54, -5]), 184, 176, uni([sin(q.v) * .95 + s * .06, 0, cos(q.v)])); return { A, J, K, f, chao: q.p }; });
+  const pe = [-1, 1].map((s, i) => { const q = p.pe[i], A = som(h, ap(Mh, [s * 38, 8, 0])), R = mat(q.v, q.b, 0), Ry = mat(q.v, 0, 0), pv = [0, 0, q.b > 0 ? 42 : -24], base = som(q.p, ap(Ry, pv)), f = u => som(base, ap(R, sub(u, pv))), [J, K] = ik(A, f([0, -54, -5]), 184, 176, uni(som([sin(q.v) * .95 + s * .06, 0, cos(q.v)], q.polo || [0, 0, 0]))); return { A, J, K, f, chao: q.p }; });
   return { h, c, n, Mh, Mc, Mk, C, pesc, br, pe };
 }
 // CAM diz que camadas se pintam: 1 atrás da cabeça, 2 o corpo todo, 4 a cabeça, 8 os braços que passam à frente da cara. O motor guarda as que não mudaram (motor.js)
@@ -90,7 +90,7 @@ function boneco(g, p, mola, H = {}, tp = 0) {
   if (CAM & 2) {
   const capuz = forma([bM(-70, 32, -12), bM(-76, 2, -36), bM(-54, -26, -56), bM(0, -36, -62), bM(54, -26, -56), bM(76, 2, -36), bM(70, 32, -12), bM(0, 50, 0)]); cel(capuz, CA, [-4, -5], [5, 7], 7); risca([bM(-60, 0, -44), bM(-34, -20, -54), bM(0, -26, -58), bM(34, -20, -54), bM(60, 0, -44)], [0, 3, 3, 3, 0], CA[0]);
   A.forEach(a => { if (a.longe) a.tudo(); });
-  ordem.forEach(perna);
+  ordem.forEach(i => { if (H.perna == null) perna(i); });
   { const an = (x, y, z) => PR(som(O.h, ap(O.Mh, [x, y, z]))), c = tubo([an(-38, -6, 0), an(38, -6, 0)], [44, 44]); pinta(c, COR.calca[1]); risca([an(0, -8, 48), an(1, 14, 46), an(0, 36, 38)], [2.4, 2.4, 1], COR.calca[2]); risca([an(0, 34, 38), an(1, 48, 26)], [3, 0], COR.calca[0]); }
   // 1.º a t-shirt
   const lados = a => [.04, .1, .2, .35, .6, .85, 1].map(v => TP(v, a)), arcoT = (v, a, b, n = 6, m) => Array.from({ length: n + 1 }, (_, i) => TP(v, lerp(a, b, i / n), m)), tudo = forma([[...TP(.0, e0 * .9), 0]].concat(lados(e0), arcoT(1, e0, e1).slice(1, -1), lados(e1).reverse(), [TP(0, e1 * .9)])); fora(tudo, 7); pinta(tudo, COR.tee[1]);
@@ -117,6 +117,7 @@ function boneco(g, p, mola, H = {}, tp = 0) {
       const bols = [[.34, .74], [.31, 1.3], [.53, 1.28], [.56, .76]].map(([v, a]) => [...TP(v, s * a, 1.02), 1]), bc = forma(bols); g.lineWidth = 2.4; g.strokeStyle = CA[2]; g.stroke(bc); const pa = forma([[.335, .72], [.305, 1.32], [.375, 1.32], [.415, 1.03], [.405, .72]].map(([v, a]) => [...TP(v, s * a, 1.02), 1])); fora(pa, 4.4); pinta(pa, '#383448'); g.lineWidth = 1.8; g.strokeStyle = CA[2]; g.stroke(pa); const bt = TP(.385, s * 1.03, 1.02); g.beginPath(); g.arc(bt[0], bt[1], 3.4, 0, 7); g.fillStyle = COR.prata[1]; g.fill(); g.lineWidth = 2; g.strokeStyle = T; g.stroke();
       risca([TP(.7, s * 1.45), TP(.75, s * 1.05), TP(.73, s * .78)], [0, 3, 0], CA[2]); risca([TP(.8, s * .72), TP(.83, s * 1.0), TP(.81, s * 1.3)], [0, 2.6, 0], CA[0]); const ba = forma(arcoT(.915, s * 1.8, s * .3, 6, 1.02).concat(arcoT(1.05, s * .3, s * 1.8, 6, 1.02))); pinta(ba, CA[0]); risca(arcoT(.915, s * 1.8, s * .3, 6, 1.02), [2, 2, 2], CA[2]); const cb = new Path2D(); for (let k = .55; k < 1.7; k += .16) cb.addPath(traco([TP(.94, s * k, 1.02), TP(.99, s * k, 1.02)], [1.8, 1.8])); pinta(cb, CA[2]); }); }
   // 5.º braços que não tapam a cara, e o capuz a cair sobre os ombros
+  if (H.perna != null) { perna(H.perna); perna(1 - H.perna); }   // sentado de joelho no ar: as pernas passam à frente do casaco, a do joelho por trás da outra, e o braço à frente delas
   if (H.meio) H.meio(g, O, p, tp, t); A.forEach(a => { if (!a.longe && !a.frente) a.tudo(); });
   for (const s of [-1, 1]) { membro([bM(s * 54, -20, -34), bM(s * 62, 8, 2), bM(s * 53, 36, 38), bM(s * 43, 60, 54)], [13, 15, 12, 5], CA, [-3.4, -3.4], [3.6, 5], 6); risca([bM(s * 60, -8, -2), bM(s * 58, 14, 22), bM(s * 49, 40, 46)], [0, 2.4, 0], CA[2]); }
   if (H.peito) { H.peito(g, O, p, tp, t); A.forEach(a => a.so()); }   // o que ele segura ao peito fica à frente do casaco e do capuz, e as mãos à frente disso
@@ -128,4 +129,4 @@ function boneco(g, p, mola, H = {}, tp = 0) {
 }
 const MAO = { solta: { c: [.2, .26, .32, .4], ab: .12, po: -.25, tc: .35 }, aberta: { c: [.04, .02, .06, .1], ab: .62, po: .7, tc: 0 }, punho: { c: [1.35, 1.38, 1.4, 1.4], ab: 0, po: -.3, tc: 1 }, aponta: { c: [.03, 1.25, 1.35, 1.4], ab: .1, po: -.1, tc: .9 }, fixe: { c: [1.3, 1.35, 1.38, 1.4], ab: 0, po: .2, tc: -.25 }, livro: { c: [.12, .1, .12, .16], ab: .45, po: .2, tc: .5 }, taca: { c: [.2, .16, .2, .28], ab: .32, po: .5, tc: .1 }, segura: { c: [.75, .8, .85, .9], ab: .1, po: .3, tc: .5 } };
 const cara0 = { olho: [1, 1], rir: 0, olhar: [0, 0], sobr: [0, 0], sobA: [0, 0], boca: { w: 18, a: 0, c: .7, x: 0, y: 0, t: -.02, r: 0 } };
-const PARADO = { raiz: [5, 0, 0], anca: [-.14, 0, .04], tronco: [.02, 0, -.065], cab: [-.16, .02, .05], ar: 0, ombro: [0, 0], chao: 1, k: 0, br: [{ p: [-116, 250, 26], d: [.08, 1, .14], n: [.6, .05, -.78], m: MAO.solta, polo: [-.4, .2, -.9] }, { p: [118, 249, 12], d: [-.06, 1, .12], n: [-.66, .05, -.72], m: MAO.solta, polo: [.4, .2, -.9] }], pe: [{ p: [-48, 0, 12], v: -.2, b: 0 }, { p: [42, 0, -8], v: .16, b: 0 }], cara: cara0 };
+const PARADO = { raiz: [5, 0, 0], anca: [-.14, 0, .04], tronco: [.02, 0, -.065], cab: [-.16, .02, .05], ar: 0, ombro: [0, 0], chao: 1, k: 0, br: [{ p: [-116, 250, 26], d: [.08, 1, .14], n: [.6, .05, -.78], m: MAO.solta, polo: [-.4, .2, -.9] }, { p: [118, 249, 12], d: [-.06, 1, .12], n: [-.66, .05, -.72], m: MAO.solta, polo: [.4, .2, -.9] }], pe: [{ p: [-48, 0, 12], v: -.2, b: 0, polo: [0, 0, 0] }, { p: [42, 0, -8], v: .16, b: 0, polo: [0, 0, 0] }], cara: cara0 };

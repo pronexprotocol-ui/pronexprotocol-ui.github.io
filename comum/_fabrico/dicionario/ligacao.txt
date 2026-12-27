@@ -1,0 +1,132 @@
+the|d|used before a noun that is already known|Close the door, please.|o, a, os, as
+a|d|used before a noun mentioned for the first time|I saw a dog.|um, uma
+an|d|the form of "a" used before a vowel sound|She ate an apple.|um, uma
+and|c|joins two words or ideas|Bread and butter.|e
+or|c|shows a choice|Tea or coffee?|ou
+but|c|introduces an idea that contrasts with the one before|It is old but it works.|mas
+nor|c|and not; used after "neither"|Neither Tom nor Ann came.|nem
+so|c|for that reason|It was late, so we went home.|por isso, então
+yet|r|until now, in questions and negatives|I have not finished yet.|ainda, já
+because|c|for the reason that|I stayed home because it was raining.|porque
+although|c|in spite of the fact that|Although it was cold, we went out.|embora, se bem que
+though|c|in spite of the fact that; however|Though tired, she kept working.|embora, no entanto
+unless|c|except if|You will be late unless you run.|a menos que, a não ser que
+until|c|up to the time that|Wait until I call you.|até, até que
+while|c|during the time that; but, when showing a contrast|He read while she cooked.|enquanto
+whereas|c|used to compare two different facts|I like tea, whereas he prefers coffee.|enquanto, ao passo que
+whether|c|if; used to show two possibilities|I do not know whether to go or stay.|se
+if|c|on the condition that|If it rains, we will stay in.|se
+since|c|from a time in the past until now; because|I have lived here since 2015.|desde, já que
+when|c|at what time; at the time that|Call me when you arrive.|quando
+where|r|in or to what place|Where do you live?|onde
+why|r|for what reason|Why are you sad?|porquê, porque
+how|r|in what way|How does it work?|como
+what|p|asks for information about something|What is your name?|o que, qual, que
+which|p|asks to choose from a known group; refers to a thing|Which one do you want?|qual, que
+who|p|asks about a person; refers to a person|Who is she?|quem, que
+whom|p|the object form of "who"|To whom did you speak?|quem
+whose|p|asks or says who something belongs to|Whose bag is this?|de quem, cujo
+that|p|points to something far; joins two parts of a sentence|That is my house.|aquele, isso, que
+this|p|points to something near|This is my brother.|este, esta, isto
+these|p|the plural of "this"|These are my shoes.|estes, estas
+those|p|the plural of "that"|Those are your books.|aqueles, aquelas
+i|p|the person who is speaking|I am a student.|eu
+you|p|the person or people spoken to|You are right.|tu, você, vocês
+he|p|a man or boy already mentioned|He is my friend.|ele
+she|p|a woman or girl already mentioned|She works here.|ela
+it|p|a thing, animal or situation already mentioned|It is raining.|ele, ela, isso
+we|p|the speaker and other people|We are ready.|nós
+they|p|people or things already mentioned|They live next door.|eles, elas
+me|p|the object form of "I"|Help me.|me, mim
+him|p|the object form of "he"|I know him.|o, lhe, ele
+her|p|the object form of "she"; belonging to her|I called her. It is her car.|a, lhe, dela
+us|p|the object form of "we"|Come with us.|nos, nós
+them|p|the object form of "they"|I saw them.|os, as, lhes
+my|d|belonging to me|My phone is new.|meu, minha
+your|d|belonging to you|Is this your pen?|teu, tua, vosso
+his|d|belonging to him|His name is Paul.|dele, seu
+its|d|belonging to a thing or animal|The dog hurt its leg.|seu, dele
+our|d|belonging to us|Our school is big.|nosso, nossa
+their|d|belonging to them|Their house is old.|deles, delas
+mine|p|the one that belongs to me|This book is mine.|meu, minha
+yours|p|the one that belongs to you|Is it yours?|teu, tua, vosso
+ours|p|the one that belongs to us|The idea was ours.|nosso, nossa
+theirs|p|the one that belongs to them|That car is theirs.|deles, delas
+hers|p|the one that belongs to her|The bag is hers.|dela
+myself|p|the reflexive form of "I"|I hurt myself.|eu próprio, a mim próprio
+yourself|p|the reflexive form of "you"|Look at yourself.|tu próprio, a ti próprio
+himself|p|the reflexive form of "he"|He made it himself.|ele próprio, a si próprio
+herself|p|the reflexive form of "she"|She taught herself.|ela própria, a si própria
+itself|p|the reflexive form of "it"|The cat washed itself.|ele próprio, a si próprio
+ourselves|p|the reflexive form of "we"|We enjoyed ourselves.|nós próprios
+themselves|p|the reflexive form of "they"|They did it themselves.|eles próprios, a si próprios
+of|s|belonging to or connected with|The end of the story.|de
+to|s|in the direction of; used before a verb|We went to the beach.|para, a
+from|s|starting at a place, time or person|I am from Portugal.|de, desde
+in|s|inside a place or period|The keys are in the box.|em, dentro de
+on|s|touching the surface of; on a day|The book is on the table.|em, sobre, em cima de
+at|s|in a precise place or time|Meet me at eight.|em, a, às
+by|s|near; done by someone; not later than|A novel by Eça de Queirós.|por, junto a, até
+for|s|shows who gets something, a purpose or how long|This is for you.|para, por, durante
+with|s|together; using|Come with me.|com
+without|s|not having|Coffee without sugar.|sem
+about|s|on the subject of; around|A film about space.|sobre, acerca de, cerca de
+into|s|to the inside of|She walked into the room.|para dentro de, em
+onto|s|to a position on|The cat jumped onto the roof.|para cima de
+upon|s|on (formal)|Once upon a time.|sobre, em
+between|s|in the middle of two things|Between you and me.|entre
+among|s|in the middle of more than two|A house among the trees.|entre, no meio de
+against|s|touching; opposed to|The ladder is against the wall.|contra
+through|s|from one side to the other|We drove through the tunnel.|através de, por
+throughout|s|in every part of; during all of|Throughout the year.|ao longo de, por todo
+during|s|at some point in a period|He slept during the film.|durante
+before|s|earlier than|Wash your hands before lunch.|antes de
+after|s|later than|After school we play.|depois de, após
+above|s|higher than|A lamp above the table.|acima de, por cima de
+below|s|lower than|The temperature is below zero.|abaixo de
+under|s|directly below|The dog is under the chair.|debaixo de, sob
+over|s|above; more than; finished|A bridge over the river.|por cima de, sobre, mais de
+behind|s|at the back of|He hid behind the door.|atrás de
+beside|s|next to|Sit beside me.|ao lado de
+besides|s|in addition to|Besides English, he speaks French.|além de
+beyond|s|on the far side of; more than|Beyond the mountains.|para além de
+across|s|from one side to the other|They swam across the lake.|através de, do outro lado de
+along|s|following the line of|We walked along the river.|ao longo de
+around|s|on all sides of; more or less|A fence around the garden.|à volta de, cerca de
+towards|s|in the direction of|She ran towards us.|em direção a
+toward|s|in the direction of|He looked toward the sea.|em direção a
+despite|s|without being stopped by|Despite the rain, we played.|apesar de
+except|s|not including|Everyone except Tom.|exceto, menos
+than|c|used to compare|She is taller than me.|do que, que
+as|c|in the role of; at the same time that; used in comparisons|He works as a teacher.|como, enquanto, tão
+like|s|similar to|He looks like his father.|como, parecido com
+could|m|past of "can"; shows possibility|I could swim at six.|podia, poderia, conseguia
+would|m|past of "will"; used for imagined situations|I would buy it if I had money.|iria, faria
+should|m|says what is right or a good idea|You should rest.|devia, deveria
+might|m|shows that something is possible|It might rain.|pode ser que, talvez
+must|m|shows that something is necessary or almost certain|You must wear a helmet.|ter de, dever
+shall|m|used to make offers and suggestions|Shall we go?|vamos, dever
+may|m|shows permission or possibility|May I come in?|poder, talvez
+can|m|to be able to; to be allowed to|She can play the guitar.|poder, conseguir, saber
+everyone|p|all people|Everyone laughed.|toda a gente, todos
+everybody|p|all people|Everybody knows him.|toda a gente, todos
+everything|p|all things|Everything is ready.|tudo
+someone|p|a person, not saying who|Someone is at the door.|alguém
+somebody|p|a person, not saying who|Somebody took my pen.|alguém
+something|p|a thing, not saying which|I want to tell you something.|alguma coisa, algo
+anyone|p|any person|Did anyone call?|alguém, qualquer pessoa
+anybody|p|any person|Is anybody home?|alguém, qualquer pessoa
+anything|p|any thing|I did not see anything.|alguma coisa, nada, qualquer coisa
+nobody|p|no person|Nobody knows.|ninguém
+nothing|p|no thing|There is nothing here.|nada
+none|p|not one|None of them came.|nenhum, nenhuma
+each|d|every one, seen separately|Each student has a book.|cada
+every|d|all the members of a group|Every day.|cada, todos os
+either|d|one or the other of two|You can take either road.|um ou outro, qualquer
+neither|d|not one and not the other of two|Neither answer is right.|nenhum dos dois, nem
+both|d|the two together|Both answers are right.|ambos, os dois
+other|d|different; not this one|The other day.|outro, outra
+another|d|one more; a different one|Another cup of tea?|outro, mais um
+however|r|but; used to introduce a contrast|It was hard; however, we did it.|no entanto, contudo
+therefore|r|for that reason|He was ill and therefore stayed home.|portanto, por isso
+otherwise|r|if not; in a different way|Hurry, otherwise we will miss the bus.|caso contrário, senão

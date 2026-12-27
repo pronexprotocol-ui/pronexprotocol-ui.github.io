@@ -53,6 +53,7 @@ Os ícones vêm todos de `../comum/icones.js` (`pxIco`, ou `IC.<nome>` em `03-nu
 | `11-arranque.js` | Arranque: o último ficheiro do núcleo |
 | `disciplinas.js` | Todas as disciplinas além da Matemática: trilho de conceitos, sessão de exercícios, correção, explicações, fichas e glossário (`XD`) |
 | `aulas.js` | 7.0: Aprender (`AULAS`): o índice dos tópicos de uma matéria, a página da aula, o cartão do tópico (Aprender, Praticar, Rever), o que já foi lido (`x70-aulas`) e a pesquisa em todas as matérias |
+| `instrumentos.js` | 9.5: a barra de ajuda igual em todas as matérias e as ferramentas (`INSTR`). Cada uma está em `instr/` e só se descarrega quando se abre; para juntar uma, uma linha em `T` e um ficheiro |
 | `ajuda.js` | 7.0: a ajuda durante um exercício (`AJUDA`): três pistas, uma de cada vez, e «Matéria», que abre a aula na parte que serve para a pergunta |
 | `jogos.js` | 9.3: os três jogos de Praticar, Jogar (`JOGOS.lista`, `JOGOS.abrir`). Usam as perguntas e as definições da matéria em foco. |
 | `foco.js` | 6.0: a matéria em foco (`FOCO`): Hoje, Praticar, Matérias, escolha da matéria, vídeo de boas-vindas e o Nex que acompanha o exercício. É o último script |

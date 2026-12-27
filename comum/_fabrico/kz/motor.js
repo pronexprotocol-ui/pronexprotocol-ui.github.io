@@ -1,7 +1,7 @@
 /* ---------- o motor ---------- */
 // o que se vê do mundo dele: meio corpo (assenta na borda de baixo), corpo inteiro, sentado numa borda (a borda fica a 67,4% da altura) e cara
 const QUADROS = { meio: [-345, -912, 690, 529], corpo: [-300, -940, 600, 960], sentado: [-270, -540, 540, 801], cara: [-118, -896, 240, 240] };
-const FOTO = { parado: 0, entrar: 1.25, acenar: 1, mostrar: 1, apontar: .5, certo: 1.25, errado: 1.6, pensar: .5, falar: .9, vitoria: .95, coroa: 2.5, desenhar: 4.3, ler: 1, procurar: .6, andar: .5, sentar: 2, revelar: 1, apresentar: 0, confiante: 1, chamar: 0, uau: .85, explicar: 5.8, indicar: 2.6, cima: 2.4, um: 1, dois: 1, tres: 1, branca: 0, convidar: 0 }, OLHA = { ler: .1, desenhar: .15, procurar: .1, 'andar-e': .3, 'certo-e': .2, 'apontar-e': .4, apontar: .4, pensar: .35, andar: .3, vitoria: .2, certo: .2, coroa: .2, entrar: .2 };
+const FOTO = { parado: 0, entrar: 1.25, acenar: 1, mostrar: 1, apontar: .5, certo: 1.25, errado: 1.6, pensar: .5, falar: .9, vitoria: .95, coroa: 2.5, desenhar: 4.3, ler: 1, procurar: .6, andar: .5, sentar: 2, letras: 2, entregar: .02, revelar: 1, apresentar: 0, confiante: 1, chamar: 0, uau: .85, explicar: 5.8, indicar: 2.6, cima: 2.4, um: 1, dois: 1, tres: 1, branca: 0, convidar: 0 }, OLHA = { ler: .1, desenhar: .15, procurar: .1, 'andar-e': .3, 'certo-e': .2, 'apontar-e': .4, apontar: .4, pensar: .35, andar: .3, vitoria: .2, certo: .2, coroa: .2, entrar: .2 };
 const novaMola = () => ({ cab: { x: 0, y: 0 }, br: 0, co: 0, fi: [0, 0], v: null });
 // cabelo, brinco, colar e cordões: ficam para trás e chegam depois
 function molas(S, O, dt) { const A = [O.C[0], O.C[1], O.n[0], O.n[1]]; if (!S.v) { S.v = { p: A.slice(), q: [0, 0, 0, 0], a: [0, 0, 0], w: [0, 0, 0] }; return; } const V = S.v; dt = min(dt, .05); const n = max(1, Math.ceil(dt * 120)), h = dt / n;
@@ -11,7 +11,7 @@ const acaso = x => { const v = sin(x * 127.1) * 43758.5453; return v - Math.floo
 function vida(p, t, sem) { p.ar = .5 + .5 * sin(t * 1.75); p.cab = [p.cab[0] + sin(t * .7 + sem) * .012, p.cab[1] + sin(t * 1.75 - .5) * .008, p.cab[2]]; const u = t + sem * 3.1, i = Math.floor(u / 3.3), q = u / 3.3 - i, m = .25 + acaso(i + sem) * .5, d = abs(q - m) * 3.3, e = acaso(i * 3 + sem) > .8 ? min(d, abs(q - m - .09) * 3.3) : d; if (e < .1) { const f = suave(e / .1); p.cara = { ...p.cara, olho: p.cara.olho.map(o => o * (.02 + .98 * f)) }; } return p; }
 function pinta(g, p, S, a, t, coroa) { return boneco(g, p, S, coroa && !(a && a.cabeca) ? { ...(a || {}), cabeca: (g, O, q, t_, k, K) => coroaCai(g, O, { k: 2 }, t_, k, K) } : a || {}, t); }
 // para fora: um instante exato, sempre igual (vídeos e imagens). o = {gesto, t, quadro, x, y, w (largura do quadro), coroa, fala: [largura, abertura, sorriso, redonda, dentes] quando há uma voz gravada}
-function instante(g, o) { const Q = QUADROS[o.quadro || 'meio'], a = G[o.gesto], z = o.w / Q[2], S = novaMola(), faz = t => vida(pose(o.gesto, t), (o.relogio || 0) + t, 2); for (let k = 30; k > 0; k--) molas(S, ossos(faz(max(a.ciclo ? -9 : 0, o.t - k / 60))), 1 / 60); g.save(); g.translate(o.x - Q[0] * z, o.y - Q[1] * z); g.scale(z, z); let p = faz(o.t); if (o.de) { const b = faz2(o.de, o.deT, (o.relogio || 0) + o.t); p = meio(b, p, suave(o.mistura)); } if (o.fala) { const f = o.fala; p.cara = { ...p.cara, boca: { ...p.cara.boca, w: f[0], a: f[1], c: f[2], r: f[3], g: f[4], x: 0, t: 0 } }; p.cab = [p.cab[0], p.cab[1] - f[1] * .035, p.cab[2]]; } const O = pinta(g, p, S, a, o.t, o.coroa); g.restore(); return O; }
+function instante(g, o) { const Q = QUADROS[o.quadro || 'meio'], a = G[o.gesto], z = o.w / Q[2]; ALVO = o.alvo ? [(o.alvo[0] - o.x) / z + Q[0], (o.alvo[1] - o.y) / z + Q[1]] : null; const S = novaMola(), faz = t => vida(pose(o.gesto, t), (o.relogio || 0) + t, 2); for (let k = 30; k > 0; k--) molas(S, ossos(faz(max(a.ciclo ? -9 : 0, o.t - k / 60))), 1 / 60); g.save(); g.translate(o.x - Q[0] * z, o.y - Q[1] * z); g.scale(z, z); let p = faz(o.t); if (o.de) { const b = faz2(o.de, o.deT, (o.relogio || 0) + o.t); p = meio(b, p, suave(o.mistura)); } if (o.fala) { const f = o.fala; p.cara = { ...p.cara, boca: { ...p.cara.boca, w: f[0], a: f[1], c: f[2], r: f[3], g: f[4], x: 0, t: 0 } }; p.cab = [p.cab[0], p.cab[1] - f[1] * .035, p.cab[2]]; } const O = pinta(g, p, S, a, o.t, o.coroa); ALVO = null; g.restore(); return O; }
 function faz2(n, t, r) { return vida(pose(n, t), r, 2); }
 self.pxKz = { instante, QUADROS, GESTOS: Object.keys(G), dura: n => G[n].d, FOTO };
 
@@ -24,7 +24,7 @@ const conta_ = (k, v) => typeof v === 'number' ? abs(v) < 4 ? Math.round(v * 220
 let fraco = false, rola = false;
 function Ator(cv, o) {
   const v = this, g = cv.getContext('2d'), Q = QUADROS[o.quadro], [fx, fy, fb] = FOLGA[o.quadro]; let base = G[o.gesto] ? o.gesto : 'parado', S = novaMola(), sem = o.sem === undefined ? Math.random() * 9 : o.sem, coroa = false, luz = false, W = 0, D = 1, e = 1, ult = 0, lx = 0, ly = 0, ax = 0, ay = 0, tinta2 = null;
-  const fila = o.fila.filter(n => G[n]); if (!G[base].ciclo) { fila.push(base); coroa = base === 'coroa'; base = 'parado'; }   // um gesto que acaba faz-se uma vez
+  const fila = o.fila.filter(n => G[n]); if (!G[base].ciclo && !G[base].guiado) { fila.push(base); coroa = base === 'coroa'; base = 'parado'; }   // um gesto que acaba faz-se uma vez
   const umaVez = n => n && G[n].ciclo ? Math.max(1900, G[n].d * 1000) : 0;   // na chegada, um gesto que se repete faz-se uma vez
   let act = { n: fila[0] || base, t0: 0, ate: 0, ms: umaVez(fila.shift()) }, dePose = null, tm = 0, pUlt = null, corpo = null, cabs = new Map(), kc = '', kh = '', nc = 0, nh = 0; v.visto = false; v.ultimo = 0; v.custo = 8;
   v.mede = m => { W = m.W; D = m.D; luz = m.luz; ajusta(); };
@@ -32,14 +32,14 @@ function Ator(cv, o) {
   const passa = (n, agora, ms) => { dePose = pUlt; tm = agora; act = { n, t0: agora, ate: ms ? agora + ms : 0 }; };
   v.fazer = (n, ms) => { if (!G[n]) return; if (n === 'coroa') coroa = true; fila.length = 0; if (!v.visto) { act = { n, t0: 0, ate: 0, ms }; return; } if (act.n === n && G[n].ciclo && !ms) return; passa(n, agora_(), G[n].ciclo ? ms || 0 : 0); };
   v.casa = n => { if (G[n]) { const era = base; base = n; if (act.n === era && G[era].ciclo) v.visto ? passa(n, agora_()) : act = { n, t0: 0, ate: 0 }; } };
-  v.olha = (x, y) => { ax = x; ay = y; };
+  v.olha = (x, y) => { ax = x; ay = y; }; let guia = 0, vai = 0; v.guia = x => { guia = clamp(x, 0, 1); };
   const ox = () => (Q[2] * fx - Q[0]) * e, oy = () => (Q[3] * fy - Q[1]) * e, mundo = (c, k = 1) => c.setTransform(e, 0, 0, e * k, ox(), oy());
   const camada = (p, n) => { const c = tela(cv.width, cv.height), x = c.getContext('2d'); mundo(x); CAM = n; try { boneco(x, p, S, {}, 0); } finally { CAM = 15; } return c; };
   // em fundo escuro a figura leva um contorno claro: a silhueta, um pouco para cada lado, por trás
   const silhueta = c => { const t = tela(c.width, c.height), x = t.getContext('2d'); x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = '#8C84E8'; x.fillRect(0, 0, t.width, t.height); return t; }, LADOS = [[1, 0], [-1, 0], [0, 1], [0, -1]], contorna = c => { const s = silhueta(c), t = tela(c.width, c.height), x = t.getContext('2d'), k = max(1.2, 4 * e); for (const [i, j] of LADOS) x.drawImage(s, i * k, j * k); return t; };
   v.pinta = agora => {
-    if (!act.t0) { act.t0 = agora; if (act.ms) act.ate = agora + act.ms; } let a = G[act.n], t = (agora - act.t0) / 1000;
-    if (!a.ciclo && t >= a.d || act.ate && agora > act.ate) { const f = fila.shift(); passa(f || base, agora, umaVez(f)); a = G[act.n]; t = 0; }
+    if (!act.t0) { act.t0 = agora; if (act.ms) act.ate = agora + act.ms; } let a = G[act.n], t = (agora - act.t0) / 1000; if (a.guiado) { vai += (guia - vai) * .35; if (abs(guia - vai) < .002) vai = guia; t = vai * a.d; }
+    if (!a.ciclo && !a.guiado && t >= a.d || act.ate && agora > act.ate) { const f = fila.shift(); passa(f || base, agora, umaVez(f)); a = G[act.n]; t = 0; }
     let p = pose(act.n, t); if (dePose) { const k = (agora - tm) / 300; if (k >= 1) dePose = null; else p = meio(dePose, p, suave(k)); }
     // olha para o dedo ou para o rato, se mexeu há pouco
     const o_ = OLHA[act.n] === undefined ? 1 : OLHA[act.n], dt = min(.05, (agora - (ult || agora)) / 1000), f = 1 - Math.exp(-dt * 7); lx += (ax * o_ - lx) * f; ly += (ay * o_ - ly) * f; if (!ax && !ay && abs(lx) + abs(ly) < .004) lx = ly = 0; pUlt = p;
@@ -50,7 +50,7 @@ function Ator(cv, o) {
     if (livre) { const k1 = chave([resto, S.co, S.fi]), k2 = k1 + chave([cab, cara, S.cab, S.br]); nc = k1 === kc ? nc + 1 : 0; nh = k2 === kh ? nh + 1 : 0; kc = k1; kh = k2; } else { nc = nh = 0; kc = kh = ''; }
     // respirar é esticar a figura toda um pouco, a partir do chão; a cabeça balança por cima. Faz-se igual com camadas e sem elas, para não haver saltos ao passar de umas para outras
     const pisca = vida({ ...p }, s, sem).cara.olho[0] / (cara.olho[0] || 1), bal = [sin(s * .7 + sem) * .9, sin(s * 1.75 - .5) * .6], k = 1 + sin(s * 1.75) * .0036, viva = { ...p, bal, cara: { ...cara, olho: cara.olho.map(x => x * pisca) } }, w = cv.width, h = cv.height;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); v.leve = false; v.on = 1;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); v.leve = false; v.on = 1; v.guiado = a.guiado;
     if (nc < 2) { mundo(g, k); pinta(g, viva, S, a, t, coroa); if (luz) fundo(); return; }
     if (!corpo || corpo.k !== kc) { corpo = { k: kc, c: camada(p, 2) }; if (luz) corpo.l = contorna(corpo.c); cabs.clear(); }
     // copia-se só a zona de cada camada; X, Y em pontos da tela
@@ -69,11 +69,11 @@ const FOLGA = { meio: [.1, .36, 0], corpo: [.3, .2, .03], sentado: [.3, .2, .03]
 // o relógio de todos os que estão à vista: 60 por segundo; num aparelho cansado, os gestos passam a 30 e com menos pontos, e param enquanto a página desliza
 const Relogio = (avisa) => { const L = new Map(); let anda = 0, antes = 0, n = 0, soma = 0;
   const volta = agora => { anda = 0; const passou = agora - antes; antes = agora; let algum = false, cheio = false;
-    for (const [id, v] of L) { if (!v.visto) continue; algum = true; const pesa = !v.leve; if (pesa && fraco && (rola && v.on || agora - v.ultimo < 30)) continue; v.ultimo = agora; v.pinta(agora); if (!v.leve) cheio = true; if (!v.dito) { v.dito = 1; avisa(id); } }
+    for (const [id, v] of L) { if (!v.visto) continue; algum = true; const pesa = !v.leve; if (pesa && fraco && (rola && v.on && !v.guiado || agora - v.ultimo < 30)) continue; v.ultimo = agora; v.pinta(agora); if (!v.leve) cheio = true; if (!v.dito) { v.dito = 1; avisa(id); } }
     if (cheio && passou < 200) { soma += passou; if (++n >= 24) { if (!fraco && soma / n > 27) { fraco = true; for (const v of L.values()) if (v.visto) v.ajusta(); } n = soma = 0; } }
     if (algum) acorda(); };
   const acorda = () => { if (!anda) anda = requestAnimationFrame(volta); }; return { L, acorda }; };
-const ordem = (R, m) => { if (m.q === 'rola') { rola = m.v; return; } const v = R.L.get(m.id); if (!v) return; if (m.q === 'mede') v.mede(m); else if (m.q === 'visto') { v.visto = m.v; if (m.v) R.acorda(); } else if (m.q === 'olha') v.olha(m.x, m.y); else if (m.q === 'fora') R.L.delete(m.id); else v[m.q](m.n, m.ms); };
+const ordem = (R, m) => { if (m.q === 'rola') { rola = m.v; return; } const v = R.L.get(m.id); if (!v) return; if (m.q === 'mede') v.mede(m); else if (m.q === 'visto') { v.visto = m.v; if (m.v) R.acorda(); } else if (m.q === 'olha') v.olha(m.x, m.y); else if (m.q === 'guia') v.guia(m.x); else if (m.q === 'fora') R.L.delete(m.id); else v[m.q](m.n, m.ms); };
 
 if (typeof document === 'undefined') {
   // dentro do trabalhador: só recebe ordens e pinta
@@ -94,7 +94,7 @@ function Vivo(el) {
   const dados = { q: 'novo', id: v.id, quadro, gesto: el.dataset.kz, fila: (el.dataset.entrada || '').split(',') }, diz = m => { m.id = v.id; feito ? manda(m) : por.push(m); };
   const nasce = () => { if (estado === 1) { const t = cv.transferControlToOffscreen(); T.postMessage({ ...dados, cv: t }, [t]); } else R.L.set(v.id, new Ator(cv, dados)); feito = true; por.forEach(manda); por = []; };
   v.medir = () => { const W = el.clientWidth; if (W) diz({ q: 'mede', W, D: devicePixelRatio || 1, luz: escuro(el) }); };
-  v.fazer = (n, ms) => diz({ q: 'fazer', n, ms }); v.casa = n => diz({ q: 'casa', n }); v.olha = (x, y) => diz({ q: 'olha', x, y }); v.ver = s => { v.visto = s; if (s) v.medir(); diz({ q: 'visto', v: s }); }; v.fora = () => diz({ q: 'fora' });
+  v.fazer = (n, ms) => diz({ q: 'fazer', n, ms }); v.casa = n => diz({ q: 'casa', n }); v.olha = (x, y) => diz({ q: 'olha', x, y }); v.guia = x => diz({ q: 'guia', x }); v.ver = s => { v.visto = s; if (s) v.medir(); diz({ q: 'visto', v: s }); }; v.fora = () => diz({ q: 'fora' });
   estado ? nasce() : espera.push(nasce); comeca();
 }
 const vista = 'IntersectionObserver' in window ? new IntersectionObserver(l => l.forEach(x => { const v = x.target._kz; if (v && v.ver) v.ver(x.isIntersecting); }), { rootMargin: '60px' }) : null;
@@ -105,7 +105,7 @@ let fimRola = 0; addEventListener('scroll', () => { if (!fimRola) { if (estado) 
 const mede = () => vivas.forEach(v => v.visto && v.medir()); let q = 0; addEventListener('resize', () => { clearTimeout(q); q = setTimeout(mede, 80); }); document.addEventListener('visibilitychange', () => { if (!document.hidden && estado === 2) R.acorda(); });
 new MutationObserver(() => setTimeout(mede, 60)).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-tema', 'data-theme'] });
 window.pxKzVivo = el => { if (!el) return null; if (el._kz) return el._kz; const img = el.querySelector('img');
-  if (calmo || !vista) return el._kz = { fazer() { /* fica a imagem */ }, casa(n) { if (img && G[n]) img.src = PASTA + n + (el.dataset.quadro === 'corpo' ? '-c' : '') + '.webp'; } };
+  if (calmo || !vista) return el._kz = { fazer() { /* fica a imagem */ }, guia() { /* idem */ }, casa(n) { if (img && G[n]) img.src = PASTA + n + (el.dataset.quadro === 'corpo' ? '-c' : '') + '.webp'; } };
   vivas = vivas.filter(v => v.el.isConnected || (vista.unobserve(v.el), v.fora(), false)); if (vivas.length > 6) return null; const v = el._kz = new Vivo(el); vivas.push(v); vista.observe(el); return v; };
 const todos = r => (r || document).querySelectorAll('.kz[data-vivo]').forEach(window.pxKzVivo); window.pxKzTodos = todos; todos();
 }

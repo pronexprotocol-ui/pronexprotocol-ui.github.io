@@ -4,13 +4,15 @@
 # Muda-se a altura e a duração com o método PSOLA do Praat (praat-parselmouth), que mexe na melodia sem mudar o timbre.
 import re, numpy as np, parselmouth as pm
 from parselmouth.praat import call
-VOG = set('aɐɛeəɨiɔouʊ'); FIM = '.,:;?!…—'; PAUSA = {',': .2, ':': .34, ';': .34, '—': .3, '.': .52, '!': .5, '?': .58, '…': .66}
-WH = re.compile(r'^(e |mas |então,? )?(o que|quem|quando|onde|como|porqu[eê]|para qu[eê]|para quando|quant|qual|quais)', re.I)
+VOG = set('aɐɛeəɨiɔouʊAIOWYᵊæɑʌɪɜ'); FIM = '.,:;?!…—'
+# Fluidez (27-12-2026): numa vírgula a voz não para, só muda de tom, que é o que uma pessoa faz a falar. Antes cada vírgula levava 0,2 s de silêncio e a voz soava aos soluços.
+PAUSA = {',': 0, ':': .14, ';': .16, '—': .12, '.': .34, '!': .34, '?': .4, '…': .34}
+WH = re.compile(r'^(e |mas |então,? |and |but )?(o que|quem|quando|onde|como|porqu[eê]|para qu[eê]|para quando|quant|qual|quais|what|who|when|where|how|why|which)', re.I)
 def frases(t):  # [(texto, sinal)]
     return [(a.strip(), '…' if '…' in b or '..' in b else b[0]) for a, b in re.findall(r'([^.,:;?!…—]+)([.,:;?!…—]+)', t if t.rstrip()[-1] in FIM else t + '.')]
 def liso(x, n):
     k = np.hanning(2 * n + 1); k /= k.sum(); return np.convolve(np.pad(x, n, 'edge'), k, 'valid')
-def entoa(x, sr, ps, tt, texto, vida=1.18, forca=()):
+def entoa(x, sr, ps, tt, texto, vida=1.06, forca=()):
     """x: onda; ps: sons; tt: (início, fim) de cada som em segundos; forca: índices das palavras com força. Devolve a onda nova e a função que leva um tempo antigo ao novo."""
     dur = len(x) / sr; F = frases(texto.replace('*', '')); P = []; cur = []; pal = -1; nova = True; forte = []
     for j, s in enumerate(ps):
@@ -39,16 +41,16 @@ def entoa(x, sr, ps, tt, texto, vida=1.18, forca=()):
             wh = WH.match(F[ini_f][0] if ini_f == i else F[ini_f][0]); r = np.clip((T - n0) / max(.05, ult - n0), 0, 1); base = np.median(s[vv]) if len(vv) else 0
             if wh: som_[sent] += 2.4 * np.clip(1 - (T[sent] - T[sent][0]) / max(.2, (b - T[sent][0]) * .7), 0, 1); al = -2 + 5 * r ** 1.6
             else: som_[sent] += .8; al = -1.8 + 9.8 * r ** 1.35
-            q = (T >= n0 - .05) & (T <= ult + .02); alvo[q] = al[q]; peso[q] = np.clip((T[q] - (n0 - .05)) / .07, 0, 1); gan[(T >= n0) & (T <= b)] += 2.2; est[(T >= n0) & (T <= ult)] = 1.22
+            q = (T >= n0 - .05) & (T <= ult + .02); alvo[q] = al[q]; peso[q] = np.clip((T[q] - (n0 - .05)) / .07, 0, 1); gan[(T >= n0) & (T <= b)] += 2.2; est[(T >= n0) & (T <= ult)] = 1.1
         elif sinal == '!':
             # começa alta na última sílaba forte e cai até ao fim: se subisse, soava a pergunta
-            esc[sent] = vida * 1.2; som_[sent] += 1.2; gan[sent] += 1.4; est[(T >= n0) & (T <= n1)] = 1.16; pico = 4.6 if cur[-1][2] in forca else 3.4; r = np.clip((T - n0) / max(.08, ult - n0), 0, 1); al = pico - (pico + 5.2) * r ** .7; q = (T >= n0 - .04) & (T <= b); alvo[q] = al[q]; peso[q] = np.clip((T[q] - (n0 - .04)) / .06, 0, 1)
+            esc[sent] = vida * 1.12; som_[sent] += .8; gan[sent] += 1.4; est[(T >= n0) & (T <= n1)] = 1.06; pico = 3.8 if cur[-1][2] in forca else 2.8; r = np.clip((T - n0) / max(.08, ult - n0), 0, 1); al = pico - (pico + 5.2) * r ** .7; q = (T >= n0 - .04) & (T <= b); alvo[q] = al[q]; peso[q] = np.clip((T[q] - (n0 - .04)) / .06, 0, 1)
         elif sinal in ',:;—':
-            r = np.clip((T - n0) / max(.06, ult - n0), 0, 1); q = (T >= n0) & (T <= b); som_[q] += (2.6 if sinal == ',' else 1.2) * r[q]
-        elif sinal == '…': est[(T >= n0) & (T <= n1)] = 1.3; som_[(T >= n0) & (T <= b)] -= .8; gan[(T >= n0) & (T <= b)] -= .8
-        else: r = np.clip((T - n0) / max(.06, b - n0), 0, 1); q = (T >= n0) & (T <= b); som_[q] -= 1.6 * r[q]; est[(T >= n0) & (T <= n1)] = 1.08
+            r = np.clip((T - n0) / max(.06, ult - n0), 0, 1); q = (T >= n0) & (T <= b); som_[q] += (1.3 if sinal == ',' else .8) * r[q]
+        elif sinal == '…': est[(T >= n0) & (T <= n1)] = 1.08; som_[(T >= n0) & (T <= b)] -= .8; gan[(T >= n0) & (T <= b)] -= .8
+        else: r = np.clip((T - n0) / max(.06, b - n0), 0, 1); q = (T >= n0) & (T <= b); som_[q] -= 1.2 * r[q]; est[(T >= n0) & (T <= n1)] = 1.03
         for j, s_, w in cur:
-            if w in forca and j in ton and not (sinal == '!' and j == ton[-1]): m = sum(tt[j]) / 2; c = np.exp(-((T - m) / .09) ** 2); som_ += 2.5 * c; gan += 2 * np.exp(-((T - m) / .14) ** 2); est[(T >= tt[j][0]) & (T <= tt[j][1])] = 1.2
+            if w in forca and j in ton and not (sinal == '!' and j == ton[-1]): m = sum(tt[j]) / 2; c = np.exp(-((T - m) / .09) ** 2); som_ += 1.9 * c; gan += 1.6 * np.exp(-((T - m) / .14) ** 2); est[(T >= tt[j][0]) & (T <= tt[j][1])] = 1.08
         if sinal in '.!?…': ini_f = i + 1
         if i < len(P) - 1: pausas.append((tp, PAUSA.get(sinal, .3), tt[P[i + 1][0][0][0]][0]))
     n = s * esc + som_; w = ~np.isnan(alvo); n[w] = n[w] * (1 - peso[w]) + alvo[w] * peso[w]
@@ -75,6 +77,7 @@ def entoa(x, sr, ps, tt, texto, vida=1.18, forca=()):
         a, b = esti(tp - .12), esti(prox + .06); h = sr // 200; e = np.array([np.sqrt(np.mean(y[z:z + h] ** 2)) for z in range(int(a * sr), max(int(a * sr) + h, int(b * sr) - h), h)]); lim = .035 * np.percentile(np.abs(y), 99); c = e < lim; tem = c.sum() * h / sr; onde = a + (np.argmin(liso(e, 2)) + .5) * h / sr; cor.append((onde, max(0, quer - tem)))
     R, u, mapa = [], 0, []
     for onde, falta in cor:
-        z = int(onde * sr); f_ = int(.004 * sr); seg = y[u:z].copy(); seg[-f_:] *= np.linspace(1, 0, f_) if len(seg) > f_ else 1; R += [seg, np.zeros(int(falta * sr))]; u = z; mapa.append((onde, falta))
+        if falta < .03: continue   # o silêncio que já lá está chega: não se corta a voz para nada
+        z = int(onde * sr); f_ = int(.012 * sr); seg = y[u:z].copy(); seg[-f_:] *= np.linspace(1, 0, f_) ** 2 if len(seg) > f_ else 1; y[z:z + f_] *= np.linspace(0, 1, f_) ** 2; R += [seg, np.zeros(int(falta * sr))]; u = z; mapa.append((onde, falta))
     R.append(y[u:]); novo = lambda t: (lambda q: q + sum(f_ for o, f_ in mapa if o <= q))(esti(t))
     return np.concatenate(R).astype(np.float32), novo

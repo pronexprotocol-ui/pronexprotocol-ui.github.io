@@ -44,7 +44,7 @@ const NEXAPP = (() => {
     [/\b(duelo|desafiar)\b/, 'Escolhe um colega em Ranking, Duelos. São cinco perguntas iguais para os dois.', [ir('Abrir o ranking', 'rank')]],
     [/(ouvir (a )?aula|ler em voz|\bvoz\b)/, 'Dentro de uma aula, toca em Ouvir.', [ir('Abrir as aulas', 'aprender')]],
     [/(onde|ver|ha|tens).*\b(aulas?|explicacoes)/, 'Estão em Aprender: cada tópico tem uma aula curta com exemplo.', [ir('Abrir as aulas', 'aprender')]],
-    [/(onde|tens|ha|abrir|usar).*(calculadora|rascunho|formulas|formulario)/, 'Durante um exercício de Matemática estão em cima. Fora dele, em Praticar e em Matemática, Fórmulas.', [ir('Abrir Praticar', 'pratica')]],
+    [/(onde|tens|ha|abrir|usar).*(ferramentas?|calculadora|rascunho|formulas|formulario|fichas|dicionario|conjuga)/, 'Em cima de cada exercício tens sempre as mesmas: Pista, Matéria, Fichas, a ferramenta da matéria e Rascunho. Também estão em Aprender, em «Para consultar».', [ir('Abrir Aprender', 'aprender')]],
     [/(pedir|preciso de|contratar|arranjar).*(ajuda|alguem|trabalho|freelancer|site|logotipo|video)/, 'Em Trabalhos, Pedidos: escreves o que precisas, o prazo e o valor, e recebes propostas.', [lig('Fazer um pedido', '../pronex_link/#pedidos')]],
     [/(ganhar dinheiro|fazer trabalhos|arranjar trabalho|ser freelancer|oferecer)/, 'Em Trabalhos, Pedidos, vês o que as pessoas precisam e mandas uma proposta. Preenche antes o portefólio.', [lig('Ver pedidos', '../pronex_link/#pedidos')]],
     [/(pagamento|como (se )?paga|recebo o dinheiro|mbway|mb way)/, 'O valor combina-se entre as duas pessoas, na conversa do trabalho. A PRONEX não recebe nem guarda dinheiro.'],

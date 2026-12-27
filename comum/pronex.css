@@ -164,14 +164,14 @@ html body :is(.seg,.pxs9,.filtros,.x16modes,.x20sub,.pnseps) button:is([aria-pre
 .fc-no b,.fc-fim b{font:800 1.14rem/1.18 var(--titulo);letter-spacing:-.01em;text-wrap:balance}
 .fc-no small,.fc-fim small{font:600 .98rem/1.3 var(--corpo);color:var(--txt2)}
 .fc-no.ja i{background:var(--k);color:var(--tinta);box-shadow:0 0 0 6px var(--sup),0 6px 0 6px color-mix(in srgb,var(--k) 62%,#0A0F2C)}
-.fc-no.ago{padding-left:calc(var(--x) - 46px)}
-.fc-no.ago i{width:92px;height:92px;background:var(--acao);color:var(--acao-t);box-shadow:0 0 0 6px var(--sup),0 8px 0 6px var(--txt2)}
-.fc-no.ago i svg{width:40px;height:40px}
-.fc-no.ago b{font-size:1.3rem}
-@media (max-width:760px){.fc-no.com-eu b{font-size:1.18rem}}
+.fc-no.ago{left:-6px;right:-6px;min-height:116px;margin-top:-10px;padding:12px 52px 12px calc(var(--x) - 34px);border-radius:var(--r3);background:var(--k);color:var(--tinta)}
+.fc-no.ago i{width:80px;height:80px;background:var(--tinta);color:#fff;box-shadow:none}
+.fc-no.ago i svg{width:36px;height:36px}
+.fc-no.ago b{font-size:clamp(1.18rem,4.9vw,1.5rem)}
+.fc-no.ago small{color:var(--tinta)}
 .fc-no:active i{transform:translateY(5px)}
-.fc-eu{position:absolute;right:-18px;z-index:2;pointer-events:none;transition:top 1.25s cubic-bezier(.45,.05,.35,1)}
-@media (min-width:761px){.fc-eu{right:14px}}
+.fc-eu{position:absolute;right:-16px;z-index:2;pointer-events:none;transform-origin:50% 67%}
+@media (min-width:761px){.fc-eu{right:18px}}
 @media (hover:hover){.fc-no:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
 .fc-fim .px3d{width:76px;height:76px}
 .fp-h{margin:0 0 18px}.fp-h h2{margin:0 0 6px;font:800 1.7rem/1.05 var(--titulo);letter-spacing:-.02em}.fp-h p{margin:0;color:var(--txt2);font:600 1.02rem/1.4 var(--corpo)}
@@ -193,13 +193,18 @@ html body :is(.seg,.pxs9,.filtros,.x16modes,.x20sub,.pnseps) button:is([aria-pre
 .fc-fala .pxb1{margin-top:12px}
 /* fora dos painéis de cor, o botão principal leva a cor de ação: em claro, branco sobre branco não se via */
 html body :is(.vazio,.x8empty,.card) .pxb1:not(.s,.v,.t){background:var(--acao);color:var(--acao-t)}
-@media (min-width:1000px){.fc.dois{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}.fc-cam{max-width:520px}}
-html body .instcard{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:6px 16px;padding:20px 22px;border:0;border-radius:var(--r3);background:var(--sup);color:var(--txt);box-shadow:none;margin:0}
-html body .instcard img{width:56px;height:56px;border-radius:16px;box-shadow:none}
-html body .instcard b{font:800 1.1rem/1.2 var(--titulo)}
-html body .instcard .instb{grid-column:1/-1;display:flex;gap:8px;margin-top:6px}
-html body .instcard .instb .btn{flex:1;background:var(--acao);color:var(--acao-t);box-shadow:none}
-html body .instcard .instb #inst-x{flex:none;width:52px;padding:0;background:var(--sup2);color:var(--txt)}
+@media (min-width:1000px){.fc.dois{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);align-items:start}}
+/* o cartão de instalar: o ícone salta para fora do telemóvel */
+html body .instcard{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 26px;padding:26px 26px 26px 24px;border:0;border-radius:var(--r3);background:#FFCC33;color:#0A0F2C;box-shadow:none;margin:0;overflow:hidden}
+html body .instcard .inst-t{align-self:end}html body .instcard b{display:block;font:800 clamp(1.55rem,6.4vw,2.1rem)/1.04 var(--titulo);letter-spacing:-.03em;color:#0A0F2C}
+html body .instcard span{display:block;margin-top:10px;font:600 1rem/1.42 var(--corpo);color:#0A0F2C}
+html body .instcard .instb{align-self:start;display:flex;flex-wrap:wrap;gap:8px;margin:0}
+html body .instcard .instb .btn,html body .instcard .instb .btn.pri{flex:none;min-height:52px;padding:0 24px;border:0;border-radius:999px;background:#0A0F2C!important;color:#fff!important;font-size:1.05rem;box-shadow:none}html body .instcard .instb #inst-x.btn{background:none!important;color:#0A0F2C!important;padding:0 14px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.so-ler{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}html body .instcard b .pxnm{height:.7em;width:auto;margin-left:.12em;vertical-align:-.01em}
+.inst-f{position:relative;grid-column:2;grid-row:1/3;width:124px;margin:4px 4px 4px 26px;padding:8px;box-sizing:border-box;border-radius:26px;background:#0A0F2C}
+.inst-f>div{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:22px 12px 26px;border-radius:19px;background:#5B7CFF}.inst-f i{aspect-ratio:1;border-radius:8px}
+html body .instcard .inst-f img{position:absolute;left:-40px;bottom:30px;width:92px;height:92px;border-radius:22px;rotate:-9deg}
+@media(prefers-reduced-motion:no-preference){.inst-f img{animation:instSalta 3.4s var(--mola,ease) infinite}@keyframes instSalta{0%,62%,100%{transform:none}74%{transform:translateY(-12px) rotate(7deg)}86%{transform:scale(1.05,.95)}}}
+@media(max-width:359px){html body .instcard{grid-template-columns:1fr}.inst-f{display:none}}
 html body :is(.instcard,.card,.x11sh,.x8sheet,.nsheet) :is(.xbtn,.x11x){width:46px;height:46px;min-width:46px;border:0;border-radius:50%;background:var(--sup2);color:var(--txt);box-shadow:none}
 /* Praticar */
 .fp-sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:240px;padding:26px 22px 20px;border-radius:var(--r3);background:var(--sup)}
@@ -681,7 +686,7 @@ html body .dp :is(h2,p,small){color:var(--tinta)}
 .dp-m{display:flex;align-items:center;gap:9px;margin:0 0 14px;font:800 .98rem/1 var(--titulo)}
 html body .dp h2{margin:0 0 8px;font:800 clamp(1.45rem,1.2rem + 1.2vw,1.95rem)/1.08 var(--titulo);letter-spacing:-.02em;text-wrap:balance}
 html body .dp p{margin:0 0 16px;font:600 1.03rem/1.4 var(--corpo)}
-.dp small{margin-left:12px;font:700 .92rem/1 var(--corpo)}
+.dp small{display:block;margin:14px 0 0;font:700 1rem/1.2 var(--corpo)}
 .dp.com>div{max-width:62%}.dp.com>:is(img,.px3d,.px2d){position:absolute;right:16px;bottom:16px;width:32%;max-width:180px;height:auto}
 .dp.com{min-height:190px}
 html body .demo:not(:empty){margin:36px 0 0;padding:14px 18px;border:0;border-radius:var(--r2);background:var(--sup);color:var(--txt2);font:500 .95rem/1.4 var(--corpo)}

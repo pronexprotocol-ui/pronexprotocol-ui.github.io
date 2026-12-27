@@ -98,7 +98,8 @@ await p.goto(ENDERECO);
   // 9.1: 800 → 900 KB. Entraram o arranjo ao abrir, a figura do Kaizer com movimento e os textos que a 9.0 tinha resumido; são ficheiros sem compressão (a rede leva cerca de um quarto).
   // 9.3: 900 → 920 KB. Entraram a volta guiada do Nex, o que ele diz em cada ecrã e as figuras que se arrastam (comum/guia.js, 7 KB comprimidos); saíram 6 KB de estilos que nada usava. Com compressão, tudo junto fica em cerca de 290 KB.
   // 9.4: 920 → 940 KB. Entraram as legendas próprias, o Nex numa linha de trabalho só dele, o que mexe ao deslizar e a espera pelo dedo (cerca de 5 KB comprimidos).
-  ok(r.js + r.css < 940, 'JS e CSS juntos abaixo de 940 KB (' + (r.js + r.css) + ' KB)');
+  // 9.5: 940 → 955 KB. Entraram as animações que se podem ligar em cada aparelho, as capas que tentam outra vez e o vídeo da Comunidade (cerca de 3 KB comprimidos).
+  ok(r.js + r.css < 955, 'JS e CSS juntos abaixo de 955 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');

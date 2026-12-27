@@ -1,6 +1,6 @@
 # Como se fazem as figuras, os vídeos e as imagens da PRONEX
 
-O desenho atual é o da 9.3 (27-12-2026): figuras de cor sólida com muito pormenor, desenhos a tinta e o Kaizer em 2D.
+O desenho atual é o da 9.5 (27-12-2026): figuras 3D de cor sólida com muito pormenor, também nas matérias, e o Nex em 2D.
 
 ## Em uso
 | Pasta ou ficheiro | O que faz | Resultado |
@@ -12,7 +12,10 @@ O desenho atual é o da 9.3 (27-12-2026): figuras de cor sólida com muito porme
 | `figuras/cena.py` | o comando que se monta e entra numa página, no Início (87 imagens); `cena.py publica` põe-as no sítio | `comum/cena/g/` e `p/` |
 | `figuras/interpola.py` | mais fotogramas entre os da cena (173), para o vídeo da marca correr sem saltos | fora do repositório |
 | `figuras/toon.py` | transforma uma cena 3D num desenho a tinta: três tons, traço, luz de contorno | |
-| `figuras/mat2d.py` | o desenho de cada matéria (`mat2d.py psicologia`; depois `mat2d.py publica`) | `comum/materias/` |
+| `figuras/mat3d.py` | a figura de cada matéria, em 3D e sem linhas à volta (desde a 9.5). O `mat2d.py` é o desenho a tinta anterior | `comum/materias/` |
+| `figuras/lobos.py` | o cérebro com cada zona da sua cor, para a ferramenta de Psicologia | `comum/objetos/cerebro/` |
+| `icone_app.py` | os ícones da app e do separador, a partir do logótipo verdadeiro | `comum/marca/`, `favicon.ico` |
+| `dicionario/` | o dicionário de Inglês (`dicionario.py`) e as palavras de ligação escritas à mão (`ligacao.txt`) | `pronex_study/disc/dic/` |
 | `figuras/av2d.py`, `corta_av.py` | os avatares (`corta_av.py grava`) | `comum/avatares/` |
 | `anuncios/retratos.mjs` | os retratos da Rita e do Tomás, com o desenho dos vídeos | `comum/avatares/rita.webp`, `tomas.webp` |
 | `figuras/pecas.py`, `pecas_cerebro.py`, `pecas_mala.py`, `loja_fecha.py`, `loja_junta.py` | as peças que se mexem nos vídeos: relógio, livro, cérebro, mala e a rua com a padaria a fechar | fora do repositório |

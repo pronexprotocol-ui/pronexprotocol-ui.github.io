@@ -43,14 +43,14 @@
   // o que os botões pedem desce logo a seguir à página, quando não há mais nada para fazer: assim abrem no momento
   addEventListener('load', () => { if ((navigator.connection || {}).saveData) return; (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => ['icones', 'menu', 'procurar', 'leitor', 'guia'].forEach(n => { const l = d.createElement('link'); l.rel = 'prefetch'; l.href = base + 'comum/' + n + '.js' + carimbo; d.head.append(l); }), { timeout: 4000 }); });
   // a abertura, uma vez por visita e igual à das apps
-  const abre = $('#pxs'); if (abre) { if (raiz.classList.contains('abre')) { try { sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* sem acesso */ } const ele = $('.cena-n .kz'); if (ele && !calmo) { ele.classList.add('espera'); ele.removeAttribute('data-vivo'); } carrega('comum/abertura.js', () => window.pxAbertura(() => { if (!ele) return; ele.setAttribute('data-vivo', ''); if (window.pxKzTodos) window.pxKzTodos(); setTimeout(() => ele.classList.remove('espera'), 1600); })); } else { abre.remove(); const ele = $('.cena-n .kz'); if (ele) ele.dataset.entrada = 'acenar'; } }
+  const abre = $('#pxs'); if (abre) { if (raiz.classList.contains('abre')) { try { sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* sem acesso */ } const ele = $('.cena-n .kz'); if (ele && !calmo) ele.removeAttribute('data-vivo'); carrega('comum/abertura.js', () => window.pxAbertura(() => { if (!ele) return; ele.setAttribute('data-vivo', ''); if (window.pxKzTodos) window.pxKzTodos(); })); } else abre.remove(); }
 
   /* ---------- 2. O menu mostra os ecrãs da parte em que está o rato, as filas arrastam-se e o Kaizer mexe-se ---------- */
   { let volta = 0; const bloco = $('.pxh-b'), grupos = $$('.pxn-g', bloco), casa = ($('.pxh-n [aria-current]', bloco) || { dataset: { tab: 'inicio' } }).dataset.tab, mostra = id => grupos.forEach(g => { g.hidden = g.dataset.de !== id; });
     bloco.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest('.pxh-n [data-tab]'); clearTimeout(volta); if (t) volta = setTimeout(() => mostra(t.dataset.tab), 90); });
     bloco.addEventListener('pointerleave', () => { clearTimeout(volta); volta = setTimeout(() => mostra(casa), 260); }); }
   if ($('.pxfl') || ($('#pxn') && innerWidth < 980)) carrega('comum/fila.js', () => {});
-  if ($('.kz') && !calmo) { const ir = () => carrega('comum/kz.js', () => {}); if (d.readyState === 'complete') ir(); else addEventListener('load', ir); }
+  if ($('.kz') && !calmo) { setTimeout(() => carrega('comum/kz.js', () => {}), 80); }   // já, e não depois de tudo: numa rede lenta ele ficava parado
 
   /* ---------- 2b. Separadores: um assunto de cada vez; #nome no endereço abre o certo ---------- */
   const abreSep = (bt, foco) => { const s = bt.closest('.sepx'); [...s.firstElementChild.children].forEach(x => { const on = x === bt; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; const p = d.getElementById(x.getAttribute('aria-controls')); if (p) p.classList.toggle('on', on); }); if (foco) bt.focus(); };
@@ -78,27 +78,35 @@
     return { pede(parte) { limite = Math.max(limite, Math.ceil(n * parte)); desce(); }, vai(k) { k = dentro(Math.round(k)); if (k === agora) return; if (!volta && agora >= 0) sentido = k > agora ? 1 : -1; agora = k; prepara(); pinta(); } };
   }, rede = navigator.connection || {}, poupa = !!rede.saveData || /2g|3g/.test(rede.effectiveType || '');
 
-  // a cena do início: o Nex abre as mãos, a peça sai de entre elas, monta-se e acaba numa página. O movimento persegue a posição da página com suavidade, por isso não salta com a roda do rato nem com um gesto rápido
+  // a cena do início: o Nex tem a peça na palma e, ao deslizar, estende o braço e entrega-a; ela cresce, monta-se e acaba numa página. O movimento persegue a posição da página com suavidade, por isso não salta com a roda do rato nem com um gesto rápido
   const cena = $('#cena');
-  if (cena && !calmo) {
-    const tela = $('.cena-c', cena), leve = innerWidth < 900, N = 87, P = $$('.cena-p li', cena), eu = $('.cena-n', cena), kz = $('.kz', eu), titulo = $('.cena-t', cena), filme = pelicula({ tela, n: N, perto: leve ? 9 : 14, ficheiro: k => base + 'comum/cena/' + (leve ? 'p' : 'g') + '/' + String(k).padStart(2, '0') + '.webp' + carimbo });
+  if (cena) {
+    const tela = $('.cena-c', cena), leve = innerWidth < 900, N = 87, lista = $('.cena-p', cena), P = $$('li', lista), eu = $('.cena-n', cena), kz = $('.kz', eu), titulo = $('.cena-t', cena), h1 = $('h1', titulo), filme = pelicula({ tela, n: N, perto: leve ? 9 : 14, ficheiro: k => base + 'comum/cena/' + (leve ? 'p' : 'g') + '/' + String(k).padStart(2, '0') + '.webp' + carimbo });
     if (leve) { tela.width = 720; tela.height = 605; }   // no telemóvel a tela tem o tamanho exato das imagens: nada se redimensiona ao desenhar
     const cl = v => Math.max(0, Math.min(1, v)), su = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-    const JAN = [.12, .5, .76];   // onde começa cada frase; uma sai por cima antes de a seguinte entrar por baixo
-    let pose = '', alvo = 0, p = -1, quadro = 0, antes_ = 0, m = null;
-    const muda = n => { if (n === pose || !kz._kz) return; pose = n; kz._kz.casa(n); if (n === 'mostrar') kz._kz.fazer(n); };
-    const mede = () => { m = { h: Math.max(1, cena.offsetHeight - innerHeight), y: cena.getBoundingClientRect().top + scrollY, dx: eu.offsetLeft + eu.offsetWidth * .5 - tela.offsetLeft - tela.offsetWidth / 2, dy: eu.offsetTop + kz.offsetTop + kz.offsetHeight * .4 - tela.offsetTop - tela.offsetHeight / 2 }; };
+    const JAN = [.085, .5, .76];   // onde começa cada frase; uma sai por cima antes de a seguinte entrar por baixo
+    // onde está a palma dele em cada instante do gesto «entregar-e» [instante, x, y], em partes do quadro; mede-se com /comum/_fabrico/kz (gestos.js)
+    const PALMA = [[0, .108, .60], [.14, .108, .60], [.27, .084, .59], [.4, .022, .535], [.56, .023, .53], [.72, .043, .563], [1, .047, .566]];
+    const palma = t => { let i = 0; while (i < PALMA.length - 2 && t > PALMA[i + 1][0]) i++; const a = PALMA[i], b = PALMA[i + 1], k = cl((t - a[0]) / (b[0] - a[0])); return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; };
+    let alvo = 0, p = -1, quadro = 0, antes_ = 0, m = null;
+    const mede = () => {
+      const L = tela.offsetParent.getBoundingClientRect(), K = kz.getBoundingClientRect(), topo = (leve ? 104 : 136) - (L.top - $('.palco', cena).getBoundingClientRect().top); lista.style.top = topo + 'px';
+      const fx = K.left - L.left, fy = K.top - L.top, baixo = topo + Math.max(...P.map(l => l.offsetHeight)) + 14, menu = leve ? 0 : 22;
+      // as frases sobem um pouco: ao deslizar, a segunda placa do menu recolhe e deixa esse lugar. A peça ocupa 84% da largura e 73% da altura da imagem; o resto é margem transparente
+      const larg = leve ? L.width - 4 : fx + K.width * .12, alt = Math.max(150, leve ? fy + K.height * .02 - baixo : L.height - baixo - menu), w = Math.min(larg / .84, alt / .73 / .84), a = w * .84, cx = leve ? L.width / 2 : larg / 2, cy = baixo + alt / 2;
+      tela.style.width = w.toFixed(0) + 'px'; m = { h: Math.max(1, cena.offsetHeight - innerHeight), y: cena.getBoundingClientRect().top + scrollY, fx, fy, fw: K.width, fh: K.height, w, a, cx, cy: cy - a * .015, z: K.width * .4 / (w * .84) }; cena.classList.add('pronta');
+    };
     const poe = () => {
-      const s = su(.05, .32, p), sai = su(.24, .42, p); titulo.style.opacity = cl(1 - p * 9); titulo.style.transform = 'translate3d(0,' + (-140 * p).toFixed(1) + 'px,0)'; eu.style.transform = 'translate3d(0,calc(' + (104 * sai).toFixed(2) + '% + ' + (150 * sai).toFixed(1) + 'px),0)';   // sai mesmo do ecrã (e deixa de se desenhar), também no telemóvel, onde há menu por baixo
-     
-      cena.classList.toggle('anda', p > .035); cena.classList.toggle('foi', p > .15); if (p > .02) muda('mostrar'); else if (pose) muda('parado');
-      // a peça nasce entre as mãos dele e cresce até ao seu lugar
-      tela.style.transform = 'translate3d(' + (m.dx * (1 - s)).toFixed(1) + 'px,' + (m.dy * (1 - s)).toFixed(1) + 'px,0) scale(' + (.06 + .94 * s).toFixed(4) + ')';
-      filme.vai(cl((p - .2) / .72) * (N - 1)); P.forEach((l, i) => { const e = su(JAN[i], JAN[i] + .05, p), v = i < 2 ? su(JAN[i + 1] - .045, JAN[i + 1], p) : 0; l.style.opacity = (e * (1 - v)).toFixed(3); l.style.transform = 'translate3d(0,' + (54 * (1 - e) - 54 * v).toFixed(1) + 'px,0)'; });
+      titulo.style.opacity = cl(1 - p * 12); titulo.style.transform = 'translate3d(0,' + (-140 * p).toFixed(1) + 'px,0)'; cena.classList.toggle('foi', p > .09);
+      const t = p < .3 ? p / .3 * .4 : .4 + cl((p - .3) / .6) * .6, s = su(.05, .34, p), [hx, hy] = palma(t); if (kz._kz && kz._kz.guia) kz._kz.guia(t);
+      // pousada na palma (o fundo da peça toca na mão) e daí até ao seu lugar
+      const z = m.z + (1 - m.z) * s, x0 = m.fx + hx * m.fw, y0 = m.fy + hy * m.fh - m.a * .36 * m.z, x = x0 + (m.cx - x0) * s, y = y0 + (m.cy - y0) * s - Math.sin(Math.PI * s) * m.fh * .06;
+      tela.style.transform = 'translate3d(' + (x - m.w / 2).toFixed(1) + 'px,' + (y - m.a / 2).toFixed(1) + 'px,0) scale(' + z.toFixed(4) + ')';
+      filme.vai(cl((p - .06) / .86) * (N - 1)); P.forEach((l, i) => { const e = su(JAN[i], JAN[i] + .05, p), v = i < 2 ? su(JAN[i + 1] - .045, JAN[i + 1], p) : 0; l.style.opacity = (e * (1 - v)).toFixed(3); l.style.transform = 'translate3d(0,' + (54 * (1 - e) - 54 * v).toFixed(1) + 'px,0)'; });
     };
     const anda = t => { quadro = 0; const dt = Math.min(.05, (t - (antes_ || t - 16)) / 1000); antes_ = t; const falta = alvo - p; if (Math.abs(falta) < .0004) p = alvo; else p += falta * (1 - Math.exp(-dt * 13)); poe(); if (p !== alvo) quadro = requestAnimationFrame(anda); else antes_ = 0; };
-    const rola = () => { alvo = cl((scrollY - m.y) / m.h); if (alvo > 0) filme.pede(1); if (p < 0) { p = alvo; poe(); return; } if (alvo !== p && !quadro) quadro = requestAnimationFrame(anda); };
-    mede(); rola(); addEventListener('scroll', rola, { passive: true }); const refaz = () => { mede(); p = -1; rola(); }; addEventListener('resize', refaz); addEventListener('load', () => { refaz(); setTimeout(() => filme.pede(poupa ? .13 : .26), 700); if (!poupa) setTimeout(() => filme.pede(1), 3200); });
+    const rola = () => { alvo = calmo ? 0 : cl((scrollY - m.y) / m.h); if (alvo > 0) filme.pede(1); if (p < 0) { p = alvo; poe(); return; } if (alvo !== p && !quadro) quadro = requestAnimationFrame(anda); };
+    filme.pede(.02); mede(); rola(); addEventListener('scroll', rola, { passive: true }); const refaz = () => { mede(); p = -1; rola(); }; addEventListener('resize', refaz); if (document.fonts && document.fonts.ready) document.fonts.ready.then(refaz); if (!calmo) { setTimeout(() => filme.pede(.13), 500); addEventListener('load', () => { refaz(); if (!poupa) { setTimeout(() => filme.pede(.26), 200); setTimeout(() => filme.pede(1), 1500); } }); }
   }
 
   // uma peça que roda ao arrastar; sozinha, dá uma volta devagar, e só enquanto está à vista

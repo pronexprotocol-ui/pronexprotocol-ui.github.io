@@ -31,35 +31,32 @@ img,canvas{max-width:100%}h1,h2,h3,p{overflow-wrap:break-word}
   .pxpn-f{width:min(40vw,520px)}.pxpn-n{width:min(34vw,calc((82svh - 40px)*.625),420px)}
 }
 
-/* início: ele abre as mãos, a peça sai de entre elas, monta-se e fica numa página. Tudo com o arrastar */
-.cena{height:250svh;position:relative}
+/* início: o Nex está no canto, da cintura para cima, com a peça na palma; ao deslizar, estende a mão e entrega-a, ela cresce, monta-se e fica numa página. As frases têm a letra e o tamanho do título, no mesmo sítio dele.
+   O lugar da peça mede-se em fonte/script.js: por baixo da frase e ao lado dele (no computador) ou por cima dele (no telemóvel) */
+.cena{height:270svh;position:relative;--h1:clamp(2.6rem,1.2rem + 5vw,6rem)}
 .palco{position:sticky;top:0;height:100svh;min-height:560px;border-radius:0 0 var(--r4) var(--r4)}
 .palco>.lin{position:relative;height:100%;min-height:0;display:block}
-.cena-t{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:820px;opacity:calc(1 - var(--p,0)*9);transform:translateY(calc(var(--p,0)*-140px));will-change:transform,opacity}
+.cena-t{position:relative;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:820px;will-change:transform,opacity}
 .cena.foi .cena-t{visibility:hidden}
-.cena-t h1{font-size:clamp(2.6rem,1.2rem + 5vw,6rem)}
-.cena-p{list-style:none;margin:0;padding:0;position:absolute;left:0;top:14%;z-index:2}
-.cena-p li{text-wrap:balance;position:absolute;left:0;top:0;width:min(88vw,9.4em);font:800 clamp(2.1rem,1.1rem + 4.4vw,4.8rem)/.96 var(--titulo);letter-spacing:-.035em;text-transform:uppercase;opacity:0;will-change:transform,opacity}
-.cena-c{position:absolute;z-index:1;right:0;top:26%;width:min(100%,620px);height:auto;opacity:0;transition:opacity .18s;will-change:transform}
-.cena.anda .cena-c{opacity:1}
-/* com a abertura à frente, ele só aparece quando ela acaba: cai no ecrã e acena */
-.cena-n .kz.espera:not(.on) img{visibility:hidden}
-.cena-n{position:absolute;right:0;bottom:0;width:min(62vw,340px);transform:translateY(calc(var(--n,0)*104%))}
-@media (min-width:900px){
-  .cena-t{padding-top:5svh;max-width:min(720px,50vw)}
-  .cena-n{right:5%;bottom:1.5svh;width:min(35vw,calc((100svh - 122px)*.625),560px)}
-  .cena-c{right:0;top:calc(50svh - min(24vw,41svh,378px) - 4svh);width:min(57vw,98svh,900px)}
-  .cena-p{top:26%}.cena-p li{width:min(36vw,9.4em);font-size:clamp(2.1rem,3.6vw,4.3rem)}
-}
-@media (max-width:899px){.cena-t h1{font-size:clamp(2.2rem,10.6vw,4.4rem)}.cena-c{width:min(120%,690px);max-width:none;top:27%;right:50%;margin-right:max(-60%,-345px)}.cena-p{top:6%}
-  /* ele ocupa o que sobra por baixo do texto, inteiro, em qualquer altura de ecrã; o menu de baixo não o tapa */
+.cena-t h1{font-size:var(--h1)}
+.cena-p{list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;top:0;z-index:3;pointer-events:none}
+.cena-p li{position:absolute;left:0;top:0;width:100%;max-width:13em;text-wrap:balance;font:800 var(--h1)/1 var(--titulo);letter-spacing:-.035em;text-transform:uppercase;opacity:0;will-change:transform,opacity}
+.cena-c{position:absolute;z-index:2;left:0;top:0;width:620px;height:auto;max-width:none;opacity:0;transform-origin:50% 50%;will-change:transform}
+.cena.pronta .cena-c{opacity:1}
+/* o quadro dele tem uma margem vazia à direita (19%): sai do ecrã, para o cotovelo ficar à beira */
+.cena-n{--nw:calc(min(64svh,54vw*.767)*1.304);position:absolute;z-index:1;right:calc(var(--nw)*-.17);bottom:0;width:var(--nw)}
+.cena-n .kz{width:100%}
+@media (min-width:900px){.cena-t{padding-top:5svh;max-width:min(760px,56vw)}.cena-n{right:calc(var(--nw)*-.13 - (var(--vw,100vw) - 100%)/4)}}
+@media (max-width:899px){.cena{--h1:clamp(2.2rem,10.6vw,4.4rem)}
+  /* ele ocupa o que sobra por baixo do texto, em qualquer altura de ecrã; o menu de baixo não o tapa */
   .palco>.lin{display:flex;flex-direction:column}.cena-t{flex:none}
-  .cena-n{position:relative;right:auto;bottom:auto;flex:1 1 0;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;margin:10px 0 calc(68px + env(safe-area-inset-bottom,0px))}.cena-n .kz{width:auto;height:min(100%,560px);max-width:none}}
+  .cena-n{position:relative;right:auto;bottom:auto;flex:1 1 0;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:flex-end;margin:10px 0 calc(68px + env(safe-area-inset-bottom,0px))}
+  .cena-n .kz{flex:none;width:auto;height:min(100%,44svh,89vw);translate:17% 0}}
 @media (min-width:900px) and (max-width:979px){.cena-n{bottom:56px}}
-@media (min-width:900px) and (max-height:720px){.cena-t{padding-top:0;gap:14px}.cena-t h1{font-size:min(4.8vw,9.4svh)}}
-@media (max-width:899px) and (max-height:740px){.cena-t{gap:12px;margin-top:-22px}.cena-t h1{font-size:clamp(2rem,9.4vw,3.8rem)}.cena-t .pxb1.g{min-height:52px;font-size:1rem;padding:0 15px;white-space:nowrap}.cena-t .botoes{gap:8px}.cena-t p{font-size:1rem}}
+@media (min-width:900px) and (max-height:720px){.cena{--h1:min(4.8vw,9.4svh)}.cena-t{padding-top:0;gap:14px}}
+@media (max-width:899px) and (max-height:740px){.cena{--h1:clamp(2rem,9.4vw,3.8rem)}.cena-t{gap:12px;margin-top:-22px}.cena-t .pxb1.g{min-height:52px;font-size:1rem;padding:0 15px;white-space:nowrap}.cena-t .botoes{gap:8px}.cena-t p{font-size:1rem}}
+@media (prefers-reduced-motion:reduce){.cena{height:auto}.palco{position:relative}.cena-p{display:none}}
 @media (max-width:340px){.cena-t .pxb1.g{font-size:.94rem;padding:0 11px}.cena-t{gap:9px}}
-@media (prefers-reduced-motion:reduce){.cena{height:auto}.palco{position:relative}.cena-t{opacity:1;transform:none}.cena-p{display:none}}
 .botoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 @media (max-width:480px){.botoes .g{padding:0 22px;font-size:1.08rem;min-height:56px}}
 .liga{display:inline-flex;align-items:center;min-height:44px;color:inherit;font:700 1rem/1.3 var(--corpo);text-decoration-thickness:2px;text-underline-offset:4px}

@@ -112,6 +112,7 @@ const X11=(()=>{
     active().forEach(t=>{const T=TYPES[t];if(n(T.n+' '+T.t).includes(v))R.push({g:'Exercícios',t:T.n,s:'Matemática',p:'mat',f:()=>startSess('tipo',t)});});
     Object.keys(HELP).forEach(k=>{if(n(HELP[k].n).includes(v))R.push({g:'Fórmulas',t:HELP[k].n,s:'',p:'calculadora',f:()=>formula(k)});});
     FERR.forEach(([t,k,p])=>{if(n(t).includes(v))R.push({g:'Ferramentas',t,s:'',p,f:()=>tool(k)});});
+    if(typeof INSTR!=='undefined')Object.keys(INSTR.T).forEach(d=>{if(d!=='mat'&&n(INSTR.nome(d)+' '+INSTR.frase(d)).includes(v))R.push({g:'Ferramentas',t:INSTR.nome(d),s:INSTR.frase(d),p:INSTR.peca(d),f:()=>INSTR.ferramenta(d)});});
     if(typeof PERFIS!=='undefined')Object.keys(PERFIS).forEach(u=>{const p=PERFIS[u];if(p&&p.nick&&n(p.nick).includes(v))R.push({g:'Pessoas',t:String(p.nick),s:p.curso||'',p:'perfil',f:()=>openUser(u)});});
     return R;}});}
   function formula(k){const H=HELP[k];sheet(esc(H.n),'<div class="fcard x11f">'+H.f+'</div>'+(H.steps?'<ol class="x11ol">'+H.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>':'')+(H.trap?'<p class="x11trap"><b>Cuidado:</b> '+H.trap+'</p>':''));}

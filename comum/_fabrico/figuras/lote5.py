@@ -1,14 +1,25 @@
 from detalhe import *
 from lote1 import estrela_
+def croissant(loc, rot, esc):
+    """massa folhada enrolada: um crescente com as voltas umas por cima das outras, tostadas na borda, e riscos fininhos do forno"""
+    import numpy as np; from pecas_cerebro import tecido; NU, NV, N = 420, 120, 7; V, S = [], []
+    for i in range(NU + 1):
+        u = 2 * i / NU - 1; a = R(108 * u); 
+        for k in range(NV):
+            v = 2 * math.pi * k / NV; f = abs(u) * N + .28 * math.sin(v + .4) - .3 * math.cos(v); volta = f - math.floor(f); n = math.floor(f)   # cada volta começa um pouco mais acima do que a anterior, em diagonal
+            gordo = (1 - (max(0, abs(u) - .02) / 1.0) ** 1.55) ** .72 if abs(u) < 1 else 0; r = .045 + .40 * gordo; deg = .17 * (1 - volta) ** .8 * min(1, 1.5 * gordo + .2); beira = math.exp(-(volta / .10) ** 2) + math.exp(-((1 - volta) / .05) ** 2)
+            fino = .008 * math.sin(v * 34 + 6 * math.sin(u * 19 + n)) * gordo; r = r * (1 + deg - .035 * beira) + fino; ra = .80 - .10 * abs(u) ** 2; cx = ra + r * 1.04 * math.cos(v); V.append((cx * math.sin(a), -cx * math.cos(a) + .8, r * .92 * math.sin(v) + .02)); S.append(min(1, .16 + .62 * (1 - volta) ** 5 + .5 * math.exp(-((1 - volta) / .05) ** 2) + .20 * max(0, math.sin(v)) * (1 - volta) + .28 * abs(u) ** 5))
+    Fa = [(i * NV + k, i * NV + (k + 1) % NV, (i + 1) * NV + (k + 1) % NV, (i + 1) * NV + k) for i in range(NU) for k in range(NV)] + [tuple(range(NV))[::-1], tuple(NU * NV + k for k in range(NV))]
+    from pecas_cerebro import malha; o = malha(np.array(V), Fa, np.array(S), tecido('#F6BC63', '#9A4E16')); o.location = loc; o.rotation_euler = [R(q) for q in rot]; o.scale = (esc,) * 3; return o
 @ob
 def cafe():
     # chávena com espuma, pires, croissant e colher
-    torno('branco', [(0, -1.0), (1.5, -1.0), (1.62, -.93), (1.5, -.9), (.8, -.95), (0, -.95)]); toro('coral', 1.5, .025, (0, 0, -.9), rot=(90, 0, 0)); torno('coral', [(.3, -.92), (.42, -.9), (.62, -.7), (.86, -.2), (.95, .3), (.99, .36), (.93, .4), (.86, .3), (.8, .0), (0, -.3)], (-.35, .15, 0)); toro('#D94F35', .955, .035, (-.35, .15, .02 - .0), rot=(90, 0, 0)); cil('#8A4B2A', .86, .04, (-.35, .15, .24), bis=.01)
-    F = redondo([(0, -.42), (-.42, .02), (-.36, .3), (-.16, .34), (0, .2), (.16, .34), (.36, .3), (.42, .02)], .09); chapa('#FFE3C2', F, .05, loc=(-.35, .15, .27), rot=(90, 0, 0), bis=.02); chapa('#C98A52', [(x * .55, z * .55) for x, z in F], .05, loc=(-.35, .15, .285), rot=(90, 0, 0), bis=.015)
+    torno('branco', [(0, -1.0), (1.5, -1.0), (1.62, -.93), (1.5, -.9), (.8, -.95), (0, -.95)]); toro('coral', 1.5, .025, (0, 0, -.9), rot=(90, 0, 0)); torno('coral', [(.3, -.92), (.42, -.9), (.62, -.7), (.86, -.2), (.95, .3), (.99, .36), (.93, .4), (.86, .3), (.8, .0), (0, -.3)], (-.35, .15, 0)); toro('#D94F35', .905, .03, (-.35, .15, .02 - .0), rot=(90, 0, 0)); cil('#8A4B2A', .86, .04, (-.35, .15, .24), bis=.01)
+    # a flor de leite: três corações, um dentro do outro, com a ponta puxada, como faz quem sabe tirar cafés
+    cor_ = lambda e, dy=0: [(e * .0272 * 16 * math.sin(a) ** 3, dy + e * .0272 * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a))) for a in [2 * math.pi * q / 96 for q in range(96)]]
+    for e, dy, c, z in ((1.28, .02, '#FFE9CE', .262), (.98, .05, '#A8642F', .270), (.74, .075, '#FFE9CE', .278), (.40, .10, '#A8642F', .286), (.22, .115, '#FFE9CE', .294)): chapa(c, cor_(e, dy), .03, loc=(-.35, .12, z), rot=(-90, 0, 0), bis=.012)
     tubo('coral', [(-1.22, .15, .16), (-1.68, .15, .16), (-1.72, .15, -.3), (-1.1, .15, -.44)], .1, suave=True); [superf('branco', lambda u, v, x=x: (x + .09 * math.sin(u * 6) + .06 * (v - .5), .15, .6 + .75 * u), 18, 2, .035) for x in (-.62, -.15)]
-    g = []
-    for i in range(9): a = -84 + i * 21; w = .36 - .026 * abs(i - 4) ** 1.45; g.append(bola('#E9A24C' if i % 2 else '#F2B766', w, (.78 * math.sin(R(a)), -.78 * math.cos(R(a)) + .78, 0), rot=(0, 0, a), esc=(.62, 1.0, .82)))
-    grupo(g, loc=(.72, -1.28, -.68), rot=(0, 0, -18), esc=.86); g = [tubo('cinza', [(0, 0, 0), (.6, 0, .06), (1.1, 0, .02)], .04, suave=True), bola('cinza', .16, (-.12, 0, 0), esc=(1.3, .85, .35))]; grupo(g, loc=(.55, .55, -.82), rot=(0, 0, 24)); return dict(yaw=-18, alt=.62)
+    croissant(loc=(.62, -1.02, -.66), rot=(0, 0, -20), esc=.84); g = [tubo('cinza', [(0, 0, 0), (.6, 0, .06), (1.1, 0, .02)], .04, suave=True), bola('cinza', .16, (-.12, 0, 0), esc=(1.3, .85, .35))]; grupo(g, loc=(.55, .55, -.82), rot=(0, 0, 24)); return dict(yaw=-18, alt=.62)
 @ob
 def loja():
     caixa('#FFE3C2', (2.7, 1.5, 1.9), (0, .1, -.2), bis=.04); caixa('coral', (2.86, 1.66, .16), (0, .1, .8), bis=.04); caixa('#D94F35', (2.5, .14, .5), (0, -.66, 1.05), bis=.04); letra('branco', 'LOJA', .4, .06, (0, -.75, 1.05), bis=.012); caixa('cinza', (3.0, 1.9, .14), (0, 0, -1.2), bis=.04)
