@@ -54,9 +54,18 @@
       + (o.linha || o.etiqueta ? '<p>' + (o.linha || esc(o.etiqueta)) + '</p>' : '') + (o.bio ? '<p class="pxc-b">' + esc(o.bio) + '</p>' : '') + (o.fichas ? '<div class="pxc-f">' + o.fichas + '</div>' : '') + (o.acoes ? '<div class="pxc-a">' + o.acoes + '</div>' : '') + '</div>'
       + '<div class="pxc-n" style="--n:' + o.nums.length + '">' + o.nums.map(function (n) {
         var d = '<b>' + esc(n[0]) + '</b><small>' + esc(n[1]) + '</small>';
-        return n[3] ? '<a href="' + esc(n[3]) + '">' + d + '</a>' : '<div>' + d + '</div>';
+        var q = /^XP/.test(n[1]) ? 'xp' : /^dias? seguidos?$/.test(n[1]) ? 'seq' : '';
+        return n[3] ? '<a href="' + esc(n[3]) + '">' + d + '</a>' : q ? '<button type="button" data-oque="' + q + '">' + d + '</button>' : '<div>' + d + '</div>';
       }).join('') + '</div>' + (o.extra || '') + '</section>';
   };
+  /* 9.6: tocar numa palavra da app (XP, liga, dias seguidos…) abre uma frase a dizer o que é. Basta pôr data-oque="xp" num botão */
+  var OQUE = { xp: 'XP são os teus pontos de estudo: 10 por cada resposta certa e 2 por cada errada. As missões do dia dão mais 20.', liga: 'As ligas são grupos de até 12 pessoas. De segunda a domingo contam os pontos da semana: os primeiros sobem de liga e os últimos descem.', seq: 'Dias seguidos em que fizeste pelo menos um exercício. Se falhares um dia, uma proteção pode segurar a contagem.', estrelas: 'Cada tópico dá até três estrelas: uma quando passas, duas com três quartos certos e três com tudo certo à primeira.', moedas: 'As moedas ganham-se com as missões e os baús. Trocam-se por proteções da sequência e cores.' }, oq = null;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-oque]'); if (oq) { oq.remove(); oq = null; } if (!b || !OQUE[b.getAttribute('data-oque')]) return;
+    var f = document.createElement('div'), r = b.getBoundingClientRect(); f.className = 'pxfala'; f.setAttribute('role', 'status'); f.textContent = OQUE[b.getAttribute('data-oque')]; document.body.appendChild(f);
+    var x = Math.max(10, Math.min(innerWidth - f.offsetWidth - 10, r.left + r.width / 2 - f.offsetWidth / 2)); f.style.left = x + 'px'; f.style.top = Math.max(80, r.top - f.offsetHeight - 14) + 'px'; f.style.setProperty('--b', Math.max(22, Math.min(f.offsetWidth - 22, r.left + r.width / 2 - x)) + 'px'); oq = f; setTimeout(function () { if (oq === f) { f.remove(); oq = null; } }, 7000);
+  });
+  addEventListener('scroll', function () { if (oq) { oq.remove(); oq = null; } }, { passive: true });
   /* 9.0: um ecrã com muitos cartões mostra só a lista dos temas; tocar num abre-o e fecha o que estava aberto.
      P = { título do cartão: peça }; guarda = objeto onde fica o tema aberto, para continuar aberto quando o ecrã se redesenha */
   window.pxDobrar = function (el, C, P, guarda) {
@@ -132,10 +141,10 @@
   window.pxCapaSrc = function (id) { return BASE + 'comum/materias/' + id + '.webp'; };
   window.pxCapa = function (id, o) { return '<span class="pxcp' + (o && o.classe ? ' ' + o.classe : '') + '" style="--k:' + pxCorDe(id) + '">' + pxFigura(id, 300) + '</span>'; };
   // a barra que diz quanto já está feito
-  window.pxBarraDe = function (feitos, total, nome) { return '<span class="pxpr" role="img" aria-label="' + feitos + ' de ' + total + (nome ? ' ' + nome : ' feitos') + '"><i style="--p:' + (total ? feitos / total : 0).toFixed(3) + '"></i><b>' + feitos + ' de ' + total + '</b></span>'; };
+  window.pxBarraDe = function (feitos, total, nome) { return '<span class="pxpr" role="img" aria-label="' + feitos + ' de ' + total + (nome ? ' ' + nome : ' feitos') + '"><i style="--p:' + (total ? feitos / total : 0).toFixed(3) + '"></i><b>' + feitos + ' de ' + total + (nome ? ' ' + nome : '') + '</b></span>'; };
   // o topo de uma matéria
   window.pxTopo = function (o) {
-    return pxPainel({ cor: pxCorDe(o.id), figura: o.id, nome: o.nome, classe: 'baixo', cima: '<button type="button" class="pxvolta" ' + o.voltar + '>' + pxIco('voltar', 18) + esc(o.volta) + '</button>', meio: pxBarraDe(o.feitos, o.total), acoes: o.foco ? '<button type="button" class="pxb1 p" data-foco6="' + esc(o.id) + '" data-som="subir">Estudar esta</button>' : '' });
+    return pxPainel({ cor: pxCorDe(o.id), figura: o.id, nome: o.nome, classe: 'baixo', cima: '<button type="button" class="pxvolta" ' + o.voltar + '>' + pxIco('voltar', 18) + esc(o.volta) + '</button>', meio: pxBarraDe(o.feitos, o.total, 'tópicos'), acoes: o.foco ? '<button type="button" class="pxb1 p" data-foco6="' + esc(o.id) + '" data-som="subir">Estudar esta</button>' : '' });
   };
   window.pxCartao = function (o) {
     var t = o.href ? 'a' : 'button', cor = o.fundo ? o.fundo : o.capa ? pxCorDe(o.capa) : o.fundo || (o.peca && (CARTAO[o.peca] || PXM[EM2D[o.peca]])) || o.cor || '#5B7CFF', m = o.capa ? pxFigura(o.capa, 220) : o.img ? '<span class="pxk-i"><img src="' + esc(o.img) + '" alt="' + esc(o.alt || '') + '" loading="lazy" decoding="async"></span>' : o.peca ? (EM2D[o.peca] ? pxFigura(EM2D[o.peca], 220) : pxPeca(o.peca, 220)) : '';

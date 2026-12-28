@@ -27,7 +27,7 @@
   };
   d.addEventListener('click', e => { const b = e.target.closest('[data-pxa]'); if (b && acoes[b.dataset.pxa]) acoes[b.dataset.pxa](); if (gaveta && e.target === gaveta) gaveta.close(); });
   d.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test((d.activeElement || {}).tagName)) { e.preventDefault(); acoes.procurar(); } });
-  addEventListener('storage', e => { if (e.key === 'pronex-tema-comum' && e.newValue) tema(e.newValue === 'claro'); });
+  addEventListener('storage', e => { if (e.key === 'pronex-tema-comum' && e.newValue) tema(e.newValue === 'claro' || (e.newValue === 'auto' && matchMedia('(prefers-color-scheme: light)').matches)); });
   let pedido = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; });
   // a descer a página, os separadores escondem-se; a subir, voltam
   const topo = $('.pxh'); let antes = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - antes) < 6) return; topo.classList.toggle('desce', y > antes && y > 160); antes = y; }, { passive: true });

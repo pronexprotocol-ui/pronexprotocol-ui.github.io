@@ -187,7 +187,7 @@ service cloud.firestore {
     }
 
     // ---------- Dados privados de cada utilizador ----------
-    // data/users/{uid}/dia_AAAA-MM-DD | dia_0000-anteriores | notifs_lidas | push | bloqueios
+    // data/users/{uid}/dia_AAAA-MM-DD (e _2 a _5, quando passam de 390 exercícios num dia: 9.6) | dia_0000-anteriores | notifs_lidas | push | bloqueios
     // Os antigos log_AAAA-MM-DD e tutor já não se podem escrever; só apagar.
     match /data/users/{uid}/{doc} {
       allow read: if me(uid) || isAdmin();
@@ -195,7 +195,7 @@ service cloud.firestore {
       allow delete: if me(uid) || isAdmin();
 
       function docOk(nome) {
-        return (nome.matches('^dia_([0-9]{4}-[0-9]{2}-[0-9]{2}|0000-anteriores)$')
+        return (nome.matches('^dia_([0-9]{4}-[0-9]{2}-[0-9]{2}(_[2-5])?|0000-anteriores)$')
                   && d().keys().hasOnly(['date', 'goal', 'items'])
                   && d().date == nome.split('_')[1]
                   // 1.26: nenhum dia depois de amanhã (os dias antigos continuam a poder subir de um telemóvel sem rede)

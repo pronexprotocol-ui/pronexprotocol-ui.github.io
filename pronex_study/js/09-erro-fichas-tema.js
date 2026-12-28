@@ -240,7 +240,7 @@ const X15=(()=>{
 
   // 14 · conquistas
   function badges(){const b=document.querySelector('#v-profile .badges');if(!b||b.dataset.x15)return;b.dataset.x15='1';
-    const locked=[...b.querySelectorAll('.badge.locked')];const hide=locked.slice(3);if(!hide.length)return;hide.forEach(x=>x.classList.add('x15hide'));
+    const locked=[...b.querySelectorAll('.badge.locked')];const hide=locked.slice(innerWidth>=1000?Math.max(3,6-(b.querySelectorAll('.badge').length-locked.length)%6):3);/* 9.6: no computador a linha fica cheia (seis) */if(!hide.length)return;hide.forEach(x=>x.classList.add('x15hide'));
     const open=L.get('x15-badges','0')==='1';b.classList.toggle('x15all',open);
     b.insertAdjacentHTML('afterend','<button type="button" class="x15more" id="x15-bdg">'+(open?'Mostrar menos':'Ver todas as conquistas ('+b.children.length+')')+'</button>');
     const t=document.getElementById('x15-bdg');t.onclick=()=>{const o=!b.classList.contains('x15all');b.classList.toggle('x15all',o);L.set('x15-badges',o?'1':'0');t.textContent=o?'Mostrar menos':'Ver todas as conquistas ('+b.children.length+')';};}

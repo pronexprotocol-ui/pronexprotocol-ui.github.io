@@ -178,7 +178,7 @@
   // conta quando é jogado.
   const NDK = d => 'x24-nodes-' + d;
   function nodeState(nd, st0) { const its = nd.items, rec = (L.get(NDK(nd.disc), {}) || {})[nd.id];
-    if (rec) return { done: true, stars: rec.s || 1 };
+    if (rec) return { done: true, stars: rec.s || 1, rev: rec.r || 0, dom: (rec.s || 1) === 3 && (rec.r || 0) >= 2 };
     if (!its.length) return { done: true, stars: 3 };
     // 1.50: os exercícios acrescentados mais tarde a um conceito (campo «ad») não contam aqui, para quem já o tinha feito não o perder
     const b0 = its.filter(i => !i.ad), bs = b0.length ? b0 : its, tried = bs.filter(i => st0[i.id] && st0[i.id].n > 0).length, lastOk = bs.filter(i => st0[i.id] && st0[i.id].lastOk).length;
@@ -282,7 +282,9 @@
       if (a === 'ouvir') { const pool = shuffle(allOf(j).filter(x => x._excerto && x.tipo === 'mc' && x._excerto.length <= 900 && !/paragraph|line \d|lines? \d|gap|parágrafo/i.test(x.enunciado + ' ' + (x.opcoes || []).join(' ')))).slice(0, 6); if (!pool.length) { T('Não há textos para ouvir.'); return; } start(j, pool, 'Ouvir e responder', false, { listen: true }); return; }
       if (a === 'rev') start(j, shuffle(due(j, st0)).slice(0, 12), 'Revisão');
       if (a === 'mem') { memStart(j); return; }
-      if (a === 'teste') { const its = trail(j).filter(nd => nd.grp === (S.grp || nd.grp)).flatMap(nd => nd.items), pool = its.filter(i => (i.nivel || 1) >= 2 && ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo)); start(j, shuffle(pool.length >= 10 ? pool : its.filter(i => ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo))).slice(0, 10), 'Teste', true); return; }
+      if (a === 'teste') { const its = trail(j).filter(nd => nd.grp === (S.grp || nd.grp)).flatMap(nd => nd.items), serve = i => ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo), nos = trail(j).filter(nd => nd.grp === (S.grp || nd.grp)), temas = []; nos.forEach(nd => { if (nd.items.some(serve) && !temas.some(t => t[0] === nd.tema.id)) temas.push([nd.tema.id, short(nd.tema.titulo)]); });
+        // 9.6: a pessoa escolhe quantas perguntas, que temas e se há tempo
+        EXE.preparar({ nome: (DISC.find(x => x.id === D) || {}).n || '', temas }, o => { const uso = o.temas ? nos.filter(nd => o.temas.includes(nd.tema.id)).flatMap(nd => nd.items) : its, dif = uso.filter(i => (i.nivel || 1) >= 2 && serve(i)), P = dif.length >= o.n ? dif : uso.filter(serve), lista = shuffle(P).slice(0, o.n); start(j, lista, 'Teste', true, o.tempo ? { ate: Date.now() + lista.length * 9e4 } : {}); }); return; }
     });
   }
   // 1.36: revisão da memória — até 5 conceitos a desvanecer, 2 exercícios de cada, misturados (prática intercalada)
@@ -341,7 +343,7 @@
   const DRK = 'x24-drafts', drGet = (it) => (L.get(DRK, {}) || {})[(it._d || S.disc) + ':' + it.id], drSet = (it, v) => { const o = L.get(DRK, {}) || {}, k = (it._d || S.disc) + ':' + it.id; if (v == null || v === '') delete o[k]; else o[k] = String(v).slice(0, 8000); const ks = Object.keys(o); if (ks.length > 60) delete o[ks[0]]; L.set(DRK, o); };
   function renderSess(el) {
     const s = S.sess, it = s.list[s.i], D = DISC.find(x => x.id === (it._d || S.disc)) || DISC[0], r = s.res[KK(it)];
-    let h = '<div class="xdwrap xdplay" style="--xd:' + D.cor + '"><h1 class="pxsr">' + E(s.title || D.n) + '</h1><div class="xdtop"><button type="button" class="xdback" data-xs="quit" aria-label="Sair">' + pxIco('fechar', 20) + '</button><div class="xdbar" role="progressbar" aria-label="Progresso" aria-valuemin="1" aria-valuemax="' + s.list.length + '" aria-valuenow="' + (s.i + 1) + '">' + s.list.map((x, k) => '<i class="' + (x.tipo === 'flash' ? (k < s.i ? 'ok' : '') : s.res[KK(x)] ? (s.exam ? 'pick' : s.res[KK(x)].ok ? 'ok' : 'bad') : '') + (k === s.i ? ' cur' : '') + '"></i>').join('') + '</div>' + (s.combo >= 2 && !s.exam ? '<span class="xdcombo">' + s.combo + ' seguidas</span>' : '') + '<span class="xdcnt">' + (s.i + 1) + '/' + s.list.length + '</span>' + '</div>';
+    let h = '<div class="xdwrap xdplay" style="--xd:' + D.cor + '"><h1 class="pxsr">' + E(s.title || D.n) + '</h1><div class="xdtop"><button type="button" class="xdback" data-xs="quit" aria-label="Sair">' + pxIco('fechar', 20) + '</button><div class="xdbar" role="progressbar" aria-label="Progresso" aria-valuemin="1" aria-valuemax="' + s.list.length + '" aria-valuenow="' + (s.i + 1) + '">' + s.list.map((x, k) => '<i class="' + (x.tipo === 'flash' ? (k < s.i ? 'ok' : '') : s.res[KK(x)] ? (s.exam ? 'pick' : s.res[KK(x)].ok ? 'ok' : 'bad') : '') + (k === s.i ? ' cur' : '') + '"></i>').join('') + '</div>' + (s.combo >= 2 && !s.exam ? '<span class="xdcombo">' + s.combo + ' seguidas</span>' : '') + '<span class="xdcnt">' + (s.i + 1) + '/' + s.list.length + '</span>' + (s.ate && !s.done ? '<span class="exe-rl" id="xd-rl" role="timer" aria-label="Tempo que falta"></span>' : '') + '</div>';
     const nPista = (s.pista || {})[KK(it)] || 0, comAjuda = !s.exam && !s.duel && !r && it.tipo !== 'flash';
     const ajudas = comAjuda ? '<div class="aj-l" role="group" aria-label="Ajudas para este exercício">' + AJUDA.botao(nPista) + '<button type="button" class="aj-b" data-xs="mat">' + pxPeca('aula', 34) + '<span>Matéria</span></button>' + INSTR.barra(it._d || S.disc, KK(it), it.mod) + '</div>' : '';
     if (s.done) { if (s.duel && !s.sent) { s.sent = 1; duelSend(s); } el.innerHTML = summary(); bindSess(el, it); return; }
@@ -351,18 +353,19 @@
     h += '<div class="xdcard" style="--xd:' + D.cor + '"><div class="xdmeta">' + (it._excerto || !['mc', 'vf'].includes(it.tipo) ? '<span class="xdtag">' + tagOf(it) + '</span>' : '') + (it.nivel >= 3 ? '<span class="xdtag ex">Exame</span>' : '') + '</div>';
     if (it._excerto) h += (it._d === 'ingles' || S.disc === 'ingles' ? '<button type="button" class="x8p gh sm xdspk" id="xd-spk">' + IC2.ear + (s.listen && !r ? ' Ouvir o texto' : ' Ouvir') + '</button>' : '') + (s.listen && !r ? '<p class="xdhint">Ouve o texto (podes repetir) e responde sem o ler. O texto aparece depois de responderes.</p>' : '<details class="xdexc" open><summary>' + E(it._titulo || 'Lê o texto') + '</summary><div>' + E(it._excerto).replace(/\n/g, '<br>') + '</div></details>');
     const en = String(it.enunciado || ''), cut = en.indexOf('\n');
-    h += '<h2 class="xdq">' + E(cut > 0 ? en.slice(0, cut) : en) + '</h2>' + (cut > 0 ? (S.disc === 'python' || /[=#{}()\[\]]|^\s{2,}/m.test(en.slice(cut)) ? '<pre class="xdpre">' + E(en.slice(cut + 1)) + '</pre>' : '<p class="xdsubq">' + E(en.slice(cut + 1)).replace(/\n/g, '<br>') + '</p>') : '') + body(it, r) + '</div>';
+    h += (it._excerto || D.id === 'python' ? '' : EXE.botaoOuvir('p', 'Ouvir a pergunta')) + '<h2 class="xdq"' + (D.id === 'ingles' && !/[ãõçáéíóúâêô]/i.test(en) ? ' lang="en" data-lingua="en"' : '') + '>' + E(cut > 0 ? en.slice(0, cut) : en) + '</h2>' + (cut > 0 ? (S.disc === 'python' || /[=#{}()\[\]]|^\s{2,}/m.test(en.slice(cut)) ? '<pre class="xdpre">' + E(en.slice(cut + 1)) + '</pre>' : '<p class="xdsubq">' + E(en.slice(cut + 1)).replace(/\n/g, '<br>') + '</p>') : '') + body(it, r) + (!r && !s.duel && ['mc', 'vf'].includes(it.tipo) ? '<label class="exe-cz"><input type="checkbox" id="xd-cz"' + (s.cz ? ' checked' : '') + '><span>Tenho a certeza</span></label>' : '') + '</div>';
     if (comAjuda && nPista) h += AJUDA.painel(AJUDA.pistas(it, conceitoDe(CACHE[it._d || S.disc] || s.j, it)), nPista);
     if (r && !s.exam) h += feedback(it, r);
     else if (r && s.exam) h += '<p class="xdhint" role="status">Resposta guardada. Vês as correções no fim.</p>';
     h += '<div class="xdnav' + (r ? ' xdfix' : '') + '">' + navBtns(it, r) + '</div></div>';
     el.innerHTML = h; bindSess(el, it);
+    if (s.ate) { const rl = document.getElementById('xd-rl'); if (rl) EXE.relogio(rl, s.ate, () => { if (S.sess !== s || s.done) return; s.acabou = 1; s.done = true; render(); scrollTo(0, 0); }); }
     if (s.listen && it._excerto && !r && s.spoke !== KK(it)) { s.spoke = KK(it); setTimeout(() => speak(it._excerto), 300); }
   }
   function body(it, r) {
     const s = S.sess, lock = !!r;
-    if (it.tipo === 'mc') return '<div class="xdopts">' + (it.opcoes || []).map((o, k) => '<button type="button" class="xdopt' + (lock && !s.exam ? (k === it.certa ? ' ok' : (r.ans === k ? ' bad' : '')) : (lock && r.ans === k ? ' pick' : '')) + (!lock && s.risca && s.risca[KK(it)] === k ? ' risca' : '') + '" data-o="' + k + '" ' + (lock ? 'disabled' : '') + '><span>' + 'ABCD'[k] + '</span>' + E(o) + '</button>').join('') + '</div>';
-    if (it.tipo === 'vf') return '<div class="xdopts vf">' + [[true, 'Verdadeiro'], [false, 'Falso']].map(([v, n]) => '<button type="button" class="xdopt' + (lock && !s.exam ? (v === it.certa ? ' ok' : (r.ans === v ? ' bad' : '')) : (lock && r.ans === v ? ' pick' : '')) + '" data-v="' + v + '" ' + (lock ? 'disabled' : '') + '>' + n + '</button>').join('') + '</div>';
+    if (it.tipo === 'mc') return '<div class="xdopts">' + (it.opcoes || []).map((o, k) => '<button type="button" class="xdopt' + (lock && !s.exam ? (k === it.certa ? ' ok' : (r.ans === k ? ' bad' : '')) : (lock && r.ans === k ? ' pick' : '')) + (!lock && s.risca && s.risca[KK(it)] === k ? ' risca' : '') + '" data-o="' + k + '" ' + (lock ? 'disabled' : '') + '>' + EXE.sinal('ABCD'[k], lock && !s.exam ? (k === it.certa ? 'ok' : r.ans === k ? 'bad' : '') : '') + E(o) + '</button>').join('') + '</div>';
+    if (it.tipo === 'vf') return '<div class="xdopts vf">' + [[true, 'Verdadeiro'], [false, 'Falso']].map(([v, n]) => '<button type="button" class="xdopt' + (lock && !s.exam ? (v === it.certa ? ' ok' : (r.ans === v ? ' bad' : '')) : (lock && r.ans === v ? ' pick' : '')) + '" data-v="' + v + '" ' + (lock ? 'disabled' : '') + '>' + EXE.sinal('', lock && !s.exam ? (v === it.certa ? 'ok' : r.ans === v ? 'bad' : '') : '') + n + '</button>').join('') + '</div>';
     if (it.tipo === 'escrita') { const att = s.att[KK(it)] || 0; const curta = shortAns(it), enD = (it._d || S.disc) === 'ingles'; return '<textarea class="xdta" id="xd-ta" aria-label="A tua resposta" rows="' + (curta ? 2 : Math.max(3, Math.min(10, (it.linhas || 3) + 1))) + '" placeholder="' + (curta ? 'Escreve a palavra ou expressão pedida…' : enD ? 'Escreve a tua resposta…' : 'Escreve a tua resposta por palavras tuas…') + '" ' + (lock ? 'disabled' : '') + '>' + E(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : (lock ? '' : drGet(it) || '')) + '</textarea>' + (lock ? '' : (() => { const mw = minWordsOf(it), cur = wcount(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : drGet(it) || ''); return '<p class="xdhint">' + (att ? 'Tentativa 2 de 2: acrescenta o que falta.' : mw >= 8 ? 'Escreve pelo menos ' + mw + ' palavras, por palavras tuas.' : (it.linhas || 3) >= 3 ? 'Desenvolve: explica com 2 ou 3 frases.' : curta ? 'Escreve só a palavra ou expressão pedida.' : enD && (+it.linhas || 1) <= 1 ? 'Uma frase chega.' : 'Uma ou duas frases chegam.') + (mw >= 8 ? ' <span class="xdwc' + (cur >= mw ? ' ok' : '') + '" id="xd-wc" data-min="' + mw + '">' + cur + ' / ' + mw + ' palavras</span>' : '') + '</p>'; })()); }
     if (it.tipo === 'codigo') return '<div class="xdcode"><div class="xded"><textarea id="xd-code" aria-label="Editor de código Python (Esc e depois Tab para sair)" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" ' + (lock ? 'readonly' : '') + '>' + E(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : (!lock && drGet(it)) || (it.inicio || '')) + '</textarea></div><div class="xdrun"><button type="button" class="x8p gh sm" id="xd-run">▶ Executar</button>' + (it.dica && !s.exam ? '<button type="button" class="x8p gh sm" id="xd-dica">Dica</button>' : '') + '</div><pre class="xdout" id="xd-out">' + E(s.out && s.out[KK(it)] || 'A saída do programa aparece aqui.') + '</pre></div>';
     if (it.tipo === 'desenho' || it.tipo === 'tarefa3d') return practical(it, r);
@@ -411,6 +414,7 @@
     else if (!r.ok) { const pts = pontosDe(M0, it, 2); if (pts.length) m += '<div class="xdrule"><span>Da lição' + (M0 ? ' · ' + E(short(M0.titulo)) : '') + '</span><ul class="xdpts">' + pts.map(x => '<li>' + E(x) + '</li>').join('') + '</ul></div>'; }
     // 5. o que fazer a seguir
     m += '<div class="xdfba">' + (S.sess.duel ? '' : '<button type="button" class="x8p gh sm" data-xs="mat">' + 'Ler a aula' + '</button>') + (!S.sess.duel && nexOk() ? '<button type="button" class="x8p gh sm xdnexb" id="xd-nex">' + 'Perguntar ao Nex' + '</button>' : '') + (!S.sess.duel && !r.ok ? '<button type="button" class="x8p gh sm" data-pxperg="' + E(D0.id) + '" data-pxt="' + E(String(it.enunciado || '').slice(0, 140)) + '">Perguntar a um colega</button>' : '') + '</div>';
+    if (D0.id !== 'python') h += EXE.botaoOuvir('e', 'Ouvir a explicação');
     h += '<details class="xdmais"><summary>Saber mais' + pxIco('baixo', 18) + '</summary>' + m + '<button type="button" class="xdrep" data-xdrep="' + E(it.id) + '">Há um erro neste exercício</button></details>';
     return h + '</div>';
   }
@@ -419,6 +423,7 @@
     if (!(it.id in s.first)) s.first[it.id] = !!ok;
     if (ok) drSet(it, null);
     if (s.duel) L.set('x24-dl-' + s.duel, { first: s.first, field: s.duelField });
+    if (['mc', 'vf'].includes(it.tipo) && !it._rq) { const c = document.getElementById('xd-cz'); (s.certeza = s.certeza || {})[it.id] = !!(c && c.checked); s.cz = 0; }
     s.combo = ok ? s.combo + 1 : 0; s.best = Math.max(s.best, s.combo);
     if (ok && !s.exam && s.combo >= 3 && s.combo % 3 === 0) { try { if (typeof floatXP === 'function') (() => { const el = document.querySelector('.xdcombo') || document.querySelector('.xdtop'); const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, width: 0, top: 120 }; floatXP(r.left + r.width / 2, r.top, s.combo + ' seguidas!'); })(); } catch (e) { } }
     // à moda do Duolingo: o que falhou volta no fim da lição (com as opções noutra ordem), até acertares
@@ -528,6 +533,17 @@
     const u = box.querySelector('#xd-undo'); if (u) u.onclick = () => { hist.pop(); redraw(); p.drawn = hist.some(s => s.c !== '#fff'); };
     const c = box.querySelector('#xd-clr'); if (c) c.onclick = () => { hist.length = 0; redraw(); p.drawn = false; };
   }
+  // 9.6: um tópico só fica dominado com três estrelas e duas revisões espaçadas (3 e 10 dias depois)
+  function falta(s, nd) {
+    if (!nd) return ''; const e = nodeState(nd, stat(s.j.disc)), n = Math.max(0, 2 - (e.rev || 0));
+    return '<p class="muted">' + (e.dom ? 'Este tópico está dominado.' : e.stars < 3 ? 'Refaz as que falhaste para chegares às três estrelas.' : 'Faltam ' + (n === 2 ? 'duas revisões curtas' : 'uma revisão curta') + ' para o dares por dominado: a próxima é daqui a ' + (n === 2 ? '3' : '7') + ' dias, em Praticar, Rever.').replace('Faltam uma', 'Falta uma') + '</p>';
+  }
+  // o que se acertou sem ter a certeza e o que se julgava saber: só aparece a quem usou «Tenho a certeza»
+  function certeza(s, ex) {
+    const C = s.certeza || {}; if (!Object.values(C).some(Boolean)) return ''; const f = (x, sim) => x.id in C && !!s.first[x.id] === sim && C[x.id] !== sim, sorte = ex.filter(x => f(x, true)), engano = ex.filter(x => f(x, false));
+    const lista = L0 => '<ul>' + L0.slice(0, 6).map(x => '<li>' + E(String(x.enunciado || '').split('\n')[0].slice(0, 160)) + '</li>').join('') + '</ul>';
+    return sorte.length || engano.length ? '<div class="exe-sr">' + (engano.length ? '<h2>Julgavas saber</h2>' + lista(engano) : '') + (sorte.length ? '<h2>Acertaste sem ter a certeza</h2>' + lista(sorte) : '') + '</div>' : '<p class="muted">Sabias bem o que sabias: acertaste sempre que tiveste a certeza.</p>';
+  }
   function summary() {
     const s = S.sess, ex = s.list.filter(x => !x._rq), n = ex.length;
     const ok1 = ex.filter(x => s.first[x.id]).length, okAll = ex.filter(x => (s.res[KK(x)] && s.res[KK(x)].ok) || s.list.some(y => y._rq && y.id === x.id && s.res[KK(y)] && s.res[KK(y)].ok)).length;
@@ -542,10 +558,11 @@
       memMsg = '<p class="muted xdmemmsg">' + (s.memDone.length ? 'Brilho recuperado: ' + E(s.memDone.join(', ')) + '. A próxima revisão destes conceitos fica mais afastada.' : 'Nenhum conceito ficou com tudo certo à primeira: voltam a aparecer para rever.') + '</p>'; }
     if (s.duel) return '<div class="xdwrap"><div class="card xdsum"><div class="eyebrow">' + E(s.title) + '</div><h1>' + Math.min(5, ok1) + ' de 5</h1><p class="muted">O resultado foi enviado. Vês quem ganhou na Comunidade, em Duelos, quando o teu colega jogar.</p>' + review(s, ex) + '<div class="xdacts"><button type="button" class="x8p l" id="xd-end">Fechar</button></div></div></div>';
     return '<div class="xdwrap"><div class="card xdsum">' + pxNex(!passed || (n && ok1 / n < 0.5) ? 'errado' : n && ok1 === n ? 'coroa' : 'vitoria', 170, true, 'corpo') +
-      (s.exam ? '<h1>' + ok1 + ' de ' + n + ' certas</h1><p class="xdnota">' + nota.toLocaleString('pt-PT') + ' valores</p>' : '<div class="xdstars">' + [1, 2, 3].map(k => '<span class="' + (k <= stars ? 'on' : '') + '">' + (pxIco('estrela', 54, true)) + '</span>').join('') + '</div><h1>' + (!passed ? 'Quase!' : stars === 3 ? 'Perfeito!' : stars === 2 ? 'Muito bem!' : 'Conceito dominado!') + '</h1>' + (!passed ? '<p class="muted">Com 60% de respostas certas dominas este tópico. Lê a aula e volta a treinar.</p>' : '')) +
+      (s.exam ? '<h1>' + ok1 + ' de ' + n + ' certas</h1><p class="xdnota">' + nota.toLocaleString('pt-PT') + ' valores</p>' : '<div class="xdstars">' + [1, 2, 3].map(k => '<span class="' + (k <= stars ? 'on' : '') + '">' + (pxIco('estrela', 54, true)) + '</span>').join('') + '</div><h1>' + (!passed ? 'Quase!' : stars === 3 ? 'Perfeito!' : stars === 2 ? 'Muito bem!' : 'Passaste.') + '</h1>' + (!passed ? '<p class="muted">Com 60% de respostas certas passas este tópico. Lê a aula e volta a treinar.</p>' : falta(s, nd0))) +
+      (s.acabou ? '<p class="muted">O tempo acabou. O que ficou por responder conta como errado.</p>' : '') +
       '<div class="xdsg"><div><b>+' + xp + '</b><span>XP</span></div><div><b>' + (n ? Math.round(ok1 / n * 100) : 0) + '%</b><span>à primeira</span></div><div><b>' + s.best + '</b><span>seguidas</span></div></div>' +
       memMsg + (okAll < n ? '<p class="muted">Os que falhaste voltam mais tarde, para rever.</p>' : (ex.some(x => s.res[KK(x)] && s.res[KK(x)].rt) ? '<p class="muted">Os exercícios em que já tinhas acertado não dão XP outra vez.</p>' : '')) +
-      (n ? review(s, ex) : '') +
+      certeza(s, ex) + (n ? review(s, ex) : '') +
       '<div class="xdacts">' + (s.node && !passed ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(s.node) + '">' + 'Treinar outra vez</button>' + (s.volta === 'aprender' ? '' : '<button type="button" class="x8p gh" id="xd-aula">Ler a aula</button>') : nxt && s.node ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(nxt.id) + '">Continuar: ' + E(nxt.lab) + (nxt.m.id !== (nd0 || {}).m?.id ? ' · ' + E(short(nxt.m.titulo)) : '') + '</button>' : '') + (!s.node && okAll < n ? '<button type="button" class="x8p l" id="xd-again">Refazer os errados (' + (n - okAll) + ')</button>' : '') + '<button type="button" class="x8p gh" id="xd-end">' + (s.volta === 'pratica' ? 'Voltar a Praticar' : s.volta === 'aprender' ? 'Voltar à aula' : s.volta === 'home' || s.from === 'home' ? 'Voltar ao meu estudo' : 'Voltar aos temas') + '</button></div></div></div>';
   }
   // correção de cada pergunta no fim da prova (no teste e no duelo não se vê nada antes)
@@ -770,7 +787,9 @@
   function ficha(id, n) { return load(id).then(j => { host(); S.disc = id; S.sess = null; conceptSheet(j, n); }).catch(semRede); }
   function mudarAno(id, ano) { L.set(ANOK(id), String(ano)); S.grp = null; }
   function irPara(id, n) { open(id); if (!n) return; load(id).then(j => setTimeout(() => { try { if (S.disc === id && !S.sess) conceptSheet(j, n); } catch (e) { } }, 450)).catch(() => { }); }
-  window.XD = { registar: record, emSessao: () => S.sess ? { fim: !!S.sess.done, i: S.sess.i, n: S.sess.list.length, combo: S.sess.combo } : null, modelo, fazer, ficha, mudarAno, open, DISC, load, grade, stat, startToday, ptErr, duel, nexOpen, openTools, pyRun, back, resumo, irPara, cur: () => S.disc, memoria: id => load(id).then(j => { open(id); setTimeout(() => memStart(j), 80); }),
+  // as frases do caderno, como cartões de memória
+  const treinarCartoes = (d, L0) => load(d).then(j => { if (L0.length) { host(); S.disc = d; start(j, shuffle(L0).slice(0, 15), 'As minhas frases'); } }).catch(() => T('Precisas de internet da primeira vez.'));
+  window.XD = { treinarCartoes, registar: record, emSessao: () => S.sess ? { fim: !!S.sess.done, i: S.sess.i, n: S.sess.list.length, combo: S.sess.combo } : null, modelo, fazer, ficha, mudarAno, open, DISC, load, grade, stat, startToday, ptErr, duel, nexOpen, openTools, pyRun, back, resumo, irPara, cur: () => S.disc, memoria: id => load(id).then(j => { open(id); setTimeout(() => memStart(j), 80); }),
     ferr: loadFerr, conceitoDe, materia, indice, itensDe, praticar, itens: j => allOf(j), certTxt, ansTxt, treinar: (id, n) => load(id).then(j => { const nd = trail(j).find(x => x.id === n); if (nd) { open(id); setTimeout(() => startConcept(j, nd), 60); } }).catch(() => T(navigator.onLine === false ? 'Sem ligação: esta disciplina ainda não foi descarregada neste dispositivo. Abre-a uma vez com internet.' : 'Não foi possível abrir este conceito. Tenta outra vez.')) };
   // Início: «Revisão de hoje» com o que erraste em todas as disciplinas novas
   function dueCount() { const now = Date.now(), per = {}; let n = 0; (typeof allItems === 'function' ? allItems() : []).forEach(i => { if (i && i.k && i.k.indexOf('d:') === 0) per[i.k.split(':')[1]] = 1; });

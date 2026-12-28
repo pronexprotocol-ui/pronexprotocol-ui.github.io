@@ -44,6 +44,7 @@ const FILES = [
   './js/disciplinas.js',
   './js/aulas.js',
   './js/ajuda.js',
+  './js/exercicio.js',
   './js/instrumentos.js',
   './js/nex-app.js',
   './js/nex.js',

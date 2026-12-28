@@ -43,7 +43,7 @@ async function pushConsent(){if(!isFB())return;LS.set('x8-consent-dono',uid);con
 const knownAcc=()=>{try{return localStorage.getItem('x18-saiu')!=='1'&&!!(localStorage.getItem('x8-consent-dono')||localStorage.getItem('x18-conta'));}catch(e){return false;}};
 const G={o:null,list:[],total:1,mode:knownAcc()?'in':'new',err:'',busy:false,back:false,showGuide:false,goal:15,cor:0,tries:0};
 function needs(){const s=[];
-  if(IS_APP&&!standalone()&&LS.get('x8-inst','')!=='1')s.push('inst');
+  /* 9.6: instalar já não se pede à entrada. O cartão «Instala a PRONEX» aparece em O meu estudo depois do primeiro treino. */
   if(LS.get('x8-hi','')!=='1'&&!hasProfile)s.push('hi');
   if(HAS_FB()&&(!fbUser||isAnon())&&!G.offline)s.push('acc');
   else if(HAS_FB()&&fbUser&&fbUser.email&&!fbUser.emailVerified&&LS.get('x8-vlater','')!==fbUser.uid)s.push('vfy');
@@ -53,9 +53,13 @@ function needs(){const s=[];
   return s;}
 async function gate(){
   if(!IS_APP&&BACKEND==='claude'&&consentOk()&&hasProfile){afterGate();return;}
-  if(HAS_FB()){let ok=await authReady(6000);
+  /* 9.6: primeiro decide-se quem é a pessoa. Quem nunca aqui esteve vê logo a entrada, sem esperar pela rede; quem já tem conta mas ainda não tem o perfil neste aparelho vê que se está a ligar (e não o ecrã de Matemática). */
+  const nova=!hasProfile&&!knownAcc();
+  if(HAS_FB()&&!hasProfile&&!nova&&!G.o){caixa();G.o.innerHTML='<div class="x8box"><div class="x8mid x8c">'+nex('pensar',120,'x8think')+'<h1 style="font-size:24px">A ligar à tua conta…</h1><p class="x8sub">Pode demorar uns segundos com a internet lenta.</p></div></div>';}
+  if(HAS_FB()&&nova)authReady(20000).then(ok=>{if(ok&&!cfgLoaded)loadCfg();});
+  else if(HAS_FB()){let ok=await authReady(6000);
     if((!ok||isAnon())&&knownAcc()){/* a sessão da conta ainda está a ser recuperada: espera em vez de pedir para criar conta */
-      if(!G.o){G.o=document.createElement('div');G.o.className='x8g';G.o.id='x8onb';G.o.setAttribute('role','dialog');G.o.setAttribute('aria-modal','true');G.o.setAttribute('aria-label','Visita guiada da Pronex_Study');document.body.appendChild(G.o);}
+      caixa();
       G.o.innerHTML='<div class="x8box"><div class="x8mid x8c">'+nex('pensar',120,'x8think')+'<h1 style="font-size:24px">A ligar à tua conta…</h1><p class="x8sub">Pode demorar uns segundos com a internet lenta.</p></div><div class="x8dock"><button type="button"class="x8lk" id="x8-offl">Continuar sem ligação</button></div></div>';
       let skip=false;const b=document.getElementById('x8-offl');if(b)b.onclick=()=>{skip=true;};
       const t0=Date.now();while(!skip&&Date.now()-t0<25000&&!(fbUser&&!isAnon()))await new Promise(r=>setTimeout(r,300));
@@ -63,9 +67,9 @@ async function gate(){
       ok=!!fbUser;}
     if(ok){await Promise.all([loadCfg(),pullConsent()]);}}
   G.list=needs();if(!G.list.length){if(G.o){G.o.remove();G.o=null;}afterGate();return;}
-  G.total=G.list.length;G.goal=ME.goal||15;G.cor=ME.cor||0;
-  if(!G.o){G.o=document.createElement('div');G.o.className='x8g';G.o.id='x8onb';G.o.setAttribute('role','dialog');G.o.setAttribute('aria-modal','true');G.o.setAttribute('aria-label','Visita guiada da Pronex_Study');document.body.appendChild(G.o);}
-  render();}
+  G.total=G.list.length;G.goal=hasProfile?ME.goal||15:5;/* 9.6: quem chega começa em 5 por dia; ao fim de três dias seguidos cumpridos, O meu estudo propõe subir */G.cor=ME.cor||0;
+  caixa();render();}
+function caixa(){if(G.o)return;G.o=document.createElement('div');G.o.className='x8g';G.o.id='x8onb';G.o.setAttribute('role','dialog');G.o.setAttribute('aria-modal','true');G.o.setAttribute('aria-label','Entrada na PRONEX');document.body.appendChild(G.o);}
 function next(){G.err='';G.busy=false;G.back=false;if(isFB()&&!isAnon()&&LS.get('x8-consent-dono','')!==uid&&G.pulled!==uid){G.pulled=uid;pullConsent().then(next);return;}G.list=needs();if(!G.list.length){finish();return;}
   if(G.list[0]==='perfil'&&HAS_FB()&&fbUser&&typeof perfisLoaded!=='undefined'&&!perfisLoaded&&(G.wait=(G.wait||0)+1)<16){G.o.innerHTML='<div class="x8box"><div class="x8mid x8c">'+nex('pensar',120,'x8think')+'<p class="x8sub">A carregar o teu perfil…</p></div></div>';setTimeout(next,250);return;}
   render();}
@@ -203,7 +207,7 @@ function allNotifs(){const rs=readSet();const loc=localNotifs().map(n=>Object.as
   const lk=NTL.map(n=>({id:n.id,lk:true,t:n.texto||'',p:'Trabalhos e Comunidade',ts:n.em||0,novo:!n.lido,href:destinoL(n.alvo),peca:n.alvo&&(n.alvo.t==='pedido'||n.alvo.t==='vaga')?'trabalhos':'comunidade'}));
   return loc.concat(rem.concat(lk).sort((a,b)=>b.ts-a.ts));}
 function unread(){return allNotifs().filter(n=>n.novo).length;}
-function bellHTML(){const n=unread();return'<button type="button"class="x8bell" data-x8bell aria-label="Notificações'+(n?', '+n+' por ler':'')+'">'+ic('bell')+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</button>';}
+function bellHTML(){const n=unread();return'<button type="button"class="x8bell" data-x8bell aria-label="Avisos'+(n?', '+n+' por ver':'')+'">'+ic('bell')+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</button>';}
 function renderBell(){const n=unread();document.querySelectorAll('[data-x8bell]').forEach(b=>b.outerHTML=bellHTML());document.querySelectorAll('[data-x8bell]').forEach(b=>b.onclick=()=>openNotifs());pintarMenu();
   try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge();}}catch(e){}}
 function sysNotify(n){if(LS.get('x8-push','')!=='1'||!('Notification' in window)||Notification.permission!=='granted')return;
@@ -222,7 +226,7 @@ function openNotifs(keep){const list=allNotifs();const hoje=new Date();hoje.setH
   if(!list.length)h+='<div class="x8empty">'+nex('dormir',110,'x8sleep')+'<b>Tudo em dia</b><p>Avisos do estudo, dos trabalhos e da comunidade aparecem todos aqui.</p></div>';
   else{if(a.length)h+='<div class="x8sec">Hoje</div>'+a.map(card).join('');if(b.length)h+='<div class="x8sec">Antes</div>'+b.map(card).join('');}
   if(!keep)closeSheet8();let sh=document.querySelector('.x8sheet.nt');
-  if(!sh){const bg=document.createElement('div');bg.className='x8sheet-bg';bg.onclick=()=>{lerTodos();closeSheet8();renderBell();};document.body.appendChild(bg);sh=document.createElement('div');sh.className='x8sheet nt';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Notificações');document.body.appendChild(sh);}
+  if(!sh){const bg=document.createElement('div');bg.className='x8sheet-bg';bg.onclick=()=>{lerTodos();closeSheet8();renderBell();};document.body.appendChild(bg);sh=document.createElement('div');sh.className='x8sheet nt';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Avisos');document.body.appendChild(sh);}
   sh.innerHTML=h;if(!sh.querySelector('.x17nx')){(sh.querySelector('.x8sh')||sh).insertAdjacentHTML('beforeend','<button type="button"class="x17nx" aria-label="Fechar">'+pxIco('fechar',20)+'</button>');sh.querySelector('.x17nx').onclick=()=>{lerTodos();closeSheet8();renderBell();};}
   sh.querySelectorAll('a.x8n').forEach(a=>a.addEventListener('click',()=>lerTodos()));
   const ra=sh.querySelector('#x8-rall');if(ra)ra.onclick=()=>{lerTodos();renderBell();openNotifs(true);};
@@ -236,8 +240,8 @@ function openNotifs(keep){const list=allNotifs();const hoje=new Date();hoje.setH
 const D8={open:false,t:'',p:'',err:'',busy:false};
 const needVerify=()=>HAS_FB()&&!!fbUser&&!isAnon()&&!!fbUser.email&&!fbUser.emailVerified;
 function settingsHTML(){const em=+LS.get('x8-consent-em',0);const pushOn=LS.get('x8-push','')==='1'&&'Notification' in window&&Notification.permission==='granted';
-  let h='<div class="x8card"><h2>Notificações</h2><div><div class="x8row"><div class="rt"><b>Avisos no dispositivo</b><span>Avisos do professor e versões novas, mesmo com a app fechada.</span></div><label class="x8sw"><input type="checkbox" id="x8-s-push"'+(pushOn?' checked':'')+' aria-label="Avisos no dispositivo"><i></i></label></div>'+
-    '<div class="x8row"><div class="rt"><b>Central de notificações</b><span>Vê tudo o que recebeste.</span></div><button type="button"class="x8p gh sm" id="x8-s-nt">Abrir</button></div></div></div>';
+  let h='<div class="x8card"><h2>Avisos</h2><div><div class="x8row"><div class="rt"><b>Avisos no dispositivo</b><span>Respostas, propostas e versões novas, mesmo com a app fechada.</span></div><label class="x8sw"><input type="checkbox" id="x8-s-push"'+(pushOn?' checked':'')+' aria-label="Avisos no dispositivo"><i></i></label></div>'+
+    '<div class="x8row"><div class="rt"><b>Todos os avisos</b><span>Vê tudo o que recebeste.</span></div><button type="button"class="x8p gh sm" id="x8-s-nt">Abrir</button></div></div></div>';
   h+='<div class="x8card"><h2>Privacidade e dados</h2><div class="x8kv"><span>Termos aceites</span><b>versão '+esc(LS.get('x8-consent','—'))+(em?' · '+new Date(em).toLocaleDateString('pt-PT'):'')+'</b><span>Conta</span><b>'+esc(fbUser&&fbUser.email||(isAnon()?'automática':'—'))+'</b></div><div>'+
     '<div class="x8row"><div class="rt"><b>Descarregar os meus dados</b><span>Ficheiro com o teu perfil, progresso, publicações e conversas.</span></div><button type="button"class="x8p gh sm" id="x8-s-exp">'+ic('download',18)+'Descarregar</button></div>'+
     [['privacidade','Política de Privacidade','O que guardamos e porquê'],['termos','Termos de Utilização','As regras de uso da app'],['regras','Regras da comunidade','Como nos tratamos uns aos outros'],['licencas','Licenças','Fontes e software de terceiros']].map(([f,t,s])=>'<div class="x8row"><a class="rt" href="'+LEGAL_BASE+f+'.html" target="_blank" rel="noopener"><b>'+t+'</b><span>'+s+'</span></a>'+ic('doc',18)+'</div>').join('')+'</div></div>';
@@ -263,7 +267,7 @@ function bindSettings(el){const $=id=>el.querySelector('#'+id);
   const go2=$('x8-del-go');if(go2)go2.onclick=()=>deleteMine();}
 function plain(v){if(v==null)return v;if(typeof v.toMillis==='function')return new Date(v.toMillis()).toISOString();if(Array.isArray(v))return v.map(plain);if(typeof v==='object'){const o={};Object.keys(v).forEach(k=>o[k]=plain(v[k]));return o;}return v;}
 async function exportMine(btn){btn.disabled=true;const old=btn.innerHTML;btn.textContent='A preparar…';
-  const out={app:'Pronex_Study',versao:APP_VERSION,exportadoEm:new Date().toISOString(),nota:'Cópia dos teus dados pessoais (art. 15.º e 20.º do RGPD).',perfil:Object.assign({},ME),consentimento:{versao:LS.get('x8-consent',''),em:+LS.get('x8-consent-em',0)||null},progresso:{respostas:st.ans,sessaoAtual:st.sess||null},historico:HIST,tutor:TUTOR,nuvem:{}};
+  const out={app:'Pronex_Study',versao:APP_VERSION,exportadoEm:new Date().toISOString(),nota:'Cópia dos teus dados pessoais (art. 15.º e 20.º do RGPD).',perfil:Object.assign({},ME),consentimento:{versao:LS.get('x8-consent',''),em:+LS.get('x8-consent-em',0)||null},progresso:{respostas:st.ans,sessaoAtual:st.sess||null},historico:HIST,tutor:TUTOR,caderno:typeof EXE==='undefined'?null:EXE.tudo(),nuvem:{}};
   if(isFB()){const F=FB.Fs,n=out.nuvem;
     for(const p of ['perfis/'+uid,'utilizadores/'+uid,'consent/'+uid,'premios/'+uid]){try{const s=await F.getDoc(fdoc(p));if(s.exists())n[p]=plain(s.data());}catch(e){}}
     try{const s=await F.getDocs(fcol('data/users/'+uid));n['data/users/'+uid]={};s.docs.forEach(d=>n['data/users/'+uid][d.id]=plain(d.data()));}catch(e){}
@@ -299,6 +303,7 @@ async function deleteMine(){const {Au,auth}=FB,F=FB.Fs,u=auth.currentUser;const 
   try{const fica=await F.getDocs(F.query(fcol('posts'),F.where('uid','==',uid),F.limit(1)));if(!fica.empty)FALHAS++;}catch(e){FALHAS++;}
   if(FALHAS){D8.busy=false;toast('Não foi possível apagar tudo. Verifica a internet e tenta outra vez.');setTimeout(()=>location.reload(),3500);return;}
   try{['x10-fc','x11-goal','x11-calc','x11-focus','x11-lv','x11-msg','x12-top','x12-chest','x12-spent','x12-own','x12-skin','x12-men','x12-du','x12-notop','x21-dw','x21-cores','x21-wsum','x19-dp'].forEach(k=>localStorage.removeItem(k));}catch(e){}
+  try{EXE.apaga();const o=JSON.parse(localStorage.getItem('x96-dias')||'{}')||{};delete o[uid];localStorage.setItem('x96-dias',JSON.stringify(o));}catch(e){}
   try{await Au.deleteUser(u);}catch(e){}
   try{(typeof LOCAL_KEYS==='function'?LOCAL_KEYS():[]).forEach(k=>localStorage.removeItem(k));['x8-consent','x8-consent-em','x8-turma','x8-hi','x8-lidas','x8-nt-last','x8-push','x8-vlater'].forEach(k=>localStorage.removeItem(k));localStorage.removeItem(KEY);}catch(e){}
   document.body.insertAdjacentHTML('beforeend','<div class="x8force" style="z-index:99999"><div>'+nex('triste',120)+'<h1>Conta apagada</h1><p>Os teus dados foram apagados. Obrigado por teres estudado connosco.</p><button type="button" class="x8p w" data-recarregar>Fechar</button></div></div>');}

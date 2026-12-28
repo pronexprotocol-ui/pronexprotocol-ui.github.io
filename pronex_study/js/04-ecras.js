@@ -186,9 +186,9 @@ function renderPlay(){
   document.getElementById('segs').innerHTML=S.list.map(([t,n],i)=>{const g=st.ans[K(t,n)];return'<i data-i="'+i+'" class="'+(g===undefined?'':g===ex(t,n).a?'ok':'bad')+(i===S.i?' cur':'')+'" title="Exercício '+(i+1)+'"></i>';}).join('');
   document.querySelectorAll('#segs i').forEach(x=>x.onclick=()=>{S.i=+x.dataset.i;aiState=null;save();loadPad();renderPlay();});
   const ajudas=given!==undefined?'':'<div class="aj-l" role="group" aria-label="Ajudas para este exercício">'+(S.kind==='sim'?'':AJUDA.botao((S.pista||{})[k]||0)+'<button type="button" class="aj-b" id="p-mat">'+pxPeca('aula',34)+'<span>Matéria</span></button>')+INSTR.barra('mat',k)+'</div>';
-  let h='<div class="qtag"><span class="qname">'+esc(TY.n)+'</span>'+((S.combo||0)>=2?'<span class="combo'+(isJust&&given===E.a?' hot':'')+'" style="margin-left:auto">'+IC.flame+S.combo+' seguidas</span>':'')+'</div>'+ajudas+'<div class="ctx">'+E.c+'</div><p class="q">'+E.q+'</p><div class="opts">';
+  let h='<div class="qtag"><span class="qname">'+esc(TY.n)+'</span>'+((S.combo||0)>=2?'<span class="combo'+(isJust&&given===E.a?' hot':'')+'" style="margin-left:auto">'+IC.flame+S.combo+' seguidas</span>':'')+'</div>'+ajudas+'<div class="ctx">'+E.c+'</div>'+EXE.botaoOuvir('p','Ouvir a pergunta')+'<p class="q">'+E.q+'</p><div class="opts">';
   E.o.forEach((o,j)=>{let cl='opt';if(given!==undefined){if(j===E.a)cl+=' ok';else if(j===given)cl+=' bad';if(isJust&&j===given)cl+=' just';}
-    h+='<button type="button" class="'+cl+'" data-j="'+j+'"'+(given!==undefined?' disabled':'')+'><span class="let">'+'ABCD'[j]+'</span><span>'+o+'</span></button>';});
+    h+='<button type="button" class="'+cl+'" data-j="'+j+'"'+(given!==undefined?' disabled':'')+'>'+(given!==undefined&&(j===E.a||j===given)?EXE.sinal('',j===E.a?'ok':'bad'):'<span class="let">'+'ABCD'[j]+'</span>')+'<span>'+o+'</span></button>';});
   h+='</div>';
   /* 7.0: três pistas antes de responder, iguais às das outras matérias (js/ajuda.js) */
   const np=(S.pista||{})[k]||0;if(given===undefined&&S.kind!=='sim')h+=AJUDA.painel(AJUDA.pistasMat(c.t,E),np);/* a barra das ajudas vem antes da pergunta, como nas outras matérias (js/instrumentos.js) */
@@ -319,8 +319,8 @@ function renderProfile(){
   /* 5.0: o cabeçalho do perfil é o mesmo aqui e em Trabalhos (comum/pronex.js): estudo e trabalhos lado a lado */
   const tr=(pxResumoDe('freelancer')||{}).perfil||{},lg=typeof tierOf==='function'?tierOf(weekXP()).name:'Bronze';
   let h=pxCabecalho({avatar:avatar(ME.nick||'?',ME.cor,'lg',ME.foto),nome:ME.nick||'Sem perfil',linha:esc([ME.curso,ME.escola].filter(Boolean).join(', ')||'Completa o teu perfil'),bio:ME.bio||'',
-    fichas:'<button type="button" class="x10chip" aria-label="Ver as ligas">Liga '+esc(lg)+'</button>',
-    nums:[[S.streak,S.streak===1?'dia seguido':'dias seguidos'],[pxNum(S.xp),'XP'],[pxNum(S.total),S.total===1?'exercício':'exercícios']].concat(S.total?[[Math.round(S.ok/S.total*100)+'%','acerto']]:[],tr.concluidos?[[tr.concluidos,tr.concluidos===1?'trabalho':'trabalhos','','../pronex_link/#perfil']]:[])});
+    fichas:'<button type="button" class="x10chip" aria-label="Liga '+esc(lg)+': ver as ligas">Liga '+esc(lg)+'</button>',
+    nums:[[S.streak,S.streak===1?'dia seguido':'dias seguidos'],[pxNum(S.xp),'XP'],[pxNum(S.total),S.total===1?'exercício':'exercícios']].concat(S.total>=20?[[Math.round(S.ok/S.total*100)+'%','acerto']]:[]/* 9.6: com menos de 20 respostas a percentagem não diz nada, tal como no ranking */,tr.concluidos?[[tr.concluidos,tr.concluidos===1?'trabalho':'trabalhos','','../pronex_link/#perfil']]:[])});
   h+='<div class="sect"><div class="seg" role="group">'+[['stats','Resumo'],['hist','Histórico'],['edit','Editar'],['defs','Definições'],['acc','Conta']].concat(isOwner&&BACKEND==='firebase'?[['adm','Painel']]:[]).map(([k,n])=>'<button type="button" data-pt="'+k+'" aria-pressed="'+(profTab===k)+'">'+n+'</button>').join('')+'</div>';
   if(profTab==='stats'){
     h+='<h2>Conquistas</h2><div class="badges">'+BADGES.map(b=>{const ok=b.ok();return'<div class="badge'+(ok?'':' locked')+'"><span class="bi">'+IC[b.ic]+'</span><b>'+b.n+'</b><span>'+b.d+'</span></div>';}).join('')+'</div>';
@@ -461,7 +461,7 @@ let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];
   if(updWaiting)parts.push('<div class="upd"><div><b>Nova versão disponível</b><span>Atualiza para teres as últimas melhorias.</span></div><button type="button" class="btn cy sm" id="upd-go">Atualizar</button><button type="button" class="btn ghost sm" id="upd-no">Depois</button></div>');
-  else if(installEvt&&view!=='home')parts.push('<div class="upd"><div><b>Instala a '+pxNome()+'<em class="so-ler"> PRONEX</em></b><span>Fica no ecrã principal e funciona sem internet.</span></div><button type="button" class="btn pri sm" id="ins-go">Instalar</button><button type="button" class="btn ghost sm" id="ins-no">Agora não</button></div>');
+  else if(installEvt&&view!=='home')parts.push('<div class="upd"><div><b>Instala a '+pxNome()+'<em class="so-ler"> PRONEX</em></b><span>Fica no ecrã principal. Estudar funciona sem internet.</span></div><button type="button" class="btn pri sm" id="ins-go">Instalar</button><button type="button" class="btn ghost sm" id="ins-no">Agora não</button></div>');
   b.innerHTML=parts.join('');b.hidden=!parts.length;
   const $=id=>b.querySelector('#'+id);
   if($('upd-go'))$('upd-go').onclick=()=>{$('upd-go').disabled=true;$('upd-go').textContent='A atualizar…';const w=(typeof SWREG!=='undefined'&&SWREG&&SWREG.waiting)||updWaiting;if(w)w.postMessage('skipWaiting');setTimeout(()=>location.reload(),4000);};
@@ -508,7 +508,7 @@ function installCardHTML(){
   let dismissed=false;try{dismissed=localStorage.getItem('ps-inst-x')===today();}catch(e){}
   if(dismissed)return'';
   const cores=['#FF7F66','#35D6A4','#fff','#FF8CC6','#FFCC33','#8A6BFF','#35D6A4','#fff','#FF7F66','#8A6BFF','#FFCC33','#FF8CC6'];
-  return'<div class="instcard"><div class="inst-t"><b>Instala a '+pxNome()+'<em class="so-ler"> PRONEX</em></b><span>Fica no ecrã principal, abre com um toque e funciona sem internet.</span></div><div class="inst-f" aria-hidden="true"><div>'+cores.map(c=>'<i style="background:'+c+'"></i>').join('')+'</div><img src="../comum/marca/icone-192.png" alt="" width="92" height="92"></div><div class="instb"><button type="button" class="btn pri sm" id="inst-go">Instalar</button><button type="button" class="btn sm" id="inst-x">Agora não</button></div></div>';
+  return'<div class="instcard"><div class="inst-t"><b>Instala a '+pxNome()+'<em class="so-ler"> PRONEX</em></b><span>Fica no ecrã principal e abre com um toque. Estudar funciona sem internet.</span></div><div class="inst-f" aria-hidden="true"><div>'+cores.map(c=>'<i style="background:'+c+'"></i>').join('')+'</div><img src="../comum/marca/icone-192.png" alt="" width="92" height="92"></div><div class="instb"><button type="button" class="btn pri sm" id="inst-go">Instalar</button><button type="button" class="btn sm" id="inst-x">Agora não</button></div></div>';
 }
 function bindInstall(el){
   const g=el.querySelector('#inst-go');if(g)g.onclick=doInstall;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- 1.36: política de segurança. Só correm scripts da própria app e das CDN listadas; um script escrito numa mensagem,
      num nome ou numa publicação não corre. Se mudares o script do tema (abaixo), atualiza o sha256 (ver ESTRUTURA.md). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yZ9JXA6tP2sk4bWPV3WnKnEEjqoTQO2w5Sdg9bZTMJk=' https://www.gstatic.com https://apis.google.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https: wss: http://localhost:* http://127.0.0.1:*; frame-src 'self' https://www.youtube-nocookie.com https://pronex-study.firebaseapp.com https://*.google.com https://apis.google.com http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-loQ85jKqe1sTSlVdXR9YWXpvsivza5ZN9xnIePyhXMY=' https://www.gstatic.com https://apis.google.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://cdn.jsdelivr.net https://pt.wikipedia.org https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com http://localhost:* http://127.0.0.1:*; frame-src 'self' https://www.youtube-nocookie.com https://pronex-study.firebaseapp.com https://*.google.com https://apis.google.com http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>PRONEX</title>
 <meta name="description" content="PRONEX: aulas curtas, exercícios e cartões de memória de dez matérias, do 10.º ano à universidade.">
@@ -39,7 +39,7 @@
      Sem isto, a política de segurança acima faz o navegador pedir um ficheiro de cada vez (27 seguidos). -->
 <link rel="preload" as="style" href="css/app.css?v=9.5.1"><link rel="preload" as="style" href="../comum/estilo.css?v=9.5.1"><link rel="preload" as="style" href="css/marca.css?v=9.5.1"><link rel="preload" as="style" href="../comum/pronex.css?v=9.5.1"><link rel="preload" as="style" href="css/aulas.css?v=9.5.1">
 <script defer src="config.js?v=9.5.1"></script>
-<script>/* 1.26: tema aplicado antes da primeira pintura */try{if(sessionStorage.getItem('pronex-splash')==='1')document.documentElement.classList.add('visto');var _t=JSON.parse(localStorage.getItem('x13-theme')||'"escuro"'),_l=_t==='claro'||(_t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches);if(_l){document.documentElement.classList.add('x13light');document.documentElement.style.colorScheme='light';var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content','#F4F6FF');}}catch(e){}</script>
+<script>/* 1.26: tema aplicado antes da primeira pintura */try{if(sessionStorage.getItem('pronex-splash')==='1')document.documentElement.classList.add('visto');if(!localStorage.length)localStorage.setItem('pronex-tema-comum','auto');var _c=localStorage.getItem('pronex-tema-comum'),_t=_c||JSON.parse(localStorage.getItem('x13-theme')||'"escuro"'),_l=_t==='claro'||(_t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches);if(_l){document.documentElement.classList.add('x13light');document.documentElement.style.colorScheme='light';var _m=document.querySelector('meta[name="theme-color"]');if(_m)_m.setAttribute('content','#F4F6FF');}}catch(e){}</script>
 <link rel="stylesheet" href="css/nova.css?v=9.5.1">
 <link rel="stylesheet" href="css/disciplinas.css?v=9.5.1">
 </head>
@@ -148,6 +148,7 @@
 <script defer src="js/disciplinas.js?v=9.5.1"></script>
 <script defer src="js/aulas.js?v=9.5.1"></script>
 <script defer src="js/ajuda.js?v=9.5.1"></script>
+<script defer src="js/exercicio.js?v=9.5.1"></script>
 <script defer src="js/instrumentos.js?v=9.5.1"></script>
 <script defer src="js/nex-app.js?v=9.5.1"></script>
 <script defer src="js/nex.js?v=9.5.1"></script>

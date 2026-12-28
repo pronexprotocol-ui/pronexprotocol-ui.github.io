@@ -61,7 +61,9 @@ let PERFIS={},perfisLoaded=false; // uid -> perfil público
 const saveHistLocal=()=>{try{localStorage.setItem(HKEY,JSON.stringify(HIST));}catch(e){}};
 const saveMeLocal=()=>{try{localStorage.setItem(PKEY,JSON.stringify(ME));}catch(e){}};
 const allItems=()=>HIST.flatMap(d=>d.items||[]);
-const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+/* 9.6: os dias contam sempre pela hora de Lisboa, para a sequência, as missões e as ligas mudarem à mesma hora para toda a gente (e não com o fuso ou o relógio do telemóvel) */
+const HLX=(()=>{try{const f=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'});return/^\d{4}-\d\d-\d\d$/.test(f.format(new Date()))?f:null;}catch(e){return null;}})();
+const dstr=d=>HLX?HLX.format(d):d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dstr(new Date());
 let writeQ=Promise.resolve();
 const dayDoc=date=>db.doc('data/users/'+uid+'/dia_'+date);
@@ -69,9 +71,15 @@ function persistDay(date){const day=HIST.find(d=>d.date===date);if(!day)return;s
   if(storeMode!=='db')return;putDay(date,day.items,day.goal||ME.goal||15);}
 /* 1.19: o dia junta-se ao que já está no servidor (arrayUnion) em vez de o substituir:
    dois dispositivos, ou um que esteve sem rede, nunca apagam exercícios um do outro. */
+/* 9.6: um dia com mais de 390 exercícios reparte-se por partes (dia_AAAA-MM-DD, dia_AAAA-MM-DD_2…). Antes ficavam só os 400 mais recentes.
+   Se o servidor ainda não aceitar as partes, os exercícios a mais ficam guardados neste aparelho («x96-dias») e nada se perde. */
+const DIACHEIO={ler:()=>{try{return(JSON.parse(localStorage.getItem('x96-dias')||'{}')||{})[uid]||{};}catch(e){return{};}},
+  por:(date,L)=>{try{const o=JSON.parse(localStorage.getItem('x96-dias')||'{}')||{},m=o[uid]||(o[uid]={});m[date]=dedupeItems((m[date]||[]).concat(L));localStorage.setItem('x96-dias',JSON.stringify(o));}catch(e){}}};
+function juntaDias(L){const m=new Map();L.concat(Object.entries(DIACHEIO.ler()).map(([date,items])=>({date,items}))).forEach(d=>{const a=m.get(d.date);if(a){a.items=a.items.concat(d.items||[]);if(!a.goal&&d.goal)a.goal=d.goal;}else m.set(d.date,{date:d.date,goal:d.goal,items:(d.items||[]).slice()});});return[...m.values()].map(d=>({date:d.date,goal:d.goal,items:dedupeItems(d.items)}));}
 function putDay(date,items,goal){
-  if(BACKEND==='firebase'&&FB&&FB.Fs&&uid&&items.length<=390){const F=FB.Fs;
-    return F.setDoc(fdoc('data/users/'+uid+'/dia_'+date),Object.assign({date,items:F.arrayUnion(...items)},goal?{goal}:{}),{merge:true}).catch(()=>{});}
+  if(BACKEND==='firebase'&&FB&&FB.Fs&&uid&&items.length){const F=FB.Fs,N=390,cheio=items.length>N,P=[];for(let i=0;i<items.length;i+=N)P.push(items.slice(i,i+N));
+    const poe=(k,L)=>F.setDoc(fdoc('data/users/'+uid+'/dia_'+date+(k?'_'+(k+1):'')),Object.assign({date,items:F.arrayUnion(...L)},goal?{goal}:{}),{merge:true}).catch(e=>{if(!cheio||!e||e.code!=='permission-denied')return;if(k<4)return poe(k+1,L);DIACHEIO.por(date,L);});
+    return Promise.all(P.map((L,k)=>poe(k,L)));}
   const body={date,items:items.slice(-400)};if(goal)body.goal=goal;writeQ=writeQ.then(()=>dayDoc(date).set(body)).catch(()=>{});return writeQ;}
 const dedupeItems=a=>{const m=new Map();a.forEach(i=>{if(i)m.set(i.ts+'|'+i.q,i);});return[...m.values()].sort((x,y)=>N0(x.ts)-N0(y.ts));};
 const N0=v=>Number.isFinite(+v)?+v:0;
@@ -137,13 +145,13 @@ function startDbSync(){
     if(first&&MYP&&MYP.nick&&!hasProfile){ME=Object.assign(ME,{nick:MYP.nick||'',curso:MYP.curso||'',escola:MYP.escola||'',escolaPub:!!MYP.escola,bio:MYP.bio||'',foto:MYP.foto||'',cor:MYP.cor|0,goal:MYP.goal||15,ranking:MYP.ranking!==false,ai:MYP.ai|0,sent:!!MYP.sent});hasProfile=true;st.onb=true;save();saveMeLocal();refresh();}
     if(first){lastSync='';syncProfile();}},()=>{MYP=null;}));
   SUBS.push(db.collection('data/users/'+uid).onSnapshot(snap=>{
-    HISTSRV=!(snap.metadata&&snap.metadata.fromCache);const remote=snap.docs.filter(d=>d.id.indexOf('dia_')===0).map(d=>d.data()).filter(x=>x&&x.date).map(d=>({date:d.date,goal:d.goal,items:dedupeItems(d.items||[])}));
+    HISTSRV=!(snap.metadata&&snap.metadata.fromCache);const remote=juntaDias(snap.docs.filter(d=>d.id.indexOf('dia_')===0).map(d=>d.data()).filter(x=>x&&x.date));
     /* 1.21: «repetido» passa a ser da conta: o que a conta já fez noutro dispositivo também conta como feito */
     try{st.seen=st.seen||{};remote.forEach(d=>(d.items||[]).forEach(i=>{if(i&&i.k)st.seen[i.k]=1;}));}catch(e){}
     const wasLocal=storeMode!=='db';storeMode='db';
     if(wasLocal){HIST.forEach(ld=>{const r=remote.find(x=>x.date===ld.date);
       if(!r){remote.push({date:ld.date,goal:ld.goal,items:ld.items.slice()});putDay(ld.date,ld.items,ld.goal);}
-      else{const seen=new Set(r.items.map(i=>i.ts+'|'+i.q));const extra=ld.items.filter(i=>!seen.has(i.ts+'|'+i.q));if(extra.length){r.items=r.items.concat(extra).sort((a,b)=>a.ts-b.ts);putDay(ld.date,extra,r.goal||ld.goal);}}});}
+      else{const seen=new Set(r.items.map(i=>i.ts+'|'+i.q));const extra=ld.items.filter(i=>!seen.has(i.ts+'|'+i.q));if(extra.length){r.items=r.items.concat(extra).sort((a,b)=>a.ts-b.ts);putDay(ld.date,r.items.length>390?r.items:extra,r.goal||ld.goal);}}});}
     HIST=remote.sort((a,b)=>a.date<b.date?1:-1);saveHistLocal();lastSync='';syncProfile();refreshDados();
   },()=>{storeMode='local';refresh();}));
   /* 1.19: os perfis vêm ordenados (os 300 com mais XP e os 150 com mais XP da semana), em vez dos primeiros 300 por ordem do id */

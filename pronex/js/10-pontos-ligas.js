@@ -96,7 +96,7 @@ const X16=(()=>{
   /* 9.0: a cor do painel é a da liga em que estás */
   const LGCOR=['#FF9A52','#C0B2FF','#FFCC33','#6DBBFF','#35D6A4'];
   function ligaCard(lst){const t=myTier(),g=myGroup(),n=lst.length,z=zona(n),me=lst.findIndex(x=>x.u===uid);
-    let line;if(!g)line=LG?'Entras num grupo na próxima atualização das ligas (todas as madrugadas).':'As ligas começam com a primeira atualização (todas as madrugadas).';
+    let line;if(!g)line=LG?'O teu grupo sai amanhã de manhã. Faz 5 exercícios para entrares.':'A tua liga sai amanhã de manhã. Faz 5 exercícios para entrares.';
     else if(me<0)line='Estás no grupo, mas o teu perfil ainda não carregou.';
     else{const pos=me+1,up=t<4&&pos<=z,down=t>0&&pos>n-z;
       if(up)line='<b>Zona de subida</b> · se ficares nos '+z+' primeiros sobes para a Liga '+TIERN[t+1]+'.';
@@ -113,9 +113,12 @@ const X16=(()=>{
     if(srv>=S.xp&&wsrv<Math.min(week(),srv))return'<div class="x16sync" role="status">A enviar os pontos desta semana para o ranking: '+wsrv.toLocaleString('pt-PT')+' de '+week().toLocaleString('pt-PT')+' XP…</div>';
     if(srv<S.xp)return'<div class="x16sync" role="status">A enviar os teus pontos para o ranking: '+srv.toLocaleString('pt-PT')+' de '+S.xp.toLocaleString('pt-PT')+' XP…</div>';
     return'';}
+  /* 9.6: na segunda-feira de manhã ainda não há pontos: mostra-se o pódio da semana passada */
+  function passada(){const w=weekId(Date.now()-7*864e5),P=Object.entries(PERFIS||{}).map(([u,p])=>({u,p,s:!p||p.ranking===false||p.banned||!p.nick?0:p.wk===w?N(p.wxp):p.pwk===w?N(p.pwxp):0})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3);if(!P.length)return'';
+    return'<h2 class="x21h">O pódio da semana passada</h2><div class="x16list">'+P.map((x,i)=>'<button type="button" class="x16row t'+(i+1)+'" data-user="'+esc(x.u)+'"><span class="x16pos">'+(i+1)+'</span>'+avatar(x.p.nick,x.p.cor,'',x.p.foto)+'<div class="x16nm"><b>'+esc(x.p.nick)+'</b><span>'+sub(x.u,x.p)+'</span></div><span class="x16sc">'+x.s.toLocaleString('pt-PT')+' XP</span></button>').join('')+'</div>';}
   function rankHTML(){
     /* 1.33: sem grupo de liga (ainda não foi feito), mostra-se o ranking da turma desta semana em vez de um ecrã vazio */
-    let semGrupo='';if(R.mode==='liga'&&!list().length){R.mode='week';semGrupo='<div class="x16sync" role="status">O teu grupo da liga é feito de madrugada. Até lá, vês o ranking desta semana.</div>';}
+    let semGrupo='';if(R.mode==='liga'&&!list().length){R.mode='week';semGrupo='<div class="x16sync" role="status">O teu grupo da liga sai amanhã de manhã. Até lá, vês o ranking desta semana.</div>';}
     const lst=list(),prev=snap(lst),me=lst.findIndex(x=>x.u===uid);
     if(R.mode==='week'&&me>=0)L.set('x16-wpos',{wk:weekId(Date.now()),p:me+1});
     let h=ligaCard(R.mode==='liga'?lst:ligaList());
@@ -125,6 +128,7 @@ const X16=(()=>{
     if(gr[2].length>1)h+='<div class="x20sub" role="tablist" aria-label="'+gr[1]+'">'+gr[2].map(k=>'<button type="button" role="tab" data-x16m="'+k+'" aria-selected="'+(R.mode===k)+'">'+({week:'Esta semana',month:'Este mês',all:'Desde sempre',acc:'Acerto',seq:'Sequência',tema:'Por disciplina'})[k]+'</button>').join('')+'</div>';
     if(R.mode==='tema')h+='<div class="x16f">'+RDISC.map(t=>'<button type="button" class="x16c" data-x16t="'+t+'" aria-pressed="'+(R.tema===t)+'"'+(RCURTO[t]?' aria-label="'+t+'"':'')+'>'+(RCURTO[t]||t)+'</button>').join('')+'</div>';
     h+=semGrupo+syncLine();
+    if(!lst.length&&R.mode==='week')h+=passada();
     if(!lst.length)h+='<div class="x8empty">'+NEX8('dormir',100)+'<b>'+(R.mode==='acc'?'Ainda ninguém tem 20 exercícios':R.mode==='liga'?'Ainda não tens grupo':'Ainda ninguém está aqui')+'</b><p>'+(R.mode==='acc'?'Quem fizer 20 exercícios entra neste ranking.':R.mode==='liga'?'Os grupos são feitos de madrugada. Vê o ranking da semana.':'Faz exercícios para ganhar XP e aparecer em primeiro.')+'</p><button class="x8p l sm" type="button" data-ir="home">Fazer exercícios agora</button></div>';
     else{const n=lst.length,z=zona(n),t=myTier();
       if(R.mode!=='liga'&&lst.length>=3&&lst[2].s>0){const pc=(x,i)=>'<button type="button" class="x16pc x16p'+(i+1)+'" data-user="'+esc(x.u)+'">'+(i===0?pxPeca('trofeu',54):'')+avatar(x.p.nick,x.p.cor,i===0?'lg':'',x.p.foto)+'<b>'+esc(x.p.nick)+(x.u===uid?' (tu)':'')+'</b><small>'+unit(x.s)+'</small><div class="x16step"><span>'+(i+1)+'</span></div></button>';
@@ -142,7 +146,6 @@ const X16=(()=>{
         if(R.mode==='liga'&&t>0&&i===n-z&&n-z>0)rows+='<div class="x16zl down">Descem para a Liga '+TIERN[t-1]+'</div>';rows+=row(x,i);});
       h+='<div class="x16list">'+rows+'</div>';
       if(me>=0)h+='<div class="x16mine" aria-hidden="true">'+row(lst[me],me,' sticky').replace('<button type="button" ','<button type="button" tabindex="-1" ')+'</div>';}
-    h+='<p class="hint">'+HINT[R.mode]+' Podes sair do ranking nas Definições do teu perfil.</p>';
     /* 1.20: convidar a turma direto do ranking (código QR) */
     h+='<button type="button" class="x20inv" id="x20-inv"><img src="icons/qr.png" alt="" width="56" height="56"><span><b>Falta alguém para competir contigo?</b><small>Mostra o código QR ou envia o link da app.</small></span></button>';return h;}
   function bindRank(el){const r=()=>renderComm();
@@ -153,7 +156,7 @@ const X16=(()=>{
     el.querySelectorAll('.x16pod [data-user],.x16row[data-user]').forEach(b=>b.onclick=()=>openUser(b.dataset.user));
     const lad=el.querySelector('#x16-lad');if(lad)lad.onclick=ladder;const pt=el.querySelector('#x16-pts');if(pt)pt.onclick=points;}
   function ladder(){const t=myTier();const s=X11.sheet('Como funcionam as ligas','<p class="x8sub" style="margin:0 0 12px">Cada semana ficas num grupo de até 12 colegas da mesma liga. Conta o XP que ganhas de segunda a domingo. No fim da semana, os primeiros sobem de liga (e ganham 15 moedas) e os últimos descem.</p><div class="x16ligas big">'+TIERN.map((n,i)=>'<div class="'+(i===t?'me':'')+'">'+X10.emblem(n,44)+'<b class="x16tc" style="--tc:'+TIERC[i]+'">Liga '+n+'</b><span>'+(i===0?'Começam todos aqui':'Sobe-se da Liga '+TIERN[i-1])+'</span>'+(i===t?'<em>Estás aqui</em>':'')+'</div>').join('')+'</div>'+
-    '<div class="x16tbl" style="margin-top:12px"><div><span>Grupo com 9 ou mais</span><b>sobem 3 · descem 3</b></div><div><span>Grupo com 5 a 8</span><b>sobem 2 · descem 2</b></div><div><span>Grupo com menos de 5</span><b>sobe 1 · desce 1</b></div></div><p class="x8sub">Quem fica com 0 XP na semana não sobe. Na Liga Bronze ninguém desce.</p><button type="button" class="x8p w" style="width:100%;margin-top:6px" id="x16-lok">Percebi</button>');
+    '<div class="x16tbl" style="margin-top:12px"><div><span>Grupo com 9 ou mais</span><b>sobem 3 · descem 3</b></div><div><span>Grupo com 5 a 8</span><b>sobem 2 · descem 2</b></div><div><span>Grupo com menos de 5</span><b>sobe 1 · desce 1</b></div></div><p class="x8sub">Quem fica com 0 XP na semana não sobe. Na Liga Bronze ninguém desce.</p><h3 class="x21h">O que conta em cada separador</h3><div class="x16tbl">'+[['A minha liga','liga'],['Esta semana','week'],['Este mês','month'],['Desde sempre','all'],['Acerto','acc'],['Sequência','seq'],['Por disciplina','tema']].map(x=>'<div><span>'+x[0]+'</span><b>'+HINT[x[1]]+'</b></div>').join('')+'</div><p class="x8sub">Podes sair do ranking em Perfil, Definições.</p><button type="button" class="x8p w" style="width:100%;margin-top:6px" id="x16-lok">Percebi</button>');
     s.sh.querySelector('#x16-lok').onclick=s.close;}
   if(typeof X10!=='undefined')X10.ladder=ladder;
 

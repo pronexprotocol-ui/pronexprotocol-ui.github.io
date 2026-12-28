@@ -45,7 +45,7 @@ function rodape(C) {
 
 // a abertura é a mesma das apps (comum/abertura.js) e aparece uma vez por visita; sem JavaScript nunca se mostra (classe «abre»)
 const ABERTURA = r => `<div class="pxs" id="pxs" aria-hidden="true"><img class="pxs-f" src="${r}comum/logo-p.webp" width="87" height="128" alt=""><b class="pxs-n">${pxNomeLetras()}</b><span class="pxs-b"><i></i></span></div>`;
-const TEMA = "(function(){var d=document.documentElement,t;try{t=localStorage.getItem('pronex-tema-comum')||localStorage.getItem('pronex-tema')}catch(e){}if(t==='claro'||t==='light'||(t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light');try{d.classList.add('js');if(sessionStorage.getItem('pronex-splash')!=='1')d.classList.add('abre')}catch(e){}})()";
+const TEMA = "(function(){var d=document.documentElement,t;try{if(!localStorage.length)localStorage.setItem('pronex-tema-comum','auto');t=localStorage.getItem('pronex-tema-comum')||localStorage.getItem('pronex-tema')}catch(e){}if(t==='claro'||t==='light'||(t==='auto'&&matchMedia('(prefers-color-scheme: light)').matches))d.setAttribute('data-theme','light');try{d.classList.add('js');if(sessionStorage.getItem('pronex-splash')!=='1')d.classList.add('abre')}catch(e){}})()";
 function pagina(C, o) {
   const e = C.l === 'en', _ = C._, M = { raiz: C.r, lingua: C.l, tab: 'inicio', sub: o.sub || '', aqui: 'site', avisos: null, outra: C.outra }, url = SITE + (e ? 'en/' : '') + (o.ficheiro === 'index.html' ? '' : o.ficheiro), irma = SITE + (e ? '' : 'en/') + (o.irma === 'index.html' ? '' : o.irma);
   const v = '?v=0';
