@@ -17,7 +17,7 @@ function resumoDoDia(){
   if(saiu){pxResumo(null);return;}
   if(!hasProfile||!ME.nick)return;
   const S=stats(),tent=(f,d)=>{try{const v=f();return v==null?d:v;}catch(e){return d;}};
-  pxResumo({nome:String(ME.nick).slice(0,30),dia:today(),hoje:S.today||0,meta:ME.goal||15,seq:S.streak||0,rever:tent(()=>reviewDue().length,0),teste:tent(()=>testDays(),null),pontos:{},perfil:{nivel:S.lv.n,nome:S.lv.name,xp:S.xp,liga:tent(()=>tierOf(weekXP()).name,'Bronze'),feitos:S.total,acerto:S.total?Math.round(S.ok/S.total*100):null},foco:tent(()=>FOCO.resumo(),null)});
+  pxResumo({nome:String(ME.nick).slice(0,30),dia:today(),hoje:S.today||0,meta:ME.goal||15,seq:S.streak||0,rever:tent(()=>reviewDue().length,0),teste:tent(()=>testDays(),null),pontos:{},perfil:{nivel:S.lv.n,nome:S.lv.name,xp:S.xp,liga:tent(()=>tierOf(weekXP()).name,'Bronze'),feitos:S.total,acerto:S.total?Math.round(S.ok/S.total*100):null,conq:tent(()=>BADGES.filter(b=>b.ok()).map(b=>[b.n,b.d]).slice(0,12),[])},foco:tent(()=>FOCO.resumo(),null)});
 }
 {const _rcR=renderChrome;let t=null;renderChrome=function(){const r=_rcR.apply(this,arguments);clearTimeout(t);t=setTimeout(()=>{try{resumoDoDia();}catch(e){}},400);return r;};}
 {const _lo=logout;logout=function(){pxResumo(null);return _lo.apply(this,arguments);};}

@@ -96,7 +96,7 @@ function imprimirHTML(titulo, corpo) {
     + '<footer>' + esc(APP_NOME) + ' · ' + esc(location.origin + location.pathname) + ' · gerado a ' + esc(dataLonga(Date.now())) + '</footer></body></html>');
   w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch (e) { /* o utilizador imprime à mão */ } }, 350);
 }
-const altoContraste = () => { try { return localStorage.getItem('pl-contraste') === '1'; } catch (e) { return false; } };
+const altoContraste = () => !!pxLeitura.v.c;   // 9.6: vale na app toda (comum/movimento.js)
 
 /* ---------- Modelos próprios e rascunhos guardados (só neste dispositivo) ---------- */
 const LISTA_LOCAL = {
@@ -139,7 +139,7 @@ window.addEventListener('offline', () => { if (gravAntes > 0) pintarGravacao(gra
 function minhasRespostas() { try { const l = JSON.parse(localStorage.getItem('pl-respostas') || '[]'); return Array.isArray(l) ? l.filter(x => typeof x === 'string').slice(0, 5) : []; } catch (e) { return []; } }
 function respostasRapidas() { const m = minhasRespostas(); return [...new Set(m.concat(RESPOSTAS_RAPIDAS))].slice(0, 8); }
 // Poupança de dados: guardada neste dispositivo.
-function poupanca() { try { return localStorage.getItem('pl-poupar') === '1'; } catch (e) { return false; } }
+function poupanca() { return !!pxLeitura.v.d; }
 // Celebração ao concluir um trabalho: um momento curto; sem animação para quem a pediu desligada.
 function celebrar(texto) {
   const d = document.createElement('div'); d.className = 'festa'; d.setAttribute('role', 'status');

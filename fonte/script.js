@@ -41,7 +41,7 @@
     s.addEventListener('error', () => { pronto(); s.remove(); if (meu || performance.now() - clique < 9000) avisa(_('Sem ligação à internet. Toca outra vez.', 'No internet connection. Tap again.')); }); d.head.appendChild(s);
   }
   // o que os botões pedem desce logo a seguir à página, quando não há mais nada para fazer: assim abrem no momento
-  addEventListener('load', () => { if ((navigator.connection || {}).saveData) return; (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => ['icones', 'menu', 'procurar', 'leitor', 'guia'].forEach(n => { const l = d.createElement('link'); l.rel = 'prefetch'; l.href = base + 'comum/' + n + '.js' + carimbo; d.head.append(l); }), { timeout: 4000 }); });
+  addEventListener('load', () => { if ((navigator.connection || {}).saveData || window.pxLeitura && pxLeitura.v.d) return; (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => ['icones', 'menu', 'procurar', 'leitor', 'guia'].forEach(n => { const l = d.createElement('link'); l.rel = 'prefetch'; l.href = base + 'comum/' + n + '.js' + carimbo; d.head.append(l); }), { timeout: 4000 }); });
   // a abertura, uma vez por visita e igual à das apps
   const abre = $('#pxs'); if (abre) { if (raiz.classList.contains('abre')) { try { sessionStorage.setItem('pronex-splash', '1'); } catch (e) { /* sem acesso */ } const ele = $('.cena-n .kz'); if (ele && !calmo) ele.removeAttribute('data-vivo'); carrega('comum/abertura.js', () => window.pxAbertura(() => { if (!ele) return; ele.setAttribute('data-vivo', ''); if (window.pxKzTodos) window.pxKzTodos(); })); } else abre.remove(); }
 
@@ -76,7 +76,7 @@
     const ordem = []; for (const p of [8, 4, 2, 1]) for (let k = 0; k < n; k += p) if (!ordem.includes(k)) ordem.push(k);
     let prox = 0, limite = 0, aDescer = 0; const desce = () => { while (aDescer < 5 && prox < limite) { const k = ordem[prox++]; aDescer++; fetch(ficheiro(k)).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(b => { B[k] = b; prepara(); }).catch(() => { /* sem rede: fica a mais próxima */ }).finally(() => { aDescer--; desce(); }); } };
     return { pede(parte) { limite = Math.max(limite, Math.ceil(n * parte)); desce(); }, vai(k) { k = dentro(Math.round(k)); if (k === agora) return; if (!volta && agora >= 0) sentido = k > agora ? 1 : -1; agora = k; prepara(); pinta(); } };
-  }, rede = navigator.connection || {}, poupa = !!rede.saveData || /2g|3g/.test(rede.effectiveType || '');
+  }, rede = navigator.connection || {}, poupa = !!rede.saveData || !!(window.pxLeitura && pxLeitura.v.d) || /2g|3g/.test(rede.effectiveType || '');
 
   // a cena do início: o Nex tem a peça na palma e, ao deslizar, estende o braço e entrega-a; ela cresce, monta-se e acaba numa página. O movimento persegue a posição da página com suavidade, por isso não salta com a roda do rato nem com um gesto rápido
   const cena = $('#cena');

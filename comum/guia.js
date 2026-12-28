@@ -14,7 +14,7 @@
   var sozinho = function () { var t = null; try { t = sessionStorage.getItem('px-guia'); } catch (e) { /* sem acesso */ } return t === '1' || !navigator.webdriver; };
   function primeira(o) {
     var depois = o.depois || function () { };
-    if (visto('v', o.id) || !sozinho() || !window.pxVideo || navigator.onLine === false) { depois(false); return; }
+    if (visto('v', o.id) || !sozinho() || !window.pxVideo || navigator.onLine === false || (window.pxLeitura && pxLeitura.v.d)) { depois(false); return; }
     marcar('v', o.id); window.pxVideo({ nome: o.video + '-curto', titulo: o.titulo, dois: true, primeira: true, saltar: EN ? 'Skip' : 'Passar à frente', fim: function () { depois(true); } });
   }
 

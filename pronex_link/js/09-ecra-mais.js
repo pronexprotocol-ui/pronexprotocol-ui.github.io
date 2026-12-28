@@ -3,11 +3,10 @@
 'use strict';
 function ecraDefinicoes() {
   const blq = Loja.bloqueados();
-  return '<div class="two"><div class="col">'
+  return pxDefinicoesDe('trabalhos') + '<div class="two"><div class="col">'
     + '<div class="card"><h2>Aparência</h2><div class="seg" role="group" aria-label="Tema"><button type="button" data-a="tema" data-t="escuro" aria-pressed="' + (DB.tema === 'escuro' || !DB.tema) + '">Tema escuro</button><button type="button" data-a="tema" data-t="claro" aria-pressed="' + (DB.tema === 'claro') + '">Tema claro</button><button type="button" data-a="tema" data-t="auto" aria-pressed="' + (DB.tema === 'auto') + '">Como o sistema</button></div>'
-    + '<div class="seg" role="group" aria-label="Tamanho do texto"><button type="button" data-a="texto" data-t="normal" aria-pressed="' + (DB.texto !== 'grande') + '">Texto normal</button><button type="button" data-a="texto" data-t="grande" aria-pressed="' + (DB.texto === 'grande') + '">Texto maior</button></div>'
-    + '<div class="seg" role="group" aria-label="Contraste"><button type="button" data-a="contraste" data-t="0" aria-pressed="' + !altoContraste() + '">Contraste normal</button><button type="button" data-a="contraste" data-t="1" aria-pressed="' + altoContraste() + '">Contraste alto</button></div></div>'
-    + '<div class="card"><h2>Poupar dados</h2><p class="muted">Para usar com dados móveis: as imagens só aparecem quando carregas nelas e as conversas carregam menos mensagens antigas.</p><button type="button" class="btn mini' + (poupanca() ? '' : ' pri') + '" data-a="poupar" aria-pressed="' + poupanca() + '">' + (poupanca() ? 'Desligar a poupança' : 'Ligar a poupança') + '</button></div>'
+    + '</div>'
+    + '<div class="card" id="df-le"><h2>Acessibilidade</h2>' + pxLeituraCartao() + '</div>'
     + '<div class="card"><h2>O que achas da app?</h2><p class="muted">Dez frases rápidas (questionário SUS, usado para medir se uma app é fácil de usar). As respostas são anónimas para quem vê os resultados: só se mostra a média.</p><button type="button" class="btn mini' + (Loja.susFeito() ? '' : ' pri') + '" data-a="sus">' + (Loja.susFeito() ? 'Responder outra vez' : 'Responder (2 minutos)') + '</button></div>'
     + '<div class="card"><h2>Privacidade</h2><p class="muted">O que a app guarda sobre ti, porquê, durante quanto tempo e quem vê.</p><button type="button" class="btn mini" data-a="privacidade">Ler a política de privacidade</button></div>'
     + '<div class="card"><h2>As tuas respostas rápidas</h2><p class="muted">Até 5 frases que usas muito nas conversas, uma por linha. Ficam só neste dispositivo e aparecem antes das da app.</p><form class="form" id="f-respostas"><label class="sr" for="rr-l">Respostas rápidas</label><textarea id="rr-l" rows="3" maxlength="320">' + esc(minhasRespostas().join('\n')) + '</textarea><button type="submit" class="btn mini pri">Guardar</button></form></div>'

@@ -9,7 +9,7 @@ function aplicarTema() {
   const comum = window.pxTemaComum ? window.pxTemaComum() : null; if (comum && DB.tema !== comum) DB.tema = comum;   // 0.19: tema comum ao site e ao Study
   const claro = DB.tema === 'claro' || (DB.tema === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches), h = document.documentElement;
   h.classList.toggle('poupar', poupanca());
-  h.classList.toggle('claro', claro); h.classList.toggle('grande', DB.texto === 'grande'); h.classList.toggle('contraste', altoContraste());
+  h.classList.toggle('claro', claro); h.classList.toggle('contraste', altoContraste());
   const m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', claro ? '#F4F6FF' : '#0A0F2C');
 }
 function pintarBarras() {
@@ -25,17 +25,19 @@ function pintarBarras() {
   $('#demo').innerHTML = (sp ? '<span>' + esc(sp) + '</span>' : Nuvem.ativa() ? '' : '<span>Demonstração. Estás a usar a app como <b>' + esc(eu.nome) + '</b>' + (/[.!?]$/.test(eu.nome) ? '' : '.') + '</span>') + trocar;
 }
 // 5.0: passagens que vêm da outra parte: #perguntar abre «Fazer uma pergunta» já preenchida; #procurar abre a pesquisa com o texto
-let PASSAGEM = /^#(perguntar|procurar|area\/[a-z0-9]{1,12})$/.test(location.hash) ? location.hash : '';
+let PASSAGEM = /^#(perguntar|procurar|perfil-definicoes|area\/[a-z0-9]{1,12})$/.test(location.hash) ? location.hash : '';
 if (PASSAGEM === '#perguntar') NAV = { v: 'estudo', sub: null };
+if (PASSAGEM === '#perfil-definicoes') NAV = { v: 'perfil', sub: null };
 // #area/video (do Início): os pedidos já filtrados por essa área
 if (/^#area/.test(PASSAGEM)) NAV = { v: 'pedidos', sub: null };
 function tratarPassagem() {
   const p = PASSAGEM; if (!p) return; PASSAGEM = '';
+  if (p === '#perfil-definicoes') { F.perfTab = 'defs'; desenhar(true); return; }
   if (/^#area\//.test(p)) { const a = p.slice(6); if (AREAS.some(x => x.id === a)) ACOES['ir-area']({ area: a }); return; }
   if (p === '#perguntar') { PERG = pxPerguntaLer(); F.estSeg = 'duvidas'; if (NAV.v !== 'estudo') ir('estudo'); setTimeout(() => ACOES['nova-duvida'](), 60); }
   else { PROCURA = pxProcuraLer() || ''; setTimeout(() => ACOES.procurar(), 60); }
 }
-window.addEventListener('hashchange', () => { if (/^#(perguntar|procurar|area\/[a-z0-9]{1,12})$/.test(location.hash)) { PASSAGEM = location.hash; if (DB && Loja.eu()) tratarPassagem(); } });
+window.addEventListener('hashchange', () => { if (/^#(perguntar|procurar|perfil-definicoes|area\/[a-z0-9]{1,12})$/.test(location.hash)) { PASSAGEM = location.hash; if (DB && Loja.eu()) tratarPassagem(); } });
 window.pxMenu.abrir = v => ACOES.ir({ v });   // a mesma ação dos outros botões: fecha folhas e repõe os separadores do ecrã
 window.pxMenu.procurar = () => ACOES.procurar({});
 window.pxMenu.avisos = () => ACOES.avisos({});
@@ -46,7 +48,7 @@ function guardarResumo(eu, pontos, avisos) {
   if (!Nuvem.ativa()) return;
   const emCurso = Loja.emCurso(), aTratar = emCurso.filter(p => /^(Tens |Falta |Confirma )/.test(proximoPasso(p))).length;
   const nAv = Loja.avaliacoes(DB.eu).length;
-  window.pxResumo({ nome: String(eu.nome || '').slice(0, 30), trabalhos: emCurso.length, aTratar, avisos, pontos, perfil: { concluidos: Loja.concluidos(DB.eu), media: nAv ? Math.round(Loja.media(DB.eu) * 10) / 10 : 0, portefolio: Loja.portefolio(DB.eu).length, ligacoes: Loja.ligados(DB.eu).length } });
+  window.pxResumo({ nome: String(eu.nome || '').slice(0, 30), trabalhos: emCurso.length, aTratar, avisos, pontos, perfil: { concluidos: Loja.concluidos(DB.eu), media: nAv ? Math.round(Loja.media(DB.eu) * 10) / 10 : 0, portefolio: Loja.portefolio(DB.eu).length, ligacoes: Loja.ligados(DB.eu).length, selos: Loja.selos(DB.eu).map(s => [s.nome, s.desc]) } });
 }
 // Ao mudar de ecrã para um que mostra a rede, pede ao servidor o que mudou (a rede não chega em tempo real).
 let ultimoEcraRede = '';
@@ -57,7 +59,7 @@ function talvezCarregarRede() {
   if (rede && k !== ultimoEcraRede) Nuvem.carregarRede(); ultimoEcraRede = k;
 }
 // 9.0: nas Definições e na Conta vê-se só a lista dos temas
-const TEMA = { tema: '' }, PECAD = { 'Aparência': 'design', 'Poupar dados': 'nuvem', 'O que achas da app?': 'ideia', Privacidade: 'cadeado', 'As tuas respostas rápidas': 'texto', Avisos: 'sino', '«Visto» nas conversas': 'comunidade', 'Alertas de pedidos novos': 'alvo', 'Pessoas bloqueadas': 'cuidado', Ajuda: 'pergunta', 'Alguém te incomoda?': 'cuidado', 'Cópia dos teus dados': 'nuvem', 'Apagar a conta': 'cuidado' };
+const TEMA = { tema: '' }, PECAD = { 'Aparência': 'design', Acessibilidade: 'texto', 'O que achas da app?': 'ideia', Privacidade: 'cadeado', 'As tuas respostas rápidas': 'texto', Avisos: 'sino', '«Visto» nas conversas': 'comunidade', 'Alertas de pedidos novos': 'alvo', 'Pessoas bloqueadas': 'cuidado', Ajuda: 'pergunta', 'Alguém te incomoda?': 'cuidado', 'Cópia dos teus dados': 'nuvem', 'Apagar a conta': 'cuidado' };
 function desenhar(topo) {
   if (!topo && window.pxSossego && pxSossego('desenhar', () => desenhar())) return;   // dados que chegam da rede não trocam o botão debaixo do dedo
   talvezCarregarRede();
@@ -84,6 +86,7 @@ function desenhar(topo) {
   document.body.classList.toggle('chat-aberto', emChat && !!NAV.sub);
   pintarBarras();
   v.innerHTML = NAV.v === 'pedidos' ? ecraPedidos() : NAV.v === 'freelancers' ? ecraRede() : NAV.v === 'estudo' ? ecraEstudo() : NAV.v === 'conversas' ? ecraConversas() : NAV.v === 'perfil' ? ecraPessoa(DB.eu) : NAV.v === 'trabalhos' ? ecraTrabalhos() : ecraInicio();
+  const le = $('#df-le', v); if (le) pxLeituraLigar(le, k => { if (k === 't') Loja.texto(pxLeitura.v.t > 100 ? 'grande' : 'normal'); aplicarTema(); if (k !== 'f') desenhar(); });   // 9.6: letra, contraste e poupança, iguais em toda a app
   if (NAV.v === 'perfil' && !NAV.sub && (F.perfTab === 'defs' || F.perfTab === 'conta')) pxDobrar(v, [...v.querySelectorAll('.perfil-c .card')].filter(c => c.querySelector(':scope>h2')), PECAD, TEMA);
   if (topo && !poupanca()) { v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); } // ao mudar de ecrã, o conteúdo entra com suavidade
   if (poupanca()) v.querySelectorAll('img[loading="lazy"]').forEach(im => { const b = document.createElement('button'); b.type = 'button'; b.className = 'img-poupada'; b.textContent = 'Mostrar imagem'; b.addEventListener('click', ev => { ev.stopPropagation(); b.replaceWith(im); }); im.replaceWith(b); });
@@ -286,7 +289,7 @@ pintarRede();
   if (Nuvem.disponivel() && !Nuvem.modoDemo()) {
     // Com conta: DB fica vazio até a conta e os dados chegarem (Nuvem chama desenhar).
     DB = null; desenhar(true);
-    Nuvem.iniciar().catch(e => { console.warn('Pronex_Link: Firebase', e); ERRO_NUVEM = 'Não foi possível ligar ao servidor. Confirma a ligação à internet.'; desenhar(true); });
+    Nuvem.iniciar().catch(e => { console.warn('Pronex_Link: Firebase', e); ERRO_NUVEM = pxPorqueNaoLiga(); desenhar(true); });
   } else { Loja.iniciar(); if (DB && Array.isArray(DB.palavras)) PALAVRAS_EXTRA = DB.palavras; if (DB && DB.flags) FLAGS = DB.flags; aplicarTema(); desenhar(true); }
   // Guarda a app para abrir sem internet. Só existe quando a app está publicada no seu endereço.
   if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.io$/.test(location.hostname)) {

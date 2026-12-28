@@ -235,16 +235,16 @@
     const temasG = [...new Set(pool.map(nd => nd.tema))], atual = nx ? nx.tema : temasG[0]; let z = 0;
     h += '<div class="tms" style="--xd:' + D.cor + '">' + temasG.map((tema, ti) => {
       const nos = pool.filter(nd => nd.tema === tema), feitos = nos.filter(nd => nodeState(nd, st0).done).length, k = D.id + g + tema.id;
-      return AULAS.tema({ n: ti + 1, t: short(tema.titulo), sub: tema.sub, feitos, total: nos.length, k, aberto: S.abertos[k] != null ? S.abertos[k] : tema === atual }, '<div class="trail xdtrail">' + nos.map(nd => passo(nd)).join('') + '</div>'); }).join('');
-    function passo(nd) {
-      const s0 = nodeState(nd, st0), isNext = nx && nd.id === nx.id, part = !s0.done && nd.items.some(i => st0[i.id]), mem = memoria(nd, st0, s0);
-      const cls = s0.done ? 's' + s0.stars : isNext ? 'prog' : part ? 'prog' : 'new', x = Math.round(ZIG[z++ % ZIG.length] * (innerWidth > 900 ? 1.7 : Math.min(1, Math.max(0.5, (innerWidth - 160) / 260))));
-      return '<div class="nrow"><button type="button" class="node ' + cls + (isNext ? ' rec' : '') + (mem && mem.fade ? ' fade' : '') + '" data-xd="cpt" data-n="' + E(nd.id) + '" aria-label="' + E(nd.lab + ', ' + (s0.done ? s0.stars + ' de 3 estrelas' + (mem && mem.fade ? ', está na altura de rever' : '') : isNext ? 'a seguir' : 'por fazer') + ', ' + nd.items.length + ' exercícios') + '" style="transform:translateX(' + x + 'px)' + (mem ? ';--mem:' + memFrac(mem).toFixed(2) : '') + '">' + (isNext ? '<span class="ring2"></span>' : '') + '<span class="hex">' + (s0.done ? pxIco('certo', 30, true) : isNext ? pxIco('tocar', 36, true) : CIC[nd.c.icone] || CIC.ideia) + '</span>' + (mem && mem.fade ? '<span class="xdfade" aria-hidden="true">' + IC2.clock + '</span>' : '') + crownRow(s0.done ? s0.stars : 0) + '<span class="lab">' + E(nd.lab) + '</span></button></div>';
-    }
+      return AULAS.tema({ n: ti + 1, t: short(tema.titulo), sub: tema.sub, feitos, total: nos.length, k, aberto: S.abertos[k] != null ? S.abertos[k] : tema === atual }, '<div class="fc-cam" data-cam="' + E(tema.id) + '" style="--k:' + D.cor + '"></div>'); }).join('');
+    // 9.6: o caminho é o mesmo de «O meu estudo», com números (js/foco.js)
+    const traca = c => { const ti = temasG.findIndex(t => String(t.id) === c.dataset.cam); if (ti < 0) return;
+      FOCO.camDe(c, { id: D.id, feitos: mainDone, seg: nx ? { id: nx.id } : null, temas: temasG.map(t => ({ t: short(t.titulo) })) }, { ti, a: 0, L: pool.filter(nd => nd.tema === temasG[ti]).map(nd => { const s0 = nodeState(nd, st0), mem = memoria(nd, st0, s0); return { id: nd.id, lab: nd.lab, n: nd.items.length, feito: s0.done, coroas: s0.stars, meio: !s0.done && nd.items.some(q => st0[q.id]), apagar: !!(mem && mem.fade) }; }) }, false, no => conceptSheet(j, no)); };
     h += '</div>' + pxPonte({ peca: 'comunidade', titulo: 'Ficaste com uma dúvida?', texto: 'Pergunta a alunos e professores', href: '../pronex_link/#perguntar', disc: D.id }) + '</div>';
-    el.innerHTML = h; bind(el, j); el.querySelectorAll('.tm').forEach(t => t.addEventListener('toggle', () => { S.abertos[t.dataset.tm] = t.open; }));
-    setTimeout(() => { const r = el.querySelector('.node.rec'); /* 1.27: só desce se o conceito atual estiver abaixo do ecrã; o título e o «voltar» ficam à vista */ if (r && !S.noScroll) { const y = r.getBoundingClientRect().top; if (y > innerHeight - 120) r.scrollIntoView({ block: 'center' }); } S.noScroll = false; }, 30);
+    el.innerHTML = h; bind(el, j); el.querySelectorAll('.fc-cam').forEach(traca); S.camR = () => { if (el.isConnected) el.querySelectorAll('.fc-cam').forEach(traca); };
+    el.querySelectorAll('.tm').forEach(t => t.addEventListener('toggle', () => { S.abertos[t.dataset.tm] = t.open; if (t.open) t.querySelectorAll('.fc-cam').forEach(traca); }));
+    setTimeout(() => { const r = el.querySelector('.fc-no.ago'); /* 1.27: só desce se o conceito atual estiver abaixo do ecrã; o título e o «voltar» ficam à vista */ if (r && !S.noScroll) { const y = r.getBoundingClientRect().top; if (y > innerHeight - 120) r.scrollIntoView({ block: 'center' }); } S.noScroll = false; }, 30);
   }
+  addEventListener('resize', (() => { let t = 0, w = innerWidth; return () => { if (Math.abs(innerWidth - w) < 24) return; w = innerWidth; clearTimeout(t); t = setTimeout(() => { if (S.camR) S.camR(); }, 160); }; })());
   // tocar num conceito abre o cartão do tópico: Aprender, Praticar e Rever (js/aulas.js)
   const conceptSheet = (j, id) => AULAS.folha(j.disc, id, id);
   // 1.27: «Treinar outra vez» traz outra ordem (dentro de cada nível) e as opções baralhadas de outra forma

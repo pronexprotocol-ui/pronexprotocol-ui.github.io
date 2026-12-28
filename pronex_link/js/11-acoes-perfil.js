@@ -14,7 +14,6 @@ Object.assign(ACOES, {
   'ir-alertas': () => { F.perfTab = 'defs'; F.alertasAbertos = true; TEMA.tema = 'Alertas de pedidos novos'; ir('perfil'); },
   'esconder-passos': () => { try { localStorage.setItem('pl-passos-' + DB.eu, '1'); } catch (e) { /* sem acesso */ } desenhar(); },
   visto: () => { const on = !Loja.eu().visto; Loja.ligarVisto(on); toast(on ? '«Visto» ligado' : '«Visto» desligado'); desenhar(); },
-  contraste: d => { try { if (d.t === '1') localStorage.setItem('pl-contraste', '1'); else localStorage.removeItem('pl-contraste'); } catch (e) { /* sem espaço */ } aplicarTema(); desenhar(); },
   'fechar-anuncio': d => { try { localStorage.setItem('pl-anuncio', d.em); } catch (e) { /* sem espaço */ } desenhar(); },
   'pn-anuncio-tirar': async () => { try { if (Nuvem.ativa()) await Nuvem.retirarAnuncio(); else { DB.anuncio = null; Loja.gravarJa && Loja.gravarJa(); } registar('link_retirar_anuncio', 'todos', ''); toast('Anúncio retirado'); desenhar(); } catch (e) { toast('Não foi possível retirar.'); } },
   'pn-arquivar-todas': () => confirmar('Arquivar todas as denúncias?', 'Ficam marcadas como vistas, sem ocultar nada nem suspender ninguém.', 'Arquivar todas', () => { const ab = DB.denuncias.filter(x => x.estado === 'aberta'); ab.forEach(x => Loja.moderar(x.id, 'arquivar')); registar('link_arquivar_todas', ab.length + ' denúncias', ''); toast('Denúncias arquivadas'); desenhar(); }),
@@ -136,7 +135,6 @@ Object.assign(ACOES, {
   'marcar-reuniao': d => folha('Marcar uma reunião', '<form class="form" id="f-reuniao" data-c="' + esc(d.c) + '" novalidate>' + campo('ru-d', 'Dia', '<input type="date" id="ru-d" min="' + hojeISO() + '">') + campo('ru-h', 'Hora', '<input type="time" id="ru-h" step="900">') + campo('ru-o', 'Onde', '<input id="ru-o" maxlength="80" placeholder="Ex.: sala 12, biblioteca, videochamada">', 'As duas pessoas veem a reunião em Trabalhos na semana em que acontece.') + ERRO + '<button type="submit" class="btn pri w">Marcar</button></form>'),
   'novo-pedido-desafio': () => { const d = Loja.desafio(); if (!d) return; formPedido({ area: d.area || '', titulo: '', precisa: 'Para o desafio do mês «' + d.titulo + '»: ' }); },
   'sus-depois': () => { try { localStorage.setItem('pl-sus-fechado', '1'); } catch (e) { /* sem acesso */ } desenhar(); },
-  poupar: () => { try { localStorage.setItem('pl-poupar', poupanca() ? '0' : '1'); } catch (e) { /* sem acesso */ } aplicarTema(); toast(poupanca() ? 'Poupança de dados ligada' : 'Poupança de dados desligada'); desenhar(); },
   sus: () => folha('O que achas da app?', '<form class="form" id="f-sus" novalidate><p class="muted">De 1 (discordo totalmente) a 5 (concordo totalmente).</p>' + SUS.map((q, i) => '<fieldset class="sus"><legend>' + (i + 1) + '. ' + esc(q) + '</legend><div class="sus-o">' + [1, 2, 3, 4, 5].map(n => '<label><input type="radio" name="sus' + i + '" value="' + n + '"><span>' + n + '</span></label>').join('') + '</div></fieldset>').join('') + ERRO + '<button type="submit" class="btn pri w">Enviar as respostas</button></form>', f => {
     $('form', f).addEventListener('submit', e => { e.preventDefault(); const r = SUS.map((_, i) => Number(($('input[name="sus' + i + '"]:checked', f) || {}).value || 0)); const x = Loja.responderSUS(r); if (x.erro) { const er = $('.erro', f); er.textContent = x.erro; er.hidden = false; return; } fecharFolha(); toast('Obrigado! A tua nota para a app: ' + x.nota + ' em 100'); desenhar(); });
   }),
@@ -244,7 +242,6 @@ Object.assign(ACOES, {
 
   // ----- definições, conta e demonstração -----
   tema: d => { Loja.tema(d.t); aplicarTema(); desenhar(); },
-  texto: d => { Loja.texto(d.t); aplicarTema(); desenhar(); },
   exportar: () => copiar(Loja.exportar(), 'Os teus dados foram copiados'),
   // 0.25: apagados recentemente (30 dias, só neste aparelho)
   apagados: () => { const l = Loja.apagados(); folha('Apagados recentemente', '<p class="muted">O que apagas fica aqui 30 dias, só neste aparelho, e podes repor.</p>' + (l.length ? '<ul class="lista-ap">' + l.map(a => '<li><div><b>' + esc(a.rotulo || 'Sem título') + '</b><span class="muted sm">' + (a.tipo === 'peca' ? 'Trabalho do portefólio' : 'Experiência') + ' · apagado ' + quando(a.em) + '</span></div><button type="button" class="btn mini" data-a="repor-apagado" data-id="' + esc(a.id) + '">Repor</button></li>').join('') + '</ul>' : '<p class="vazio">Não apagaste nada nos últimos 30 dias.</p>')); },

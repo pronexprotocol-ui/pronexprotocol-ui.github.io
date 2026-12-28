@@ -94,7 +94,7 @@
      Com a poupança de dados ligada não se descarrega nada. */
   window.addEventListener('load', function () {
     var rede = navigator.connection || {};
-    if (!('serviceWorker' in navigator) || location.protocol !== 'https:' || !/github\.io$/.test(location.hostname) || rede.saveData || /2g/.test(rede.effectiveType || '')) return;
+    if (!('serviceWorker' in navigator) || location.protocol !== 'https:' || !/github\.io$/.test(location.hostname) || rede.saveData || (window.pxLeitura && pxLeitura.v.d) || /2g/.test(rede.effectiveType || '')) return;
     setTimeout(function () { navigator.serviceWorker.register('../' + (secao === 'study' ? 'pronex_link/' : ESTUDO) + 'sw.js').catch(function () { /* fica para a próxima */ }); }, 8000);
   });
 

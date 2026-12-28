@@ -10,7 +10,7 @@ function menuV(){if(view==='comm')return commTab==='rank'?'rank':commTab==='ai'?
   const d=view==='disc'&&window.XD?XD.cur():view==='module'||view==='play'?'mat':'';return d&&typeof FOCO!=='undefined'&&FOCO.id()===d?'home':'study';}
 /* cada ecrã do menu tem um endereço (…/pronex/#ranking): serve para vir de fora, recarregar e partilhar */
 const MORADAS={home:'',aprender:'#aprender',pratica:'#praticar',study:'#disciplinas',nex:'#nex',rank:'#ranking',social:'#conversa',profile:'#perfil'};
-const ecraDaMorada=h=>h==='#turma'?'social':Object.keys(MORADAS).find(v=>MORADAS[v]&&MORADAS[v]===h)||'';
+const ecraDaMorada=h=>h==='#turma'?'social':h==='#perfil-definicoes'?(profTab='defs','profile'):Object.keys(MORADAS).find(v=>MORADAS[v]&&MORADAS[v]===h)||'';
 /* 5.0: #disciplina/<id> abre o trilho de uma disciplina (vem do site, das Dúvidas e dos Trabalhos); #procurar abre a pesquisa com o texto que vem da outra parte */
 function abrirMorada(h){const m=/^#disciplina\/([a-z0-9]{2,20})$/.exec(h||'');
   if(m){if(m[1]==='mat'){modTab='ex';go('module');}else if(window.XD&&XD.DISC.some(d=>d.id===m[1]))XD.open(m[1]);else go('study');return true;}
@@ -274,7 +274,7 @@ function renderComm(){
   if(commTab==='ai'){h+=tutorHTML()+'</div>';}
   else if(!db){
     if(BACKEND==='claude'||!IS_APP)h+='<div class="card" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><b>A comunidade está na app</b><p class="muted" style="font-size:.9rem">O mural, a conversa e o ranking funcionam na app PRONEX.</p><a class="btn pri" href="'+APP_URL+'" target="_blank" rel="noopener">Abrir a app</a></div></div>';
-    else h+='<div class="empty">'+(authErr||semLigacao()?'<h3>Sem ligação ao servidor</h3><p>A conversa precisa de internet. O resto da app continua a funcionar.</p><button type="button" class="btn pri" data-recarregar>Tentar outra vez</button>':'A ligar…')+'</div></div>';
+    else h+='<div class="empty">'+(authErr||semLigacao()?'<h3>Sem ligação ao servidor</h3><p>'+esc(pxPorqueNaoLiga())+' O resto da app continua a funcionar.</p><button type="button" class="btn pri" data-recarregar>Tentar outra vez</button>':pxEspera('A ligar à conversa'))+'</div></div>';
   }
   else if(!hasProfile){h+='<div class="tip">'+IC.info+'<div style="flex:1"><b>Escolhe o teu nome primeiro</b><p class="muted" style="font-size:.88rem">Os outros veem o nome e a foto que escolheres no perfil.</p></div><button type="button" class="btn sm cy" data-go2="profile" data-tab="edit">Criar perfil</button></div></div>';}
   else if(commTab==='mural'){h+=(BACKEND==='firebase'?muralHTML():'<div class="empty">O mural está na app PRONEX.</div>')+'</div>';}
@@ -324,6 +324,8 @@ function renderProfile(){
   h+='<div class="sect"><div class="seg" role="group">'+[['stats','Resumo'],['hist','Histórico'],['edit','Editar'],['defs','Definições'],['acc','Conta']].concat(isOwner&&BACKEND==='firebase'?[['adm','Painel']]:[]).map(([k,n])=>'<button type="button" data-pt="'+k+'" aria-pressed="'+(profTab===k)+'">'+n+'</button>').join('')+'</div>';
   if(profTab==='stats'){
     h+='<h2>Conquistas</h2><div class="badges">'+BADGES.map(b=>{const ok=b.ok();return'<div class="badge'+(ok?'':' locked')+'"><span class="bi">'+IC[b.ic]+'</span><b>'+b.n+'</b><span>'+b.d+'</span></div>';}).join('')+'</div>';
+    /* 9.6: as conquistas são uma só coleção: aqui também se veem as que ganhaste em Trabalhos */
+    h+='<h2>Conquistas em Trabalhos</h2>'+((tr.selos||[]).length?'<ul class="pxselos">'+tr.selos.map(x=>'<li>'+pxPeca('trofeu',48)+'<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div></li>').join('')+'</ul>':'<p class="muted">Ganhas a primeira quando concluíres um trabalho ou completares o teu perfil em Trabalhos.</p>');
   }else if(profTab==='hist'){
     const items=S.it;
     h+='<div class="sect-h"><p class="store">'+(storeMode==='db'?'Guardado na nuvem: aparece em qualquer dispositivo com a tua conta.':IS_APP?'A ligar à nuvem… por agora está guardado neste dispositivo.':'Guardado neste navegador.')+'</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+(typeof TNEX!=='undefined'&&items.length?'<button type="button" class="btn pri sm" id="hai"><span style="display:inline-flex;width:16px">'+IC.spark+'</span>Analisar com o Nex</button>':'')+(items.length?'<button type="button" class="btn sm" id="hexp">Copiar resumo</button>':'')+'</div></div>';
@@ -338,7 +340,7 @@ function renderProfile(){
         h+='<div class="day"><div class="dayh"><b>'+fmtDate(d.date)+'</b><span>'+o+'/'+(d.items||[]).length+' certos</span></div>'+its.slice(0,120).map(i=>'<div class="hrow"><span class="mk '+(i.ok?'ok':'bad')+'">'+(i.ok?'✓':'✗')+'</span><div class="tx"><b>'+esc(i.tn)+'</b>'+(i.ok?esc(i.cert):'Escolheste '+esc(i.esc)+' · certa '+esc(i.cert))+'</div><span class="tm">'+(MODE[i.mode]||'')+(i.ts?' · '+hhmm(i.ts):'')+'</span></div>').join('')+'</div>';});}
   }else if(profTab==='adm'){h+=adminHTML();
   }else if(profTab==='acc'){h+=accountCard()+(IS_APP?'':transferCard());
-  }else if(profTab==='defs'){h+=X8.settingsHTML();}else if(profTab==='about'){h+=appCardHTML();
+  }else if(profTab==='defs'){h+=pxDefinicoesDe('estudar')+X8.settingsHTML();}else if(profTab==='about'){h+=appCardHTML();
   }else{
     h+='<form class="card" id="pform" style="display:flex;flex-direction:column;gap:14px"><div class="form">'+
       '<div class="f" style="grid-column:1/-1"><span class="rot">Foto de perfil</span><div class="phrow">'+avatar(ME.nick||'?',ME.cor,'lg',ME.foto)+'<label class="btn sm">'+IC.img.replace('<svg','<svg width="16" height="16"')+' Escolher foto<input type="file" id="pf-foto" accept="image/*" hidden></label>'+(ME.foto?'<button type="button" class="btn sm ghost" id="pf-nofoto">Remover</button>':'')+'</div></div>'+

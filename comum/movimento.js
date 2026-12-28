@@ -3,6 +3,18 @@
    · sem escolha feita, respeita o que o aparelho pede e pergunta, uma vez, se as quer ligar aqui;
    · a escolha fica em «pronex-movimento» («sim» ou «nao») e muda-se no menu;
    · quando a escolha é diferente do que o aparelho pede, as regras «prefers-reduced-motion» dos estilos e do código passam a responder pela escolha. */
+/* 9.6: a forma de ler vale em toda a app: tamanho da letra, contraste, letra mais fácil e poupança de dados. Fica em «pronex-leitura» ({ t: 100, c: 0, f: 0, d: 0 }).
+   Quem já tinha escolhido em Estudar (x11-fs, x11-hc) ou em Trabalhos (pl-contraste, pl-poupar, texto maior) não perde nada: a escolha antiga é lida da primeira vez e continua guardada. */
+(function () {
+  'use strict';
+  var C = 'pronex-leitura', r = document.documentElement, le = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, js = function (t) { try { return JSON.parse(t); } catch (e) { return null; } }, v = js(le(C));
+  if (!v || typeof v !== 'object') { var l = js(le('pronex-link-v1')) || {}; v = { t: +js(le('x11-fs')) || (l.texto === 'grande' ? 115 : 100), c: js(le('x11-hc')) || le('pl-contraste') === '1' ? 1 : 0, f: 0, d: le('pl-poupar') === '1' ? 1 : 0 }; }
+  v.t = [90, 100, 115, 130].indexOf(v.t) >= 0 ? v.t : 100;
+  function aplicar() { r.style.setProperty('--z', v.t / 100); r.classList.toggle('px-zoom', v.t !== 100); r.classList.toggle('px-contraste', !!v.c); r.classList.toggle('px-facil', !!v.f); r.classList.toggle('px-poupa', !!v.d); }
+  function muda(k, x) { v[k] = x; try { localStorage.setItem(C, JSON.stringify(v)); } catch (e) { /* sem espaço: vale até fechar */ } aplicar(); }
+  aplicar(); window.pxLeitura = { v: v, muda: muda };
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-pxa=letra]')) muda('t', v.t < 115 ? 115 : v.t < 130 ? 130 : 100); });
+})();
 (function () {
   'use strict';
   var C = 'pronex-movimento', de = window.matchMedia ? window.matchMedia.bind(window) : null, pede = !!de && de('(prefers-reduced-motion: reduce)').matches, v = null, r = document.documentElement;

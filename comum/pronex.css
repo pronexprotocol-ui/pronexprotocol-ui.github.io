@@ -797,8 +797,8 @@ html body .x8g :is(h1,.x8sub,.x8fine,.x8lk){color:var(--tinta)!important}
 html body.modo-chat .view:not([hidden]){display:flex;flex-direction:column}
 .mtopo-a .vp{display:inline-flex;flex-direction:row;align-items:center;width:auto;padding:0 18px;gap:8px;font:700 .95rem/1 var(--corpo)}
 @media (max-width:760px){.mtopo-a .vp{width:44px;padding:0;gap:0;justify-content:center}.mtopo-a .vp span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.chat-aberto #demo{display:none}}
-/* texto maior: a página aumenta 12 %, e as faixas de lado a lado contam com isso para não passarem do ecrã */
-html.grande body{--vw:calc((100vw - var(--sb,0px))/1.12)}
+/* tamanho da letra (comum/movimento.js): a página aumenta, e as faixas de lado a lado contam com isso para não passarem do ecrã */
+html.px-zoom body{zoom:var(--z);--vw:calc((100vw - var(--sb,0px))/var(--z))}
 
 /* ---------- a figura (o Kaizer em 2D): inteira, ou da cintura para cima quando assenta numa borda ---------- */
 .pxnex{display:block;max-width:100%;flex:none}
@@ -920,3 +920,21 @@ html body :is(.chk,.af-g label){min-height:44px}html body .chk{display:inline-fl
 /* «Mudar de matéria»: fundo branco, para se ler sobre a cor de qualquer matéria */
 html body .pxp9 .pxvolta[aria-haspopup]{background:var(--papel);color:var(--tinta)}
 @media (max-width:599px){html body .pxp9.baixo .pxb1{min-height:50px;padding:0 20px;font-size:1rem;white-space:nowrap}}
+/* letra mais fácil de ler: espaço entre letras, palavras e linhas, e títulos sem maiúsculas corridas */
+html.px-facil body{--corpo:Verdana,"Trebuchet MS","Inter",sans-serif;--titulo:"Trebuchet MS",Verdana,"Bricolage Grotesque",sans-serif;letter-spacing:.035em;word-spacing:.14em}
+html.px-facil body :is(p,li,.txt,.xdq,.qtxt,.opt,.xdopt,.au-c,.post-t){line-height:1.75!important}
+html.px-facil body :is(h1,h2,h3,b,strong,button){letter-spacing:.01em!important;text-transform:none!important;hyphens:none!important}
+.x8row.pxle{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}.pxle>div:first-child{display:grid;gap:3px;min-width:0}.pxle span{color:var(--txt2);font-size:.96rem;line-height:1.35}
+.pxle .x11sw{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:56px;height:34px;margin:0;border:0;border-radius:99px;background:var(--sup3);cursor:pointer}.pxle .x11sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}.pxle .x11sw:checked{background:var(--menta)}.pxle .x11sw:checked::after{transform:translateX(22px)}
+.pxle .x11seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--sup2)}.pxle .x11seg button{min-width:44px;min-height:44px;border:0;border-radius:999px;background:none;color:var(--txt);font:800 1rem/1 var(--titulo);cursor:pointer}.pxle .x11seg button[aria-pressed=true]{background:var(--txt);color:var(--fundo)}
+/* 9.6: à espera do servidor */
+.pxesp{display:grid;gap:12px;width:100%;padding:6px 0}.pxesp i{display:block;height:22px;border-radius:11px;background:var(--sup3);animation:pxPulsa 1.3s ease-in-out infinite alternate}.pxesp i:nth-of-type(2){width:82%;animation-delay:.18s}.pxesp i:nth-of-type(3){width:56%;animation-delay:.36s}
+.pxesp p{margin:8px 0 0;color:var(--txt2);font:600 1rem/1.45 var(--corpo);opacity:0;animation:pxAparece .3s linear 5s forwards}.pxesp p b{color:var(--txt)}
+@keyframes pxPulsa{from{opacity:1}to{opacity:.4}}@keyframes pxAparece{to{opacity:1}}
+/* 9.6: nunca um cartão sozinho na última linha */
+@media (min-width:900px){html body .pxks:has(>:nth-child(6):last-child),html body .pxks:has(>:nth-child(9):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}html body .pxks:has(>:nth-child(7):last-child),html body .pxks:has(>:nth-child(8):last-child),html body .pxks:has(>:nth-child(11):last-child),html body .pxks:has(>:nth-child(12):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}html body .pxks:has(>:nth-child(13):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:480px){.perfil-c>.acoes:first-child .btn{flex:1 1 100%;white-space:nowrap}}
+.card .btn.mini{white-space:nowrap}.linhaf .chk:has(input[type=date]){flex:1 1 220px;display:flex;align-items:center;gap:12px}.linhaf .chk input[type=date]{flex:1 1 150px;width:auto;min-width:150px;min-height:48px}
+html body .tm .fc-cam{margin:16px 20px 14px}html.px-zoom .tabbar a{letter-spacing:-.03em;font-size:calc(12px/var(--z))}html.px-facil .tabbar a{letter-spacing:-.01em;word-spacing:0}
+.pxselos{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}.pxselos li{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:var(--r2,20px);background:var(--sup2)}.pxselos .px3d{width:48px;height:48px;flex:none}.pxselos div{display:grid;gap:3px;min-width:0}.pxselos b{font:800 1.04rem/1.2 var(--titulo)}.pxselos span{color:var(--txt2);font:600 .98rem/1.35 var(--corpo)}
+html body .pxselos,html body .badges~p.muted{margin-bottom:28px}.card .pxselos{margin-bottom:0!important}
