@@ -25,7 +25,7 @@
   var K = 'pronex-arranjo', principal = function () { return document.querySelector('#vista') || document.querySelector('#conteudo'); };
   // a página de entrada (nome, regras) também é a app aberta: recarregar aí apagava o que a pessoa estava a escrever
   function entrada() { var e = document.querySelector('#entrada'); return !!e && !e.hidden && (!e.querySelector('.pxcarga') || typeof window.desenhar === 'function'); }
-  function vazio() { if (entrada()) return false; var m = principal(); return !m || !(m.innerText || '').trim() && !m.querySelector('img,svg,canvas,video'); }
+  function vazio() { if (document.querySelector('[data-pre]')) return true; /* 9.6: o painel pintado antes do código ainda não é a app aberta */ if (entrada()) return false; var m = principal(); return !m || !(m.innerText || '').trim() && !m.querySelector('img,svg,canvas,video'); }
   function arranjar() {
     var ja = null; try { ja = sessionStorage.getItem(K); sessionStorage.setItem(K, '1'); } catch (e) { ja = '1'; }
     if (ja || navigator.onLine === false) { if (vazio()) avisar(); return; }

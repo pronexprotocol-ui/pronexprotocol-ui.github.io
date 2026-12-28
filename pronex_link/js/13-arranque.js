@@ -60,6 +60,23 @@ function talvezCarregarRede() {
 }
 // 9.0: nas Definições e na Conta vê-se só a lista dos temas
 const TEMA = { tema: '' }, PECAD = { 'Aparência': 'design', Acessibilidade: 'texto', 'O que achas da app?': 'ideia', Privacidade: 'cadeado', 'As tuas respostas rápidas': 'texto', Avisos: 'sino', '«Visto» nas conversas': 'comunidade', 'Alertas de pedidos novos': 'alvo', 'Pessoas bloqueadas': 'cuidado', Ajuda: 'pergunta', 'Alguém te incomoda?': 'cuidado', 'Cópia dos teus dados': 'nuvem', 'Apagar a conta': 'cuidado' };
+/* 9.6: enquanto o servidor não responde (ou sem internet), vê-se o que já lá estava da última vez, com a hora. É só para ver: nada se escreve a partir daqui */
+const ECRAS_VISTOS = ['trabalhos', 'pedidos', 'inicio', 'freelancers', 'estudo', 'conversas']; let vistoRelogio = 0;
+function vistoAntes(ent, k) {
+  if (k !== 'n-carregar' && k !== 'n-erro' || !ECRAS_VISTOS.includes(NAV.v)) return false;
+  const q = k + '-' + NAV.v; if (ent.dataset.q === q && ent.dataset.k === 'visto') return true;
+  if (ent.dataset.semv === q) return false;   // já se procurou e não há nada guardado deste ecrã
+  ent.dataset.q = q;
+  pxVisto.ler(NAV.v).then(x => {
+    if (ent.hidden || ent.dataset.q !== q) return; if (!x || !x.h) { ent.dataset.semv = q; ent.dataset.k = ''; desenhar(true); return; }
+    const d = new Date(x.t), hoje = d.toDateString() === new Date().toDateString(), h = d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }), quandoFoi = (hoje ? 'hoje' : 'a ' + d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'long' })) + ' às ' + h, mudou = ent.dataset.k !== 'visto' || ent.dataset.e !== NAV.v;
+    ent.removeAttribute('data-pre'); ent.dataset.k = 'visto'; ent.dataset.e = NAV.v;
+    if (mudou) { ent.innerHTML = '<div class="visto-a" role="status" hidden></div><div class="shell"><div class="main"><div class="view ja-visto" inert></div></div></div>'; ent.querySelector('.ja-visto').innerHTML = x.h; window.scrollTo(0, 0); ent.onclick = e => { if (ent.dataset.k === 'visto' && !e.target.closest('.visto-a')) toast('Sem ligação ao servidor: por agora só dá para ver.'); }; }
+    const a = ent.firstChild, diz = porque => { a.hidden = false; a.innerHTML = '<p><b>Sem ligação ao servidor.</b> Estás a ver o que havia ' + esc(quandoFoi) + '. ' + (porque ? esc(porque) : '') + '</p><button type="button" class="btn pri" data-a="recarregar">Tentar outra vez</button>'; };
+    clearTimeout(vistoRelogio); if (k === 'n-erro') diz(''); else vistoRelogio = setTimeout(() => { if (!ent.hidden && ent.dataset.k === 'visto') diz(''); }, navigator.onLine === false ? 300 : 7000);
+  });
+  return true;
+}
 function desenhar(topo) {
   if (!topo && window.pxSossego && pxSossego('desenhar', () => desenhar())) return;   // dados que chegam da rede não trocam o botão debaixo do dedo
   talvezCarregarRede();
@@ -67,11 +84,12 @@ function desenhar(topo) {
   if (!eu) {
     app.hidden = true; ent.hidden = false;
     $('#tabbar').hidden = false; window.pxMenu.pintar({ v: NAV.v });   // 0.26: na entrada também há menu, para voltar ao Início ou ir estudar
-    const k = chaveEntrada(); if (ent.dataset.k !== k) { ent.dataset.k = k; ent.innerHTML = ecraEntrada(); ligarEntrada(); window.scrollTo(0, 0); }
+    const k = chaveEntrada(); if (vistoAntes(ent, k)) return;
+    if (ent.dataset.k !== k) { ent.dataset.k = k; ent.removeAttribute('data-pre'); ent.innerHTML = ecraEntrada(); ligarEntrada(); window.scrollTo(0, 0); }
     return;
   }
   talvezGuia();
-  ent.hidden = true; ent.innerHTML = ''; ent.dataset.k = ''; app.hidden = false; $('#tabbar').hidden = false;
+  ent.hidden = true; ent.innerHTML = ''; ent.dataset.k = ''; pxVisto.pronto(ent); clearTimeout(vistoRelogio); app.hidden = false; $('#tabbar').hidden = false;
   if (verApagarAgendado()) { desenhar(true); return; }
   if (abrirLigacao()) topo = true;
   if (PASSAGEM) tratarPassagem();
@@ -86,6 +104,8 @@ function desenhar(topo) {
   document.body.classList.toggle('chat-aberto', emChat && !!NAV.sub);
   pintarBarras();
   v.innerHTML = NAV.v === 'pedidos' ? ecraPedidos() : NAV.v === 'freelancers' ? ecraRede() : NAV.v === 'estudo' ? ecraEstudo() : NAV.v === 'conversas' ? ecraConversas() : NAV.v === 'perfil' ? ecraPessoa(DB.eu) : NAV.v === 'trabalhos' ? ecraTrabalhos() : ecraInicio();
+  if (!NAV.sub && Nuvem.ativa() && ECRAS_VISTOS.includes(NAV.v)) pxVisto.guardar(NAV.v, v.innerHTML);
+  if (!NAV.sub && NAV.v === CASA) { const c = v.querySelector('.pxp9'); if (c) pxVisto.primeiro('<div class="shell"><div class="main"><div class="view">' + c.outerHTML + '</div></div></div>'); }
   const le = $('#df-le', v); if (le) pxLeituraLigar(le, k => { if (k === 't') Loja.texto(pxLeitura.v.t > 100 ? 'grande' : 'normal'); aplicarTema(); if (k !== 'f') desenhar(); });   // 9.6: letra, contraste e poupança, iguais em toda a app
   if (NAV.v === 'perfil' && !NAV.sub && (F.perfTab === 'defs' || F.perfTab === 'conta')) pxDobrar(v, [...v.querySelectorAll('.perfil-c .card')].filter(c => c.querySelector(':scope>h2')), PECAD, TEMA);
   if (topo && !poupanca()) { v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); } // ao mudar de ecrã, o conteúdo entra com suavidade

@@ -28,7 +28,7 @@ html body::after,html body::before{display:none!important}
 svg[data-pxi]{fill:currentColor!important;stroke:none!important}
 html body :is(h1,h2,h3){font-family:var(--titulo);letter-spacing:-.02em}
 .px3d{filter:none}
-.pxmat{border-radius:26%;padding:9%;box-sizing:border-box}
+.pxmat{border-radius:26%;box-sizing:border-box}/* a margem de dentro vem em px (pxPeca): em % contava a largura da caixa de fora e a figura desaparecia */
 
 /* ---------- 2. Painel: a primeira vista de cada ecrã ---------- */
 html body .main{padding-top:calc(var(--barra) + 88px)}
@@ -938,3 +938,9 @@ html.px-facil body :is(h1,h2,h3,b,strong,button){letter-spacing:.01em!important;
 html body .tm .fc-cam{margin:16px 20px 14px}html.px-zoom .tabbar a{letter-spacing:-.03em;font-size:calc(12px/var(--z))}html.px-facil .tabbar a{letter-spacing:-.01em;word-spacing:0}
 .pxselos{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}.pxselos li{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:var(--r2,20px);background:var(--sup2)}.pxselos .px3d{width:48px;height:48px;flex:none}.pxselos div{display:grid;gap:3px;min-width:0}.pxselos b{font:800 1.04rem/1.2 var(--titulo)}.pxselos span{color:var(--txt2);font:600 .98rem/1.35 var(--corpo)}
 html body .pxselos,html body .badges~p.muted{margin-bottom:28px}.card .pxselos{margin-bottom:0!important}
+/* 9.6: Publicações no computador: a coluna das publicações e, ao lado, grupos e pessoas */
+@media (min-width:1080px){html body .two:has(.feed):has(>.lado){grid-template-columns:minmax(0,680px) minmax(300px,380px);justify-content:center;gap:32px;align-items:start}html body .two:has(.feed)>.lado{position:sticky;top:104px;max-height:calc(100vh - 120px);overflow:auto;overscroll-behavior:auto;scrollbar-width:none}}
+.h2>button,h2>button{white-space:nowrap;flex:none}@media (min-width:1080px){html body .two:has(.feed)>.lado .h2{font-size:1.25rem}}.pxp .px2d{width:56px;height:56px;flex:none;object-fit:contain}
+/* 9.6: o que já tinha sido visto, enquanto não há ligação */
+.visto-a:not([hidden]){position:sticky;top:calc(env(safe-area-inset-top,0px) + 92px);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:760px;margin:0 auto 18px;padding:16px 20px;border-radius:var(--r3);background:#FFCC33;color:#0A0F2C}.visto-a p{margin:0;flex:1 1 240px;font:600 1rem/1.4 var(--corpo)}
+html body #entrada:is([data-pre],[data-k=visto]):not([hidden]){padding:0;background:none;color:var(--txt)}#entrada[data-pre] .view,.ja-visto :is(h1,h2){animation:none!important}.visto-a:not([hidden]){position:fixed;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);left:16px;right:16px;margin:0 auto}@media (min-width:1000px){.visto-a:not([hidden]){bottom:24px}}

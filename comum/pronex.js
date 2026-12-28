@@ -27,7 +27,7 @@
   var OUTRO = { balanca: 'degraus', candeia: 'ideia', caravela: 'livro', comando: 'dado', juntos: 'comunidade', neuronio: 'psicologia', robo: 'python', templo: 'filosofia', urna: 'ficha' };
   window.pxPeca = function (nome, px, classe) {
     nome = OUTRO[nome] || nome; var c = classe ? ' ' + classe : '', m = EM2D[nome];
-    if (m) return '<img class="px3d pxmat' + c + '" src="' + BASE + 'comum/materias/' + m + '.webp" width="' + px + '" height="' + px + '" alt="" style="background:' + PXM[m] + '" decoding="async">';
+    if (m) return '<img class="px3d pxmat' + c + '" src="' + BASE + 'comum/materias/' + m + '.webp" width="' + px + '" height="' + px + '" alt="" style="background:' + PXM[m] + ';padding:' + Math.round(px * .09) + 'px" decoding="async">';
     return '<img class="px3d' + c + '" src="' + BASE + 'comum/objetos/' + nome + (px > 130 ? '-g' : '') + '.webp" width="' + px + '" height="' + px + '" alt=""' + (px > 130 ? '' : ' loading="lazy"') + ' decoding="async">';
   };
   // sem internet, uma peça que ainda não foi guardada fica em branco em vez de mostrar o símbolo de imagem partida

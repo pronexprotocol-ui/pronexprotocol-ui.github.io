@@ -79,9 +79,24 @@
   /* 4. O resumo do dia ("pronex-resumo"): o que o Início da PRONEX (o site) mostra em «O teu dia», e os números por ver da outra
      secção. É só um resumo do que já está guardado noutros sítios: pode ser apagado sem se perder nada. Sai quando a pessoa sai da conta. */
   function pxResumoLer() { try { return JSON.parse(localStorage.getItem('pronex-resumo')) || {}; } catch (e) { return {}; } }
+  /* 9.6: o que já foi visto. São só cópias para mostrar depressa, nunca registos: saem quando a pessoa sai da conta e podem apagar-se sem se perder nada.
+     · primeiro(): o painel do ecrã de entrada («pronex-ecra»), que a página pinta antes de o código chegar (o script no fim do index.html);
+     · guardar() e ler(): o último aspeto de cada ecrã de Trabalhos e da Comunidade (IndexedDB «pronex-visto»), para se ver sem internet, com a hora. */
+  window.pxVisto = (function () {
+    var K = 'pronex-ecra', V = (/[?&]v=([\d.]+)/.exec((document.currentScript || {}).src || '') || [])[1] || '', T = {}, calma = window.requestIdleCallback || function (f) { setTimeout(f, 400); };
+    function base(modo, faz) { try { var q = indexedDB.open('pronex-visto', 1); q.onupgradeneeded = function () { q.result.createObjectStore('e'); }; q.onerror = function () { faz(null); }; q.onsuccess = function () { try { faz(q.result.transaction('e', modo).objectStore('e'), q.result); } catch (e) { faz(null); } }; } catch (e) { faz(null); } }
+    return {
+      // um toque dado no painel antes de o código chegar conta na mesma (o script do index.html guarda-o em pxToque)
+      pronto: function (el) { if (!el.hasAttribute('data-pre')) return; el.removeAttribute('data-pre'); var t = window.pxToque; window.pxToque = ''; if (t) setTimeout(function () { var b = document.querySelector(t); if (b) b.click(); }, 60); },
+      primeiro: function (html) { calma(function () { try { var r = JSON.parse(localStorage.getItem(K)) || {}, n = { v: V, p: html, h: ultimo.pxh || '', b: ultimo.tabbar || '', j: document.body.classList.contains('px-jausa') }, s = JSON.stringify(n); if (s.length > 60000 || s === JSON.stringify(r[secao])) return; r[secao] = n; localStorage.setItem(K, JSON.stringify(r)); } catch (e) { /* sem espaço: abre como dantes */ } }); },
+      guardar: function (ecra, html) { if (html.length > 900000) return; clearTimeout(T[ecra]); T[ecra] = setTimeout(function () { base('readwrite', function (s, d) { if (!s) return; s.put({ v: V, t: Date.now(), h: html }, ecra); s.transaction.oncomplete = function () { d.close(); }; }); }, 1500); },
+      ler: function (ecra) { return new Promise(function (ok) { base('readonly', function (s, d) { if (!s) return ok(null); var q = s.get(ecra); q.onsuccess = function () { ok(q.result || null); d.close(); }; q.onerror = function () { ok(null); d.close(); }; }); }); },
+      limpar: function () { for (var k in T) clearTimeout(T[k]); try { localStorage.removeItem(K); indexedDB.deleteDatabase('pronex-visto'); } catch (e) { /* nada guardado */ } }
+    };
+  })();
   window.pxResumo = function (dados) {
     try {
-      if (!dados) { localStorage.removeItem('pronex-resumo'); return; }
+      if (!dados) { localStorage.removeItem('pronex-resumo'); window.pxVisto.limpar(); return; }
       var r = pxResumoLer(), novo = JSON.stringify(dados), velho = r[secao] ? JSON.stringify(Object.assign({}, r[secao], { em: undefined })) : '';
       if (novo === velho) return;
       r[secao] = Object.assign({}, dados, { em: Date.now() });
