@@ -16,7 +16,7 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
   if (f.startsWith('ferr_')) continue;
   const ids = new Map();
   // 1.36: pistas involuntárias que um aluno «esperto» usa sem saber a matéria
-  const pista = { mc: 0, longa: 0, vfV: 0, vfF: 0 };
+  const pista = { mc: 0, longa: 0, maior: 0, vfV: 0, vfF: 0 };
   const ver = (it, onde) => {
     total++;
     if (!it.id) { err(f, 'item sem id em ' + onde); return; }
@@ -35,6 +35,7 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
         const L = ops.map((o) => o.length), k = it.certa, outros = L.filter((_, i) => i !== k);
         pista.mc++;
         if (outros.length && L[k] >= 1.25 * Math.max(...outros)) pista.longa++;
+        if (outros.length > 1 && L[k] > Math.max(...outros)) pista.maior++;   // 9.6: basta ser a mais comprida, por pouco que seja
         if (outros.length && !/\bgap\b/.test(it.enunciado || '') && L[k] >= 45 && L[k] >= 1.5 * Math.max(...outros)) err(f, it.id + ': a opção certa vê-se pelo tamanho');   // 8.3
       }
     }
@@ -49,6 +50,7 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
     if (it.tipo === 'texto') (it.perguntas || []).forEach((q) => ver(q, it.id || 'texto'));
   }));
   // A opção certa não pode ser quase sempre a mais comprida, nem o V/F quase sempre verdadeiro (ou falso).
+  if (pista.mc >= 12 && pista.maior / pista.mc > 0.3) err(f, `a opção certa é a mais comprida, mesmo que por pouco, em ${pista.maior} de ${pista.mc} (máximo 30%; ao acaso seriam 25%)`);
   if (pista.mc >= 12 && pista.longa / pista.mc > 0.2) err(f, `a opção certa é a mais comprida em ${pista.longa} de ${pista.mc} perguntas de escolha múltipla (máximo 20%)`);
   const nvf = pista.vfV + pista.vfF;
   if (nvf >= 10 && (pista.vfV / nvf < 0.3 || pista.vfV / nvf > 0.7)) err(f, `verdadeiro/falso desequilibrado: ${pista.vfV} verdadeiras e ${pista.vfF} falsas (cada lado entre 30% e 70%)`);
