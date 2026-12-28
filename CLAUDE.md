@@ -72,7 +72,7 @@ Como se cumpre:
 
 ## Textos e conteúdo
 - Como se escreve, com a lista do que se diz e não se diz: `ESCRITA.md`.
-- As vagas do mês nos serviços estão em `fonte/_nao-publicar/site/vagas.json`: só aparecem com um número verdadeiro, dado pelo Kaizer.
+- Nos serviços não há limite de projetos por mês (Kaizer, 28-12-2026). Só se fala de vagas se ele der um número para um mês, que se escreve em `fonte/_nao-publicar/site/vagas.json`.
 - **Títulos e frases:** o título diz o que é o ecrã ou o que se faz lá, com o nome do assunto («Treinar Psicologia», não «Praticar»); por baixo, uma frase diz para que serve. O título de um ecrã é o nome que está no menu. Nada de frases bonitas que não dizem nada.
 - PT-PT, tratar por tu, frases curtas. Não se diz «turma»: a comunidade é geral.
 - Perguntas: dizem tudo o que é preciso para responder e nunca falam de um manual, uma página ou um exercício que a pessoa não vê. Preferir uma situação concreta a pedir uma definição. A opção certa não pode ser muito mais comprida do que as outras (`validar-conteudo.mjs`; no conjunto de uma matéria, a certa é a mais comprida em 30 % das perguntas, no máximo). Os casos escrevem-se em `pronex_study/_aulas/casos/`.
