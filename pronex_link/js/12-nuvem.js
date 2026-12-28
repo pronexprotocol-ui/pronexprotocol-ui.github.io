@@ -559,9 +559,9 @@ const Nuvem = (function () {
   const apagarMsgAdmin = (cid, mid) => Fs.deleteDoc(Fs.doc(fs, 'link_conversas', cid, 'msgs', mid));
   const apagarMsgSala = (sid, mid) => Fs.deleteDoc(Fs.doc(fs, 'link_salas', sid, 'msgs', mid));
 
-  /* 9.6: os campos novos (o tamanho de um pedido, a descrição de uma imagem) só se enviam depois de as regras novas estarem publicadas no servidor:
-     até lá, recusaria o pedido inteiro. Na demonstração já se veem. Ao publicar as regras (com a autorização do Kaizer), passa a true. */
-  const REGRAS_96 = false, aceita96 = () => REGRAS_96 || !ativa;
+  /* 9.6: os campos novos (o tamanho de um pedido, a descrição de uma imagem) só se enviam com as regras novas no servidor. Foram publicadas a 28-12-2026, com a
+     autorização do Kaizer. Se alguma vez se voltar às regras antigas, isto volta a false: elas recusam o pedido inteiro. */
+  const REGRAS_96 = true, aceita96 = () => REGRAS_96 || !ativa;
   return { aceita96, notifsStudy: () => (notifsStudy.todos || []).concat(notifsStudy.eu || []), disponivel, modoDemo, escolherDemo, iniciar, ativa: () => ativa, estado: () => estado, uid: () => (user ? user.uid : ''), email: () => (user ? user.email : ''), admin: () => admin, professor: () => professor, suspensao: () => susp, identidadeStudy: () => !!perfilStudy, msgsLidas: id => !!dados['msgs#' + id],
     verPerguntas, marcarVisto, vistoEm: cid => vistos[cid] || 0, anuncio: () => anuncioAtual, moderador: () => moderador, cotaHoje: () => (cota.dia === diaUTC() ? cota.n : 0), stats: () => statsGeral,
     moderadores: async () => (await Fs.getDocs(Fs.collection(fs, 'link_moderadores'))).docs.map(d => d.id).sort(),

@@ -150,13 +150,14 @@ async function principal() {
     await ana.page.fill('#np-titulo', T);
     await ana.page.fill('#np-precisa', 'Um logótipo com uma nota musical, a cores e a uma cor.');
     await ana.page.fill('#np-objetivo', 'Usar nos cartazes e nas redes sociais do clube.');
+    await ana.page.evaluate(() => { document.querySelectorAll('.folha .passo-c').forEach(x => { x.hidden = false; }); document.querySelectorAll('.folha details').forEach(d => { d.open = true; }); }); await ana.page.selectOption('#np-tam', 'p');
     await ana.page.check('#np-nota'); await ana.page.click('.folha form .btn.pri');
     ok(await ve(ana.page, '.passos'), 'Ana publica o pedido');
     ok(await ve(ana.page, '#gravacao:has-text("Guardado")', 8000) || await ve(ana.page, '#gravacao:has-text("A guardar")', 500), 'a app mostra que o pedido ficou guardado'); await foto(ana.page, '01-pedido');
 
     // ---------- Rui vê em tempo real e propõe ----------
     await nav(rui.page, 'Pedidos', true);
-    ok(await ve(rui.page, `.pedb:has-text("${T}")`, 15000), 'o pedido aparece ao Rui sem recarregar');
+    ok(await ve(rui.page, `.pedb:has-text("${T}")`, 15000), 'o pedido aparece ao Rui sem recarregar'); ok(await ve(rui.page, `.pedb:has-text("${T}") .chip:has-text("Pequeno")`), 'o Rui vê o tamanho do trabalho antes de o abrir');
     await rui.page.click(`.pedb:has-text("${T}")`);
     await rui.page.fill('#pergunta-t', 'É para imprimir ou só para ecrã?'); await rui.page.click('#f-pergunta .btn');
     ok(await ve(rui.page, '#toast:has-text("Pergunta publicada")'), 'Rui publica uma pergunta');
@@ -345,11 +346,12 @@ async function principal() {
     // ---------- rede (0.13): publicar, reagir, comentar, ligar e mensagem direta ----------
     const uAna = await ana.page.evaluate(() => DB.eu);
     await ana.page.waitForTimeout(11000); // o último pedido da Ana foi há pouco (ritmo de 10 s)
-    await nav(ana.page, 'Publicações'); await ana.page.click('.compor-b'); await ana.page.fill('#po-t', 'Acabámos o cartaz do desporto escolar. Obrigada à equipa!'); await ana.page.click('#f-post .btn.pri');
+    await nav(ana.page, 'Publicações'); await ana.page.click('.compor-b'); await ana.page.fill('#po-t', 'Acabámos o cartaz do desporto escolar. Obrigada à equipa!'); await ana.page.setInputFiles('#po-i', path.resolve(AQUI, '../../../pronex_study/icons/icon-192.png')); await ana.page.waitForTimeout(600); await ana.page.fill('#po-a', 'Cartaz azul com uma bola'); await ana.page.click('#f-post .btn.pri');
     const achaPs = () => ana.page.evaluate(() => { const p = DB.posts.find(x => x.texto.startsWith('Acabámos o cartaz')); return p ? p.id : ''; });
     await ate(async () => !!(await achaPs()), 10000); const psId = await achaPs();
     ok(!!psId && await ate(async () => !!(await lerDoc('link_posts/' + psId)), 15000), 'a Ana publica no feed e fica no servidor');
     await nav(rui.page, 'Publicações', true);
+    ok(await ate(() => rui.page.evaluate(() => !!document.querySelector('.post-img[alt="Cartaz azul com uma bola"]')), 15000), 'a descrição da imagem chega a quem usa leitor de ecrã');
     ok(await ve(rui.page, '#post-' + psId, 20000), 'a publicação chega ao Rui ao abrir Comunidade > Publicações');
     await rui.page.click('#post-' + psId + ' [data-a="reagir"]');
     ok(await ate(async () => !!(await lerDoc('link_reacoes/' + psId + '_' + uRui)), 15000), 'o Rui reage (documento próprio no servidor)');
