@@ -29,6 +29,7 @@ Como se cumpre:
 - Sem IA na nuvem dentro da app; sem segredos no código. A Wikipédia só é consultada pelo Nex depois de a pessoa autorizar (`x90-wiki`).
 - A barra de cima (`.pxh`) tem altura fixa na página. O bloco são duas placas; a descer, a de baixo recolhe para trás da de cima só com `transform`. Se a altura mudasse, a página tremia.
 - **Um toque conta sempre (27-12-2026).** Um ecrã que se redesenha com dados da rede troca o botão a meio do toque e o toque perde-se. Toda a função que desenha um ecrã passa por `pxSossego` (`comum/pronex.js`, 9b): espera que o dedo levante e que a página pare. O que a pessoa pede desenha-se logo. Ensaio: `toques.mjs`.
+- **Abre-se uma coisa de cada vez (27-12-2026, 9.5.1).** Da primeira vez, a ordem é o vídeo, a escolha da matéria, a volta guiada e, no fim, as novidades. O que abre sozinho espera que não haja nada aberto, e o que está por cima (`.pxt`, `.pxgu`, `.pxmov`) nunca fica `inert`.
 - **Nenhum botão fica calado.** Um botão que não pode fazer nada explica porquê; não se deixa apagado (`disabled`) sem texto ao lado. Enviar sem texto leva à caixa. Um ficheiro que falhe a carregar avisa e tenta outra vez no toque seguinte.
 - `js/guarda.js` só recarrega uma app que nunca chegou a mostrar nada. A página de entrada conta como aberta.
 - Arranque: todos os `<script src>` das apps levam `defer`, e as folhas de estilo do corpo têm `preload` no `<head>`.

@@ -3,6 +3,9 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.5.1 · 27-12-2026 · o vídeo da primeira vez deixa de ficar bloqueado (Study 9.5.1, Freelancer 9.5.1)
+Visto no site verdadeiro logo a seguir à 9.5, e já existia na 9.3: a quem atualizava sem ter visto o vídeo de Estudar, a folha «O que há de novo» abria por baixo dele e deixava os botões do vídeo sem resposta, incluindo «Passar à frente». Agora as novidades esperam que não haja nada aberto, e um vídeo, a volta guiada e a pergunta das animações nunca ficam bloqueados por uma folha. O ensaio está em `toques.mjs`.
+
 ## site-v9.5 · 27-12-2026 · a mesma ajuda em todas as matérias, vídeos em inglês e a cena do Início com o Nex (Study 9.5.0, Freelancer 9.5.0)
 Pedido do Kaizer de 27-12, 13:37, com uma gravação de 17 minutos. Os dados de quem já usa a app não mudaram; entrou uma chave nova (`pronex-movimento`, se a pessoa quer as animações neste aparelho). A lista completa está em `fonte/_nao-publicar/MELHORIAS-9.5.md`.
 - **Ferramentas.** A barra de um exercício é igual nas dez matérias (Pista, Matéria, Fichas, a ferramenta da matéria e Rascunho) e cada matéria tem a sua ferramenta (`pronex_study/js/instrumentos.js` e `js/instr/`).
