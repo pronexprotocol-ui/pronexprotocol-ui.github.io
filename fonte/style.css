@@ -338,3 +338,27 @@ main:has(>.pg)+.rod{display:none}
 /* abertura: só na primeira página da visita */
 html:not(.abre) .pxs{display:none}
 .pxs{animation:pxSome 0s 5s forwards}@keyframes pxSome{to{visibility:hidden}}  /* se o código não chegar, a página aparece na mesma */
+
+/* ---------- 9.6: um só alinhamento, à esquerda, em toda a página ---------- */
+.sec-c{margin:0 0 34px;text-align:left}.sec-c p{margin:14px 0 0}
+.sepx-b{justify-content:flex-start}
+.nota{margin:26px 0 0;text-align:left}
+.estreita.lin{width:min(100% - 40px,var(--larg));max-width:none}.estreita.lin>*{max-width:760px}
+.convite .lin{justify-items:start;text-align:left}
+.numero,.centro{text-align:left}
+.caminhos{margin-top:clamp(36px,5vw,64px)}.caminhos .pxcc:not(.plano){aspect-ratio:auto;min-height:300px}
+#continuar{display:grid;gap:12px;margin:0 0 18px}#continuar[hidden]{display:none}@media (min-width:760px){#continuar:has(>a+a){grid-template-columns:1fr 1fr}}
+#continuar a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px 18px 24px;border-radius:var(--r3);background:var(--k);color:var(--tinta);text-decoration:none}
+#continuar span{display:grid;gap:4px;min-width:0}#continuar b{font:800 1.24rem/1.15 var(--titulo)}#continuar small{font:600 1rem/1.3 var(--corpo)}#continuar em{flex:none;padding:14px 20px;border-radius:999px;background:var(--papel);font:800 1rem/1 var(--titulo);font-style:normal}
+@media (max-width:559px){.caminhos .grelha.tres{grid-template-columns:1fr;gap:12px}.caminhos .grelha .pxcc:not(.plano){display:grid;grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:auto auto;column-gap:14px;align-content:center;align-items:center;min-height:0;height:auto;padding:16px 14px 16px 22px;text-align:left}.caminhos .pxcc b{grid-column:1;align-self:end;font-size:1.3rem}.caminhos .pxcc small{grid-column:1;align-self:start;font-size:1rem}.caminhos .grelha .pxcc>:is(.px3d,.px2d,img){grid-column:2;grid-row:1/3;width:112px;margin:0}}
+/* o vídeo: capítulos e texto escrito */
+.filme-k{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.op-c{min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--sup);color:var(--txt);font:700 1rem/1 var(--corpo);cursor:pointer}.op-c:hover{background:var(--sup2)}
+.filme-x{margin-top:14px;border-radius:22px;background:var(--sup);overflow:clip}.filme-x summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:10px 22px;font:700 1.05rem/1.25 var(--corpo);cursor:pointer;list-style:none}.filme-x summary::-webkit-details-marker{display:none}.filme-x[open] summary svg{transform:rotate(45deg)}.filme-x div{padding:0 22px 20px}.filme-x p{max-width:62ch;margin:0 0 12px;color:var(--txt2)}
+/* o site por dentro: o telemóvel ao lado de duas páginas, inteiros */
+.dentro{display:grid;gap:18px}.dentro img{display:block;width:100%;height:auto;border-radius:18px}.dentro figure{margin:0}.dentro figcaption{margin-top:10px;color:var(--txt2)}.dentro .tel{width:min(64%,260px);border-radius:26px}
+@media (min-width:860px){.dentro{grid-template-columns:340px minmax(0,1fr);align-items:start}.dentro .tel{width:100%;grid-row:1/3}}
+/* comparar dois formatos */
+.dois-f{display:none}
+@media (max-width:759px){html.js .dois-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.dois-f label{display:grid;gap:6px;font-weight:700}.dois-f select{width:100%;min-height:50px;padding:0 6px 0 12px;border:0;border-radius:16px;background:var(--sup);color:var(--txt);font:700 1rem/1 var(--corpo)}
+.compara.dois tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.compara.dois tbody th{grid-column:1/-1}.compara.dois td{display:block;text-align:left;padding:4px 0;border:0;font-weight:700;overflow-wrap:anywhere}.compara.dois td::before{content:none}.compara.dois .some{display:none!important}}
+.pxav{width:min(100% - 40px,440px);padding:28px;border:0;border-radius:var(--r4);background:var(--sup);color:var(--txt)}.pxav::backdrop{background:rgba(6,9,28,.72)}.pxav h2{margin:0 0 10px;font:800 1.6rem/1.1 var(--titulo)}.pxav p{margin:0 0 20px;color:var(--txt2)}.pxav div{display:flex;flex-wrap:wrap;gap:10px}

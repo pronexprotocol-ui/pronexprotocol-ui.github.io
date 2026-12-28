@@ -33,7 +33,7 @@ function rodape(C) {
   <div class="lin rod-t">
     <nav class="rod-c" aria-label="${e ? 'Site map' : 'Mapa do site'}">
       ${col('PRONEX', m[0].subs.map(s => L(e ? s[5] : s[4], e ? s[1] : s[0])))}
-      ${col(e ? 'The app' : 'A app', [m[1], m[2], m[3], m[4]].map(t => L(ir(t.subs[0]), e ? t.en : t.nome)).concat(L('study.html', e ? 'What’s in Study' : 'O que há em Estudar'), L('freelancer.html', e ? 'What’s in Jobs' : 'O que há em Trabalhos')))}
+      ${col(e ? 'The app' : 'A app', [m[1], m[2], m[3], m[4]].map(t => L(ir(t.subs[0]), (e ? 'Open ' : 'Abrir ') + (e ? t.en : t.id === 'comunidade' ? 'a Comunidade' : t.id === 'perfil' ? 'o Perfil' : t.nome))).concat(L('study.html', e ? 'About Study' : 'Conhecer Estudar'), L('freelancer.html', e ? 'About Jobs' : 'Conhecer Trabalhos'), L(e ? 'parents.html' : 'pais.html', e ? 'For parents and teachers' : 'Para pais e professores')))}
       ${col(e ? 'Before you hire' : 'Antes de contratar', e ? [L('guides.html', 'Guides'), L('care.html', 'Care plans'), L('terms.html', 'Terms'), L('book.html', 'Book a call')] : [L('guias.html', 'Guias'), L('manutencao.html', 'Manutenção'), L('condicoes.html', 'Condições'), L('marcar.html', 'Marcar conversa')])}
       ${col(e ? 'Your data' : 'Os teus dados', e ? [L('privacy.html', 'Privacy'), L('security.html', 'Security'), L('status.html', 'Project status')] : [L('privacidade.html', 'Privacidade'), L('seguranca.html', 'Segurança'), L('estado.html', 'Estado do projeto')])}
     </nav>
