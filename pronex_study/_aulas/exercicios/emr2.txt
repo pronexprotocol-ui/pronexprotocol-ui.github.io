@@ -1,0 +1,254 @@
+%fonte programa
+@ m8 c-teologia
+? 3 Anselmo chama à teologia «a fé que procura compreender». O que exclui esta definição?
++ A ideia de que acreditar dispensa pensar | a fé faz perguntas.
+- A ideia de que se pode estudar a Bíblia | a teologia estuda-a.
+- A ideia de que há perguntas difíceis | é por haver que se procura compreender.
+- A ideia de que os crentes rezam | não a nega.
+= E exclui também o contrário: que seja preciso compreender tudo antes de acreditar.
+@ m8 c-credos
+? 3 O Credo de Niceia diz que o Filho é «gerado, não criado». Que diferença faz esta expressão?
++ O que é gerado é da mesma natureza do pai; o que é criado não é | responde a Ario.
+- O que é gerado é mais recente do que o que é criado | a questão não é de tempo.
+- As duas palavras querem dizer o mesmo no Credo | foram escolhidas para as separar.
+- «Gerado» quer dizer que Deus tem corpo | é uma analogia.
+= Ario dizia que «houve um tempo em que o Filho não existia». Niceia, em 325, disse que não.
+@ m17 c-salvacao
+T 3 Lê este resumo de duas afirmações do Novo Testamento.
+> Paulo, aos Efésios: é pela graça que estais salvos, mediante a fé; e isto não vem de vós, é dom de Deus; não vem das obras, para que ninguém se glorie.
+> Tiago: de que serve alguém dizer que tem fé, se não tiver obras? A fé sem obras está morta.
+? 3 Como se podem ler juntos estes dois textos?
++ Paulo fala da raiz e Tiago do fruto | a salvação é dom, e a fé verdadeira vê-se no que se faz.
+- Um dos autores está enganado e tem de se escolher | combatem erros diferentes.
+- Os dois dizem que é preciso merecer a salvação | Paulo nega-o com todas as letras.
+- Os dois dizem que as obras não interessam | Tiago insiste nelas.
+= Paulo responde a quem confia nos seus méritos; Tiago, a quem diz que acredita e não mexe um dedo.
+E 3 Lutero deu mais peso a Paulo e desconfiou da carta de Tiago. Que consequência teve isto, e como se aproximaram luteranos e católicos em 1999?
+m Lutero sublinhou que somos salvos só pela graça, mediante a fé, e criticou a ideia de comprar ou merecer a salvação. Os católicos responderam que a fé não pode ficar sem obras. Durante séculos, cada lado acusou o outro. Em 1999, a Igreja Católica e a Federação Luterana Mundial assinaram uma declaração comum sobre a justificação: a salvação vem só da graça de Deus, e as boas obras são o seu fruto.
+c Lutero: só pela graça e pela fé | graca, fe, lutero, merec, indulgenc
+c A posição católica sobre as obras ou o conflito | catolic, obras, acus, dividi, separa, trento
+c A declaração de 1999: acordo no essencial | 1999, declaracao, comum, acordo, fruto
+= Um acordo assim não apaga as diferenças; diz que já não justificam condenar-se.
+@ m17 c-santificacao
+? 3 «Já fui salvo, por isso posso fazer o que quiser.» Como responde Paulo a esta ideia em Romanos 6?
++ De modo nenhum: a graça leva a uma vida nova | não é uma licença para fazer o mal.
+- Está certo: quem é salvo já não pode pecar | Paulo sabe que pode.
+- Está certo: a lei já não serve para nada | não é essa a conclusão dele.
+- Só quem cumpre toda a lei é que é salvo | é o contrário do que defende.
+= Dois erros opostos: o legalismo (salvar-se por regras) e a licenciosidade (a graça como desculpa).
+@ m20 c-igreja
+? 3 «A Igreja» pode ser um edifício, uma comunidade ou todos os cristãos. Qual destes sentidos está na palavra grega «ekklêsia»?
++ A assembleia de pessoas convocadas | o edifício só muito mais tarde se chamou assim.
+- O edifício onde se faz o culto | os primeiros cristãos reuniam-se em casas.
+- O conjunto dos padres e dos bispos | a palavra abrange todos.
+- O livro onde estão as orações | não tem relação.
+= Na Grécia, «ekklêsia» era a assembleia dos cidadãos. É a mesma palavra que aparece na democracia ateniense.
+@ m20 c-ordenancas
+? 3 Umas igrejas batizam bebés e outras só batizam quem já pode professar a fé. Que ideia de batismo está por trás de cada prática?
++ Dom de Deus que vem primeiro; resposta de quem acredita | acentuam lados diferentes.
+- Uma festa de família; uma prova de coragem | não é assim que as igrejas o entendem.
+- Um registo civil; uma promoção na igreja | não é um ato civil.
+- Uma cura para doenças; um castigo pelos pecados | nenhuma o entende assim.
+= Católicos, ortodoxos, luteranos e reformados batizam bebés; batistas e pentecostais batizam quem professa a sua fé.
+@ m21 c-igreja-antiga
+? 3 Em 313, o cristianismo passa a ser permitido; em 380, passa a ser a religião oficial do Império. Que mudança traz a segunda data?
++ A fé liga-se ao poder, com privilégios e riscos | passa de perseguida a protegida.
+- Os cristãos passam a ser perseguidos pelo imperador | a perseguição tinha acabado.
+- Os cristãos deixam de se reunir em público | é o contrário.
+- O Império Romano acaba nesse mesmo ano | no Ocidente, acaba em 476.
+= O Édito de Tessalónica (380) é de Teodósio. Permitir uma religião e impô-la são coisas muito diferentes.
+@ m21 c-reforma
+? 3 Lutero traduziu a Bíblia para alemão, e a imprensa espalhou-a. Que consequência teve isto para além da religião?
++ Mais gente a aprender a ler e uma língua alemã mais comum | para ler a Bíblia, era preciso saber ler.
+- O fim do uso do latim em todas as universidades da Europa | continuou por muito tempo.
+- A unidade política da Alemanha logo no século XVI | só acontece em 1871.
+- O desaparecimento das igrejas católicas na Alemanha | continuaram em várias regiões.
+= Uma ideia religiosa, uma técnica nova e uma língua: as três juntas mudaram a Europa.
+? 3 As 95 teses criticavam a venda de indulgências. O que estava em causa para Lutero?
++ Que o perdão não se compra | é um dom de Deus e não um negócio.
+- Que o preço das indulgências era demasiado alto para o povo | não pedia um desconto.
+- Que o papa não vivia na Alemanha | não era esse o argumento.
+- Que as igrejas não deviam ter bispos | não é o assunto das teses.
+= Parte do dinheiro servia para construir a Basílica de São Pedro, em Roma. O Concílio de Trento veio a proibir o comércio das indulgências.
+@ m22 c-protestantismo
+? 3 Batistas e luteranos são ambos protestantes. Em que se distinguem mais claramente?
++ No batismo e na relação com o Estado | os batistas batizam crentes e defenderam cedo a separação.
+- Na crença em Jesus como Filho de Deus | os dois a afirmam.
+- Na leitura da Bíblia como norma | os dois a afirmam.
+- Na aceitação da autoridade do papa | nenhum a aceita.
+= A liberdade religiosa deve muito a minorias que sofreram perseguição, como os batistas e os menonitas.
+@ m22 c-pentecostalismo
+? 3 Em Azusa Street, em Los Angeles, em 1906, brancos e negros oravam juntos, e o pregador William Seymour era filho de antigos escravos. Porque foi isto notado?
++ Porque havia segregação racial nos Estados Unidos | o culto quebrava uma barreira social.
+- Porque foi a primeira igreja dos Estados Unidos | havia igrejas há séculos.
+- Porque Seymour era o presidente da câmara | era um pregador pobre.
+- Porque o culto se fazia em latim | não se fazia.
+= Um jornalista escreveu com troça sobre a «mistura de raças». Para quem lá ia, era um sinal da ação do Espírito.
+@ n3 c-ecumenismo
+? 3 Numa oração pela paz em Assis, em 1986, líderes de várias religiões rezaram cada um à sua maneira. Porque não fizeram uma oração única?
++ Para respeitar as diferenças sem as esconder | «estar juntos para rezar» e não «rezar juntos».
+- Porque não falavam a mesma língua | havia tradutores.
+- Porque queriam mostrar que não se podiam entender | foram para dar um sinal de paz.
+- Porque só uma religião foi autorizada a rezar | rezaram todas.
+= Diálogo não é misturar tudo. É conhecer e respeitar quem acredita noutra coisa, sem fingir que é igual.
+E 3 «Todas as religiões dizem o mesmo.» Avalia esta frase com um exemplo de semelhança e um de diferença.
+m Há semelhanças: a Regra de Ouro aparece no cristianismo, no judaísmo, no islão, no budismo e noutras tradições. Mas há diferenças que contam. Para os cristãos, Jesus é o Filho de Deus; para os muçulmanos, é um profeta; e o budismo não fala de um Deus criador. Dizer que são todas iguais parece simpático, mas não as leva a sério. Respeitar é conhecer também aquilo em que discordam.
+c Uma semelhança concreta | regra de ouro, compaix, amor, ajuda, pobres, oracao, jejum, paz
+c Uma diferença concreta | jesus, profeta, filho de deus, trindade, criador, reencarna, ressurrei, varios deuses, buda
+c Uma avaliação da frase | nao e verdade, exager, simplif, respeit, levar a serio, em parte, diferen
+= Podes concordar em parte. O que se pede é que uses exemplos corretos.
+@ m31 c-razoes
+? 3 Que diferença há entre «ter provas» e «ter razões» para acreditar?
++ Uma prova obriga a concluir; uma razão torna a crença sensata | muitas decisões da vida assentam em razões.
+- São a mesma coisa dita de duas maneiras | confiar num amigo tem razões e não uma demonstração.
+- Uma razão é sempre mais forte do que uma prova | é o contrário.
+- Só quem não acredita é que precisa de razões | quem acredita também as procura.
+= Confiar em alguém é assim: há sinais, mas não uma prova matemática.
+@ m31 c-cosmovisao
+? 3 «Deus fez o mundo como um relojoeiro: deu-lhe corda e deixou-o andar sozinho.» Que visão é esta?
++ Deísmo | há um criador, mas ele não intervém.
+- Teísmo | Deus continua a agir no mundo.
+- Panteísmo | Deus e o mundo seriam a mesma coisa.
+- Agnosticismo | não se saberia se há criador.
+= O deísmo foi popular no século XVIII. Nele, não faz sentido rezar nem esperar milagres.
+F 3 Um agnóstico e um ateu defendem a mesma posição sobre a existência de Deus.
+= O ateu diz que Deus não existe. O agnóstico diz que não se sabe, ou que não se pode saber.
+@ m31 c-mal
+? 3 Um terramoto mata pessoas inocentes. Porque é este caso mais difícil para a resposta do livre-arbítrio?
++ Ninguém o escolheu | não é fruto da liberdade humana.
+- Os terramotos não causam sofrimento | causam, e muito.
+- Os sismos só acontecem em países pobres | não é verdade.
+- Os inocentes não têm livre-arbítrio | têm.
+= Depois do terramoto de Lisboa, em 1755, Voltaire escreveu contra quem dizia que tudo estava bem. O debate correu a Europa.
+E 3 Distingue uma resposta teórica de uma resposta pastoral ao problema do mal e diz quando se usa cada uma.
+m A resposta teórica procura mostrar que a existência do mal não contradiz a existência de Deus, por exemplo com o livre-arbítrio. Serve num debate ou numa aula. A resposta pastoral é estar com quem sofre: escutar, ajudar, chorar com ela. Perante uma pessoa em luto, um argumento pode magoar. Na Bíblia, os amigos de Job fizeram bem enquanto ficaram calados ao seu lado e mal quando começaram a explicar.
+c Resposta teórica: argumento | argument, livre-arbitrio, explica, debate, teoric, contradi
+c Resposta pastoral: presença, escuta | escut, estar com, presenca, acompanh, ajud, chorar, silencio
+c Quando usar cada uma | debate, aula, luto, sofre, momento, perante, depois
+= Uma pergunta feita a chorar não é a mesma pergunta feita numa aula, ainda que as palavras sejam iguais.
+@ m31 c-ciencia
+? 3 Georges Lemaître, padre católico, propôs em 1927-1931 a ideia que hoje se chama Big Bang. O que mostra este caso?
++ Que ciência e fé podem estar na mesma pessoa | sem que uma tome o lugar da outra.
+- Que o Big Bang é uma doutrina da Igreja | é uma teoria científica, com provas próprias.
+- Que só os padres sabem de astronomia | não se segue.
+- Que a ciência prova que Deus existe | Lemaître avisou contra essa mistura.
+= Lemaître não gostou que se usasse a sua teoria como prova da criação. Para ele, eram dois caminhos para perguntas diferentes.
+? 3 No caso de Galileu, o que estava em conflito, para além de astronomia e Bíblia?
++ A autoridade para interpretar a Escritura | Galileu defendia que ela ensina como se vai para o céu e não como vai o céu.
+- A existência de planetas para lá de Saturno | ainda não eram conhecidos.
+- O direito de os padres estudarem matemática | muitos estudavam-na.
+- O preço dos telescópios em Itália | não era o tema.
+= Muitos astrónomos tinham também dúvidas científicas nessa altura. A história é menos simples do que «ciência contra fé».
+@ m32 c-cultura
+? 3 No século XVI, o jesuíta Matteo Ricci vestiu-se como um sábio chinês e usou palavras de Confúcio para falar de Deus. Que questão levanta?
++ Até onde se pode adaptar a mensagem sem a mudar | contextualizar ou misturar.
+- Se é permitido viajar para países distantes | não é o problema.
+- Se a língua chinesa se pode traduzir | traduziu-se.
+- Se os sábios chineses sabiam ler | sabiam.
+= Chamou-se «questão dos ritos chineses» e durou mais de um século.
+@ n5 c-vida-publica
+? 3 Num Estado laico, um deputado crente pode defender uma lei por razões religiosas?
++ Pode ter essas razões, mas deve dar outras que todos possam discutir | a lei é para crentes e não crentes.
+- Não pode, porque os crentes não podem ser deputados | podem.
+- Pode, e a lei passa a valer só para os crentes | uma lei vale para todos.
+- Não pode, porque o Estado laico proíbe a religião | o Estado laico garante a liberdade religiosa.
+= Laico não é antirreligioso. Quer dizer que o Estado não tem religião e protege a liberdade de todas as pessoas.
+F 3 Em Portugal, a Constituição diz que a religião católica é a religião do Estado.
+= O artigo 41.º garante a liberdade de consciência, de religião e de culto e diz que as igrejas estão separadas do Estado.
+@ n5 c-arte
+%img vocacao-mateus | Homens sentados a uma mesa numa sala escura. À direita, duas figuras de pé; uma delas aponta. Um raio de luz entra pelo mesmo lado. | Caravaggio, A Vocação de São Mateus, 1599-1600
+? 3 Nesta pintura, Jesus aponta e chama um cobrador de impostos. Que papel tem a luz na história?
++ Mostra o chamamento | entra com o gesto de Jesus e chega ao rosto de quem é chamado.
+- Mostra que horas são | não interessa a hora do dia.
+- Mostra o dinheiro em cima da mesa | não é para lá que aponta.
+- Mostra que há uma janela aberta | a janela pintada nem é a origem da luz.
+= Os homens vestem-se como no tempo do pintor. A mensagem: podia acontecer aqui, hoje, a qualquer um.
+%img criacao-adao | Homem deitado estica o braço para um velho de barba, rodeado de anjos, que lhe estende o dedo. Os dedos quase se tocam. | Miguel Ângelo, A Criação de Adão, Capela Sistina, c. 1511
+? 3 Miguel Ângelo pinta o instante em que os dedos ainda não se tocam. Que ideia cristã do ser humano exprime esse espaço?
++ Recebe a vida de outro e é capaz de responder | proximidade e diferença ao mesmo tempo.
+- É igual a Deus em tudo | há uma distância clara.
+- Foi abandonado por Deus logo ao nascer | Deus avança para ele.
+- Cria-se a si próprio sem ajuda | o braço de Adão está caído, à espera.
+= Génesis conta a criação com barro e sopro. O pintor escolheu outra imagem para a mesma ideia: o encontro.
+%img pantocrator | Busto de Cristo de frente, com auréola dourada, a abençoar com uma mão e a segurar um livro com a outra. Os dois lados da cara são diferentes. | Cristo Pantocrator, Mosteiro de Santa Catarina do Sinai, século VI
+? 3 Muitos estudiosos leem os dois lados diferentes desta cara como um símbolo. De quê?
++ Das duas naturezas de Cristo | humana e divina numa só pessoa.
+- Da idade avançada do pintor | não seria um símbolo.
+- Do dia e da noite | não há sinais disso.
+- Da Igreja do Oriente e da Igreja do Ocidente | a separação é cinco séculos mais tarde.
+= O ícone é do século VI, pouco depois de Calcedónia. No Oriente, reza-se diante dele; não se adora a madeira.
+@ m37 c-fontes
+? 3 Fazes um trabalho sobre a Reforma. Encontras uma carta de Lutero, um livro da escola e um vídeo sem autor. Como as classificas?
++ Primária, secundária e fonte a confirmar | a carta é da época; o vídeo não diz de onde vem.
+- Secundária, primária e primária | está trocado.
+- As três são primárias, porque falam de Lutero | conta quem as fez e quando.
+- As três são secundárias, porque são antigas | o livro da escola e o vídeo não são antigos.
+= Uma fonte primária também tem ponto de vista: Lutero defende a sua causa. Primária não quer dizer neutra.
+@ m40 c-argumentar
+? 3 «A Bíblia é verdadeira porque é a Palavra de Deus, e sabemos que é a Palavra de Deus porque a Bíblia o diz.» Qual é o problema deste argumento?
++ É circular | usa a conclusão como premissa.
+- É um ataque à pessoa | não ataca ninguém.
+- É uma falsa analogia | não compara duas coisas.
+- É uma generalização apressada | não parte de poucos casos.
+= Um crente pode ter boas razões para confiar na Bíblia, mas tem de as procurar fora deste círculo.
+? 3 Qual é a melhor pergunta de investigação para um trabalho do 12.º ano?
++ Como mudou a prática religiosa dos jovens do meu concelho entre 2001 e 2021? | é clara, delimitada e tem dados.
+- A religião é boa ou má? | é demasiado larga e pede uma opinião.
+- O que é a religião? | é uma pergunta de enciclopédia.
+- Porque é que os jovens de hoje não querem saber de Deus? | já traz a resposta lá dentro.
+= Tempo, lugar, grupo e uma coisa que se possa observar: quatro sinais de uma pergunta bem feita.
+@ m9 x-formacao
+? 3 Uma pessoa jejua e conta a todos quantos dias já passou sem comer. Que crítica de Jesus se aplica (Mateus 6)?
++ Fazer a prática para ser visto | o sentido perde-se quando o centro é a própria pessoa.
+- Jejuar é sempre errado | Jesus fala de como o fazer e não o proíbe.
+- Jejuou poucos dias | o problema não é a quantidade.
+- Devia ter jejuado em grupo | não é o que está em causa.
+= O mesmo capítulo fala da esmola e da oração. O critério é igual: a quem se quer agradar?
+@ m12 x-tipologia
+? 3 Dizer que Jonas, três dias dentro do peixe, é figura de Cristo no túmulo é tipologia ou alegoria?
++ Tipologia: a ligação é feita no próprio Evangelho | Mateus 12 compara os dois.
+- Alegoria: inventou-se um sentido escondido para cada pormenor | seria dar um sentido, por exemplo, aos dentes do peixe.
+- Nenhuma: é uma coincidência de números | a comparação é intencional.
+- As duas são a mesma coisa | distinguem-se pelo apoio no texto.
+= Critério simples: a ligação está no texto ou só na imaginação de quem lê?
+@ m11 x-metodos
+? 3 Dois leitores discutem um versículo. Um pergunta «o que me diz a mim?», o outro «o que dizia a quem o ouviu primeiro?». Qual deve vir primeiro, no método histórico-gramatical?
++ A segunda pergunta | só depois se pode aplicar o texto a hoje com cuidado.
+- A primeira pergunta | o texto passava a dizer o que cada um quer.
+- As duas são inúteis | as duas têm lugar, por ordem.
+- Nenhuma, porque o sentido é secreto | o método procura-o na língua e no contexto.
+= Ler «Tudo posso naquele que me fortalece» como promessa de ganhar um jogo esquece que Paulo falava de aguentar a fome (Filipenses 4).
+@ m28 x-falacias
+? 3 «A palavra "dinamite" vem do grego "dýnamis"; logo, quando Paulo fala do poder de Deus, pensa em dinamite.» Que erro é este?
++ Anacronismo: lê um sentido moderno num texto antigo | a dinamite foi inventada no século XIX.
+- Tradução demasiado literal de um verbo no aoristo | não há nenhum verbo em causa.
+- Confusão entre o hebraico e o aramaico | a palavra é grega.
+- Não há erro, porque a etimologia é verdadeira | é verdadeira, mas corre no sentido contrário.
+= A história de uma palavra não decide o que ela quer dizer numa frase. Decide o uso, naquele tempo.
+@ m33 x-etica-pastoral
+? 3 Um adolescente conta ao líder do grupo que é maltratado em casa e pede-lhe segredo. O que deve o líder fazer?
++ Explicar-lhe que não pode guardar esse segredo e pedir ajuda a quem o pode proteger | a segurança vem primeiro.
+- Guardar segredo, porque lhe foi pedido em confiança | o segredo deixava-o em perigo.
+- Falar primeiro com a família, para ouvir o outro lado | pode aumentar o perigo.
+- Orar com ele e esperar para ver se a situação melhora sozinha | orar não dispensa de agir.
+= Em Portugal, avisa-se a CPCJ, a polícia ou o 112 em caso de urgência. O SOS Criança responde no 116 111.
+E 3 Porque é que a confidencialidade tem limites? Usa a ideia de dignidade da pessoa.
+m A confidencialidade existe para proteger a pessoa: quem confia tem direito a não ver a sua vida contada a todos. Mas, quando alguém está em perigo, guardar o segredo já não protege a pessoa, protege quem lhe faz mal. A dignidade de quem sofre pede que seja posto em segurança. Por isso, diz-se a quem pode ajudar, só o que é preciso, e a pessoa deve saber que isso vai ser feito.
+c O segredo existe para proteger a pessoa | proteg, confian, respeit, direito, privacidade
+c Em caso de perigo, calar faz mal | perigo, risco, mal, abuso, agressor, violenc, calar
+c Dizer só o necessário, a quem pode ajudar | quem pode, ajudar, autoridade, cpcj, policia, so o necessario, avisar
+= Nunca prometas guardar um segredo antes de saberes qual é.
+@ m34 x-homiletica
+? 3 Um pregador escolhe primeiro o que quer dizer e depois procura versículos que o apoiem. Que risco corre?
++ Pôr o texto a dizer o que não diz | é eisegese.
+- Falar durante pouco tempo | não é o risco principal.
+- Fazer uma exegese demasiado longa | é o que falta aqui.
+- Usar exemplos da vida real | os exemplos ajudam.
+= Exegese tira o sentido do texto; eisegese mete-o lá dentro. As preposições gregas «ex» e «eis» dizem isso mesmo.
+@ m30 x-escatologia
+? 3 Ao longo da história, muitos grupos marcaram a data do fim do mundo e falharam. O que têm em comum com quem o faz hoje?
++ Leem símbolos como um código com datas | e ignoram o aviso de que ninguém sabe o dia.
+- Leem os Evangelhos no original grego | não é o que os caracteriza.
+- Vivem todos no mesmo país | há casos em muitos lugares.
+- Recusam ler o livro do Apocalipse | é o que mais usam.
+= Marcos 13 diz que nem o Filho sabe o dia. A espera cristã pede atenção à vida e não contas.

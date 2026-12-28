@@ -1,0 +1,270 @@
+%fonte programa
+@ m9 c-ps-confor
+T 2 Asch: quantas pessoas são precisas?
+> Solomon Asch mostrou a grupos de estudantes uma linha e pediu-lhes que dissessem qual de três outras tinha o mesmo comprimento. A resposta era óbvia. Só uma pessoa do grupo era participante verdadeiro; as outras estavam combinadas com o investigador e davam, em voz alta, a mesma resposta errada. Depois, Asch mudou o número de pessoas combinadas.
+%dados Erros dos participantes, conforme o número de pessoas combinadas (Asch, 1955) | barras | %
+: Pessoas combinadas; Erros (%)
+: 1 pessoa; 3,6
+: 2 pessoas; 13,6
+: 3 pessoas; 31,8
+? 2 O que mostra a passagem de uma para três pessoas combinadas?
++ A pressão do grupo cresce depressa | os erros passam de 3,6 % para 31,8 %.
+- A tarefa fica mais difícil de ver | as linhas eram sempre as mesmas.
+- Os participantes veem pior em grupo | sozinhos, quase não erravam.
+- Uma só pessoa chega para convencer | com uma pessoa, quase ninguém cedeu.
+= O estímulo não mudou. O que mudou foi o número de pessoas a dizer o contrário do que se via.
+? 3 Muitos participantes disseram, no fim, que sabiam a resposta certa e que tinham ido com o grupo para não destoar. Que tipo de influência é esta?
++ Normativa | cede-se para ser aceite e não por acreditar.
+- Informativa | cede-se por achar que os outros sabem mais.
+- Minoritária | é a influência de poucos sobre muitos.
+- Hierárquica | seria obedecer a quem tem autoridade.
+= Na influência normativa, a pessoa muda o que diz em público, mas não o que pensa. Na informativa, muda também a opinião.
+F 2 Neste estudo, a variável dependente é o número de pessoas combinadas.
+= O número de pessoas combinadas é a variável independente: é o que Asch muda. A dependente é a percentagem de erros.
+T 3 Moscovici: poucos contra muitos
+> Serge Moscovici mostrou diapositivos azuis a grupos de seis pessoas e pediu-lhes que dissessem a cor. Duas das seis estavam combinadas com ele. Num grupo, essas duas disseram sempre «verde». Noutro, disseram «verde» só dois terços das vezes. Contou depois quantas vezes os quatro participantes verdadeiros disseram «verde».
+%dados Respostas «verde» dos participantes (Moscovici e outros, 1969) | barras | %
+: Minoria; Respostas «verde» (%)
+: Coerente (sempre verde); 8,42
+: Incoerente (às vezes verde); 1,25
+? 2 O que torna uma minoria capaz de influenciar os outros, segundo estes números?
++ Dizer sempre o mesmo | a minoria coerente teve quase sete vezes mais efeito.
+- Ser mais numerosa | nos dois grupos eram duas pessoas em seis.
+- Ter mais autoridade | ninguém foi apresentado como especialista.
+- Falar em segundo lugar | a diferença estudada não foi essa.
+= A coerência faz pensar: se insistem tanto, talvez tenham uma razão.
+E 3 Compara a influência da maioria (Asch) com a da minoria (Moscovici).
+m Em Asch, a maioria faz ceder muita gente e depressa: com três pessoas combinadas há cerca de um terço de erros. Muitos cedem só em público, para não destoar. Em Moscovici, a minoria influencia menos pessoas, cerca de 8 %, e só quando é coerente. Mas leva a pensar no assunto, e por isso a mudança pode ser mais profunda e durar mais.
+c Maioria: efeito maior e mais rápido, muitas vezes só em público | maioria, publico, destoar, rapid, normativ, aceite, terço, 31
+c Minoria: precisa de coerência | coeren, sempre, consist, insist, firme
+c Minoria: menor efeito, mas mudança mais profunda | menos, 8, profund, privad, pensar, converte, dura
+= Uma boa resposta usa os números dos dois estudos e distingue mudança pública de mudança de opinião.
+@ m9 c-ps-obed
+T 2 Milgram: a distância da vítima
+> Stanley Milgram pediu a participantes que dessem choques elétricos cada vez mais fortes a um homem sempre que ele errasse uma tarefa de memória. Os choques eram falsos e o homem era um ator, mas os participantes não sabiam. Um investigador mandava continuar. Milgram mediu quantos foram até ao fim, aos 450 volts, e mudou a distância entre o participante e a vítima.
+%dados Participantes que foram até aos 450 volts (Milgram) | barras | %
+: Situação; Obediência total (%)
+: Noutra sala, sem voz; 65
+: Noutra sala, com voz; 62,5
+: Na mesma sala; 40
+: Tem de lhe tocar; 30
+? 1 Em que situação houve menos obediência?
++ Quando era preciso tocar na vítima | baixou para 30 %.
+- Quando não se ouvia a vítima | foi a maior de todas, com 65 %.
+- Quando se ouvia a voz da vítima | ainda foram 62,5 %.
+- Quando estava na mesma sala, sem lhe tocar | foram 40 %.
+= Quanto mais perto e mais visível é o sofrimento, menos pessoas obedecem.
+? 3 O que NÃO se pode concluir destes dados?
++ Que os participantes eram cruéis por natureza | os mesmos adultos mudam muito com a situação.
+- Que a proximidade reduz a obediência | é o que os quatro valores mostram.
+- Que muita gente comum obedeceu | na primeira situação foram quase dois terços.
+- Que a situação tem peso no comportamento | mudou só a distância e mudou o resultado.
+= Milgram queria mostrar o peso da situação. Se fosse só uma questão de personalidade, a distância não faria tanta diferença.
+E 2 Indica um problema ético deste estudo e explica-o.
+m Os participantes foram enganados: julgavam que estavam a dar choques verdadeiros. Muitos ficaram muito ansiosos, a suar e a tremer, o que é um dano psicológico. Além disso, quando queriam parar, o investigador mandava continuar, e isso dificultava o direito a desistir. Hoje, uma comissão de ética não aprovaria o estudo desta forma.
+c O engano ou a falta de consentimento informado | engan, mentir, nao sabiam, consentimento, falsos, iludid
+c O sofrimento causado aos participantes | ansied, stress, sofr, dano, tremer, angustia, mal
+c A dificuldade em desistir | desistir, parar, continuar, abandonar, sair
+= Chegam bem dois destes problemas, desde que expliques porque são um problema.
+T 3 Milgram: o que faz desobedecer
+> Milgram repetiu a experiência com outras mudanças. Numa, o investigador saía da sala e dava as ordens por telefone. Noutra, quem mandava parecia uma pessoa comum e não um cientista. Noutra ainda, dois colegas do participante, combinados, recusavam continuar. Por fim, houve uma em que o participante só ajudava, e era outra pessoa que carregava no botão dos choques.
+%dados Participantes que foram até ao fim em cada variante (Milgram) | barras | %
+: Variante; Obediência total (%)
+: Outro carrega no botão; 92,5
+: Estudo de base; 65
+: Num prédio de escritórios vulgar; 47,5
+: Ordens por telefone; 20,5
+: Quem manda é uma pessoa comum; 20
+: Dois colegas recusam; 10
+? 2 Que mudança fez baixar mais a obediência?
++ Ver dois colegas a recusar | só 10 % foram até ao fim.
+- Receber ordens por telefone | baixou para 20,5 %.
+- Mudar para um prédio vulgar | ainda obedeceram 47,5 %.
+- Não carregar no botão | aí a obediência subiu.
+= O exemplo dos outros mostra que é possível dizer não. É o contrário do que acontece quando o grupo cede.
+? 3 Quando era outra pessoa a carregar no botão, 92,5 % continuaram até ao fim. Que ideia de Milgram explica este valor?
++ O estado agêntico | a pessoa sente-se instrumento de outro e não responsável.
+- O efeito de halo | é julgar tudo a partir de uma só qualidade.
+- A dissonância cognitiva | é o desconforto entre o que se pensa e o que se faz.
+- O pensamento de grupo | é a procura de acordo num grupo muito unido.
+= Quanto mais longe a pessoa se sente do ato, menos responsável se julga. É um risco em organizações onde cada um faz só uma parte.
+V 2 Segundo estes dados, a presença física de quem manda aumenta a obediência.
+= Com ordens por telefone, a obediência cai de 65 % para 20,5 %. Alguns participantes fingiam até dar os choques.
+@ m9 c-ps-ajuda
+T 2 Darley e Latané: quem ajuda quando há mais gente?
+> Um estudante conversava com outros por um intercomunicador, cada um na sua sala. De repente, um deles parecia ter um ataque epilético. Era uma gravação. John Darley e Bibb Latané queriam saber quantos participantes saíam da sala para pedir ajuda, conforme o número de pessoas que julgavam estar a ouvir.
+%dados Participantes que pediram ajuda durante o ataque (Darley e Latané, 1968) | barras | %
+: O participante pensa que…; Pediram ajuda (%)
+: Só ele ouve; 85
+: Ouvem mais 1; 62
+: Ouvem mais 4; 31
+? 1 O que acontece à ajuda quando a pessoa pensa que há mais gente a ouvir?
++ Diminui | cai de 85 % para 31 %.
+- Aumenta | acontece o contrário.
+- Fica igual | há 54 pontos de diferença entre o primeiro e o último valor.
+- Desaparece | com mais quatro pessoas, ainda ajudaram 31 %.
+= Chama-se efeito do espetador. Não quer dizer que ninguém ajude, mas que cada um ajuda menos.
+? 2 Qual é a melhor explicação para este resultado?
++ Cada um sente menos responsabilidade | pensa que outro já terá pedido ajuda.
+- As pessoas em grupo são mais egoístas | muitos ficaram nervosos e indecisos.
+- Os participantes não ouviram bem o ataque | todos ouviram a mesma gravação.
+- O ataque pareceu mais grave aos que estavam sós | a gravação era igual.
+= É a difusão da responsabilidade. Numa emergência, ajuda apontar para uma pessoa: «Tu, de casaco azul, liga para o 112.»
+F 2 Neste estudo, os participantes viam os outros e copiavam a reação deles.
+= Estavam em salas separadas e não se viam. Por isso o resultado explica-se pela difusão da responsabilidade e não pela imitação.
+T 2 Latané e Darley: a sala com fumo
+> Participantes preenchiam um questionário numa sala quando começou a entrar fumo por uma grelha. Alguns estavam sozinhos. Outros estavam com mais dois participantes verdadeiros. Outros estavam com duas pessoas combinadas, que olhavam para o fumo e continuavam a escrever.
+%dados Situações em que alguém avisou do fumo (Latané e Darley, 1968) | barras | %
+: Quem está na sala; Avisaram (%)
+: Sozinho; 75
+: Três participantes; 38
+: Com dois que não reagem; 10
+? 2 Porque é que quase ninguém avisou quando os outros dois não reagiam?
++ Porque interpretaram a calma como sinal de que não havia perigo | os outros servem de informação.
+- Porque o fumo era mais fraco nessa sala e quase não se notava no ar | o fumo era o mesmo nas três situações.
+- Porque tinham recebido ordens para ficarem sentados até ao fim da tarefa | ninguém lhes deu essa ordem.
+- Porque já sabiam que era uma experiência sobre o comportamento em emergências | só o souberam depois.
+= Chama-se ignorância pluralista: cada um olha para os outros, vê calma e conclui que está tudo bem.
+? 3 Este estudo e o do ataque epilético chegam à mesma conclusão por caminhos diferentes. Qual é a diferença?
++ Aqui as pessoas viam-se umas às outras | a reação dos outros muda a interpretação do que acontece.
+- Aqui não havia nenhuma emergência simulada | havia fumo a entrar na sala.
+- Aqui a presença dos outros aumentou a ajuda | diminuiu também.
+- Aqui só participaram pessoas combinadas | havia participantes verdadeiros nas três situações.
+= Num caso, a responsabilidade divide-se; no outro, a situação deixa de parecer perigosa. Os dois processos podem juntar-se.
+T 2 Piliavin: a queda no metro
+> No metro de Nova Iorque, um homem cai no chão. Umas vezes leva uma bengala. Outras vezes cheira a álcool e traz uma garrafa. Irving Piliavin e a sua equipa contaram em quantas viagens alguém o ajudou sem que ninguém pedisse.
+%dados Viagens em que houve ajuda espontânea (Piliavin e outros, 1969) | barras | %
+: Homem que cai; Ajuda espontânea (%)
+: Com bengala; 95
+: Com cheiro a álcool; 50
+? 2 O que explica melhor a diferença entre as duas situações?
++ O que custa ajudar e a causa que se atribui | a embriaguez parece culpa da pessoa e mete algum receio.
+- O número de passageiros dentro da carruagem | era semelhante nas duas situações.
+- A hora do dia a que o homem costumava cair no metro | não foi isso que se comparou.
+- A força física de quem estava mais perto dele | não foi medida como causa.
+= Antes de ajudar, pesamos depressa os custos e as razões. Quem parece vítima sem culpa recebe mais ajuda.
+? 3 Que vantagem tem fazer este estudo no metro, em vez de num laboratório?
++ Vê-se o comportamento real das pessoas | ninguém sabia que estava a ser estudado.
+- Controlam-se melhor todas as variáveis | é no laboratório que se controla melhor.
+- É mais fácil pedir consentimento | aqui não foi possível pedi-lo.
+- Os resultados valem para qualquer cidade | vêm de uma linha de metro de Nova Iorque.
+= Chama-se estudo de campo. Ganha-se em realismo e perde-se em controlo; e levanta a questão do consentimento.
+F 2 Neste estudo, quase ninguém ajudou, por haver muita gente na carruagem.
+= Houve muita ajuda: 95 % com bengala e 50 % com álcool. A emergência era clara e as pessoas não podiam sair dali.
+@ m8 c-ps-atitude
+T 3 Festinger e Carlsmith: mentir por 1 dólar
+> Durante uma hora, os participantes fizeram uma tarefa muito aborrecida. No fim, pediram-lhes que dissessem à pessoa seguinte que tinha sido interessante. Uns receberam 1 dólar por essa mentira, outros receberam 20. Um terceiro grupo não teve de mentir. Depois, todos avaliaram a tarefa numa escala de −5 (muito aborrecida) a +5 (muito agradável).
+%dados Avaliação média da tarefa, de −5 a +5 (Festinger e Carlsmith, 1959) | barras |
+: Grupo; Avaliação média
+: Sem mentira; -0,45
+: Mentira por 1 dólar; 1,35
+: Mentira por 20 dólares; -0,05
+? 2 Que grupo disse que a tarefa era mais agradável?
++ O de 1 dólar | foi o único com média claramente positiva.
+- O de 20 dólares | ficou perto do zero.
+- O que não mentiu | achou a tarefa aborrecida.
+- Os três por igual | as médias são diferentes.
+= Quem recebeu menos foi quem mudou mais de opinião. Parece estranho e é o ponto do estudo.
+? 3 Como explica a teoria da dissonância cognitiva este resultado?
++ Sem boa desculpa para mentir, muda-se a opinião | 1 dólar não chega para justificar a mentira.
+- Quem recebe mais dinheiro gosta mais da tarefa | aconteceu o contrário.
+- O dinheiro serve de reforço ao comportamento | um reforço maior devia ter mais efeito.
+- As pessoas esquecem depressa o aborrecimento | os três grupos avaliaram ao mesmo tempo.
+= Quem recebeu 20 dólares pensa «menti pelo dinheiro». Quem recebeu 1 dólar fica com o desconforto e resolve-o a pensar «afinal até gostei».
+F 2 Os participantes de 20 dólares sentiram mais dissonância do que os de 1 dólar.
+= Sentiram menos: tinham uma justificação exterior, o dinheiro. Por isso não precisaram de mudar de opinião.
+@ m8 c-ps-impress
+T 3 Rosenthal e Jacobson: a expectativa do professor
+> Numa escola dos Estados Unidos, Robert Rosenthal e Lenore Jacobson disseram aos professores que alguns alunos iam progredir muito nesse ano, segundo um teste. Na verdade, os nomes tinham sido tirados à sorte. No fim do ano, mediram quanto tinha subido o QI de todos.
+%dados Subida média do QI ao fim de um ano, em pontos (Rosenthal e Jacobson, 1968) | |
+: Ano de escolaridade; Alunos indicados à sorte; Outros alunos
+: 1.º ano; 27,4; 12
+: 2.º ano; 16,5; 7
+? 2 O que mudou de facto entre os dois grupos de alunos no início do ano?
++ A expectativa dos professores | os nomes foram tirados à sorte.
+- O QI com que começaram | eram escolhidos ao acaso.
+- O programa que estudaram | era o mesmo.
+- O número de aulas | não houve diferença.
+= Como a escolha foi ao acaso, a diferença no fim atribui-se ao que os professores esperavam e ao modo como os trataram.
+? 3 Nos anos seguintes, do 3.º ao 6.º, quase não houve diferenças, e outros investigadores criticaram as medidas. Como se deve apresentar hoje este estudo?
++ Como um efeito possível, mas mais pequeno do que se dizia | estudos posteriores confirmam-no com menos força.
+- Como a prova de que o professor decide o QI dos alunos | os dados não chegam para dizer isso.
+- Como uma ideia falsa que nunca se voltou a encontrar | encontra-se, embora mais fraca.
+- Como um estudo sobre a inteligência dos professores | mediu-se o QI dos alunos.
+= Um estudo famoso não encerra uma questão. Interessa ver se outros chegam ao mesmo e com que tamanho.
+E 2 Explica, com um exemplo, o que é uma profecia que se cumpre a si própria numa sala de aula.
+m É uma expectativa que acaba por provocar aquilo que previa. Por exemplo, um professor pensa que uma aluna vai ser muito boa. Dá-lhe mais tempo para responder, mais atenção e tarefas mais difíceis. Ela participa mais, aprende mais e tem melhores notas. No fim, o professor pensa que tinha razão, mas foi o tratamento dele que ajudou.
+c Uma expectativa sobre o aluno | espera, expectativa, pensa que, acredita, convenc
+c O comportamento do professor muda | atencao, trata, tempo, mais tarefas, elogi, ajuda, ignora
+c O aluno acaba por corresponder | melhor, pior, notas, corresponde, confirma, aprende, resultado
+= Funciona também ao contrário: esperar pouco de alguém pode levá-lo a fazer menos.
+@ m10 c-ps-confl
+T 3 Sherif: de inimigos a amigos
+> Num acampamento, Muzafer Sherif dividiu rapazes de 11 e 12 anos em dois grupos, os Rattlers e os Eagles. Fê-los competir em jogos com prémios, e começaram os insultos e as brigas. Depois, criou problemas que só se resolviam com os dois grupos juntos, como puxar um camião avariado. Perguntou-lhes, nas duas fases, quem eram os seus amigos.
+%dados Amigos escolhidos no outro grupo (Sherif e outros, 1961) | | %
+: Grupo; Depois da competição (%); Depois da cooperação (%)
+: Rattlers; 6,4; 36,4
+: Eagles; 7,5; 23,2
+? 2 O que mostra a tabela?
++ Mais amizades com o outro grupo depois de cooperar | sobem nos dois grupos.
+- Que a competição criou amizades novas entre os grupos | depois dela eram muito poucas.
+- Que os Eagles deixaram de ter amigos no seu grupo | a maior parte continuou a ser do próprio grupo.
+- Que os dois grupos mudaram exatamente o mesmo | os Rattlers mudaram mais.
+= O conflito nasceu de disputar os mesmos prémios e baixou quando houve um objetivo que ninguém conseguia sozinho.
+? 3 Antes dos problemas comuns, Sherif juntou os grupos só para comer e ver filmes, e as brigas continuaram. O que falta ao simples contacto?
++ Um objetivo que obrigue a colaborar | estar no mesmo espaço não chega.
+- Mais tempo no mesmo espaço | os encontros repetiram-se sem resultado.
+- Um castigo para quem briga | não foi isso que resolveu o conflito.
+- Um prémio maior para o vencedor | a competição foi a causa das brigas.
+= Sherif chama-lhes objetivos supraordenados: importam a todos e dependem de todos.
+F 2 Segundo este estudo, os rapazes de cada grupo já se odiavam antes de chegarem ao acampamento.
+= Não se conheciam e foram escolhidos por serem parecidos. A rivalidade apareceu com a competição.
+@ m4 c-ps-memoria
+T 2 Ebbinghaus: a curva do esquecimento
+> Hermann Ebbinghaus estudou a memória em si próprio. Decorava listas de sílabas sem sentido, como WID ou ZOF, até as saber de cor. Depois de um tempo, voltava a aprendê-las e media quanto trabalho poupava em relação à primeira vez.
+%dados Trabalho poupado ao reaprender (Ebbinghaus, 1885) | linha | %
+: Tempo desde a aprendizagem; Poupado (%)
+: 20 min; 58,2
+: 1 h; 44,2
+: 9 h; 35,8
+: 1 dia; 33,7
+: 2 dias; 27,8
+: 6 dias; 25,4
+: 31 dias; 21,1
+? 1 Em que altura se esquece mais depressa?
++ Logo a seguir a aprender | na primeira hora perde-se mais de metade.
+- Ao fim de uma semana | nessa altura a curva já quase não desce.
+- Ao fim de um mês | entre 6 e 31 dias perdem-se só 4 pontos.
+- Sempre ao mesmo ritmo | a curva desce muito e depois abranda.
+= É por isso que uma revisão pequena no próprio dia vale tanto.
+? 3 Porque usou Ebbinghaus sílabas sem sentido?
++ Para o que já sabia não ajudar | assim todas as listas eram igualmente novas.
+- Para tornar o estudo mais divertido | repetia as listas milhares de vezes.
+- Para medir a compreensão de textos | mediu a memorização de listas.
+- Para comparar línguas diferentes | não era esse o objetivo.
+= Ganhou controlo e perdeu realismo: uma matéria com sentido esquece-se mais devagar.
+E 3 Aponta uma limitação deste estudo e explica porque importa.
+m Só houve um participante, o próprio Ebbinghaus. Não se pode ter a certeza de que toda a gente esquece da mesma maneira, porque ele treinava muito e sabia o que queria encontrar. Além disso, usou sílabas sem sentido. Na escola aprendemos ideias ligadas umas às outras, que duram mais. Mesmo assim, outros investigadores repetiram o estudo e encontraram uma curva parecida.
+c Um só participante, o próprio investigador | um so, unico participante, ele proprio, si proprio, amostra, generaliz
+c Material sem sentido, diferente do que se aprende na vida real | sem sentido, silabas, artificial, vida real, escola, realismo
+= Basta uma limitação bem explicada. A melhor resposta diz o que essa limitação impede de concluir.
+T 2 Godden e Baddeley: aprender debaixo de água
+> Duncan Godden e Alan Baddeley pediram a mergulhadores que decorassem listas de 36 palavras. Uns aprenderam em terra, outros a vários metros de profundidade. Depois, tiveram de se lembrar delas no mesmo sítio ou no outro.
+%dados Palavras lembradas, em média, de 36 (Godden e Baddeley, 1975) | |
+: Onde aprenderam; Lembrar em terra; Lembrar debaixo de água
+: Em terra; 13,5; 8,6
+: Debaixo de água; 8,4; 11,4
+? 2 O que mostra a tabela?
++ Lembra-se melhor no sítio onde se aprendeu | 13,5 e 11,4 são os valores mais altos.
+- Lembra-se sempre melhor em terra | quem aprendeu na água lembrou-se pior em terra.
+- Debaixo de água não se consegue aprender | lembraram-se de 11,4 palavras.
+- O lugar não tem efeito na memória | há diferenças de 3 a 5 palavras.
+= O contexto funciona como uma pista. É a memória dependente do contexto.
+? 3 Que conselho de estudo se pode tirar daqui, sem exagerar?
++ Estudar em sítios variados, para não depender de um só | assim a memória fica ligada a mais pistas.
+- Estudar só na sala onde vai ser o exame, e nunca noutro lado | seria pouco prático, e o efeito é menor em matérias com sentido.
+- Estudar dentro de água, porque a pressão melhora a atenção | não há nada nos dados que o diga.
+- Não estudar em casa, porque aí não se aprende nada | os dados não dizem isso.
+= A diferença entre estes mergulhadores é grande porque os sítios eram muito diferentes. Numa sala parecida com outra, o efeito é pequeno.
+F 2 A experiência prova que a água prejudica sempre a memória.
+= Quem aprendeu na água lembrou-se melhor na água do que em terra. O que prejudica é a mudança de lugar.

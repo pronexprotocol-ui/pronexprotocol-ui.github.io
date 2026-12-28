@@ -1,0 +1,297 @@
+%fonte programa
+@ m2 c-pt-evolucao
+? 3 O latim «lacte-» deu «leite» e «nocte-» deu «noite». Que regra explica as duas mudanças?
++ A consoante «c» antes de «t» passou a «i» | é uma vocalização.
+- A vogal final caiu nas duas palavras | manteve-se, como «e».
+- As consoantes trocaram de lugar na palavra | não há metátese.
+- Juntou-se um som novo no início | não há prótese.
+= O mesmo acontece em «octo» > «oito» e «factu-» > «feito». Uma regra vale quando explica várias palavras.
+? 3 «Macula» deu «mágoa», «malha», «mancha» e «mácula». Qual destas quatro é a forma erudita?
++ «Mácula» | entrou por via culta e quase não mudou.
+- «Mágoa» | mudou muito: é popular.
+- «Malha» | é o resultado de várias mudanças populares.
+- «Mancha» | também é popular.
+= Quanto mais parecida com o latim, mais provável é ter entrado pela escrita, muito depois das outras.
+@ m2 c-pt-divergentes
+? 3 «São» pode vir de «sanu-», de «sunt» e de «sanctu-». Como se chamam palavras assim, vistas pela sua história?
++ Convergentes | de étimos diferentes chegou-se à mesma forma.
+- Divergentes | um só étimo dá formas diferentes.
+- Sinónimas | teriam o mesmo sentido.
+- Parónimas | seriam parecidas na forma, e estas são iguais.
+= São (saudável), são (verbo ser), São (santo). Hoje são homónimas; a história diz que são convergentes.
+@ m2 c-pt-variacao
+? 3 Um açoriano diz «rapariga» com uma vogal que não se usa em Lisboa. Um médico diz «cefaleia» e o doente «dor de cabeça». Que variedades são estas?
++ Geográfica e situacional | uma depende do lugar, outra da situação de comunicação.
+- Social e histórica | não se trata de classe social nem de época.
+- Histórica e geográfica | «cefaleia» não é uma palavra antiga.
+- As duas são geográficas | a do médico depende da profissão e da situação.
+= A mesma pessoa muda de variedade conforme com quem fala. Nenhuma é, por si, mais correta.
+@ m13 c-pt-campos
+? 3 «Correr» numa pista, «corre» um rio, «corre» um boato. Que relação há entre estes sentidos?
++ Polissemia | é a mesma palavra com sentidos ligados pela ideia de movimento.
+- Homonímia | seriam palavras de origem diferente.
+- Hiperonímia | seria uma palavra de sentido mais geral.
+- Antonímia | seriam sentidos opostos.
+= Para distinguir polissemia de homonímia, procura uma ideia comum. Entre «banco» de jardim e «banco» de dinheiro, já é preciso ir à história.
+? 3 Que série forma um campo lexical e não um campo semântico?
++ Palco, cena, ator, plateia, bilhete | palavras diferentes da mesma área.
+- Cabeça de alho, cabeça de casal, cabeça de prego | são sentidos de uma só palavra.
+- Pé da mesa, pé de vento, pé de página | também.
+- Mão de tinta, mão de obra, pedir a mão | também.
+= Campo lexical: várias palavras de um domínio. Campo semântico: os vários sentidos de uma palavra.
+@ m18 c-pt-que-como
+? 3 Em qual das frases «que» é um pronome relativo?
++ O filme que vimos ontem ganhou um prémio. | retoma «o filme» e é complemento direto de «vimos».
+- Quero que vejas este filme. | é uma conjunção completiva.
+- O filme é tão longo que adormeci. | é uma conjunção consecutiva.
+- Que filme queres ver? | é um determinante interrogativo.
+= Truque: o pronome relativo pode trocar-se por «o qual», «a qual», «os quais» ou «as quais».
+? 3 «Fiz a tarefa como me pediste» e «Como estava a chover, fiquei em casa». O que é «como» em cada frase?
++ Conforme, na primeira; causa, na segunda | troca-se por «conforme» e por «já que».
+- Causa nas duas frases | na primeira indica o modo combinado.
+- Comparação nas duas frases | nenhuma compara duas coisas.
+- Interrogação, na primeira; modo, na segunda | não há nenhuma pergunta.
+= A mesma palavra muda de classe e de valor. Troca-a por outra para descobrir qual é.
+@ m19 c-pt-complementos
+? 3 Em «O diretor falou aos alunos da visita», que função tem «da visita»?
++ Complemento oblíquo | é pedido pelo verbo «falar de».
+- Complemento do nome | não depende de «alunos».
+- Complemento indireto | esse é «aos alunos» e troca-se por «lhes».
+- Modificador do grupo verbal | não se pode tirar sem mudar o que o verbo pede.
+= Teste: «Falou-lhes da visita.» O «lhes» substitui o indireto; «da visita» fica, porque é oblíquo.
+F 3 Em «Chegaram cartas da Madeira», «cartas» é complemento direto.
+= É o sujeito, depois do verbo. O verbo concorda com ele: «Chegou uma carta.» E não se diz «Chegaram-nas».
+@ m19 c-pt-predicativos
+? 3 Em que frase há um predicativo do complemento direto?
++ A turma achou o livro difícil. | «difícil» qualifica «o livro».
+- O livro parece difícil. | é predicativo do sujeito.
+- A turma leu um livro difícil. | é modificador do nome.
+- O livro é da biblioteca. | é predicativo do sujeito.
+= Teste do pronome: «A turma achou-o difícil.» O adjetivo fica de fora do pronome. Em «leu um livro difícil», diz-se «leu-o».
+@ m19 c-pt-modificadores
+? 3 Compara: «Felizmente, o João chegou» e «O João chegou feliz». O que são «felizmente» e «feliz»?
++ Modificador da frase e predicativo do sujeito | um é a opinião de quem fala; o outro é o estado do João.
+- Dois modificadores da frase | «feliz» fala do João e não da frase.
+- Dois predicativos do sujeito | «felizmente» não descreve o João.
+- Modificador do nome e modificador da frase | está trocado e «felizmente» não modifica um nome.
+= «Felizmente» pode sair da frase sem lhe fazer falta e mostra a atitude do locutor.
+@ m26 c-pt-derivacao
+? 3 «Entardecer» formou-se de «tarde». Que processo é este?
++ Parassíntese | o prefixo e o sufixo entram ao mesmo tempo.
+- Derivação por prefixação | não existe «tardecer».
+- Derivação por sufixação | falta explicar o «en-».
+- Composição | só há um radical.
+= Teste: tira um dos afixos. Se não sobra uma palavra que exista, é parassíntese.
+? 3 Em «o jantar arrefeceu», «jantar» é um nome que vem de um verbo sem mudar de forma. Que processo é?
++ Conversão | a palavra muda de classe sem receber afixos.
+- Derivação não afixal | aí perde-se a terminação do verbo, como em «ataque», de «atacar».
+- Truncação | seria cortar a palavra, como «foto».
+- Amálgama | seria juntar partes de duas palavras.
+= Outros casos: «o saber», «o porquê», «um não».
+@ m26 c-pt-formacao-irregular
+? 3 Como se formaram «informática», «ONU» e «mota»?
++ Amálgama, sigla ou acrónimo, truncação | «informação» mais «automática»; iniciais; «motocicleta» cortada.
+- Truncação, amálgama, empréstimo | «informática» junta duas palavras.
+- Empréstimo, truncação, amálgama | «ONU» faz-se com iniciais.
+- Extensão semântica, sigla, composição | «mota» é um corte.
+= «ONU» lê-se como uma palavra, por isso é um acrónimo. «PSP» lê-se letra a letra: é uma sigla.
+@ m22 c-pt-deixis
+? 3 Encontras um papel na rua: «Volto aqui amanhã a esta hora.» Porque não sabes quando nem onde?
++ Porque os deíticos dependem de quem escreveu, onde e quando | falta-te a situação de enunciação.
+- Porque a frase tem erros de concordância | está correta.
+- Porque «aqui» e «amanhã» são palavras ambíguas no dicionário | têm sentido claro, falta é a referência.
+- Porque falta o sujeito da frase | está subentendido: «eu».
+= «Eu», «aqui», «amanhã» e «esta» só ganham referência com a pessoa, o lugar e o tempo.
+@ m22 c-pt-deixis-relato
+? 3 Em «O Rui comprou um carro. Este avariou logo», «este» é um deítico?
++ Não, é uma anáfora | aponta para «um carro», dentro do texto.
+- Sim, porque «este» aponta sempre para o que está perto | aqui não mostra nada na situação.
+- Sim, porque substitui o locutor | o locutor não é referido.
+- Não, é um deítico temporal | não indica tempo.
+= Pergunta-te para onde aponta: para fora do texto, é deixis; para dentro, é anáfora.
+F 3 Em «Aquele senhor ali é o meu professor», «aquele» é uma anáfora.
+= É deítico: aponta para alguém presente na situação, longe de quem fala. Não retoma nada já dito.
+@ m23 c-pt-coesao-ref
+? 3 «A Sara viu o Pedro com a irmã. Ela estava zangada.» Qual é o problema da segunda frase?
++ «Ela» pode ser a Sara ou a irmã | a referência é ambígua.
+- «Ela» não concorda com nenhum nome | concorda com dois.
+- Falta um conector entre as frases | não é obrigatório.
+- O tempo do verbo está errado | está certo.
+= Resolve-se repetindo o nome ou usando «esta», que retoma o mais próximo: «Esta estava zangada.»
+? 3 «Comprei um cão. O animal não me larga.» Que mecanismo de coesão liga as duas frases?
++ Substituição por um hiperónimo | «animal» é mais geral do que «cão».
+- Substituição por um sinónimo | «animal» não quer dizer o mesmo que «cão».
+- Repetição da mesma palavra | mudou a palavra.
+- Elipse do nome | o nome está lá, com outra palavra.
+= É coesão lexical. O artigo «o» ajuda: mostra que o animal já é conhecido.
+@ m23 c-pt-conectores
+? 3 Qual é o conector que torna coerente a frase «O filme foi caro; ___, teve pouco público»?
++ não obstante | mostra que aconteceu o contrário do esperado.
+- por conseguinte | apresentaria uma consequência.
+- ou seja | apresentaria uma explicação.
+- além disso | juntaria uma ideia do mesmo sentido.
+= Antes de escolher o conector, diz a relação por palavras tuas: aqui é «apesar disso».
+F 3 «Estudou muito, porém teve boa nota» é uma frase coerente.
+= «Porém» exige uma oposição, e ter boa nota é o que se espera de quem estudou. O conector certo é «por isso».
+@ m25 c-pt-atos
+? 3 Um juiz diz: «Declaro a sessão encerrada.» Que ato ilocutório é este?
++ Declaração | ao dizer, faz com que aconteça.
+- Assertivo | não se limita a dizer que a sessão acabou.
+- Compromissivo | não promete nada para o futuro.
+- Diretivo | não manda alguém fazer alguma coisa.
+= Só resulta porque quem fala tem autoridade para isso. Dita por alguém do público, não encerra nada.
+@ m25 c-pt-atos-indiretos
+? 3 «Está aqui um frio…», diz a avó, a olhar para a janela aberta. O que pretende ela?
++ Que alguém feche a janela | é um ato diretivo indireto.
+- Informar sobre a meteorologia do dia | é a forma da frase e não a intenção.
+- Prometer que vai buscar um casaco | não assume nenhum compromisso.
+- Elogiar a casa onde está | o tom é de queixa.
+= A forma é uma afirmação; a intenção é um pedido. O contexto (o olhar, a janela) dá a pista.
+E 3 Compara «Fecha a janela», «Podes fechar a janela?» e «Está aqui um frio…». O que muda e o que se mantém?
+m Nas três frases, quem fala quer que o outro feche a janela: o objetivo é diretivo. O que muda é a maneira de o dizer. «Fecha a janela» é um ato direto, com o verbo no imperativo. «Podes fechar a janela?» tem a forma de uma pergunta, mas é um pedido delicado. «Está aqui um frio…» é ainda mais indireto: só afirma uma coisa e deixa o outro perceber. Quanto mais indireto, mais delicado, mas também mais fácil de não ser entendido.
+c A intenção é a mesma: um pedido ou uma ordem | mesma, objetivo, intencao, diretiv, pedido, ordem
+c Distingue direto e indireto | diret, indiret, imperativo, pergunta, afirma
+c O efeito: delicadeza ou risco de não ser entendido | delicad, educad, corte, cortes, risco, entend, perceb
+= Uma boa resposta fala da forma, da intenção e do efeito.
+@ m13 c-pt-ortonimo
+? 3 Para Pessoa ortónimo, porque é que a ceifeira que canta causa inveja e dó?
++ Ela é feliz sem o saber, e ele, que o sabe, não o é | é a dor de pensar.
+- Ela é rica e ele vive do seu trabalho | a ceifeira trabalha no campo.
+- Ela vai casar com outra pessoa | não há história de amor.
+- Ela canta melhor do que ele escreve | não é uma questão de talento.
+= Ele queria «ter a tua alegre inconsciência, / e a consciência disso». Mas as duas coisas não podem estar juntas.
+? 3 O que quer dizer o fingimento poético em Fernando Pessoa?
++ O poeta parte da emoção e transforma-a com a inteligência | o que se lê é uma emoção pensada.
+- O poeta mente ao leitor sobre a sua vida para o enganar | fingir não é aqui mentir.
+- O poeta copia as emoções que leu noutros poetas | parte das suas.
+- O poeta só escreve quando está a sentir a dor | escreve depois, com distância.
+= Há a dor sentida, a dor escrita e a dor que o leitor lê. Nenhuma é igual à outra.
+@ m13 c-pt-caeiro-reis
+? 3 Caeiro diz que pensar é «estar doente dos olhos». Ricardo Reis aconselha a não esperar muito da vida. O que os aproxima?
++ Aceitam o mundo tal como ele é | um pelos sentidos, o outro pela disciplina.
+- Festejam as máquinas e a velocidade | é próprio de Campos.
+- Querem o regresso do Império | é um tema de Mensagem.
+- Escrevem os dois em verso rimado e medido | Caeiro usa verso livre, sem rima.
+= Reis chama mestre a Caeiro. Mas Caeiro é calmo por natureza; Reis tem de se esforçar para o ser.
+@ m14 c-pt-alvaro-campos
+? 3 Na «Ode Triunfal», Campos grita e imita o barulho das máquinas. Noutros poemas, diz-se cansado de tudo. Como se explica esta diferença?
++ São fases diferentes do mesmo heterónimo | à euforia futurista segue-se o tédio.
+- São poemas de dois heterónimos diferentes | são os dois de Campos.
+- Uma é verdadeira e a outra é uma tradução | são ambas originais.
+- A primeira foi escrita por Caeiro com outro nome | não foi.
+= Fala-se de três fases: decadentista, futurista e sensacionista, e intimista ou abúlica.
+@ m15 c-pt-mensagem
+? 3 Porque se diz que Mensagem é épica e lírica ao mesmo tempo?
++ Canta heróis de Portugal, mas pela visão e emoção do poeta | interessa o mito e não o relato dos factos.
+- Conta uma viagem do princípio ao fim, em oitavas rimadas | é Os Lusíadas.
+- Tem uma parte em verso e outra parte em prosa | é toda em verso.
+- Fala só dos sentimentos pessoais de Pessoa, sem história | os heróis e a história estão no centro.
+= Camões narra o que se fez. Pessoa pergunta o que falta cumprir.
+? 3 O que simboliza o nevoeiro no último poema de Mensagem?
++ A indefinição do presente, que pode trazer um recomeço | acaba com «É a Hora!».
+- O mau tempo que fez perder os navios em Alcácer Quibir | a batalha foi em terra.
+- A poluição das cidades modernas, criticada pelo poeta | não é tema da obra.
+- A certeza de que Portugal nunca mais terá um futuro | o último verso é um apelo.
+= A lenda diz que D. Sebastião volta numa manhã de nevoeiro. O símbolo junta a crise e a esperança.
+@ m17 c-pt-saramago
+? 3 Em Memorial do Convento, Blimunda vê o interior das pessoas quando está em jejum. Que sentido tem este dom no romance?
++ Vê a verdade que o poder e a religião escondem | recolhe vontades em vez de almas.
+- Serve para curar doenças e enriquecer a família | não ganha dinheiro com isso.
+- Mostra que Blimunda foi inventada pela Inquisição | é perseguida como a mãe.
+- Prova que o convento foi feito por milagre | foi feito com o trabalho de milhares de homens.
+= O elemento maravilhoso, em Saramago, está do lado do povo e do sonho: são as vontades que fazem voar a passarola.
+F 3 No título Memorial do Convento, a memória que o livro celebra é sobretudo a do rei.
+= O narrador dá nome aos trabalhadores que a história esqueceu e trata o rei com ironia.
+@ m21 c-pt-modal
+? 3 «O João deve estar em casa» e «O João deve pedir desculpa». Que valores modais tem «deve»?
++ Probabilidade, na primeira; obrigação, na segunda | epistémico e deôntico.
+- Obrigação nas duas frases | na primeira, faz-se uma suposição.
+- Permissão, na primeira; certeza, na segunda | nenhuma dá licença.
+- Certeza nas duas frases | na primeira, quem fala não tem a certeza.
+= Troca «deve» por «é provável que» e por «tem de». Vê em que frase cada troca funciona.
+@ m21 c-pt-aspetual
+? 3 «A Ana escreveu uma carta» e «A Ana escrevia uma carta quando o telefone tocou». Que diferença de aspeto há?
++ Perfetivo, na primeira; imperfetivo, na segunda | uma ação está concluída e a outra a decorrer.
+- Imperfetivo, na primeira; perfetivo, na segunda | está trocado.
+- Habitual, na primeira; genérico, na segunda | nenhuma fala de hábitos nem de verdades gerais.
+- Não há diferença, porque as duas estão no passado | o tempo é o mesmo, o aspeto não.
+= O tempo diz quando; o aspeto diz como se vê a ação: acabada, a decorrer, repetida.
+? 3 Em que frase o valor aspetual é iterativo?
++ O telefone tocou várias vezes durante a noite. | a ação repete-se num período limitado.
+- O telefone toca todas as noites às dez. | é um hábito.
+- O telefone estava a tocar. | é imperfetivo, uma ação a decorrer.
+- O telefone foi inventado no século XIX. | é perfetivo.
+= Iterativo: repetição num certo intervalo. Habitual: repetição sem fim à vista, como um costume.
+@ m20 c-pt-substantivas
+? 3 Classifica a oração: «Quem lê muito escreve melhor.»
++ «Quem lê muito» é uma substantiva relativa com função de sujeito | «quem» não tem antecedente.
+- «Quem lê muito» é uma adjetiva relativa restritiva | não modifica nenhum nome.
+- «Quem lê muito» é uma substantiva completiva com função de complemento direto | é o sujeito de «escreve».
+- «Quem lê muito» é uma adverbial condicional | equivale quase a «se», mas a estrutura não é essa.
+= Teste: «Ele escreve melhor.» A oração troca-se por um pronome pessoal com função de sujeito.
+@ m20 c-pt-adverbiais
+? 3 «Ainda que chova, vamos» e «Se chover, vamos». Que relação introduz cada conector?
++ Concessão e condição | uma admite um obstáculo que não impede; a outra põe uma condição.
+- Condição e causa | nenhuma dá uma causa.
+- Causa e concessão | «ainda que» não indica causa.
+- Tempo e condição | «ainda que» não indica tempo.
+= Na concessiva, vamos de qualquer maneira. Na condicional, sem chuva não se sabe.
+F 3 Em «Falou tão baixo que ninguém o ouviu», a oração «que ninguém o ouviu» é causal.
+= É consecutiva: apresenta o resultado de falar «tão baixo». «Tão… que» é a marca.
+@ m24 c-pt-indireto
+? 3 Passa a indireto: «Hoje não posso ir aí», respondeu a Rita ao irmão.
++ A Rita respondeu ao irmão que nesse dia não podia ir lá. | mudam o tempo, o lugar e o verbo.
+- A Rita respondeu ao irmão que hoje não pode ir aí. | ficaram os deíticos da fala.
+- A Rita respondeu ao irmão que nesse dia não pôde ir lá. | «posso» passa a «podia».
+- A Rita respondeu ao irmão que amanhã não podia ir aqui. | mudou o dia e o lugar está errado.
+= «Hoje» passa a «nesse dia», «aí» a «lá» e o presente a pretérito imperfeito.
+@ m24 c-pt-indireto-livre
+? 3 «Carlos parou à porta. E se ela não viesse? Não, impossível, prometera. Que maçada, aquela chuva!» Porque é isto discurso indireto livre?
++ Ouve-se a personagem, sem verbo introdutor, na 3.ª pessoa | mistura a voz do narrador com a dela.
+- Há aspas e travessão a marcar a fala de Carlos | não há nenhum destes sinais.
+- O narrador diz «pensou que» antes de cada ideia | é isso que falta.
+- Carlos fala em voz alta com outra personagem | está sozinho a pensar.
+= As exclamações e as perguntas são de Carlos; o «prometera» e a 3.ª pessoa são do narrador. Eça usa-o muito.
+E 3 Transforma em discurso indireto livre: O Rui olhou para o relógio e pensou: «Já é tarde! Será que ela se esqueceu de mim?»
+m O Rui olhou para o relógio. Já era tarde! Ter-se-ia ela esquecido dele?
+c Passa o presente para o pretérito | era tarde, era ja, ja era
+c Mantém a exclamação ou a pergunta | !, ?
+c Usa a 3.ª pessoa sem verbo introdutor | dele, esquecera, esquecido, teria
+= Fica a emoção da personagem, sem «pensou que». Também podia ser: «E se ela se tivesse esquecido dele?»
+@ m31 c-pt-sintese-redigir
+? 3 Um texto diz: «A cidade abriu três bibliotecas, dois arquivos e uma mediateca, e reduziu para metade o preço dos museus.» Qual é a melhor síntese?
++ A cidade investiu no acesso à cultura. | junta os casos numa ideia geral.
+- A cidade abriu bibliotecas, arquivos e uma mediateca e baixou preços. | encurta, mas continua a enumerar.
+- Fez muito bem a cidade em apostar na cultura. | junta uma opinião.
+- A cidade abriu três bibliotecas e os museus ficaram a metade do preço. | escolhe só uma parte.
+= Sintetizar é generalizar: procura a palavra que abrange todos os exemplos.
+@ m32 c-pt-exposicao
+? 3 Que frase NÃO cabe numa exposição sobre Cesário Verde?
++ É, para mim, o melhor poeta português de sempre. | é uma opinião pessoal.
+- O livro foi publicado em 1887, depois da sua morte. | é um facto verificável.
+- A cidade aparece como lugar de doença e de cansaço. | é uma ideia que se prova com versos.
+- O vocabulário inclui palavras do trabalho e do comércio. | também se confirma no texto.
+= A exposição explica com objetividade. A opinião guarda-se para a apreciação crítica e para o texto de opinião.
+@ m33 c-pt-comentario-critico
+E 3 «O filme é giro e gostei muito.» Reescreve esta frase para que seja uma apreciação crítica.
+m O filme prende a atenção desde o início, sobretudo pela fotografia: a luz fria das cenas na cidade contrasta com o amarelo das memórias de infância e faz-nos sentir a distância entre os dois tempos. A história, no entanto, perde força no final, que se resolve depressa demais.
+c Uma apreciação com vocabulário próprio | fotografia, montagem, interpreta, argumento, realiza, banda sonora, ritmo, luz, plano, atores, historia
+c Uma razão ou um pormenor que prove o que se diz | porque, sobretudo, como, contrast, por exemplo, pela, pelo, cena
+c Um efeito em quem vê, ou um ponto fraco | sentir, espectador, espetador, nos, perde, fraco, no entanto, mas, menos conseguid
+= Troca o «gostei» por aquilo que provocou o gosto. O leitor tem de ver o pormenor.
+@ m34 c-pt-contra-argumentar
+? 3 Defendes que os telemóveis devem ficar fora das aulas. Qual é a melhor maneira de tratar a posição contrária?
++ Admitir que podem ajudar em pesquisas e propor momentos marcados para isso | reconhece e responde.
+- Dizer que quem discorda não percebe nada de educação | ataca a pessoa.
+- Não falar do assunto, para não dar ideias ao leitor | deixa a objeção sem resposta.
+- Repetir a tua tese com mais pontos de exclamação | não acrescenta razões.
+= Conceder e refutar mostra que pensaste nos dois lados. Fórmula: «É verdade que…; no entanto…».
+F 3 Num texto de opinião, apresentar um contra-argumento enfraquece sempre a tese.
+= Bem respondido, reforça-a: o leitor vê que a tese resiste à crítica.
+@ m35 c-pt-resposta-restrita
+? 3 Uma pergunta pede: «Interpreta dois elementos simbólicos do poema.» Um aluno explica um símbolo muito bem e indica outro sem o explicar. O que lhe falta?
++ A interpretação do segundo | a pergunta pede dois, interpretados.
+- Uma opinião pessoal sobre o poema | não é pedida.
+- A biografia do autor | não é pedida.
+- Um resumo do poema inteiro | não é pedido.
+= Antes de responder, conta o que se pede: quantos elementos e o que fazer com cada um.

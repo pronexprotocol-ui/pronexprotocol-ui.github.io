@@ -52,7 +52,7 @@
   function mixOne(q, key) { if (!q || q.tipo === 'vf' || !Array.isArray(q.opcoes) || q.opcoes.length < 2 || typeof q.certa !== 'number' || q._mx || LETR(String(q.explicacao || '') + ' ' + String(q.enunciado || ''))) return; const r = seeded(key), idx = q.opcoes.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [idx[i], idx[k]] = [idx[k], idx[i]]; } q.opcoes = idx.map(i => q.opcoes[i]); if (Array.isArray(q.porque) && q.porque.length === idx.length) q.porque = idx.map(i => q.porque[i]); q.certa = idx.indexOf(q.certa); q._mx = 1; }
   function mix(j) { (j.modulos || []).forEach(m => (m.itens || []).forEach(it => { mixOne(it, j.disc + it.id); (it.perguntas || []).forEach((q, k) => mixOne(q, j.disc + it.id + 'p' + k)); (it.verificacao || []).forEach((q, k) => mixOne(q, j.disc + it.id + 'v' + k)); })); }
   // Os itens "texto" desdobram-se: o excerto aparece com cada pergunta.
-  function flat(it) { return it.tipo === 'texto' ? (it.perguntas || []).map(q => Object.assign({ nivel: it.nivel, pag: it.pag }, q, { _excerto: it.excerto, _titulo: it.enunciado, _ouvir: !!it.ouvir })) : [it]; }
+  function flat(it) { return it.tipo === 'texto' ? (it.perguntas || []).map(q => Object.assign({ nivel: it.nivel, pag: it.pag }, q, { _excerto: it.excerto, _titulo: it.enunciado, _ouvir: !!it.ouvir, img: q.img || it.img, dados: q.dados || it.dados })) : [it]; }
   const allOf = j => j.mods.flatMap(m => (m.itens || []).flatMap(flat));
 
   /* ---------- progresso a partir do histórico (igual em todos os dispositivos) ---------- */
@@ -284,7 +284,7 @@
       if (a === 'cpt') { conceptSheet(j, b.dataset.n); return; }
       if (a === 'grp') { S.grp = b.dataset.g; if (b.dataset.g[0] === 'a') L.set(ANOK(D), b.dataset.g.slice(1)); render(); return; }
       if (a === 'cards') { startFlash(j); return; }
-      if (a === 'ouvir') { const pool = shuffle(allOf(j).filter(x => x._excerto && x.tipo === 'mc' && x._excerto.length <= 900 && !/paragraph|line \d|lines? \d|gap|parágrafo/i.test(x.enunciado + ' ' + (x.opcoes || []).join(' ')))).slice(0, 6); if (!pool.length) { T('Não há textos para ouvir.'); return; } start(j, pool, 'Ouvir e responder', false, { listen: true }); return; }
+      if (a === 'ouvir') { const pool = shuffle(allOf(j).filter(x => x._excerto && x.tipo === 'mc' && !FIG.tem(x) && x._excerto.length <= 900 && !/paragraph|line \d|lines? \d|gap|parágrafo/i.test(x.enunciado + ' ' + (x.opcoes || []).join(' ')))).slice(0, 6); if (!pool.length) { T('Não há textos para ouvir.'); return; } start(j, pool, 'Ouvir e responder', false, { listen: true }); return; }
       if (a === 'rev') start(j, shuffle(due(j, st0)).slice(0, 12), 'Revisão');
       if (a === 'mem') { memStart(j); return; }
       if (a === 'teste') { const its = trail(j).filter(nd => nd.grp === (S.grp || nd.grp)).flatMap(nd => nd.items), serve = i => ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo), nos = trail(j).filter(nd => nd.grp === (S.grp || nd.grp)), temas = []; nos.forEach(nd => { if (nd.items.some(serve) && !temas.some(t => t[0] === nd.tema.id)) temas.push([nd.tema.id, short(nd.tema.titulo)]); });
@@ -357,6 +357,7 @@
     if (it._rq && !r) h += '<p class="xdrq">Outra vez: este falhou há pouco.</p>';
     h += '<div class="xdcard" style="--xd:' + D.cor + '"><div class="xdmeta">' + (it._excerto || !['mc', 'vf'].includes(it.tipo) ? '<span class="xdtag">' + tagOf(it) + '</span>' : '') + (it.nivel >= 3 ? '<span class="xdtag ex">Exame</span>' : '') + '</div>';
     if (it._excerto) h += (it._d === 'ingles' || S.disc === 'ingles' ? '<button type="button" class="x8p gh sm xdspk" id="xd-spk">' + IC2.ear + ((s.listen || it._ouvir) && !r ? ' Ouvir o texto' : ' Ouvir') + '</button>' : '') + ((s.listen || it._ouvir) && !r ? '<p class="xdhint">Ouve o texto (podes repetir) e responde sem o ler. O texto aparece depois de responderes.</p>' : '<details class="xdexc" open><summary>' + E(it._titulo || 'Lê o texto') + '</summary><div>' + E(it._excerto).replace(/\n/g, '<br>') + '</div></details>');
+    if (FIG.tem(it)) h += FIG.html(it, !!r && !s.exam);   // 9.7: imagem de uma obra ou números de um estudo
     const en = String(it.enunciado || ''), cut = en.indexOf('\n');
     h += (it._excerto || D.id === 'python' ? '' : EXE.botaoOuvir('p', 'Ouvir a pergunta')) + '<h2 class="xdq"' + (D.id === 'ingles' && !/[ãõçáéíóúâêô]/i.test(en) ? ' lang="en" data-lingua="en"' : '') + '>' + E(cut > 0 ? en.slice(0, cut) : en) + '</h2>' + (cut > 0 ? (S.disc === 'python' || /[=#{}()\[\]]|^\s{2,}/m.test(en.slice(cut)) ? '<pre class="xdpre">' + E(en.slice(cut + 1)) + '</pre>' : '<p class="xdsubq">' + E(en.slice(cut + 1)).replace(/\n/g, '<br>') + '</p>') : '') + body(it, r) + (!r && !s.duel && ['mc', 'vf'].includes(it.tipo) ? '<label class="exe-cz"><input type="checkbox" id="xd-cz"' + (s.cz ? ' checked' : '') + '><span>Tenho a certeza</span></label>' : '') + '</div>';
     if (comAjuda && nPista) h += AJUDA.painel(AJUDA.pistas(it, conceitoDe(CACHE[it._d || S.disc] || s.j, it)), nPista);

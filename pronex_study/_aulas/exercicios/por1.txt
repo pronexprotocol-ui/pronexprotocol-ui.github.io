@@ -1,0 +1,330 @@
+%fonte programa
+@ m3 c-pt-amigo-amor
+T 3 Lê o início desta cantiga de D. Dinis.
+> — Ai flores, ai flores do verde pino,
+> se sabedes novas do meu amigo!
+> Ai Deus, e u é?
+>
+> Ai flores, ai flores do verde ramo,
+> se sabedes novas do meu amado!
+> Ai Deus, e u é?
+? 3 Da primeira para a segunda estrofe quase nada muda. Como se chama esta construção?
++ Paralelismo | as estrofes repetem-se com pequenas variações, como «pino» e «ramo».
+- Encadeamento | é a passagem do sentido de um verso para o seguinte.
+- Gradação | é uma enumeração por ordem crescente ou decrescente.
+- Antítese | é a oposição de duas ideias.
+= O refrão e o paralelismo mostram a origem cantada. A repetição dá também a ideia de uma espera que não acaba.
+? 3 A quem pergunta a donzela pelo amigo, e o que mostra essa escolha?
++ À natureza, que se torna sua confidente | está só e fala com as flores do pinheiro.
+- Ao amigo, que está à sua frente | é ele que falta.
+- À mãe, que a proíbe de sair | a mãe aparece noutras cantigas, mas não aqui.
+- A Deus, a quem agradece a sorte | «Ai Deus» é um lamento e não um agradecimento.
+= A natureza personificada é própria da cantiga de amigo. Na segunda parte do poema, as flores chegam a responder.
+@ m3 c-pt-escarnio
+T 3 Lê a primeira estrofe desta cantiga de João Garcia de Guilhade.
+> Ai, dona fea, fostes-vos queixar
+> que vos nunca louv'en meu cantar;
+> mais ora quero fazer um cantar
+> en que vos loarei toda via;
+> e vedes como vos quero loar:
+> dona fea, velha e sandia!
+? 3 O trovador promete louvar a dama e insulta-a. Que género imita ele para o virar ao contrário?
++ A cantiga de amor | usa o elogio da dama como ponto de partida para a troça.
+- A cantiga de amigo | nessa, quem fala é uma mulher.
+- A epopeia | não há feitos heroicos.
+- O sermão | não quer ensinar nem converter.
+= É uma paródia: a estrutura é a do elogio cortês, mas os adjetivos são o oposto do que se esperava.
+E 3 Explica o papel da ironia na promessa «vos quero loar».
+m O trovador diz que vai louvar a dama porque ela se queixou de não ser cantada. O leitor espera elogios, como numa cantiga de amor. Em vez disso, chama-lhe feia, velha e louca. A palavra «loar» quer dizer aqui o contrário do que diz, e é essa distância que faz rir. A ironia permite também troçar do exagero dos elogios das cantigas de amor.
+c A palavra diz o contrário do que significa | contrario, ironia, oposto, loar, louvar, elogio
+c O efeito é a troça ou o riso | troca, rir, riso, comic, ridicul, satira, critic
+= Para falar de ironia, mostra sempre as duas camadas: o que se diz e o que se quer dizer.
+@ m6 c-pt-sonetos
+T 3 Lê as quadras deste soneto de Camões.
+> Busque Amor novas artes, novo engenho,
+> para matar-me, e novas esquivanças;
+> que não pode tirar-me as esperanças,
+> que mal me tirará o que eu não tenho.
+>
+> Olhai de que esperanças me mantenho!
+> Vede que perigosas seguranças!
+> Que não temo contrastes nem mudanças,
+> andando em bravo mar, perdido o lenho.
+? 3 Porque é que o Amor não lhe pode tirar as esperanças?
++ Porque já não tem nenhuma | não se tira a alguém o que ele não tem.
+- Porque está seguro do amor da dama | é o contrário.
+- Porque o Amor se cansou de o ferir | é desafiado a procurar novas artes.
+- Porque as guardou num lugar secreto | não se fala de nenhum lugar.
+= É um raciocínio irónico: a falta total de esperança torna-se uma espécie de proteção.
+? 3 «Perigosas seguranças» é um oxímoro. O que exprime aqui?
++ Uma calma que nasce de já não haver nada a perder | sente-se seguro por estar perdido.
+- Uma viagem de barco feita com todo o cuidado | o barco já se perdeu.
+- Uma dúvida sobre se deve ou não confiar na dama | não hesita: já não espera nada.
+- Um elogio à coragem dos marinheiros portugueses | o mar é aqui uma imagem da vida.
+= O oxímoro junta dois termos que se excluem na mesma expressão. A antítese opõe ideias em partes diferentes da frase.
+E 3 Interpreta a imagem do verso «andando em bravo mar, perdido o lenho».
+m O sujeito poético compara-se a um náufrago. O mar bravo é a vida ou a paixão, cheia de perigos, e o lenho é o barco, ou seja, aquilo que o podia salvar. Como o barco já se perdeu, não teme novas mudanças: nada pode piorar. A imagem mostra o desespero e explica porque diz, com ironia, que está seguro.
+c Mar: a vida, a paixão ou o sofrimento | vida, paixao, amor, sofrimento, perig, adversidade
+c Lenho: o barco, a proteção perdida | barco, navio, salva, protec, apoio, esperanca, naufrag
+c Sentido: já nada pode piorar, desespero | nada a perder, desesper, piorar, perdido, sem esperanca, nao teme
+= Uma metáfora explica-se em duas partes: o que está no texto e o que representa.
+@ m7 c-pt-lusiadas-estrutura
+T 3 Lê as duas primeiras estâncias de Os Lusíadas (versos escolhidos).
+> As armas e os barões assinalados,
+> Que da ocidental praia Lusitana,
+> Por mares nunca de antes navegados,
+> Passaram ainda além da Taprobana […]
+> E também as memórias gloriosas
+> Daqueles Reis, que foram dilatando
+> A Fé, o Império […]
+> E aqueles, que por obras valerosas
+> Se vão da lei da morte libertando;
+> Cantando espalharei por toda parte,
+> Se a tanto me ajudar o engenho e arte.
+? 3 Qual é a oração subordinante de que dependem todos estes grupos?
++ «Cantando espalharei por toda parte» | só aqui aparece o verbo principal.
+- «Que da ocidental praia Lusitana […] passaram» | é uma oração relativa.
+- «Se a tanto me ajudar o engenho e arte» | é uma oração condicional.
+- «Que foram dilatando a Fé, o Império» | é outra oração relativa.
+= Os barões, os reis e «aqueles» são complementos diretos de «espalharei». O verbo fica para o fim, à maneira da frase latina.
+? 3 O que quer dizer «se vão da lei da morte libertando»?
++ Ficam na memória dos outros pelo que fizeram | a fama vence o esquecimento.
+- Fogem da guerra para não morrerem jovens | são valentes e não fogem.
+- Acreditam na vida eterna depois da morte | o que os liberta são as «obras valerosas».
+- Acabam com a pena de morte no reino | «lei» é aqui uma imagem.
+= É a ideia renascentista de fama: quem faz grandes obras não morre de todo.
+@ m7 c-pt-reflexoes
+T 3 Lê esta estância do canto VIII de Os Lusíadas.
+> Este rende munidas fortalezas,
+> Faz tredores e falsos os amigos:
+> Este a mais nobres faz fazer vilezas,
+> E entrega Capitães aos inimigos;
+> Este corrompe virginais purezas,
+> Sem temer de honra ou fama alguns perigos:
+> Este deprava às vezes as ciências,
+> Os juízos cegando e as consciências;
+? 3 «Este» refere-se ao dinheiro. Que recurso usa o Poeta ao repeti-lo no início dos versos?
++ Anáfora | a repetição acumula acusações.
+- Aliteração | é a repetição de sons consonânticos.
+- Perífrase | é dizer por muitas palavras o que se podia dizer por poucas.
+- Hipálage | é atribuir a uma coisa a qualidade de outra.
+= Cada «este» acrescenta um crime. No conjunto, há também personificação: o dinheiro age como uma pessoa.
+? 3 Que valor tem esta reflexão num poema que celebra os Portugueses?
++ Critica o que ameaça a grandeza que se celebra | o Poeta elogia e avisa.
+- Contradiz o poema e deve ler-se como um erro | as reflexões fazem parte do plano da obra.
+- Elogia os que enriqueceram com a viagem | é uma condenação da cobiça.
+- Serve só para dar descanso à narrativa | tem uma função moral.
+= Nas reflexões do Poeta, em geral no fim dos cantos, o elogio da pátria cruza-se com a crítica ao presente.
+@ m7 c-pt-reflexoes
+T 3 Lê esta estância do canto X de Os Lusíadas.
+> Nô mais, Musa, nô mais, que a Lira tenho
+> Destemperada e a voz enrouquecida,
+> E não do canto, mas de ver que venho
+> Cantar a gente surda e endurecida.
+> O favor com que mais se acende o engenho
+> Não no dá a pátria, não, que está metida
+> No gosto da cobiça e na rudeza
+> Dũa austera, apagada e vil tristeza.
+? 3 Porque está rouca a voz do Poeta?
++ Porque canta para quem não o quer ouvir | «gente surda e endurecida».
+- Porque o poema é muito comprido e cansou | «não do canto», diz ele.
+- Porque a Musa deixou de o inspirar | é ele que lhe pede para parar.
+- Porque envelheceu durante a viagem | a causa é a indiferença dos outros.
+= «Surda» é uma metáfora: a pátria não dá valor à arte. O desalento é moral e não físico.
+E 3 Que imagem de Portugal dá esta estância? Relaciona-a com a glória cantada no resto do poema.
+m A estância mostra um país sem entusiasmo, preso à cobiça e indiferente à cultura: uma «austera, apagada e vil tristeza». Os três adjetivos reforçam a falta de luz e de grandeza. Isto contrasta com os feitos heroicos cantados no poema. O Poeta sugere que o presente já não está à altura do passado, e dirige-se depois ao rei para que faça de novo grandes coisas.
+c Imagem negativa: cobiça, tristeza, indiferença à arte | cobica, tristeza, apagad, indiferen, surda, rude, decad
+c Contraste com a glória do passado | contrast, passado, gloria, herois, feitos, grande
+c Uso do texto: citação ou análise de palavras | «, adjetiv, tripla, enumer, metafor, vil, austera
+= Numa resposta de exame, cada ideia deve vir com um elemento do texto que a prove.
+@ m8 c-pt-sermao-barroco
+T 3 Lê o início do Sermão de Santo António aos Peixes.
+> Vós, diz Cristo Senhor nosso, falando com os pregadores, sois o sal da terra: e chama-lhes sal da terra, porque quer que façam na terra o que faz o sal. O efeito do sal é impedir a corrupção; mas quando a terra se vê tão corrupta como está a nossa, havendo tantos nela que têm ofício de sal, qual será, ou qual pode ser a causa desta corrupção? Ou é porque o sal não salga, ou porque a terra se não deixa salgar.
+? 3 O que representam o sal e a terra nesta alegoria?
++ Os pregadores e os ouvintes | uns devem impedir a corrupção, os outros devem aceitar a doutrina.
+- Os ricos e os pobres da colónia | a relação é entre quem prega e quem ouve.
+- O mar e o Maranhão, onde vivia o padre António Vieira | o sermão foi pregado lá, mas a imagem é outra.
+- Deus e o diabo, que disputam as almas dos homens | não entram nesta passagem.
+= Uma alegoria é uma metáfora desenvolvida: cada parte da imagem tem o seu correspondente.
+? 3 Que estrutura de raciocínio usa Vieira na última frase?
++ Uma disjunção que obriga a escolher entre duas causas | «ou… ou…» organiza o resto do capítulo.
+- Uma comparação com dois termos iguais | não compara: apresenta alternativas.
+- Uma enumeração sem ordem de defeitos | são só duas hipóteses, bem separadas.
+- Uma concessão seguida de uma ordem | não há «embora» nem imperativo.
+= É o conceptismo: a frase avança por oposições e divisões lógicas, para convencer pela inteligência.
+@ m9 c-pt-frei-luis
+T 3 Lê o início de Frei Luís de Sousa (grafia atualizada). Madalena, sozinha, lê dois versos de Os Lusíadas.
+> «Naquele engano de alma ledo e cego
+> Que a fortuna não deixa durar muito…»
+> Com paz e alegria de alma… um engano, um engano de poucos instantes que seja… deve de ser a felicidade suprema neste mundo. E que importa que o não deixe durar muito a fortuna? Viveu-se, pode-se morrer. Mas eu!… Oh! que o não saiba ele ao menos, que não suspeite o estado em que eu vivo… este medo, estes contínuos terrores que ainda me não deixaram gozar um só momento de toda a imensa felicidade que me dava o seu amor.
+? 3 Os versos lidos são do episódio de Inês de Castro. Que função têm no início da peça?
++ Anunciam um amor feliz que vai acabar em desgraça | são um indício trágico.
+- Mostram que Madalena não gosta de ler | estava a ler e a pensar no que leu.
+- Explicam ao público a época da ação | isso faz-se pelas didascálias.
+- Provam que Madalena conheceu Inês de Castro | Inês viveu dois séculos antes.
+= Madalena compara-se a Inês e acha-se mais infeliz: nem o «engano» de uns instantes pôde gozar.
+? 3 O que mostram as reticências e as exclamações na fala de Madalena?
++ A agitação de quem vive com medo | as frases cortam-se ao ritmo da emoção.
+- A dificuldade em falar uma língua estrangeira | fala português.
+- A pressa de quem vai sair de casa | está sentada e pensativa.
+- O desprezo que sente por Manuel de Sousa | ama-o e quer poupá-lo.
+= A pontuação também se analisa. No drama romântico, dá ao ator o tom da personagem.
+@ m10 c-pt-amor-perdicao
+T 3 Lê esta passagem de Amor de Perdição (grafia atualizada). Simão está escondido e sem dinheiro.
+> E ficou pensando na sua espinhosa situação. Deviam de ocorrer-lhe ideias aflitivas, que os romancistas raras vezes atribuem aos seus heróis. No romance todas as crises se explicam, menos a crise ignóbil da falta de dinheiro. Entendem os novelistas que a matéria é baixa e plebeia. […] Não é bonito deixar a gente vulgarizar-se o seu herói a ponto de pensar na falta de dinheiro, um momento depois que escreveu à mulher estremecida uma carta.
+? 3 Que faz o narrador nesta passagem?
++ Interrompe a história para comentar os romances | fala da própria escrita.
+- Conta o que Simão escreveu na carta | só a menciona.
+- Passa a palavra à personagem | é o narrador que fala.
+- Descreve o quarto em que Simão está | não há descrição do espaço.
+= É uma digressão metaliterária: o narrador troça das regras do romance sentimental enquanto escreve um.
+? 3 Que efeito tem a palavra «ignóbil» aplicada à falta de dinheiro?
++ É irónica: repete o juízo dos romancistas para o ridicularizar | ele próprio vai falar de dinheiro.
+- É sincera: mostra que o narrador despreza todos os pobres | critica quem finge que o assunto não existe.
+- É técnica: designa uma crise económica do século XIX no país | não tem esse sentido.
+- É afetiva: mostra a ternura do narrador pela figura de Mariana | a passagem não fala dela.
+= A novela é romântica, mas este olhar trocista e atento ao dinheiro já se aproxima do realismo.
+@ m11 c-pt-maias
+T 3 Lê esta passagem do último capítulo de Os Maias (grafia atualizada).
+> — Falhámos a vida, menino!
+> — Creio que sim… Mas todo o mundo mais ou menos a falha. Isto é, falha-se sempre na realidade aquela vida que se planeou com a imaginação. Diz-se: «vou ser assim, porque a beleza está em ser assim». E nunca se é assim, é-se invariavelmente assado, como dizia o pobre marquês. Às vezes melhor, mas sempre diferente.
+? 3 Que visão da vida apresenta Carlos na sua resposta?
++ A distância entre o que se sonha e o que se é | e aceita-a sem revolta.
+- A certeza de que ainda vai cumprir os seus planos | já desistiu deles.
+- A culpa do pai e do avô pelo seu falhanço | não acusa ninguém.
+- A fé em que a sorte ajuda quem trabalha | fala do fracasso como regra.
+= Carlos transforma um falhanço pessoal numa lei geral, e assim desculpa-se. É a desistência de uma geração.
+? 3 Que recurso dá humor à frase «nunca se é assim, é-se invariavelmente assado»?
++ O jogo com a expressão popular «assim ou assado» | o tom familiar corta a tristeza.
+- A comparação com a cozinha portuguesa | «assado» não fala aqui de comida.
+- O exagero do número de planos falhados | não há números.
+- O uso de palavras difíceis e raras | são palavras do dia a dia.
+= A ironia de Eça vive destes choques: um assunto grave dito num registo ligeiro.
+@ m11 c-pt-maias
+T 3 Lê o final de Os Maias (grafia atualizada). Carlos e Ega acabam de decidir que não vale a pena correr por nada.
+> — Espera! — exclamou Ega. — Lá vem um «americano», ainda o apanhamos.
+> — Ainda o apanhamos!
+> Os dois amigos lançaram o passo, largamente. E Carlos, que arrojara o charuto, ia dizendo na aragem fina e fria que lhes cortava a face:
+> — Que raiva ter esquecido o paiozinho! Enfim, acabou-se. Ao menos assentámos a teoria definitiva da existência. Com efeito, não vale a pena fazer um esforço, correr com ânsia para coisa alguma…
+? 3 Em que consiste a ironia deste final?
++ Correm atrás do transporte enquanto dizem que não vale a pena correr | os atos desmentem a teoria.
+- Perdem o transporte por irem a conversar sobre a vida | o texto termina com eles ainda a correr.
+- Ega troça de Carlos por ele se ter esquecido do jantar | é Carlos que se lembra.
+- Carlos deita fora o charuto porque faz mal à saúde | deita-o fora para correr.
+= O «americano» era um carro sobre carris, puxado por cavalos.
+E 3 Relaciona este final com a crítica à sociedade portuguesa em Os Maias.
+m Carlos e Ega são inteligentes, ricos e cultos, mas não fizeram nada do que planearam. No fim, inventam uma teoria para justificar a desistência: não vale a pena o esforço. Mas correm por um jantar. A cena mostra uma elite que só se mexe por coisas sem importância e que fala muito e faz pouco. É a imagem de um país parado, que Eça critica.
+c Falhanço ou inação das personagens | falh, nada fizeram, desist, inac, planos, dilet, ocios
+c O contraste entre a teoria e os atos, no texto | correm, jantar, paio, americano, contrad, teoria
+c Alcance: retrato da elite ou do país | elite, pais, portugal, sociedade, geracao, decad, estagn
+= A resposta sobe por degraus: personagens, cena, país.
+@ m12 c-pt-antero
+T 3 Lê os tercetos do soneto «Hino à Razão», de Antero de Quental (grafia atualizada).
+> Por ti, na arena trágica, as nações
+> Buscam a liberdade, entre clarões:
+> E os que olham o futuro e cismam, mudos,
+>
+> Por ti, podem sofrer e não se abatem,
+> Mãe de filhos robustos, que combatem
+> Tendo o teu nome escrito em seus escudos!
+? 3 A quem se dirige o sujeito poético com «Por ti» e «Mãe de filhos robustos»?
++ À Razão, tratada como uma figura materna | é uma apóstrofe com personificação.
+- À sua própria mãe, que ficou nos Açores | o título diz a quem fala.
+- À Pátria, que manda os filhos para a guerra | as nações são os que a procuram.
+- À Morte, que é um tema de outros sonetos | aqui há esperança e luta.
+= Este é o Antero luminoso, que confia nas ideias. Noutros sonetos domina o pessimismo.
+F 3 Nestes versos, «entre clarões» sugere um ambiente calmo e sem conflito.
+= Os «clarões» e a «arena trágica» evocam lutas e revoluções. A liberdade conquista-se com combate.
+@ m12 c-pt-antero
+T 3 Lê o soneto «Evolução», de Antero de Quental (grafia atualizada).
+> Fui rocha, em tempo, e fui, no mundo antigo,
+> Tronco ou ramo na incógnita floresta…
+> Onda, espumei, quebrando-me na aresta
+> Do granito, antiquíssimo inimigo…
+>
+> Rugi, fera talvez, buscando abrigo
+> Na caverna que ensombra urze e giesta;
+> Ou, monstro primitivo, ergui a testa
+> No limoso paul, glauco pascigo…
+>
+> Hoje sou homem — e na sombra enorme
+> Vejo, a meus pés, a escada multiforme,
+> Que desce, em espirais, na imensidade…
+>
+> Interrogo o infinito e às vezes choro…
+> Mas, estendendo as mãos no vácuo, adoro
+> E aspiro unicamente à liberdade.
+? 3 Como se organiza o soneto no tempo?
++ As quadras contam o passado e os tercetos o presente | «Hoje» marca a mudança.
+- As quadras falam do futuro e os tercetos do passado | os verbos das quadras estão no pretérito.
+- Os quatro grupos falam todos do presente | só a partir de «Hoje sou homem».
+- Cada estrofe conta a vida de uma pessoa diferente | o «eu» é sempre o mesmo.
+= Rocha, tronco, onda, fera, homem: a ordem lembra as teorias da evolução, muito discutidas na época.
+E 3 O que distingue o ser humano dos outros seres, segundo os tercetos?
+m O ser humano é o único que olha para trás e vê o caminho que o trouxe até ali, a «escada multiforme». É também o único que faz perguntas, «interrogo o infinito», que sofre por não ter resposta, «às vezes choro», e que deseja a liberdade. A consciência traz dor, mas também um ideal. Os outros seres só existem; o homem pensa no que é.
+c Consciência ou pensamento: vê, interroga | conscien, pensa, interrog, pergunta, olha para tras, vejo, escada
+c Sofrimento | chor, sofr, dor, angust
+c Desejo de liberdade ou ideal | liberdade, ideal, aspira, sonh
+= A palavra «Mas», no penúltimo verso, é importante: depois do choro, vem a aspiração.
+@ m12 c-pt-cesario
+T 3 Lê o poema «De Tarde», de Cesário Verde (grafia atualizada).
+> Naquele «pic-nic» de burguesas,
+> Houve uma coisa simplesmente bela,
+> E que, sem ter história nem grandezas,
+> Em todo o caso dava uma aguarela.
+>
+> Foi quando tu, descendo do burrico,
+> Foste colher, sem imposturas tolas,
+> A um granzoal azul de grão-de-bico
+> Um ramalhete rubro de papoulas.
+>
+> Pouco depois, em cima duns penhascos,
+> Nós acampámos, inda o sol se via;
+> E houve talhadas de melão, damascos,
+> E pão-de-ló molhado em malvasia.
+>
+> Mas, todo púrpuro, a sair da renda
+> Dos teus dois seios como duas rolas,
+> Era o supremo encanto da merenda
+> O ramalhete rubro das papoulas!
+? 3 O sujeito poético diz que a cena «dava uma aguarela». Que traço da poesia de Cesário se confirma no poema?
++ O olhar de pintor, atento à cor e às formas | azul, rubro, púrpuro.
+- A recusa de tudo o que se vê com os olhos | a visão domina o poema.
+- O gosto pelos feitos históricos e grandiosos | «sem ter história nem grandezas».
+- A vontade de fugir da realidade pelo sonho | descreve uma merenda concreta.
+= Cesário faz com palavras o que os impressionistas faziam com tinta: um instante de luz e de cor.
+? 3 O que é «sem imposturas tolas» e o que valoriza?
++ O gesto natural dela, sem fingimento | contrasta com a pose das outras burguesas.
+- A roupa cara que ela trazia vestida | não fala do preço da roupa.
+- A verdade da história que ela contou | ela colhe flores, não conta histórias.
+- A honestidade do vendedor de flores | as papoulas são do campo.
+= O campo aparece em Cesário como lugar de saúde e de verdade; a cidade, como lugar de artifício.
+@ m12 c-pt-cesario
+T 3 Lê estas estrofes de «Num Bairro Moderno», de Cesário Verde (grafia atualizada).
+> Como é saudável ter o seu conchego,
+> E a sua vida fácil! Eu descia,
+> Sem muita pressa, para o meu emprego […]
+>
+> E rota, pequenina, azafamada,
+> Notei de costas uma rapariga,
+> Que no xadrez marmóreo duma escada,
+> Como um retalho de horta aglomerada,
+> Pousara, ajoelhando, a sua giga. […]
+>
+> Do patamar responde-lhe um criado:
+> «Se te convém, despacha; não converses.
+> Eu não dou mais.» E, muito descansado,
+> Atira um cobre lívido, oxidado,
+> Que vem bater nas faces duns alperces.
+? 3 Que contraste social se vê nestas estrofes?
++ Entre o conforto das casas ricas e o esforço da vendedeira | «vida fácil» e «rota, azafamada».
+- Entre o campo pobre e o campo rico do norte do país | a cena é na cidade.
+- Entre dois criados que discutem no patamar | só há um criado.
+- Entre o emprego do poeta e o emprego do irmão | não se fala de nenhum irmão.
+= A crítica faz-se pelos pormenores: ela ajoelha-se, e a moeda é atirada.
+? 3 Como caracteriza o texto o criado?
++ Pelo que diz e pelo que faz | manda despachar e atira a moeda.
+- Pelo nome e pela idade que tem | não são ditos.
+- Pela descrição da sua roupa e da cara | não há retrato físico.
+- Pela opinião do dono da casa | o dono não aparece.
+= É caracterização indireta. Ele próprio é um trabalhador, mas trata com desprezo quem está abaixo.

@@ -1,0 +1,284 @@
+%fonte programa
+@ m4 c-ps-memoria
+T 2 Craik e Tulving: pensar no que a palavra quer dizer
+> Fergus Craik e Endel Tulving mostraram palavras uma a uma e fizeram, antes de cada uma, uma pergunta. Umas eram sobre o aspeto («Está em maiúsculas?»), outras sobre o som («Rima com…?»), outras sobre o sentido («É um tipo de peixe?», «Cabe nesta frase?»). Os participantes não sabiam que ia haver um teste de memória. No fim, tiveram de reconhecer as palavras.
+%dados Palavras reconhecidas, quando a resposta à pergunta era «sim» (Craik e Tulving, 1975) | barras | %
+: Pergunta sobre…; Reconhecidas (%)
+: O aspeto; 18
+: O som; 78
+: A categoria; 93
+: A frase; 96
+? 1 Que tipo de pergunta deixou as palavras mais bem guardadas?
++ As que obrigam a pensar no sentido | categoria e frase passam dos 90 %.
+- As que olham para as letras | ficaram pelos 18 %.
+- As que falam do som | 78 % é bom, mas é menos.
+- Todas por igual | as diferenças são muito grandes.
+= Chama-se profundidade de processamento. Não é o tempo a olhar que conta, é o que se faz com a palavra.
+? 2 Uma colega sublinha a matéria toda sem pensar. Outra escreve um exemplo seu para cada conceito. Qual vai lembrar-se de mais, segundo este estudo?
++ A que escreve exemplos | liga a matéria ao sentido e ao que já sabe.
+- A que sublinha tudo | trabalha sobretudo o aspeto do texto.
+- As duas o mesmo | o tipo de tarefa faz diferença.
+- A que lê em voz alta | nenhuma das duas o faz.
+= Explicar por palavras tuas, dar exemplos e comparar são modos de trabalhar o sentido.
+F 2 Os participantes lembraram-se melhor porque sabiam que ia haver um teste.
+= Não sabiam. A aprendizagem foi incidental, e isso mostra que a memória depende do que se faz com a informação.
+@ m18 c-ps-edu-estudo
+T 2 Roediger e Karpicke: reler ou testar-se?
+> Henry Roediger e Jeffrey Karpicke deram um texto a estudantes. Um grupo leu-o quatro vezes. Outro leu-o três vezes e tentou lembrar-se dele uma vez. O terceiro leu-o uma vez e tentou lembrar-se dele três vezes. Depois, mediram quanto recordavam, passados 5 minutos ou uma semana.
+%dados Ideias do texto recordadas (Roediger e Karpicke, 2006) | linha | %
+: Quando; Leu quatro vezes; Testou-se três vezes
+: 5 minutos; 83; 71
+: 1 semana; 40; 61
+? 2 O que acontece às duas linhas ao fim de uma semana?
++ Cruzam-se | quem se testou passa a lembrar-se de mais.
+- Ficam paralelas | a distância entre elas troca de sinal.
+- Sobem as duas | descem ambas.
+- Juntam-se num só ponto | há 21 pontos de diferença.
+= Reler dá uma sensação de saber que dura pouco. Tentar lembrar custa mais e dura mais.
+? 3 No fim do estudo, os que tinham relido quatro vezes estavam mais confiantes. Que erro mostra isto?
++ Confundir facilidade com aprendizagem | o texto parece conhecido e por isso julga-se que se sabe.
+- Estudar com pouco tempo | os grupos estudaram durante períodos iguais.
+- Escolher um texto difícil | o texto era o mesmo.
+- Falta de motivação para o teste | não foi isso que se mediu.
+= É um problema de metacognição: avaliamos mal o que sabemos. Fechar o livro e explicar é um bom teste.
+E 2 Tens um teste daqui a uma semana. Com base neste gráfico, que plano de estudo fazias?
+m Lia a matéria uma vez com atenção e, depois, fechava o caderno e tentava escrever ou dizer o que me lembrava. Repetia isso em vários dias e só voltava ao texto para ver o que falhei. Segundo o gráfico, quem reler muitas vezes sabe mais passados 5 minutos, mas ao fim de uma semana quem se testou lembra-se de 61 % e quem releu lembra-se de 40 %.
+c Testar-se, tentar lembrar sem ver | testar, lembrar, fechar, sem ver, perguntas, exercicios, explicar, recordar
+c Repartir por vários dias | dias, repart, espac, semana, varias vezes, todos os dias
+c Usa os dados do gráfico | 61, 40, 83, 71, grafico, percent
+= Um plano concreto, com a razão tirada do gráfico, é uma boa resposta.
+@ m13 c-ps-for-testemunho
+T 2 Loftus e Palmer: uma palavra muda a memória
+> Elizabeth Loftus e John Palmer mostraram a estudantes filmes de acidentes de carro. Depois perguntaram: «A que velocidade iam os carros quando…?» Só mudava o verbo: esmagaram-se, colidiram, embateram, bateram ou tocaram um no outro.
+%dados Velocidade média calculada pelos participantes (Loftus e Palmer, 1974) | barras | mph
+: Verbo da pergunta; Velocidade (milhas por hora)
+: Esmagaram-se; 40,8
+: Colidiram; 39,3
+: Embateram; 38,1
+: Bateram; 34
+: Tocaram-se; 31,8
+? 2 O que mostra a diferença entre o primeiro e o último valor?
++ A pergunta influencia a resposta | o filme era o mesmo para todos.
+- Os carros iam a velocidades diferentes | os filmes não mudavam com o verbo.
+- Os participantes não viram o filme | viram-no antes da pergunta.
+- Os estudantes conduzem mal | não foi estudada a condução.
+= Uma palavra mais violenta dá uma velocidade mais alta. É por isso que as perguntas a uma testemunha têm de ser neutras.
+? 3 Este resultado pode ter duas explicações: a memória mudou ou a pessoa só ajustou o número ao verbo. Como se podia distinguir?
++ Perguntar dias depois por algo que não aconteceu | se a memória mudou, aparecem pormenores falsos.
+- Repetir a mesma pergunta logo a seguir | não separa as duas explicações.
+- Mostrar o filme mais devagar | muda o estímulo e não a pergunta.
+- Usar carros de outra marca | não tem relação com o problema.
+= Foi o que fizeram a seguir: uma semana depois, perguntaram por vidros partidos que o filme não tinha.
+F 2 O estudo mostra que as testemunhas mentem de propósito.
+= Respondem com sinceridade. O que muda é a memória ou o modo de responder, sem que deem por isso.
+T 3 Loftus e Palmer: os vidros que não havia
+> Num segundo estudo, 150 estudantes viram um filme de um acidente. A 50, perguntou-se a que velocidade iam os carros quando se esmagaram; a outros 50, quando bateram; aos restantes não se perguntou nada. Uma semana depois, perguntou-se a todos: «Viste vidros partidos?» No filme não havia vidros partidos.
+%dados Pessoas, em cada 50, que disseram ter visto vidros (Loftus e Palmer, 1974) | barras |
+: Pergunta feita uma semana antes; Disseram «sim»
+: «Esmagaram-se»; 16
+: «Bateram»; 7
+: Sem pergunta; 6
+? 2 Que percentagem do grupo «esmagaram-se» disse ter visto vidros?
++ 32 % | são 16 pessoas em 50.
+- 16 % | 16 é o número de pessoas e não a percentagem.
+- 50 % | 50 é o tamanho do grupo.
+- 8 % | seria metade do número de pessoas.
+= 16 ÷ 50 = 0,32. Num gráfico, vê sempre se os valores são pessoas ou percentagens.
+? 3 O que acrescenta este estudo ao anterior?
++ A sugestão pode criar pormenores falsos | a memória junta o que viu com o que ouviu depois.
+- As pessoas esquecem tudo numa semana | a maioria respondeu bem.
+- Um vidro partido vê-se melhor do que um carro | não havia vidro nenhum.
+- O verbo só muda números | mudou também o que se julga ter visto.
+= Chama-se efeito da informação enganosa. É uma das razões para gravar a primeira entrevista a uma testemunha.
+E 3 Um polícia pergunta a uma testemunha: «De que cor era a faca que ele tinha na mão?» Qual é o problema e como devia perguntar?
+m A pergunta parte do princípio de que havia uma faca. Se a testemunha não a viu, pode acabar por julgar que a viu, tal como as pessoas que disseram ter visto vidros partidos. É uma pergunta sugestiva. O polícia devia começar por uma pergunta aberta, como «Conte-me tudo o que viu», e só depois pedir pormenores sobre o que ela própria mencionou.
+c A pergunta dá uma informação que a testemunha não disse | parte do principio, sugest, assume, ja diz, supoe, leva a, induz, indutor
+c Pode alterar a memória da testemunha | memoria, falsa, julgar que viu, lembrar, criar, influenci, vidros
+c Pergunta aberta | aberta, conte, o que viu, descrev, neutra, livre
+= É a diferença entre uma pergunta aberta e uma pergunta sugestiva.
+@ m13 c-ps-for-entrevista
+T 2 Geiselman: ajudar a testemunha a lembrar-se
+> Edward Geiselman e a sua equipa mostraram filmes de crimes a 89 estudantes. Dois dias depois, polícias experientes entrevistaram-nos. Uns usaram a entrevista habitual; outros a entrevista cognitiva, que pede à pessoa para voltar em pensamento ao lugar, contar tudo, mudar a ordem e mudar o ponto de vista. O grupo da entrevista cognitiva deu bastante mais informação certa, e o número de erros foi parecido nos dois grupos.
+? 2 Porque é importante que os erros não tenham aumentado?
++ Mostra que não se ganhou informação à custa de invenções | há mais factos certos e os mesmos errados.
+- Mostra que as testemunhas nunca se enganam numa entrevista bem feita | houve erros nos dois grupos.
+- Mostra que os polícias experientes já sabiam a resposta certa | não é o que o estudo mede.
+- Mostra que os filmes eram fáceis de recordar por qualquer pessoa | os dois grupos viram os mesmos filmes.
+= Uma técnica que desse mais factos e também mais erros não servia num tribunal.
+? 2 Pedir à testemunha que imagine o sítio, a luz e o que sentia aproveita que propriedade da memória?
++ O contexto serve de pista | é o mesmo efeito dos mergulhadores de Godden e Baddeley.
+- A memória grava tudo como uma câmara | a memória reconstrói.
+- O esquecimento é igual para tudo | varia com o sentido e com as pistas.
+- As emoções apagam a memória | muitas vezes reforçam o essencial.
+= A entrevista cognitiva nasceu de ideias do laboratório sobre a memória e passou para o trabalho da polícia.
+V 2 Na entrevista cognitiva, a testemunha deve contar também os pormenores que lhe parecem sem importância.
+= Um pormenor pode puxar outro. E quem decide o que é importante para o caso é o investigador.
+@ m13 c-ps-for-mentira
+T 2 Bond e DePaulo: conseguimos apanhar um mentiroso?
+> Charles Bond e Bella DePaulo juntaram os resultados de 206 documentos, com mais de 24 mil pessoas a decidir se alguém dizia a verdade ou mentia, sem ajudas especiais. A responder ao acaso, acertava-se em 50 %.
+%dados Decisões certas sem ajudas especiais (Bond e DePaulo, 2006) | barras | %
+: O que se avaliou; Acertos (%)
+: Verdades; 61
+: Mentiras; 47
+: Total; 54
+? 2 O que se conclui do valor total?
++ Somos pouco melhores do que o acaso | 54 % está muito perto de 50 %.
+- Apanhamos mais de metade das mentiras | nas mentiras só se acerta em 47 %.
+- Os especialistas acertam sempre | os dados não são só de especialistas, e eles também falham.
+- A mentira não existe | é o tema do estudo.
+= A confiança que as pessoas têm no seu «olho para mentirosos» é bem maior do que a sua pontaria.
+? 3 Porque se acerta mais nas verdades do que nas mentiras?
++ Porque partimos do princípio de que os outros dizem a verdade | é o viés da verdade.
+- Porque as verdades são mais fáceis de ler na cara das pessoas | não há um sinal seguro na cara.
+- Porque os mentirosos ficam sempre calados quando os interrogam | não é assim.
+- Porque havia muito mais verdades do que mentiras no conjunto dos estudos | o acerto conta-se em separado.
+= Na dúvida, dizemos «é verdade». Isso dá mais acertos nas verdades e menos nas mentiras.
+F 2 Quem está nervoso e desvia o olhar está, com certeza, a mentir.
+= São sinais de nervosismo, e uma pessoa inocente também fica nervosa quando a interrogam. Decidir por aí leva a erros graves.
+@ m19 c-ps-org-lider
+T 2 Latané: em grupo, cada um puxa menos
+> Bibb Latané, Kipling Williams e Stephen Harkins pediram a pessoas que gritassem e batessem palmas com toda a força, sozinhas e em grupo. Mediram o som e calcularam quanto dava cada pessoa, em comparação com o que dava sozinha (100 %).
+%dados Esforço por pessoa, em comparação com estar sozinha (Latané, Williams e Harkins, 1979) | barras | %
+: Tamanho do grupo; Esforço por pessoa (%)
+: 1 pessoa; 100
+: 2 pessoas; 71
+: 4 pessoas; 51
+: 6 pessoas; 40
+? 1 O que acontece ao esforço de cada pessoa quando o grupo cresce?
++ Diminui | com seis pessoas, dá 40 % do que dava sozinha.
+- Aumenta | é o contrário.
+- Mantém-se | há uma descida em cada passo.
+- Fica a metade logo com duas pessoas | com duas ainda são 71 %.
+= Chama-se preguiça social. Uma parte vem de falta de coordenação, outra de menos esforço.
+? 2 Um professor quer evitar isto num trabalho de grupo com quatro alunos. O que deve fazer?
++ Dar a cada um uma parte que se possa ver | o esforço volta quando se sabe quem fez o quê.
+- Juntar dois grupos num só, com oito | quanto maior o grupo, menor o esforço.
+- Dar só uma nota igual a todos | esconde a contribuição de cada um.
+- Não dizer qual é o objetivo do trabalho | um objetivo claro ajuda.
+= A preguiça social baixa quando a contribuição se vê, quando a tarefa interessa e quando o grupo é pequeno.
+E 3 Compara a preguiça social com o efeito do espetador.
+m Nos dois casos, a presença de outras pessoas faz cada um dar menos. A razão também é parecida: a responsabilidade divide-se. A diferença está na situação. No efeito do espetador, trata-se de uma emergência, e cada um espera que outro ajude. Na preguiça social, trata-se de uma tarefa comum, e cada um esforça-se menos porque a sua parte não se vê no resultado do grupo.
+c Em comum: com mais gente, cada um faz menos porque a responsabilidade se divide | responsabilidade, divide, menos, difus, mais pessoas, outros
+c Efeito do espetador: ajuda numa emergência | emergencia, ajuda, socorro, vitima, espetador
+c Preguiça social: esforço numa tarefa de grupo | tarefa, trabalho de grupo, esforc, preguica, contribui
+= Uma boa comparação diz primeiro o que é comum e depois o que muda.
+@ m12 c-ps-cli-stress
+T 2 Holmes e Rahe: quanto pesa uma mudança?
+> Thomas Holmes e Richard Rahe pediram a centenas de pessoas que avaliassem o esforço de adaptação que cada acontecimento exige. Ao casamento deram 50 pontos, para servir de comparação. A soma dos acontecimentos de um ano dava uma ideia do risco de adoecer.
+%dados Alguns acontecimentos da escala (Holmes e Rahe, 1967) | barras |
+: Acontecimento; Pontos
+: Morte do cônjuge; 100
+: Divórcio; 73
+: Doença ou ferimento; 53
+: Casamento; 50
+: Mudar de casa; 20
+: Férias; 13
+? 2 Porque aparecem na escala o casamento e as férias, que são coisas boas?
++ Porque também obrigam a adaptar-se | para estes autores, conta a mudança.
+- Porque causam sempre infelicidade | não é o que a escala diz.
+- Porque foram incluídos por engano | estavam lá de propósito.
+- Porque fazem mal ao coração | não se mediu o coração.
+= Uma mudança boa também cansa. É a ideia de reajustamento.
+? 3 Duas pessoas divorciam-se no mesmo mês. Uma fica muito abalada e a outra aliviada. Que crítica à escala mostra este exemplo?
++ Não tem em conta o sentido que cada um dá ao que vive | os mesmos 73 pontos valem coisas diferentes.
+- Tem demasiados acontecimentos para uma pessoa conseguir responder | não é o que o exemplo mostra.
+- Só pode ser usada com pessoas casadas ou que já o foram | tem muitos outros acontecimentos.
+- Não inclui o divórcio entre os acontecimentos mais importantes | inclui-o, com 73 pontos.
+= Lazarus propôs outra ideia: o stress depende da avaliação que a pessoa faz da situação e dos recursos que julga ter.
+F 2 Quem soma muitos pontos num ano vai ficar doente.
+= O risco é um pouco maior em média, mas a relação é fraca. Muitas pessoas com muitos pontos não adoecem.
+@ m12 c-ps-cli-normal
+T 3 Rosenhan: pessoas sãs em hospitais psiquiátricos
+> Em 1973, David Rosenhan contou que oito pessoas sem doença mental foram a 12 hospitais e disseram ouvir vozes. Foram todas internadas. Lá dentro, deixaram de fingir, mas ficaram internadas entre 7 e 52 dias, 19 em média. Gestos normais, como tomar notas, foram descritos como sinais de doença. Em 2019, a jornalista Susannah Cahalan investigou os documentos e encontrou dados que não batem certo, e hoje muitos duvidam de partes do relato.
+? 2 O que queria mostrar Rosenhan com os gestos normais lidos como sintomas?
++ O rótulo muda a maneira de ver a pessoa | depois do diagnóstico, tudo parece confirmá-lo.
+- Tomar notas é um sinal de doença | é um gesto vulgar.
+- Os médicos queriam prejudicar os doentes | não é o que o texto diz.
+- As pessoas ficaram mesmo doentes lá dentro | não é o que ele relata.
+= É a ideia de rotulagem: um nome pode ajudar a tratar e pode também esconder a pessoa.
+? 3 Depois do que se descobriu em 2019, como deve um trabalho escolar falar deste estudo?
++ Apresentá-lo como influente e explicar as dúvidas | o leitor fica com a história toda.
+- Não o mencionar, porque já não interessa | teve muito efeito na psiquiatria.
+- Apresentá-lo como prova de que não há doenças mentais | nunca o provou.
+- Citar só os números e esquecer a crítica | esconde informação importante.
+= A ciência corrige-se. Um estudo pode ter mudado as ideias de uma época e ter problemas graves.
+E 2 Indica uma vantagem e um risco de dar um diagnóstico a uma pessoa.
+m Uma vantagem é ajudar a escolher o tratamento e a perceber o que se passa: a pessoa deixa de se sentir culpada e os técnicos falam a mesma língua. Um risco é o rótulo. Os outros podem passar a ver só a doença, a tratá-la de outra forma, e ela própria pode acreditar que não é capaz de mais nada.
+c Vantagem: orienta o tratamento ou a compreensão | tratamento, ajuda, compreend, perceb, apoio, alivio, comunica
+c Risco: rótulo ou estigma | rotulo, estigma, preconceito, discrimin, so a doenca, tratada de outra
+= Diz-se «uma pessoa com esquizofrenia» e não «um esquizofrénico»: a pessoa vem primeiro.
+@ m12 c-ps-cli-ansdep
+T 3 Seligman e Maier: aprender que não vale a pena
+> Martin Seligman e Steven Maier formaram três grupos de oito cães. O primeiro podia parar um choque elétrico carregando num painel. O segundo recebia choques iguais, mas nada do que fizesse os parava. O terceiro não recebeu choques. No dia seguinte, bastava a todos saltar uma barreira baixa para fugir. No segundo grupo, seis em oito quase nunca tentaram.
+? 2 O que distingue o primeiro grupo do segundo?
++ Ter controlo sobre o choque | a quantidade de choques era a mesma.
+- Receber choques mais fracos | eram iguais nos dois.
+- Ser mais velho | não é uma diferença do estudo.
+- Conhecer já a barreira | nenhum a conhecia.
+= Não foi a dor que fez desistir. Foi aprender que nada do que se faz muda o resultado.
+? 3 Seligman viu aqui uma pista para compreender a depressão. O que têm em comum?
++ A pessoa deixa de tentar, mesmo quando já é possível | espera falhar faça o que fizer.
+- A pessoa passa a ter medo de saltar barreiras | é um pormenor da experiência.
+- A pessoa sente sempre dor física | não é o ponto em comum.
+- A pessoa quer ser castigada pelos outros | não há nada disso no estudo.
+= Chama-se desânimo aprendido. A terapia cognitivo-comportamental trabalha o contrário: pequenas ações que mostram que o que se faz conta.
+V 2 Um estudo como este dificilmente seria aprovado hoje por uma comissão de ética.
+= As regras atuais pedem que se evite causar sofrimento a animais e que se procurem alternativas.
+@ m12 c-ps-cli-terap
+T 3 Smith e Glass: a psicoterapia funciona?
+> Mary Lee Smith e Gene Glass juntaram os resultados de 375 estudos que comparavam pessoas em psicoterapia com pessoas sem tratamento. Em vez de escolherem um estudo, calcularam o efeito médio de todos. Concluíram que a pessoa média que fez terapia estava melhor do que 75 % das pessoas que não a fizeram.
+? 1 Como se chama este método, que junta muitos estudos num só resultado?
++ Meta-análise | calcula um efeito médio de vários estudos.
+- Estudo de caso | olha a fundo para uma pessoa.
+- Observação naturalista | regista o comportamento no dia a dia.
+- Experiência de laboratório | recolhe dados novos com controlo.
+= Um estudo sozinho pode acertar ou falhar por acaso. Muitos juntos dão uma resposta mais segura.
+? 3 O que quer dizer «melhor do que 75 % das pessoas sem tratamento»?
++ Em 100 pessoas sem terapia, cerca de 75 estão pior do que a pessoa média tratada | compara posições.
+- Em 100 pessoas com terapia, 75 ficam completamente curadas ao fim do tratamento | não se fala de cura.
+- A terapia dá resultado em 75 sessões, ou perto disso, para a maioria | não fala do número de sessões.
+- Em cada 100 terapeutas, há 75 que têm melhores resultados do que os outros | não compara terapeutas.
+= É uma maneira de explicar o tamanho de um efeito. Se a terapia não fizesse nada, o valor seria 50 %.
+F 3 Uma meta-análise feita com estudos fracos dá sempre um resultado forte.
+= Se os estudos têm erros, a média também os tem. Por isso, uma boa meta-análise avalia primeiro a qualidade de cada um.
+@ m21 c-ps-met-experimental
+T 3 Tversky e Kahneman: a mesma escolha com outras palavras
+> Amos Tversky e Daniel Kahneman pediram a estudantes que escolhessem um plano contra uma doença que ameaçava 600 pessoas. O plano seguro salvava 200. O plano arriscado tinha uma hipótese em três de salvar todas e duas em três de não salvar ninguém. A metade dos estudantes, falou-se em vidas salvas. À outra metade, falou-se em mortes: com o plano seguro, morrem 400. As contas são exatamente as mesmas.
+%dados Estudantes que escolheram o plano seguro (Tversky e Kahneman, 1981) | barras | %
+: Como foi apresentado; Escolheram o plano seguro (%)
+: «Salvam-se 200»; 72
+: «Morrem 400»; 22
+? 2 Qual é a variável independente neste estudo?
++ A forma como o problema é apresentado | é o que muda entre os grupos.
+- A percentagem que escolhe o plano seguro | é a variável dependente.
+- O número de pessoas ameaçadas | é sempre 600.
+- A idade dos estudantes | não foi manipulada.
+= Muda-se uma só coisa, as palavras, e vê-se se a escolha muda. É a lógica de uma experiência.
+? 3 O que diz este resultado sobre a maneira como decidimos?
++ Evitamos o risco nos ganhos e aceitamo-lo nas perdas | é o efeito de enquadramento.
+- Fazemos sempre as contas antes de decidir | as contas são iguais e as escolhas não.
+- Preferimos sempre o plano arriscado | com «salvam-se», 72 % evitam o risco.
+- Escolhemos ao acaso quando há números | as percentagens são muito diferentes de 50 %.
+= A publicidade usa isto todos os dias: «90 % sem gordura» vende mais do que «10 % de gordura».
+E 2 Dá um exemplo da vida real em que as palavras escolhidas mudam a decisão e explica porquê.
+m Um médico pode dizer que uma operação tem 90 % de sobrevivência ou 10 % de mortalidade. É a mesma informação, mas a primeira frase fala de um ganho e a segunda de uma perda. Mais pessoas aceitam a operação quando ouvem a primeira, porque as perdas pesam mais na nossa cabeça do que os ganhos.
+c Um exemplo com a mesma informação dita de duas maneiras | medico, operacao, publicidade, desconto, gordura, imposto, multa, preco, mesma informacao, iogurte
+c Ganhos e perdas não pesam o mesmo | ganho, perda, perder, risco, pesa, medo
+= Depois de saberes isto, experimenta dizer uma notícia das duas maneiras antes de decidires.
+@ m18 c-ps-edu-motiv
+T 3 O teste do marshmallow, 28 anos depois
+> Nos anos 60 e 70, Walter Mischel dava a crianças um doce e uma escolha: comê-lo já, ou esperar e receber dois. As que esperaram mais tiveram, anos depois, melhores resultados na escola. A história ficou famosa. Em 2018, Tyler Watts e colegas repetiram o estudo com mais de 900 crianças de famílias muito diferentes. A ligação com as notas aos 15 anos existia, mas tinha metade do tamanho, e baixava ainda dois terços quando se tinha em conta a família, o que a criança já sabia e a casa onde vivia.
+? 2 O que se aprende com a repetição de 2018?
++ Boa parte da ligação vem do meio em que se vive | descontando a família, quase desaparece.
+- Que as crianças de hoje esperam menos do que as de então | não foi isso que se comparou.
+- Que Mischel inventou os resultados dos primeiros estudos | não há sinal disso; a amostra era pequena e especial.
+- Que esperar por um doce faz subir as notas na escola | uma ligação não é uma causa.
+= As primeiras crianças andavam numa creche da Universidade de Stanford. Uma amostra assim não representa toda a gente.
+? 3 Uma criança come logo o doce. Que explicação NÃO tem nada a ver com falta de autocontrolo?
++ Aprendeu que nem sempre lhe dão o que prometem | nesse caso, comer já é uma decisão sensata.
+- Não consegue tirar os olhos do doce | é uma dificuldade de controlo da atenção.
+- Não consegue parar o impulso | é a própria definição de falta de controlo.
+- Esquece-se depressa da regra | é uma dificuldade em manter o objetivo.
+= Um comportamento pode ter várias razões. Antes de julgar uma criança, vale a pena perguntar como é a vida dela.
+F 2 Repetir um estudo antigo é uma perda de tempo, porque o resultado já se conhece.
+= É a repetição que mostra se um resultado é sólido e para quem vale. Chama-se replicação.

@@ -1,0 +1,336 @@
+@ m1 c-fil-questoes
+T 2 Platão: uma vida sem perguntas
+> Se vos disser que o maior bem para um ser humano é falar todos os dias da virtude e dos outros temas sobre os quais me ouvis examinar-me a mim e aos outros, e que uma vida sem exame não vale a pena ser vivida, ainda menos acreditareis em mim. E, no entanto, é assim como vos digo, embora não seja fácil convencer-vos. (Platão, Apologia de Sócrates)
+? 1 O que quer Sócrates dizer com «uma vida sem exame»?
++ Uma vida em que ninguém põe em causa aquilo em que acredita | examinar é perguntar porquê e pedir razões.
+- Uma vida em que a pessoa nunca frequentou uma escola nem fez uma prova | exame não quer dizer teste escolar.
+- Uma vida em que a pessoa nunca foi vista por um médico para saber se está doente | não fala da saúde do corpo.
+- Uma vida em que se fala demasiado dos outros e pouco de si próprio | propõe examinar os outros e também a si.
+= O exame é a atitude filosófica: não aceitar uma ideia só por ser costume ou por a ter dito alguém importante.
+E 3 Concordas que uma vida sem exame vale menos? Apresenta uma razão e responde a uma objeção.
+m Concordo. Quem nunca examina as suas ideias vive segundo as razões dos outros e pode estar a defender uma injustiça sem dar por isso. Pode objetar-se que muitas pessoas são felizes sem fazer perguntas filosóficas e que não há razão para dizer que a vida delas vale menos. Respondo que Sócrates não está a falar de felicidade, mas de ser dono da própria vida: uma vida feliz por acaso continua a depender do que os outros decidiram.
+c Uma tese clara | concordo, discordo, nao concordo, penso que, defendo
+c Uma razão | porque, pois, ja que, razao, sem dar por isso, autonomia, liberdade
+c Uma objeção e a resposta | objet, contra, pode dizer-se, no entanto, mas, respond
+= Podes defender o contrário. O que conta é a razão e o modo como tratas a objeção.
+T 2 Platão: os prisioneiros da caverna
+> Imagina homens numa morada debaixo da terra, com uma entrada aberta para a luz. Estão ali desde a infância, com as pernas e o pescoço presos, de modo que não se podem mexer e só veem o que está à frente. Atrás deles arde uma fogueira. Entre a fogueira e os prisioneiros passam pessoas com objetos, e os prisioneiros só veem as sombras que o fogo projeta na parede. São prisioneiros estranhos, dizes tu. São parecidos connosco, respondi eu. (Platão, A República, livro VII; texto encurtado)
+? 2 O que representam as sombras na parede?
++ As opiniões que tomamos por realidade | nunca vimos outra coisa e por isso não desconfiamos.
+- As coisas verdadeiras, tal como são em si mesmas | essas estão fora da caverna.
+- Os sonhos que temos quando dormimos mal | os prisioneiros estão acordados.
+- As leis da cidade que é preciso cumprir | o texto não fala de leis.
+= «São parecidos connosco» é a frase que importa: também nós podemos estar a ver sombras.
+? 3 Quem se solta e sai da caverna fica, ao princípio, cego pela luz. O que diz isto sobre a filosofia?
++ Que mudar de ideias custa e incomoda | ao início, vê-se pior do que antes.
+- Que é melhor não sair da caverna | Platão defende que se deve sair.
+- Que a verdade não existe em lado nenhum | é ela que está lá fora.
+- Que só os mais fortes de corpo conseguem pensar | não se trata de força física.
+= Quem volta para contar aos outros arrisca-se a que façam troça dele. Platão pensava em Sócrates.
+@ m1 c-fil-definicoes
+T 2 Platão: não te pedi exemplos
+> SÓCRATES: Há muitos outros atos piedosos, não é verdade?
+> EUTÍFRON: Há.
+> SÓCRATES: Lembra-te de que não te pedi dois ou três exemplos de piedade. Pedi-te que me explicasses a ideia geral que faz com que todas as coisas piedosas sejam piedosas. Diz-me qual é, para eu ter um modelo com que possa medir os atos, os teus ou os de qualquer outro. (Platão, Eutífron)
+? 2 O que pede Sócrates a Eutífron?
++ Uma definição que sirva para todos os casos | o que têm em comum as coisas piedosas.
+- Uma lista maior de atos piedosos | diz que não quer mais exemplos.
+- A opinião da maioria sobre a piedade | não fala da maioria.
+- A origem da palavra «piedade» | quer a ideia e não a história da palavra.
+= Um exemplo mostra um caso. Uma definição diz o que tem de haver em todos.
+? 3 Uma colega define «amigo» como «a Rita e o Tomás, que estão sempre comigo». Que erro comete, segundo Sócrates?
++ Dá exemplos em vez do que é comum a todos | ninguém fica a saber o que faz de alguém um amigo.
+- Usa palavras difíceis de compreender | são palavras simples.
+- Define amigo de forma circular | não usa a palavra para se explicar a si própria.
+- Diz uma coisa falsa sobre a Rita | não sabemos se é falsa.
+= Experimenta a pergunta de Sócrates: o que tem de haver sempre para ser amizade?
+@ m2 c-fil-argumento
+T 2 Mary Wollstonecraft: um argumento contra a obediência cega
+> Fortalecei o espírito das mulheres, alargando-o, e acabará a obediência cega. Mas, como quem tem poder procura sempre a obediência cega, os tiranos têm razão, do seu ponto de vista, quando se esforçam por manter as mulheres na escuridão. (Mary Wollstonecraft, Uma Reivindicação dos Direitos da Mulher, 1792; texto encurtado)
+? 2 Qual é a conclusão a que o texto chega sobre os tiranos?
++ Têm interesse em que as mulheres não estudem | assim continuam a ser obedecidos.
+- Querem que todas as mulheres tenham boa educação | querem o contrário.
+- São pessoas sem inteligência nem estratégia | o texto diz que agem de acordo com o que lhes convém.
+- Obedecem às mulheres sem pensar | é às mulheres que se pede obediência.
+= As premissas são duas: a educação acaba com a obediência cega; quem tem poder quer essa obediência.
+F 2 Ao escrever que os tiranos «têm razão», a autora defende o que eles fazem.
+= É ironia. Diz que, para quem quer mandar, faz sentido impedir as mulheres de aprender. Ela está a denunciá-lo.
+@ m6 c-fil-la-problema
+T 3 Espinosa: livres por não sabermos as causas
+> Os homens enganam-se quando se julgam livres. Essa opinião vem de terem consciência das suas ações e de ignorarem as causas que as determinam. A ideia que têm da liberdade é, portanto, a ignorância das causas das suas ações. (Espinosa, Ética, parte II)
+? 2 Segundo Espinosa, porque nos sentimos livres?
++ Porque não conhecemos as causas do que fazemos | sabemos o que queremos e não sabemos porquê.
+- Porque as nossas ações não têm causas | têm, mas não as vemos.
+- Porque Deus nos deu uma vontade livre | não é a tese do texto.
+- Porque ninguém nos obriga pela força | não é a força exterior que está em causa.
+= O sentimento de liberdade não prova que haja liberdade. Pode ser só falta de informação.
+? 3 Que resposta lhe daria um defensor do livre-arbítrio?
++ Conhecer uma causa não quer dizer que ela nos obrigue | uma razão pode influenciar sem determinar.
+- Se não conhecemos as causas, então elas não existem | é um apelo à ignorância.
+- Todos os homens pensam que são livres; logo, são | a maioria pode enganar-se.
+- As pedras também caem sem saber porquê | seria mais um exemplo a favor de Espinosa.
+= O debate passa a ser este: as causas determinam a ação ou só a inclinam?
+@ m6 c-fil-la-posicoes
+T 3 Hume: que liberdade nos interessa?
+> Por liberdade só podemos entender um poder de agir ou de não agir, conforme as determinações da vontade. Isto é, se escolhemos ficar parados, podemos; se escolhemos mexer-nos, também podemos. Ora esta liberdade é reconhecida a todos os que não estejam presos nem acorrentados. (Hume, Investigação sobre o Entendimento Humano)
+? 2 Que posição sobre o livre-arbítrio se apoia nesta definição?
++ O compatibilismo | liberdade é fazer o que se quer sem impedimentos, mesmo que a vontade tenha causas.
+- O determinismo radical | nega que haja liberdade.
+- O libertismo | exige uma vontade que não seja determinada por causas.
+- O fatalismo | diz que o que acontece, acontece, faça-se o que se fizer.
+= Para Hume, o contrário de livre não é «causado». É «forçado».
+? 3 Uma pessoa viciada em jogo aposta porque quer apostar, e ninguém a obriga. Porque é este um caso difícil para Hume?
++ Pela definição seria livre, e parece não o ser | faz o que quer, mas não controla o que quer.
+- Porque está presa e acorrentada | não está; ninguém a impede de sair.
+- Porque a sua vontade não tem causas | o vício é uma causa bem conhecida.
+- Porque apostar não é uma ação | é uma ação voluntária, no sentido de Hume.
+= Alguns compatibilistas respondem que é preciso acrescentar uma condição: aprovar os próprios desejos ou poder resistir-lhes.
+@ m6 c-fil-la-objecoes
+T 3 William James: duas ruas para casa
+> O que quer dizer que a escolha do caminho para casa, depois desta aula, está em aberto? Quer dizer que as duas ruas são possíveis, mas que só uma delas será escolhida. Imaginem agora que atravesso a primeira. Imaginem depois que o universo apaga esses dez minutos e me põe outra vez à porta, tal como estava. E imaginem que, sendo tudo o resto igual, escolho agora a outra rua. (William James, O Dilema do Determinismo; texto encurtado)
+? 2 Que tese defende James com esta história?
++ O futuro tem mais do que uma possibilidade real | com o mesmo passado, podia ter sido a outra rua.
+- As duas ruas são percorridas ao mesmo tempo | só uma é escolhida.
+- O passado pode ser mudado quando se quer | apagar os dez minutos é só uma maneira de imaginar.
+- A escolha já estava decidida desde o início | é a tese determinista, que ele rejeita.
+= É o princípio das possibilidades alternativas: para ser livre, podia ter feito outra coisa.
+E 3 Explica a objeção do acaso: porque é que um determinista diria que esta liberdade não serve para nada?
+m Se tudo o resto é igual, incluindo o que James pensa e quer, e mesmo assim a escolha muda, então nada nele explica porque foi por uma rua e não pela outra. A escolha parece um lançar de dados. Ora, se uma ação acontece por acaso, também não depende da pessoa, e não faz sentido responsabilizá-la. Para o determinista, tirar as causas não dá liberdade: dá sorte.
+c Com o mesmo passado, nada explica a escolha | nada explica, tudo igual, mesmo passado, sem razao, sem causa, mesmos desejos
+c Então a escolha é um acaso | acaso, sorte, dado, aleat, moeda
+c O acaso não torna ninguém livre nem responsável | responsab, controlo, nao depende, nao e livre, liberdade
+= A resposta libertista costuma ser que a própria pessoa é a causa da escolha.
+@ m7 c-fil-facto-valor
+T 3 Hume: onde está o crime da ingratidão?
+> Examinai o crime da ingratidão, por exemplo. De um lado há boa vontade e favores feitos; do outro, má vontade ou indiferença. Analisai todas estas circunstâncias e procurai, só com a razão, em que consiste a culpa. Nunca chegareis a uma conclusão. Perguntai primeiro onde está esse facto a que chamamos crime. Apontai-o. Está na mente de quem é ingrato. Mas lá não há nada, exceto a má vontade ou a indiferença. (Hume, Investigação sobre os Princípios da Moral; texto encurtado)
+? 2 O que mostra Hume com este exemplo?
++ Os factos, sozinhos, não contêm a culpa | descrevemos tudo e o «é errado» não aparece.
+- A ingratidão não é uma coisa má | não o diz; procura de onde vem essa avaliação.
+- A razão chega para saber o que é moral | diz que só com ela nunca se chega lá.
+- As pessoas ingratas não têm mente | fala do que lá se passa.
+= Para Hume, a avaliação vem do sentimento de quem observa. A razão ajuda a conhecer os factos.
+? 3 Completa o raciocínio: «A Marta mentiu ao amigo; logo, fez mal.» O que diria Hume que falta?
++ Uma premissa de valor, como «mentir a um amigo é errado» | sem ela, passa-se de um facto para um juízo de valor.
+- Mais factos sobre o que a Marta disse e a que horas o disse | mais factos continuam a ser factos.
+- A opinião da maioria sobre a Marta enquanto pessoa | também seria um facto.
+- Uma prova de que o amigo ouviu a mentira até ao fim | não resolve o salto para o «deve».
+= É a passagem do «é» para o «deve». Não quer dizer que os juízos morais sejam falsos; quer dizer que precisam de outra base.
+@ m7 c-fil-subj-rel
+T 2 Montaigne: a quem chamamos bárbaro?
+> Não encontro nada de bárbaro nem de selvagem nesse povo, segundo o que me contaram, a não ser que cada um chama barbárie ao que não se usa na sua terra. De facto, não temos outra medida da verdade e da razão senão o exemplo e a ideia das opiniões e dos costumes do lugar onde vivemos. (Montaigne, Ensaios, «Dos Canibais», 1580)
+? 2 Que ideia do texto é usada a favor do relativismo moral?
++ Julgamos os outros com a medida dos nossos costumes | não há, para nós, uma medida de fora.
+- Todos os povos têm exatamente os mesmos costumes | o texto parte das diferenças.
+- Os povos distantes são sempre melhores do que os europeus | Montaigne critica os seus, mas não diz isto aqui.
+- A razão chega-nos igual em toda a parte | diz que a medimos pelo lugar onde vivemos.
+= Montaigne escreve quando a Europa discute o que fazer com os povos da América.
+? 3 O texto mostra que as pessoas julgam pelos seus costumes. Porque é que isto não chega para provar o relativismo?
++ Porque descreve como julgamos, e não se há razões melhores do que outras | pode haver costumes errados.
+- Porque Montaigne não viajou até à América para ver com os próprios olhos | isso não decide a questão filosófica.
+- Porque o texto é do século XVI e já não vale a pena ser lido hoje em dia | a idade de um argumento não o torna mau.
+- Porque os costumes de cada povo são impossíveis de conhecer por quem vem de fora | conhecem-se e estudam-se.
+= Do facto de haver opiniões diferentes não se segue que todas sejam igualmente boas.
+@ m8 c-fil-kant-dever
+T 2 Kant: o que é bom sem condições
+> Não é possível conceber nada no mundo, nem fora dele, que se possa chamar bom sem limitação, a não ser uma boa vontade. A inteligência, a coragem e a perseverança são sem dúvida boas e desejáveis; mas podem também tornar-se muito más, se a vontade que as usa não for boa. (Kant, Fundamentação da Metafísica dos Costumes; texto encurtado)
+? 1 Que exemplo mostra que a coragem pode não ser boa?
++ Um assaltante que não tem medo de nada | a coragem torna-o mais perigoso.
+- Um bombeiro que entra numa casa a arder | aqui a coragem serve uma vontade boa.
+- Uma aluna que admite um erro diante de todos | também serve uma vontade boa.
+- Alguém que tem medo do escuro | não é um exemplo de coragem.
+= Para Kant, os talentos são bons conforme o uso. Só a boa vontade é boa em qualquer situação.
+? 3 Uma pessoa tenta salvar alguém de um incêndio, por dever, e não consegue. O que diria Kant do valor moral da ação?
++ Mantém-se por inteiro | a vontade tem valor por si, mesmo sem resultado.
+- Perde-se, porque ninguém foi salvo | seria um critério consequencialista.
+- Depende do que os outros acham | o valor não vem da opinião.
+- É menor do que se tivesse agido por gosto | é agir por dever que dá valor moral.
+= Kant compara a boa vontade a uma joia que brilha por si. A utilidade nada lhe junta nem lhe tira.
+@ m8 c-fil-kant-ic
+T 2 Kant: a promessa falsa
+> Uma pessoa vê-se obrigada a pedir dinheiro emprestado. Sabe que não o vai poder pagar, mas vê também que ninguém lho empresta se não prometer pagar num certo prazo. A máxima da sua ação seria: «Quando precisar de dinheiro, peço-o emprestado e prometo pagá-lo, embora saiba que nunca o farei.» Transformo então esta máxima em lei universal e vejo logo que nunca poderia valer como lei: teria de se contradizer. (Kant, Fundamentação da Metafísica dos Costumes; texto encurtado)
+? 2 Porque se contradiz a máxima, quando passa a ser de todos?
++ Porque ninguém acreditaria em promessas | e então já não se podia enganar ninguém com elas.
+- Porque os bancos ficavam sem dinheiro | é uma consequência, e Kant procura uma contradição.
+- Porque quem mente é sempre apanhado | não depende de ser descoberto.
+- Porque prometer é proibido pela lei | não fala das leis do Estado.
+= A promessa falsa só funciona se os outros continuarem a cumprir as suas. Quem mente faz de si uma exceção.
+E 3 Aplica o mesmo teste a esta máxima: «Quando não estudei, copio no teste.»
+m Imagino que todos copiam sempre que não estudaram. Nesse caso, os testes deixavam de mostrar o que cada um sabe, e ninguém lhes dava valor. Então já não servia de nada copiar, porque a nota não queria dizer nada. A máxima só funciona se os outros não a seguirem. Por isso, não passa no teste do imperativo categórico: quem copia faz de si uma exceção.
+c Torna a máxima universal | todos, toda a gente, universal, se cada um, lei
+c Mostra a contradição | deixa de, nao serv, nao val, sem valor, contradi, nao fazia sentido, perde
+c Conclui que não é permitido, ou que é fazer-se exceção | excecao, nao passa, errado, nao e permitid, nao pode ser, imoral, contra o dever
+= Repara que não basta dizer «era mau para todos». É preciso mostrar que a máxima se destrói a si própria.
+T 2 Kant: ninguém é só um meio
+> Age de tal maneira que trates a humanidade, tanto na tua pessoa como na pessoa de qualquer outro, sempre também como um fim e nunca apenas como um meio. (Kant, Fundamentação da Metafísica dos Costumes)
+? 2 Peço um café a uma empregada e pago-o. Estou a usá-la apenas como meio?
++ Não, se a respeitar como pessoa que aceitou esse trabalho | a palavra decisiva é «apenas».
+- Sim, porque ela me serve para eu ter o meu café | servir de meio não é proibido; tratá-la só assim é que é.
+- Sim, porque lhe paguei em vez de lhe pedir um favor de amiga | pagar com o acordo dela respeita-a.
+- Não, porque a fórmula só fala de relações entre amigos e família | fala de qualquer pessoa.
+= Usamos as pessoas como meios todos os dias. O que Kant proíbe é esquecer que têm fins próprios e podem dizer que não.
+? 3 Qual destes casos viola com mais clareza esta fórmula?
++ Testar um medicamento em pessoas sem lhes dizer | não lhes é dada a hipótese de recusar.
+- Pagar um salário justo por um trabalho difícil | há acordo e respeito.
+- Pedir a um amigo que ajude na mudança | ele pode dizer que não.
+- Dizer a verdade a quem não a quer ouvir | pode magoar, mas trata a pessoa como alguém capaz de a ouvir.
+= Enganar ou forçar tira à pessoa a possibilidade de decidir. É o sinal de que está a ser tratada como coisa.
+@ m9 c-fil-mill-utilidade
+T 2 Mill: o princípio da maior felicidade
+> A doutrina que aceita a Utilidade, ou o Princípio da Maior Felicidade, como fundamento da moral defende que as ações são corretas na medida em que tendem a promover a felicidade e erradas na medida em que tendem a produzir o contrário da felicidade. Por felicidade entende-se prazer e ausência de dor; por infelicidade, dor e privação de prazer. (Mill, Utilitarismo)
+? 1 Segundo este texto, o que torna uma ação correta?
++ As suas consequências para a felicidade | conta o que a ação tende a produzir.
+- A intenção de cumprir o dever | é o critério de Kant.
+- A obediência às leis do país | uma lei pode causar infelicidade.
+- A aprovação da maioria | a maioria pode aprovar o que faz sofrer.
+= «Na medida em que» é importante: uma ação pode ser mais ou menos correta, conforme a felicidade que traz.
+? 3 Uma médica mente a um doente para ele não se assustar, e o doente recupera melhor. Que juízo faria um utilitarista?
++ Teria de pesar também o efeito na confiança nos médicos | contam todas as consequências, e não só as imediatas.
+- Condenava sempre, porque mentir é contra o dever | é uma posição deontológica.
+- Aprovava sempre, porque a mentira resultou desta vez | esquece os efeitos noutras pessoas e no futuro.
+- Não dizia nada, porque a moral não trata de médicos | trata de todas as ações que afetam alguém.
+= A soma tem de incluir toda a gente afetada, agora e depois.
+@ m9 c-fil-mill-prazeres
+T 2 Mill: Sócrates insatisfeito
+> É melhor ser um ser humano insatisfeito do que um porco satisfeito; é melhor ser Sócrates insatisfeito do que um tolo satisfeito. E, se o tolo ou o porco têm outra opinião, é porque só conhecem o seu lado da questão. A outra parte da comparação conhece os dois lados. (Mill, Utilitarismo)
+? 2 Que critério propõe Mill para saber qual de dois prazeres é superior?
++ A preferência de quem conhece bem os dois | só essa pessoa pode comparar.
+- A duração de cada prazer, medida em horas | é um critério de quantidade.
+- O número de pessoas que gostam de cada um | também é quantidade.
+- O preço que cada um custa no mercado | não é referido.
+= Bentham media só a quantidade. Mill junta a qualidade: há prazeres superiores, ligados à inteligência e aos sentimentos.
+E 3 Uma pessoa que conhece Bach e reality shows prefere passar as noites a ver reality shows. É um problema para Mill?
+m Parece um problema, porque ela conhece os dois lados e escolhe o que Mill chamaria prazer inferior. Mill responde que muitas pessoas escolhem o prazer mais próximo por cansaço ou por fraqueza, e que a capacidade para os prazeres superiores se perde se não for usada. Mas esta resposta pode parecer batota: se quem escolhe o inferior nunca conta como juiz, a teoria nunca pode falhar.
+c Porque parece um contraexemplo | conhece os dois, contraexemplo, prefere, escolhe, inferior, contra
+c A resposta de Mill | cansac, fraqueza, habito, perde, tempo, proximo, preguic, capacidade
+c Avaliação da resposta | batota, circular, nunca falha, convence, elit, arbitr, na minha opiniao, penso
+= Discutir uma teoria é testá-la com o caso mais difícil e ver o que ela consegue responder.
+@ m9 c-fil-mill-objecoes
+T 3 Mill: tão imparcial como um estranho
+> A felicidade que o utilitarismo toma como medida do que é correto não é a felicidade do próprio agente, mas a de todos os envolvidos. Entre a sua própria felicidade e a dos outros, o utilitarismo exige que seja tão imparcial como um espetador desinteressado e benevolente. (Mill, Utilitarismo)
+? 2 Que crítica ao utilitarismo está Mill a afastar com este texto?
++ Que é uma teoria egoísta | a felicidade que conta é a de todos.
+- Que é uma teoria demasiado antiga | não é o tema do texto.
+- Que não dá importância à felicidade | é o seu centro.
+- Que obriga a mentir às pessoas | o texto não fala de mentira.
+= Quem confunde «maior felicidade» com «a minha felicidade» não está a criticar o utilitarismo.
+? 3 Só posso tirar uma pessoa da água: a minha irmã ou uma cientista que vai salvar milhares de vidas. Que objeção nasce daqui?
++ O utilitarismo exige demais e apaga os laços pessoais | mandaria salvar a cientista e tratar a irmã como estranha.
+- O utilitarismo não dá nenhuma resposta a casos de vida ou de morte | dá uma, e é ela que incomoda.
+- O utilitarismo manda salvar sempre a pessoa que está mais perto de nós | não olha para a proximidade.
+- O utilitarismo proíbe tirar pessoas da água quando há risco para quem ajuda | não há nada no texto que o diga.
+= Alguns utilitaristas respondem que um mundo em que as pessoas cuidam dos seus é, no conjunto, mais feliz.
+@ m12 c-fil-pirronismo
+T 3 Agripa: porque nunca se chega ao fim
+> Agripa acrescenta outros cinco modos: um tirado do desacordo entre opiniões; outro, da necessidade de ir até ao infinito, de um raciocínio para o seguinte; um terceiro, da relação; um quarto, da hipótese; e o último, da prova recíproca. O que vem do infinito mostra que ninguém pode chegar a uma verdade inegável, porque uma verdade só se estabelece por meio de outra verdade, e assim sem fim. (Diógenes Laércio, Vidas dos Filósofos, livro IX; texto encurtado)
+? 2 Uma criança pergunta «porquê?» a cada resposta que lhe dás. Que modo de Agripa está a usar?
++ O do infinito | cada razão pede outra razão.
+- O da prova recíproca | seria justificar A com B e B com A.
+- O da hipótese | seria parar numa ideia aceite sem prova.
+- O do desacordo | seria mostrar que as pessoas não se entendem.
+= As três saídas são más: continuar sem fim, andar em círculo ou parar sem razão. É o trilema de Agripa.
+? 3 «Confio neste jornal porque ele diz que é de confiança.» Que problema tem esta justificação?
++ Anda em círculo | usa aquilo que devia provar.
+- Vai até ao infinito | para logo na primeira razão.
+- Para numa hipótese sem prova | dá uma razão, mas é a própria conclusão.
+- Não tem nenhum problema | não acrescenta nada a quem duvida do jornal.
+= É a prova recíproca. Para sair do círculo, era preciso uma razão independente do próprio jornal.
+@ m13 c-fil-duvida
+T 2 Descartes: deitar fora tudo o que é duvidoso
+> Como desejava dedicar-me só à procura da verdade, pensei que devia rejeitar como absolutamente falso tudo aquilo em que pudesse imaginar a menor dúvida, para ver se, depois disso, restava alguma coisa na minha crença que fosse inteiramente indubitável. Assim, como os sentidos às vezes nos enganam, quis supor que não havia nada que fosse tal como eles nos fazem imaginar. (Descartes, Discurso do Método, IV)
+? 2 Para que serve a dúvida de Descartes?
++ Para encontrar uma certeza que lhe resista | é um método, e não um fim.
+- Para mostrar que não se pode saber nada | seria um cético, e ele quer sair da dúvida.
+- Para provar que os sentidos mentem sempre | diz que enganam às vezes, e isso chega-lhe.
+- Para deixar de acreditar em Deus | mais à frente tenta provar que existe.
+= É por isso que se chama dúvida metódica: usa-se como uma peneira.
+? 3 «Um amigo mentiu-me uma vez; por isso, trato tudo o que me diz como falso.» Em que se parece isto com o passo de Descartes?
++ Rejeita a fonte toda porque já falhou uma vez | é o que ele faz com os sentidos.
+- Confia só em quem nunca se enganou a falar | Descartes não encontra ninguém assim.
+- Prova que o amigo mente em tudo o que diz | tratar como falso não é provar que é falso.
+- Procura saber porque é que o amigo mentiu | Descartes não procura o motivo.
+= Na vida seria exagerado, e Descartes sabe-o: diz que só o faz quando procura a verdade, e não para agir.
+T 2 Descartes: a primeira regra
+> A primeira regra era nunca aceitar coisa alguma como verdadeira sem que a conhecesse claramente como tal; isto é, evitar com cuidado a precipitação e os preconceitos, e não incluir nos meus juízos nada mais do que aquilo que se apresentasse ao meu espírito tão clara e distintamente que não tivesse nenhuma ocasião de o pôr em dúvida. (Descartes, Discurso do Método, II)
+? 1 Que critério de verdade propõe Descartes?
++ A clareza e a distinção | o que se vê com evidência não se pode pôr em dúvida.
+- A opinião dos sábios antigos | quer pensar pela sua cabeça.
+- O testemunho dos sentidos | já viu que podem enganar.
+- A utilidade para a vida | é um critério do pragmatismo.
+= Clara é a ideia que está presente ao espírito; distinta é a que não se confunde com outra.
+? 3 Uma pessoa partilha uma notícia chocante sem ler o artigo. Que duas falhas apontadas por Descartes comete?
++ Precipitação e preconceito | decide depressa e porque a notícia confirma o que já pensava.
+- Clareza e distinção | são o critério e não falhas.
+- Dúvida e método | são as ferramentas de Descartes.
+- Memória e imaginação | o texto não as refere.
+= A regra tem quase quatro séculos e serve bem para as redes sociais.
+@ m13 c-fil-cogito
+T 2 Descartes: penso, logo existo
+> Logo a seguir, reparei que, enquanto eu queria pensar que tudo era falso, era absolutamente necessário que eu, que o pensava, fosse alguma coisa. E, ao notar que esta verdade, penso, logo existo, era tão firme e tão certa que nem as mais extravagantes suposições dos céticos eram capazes de a abalar, julguei que podia aceitá-la, sem escrúpulo, como o primeiro princípio da filosofia que procurava. (Descartes, Discurso do Método, IV)
+? 2 Porque resiste o cogito à dúvida?
++ Porque duvidar já é pensar, e para pensar é preciso existir | a própria dúvida o confirma.
+- Porque Deus garante que é verdade | nesta altura, ainda não provou que Deus existe.
+- Porque todas as pessoas concordam com ele | não depende de acordo.
+- Porque os sentidos mostram o nosso corpo | os sentidos ficaram de fora.
+= Tenta duvidar de que estás a duvidar: acabas a pensar. É uma verdade que se confirma sempre que a negas.
+? 3 O que prova o cogito, e só isso?
++ Que existo enquanto penso | não prova ainda que tenho corpo ou que há mundo.
+- Que existem outras pessoas a pensar | só tenho acesso ao meu pensamento.
+- Que o meu corpo é real | pode ser um sonho, até prova em contrário.
+- Que tudo o que penso é verdadeiro | posso pensar coisas falsas.
+= A seguir, Descartes precisa de Deus para recuperar o mundo. É aí que começam as críticas mais fortes, como a do círculo.
+@ m14 c-fil-impressoes
+T 2 Hume: impressões e ideias
+> Podemos dividir todas as perceções da mente em duas classes, que se distinguem pelos seus diferentes graus de força e vivacidade. As menos fortes e vivas chamam-se pensamentos ou ideias. Às outras, usemos de alguma liberdade e chamemos impressões. (Hume, Investigação sobre o Entendimento Humano; texto encurtado)
+? 1 Queimas-te no forno e, no dia seguinte, lembras-te da queimadura. O que é cada coisa, para Hume?
++ A dor é uma impressão e a lembrança é uma ideia | a lembrança é mais fraca.
+- A dor é uma ideia e a lembrança é uma impressão | está trocado.
+- São as duas impressões, por serem da mesma pessoa | têm forças diferentes.
+- São as duas ideias, por estarem na mente | a impressão também é uma perceção da mente.
+= Para Hume, todas as ideias são cópias de impressões. Quem nunca viu cores não tem a ideia de vermelho.
+? 3 Alguém fala de «uma força invisível que sustenta o sucesso». Que pergunta faria Hume para testar esta ideia?
++ De que impressão vem ela? | se não vem de nenhuma, é uma palavra sem conteúdo.
+- Quantas pessoas acreditam nela? | o número não lhe dá conteúdo.
+- Quem foi o primeiro a dizê-la? | a origem histórica não é o critério.
+- É útil acreditar nela? | é uma pergunta de pragmatista.
+= É o princípio da cópia usado como teste. Hume aplica-o às ideias de substância, de eu e de causa.
+@ m14 c-fil-forquilha
+T 3 Hume: dois tipos de verdade
+> Todos os objetos da razão humana podem dividir-se em dois géneros: relações de ideias e questões de facto. Que três vezes cinco é igual a metade de trinta exprime uma relação entre estes números. Proposições deste género descobrem-se só pelo pensamento, sem depender do que exista no universo. O contrário de qualquer questão de facto continua a ser possível. Que o sol não vai nascer amanhã não é uma proposição menos inteligível, nem mais contraditória, do que a afirmação de que vai nascer. (Hume, Investigação sobre o Entendimento Humano; texto encurtado)
+? 2 Qual destas frases é uma questão de facto?
++ A água ferve a 100 graus ao nível do mar | podia imaginar-se um mundo em que não fosse assim.
+- Um triângulo tem três lados | o contrário é uma contradição.
+- Nenhum solteiro é casado | é verdade pelo sentido das palavras.
+- Dez é o dobro de cinco | descobre-se só a pensar.
+= Teste rápido: consigo negar a frase sem me contradizer? Se sim, é uma questão de facto.
+F 2 Para Hume, dizer «o sol não vai nascer amanhã» é uma contradição.
+= É muito improvável, mas pensa-se sem contradição. O que garante que vai nascer é a experiência e não a lógica.
+@ m14 c-fil-inducao-hume
+T 3 Hume: o pão de ontem
+> O pão que comi antes alimentou-me. Mas segue-se daí que outro pão me deva alimentar noutra ocasião? A consequência não parece de modo nenhum necessária. Estas duas proposições estão longe de ser a mesma: «Verifiquei que tal objeto foi sempre acompanhado de tal efeito» e «Prevejo que outros objetos, parecidos com este, serão acompanhados de efeitos parecidos». (Hume, Investigação sobre o Entendimento Humano; texto encurtado)
+? 2 Que passagem questiona Hume neste texto?
++ Do que aconteceu ao que vai acontecer | é a passagem indutiva.
+- Do geral para o particular | é o que faz a dedução.
+- Do facto para o valor | é outro problema de Hume.
+- Do efeito para Deus | não se fala de Deus.
+= É o problema da indução. A primeira frase é uma lista de casos; a segunda é uma previsão.
+? 3 «Podemos confiar na indução, porque até hoje funcionou.» O que está errado nesta defesa?
++ Usa a indução para defender a indução | é um círculo.
+- A indução nunca funcionou bem até hoje | funcionou muitas vezes.
+- Só a dedução se pode usar na vida real | usamos as duas todos os dias.
+- Hume provou que o futuro vai ser diferente | não provou; diz que não há garantia.
+= Hume não nos manda deixar de comer pão. Diz que a nossa confiança vem do hábito e não da razão.
+@ m14 c-fil-descartes-hume
+T 3 Hume: juntos, mas não ligados
+> Em toda a natureza não aparece um único caso de ligação que possamos conceber. Todos os acontecimentos parecem inteiramente soltos e separados. Um acontecimento segue-se a outro, mas nunca conseguimos observar nenhum laço entre eles. Parecem conjugados, mas nunca ligados. (Hume, Investigação sobre o Entendimento Humano; texto encurtado)
+? 2 Uma bola de bilhar bate noutra, e a segunda mexe-se. O que é que vemos, segundo Hume?
++ Um movimento depois do outro | a força que os liga não se vê.
+- A causa a obrigar o efeito | é o que julgamos ver, por hábito.
+- A segunda bola a decidir mexer-se | uma bola não decide.
+- Nada, porque os sentidos enganam | Hume confia no que os sentidos dão.
+= Vemos conjunção constante: isto e depois aquilo, sempre. A «obrigação» é acrescentada por nós.
+E 3 Descartes e Hume respondem de maneira diferente à pergunta «De onde vem o conhecimento?». Usa este texto e o cogito para mostrar a diferença.
+m Descartes é racionalista. Procura uma certeza que venha só da razão e encontra-a no cogito: não precisa de observar nada para saber que existe enquanto pensa. Hume é empirista. Para ele, as ideias vêm das impressões, e a experiência só mostra um acontecimento depois do outro. Por isso, nem a ideia de causa tem garantia: vem do hábito. Descartes acaba com certezas sobre Deus e o mundo; Hume acaba num ceticismo moderado.
+c Descartes: razão, certeza, cogito | razao, racional, cogito, certeza, a priori, inat, clara
+c Hume: experiência, impressões, hábito | experiencia, empiris, impress, habito, costume, a posteriori, sentidos
+c Onde chega cada um | ceticis, certeza, Deus, limite, garantia, fundament
+= Uma boa comparação usa a mesma pergunta para os dois e acaba no resultado a que cada um chega.

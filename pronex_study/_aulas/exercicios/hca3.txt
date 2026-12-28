@@ -1,0 +1,505 @@
+@ m8 c-hc-romreal
+%img tres-maio | De noite, soldados de costas apontam espingardas a um homem de camisa branca com os braços abertos. No chão há corpos e sangue. | Francisco de Goya, Os Fuzilamentos de 3 de Maio de 1808, 1814
+? 2 Goya mostra a cara das vítimas e esconde a dos soldados. Que efeito tem esta escolha?
++ Os soldados parecem uma máquina sem rosto | a pena vai toda para quem morre.
+- Os soldados ficam como os heróis da cena | estão de costas, todos iguais.
+- A cena fica calma e equilibrada | a luz e os gestos são violentos.
+- O quadro perde a ligação à história | refere-se a um facto de Madrid, em 1808.
+= O homem de branco abre os braços como um crucificado. É uma das primeiras pinturas a mostrar a guerra sem glória.
+%img medusa | Jangada com homens vivos e mortos no mar agitado. Alguns, no topo de uma pirâmide de corpos, acenam com panos para o horizonte. | Théodore Géricault, A Jangada da Medusa, 1818-1819
+? 2 Este quadro conta um naufrágio verdadeiro, de 1816, em que morreram mais de cem pessoas abandonadas numa jangada. Porque foi um escândalo?
++ Porque acusava o governo francês | o comandante tinha sido escolhido por favor.
+- Porque o tema era demasiado antigo | tinha acontecido três anos antes.
+- Porque o pintor inventou o naufrágio | falou com sobreviventes e estudou o caso.
+- Porque o quadro era muito pequeno | tem quase 5 por 7 metros.
+= Géricault dá a um facto dos jornais o tamanho da pintura de história. O Romantismo escolhe a emoção e o limite.
+%img liberdade | Mulher de peito descoberto com uma bandeira azul, branca e vermelha avança sobre corpos, com homens armados e um rapaz com duas pistolas. | Eugène Delacroix, A Liberdade Guiando o Povo, 1830
+? 2 A mulher com a bandeira não é uma pessoa verdadeira. O que representa?
++ Uma ideia: a Liberdade | é uma alegoria, uma ideia em figura de pessoa.
+- A rainha de França | a revolução foi contra o rei.
+- Uma santa padroeira de Paris | não tem sinais religiosos.
+- A mulher do pintor | não é um retrato.
+= Delacroix junta uma alegoria a pessoas de várias classes. A seta da composição avança para nós, com o rapaz à frente.
+%img chuva-vapor | Comboio escuro a avançar numa ponte, quase desfeito em manchas de chuva, nevoeiro e luz dourada. | J. M. W. Turner, Chuva, Vapor e Velocidade, 1844
+? 3 Turner pinta um comboio, em 1844, quase sem contornos. Porque se diz que este quadro anuncia o Impressionismo?
++ Porque a luz e a atmosfera desfazem as formas | interessa o que se sente e não o desenho exato.
+- Porque usa pontos de cor separados | é a técnica de Seurat, quarenta anos depois.
+- Porque foi pintado em Paris com Monet | Monet tinha então três anos.
+- Porque mostra um tema da mitologia | é um tema da vida moderna.
+= Turner vê o comboio como uma força nova, parecida com uma tempestade. Monet viu os seus quadros em Londres, em 1870-1871.
+%img britadores | Dois homens de roupa rasgada, um velho e um novo, partem e carregam pedra à beira de uma estrada. Não se lhes vê a cara. | Gustave Courbet, Os Britadores de Pedra, 1849
+? 2 Um dos homens é velho demais para este trabalho e o outro é novo demais. O que quer dizer Courbet?
++ Que a pobreza passa de geração em geração | quem começa assim acaba assim.
+- Que o trabalho no campo é uma festa | nada na cena é alegre.
+- Que os homens procuram um tesouro | partem pedra para a estrada.
+- Que a juventude resolve tudo | o rapaz tem o mesmo destino do velho.
+= Courbet pinta-os em tamanho quase natural, como se fazia com os reis. O quadro foi destruído na Segunda Guerra Mundial.
+%img angelus | Homem e mulher de cabeça baixa num campo, ao fim do dia, com um cesto e uma forquilha. Ao longe vê-se uma igreja. | Jean-François Millet, O Angelus, 1857-1859
+V 2 Millet pinta camponeses com uma dignidade que antes se dava a figuras religiosas ou heroicas.
+= Pararam de trabalhar para rezar ao toque do sino. A luz baixa e as silhuetas dão-lhes o peso de estátuas.
+@ m8 c-hc-ferro
+%img palacio-cristal | Edifício enorme de ferro e vidro, com uma nave alta em abóbada e várias alas, visto de um jardim. | Palácio de Cristal, em Sydenham, Londres, fotografia do século XIX
+? 2 Este edifício foi desenhado por Joseph Paxton, que fazia estufas. Porque se montou em poucos meses?
++ Porque as peças vinham iguais da fábrica | bastava juntá-las na obra.
+- Porque era feito de madeira e tecido | era de ferro e vidro.
+- Porque usava pedra já cortada pelos romanos | não tinha paredes de pedra.
+- Porque não tinha teto | tinha uma grande cobertura de vidro.
+= É pré-fabricação: módulos repetidos, transportados de comboio. Foi feito para a Grande Exposição de 1851.
+? 1 Em 1889, muitos artistas assinaram um protesto contra uma torre de ferro com 300 metros, em Paris. Que torre era?
++ A Torre Eiffel | foi feita para a Exposição Universal.
+- A Torre de Pisa | é medieval, de mármore, em Itália.
+- O Big Ben | é a torre do relógio do Parlamento de Londres.
+- O Arco do Triunfo | é de pedra e do tempo de Napoleão.
+= Chamavam-lhe um esqueleto sem utilidade. Hoje é o símbolo da cidade e mostra a estrutura como beleza.
+? 2 Em muitas estações do século XIX, a fachada parece um palácio de pedra e a cobertura dos cais é de ferro e vidro. O que mostra esta mistura?
++ Que se duvidava ainda da beleza do ferro | a rua recebia um estilo histórico e a máquina ficava atrás.
+- Que o ferro era mais caro do que a pedra | era mais barato para grandes vãos.
+- Que os comboios precisavam de colunas gregas | a fachada não tem função técnica.
+- Que a pedra resiste melhor ao fumo | não era esse o motivo.
+= Engenheiros e arquitetos trabalhavam separados. A estação de São Bento, no Porto, e a do Rossio, em Lisboa, têm fachadas históricas.
+? 2 Numa entrada de metro de Paris, feita em 1900, o ferro parece caules e flores. Que estilo é?
++ Arte Nova | inspira-se nas linhas curvas das plantas.
+- Neogótico | imita as catedrais medievais.
+- Cubismo | divide os objetos em planos geométricos.
+- Bauhaus | prefere formas simples e sem ornamento.
+= São de Hector Guimard. Em Portugal, Aveiro tem muitas fachadas Arte Nova, com azulejo e ferro.
+%img beijo-klimt | Casal abraçado e ajoelhado num prado de flores. Os mantos são dourados, um com retângulos e outro com círculos. | Gustav Klimt, O Beijo, 1907-1908
+? 2 Klimt cobre os mantos de ouro e de formas planas. O que tem isto a ver com a Arte Nova de Viena?
++ Junta pintura e decoração na mesma obra | o ornamento vale tanto como as figuras.
+- Procura a ilusão de profundidade | o ouro faz o contrário, achata o espaço.
+- Mostra a vida dura dos operários | é um tema do Realismo.
+- Recusa os materiais ricos | usa folha de ouro.
+= Klimt viu os mosaicos bizantinos de Ravena e trouxe de lá o fundo dourado. Dirigiu a Secessão de Viena.
+@ m8 c-hc-impress
+%img impressao | Porto ao nascer do dia, com nevoeiro azul, dois barcos escuros e um sol laranja refletido na água em pinceladas soltas. | Claude Monet, Impressão, Sol Nascente, 1872
+? 1 Vês as pinceladas separadas e o sol refletido na água. O que quis pintar Monet neste porto?
++ A luz de um momento | dali a minutos o céu já seria outro.
+- A planta exata dos barcos | mal se distinguem as formas.
+- Uma batalha naval antiga | é uma manhã normal no Havre.
+- Um sonho do pintor | é um lugar real, visto da janela.
+= Um crítico fez troça do título e chamou «impressionistas» a todo o grupo. O nome ficou.
+%img ruao | Fachada de uma catedral pintada em tons de azul e dourado, com contornos desfeitos. | Claude Monet, A Catedral de Ruão, 1894
+? 2 Monet pintou esta fachada mais de trinta vezes, em horas e dias diferentes. Qual é o verdadeiro tema da série?
++ A mudança da luz | a pedra é sempre a mesma; as cores é que variam.
+- A história do gótico francês | não mostra a construção nem os seus autores.
+- A fé dos habitantes de Ruão | não há fiéis nem cerimónias.
+- O estado de ruína da igreja | a catedral estava de pé e em uso.
+= Trabalhava em várias telas ao mesmo tempo e trocava de tela quando a luz mudava.
+%img galette | Muita gente a dançar e a conversar num baile ao ar livre, com manchas de sol nos fatos e no chão. | Auguste Renoir, Baile no Moulin de la Galette, 1876
+? 2 No chão e nos fatos deste baile há manchas claras. O que são?
++ A luz do sol entre as folhas | os impressionistas pintam a cor da luz e da sombra.
+- Flores espalhadas pelo chão | as manchas estão também nos fatos.
+- Falhas da tela por acabar | são pinceladas escolhidas.
+- Buracos feitos por traças | o quadro está bem conservado.
+= A sombra deixa de ser preta: tem azul e violeta. O tema é a vida moderna de Paris, num domingo à tarde.
+%img berco | Mulher sentada olha para um bebé que dorme num berço coberto por um véu branco transparente. | Berthe Morisot, O Berço, 1872
+? 2 Berthe Morisot participou nas exposições impressionistas desde a primeira. Porque pintou mais interiores e jardins do que cafés e bailes?
++ Porque uma mulher da burguesia não ia sozinha a esses lugares | pintou o mundo a que tinha acesso.
+- Porque a técnica impressionista só serve para interiores, segundo os críticos | nasceu ao ar livre.
+- Porque não conhecia os outros pintores do grupo nem as suas exposições | expunha com eles e era cunhada de Manet.
+- Porque o Salão oficial a obrigava a escolher temas domésticos e pequenos | deixou de expor lá.
+= A escolha dos temas depende também de quem pode estar onde. O véu, em duas ou três passagens de branco, mostra a sua técnica.
+%img aula-danca | Bailarinas de branco espalhadas por uma sala, muitas de costas ou distraídas, à volta de um professor idoso com um bastão. | Edgar Degas, A Aula de Dança, 1874
+? 3 Umas bailarinas coçam-se, outras esperam, e a cena parece cortada nas margens. De onde vem este modo de enquadrar?
++ Da fotografia e das estampas japonesas | cortam as figuras e deixam zonas vazias.
+- Da pintura religiosa medieval | põe a figura principal ao centro.
+- Dos relevos do Pártenon | mostram um cortejo ordenado.
+- Das regras da Academia francesa | pediam uma composição completa e fechada.
+= Parece um instante apanhado por acaso, mas Degas preparava tudo com desenhos. Preferia trabalhar no ateliê.
+@ m8 c-hc-pos
+%img grande-jatte | Pessoas de pé e sentadas, muito direitas, num relvado junto ao rio. Toda a superfície é feita de pontos pequenos de cor. | Georges Seurat, Uma Tarde de Domingo na Ilha da Grande Jatte, 1884-1886
+? 1 De perto, este quadro é feito de milhares de pontos. Quem mistura as cores?
++ O olho de quem vê | à distância, os pontos vizinhos juntam-se.
+- O pintor, na paleta | aplica cores puras, lado a lado.
+- O verniz final | protege, mas não mistura cores.
+- A luz do museu | ilumina, mas não faz a mistura.
+= É o pontilhismo, ou divisionismo. Seurat leu estudos científicos sobre a cor e aplicou-os com método.
+%img jogadores | Dois homens de chapéu jogam às cartas, frente a frente, numa mesa pequena, com uma garrafa ao centro. | Paul Cézanne, Os Jogadores de Cartas, c. 1890-1895
+? 2 Os corpos destes jogadores parecem feitos de cilindros e de blocos. Que movimento vai partir daqui, vinte anos depois?
++ O Cubismo | Picasso e Braque estudaram Cézanne.
+- O Surrealismo | parte do sonho e do inconsciente.
+- A Pop Art | parte da publicidade e do consumo.
+- O Rococó | é do século XVIII.
+= Cézanne aconselhava a tratar a natureza «pelo cilindro, pela esfera, pelo cone». Procura o que é sólido por baixo da impressão.
+%img noite-estrelada | Céu noturno com espirais e estrelas grandes sobre uma aldeia. À esquerda sobe uma árvore escura como uma chama. | Vincent van Gogh, A Noite Estrelada, 1889
+? 2 O céu está cheio de espirais que ninguém vê a olho nu. O que mostra Van Gogh com esta pincelada?
++ O que sente perante a noite | a cor e o gesto passam a emoção.
+- Um mapa exato das estrelas | há uma parte observada, mas o céu está transformado.
+- Um sonho de outra pessoa | é a vista da sua janela, em Saint-Rémy, mais a memória.
+- Um cenário de teatro | não foi feito para um palco.
+= Pintou-a durante um internamento, a partir da janela e da memória. Os expressionistas vão seguir este caminho.
+%img sermao | Mulheres de touca branca rezam à esquerda. À direita, num chão vermelho, dois homens lutam. Uma árvore corta a cena ao meio. | Paul Gauguin, A Visão depois do Sermão, 1888
+? 3 O chão é todo vermelho, e isso não existe na natureza. Porque pode Gauguin fazê-lo?
++ Porque a cena se passa na cabeça das mulheres | a cor mostra a visão e não o campo.
+- Porque a tinta verde não se vendia em França | vendia-se, e outros usaram-na.
+- Porque pintou o quadro num deserto | pintou-o na Bretanha.
+- Porque queria enganar os críticos | explicou por carta a sua intenção.
+= As mulheres saíram da igreja e imaginam a luta de Jacob com o anjo, de que o padre falou. A árvore separa o real do imaginado.
+%img onda | Onda enorme com a crista em garras de espuma sobre três barcos. Ao fundo, pequeno, um monte com neve. | Katsushika Hokusai, A Grande Onda de Kanagawa, c. 1831
+? 2 Esta gravura japonesa chegou à Europa no século XIX. O que aprenderam com ela Monet, Degas e Van Gogh?
++ A usar cor lisa e enquadramentos inesperados | a onda ocupa tudo e o monte fica minúsculo.
+- A pintar com perspetiva de um só ponto | já a conheciam desde o Renascimento.
+- A modelar o corpo com sombras fortes | a estampa quase não tem sombras.
+- A fazer retratos de reis em tamanho natural | é uma gravura pequena, com pescadores.
+= Chamou-se japonismo ao gosto por estas estampas. Van Gogh copiou algumas a óleo.
+%img moulin-rouge | Cartaz com uma dançarina de perna levantada ao centro, um homem em sombra cinzenta à frente e silhuetas pretas ao fundo. | Henri de Toulouse-Lautrec, Moulin Rouge: La Goulue, 1891
+? 2 Este trabalho foi colado às centenas nas paredes de Paris. Que área nova da arte ajudou a criar?
++ O cartaz publicitário | junta imagem, letra e mensagem que se lê a andar.
+- A pintura mural religiosa | é única e fica numa igreja.
+- A escultura pública | é de vulto e fica numa praça.
+- A miniatura de corte | é pequena, para poucos.
+= Lautrec usa a litografia a cores, poucas tintas lisas e silhuetas. É um dos pais do design gráfico.
+E 3 Explica o que têm em comum e o que separa Seurat e Van Gogh.
+m Os dois partem do Impressionismo: usam cores puras e pincelada visível e escolhem temas do seu tempo. Separa-os a intenção. Seurat trabalha com método científico: aplica pontos de cor que se misturam no olho, e as figuras ficam quietas e ordenadas. Van Gogh usa a cor e a pincelada em curva para mostrar o que sente, mesmo que se afaste do que vê.
+c Em comum: partem do Impressionismo, com cor pura e pincelada visível | impressionis, cor pura, cores puras, pincelada, pontos de partida
+c Seurat: método, ciência, pontos | cientific, metodo, pontos, pontilh, optic, ordem, calcul
+c Van Gogh: emoção | emoc, sente, sentiment, expres, angust, interior
+= A comparação deve ter uma semelhança e a diferença entre método e emoção.
+@ m9 c-hc-cine
+%img esq-planos | Três enquadramentos. No A vê-se só a cara de uma pessoa; no B vê-se da cintura para cima; no C a pessoa é minúscula numa rua com prédios. | A: grande plano. B: plano médio. C: plano geral
+? 1 Um realizador quer que o público veja uma lágrima. Qual destes planos escolhe?
++ O plano A | é o grande plano, que mostra a emoção na cara.
+- O plano B | é o plano médio, bom para gestos e conversas.
+- O plano C | é o plano geral, que mostra onde estamos.
+- Qualquer um | no geral, a lágrima não se veria.
+= O plano geral situa, o médio mostra a ação, o grande plano mostra o que a pessoa sente.
+? 2 Num filme de 1925, vê-se um carrinho de bebé a descer a escada, soldados a disparar e uma cara a gritar, em planos muito curtos. Que técnica cria a tensão?
++ A montagem | o choque entre os planos cria o sentido.
+- O plano-sequência | é uma cena longa, sem cortes.
+- A cor | o filme é a preto e branco.
+- O diálogo gravado | o filme é mudo.
+= É O Couraçado Potemkine, de Eisenstein. Para ele, dois planos seguidos dizem algo que nenhum diz sozinho.
+? 2 Em 1902, um mágico francês filma uma viagem à Lua, com cenários pintados e pessoas que desaparecem. Quem é?
++ Georges Méliès | descobriu que o cinema podia inventar mundos.
+- Louis Lumière | filmava sobretudo a vida real, como a saída da fábrica.
+- Charles Chaplin | começou a filmar em 1914.
+- Fritz Lang | realizou Metropolis em 1927.
+= Lumière e Méliès abrem dois caminhos que ainda existem: o documentário e a ficção com efeitos.
+? 2 Em Tempos Modernos, um operário aperta parafusos tão depressa que enlouquece e é engolido pela máquina. O que critica Chaplin?
++ O trabalho em cadeia | o homem torna-se uma peça da fábrica.
+- A vida no campo | a ação passa-se numa cidade industrial.
+- O cinema a cores | não é esse o assunto do filme.
+- A nobreza francesa | o filme passa-se na América da Grande Depressão.
+= É de 1936, em plena crise. O riso serve para falar do desemprego, da fome e da máquina.
+V 1 A sessão dos irmãos Lumière em Paris, em dezembro de 1895, com bilhete pago, é apontada como o nascimento do cinema.
+= Foi no Salão Indiano do Grand Café. Em Portugal, Aurélio Paz dos Reis filmou no Porto logo em 1896.
+@ m9 c-hc-vang1
+%img mulher-chapeu | Retrato de uma mulher de chapéu enorme. A cara tem manchas verdes, amarelas e cor-de-rosa. | Henri Matisse, Mulher com Chapéu, 1905
+? 2 A cara desta mulher tem verde e amarelo. Um crítico chamou «feras» a estes pintores. Que movimento nasce aqui?
++ O Fauvismo | a cor liberta-se do que o olho vê.
+- O Cubismo | parte a forma, com cores quase neutras no início.
+- O Neoclassicismo | usa cor discreta e desenho firme.
+- O Suprematismo | é abstrato, sem figuras.
+= «Fauves» quer dizer feras em francês. A cor serve para construir e para exprimir, e já não para copiar.
+%img grito | Figura com as mãos na cara e a boca aberta, numa ponte. O céu é vermelho e ondulado e a paisagem contorce-se. | Edvard Munch, O Grito, 1893
+? 2 As linhas do céu e da água repetem a curva da cara. Que relação há entre a paisagem e a pessoa?
++ O mundo toma a forma da angústia | tudo vibra com o que ela sente.
+- A paisagem acalma a pessoa | o céu e a água aumentam a tensão.
+- A pessoa não liga à paisagem | as linhas unem as duas.
+- O pintor copiou uma fotografia | a cena parte de uma memória sua.
+= Munch contou que sentiu «um grito» atravessar a natureza. Os expressionistas alemães viram nele um mestre.
+%img rua-kirchner | Pessoas elegantes numa rua cor-de-rosa e azul, com corpos esguios, caras em bico e linhas quebradas. | Ernst Ludwig Kirchner, Rua, Berlim, 1913
+? 2 Kirchner pinta Berlim com formas angulosas e cores que chocam. Que visão dá da cidade grande?
++ Nervosa e solitária | há muita gente e ninguém se olha.
+- Calma e luminosa | as cores e as linhas são agressivas.
+- Heroica e antiga | é uma rua do seu tempo.
+- Cómica e infantil | o ambiente é tenso.
+= Kirchner fundou o grupo A Ponte (Die Brücke), em Dresden, em 1905. É um dos centros do Expressionismo alemão.
+? 3 Num quadro cubista de 1912, há um pedaço de papel impresso a imitar madeira colado na tela. O que muda com a colagem?
++ Um bocado do mundo entra na pintura | deixa de se representar e passa-se a apresentar.
+- A pintura volta à perspetiva clássica | o Cubismo abandona-a.
+- As cores tornam-se mais emotivas | não é esse o objetivo da colagem.
+- O quadro deixa de ter objetos | continua a haver guitarras, copos e jornais.
+= Picasso e Braque inventam o papel colado no Cubismo sintético. A colagem vai marcar o Dada, o cartaz e o cinema.
+%img cidade-boccioni | Cavalos vermelhos e azuis e homens a puxar, desfeitos em riscos de cor, com prédios em construção ao fundo. | Umberto Boccioni, A Cidade que Sobe, 1910
+? 2 As figuras desfazem-se em riscos de cor. O que quer mostrar este pintor futurista?
++ Energia e movimento | a cidade cresce com a força de homens e cavalos.
+- Silêncio e contemplação | tudo está em esforço e em choque.
+- Saudade da vida antiga | os futuristas queriam destruir o passado.
+- Exatidão de um projeto | não é um desenho de arquiteto.
+= O Manifesto Futurista, de Marinetti, saiu em 1909. Parte do grupo elogiou a guerra e aproximou-se do fascismo.
+F 2 O Cubismo analítico usa cores muito vivas e contrastadas.
+= Entre 1909 e 1912 usa quase só cinzentos, castanhos e ocres. A cor fica de lado para se estudar a forma.
+@ m9 c-hc-vang2
+%img lirica | Linhas pretas soltas que lembram um cavalo e um cavaleiro a galope, com manchas de cor separadas do desenho. | Wassily Kandinsky, Lírica, 1911
+? 2 Ainda se adivinha um cavaleiro, mas a mancha de cor já não segue o contorno. Para onde caminha Kandinsky?
++ Para a abstração | cor e linha passam a valer por si, como na música.
+- Para o Realismo | afasta-se cada vez mais do que se vê.
+- Para o Rococó | é um estilo do século XVIII.
+- Para o Pontilhismo | não usa pontos nem mistura ótica.
+= Kandinsky ouvia cores e via sons. Em 1911 publicou Do Espiritual na Arte, onde defende uma arte interior.
+%img quadrado-preto | Um quadrado preto sobre fundo branco, com a tinta estalada. | Kazimir Malevich, Quadrado Preto, 1915
+? 3 Na exposição de 1915, este quadro foi pendurado no canto alto da sala, onde os russos põem o ícone. O que quis dizer Malevich?
++ Que a forma pura ocupa o lugar do sagrado | a pintura já não precisa de objetos.
+- Que a pintura religiosa tinha regressado | não há figuras santas.
+- Que não havia espaço noutra parede | a posição foi pensada.
+- Que o quadro estava por acabar | é a obra-chave do Suprematismo.
+= Chamou-lhe «zero das formas»: o ponto de partida de uma arte nova, feita só de formas e de sensação.
+%img composicao | Retângulos vermelho, azul, amarelo e brancos separados por linhas pretas grossas, horizontais e verticais. | Piet Mondrian, Composição com Vermelho, Azul e Amarelo, 1930
+? 1 Só há linhas pretas direitas, branco e três cores. Que cores são e que nome têm?
++ Vermelho, azul e amarelo, as primárias | não se obtêm por mistura de outras tintas.
+- Verde, laranja e violeta, as secundárias | nascem da mistura das primárias.
+- Preto, branco e cinzento, as neutras | aparecem, mas não são as três cores.
+- Rosa, castanho e bege, as terciárias | não existem neste quadro.
+= É o Neoplasticismo do grupo De Stijl. Mondrian procurava um equilíbrio universal, sem simetria.
+%img popova | Quadrilátero preto enorme sobre formas vermelhas e cinzentas inclinadas, num fundo claro. | Liubov Popova, Arquitetónica Pictórica, 1916
+? 3 Popova chama «arquitetónica» a esta pintura e desenha depois tecidos e cenários. Que ideia do Construtivismo russo segue?
++ A arte deve construir a vida nova | sai da moldura para a roupa, o teatro e a rua.
+- A arte deve fugir da sociedade | os construtivistas querem o contrário.
+- A arte deve copiar a natureza | não há natureza representada.
+- A arte deve agradar aos nobres | a Revolução de 1917 tinha acabado com eles.
+= O artista passa a ser um produtor, ao lado do engenheiro. A Bauhaus vai partilhar esta ideia.
+? 2 Em Zurique, em 1916, um grupo recita poemas sem palavras num cabaré, enquanto a Europa está em guerra. Que movimento é?
++ O Dada | responde ao absurdo da guerra com absurdo.
+- O Futurismo | parte dele elogiava a guerra.
+- O Fauvismo | é de 1905 e trabalha a cor.
+- A Bauhaus | é uma escola fundada em 1919.
+= Foi no Cabaret Voltaire. Se a razão levou àquilo, diziam, então a arte não tem de ter razão.
+? 2 Dalí pinta relógios moles numa praia deserta, com um pormenor quase de fotografia. Porque é surrealista, se está tão bem pintado?
++ Porque junta coisas reais numa lógica de sonho | cada objeto é nítido e o conjunto é impossível.
+- Porque pinta com a tinta a escorrer | é a técnica de Pollock.
+- Porque usa só formas geométricas | há relógios, rochas e um rosto.
+- Porque copia uma praia sem mudar nada | nenhuma praia tem relógios moles.
+= O quadro é A Persistência da Memória, de 1931. O Surrealismo parte das ideias de Freud sobre o inconsciente.
+@ m9 c-hc-modern
+%img esq-moderna | Casa retangular branca sobre pilares finos (1), com uma janela comprida horizontal (2) e plantas no topo (3). | Casa moderna: 1, pilotis; 2, janela em fita; 3, terraço-jardim
+? 1 Qual destes elementos deixa o chão livre para as pessoas e os carros passarem?
++ O 1 | são os pilotis, os pilares que levantam a casa.
+- O 2 | é a janela em fita, que dá luz por igual.
+- O 3 | é o terraço-jardim, que devolve a área verde no topo.
+- Nenhum | os pilares fazem exatamente isso.
+= Faltam no desenho a planta livre e a fachada livre. São os cinco pontos da arquitetura nova, de Le Corbusier (1927).
+? 2 Uma cadeira da Bauhaus é feita de tubo de aço dobrado, como o guiador de uma bicicleta. Que ideia da escola mostra?
++ Desenhar para a produção em série | um objeto bom e barato para muita gente.
+- Fazer peças únicas para colecionadores | a escola queria chegar à indústria.
+- Voltar à madeira talhada à mão | usa um material industrial.
+- Cobrir os móveis de ornamento | a forma é reduzida ao essencial.
+= É a cadeira de Marcel Breuer, de 1925. Tem poucas peças, pesa pouco e deixa ver como foi feita.
+? 2 Frank Lloyd Wright constrói uma casa por cima de uma cascata, com terraços em pedra do local. Que arquitetura defende?
++ A orgânica | a casa cresce com o lugar e com a vida de quem a habita.
+- A visionária | é a de Boullée, no século XVIII.
+- A efémera | é feita para durar pouco, como nas festas barrocas.
+- A pombalina | é a da reconstrução de Lisboa.
+= É a Casa da Cascata, de 1935-1939. Le Corbusier falava da casa como «máquina de habitar»; Wright pensava-a como uma planta.
+F 2 A Bauhaus fechou em 1933 porque já não tinha alunos.
+= Fechou por pressão do regime nazi. Muitos professores emigraram para os Estados Unidos e levaram as suas ideias.
+? 3 «Menos é mais» é a frase ligada a Mies van der Rohe. Como se vê no Pavilhão de Barcelona, de 1929?
++ Poucos planos de vidro, aço e pedra | o espaço corre livre entre paredes que não se tocam.
+- Muitas colunas com capitéis coríntios | não há ordens clássicas.
+- Paredes grossas com janelas pequenas | as paredes não aguentam o teto.
+- Fachadas cobertas de estátuas | há uma única escultura, num lago.
+= O luxo está no material e na precisão, e não no ornamento.
+@ m9 c-hc-modpt
+? 1 Que revista de 1915, com Fernando Pessoa e Mário de Sá-Carneiro, abriu o Modernismo em Portugal?
++ Orpheu | saíram só dois números e causou escândalo.
+- Presença | é de 1927, em Coimbra, do segundo Modernismo.
+- Seara Nova | é de 1921, sobretudo de intervenção política.
+- Portugal Futurista | é de 1917 e foi apreendida pela polícia.
+= Os jornais chamaram loucos aos autores. O terceiro número ficou em provas, por falta de dinheiro.
+? 2 Amadeo de Souza-Cardoso nasceu em Manhufe, viveu em Paris e morreu em 1918, com 30 anos. Como se pode definir a sua pintura?
++ Junta Cubismo, Futurismo e Expressionismo | dizia que não seguia escola nenhuma.
+- É só naturalista, de paisagens do Minho | começou por aí, mas foi muito além.
+- É neoclássica, com heróis romanos | nada tem de neoclássico.
+- É abstrata, sem nenhum objeto | há guitarras, letras, janelas e bonecas.
+= Morreu com a gripe pneumónica. Ficou quase esquecido durante décadas e hoje é visto como um dos grandes modernistas europeus.
+? 2 Almada Negreiros pinta, nos anos 40, grandes painéis com barcos, emigrantes e varinas. Em que edifícios de Lisboa estão?
++ Nas gares marítimas | a de Alcântara e a da Rocha do Conde de Óbidos.
+- Na Torre de Belém | é uma torre manuelina, sem estes painéis.
+- No Palácio de Queluz | é do século XVIII.
+- No Centro Cultural de Belém | é de 1992.
+= Os painéis mostram quem parte e quem fica. Desagradaram a algumas pessoas do regime, que os achavam pouco gloriosos.
+V 2 Santa-Rita Pintor quis trazer o Futurismo para Portugal e pediu que os seus quadros fossem destruídos depois da sua morte.
+= Morreu em 1918. Por isso, quase só se conhece a sua obra por uma pintura e por reproduções no Orpheu e no Portugal Futurista.
+@ m10 c-hc-consumo
+? 1 Nos anos 50, famílias inteiras juntam-se à noite à volta do mesmo aparelho, que mostra notícias, anúncios e concursos. Que meio muda assim a cultura?
++ A televisão | leva as mesmas imagens a milhões de casas.
+- O fonógrafo | é do século XIX e só dá som.
+- O telégrafo | envia sinais escritos à distância.
+- O telemóvel | só se vulgariza nos anos 90.
+= Em Portugal, a RTP começa as emissões regulares em 1957. A televisão cria estrelas, modas e desejos de compra.
+? 2 Bridget Riley pinta riscas pretas e brancas que parecem mexer-se quando as olhamos. Que corrente é esta?
++ Op Art | joga com a maneira como o olho e o cérebro veem.
+- Pop Art | usa imagens da publicidade e da banda desenhada.
+- Arte Povera | usa materiais pobres, como terra e trapos.
+- Land Art | trabalha na própria paisagem.
+= Op vem de «optical». O quadro está parado: o movimento é feito por quem vê.
+? 2 Donald Judd manda fazer numa fábrica caixas de metal iguais e fixa-as na parede, com espaços iguais. O que recusa o Minimalismo?
++ O gesto e a emoção do artista | a obra não quer contar nem representar nada.
+- O uso de materiais industriais | usa-os de propósito.
+- A repetição de formas simples | é uma das suas marcas.
+- O espaço da sala | conta muito: andamos à volta e a obra muda.
+= Conta o objeto, o espaço e quem lá anda. É também uma reação à pintura de ação, cheia de gestos.
+V 1 O design de produto procura juntar função, forma e possibilidade de produzir em série.
+= Um bom exemplo é o rádio T3 de Dieter Rams, de 1958: poucos botões, tudo no sítio.
+@ m10 c-hc-pop
+? 2 Lichtenstein amplia um quadradinho de banda desenhada até ficar maior do que uma pessoa, com os pontos da impressão. O que nos faz ver?
++ Como são feitas as imagens de todos os dias | o que é barato e rápido passa a merecer atenção.
+- Como se pinta um retrato fiel | as caras são modelos repetidos.
+- Como sonham os surrealistas | parte da imprensa e não do sonho.
+- Como era a gravura medieval | os pontos são da impressão industrial.
+= Copiou o processo da tipografia à mão, ponto por ponto. A ironia está em gastar tanto tempo numa imagem feita para deitar fora.
+? 2 Warhol chama «Factory» ao seu ateliê e faz dezenas de retratos iguais em serigrafia. Que ideia de arte desafia?
++ A da obra única feita pela mão do mestre | há ajudantes, máquinas e repetição.
+- A da arte ligada ao comércio | aproxima-se dela de propósito.
+- A do retrato de gente famosa | é um dos seus temas principais.
+- A do uso da cor forte | usa cores muito vivas.
+= Dizia que queria ser uma máquina. A repetição da cara de Marilyn faz pensar na estrela como produto.
+? 3 Claes Oldenburg põe numa praça uma mola da roupa em aço com 14 metros. Porque é que isto é Pop Art e também crítica?
++ Trata um objeto banal como um monumento | rimo-nos e pensamos no que a cidade celebra.
+- Ensina a estender a roupa em prédios altos | não tem função prática.
+- Celebra um general com uma estátua a cavalo | não representa ninguém.
+- Procura a proporção ideal do corpo humano | o tamanho é exagerado de propósito.
+= A Mola da Roupa está em Filadélfia desde 1976. Mudar a escala é uma forma de nos fazer olhar outra vez.
+F 2 A Pop Art nasceu em França, no século XIX.
+= Nasce em Inglaterra nos anos 50, com Richard Hamilton, e cresce nos Estados Unidos nos anos 60.
+@ m10 c-hc-arqcont
+? 2 Em Paris, um museu de 1977 tem os canos, as escadas rolantes e a estrutura do lado de fora, pintados de cores. Que museu é?
++ O Centro Pompidou | é de Renzo Piano e Richard Rogers.
+- O Museu do Louvre | é um antigo palácio, com uma pirâmide de vidro.
+- O Museu de Orsay | é uma antiga estação de comboios.
+- O Guggenheim de Bilbau | é de Frank Gehry e abriu em 1997.
+= É arquitetura high-tech. Com a técnica por fora, o interior fica livre e muda conforme a exposição.
+? 2 Em Bilbau, um museu de 1997 tem paredes curvas de titânio que parecem velas ou peixes. Que efeito teve na cidade?
++ Atraiu turismo e mudou a zona do rio | fala-se do «efeito Bilbau».
+- Fechou as fábricas que lá havia | a crise industrial é anterior.
+- Substituiu a catedral da cidade | a catedral continua lá.
+- Passou a ser a câmara municipal | é um museu de arte.
+= Gehry desenhou-o com programas usados na aviação. Desde então, muitas cidades encomendam edifícios-ícone.
+? 2 Álvaro Siza constrói as Piscinas das Marés, em Leça da Palmeira, com muros de betão entre as rochas. O que aprendemos sobre a sua arquitetura?
++ Parte do lugar e intervém pouco | os muros seguem a linha da costa e quase não se veem da rua.
+- Impõe a mesma forma em todo o lado | cada projeto nasce do sítio.
+- Cobre os edifícios de ornamentos | usa superfícies lisas.
+- Copia palácios barrocos | a linguagem é moderna.
+= São de 1966. Quem desce da estrada passa por zonas escuras até à luz do mar.
+? 3 Uma fachada de 1978 mistura um arco romano, colunas metálicas e luzes de néon. Porque se chama pós-moderna?
++ Porque cita o passado com ironia | reage contra as caixas de vidro todas iguais.
+- Porque reconstrói Roma tal como era | a citação é livre e divertida.
+- Porque segue os cinco pontos de Le Corbusier | reage contra essas regras.
+- Porque só usa materiais naturais | usa metal e néon.
+= É a Piazza d'Italia, de Charles Moore, em Nova Orleães. Robert Venturi respondeu a Mies: «menos é aborrecido».
+V 1 Eduardo Souto de Moura, autor do Estádio Municipal de Braga, recebeu o Prémio Pritzker em 2011.
+= Siza tinha-o recebido em 1992. O estádio encosta uma das pontas à rocha de uma antiga pedreira.
+@ m10 c-hc-contemp
+? 2 Em 1970, Robert Smithson constrói com rochas uma espiral de 450 metros num lago salgado. Que tipo de arte é?
++ Land Art | a obra é feita na paisagem e muda com ela.
+- Body Art | usa o corpo do artista como suporte.
+- Op Art | trabalha ilusões óticas em telas.
+- Action painting | é a pintura de gesto, de Pollock.
+= A Spiral Jetty já esteve anos debaixo de água. Quase toda a gente a conhece por fotografias e por um filme.
+? 2 Christo e Jeanne-Claude embrulham em tecido o Parlamento de Berlim, durante duas semanas, em 1995. O que muda no edifício?
++ Passamos a vê-lo de outra maneira | tapado, mostra a forma e a importância que tem.
+- Fica protegido da chuva para sempre | a obra durou 14 dias.
+- Passa a ser propriedade dos artistas | foi desembrulhado e devolvido.
+- Perde todo o valor histórico | a obra chamou a atenção para ele.
+= É uma obra efémera: dura pouco e fica na memória, nos desenhos e nas fotografias. Pagaram-na com a venda dos desenhos.
+? 2 Paula Rego pinta contos populares, mulheres e animais em cenas inquietantes. O que tem de próprio a sua obra?
++ Conta histórias incómodas com figuras fortes | fala de poder, família e obediência.
+- Usa só formas geométricas sem figuras | a sua pintura é figurativa.
+- Recusa qualquer ligação a Portugal | usa histórias e memórias portuguesas.
+- Trabalha só com luzes de néon | usa sobretudo pastel, acrílico e gravura.
+= Nasceu em Lisboa em 1935 e viveu em Londres. As Mulheres-Cão, de 1994, mostram mulheres sem pose bonita e cheias de força.
+? 2 Joana Vasconcelos faz um sapato de salto gigante com panelas de cozinha. Que duas ideias junta na mesma peça?
++ O glamour e o trabalho doméstico | o que se espera da mulher fora e dentro de casa.
+- A guerra e a paz | não há referências militares.
+- A infância e a velhice | os objetos não falam de idades.
+- O mar e a montanha | não há paisagem.
+= Chama-se Marilyn. Usa objetos comuns, como as assemblagens Pop, para falar do dia a dia português.
+? 3 Uma obra feita com um programa muda conforme os gestos de quem está na sala. O que acontece ao papel do público?
++ Passa a fazer parte da obra | sem a pessoa, a obra não se completa.
+- Fica só a ver, como num quadro | a obra responde ao que ele faz.
+- Deixa de ser necessário | é o contrário.
+- Passa a ser o único autor | o artista criou as regras.
+= É a arte interativa. O artista desenha um sistema, e cada visita dá um resultado diferente.
+F 2 Uma fotografia na internet não pode ser uma obra de arte, porque se pode copiar.
+= Desde a gravura e a fotografia que há arte feita para ser copiada. A pergunta passa a ser o que a obra diz e como circula.
+E 3 Uma pessoa diz: «Isto não é arte, até eu fazia.» Responde-lhe com o exemplo de uma obra contemporânea.
+m Podia responder com a Fonte, de Duchamp, ou com as latas de sopa de Warhol. A habilidade manual não é o que mais conta nestas obras. O artista escolhe um objeto comum, muda-o de lugar e obriga-nos a pensar no que é arte, em quem decide e no que vemos todos os dias. Pode-se não gostar, mas a pergunta fica. E o contexto conta: foi feito naquele momento, contra uma ideia estabelecida.
+c Dá um exemplo concreto de obra ou artista | duchamp, warhol, fonte, urinol, sopa, pollock, christo, judd, vasconcelos, kosuth, rego, smithson, banksy, abramovic
+c A ideia conta mais do que a habilidade manual | ideia, conceito, pensar, escolha, intenc, reflet
+c O contexto ou a pergunta que a obra levanta | contexto, epoca, pergunta, questiona, momento, museu, provoca
+= Não há uma opinião certa. Uma boa resposta dá um exemplo e explica o que essa obra pergunta.
+@ m9 c-hc-modern
+E 2 Explica o que significa dizer que «a forma segue a função», com um exemplo.
+m Quer dizer que o aspeto de um objeto ou de um edifício nasce do seu uso, sem ornamento a mais. Primeiro pensa-se para que serve, quem usa e como se fabrica; a forma vem depois. Um exemplo é a cadeira de tubo de aço de Marcel Breuer: é leve, fácil de produzir em série e não tem decoração. Outro é a Villa Savoye, em que os pilares libertam o chão para o carro passar.
+c A forma nasce do uso | uso, funcao, serve, utilidade, utiliza, para que serve
+c Sem ornamento a mais | ornament, decora, simples, essencial, enfeite
+c Um exemplo concreto | cadeira, breuer, savoye, bauhaus, casa, edificio, candeeiro, objeto, corbusier
+= A frase vem do arquiteto Louis Sullivan, no fim do século XIX, e a Bauhaus fez dela um método.
+@ m10 c-hc-consumo
+E 2 Uma lata de sopa num supermercado e a mesma lata pintada por Warhol: o que muda de uma para a outra?
+m A lata é quase igual, mas o lugar e o olhar mudam. No supermercado serve para comprar e comer, e mal reparamos na embalagem. No museu, repetida e pintada, obriga-nos a olhar para uma imagem que vemos todos os dias. Faz-nos pensar na publicidade, na produção em série e no que valorizamos numa sociedade de consumo.
+c Muda o lugar e o modo de olhar | museu, lugar, contexto, olhar, reparar, parede, galeria
+c Fala do consumo e da publicidade | consumo, publicidade, compra, marca, supermercado, serie, produt
+= A Pop Art não inventa a imagem: escolhe-a, amplia-a e muda-a de sítio.
+@ m4 c-hc-gotarte
+%img anunciacao | Anjo cor-de-rosa inclinado diante de uma mulher de manto azul, debaixo de um pórtico com arcos finos. À esquerda, um jardim com duas pessoas que saem. | Fra Angelico, A Anunciação, c. 1426
+? 3 Fra Angelico pinta o anjo e Maria com ouro e linhas suaves, à maneira gótica, dentro de um pórtico em perspetiva. O que mostra este quadro?
++ A passagem do Gótico ao Renascimento | junta o gosto antigo ao espaço novo.
+- O fim da pintura religiosa na Europa | o tema é a anunciação a Maria.
+- O regresso às figuras negras da Grécia antiga | nada tem dessa cerâmica.
+- A chegada do Barroco às igrejas de Florença | é dois séculos anterior.
+= Por volta de 1426, os estilos convivem. À esquerda veem-se Adão e Eva a sair do Paraíso, no mesmo painel.
+@ m5 c-hc-renpint
+%img entrega-chaves | Praça enorme com chão em quadrícula. À frente, um homem de joelhos recebe umas chaves. Ao fundo há um templo com cúpula entre dois arcos de triunfo. | Pietro Perugino, A Entrega das Chaves a São Pedro, 1481-1482
+? 2 O chão desta praça está desenhado em quadrados. Que ajuda dão ao pintor?
++ Medem a distância e o tamanho das figuras | quanto mais longe, mais pequenas.
+- Mostram o caminho que São Pedro vai seguir a pé | são uma grelha de perspetiva.
+- Escondem erros de cor no fundo da pintura | servem para construir o espaço.
+- Indicam o preço de cada parte do fresco | não há nenhuma relação.
+= As linhas da quadrícula levam à porta do templo, por cima das chaves. O fresco está na Capela Sistina.
+%img primavera | Nove figuras num bosque de laranjeiras: uma mulher ao centro, três que dançam de mãos dadas, uma com vestido de flores e um menino alado por cima. | Sandro Botticelli, Primavera, c. 1480
+? 2 Neste bosque há Vénus, Cupido, as três Graças e Mercúrio. Que tipo de leitura pede um quadro assim?
++ Uma leitura alegórica | cada figura representa uma ideia, como o amor ou a primavera.
+- Uma leitura literal, como a de uma reportagem | a cena nunca aconteceu.
+- Uma leitura científica das plantas | há muitas flores, mas não é um tratado.
+- Uma leitura militar do território | não há exércitos nem mapas.
+= Foi pintado para a família Médicis. Os humanistas gostavam de juntar mitos, poesia e filosofia num só quadro.
+@ m6 c-hc-barpint
+%img licao-anatomia | Homens de preto com golas brancas olham para um corpo deitado. Um deles, de chapéu, levanta com uma pinça os tendões do braço. | Rembrandt, A Lição de Anatomia do Dr. Tulp, 1632
+? 2 Um médico mostra os músculos do braço a colegas atentos. O que diz esta encomenda sobre a Holanda do século XVII?
++ Que a ciência dava prestígio | os cirurgiões pagaram para ser retratados assim.
+- Que era proibido estudar o corpo humano | a dissecação anual era pública.
+- Que só se pintavam cenas da Bíblia | é um retrato de grupo profissional.
+- Que o rei encomendava todos os quadros | foi a associação dos cirurgiões.
+= Rembrandt tinha 25 anos. Em vez de alinhar as caras, juntou-as à volta da mesma ação.
+%img rapariga-brinco | Rapariga com lenço azul e amarelo e um brinco brilhante vira a cara para nós, sobre fundo escuro. | Johannes Vermeer, Rapariga com Brinco de Pérola, c. 1665
+F 2 Este quadro é o retrato de uma rainha holandesa, com o nome escrito na tela.
+= Não se sabe quem é. É um «tronie», um estudo de cara e de expressão, que se vendia sem ser retrato de ninguém.
+@ m5 c-hc-renasc
+%img gioconda | Mulher sentada com as mãos cruzadas e um sorriso leve, diante de uma paisagem com caminhos e montanhas azuladas. | Leonardo da Vinci, Mona Lisa, c. 1503-1519
+? 2 Atrás da figura, as montanhas ficam azuladas e com menos contorno à medida que se afastam. Como se chama este efeito?
++ Perspetiva aérea | o ar entre nós e o fundo muda a cor e apaga os contornos.
+- Perspetiva linear | usa linhas que convergem num ponto de fuga.
+- Tenebrismo | é o contraste forte entre luz e escuro.
+- Ponto de vista rasante | é uma posição de quem olha, muito baixa.
+= Leonardo estudou a luz e o ar como um cientista. Escreveu sobre este efeito nos seus cadernos.
+%img criacao-adao | Homem deitado estica o braço para um velho de barba, rodeado de anjos, que lhe estende o dedo. Os dedos quase se tocam. | Miguel Ângelo, A Criação de Adão, Capela Sistina, c. 1511
+? 3 Adão tem um corpo forte e belo, à altura de Deus. Que ideia do ser humano está aqui?
++ A de um ser digno e capaz | foi feito à imagem de Deus e está no centro da criação.
+- A de um pecador pequeno e com medo | é grande, sereno e belo.
+- A de uma máquina sem alma | o gesto dá-lhe vida.
+- A de um rei sentado no trono | está nu e deitado na terra.
+= É o antropocentrismo do Renascimento dentro de um tema cristão. O espaço entre os dois dedos é o centro do fresco.
+@ m5 c-hc-renpint
+%img embaixadores | Dois homens ricamente vestidos ao lado de uma estante com globos, livros e instrumentos. No chão há uma mancha comprida e inclinada. | Hans Holbein, o Jovem, Os Embaixadores, 1533
+? 3 A mancha inclinada no chão é uma caveira deformada, que só se vê bem de lado. O que lembra ela no meio de tanta riqueza?
++ Que todos vão morrer | saber e poder não livram ninguém da morte.
+- Que um dos homens é médico | são um embaixador e um bispo.
+- Que o quadro foi pintado num cemitério | foi pintado em Londres, num interior.
+- Que houve um crime naquela sala | é um símbolo, e não uma prova.
+= Chama-se anamorfose: uma imagem deformada que ganha forma vista de um certo ponto. O tema é a vaidade das coisas terrenas.
+%img camara-esposos | Teto pintado com uma abertura redonda para o céu. Meninos alados, mulheres e um pavão espreitam por cima de uma balaustrada. | Andrea Mantegna, Teto da Câmara dos Esposos, Mântua, 1465-1474
+? 2 Este teto é plano e fechado, mas parece ter um buraco para o céu. Como se chama uma pintura que engana assim o olhar?
++ Trompe-l'œil | finge espaço ou objetos que não estão lá.
+- Sfumato | suaviza a passagem da luz para a sombra.
+- Pontilhismo | aplica pontos de cor, no século XIX.
+- Iluminura | é a pintura dentro dos livros manuscritos.
+= Mantegna pintou as figuras vistas de baixo. Os tetos barrocos vão levar esta ideia muito mais longe.
+@ m9 c-hc-vang1
+%img esq-cores | Círculo dividido em doze cores, do amarelo ao vermelho, ao azul e de volta ao amarelo. | Círculo cromático: as cores opostas são complementares
+? 2 Um pintor fauvista quer que um vermelho pareça ainda mais forte. Que cor do círculo põe ao lado?
++ Verde | é a complementar, do lado oposto do círculo.
+- Laranja | está ao lado do vermelho e suaviza-o.
+- Roxo | é vizinho do vermelho, sem grande contraste.
+- Cor-de-rosa | é um vermelho com branco.
+= Duas cores complementares lado a lado reforçam-se. Matisse e Derain usaram-nas em manchas grandes e puras.

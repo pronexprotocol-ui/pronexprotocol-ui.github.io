@@ -1,12 +1,13 @@
 // Valida o conteúdo das disciplinas (pronex_study/disc/*.json) antes de publicar.
 // Corre no CI (pronex-testes). Sai com código 1 se encontrar erros.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 const DIR = path.join(path.dirname(new URL(import.meta.url).pathname), '../../pronex_study/disc');
 const erros = [];
 const err = (f, m) => erros.push(f + ': ' + m);
 let total = 0;
+const obras = new Set();
 
 for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
   const p = path.join(DIR, f);
@@ -22,6 +23,23 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
     if (!it.id) { err(f, 'item sem id em ' + onde); return; }
     if (ids.has(it.id)) err(f, 'id repetido: ' + it.id);
     ids.set(it.id, it);
+    // 9.7: a imagem existe, é descrita e tem as medidas (para o ecrã não saltar); os números têm uma tabela certa
+    if (it.img) {
+      const g = it.img, fi = path.join(DIR, '../../comum/obras', String(g.f || ''));
+      if (!g.f || !existsSync(fi)) err(f, it.id + ': a imagem não existe em comum/obras (' + g.f + ')');
+      if (!(g.w > 1 && g.h > 1)) err(f, it.id + ': imagem sem medidas');
+      if (!g.alt || g.alt.length < 30) err(f, it.id + ': falta descrever a imagem para quem não a vê');
+      if (!g.leg) err(f, it.id + ': falta a legenda da imagem (autor, título e data)');
+      obras.add(g.f);
+    }
+    if (it.dados) {
+      const d = it.dados, cs = (d.cols || []).length;
+      if (!d.titulo || cs < 2 || !(d.linhas || []).length) err(f, it.id + ': números sem título, colunas ou linhas');
+      if ((d.linhas || []).some((l) => l.length !== cs)) err(f, it.id + ': a tabela tem linhas com um número de células diferente do cabeçalho');
+      if (d.graf && !['barras', 'linha'].includes(d.graf)) err(f, it.id + ': gráfico desconhecido (' + d.graf + ')');
+      if (d.graf && (d.linhas || []).some((l) => l.slice(1).some((v) => typeof v !== 'number'))) err(f, it.id + ': o gráfico precisa de números em todas as linhas');
+      if (d.graf === 'barras' && cs !== 2) err(f, it.id + ': um gráfico de barras tem uma só série');
+    }
     if (it.tipo === 'mc') {
       if (!Array.isArray(it.opcoes) || it.opcoes.length < 2) err(f, it.id + ': escolha múltipla com menos de 2 opções');
       else if (!Number.isInteger(it.certa) || it.certa < 0 || it.certa >= it.opcoes.length) err(f, it.id + ': «certa» fora das opções');
@@ -68,6 +86,12 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
     (Array.isArray(ex) ? ex : ex ? [ex] : []).forEach((e) => (e.temas || []).forEach((t) => (t.ver || []).forEach((id) => { if (!vistos.has(id)) err(f, 'tema ' + t.id + ' manda ver um conceito que não existe: ' + id); })));
     (j.mapa.exames || []).forEach((e) => (e.temas || []).forEach((t) => (t.conceitos || []).forEach((c) => conc(c, 'exames'))));
   }
+}
+
+// 9.7: cada imagem usada tem a origem escrita em comum/obras/ORIGEM.md
+{
+  const O = path.join(DIR, '../../comum/obras/ORIGEM.md'), t = existsSync(O) ? readFileSync(O, 'utf8') : '';
+  for (const g of obras) if (!t.includes('`' + g + '`')) erros.push('comum/obras/' + g + ': falta a origem em ORIGEM.md');
 }
 
 // 8.0: os casos (_aulas/casos/) têm de estar certos e passados para disc/desafios_*.json

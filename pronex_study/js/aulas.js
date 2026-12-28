@@ -107,7 +107,7 @@ const AULAS = (() => {
   }
 
   /* ================= 4. Perguntas rápidas (não contam para o XP nem para o progresso) ================= */
-  const simples = it => (it.tipo === 'mc' || it.tipo === 'vf') && !it._excerto && it.enunciado && String(it.enunciado).length < 420;
+  const simples = it => (it.tipo === 'mc' || it.tipo === 'vf') && !it._excerto && !FIG.tem(it) && it.enunciado && String(it.enunciado).length < 420;
   function perguntas(d, n) {
     if (d === 'mat') { const t = n.passos[0].id, x = exV(t, 777, 0); return Promise.resolve([{ html: true, ctx: x.c, q: x.q, o: x.o, a: x.a, ex: x.s.map(s => '<li>' + s + '</li>').join('') }]); }
     return XD.itensDe(d, n.id).then(L => L.filter(simples).sort((a, b) => (a.nivel || 1) - (b.nivel || 1)).slice(0, 2).map(it => it.tipo === 'vf'

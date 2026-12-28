@@ -99,7 +99,7 @@
   }
   // fichas de comparação («Kant · Mill»): junta cada valor ao nome da sua coluna
   function colunas(cab, txt) { const c = cab && cab[1] ? String(cab[1]).split(' · ') : [], v = String(txt || '').split(' · '); return c.length > 1 && c.length === v.length ? c.map((n, i) => n + ': ' + v[i]).join('; ') : String(txt || ''); }
-  const ehQuiz = it => !it._excerto && it.enunciado && ((it.tipo === 'mc' && Array.isArray(it.opcoes) && typeof it.certa === 'number') || (it.tipo === 'vf' && typeof it.certa === 'boolean'));
+  const ehQuiz = it => !it._excerto && !FIG.tem(it) && it.enunciado && ((it.tipo === 'mc' && Array.isArray(it.opcoes) && typeof it.certa === 'number') || (it.tipo === 'vf' && typeof it.certa === 'boolean'));
   // 6.2: o índice faz-se aos bocadinhos (6 ms de cada vez), para o ecrã continuar a mexer-se enquanto as matérias são preparadas
   let ultFolga = 0; const folga = () => performance.now() - ultFolga < 6 ? null : new Promise(r => setTimeout(r, 0)).then(() => { ultFolga = performance.now(); });
   function kbDisc(D) {

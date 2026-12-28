@@ -1,0 +1,457 @@
+@ m1 c-hc-polis
+? 1 Um ateniense do século V a.C. sobe à colina da Pnix para votar uma guerra. Em que assembleia vota?
++ Na eclésia | a eclésia é a assembleia de todos os cidadãos, que discute e vota as leis.
+- Na bulé | é o conselho dos 500, que prepara os assuntos, mas não é a assembleia de todos.
+- No areópago | é um tribunal antigo, formado por ex-magistrados.
+- No gineceu | é a parte da casa reservada às mulheres.
+= Na democracia ateniense, as decisões tomam-se na eclésia, com a presença direta dos cidadãos. É uma democracia direta, sem deputados.
+? 2 Aspásia nasceu em Mileto e vive em Atenas, onde paga impostos. Não pode votar. Que nome se dá aos estrangeiros como ela?
++ Metecos | são os estrangeiros livres que vivem e trabalham na cidade, sem direitos políticos.
+- Hilotas | são os servos de Esparta, ligados à terra.
+- Periecos | são habitantes livres à volta de Esparta, sem direitos políticos nessa cidade.
+- Efebos | são os rapazes atenienses em treino militar.
+= Só são cidadãos os homens livres, filhos de pai e mãe atenienses. Os metecos pagam um imposto próprio e não votam.
+F 1 Na democracia ateniense, homens e mulheres livres tinham os mesmos direitos de voto.
+= As mulheres, os metecos e os escravos ficavam fora da vida política. Votava uma minoria dos habitantes.
+? 2 Um mercador monta a banca junto à estoa, enquanto Sócrates discute ali ao lado. Em que lugar da cidade estão?
++ Na ágora | é a praça do mercado, da conversa e da vida pública.
+- Na acrópole | é a parte alta da cidade, onde ficam os templos.
+- Na palestra | é o recinto do exercício físico.
+- Na necrópole | é o lugar dos mortos, fora das muralhas.
+= A ágora junta comércio, justiça e conversa. As estoas são galerias cobertas, com colunas, que dão sombra a quem lá passa.
+? 3 Péricles usa dinheiro da Liga de Delos para reconstruir a Acrópole depois das guerras com os Persas. O que mostra esta decisão sobre a arte?
++ Que a arte também serve o poder da cidade | os templos novos mostram aos gregos e aos inimigos a força de Atenas.
+- Que os templos eram pagos só pelos sacerdotes | o dinheiro vinha dos aliados e a decisão era política.
+- Que a escultura não tinha lugar na religião | a estátua de Atena era o centro do Pártenon.
+- Que os artistas decidiam sozinhos o que fazer | as obras foram votadas na eclésia e dirigidas por Fídias.
+= O Pártenon é um templo, mas é também uma obra política: celebra a vitória sobre os Persas e a posição de Atenas entre as cidades aliadas.
+E 3 Explica porque se pode dizer que a democracia ateniense era, ao mesmo tempo, avançada e limitada.
+m Era avançada porque os cidadãos decidiam diretamente: discutiam e votavam as leis e a guerra na eclésia, e muitos cargos eram tirados à sorte, para que todos pudessem participar. Era limitada porque só uma minoria era cidadã. As mulheres, os metecos e os escravos não votavam, embora o trabalho de muitos deles desse aos cidadãos tempo para a política.
+c Participação direta dos cidadãos nas decisões | eclesia, assembleia, votavam, votar, participa, direta, discutiam, sorteio
+c Só uma minoria era cidadã | minoria, so os homens, homens livres, poucos, filhos de atenienses, cidadaos eram
+c Ficavam de fora mulheres, metecos e escravos | mulheres, metecos, escravos, estrangeiros
+= Uma boa resposta mostra os dois lados: a participação direta de quem era cidadão e a exclusão da maior parte dos habitantes.
+@ m1 c-hc-ordens
+%img esq-ordens | Três colunas lado a lado. A primeira pousa diretamente no degrau e tem um capitel liso; a segunda tem duas espirais; a terceira tem folhas. | As três ordens gregas: dórica (A), jónica (B) e coríntia (C)
+? 1 Observa as três colunas. Qual delas é coríntia?
++ A coluna C | o capitel tem folhas de acanto em filas.
+- A coluna A | o capitel é liso, em almofada: é a dórica.
+- A coluna B | o capitel tem duas volutas: é a jónica.
+- Nenhuma delas | a coluna C tem as folhas que identificam esta ordem.
+= O capitel é o sinal mais rápido: liso na dórica, com volutas na jónica, com folhas de acanto na coríntia.
+%img esq-ordens | Três colunas lado a lado, com as letras A, B e C. A coluna A pousa diretamente no degrau; as outras duas têm uma base redonda. | As três ordens gregas: dórica (A), jónica (B) e coríntia (C)
+? 2 Um amigo diz que se reconhece a coluna A mesmo com o capitel tapado. Em que pormenor está a pensar?
++ Na falta de base | a coluna dórica pousa diretamente no estilóbato.
+- Na altura do ábaco | o ábaco faz parte do capitel, que está tapado.
+- Nas estrias do fuste | as três colunas têm fuste canelado.
+- Na cor da pedra | a cor não distingue as ordens.
+= Além do capitel, a dórica distingue-se por não ter base e por ter um fuste mais largo e robusto.
+%img esq-templo | Fachada de um templo com cinco colunas, frontão triangular e três degraus. Os números 1 a 5 marcam partes do edifício. | Partes de um templo dórico: 1, frontão; 2, friso; 3, arquitrave; 4, capitel; 5, fuste
+? 2 No desenho do templo, o que está marcado com o número 2?
++ O friso | é a faixa com tríglifos e métopas, por cima da arquitrave.
+- A arquitrave | é a peça lisa por baixo, marcada com o 3.
+- O frontão | é o triângulo do topo, marcado com o 1.
+- O estilóbato | é o último degrau, onde assentam as colunas.
+= No entablamento, de baixo para cima, ficam a arquitrave, o friso e a cornija. No friso dórico alternam tríglifos e métopas.
+%img esq-templo | Fachada de um templo com cinco colunas, frontão triangular e três degraus. Os números 1 a 5 marcam partes do edifício. | Partes de um templo dórico: 1, frontão; 2, friso; 3, arquitrave; 4, capitel; 5, fuste
+? 3 O Pártenon tinha, na parte marcada com o 1, esculturas do nascimento de Atena. Porque era difícil compor figuras nesse espaço?
++ Porque a altura diminui para os lados | os escultores deitaram ou sentaram as figuras dos cantos.
+- Porque era preciso pintá-las de branco | os templos gregos eram pintados com cores vivas.
+- Porque ficava dentro do templo | o frontão está na fachada, à vista de todos.
+- Porque só cabia uma figura | os frontões do Pártenon tinham dezenas de figuras.
+= O frontão é um triângulo. Nos cantos, as figuras vão ficando sentadas e deitadas, sem perder a proporção.
+V 2 As linhas do Pártenon que parecem direitas são ligeiramente curvas.
+= São correções óticas: o estilóbato sobe um pouco no centro e as colunas inclinam-se para dentro, para que o conjunto pareça direito a quem olha.
+@ m1 c-hc-escgrega
+%img esq-pose | Duas figuras de pé, com linhas nos ombros e na bacia. Na figura A as linhas são paralelas ao chão; na figura B inclinam-se em sentidos opostos. | A: pose frontal e rígida, arcaica. B: contrapposto, clássico
+? 2 Compara as linhas dos ombros e da bacia nas duas figuras. Que diferença explica a pose da figura B?
++ O peso cai só numa perna | a bacia sobe desse lado e os ombros descem para compensar.
+- As duas pernas estão dobradas | uma está esticada e aguenta o corpo.
+- A cabeça é maior do que o tronco | as proporções são iguais nas duas figuras.
+- Os braços seguram um objeto | nenhuma das figuras segura nada.
+= É o contrapposto: uma perna de apoio, outra solta, e o corpo a formar um «S» suave. Dá vida a uma figura parada.
+? 2 Um escultor grego quer fazer um atleta de bronze com o braço esticado para a frente. Porque é o bronze melhor do que o mármore para esta pose?
++ Aguenta peças salientes sem apoio | o metal é resistente e a estátua é oca, por isso mais leve.
+- Imita melhor a cor da pele | o mármore também era pintado, por isso a cor não decide.
+- É uma pedra mais fácil de cortar | o bronze é um metal, que se derrete e se vaza em moldes.
+- Custa menos do que a pedra local | o bronze era caro e muitas estátuas foram derretidas por isso.
+= Com a técnica da cera perdida, os gregos faziam estátuas ocas de bronze. As cópias romanas em mármore precisam muitas vezes de um tronco a segurar a perna.
+V 1 Muitas esculturas gregas famosas só as conhecemos por cópias romanas em mármore.
+= Os originais de bronze foram quase todos derretidos. O Discóbolo e o Doríforo chegaram até nós em cópias romanas.
+? 3 Uma cabeça de mármore mostra uma velha a gritar, com rugas fundas e a boca aberta. Um colega diz que é do período clássico. O que lhe respondes?
++ É mais provável que seja helenística | nesse período interessam a idade, a dor e as emoções fortes.
+- Tem razão, porque o clássico mostra emoções fortes | o rosto clássico é sereno e idealizado.
+- É arcaica, porque a boca aberta é o sorriso arcaico | o sorriso arcaico é leve e fixo, não um grito.
+- É egípcia, porque os gregos não faziam velhos | os escultores helenísticos fizeram velhos, crianças e bêbados.
+= Do século IV ao I a.C., a escultura deixa o corpo ideal e jovem e passa a mostrar idades, dor e movimento.
+@ m1 c-hc-teatro
+%img esq-teatro | Planta de um teatro ao ar livre: uma bancada em meio círculo (1), um círculo no centro (2) e uma construção retangular (3). | Teatro grego: 1, koilon; 2, orquestra; 3, skene
+? 1 No teatro grego do desenho, onde cantava e dançava o coro?
++ No círculo 2 | é a orquestra, o espaço do coro.
+- Na zona 1 | é o koilon, a bancada do público.
+- Na zona 3 | é a skene, a construção atrás dos atores.
+- Fora do teatro | o coro estava no centro, à vista de todos.
+= Orquestra vem do verbo grego que significa dançar. O coro comentava a ação e falava com as personagens.
+? 2 Em Epidauro, quem se senta na última fila ouve bem quem fala no centro. Como aproveitavam os gregos o terreno para construir o teatro?
++ Apoiavam a bancada numa encosta | a inclinação do monte dava visibilidade e ajudava o som.
+- Escavavam uma sala debaixo da terra | os teatros gregos eram ao ar livre.
+- Levantavam as filas sobre arcos de betão | essa é a solução romana.
+- Usavam uma cúpula para devolver o som | não havia cobertura.
+= O koilon grego assenta na encosta. Os romanos, com arcos e betão, já podiam construir teatros em terreno plano.
+? 2 Num vaso do século V a.C., as figuras são da cor do barro e o fundo é negro. Que técnica é esta?
++ Figuras vermelhas | pinta-se o fundo de negro e deixa-se a figura na cor do barro.
+- Figuras negras | é ao contrário: figuras negras sobre o fundo do barro.
+- Estilo geométrico | usa faixas de meandros e figuras muito simplificadas.
+- Fundo branco | cobre o vaso com uma camada clara.
+= As figuras vermelhas aparecem por volta de 530 a.C. Permitem desenhar músculos e pregas a pincel, em vez de os riscar.
+F 2 Nas tragédias gregas, os papéis femininos eram feitos por atrizes.
+= Todos os papéis eram feitos por homens, com máscaras. A máscara mostrava a personagem e ajudava a ver de longe.
+? 3 Aristóteles escreve que a tragédia, através da compaixão e do medo, purifica essas emoções. Como se chama este efeito?
++ Catarse | é a purificação das emoções que o público sente ao ver a tragédia.
+- Mimese | é a imitação das ações humanas pela arte.
+- Hybris | é o excesso, o orgulho que leva o herói a errar.
+- Epopeia | é um poema narrativo longo, como a Ilíada.
+= Ao ver a queda do herói, o público sente medo e compaixão e liberta-se dessas emoções. É esse efeito que se chama catarse.
+@ m2 c-hc-urbe
+%img esq-cidade | Planta de uma cidade em quadrícula. Uma rua vertical tem o número 1, uma rua horizontal o número 2 e um retângulo no centro o número 3. | Cidade romana: 1, cardo; 2, decumano; 3, fórum
+? 1 Na planta desta cidade romana, o que ficava no lugar marcado com o 3?
++ O fórum | é a praça central, com templos, basílica e cúria.
+- O aqueduto | traz a água de fora da cidade.
+- A necrópole | os cemitérios ficavam fora das muralhas.
+- O circo | era grande demais e ficava quase sempre na orla da cidade.
+= O fórum fica perto do cruzamento do cardo com o decumano. É o centro da política, da justiça, da religião e do comércio.
+? 2 Um acampamento militar e uma cidade nova romana têm quase a mesma planta em quadrícula. Que vantagem dava isso ao Império?
++ Construir depressa e controlar o território | o mesmo plano repetia-se em qualquer província.
+- Imitar as cidades medievais | as cidades medievais vêm séculos depois.
+- Evitar ruas principais | havia duas, o cardo e o decumano.
+- Deixar cada família escolher a sua rua | o plano era decidido antes de haver casas.
+= A quadrícula é prática: mede-se, divide-se e constrói-se. Por isso Roma a repetiu da Britânia ao Norte de África.
+? 2 Um romano paga pouco, passa por uma sala fria, uma morna e uma quente, e encontra lá os amigos. Onde está?
++ Nas termas | tinham o frigidário, o tepidário e o caldário.
+- Na basílica | era o edifício dos tribunais e dos negócios.
+- Na cúria | era o lugar de reunião do senado local.
+- No odeão | era um teatro pequeno, coberto, para música.
+= As termas eram banhos públicos e lugar de convívio, com ginásio e, às vezes, biblioteca. A água chegava por aquedutos.
+? 1 No Circus Maximus cabiam mais de cem mil pessoas. A que espetáculo iam assistir?
++ A corridas de carros | o circo é uma pista comprida, com curvas nas pontas.
+- A lutas de gladiadores | faziam-se no anfiteatro, que é oval.
+- A comédias de Plauto | representavam-se no teatro.
+- A discursos do senado | faziam-se na cúria, à porta fechada.
+= Cada espetáculo tinha o seu edifício: circo para corridas, anfiteatro para combates, teatro para peças.
+V 2 Em Roma, a palavra basílica designava um edifício para tribunais e negócios, e só mais tarde uma igreja.
+= Os cristãos adotaram a planta da basílica civil porque era grande e servia para juntar muita gente.
+E 3 Explica como as obras públicas ajudavam Roma a governar um império tão grande.
+m As obras públicas mostravam o poder de Roma e davam vantagens às populações. As estradas e as pontes deixavam passar depressa o exército, o comércio e as ordens. Os aquedutos e as termas melhoravam a vida nas cidades. Os fóruns, os anfiteatros e os arcos de triunfo repetiam em todas as províncias a mesma imagem do poder, e assim os povos conquistados iam adotando os costumes romanos.
+c Estradas e pontes para o exército, o comércio e as ordens | estrada, ponte, exercito, comercio, tropas, comunica
+c Água, termas e conforto nas cidades | aqueduto, agua, termas, conforto, higiene, qualidade de vida
+c Propaganda e romanização | poder, propaganda, romaniza, costumes romanos, imagem, triunfo, integra
+= A resposta deve ligar a utilidade (estradas, água) à política (mostrar o poder e romanizar).
+@ m2 c-hc-romarq
+%img esq-panteao | Corte de um edifício redondo com cúpula. Um círculo perfeito cabe lá dentro. O número 1 marca uma abertura no topo e o 2 a parede da cúpula. | Corte do Panteão de Roma: 1, óculo; 2, cúpula
+? 2 No corte do Panteão cabe um círculo perfeito, do chão ao topo. O que nos diz isto sobre as medidas do edifício?
++ A altura é igual ao diâmetro | as duas medem cerca de 43 metros.
+- A cúpula é mais alta do que Roma | é grande, mas a medida não vem daí.
+- O edifício é mais largo do que alto | se fosse, o círculo não tocava no topo.
+- As paredes são mais finas em baixo | são mais grossas em baixo, para aguentar o peso.
+= A esfera inscrita dá ao interior uma proporção perfeita. É uma das razões da sensação de equilíbrio de quem lá entra.
+%img esq-panteao | Corte de um edifício redondo com cúpula. O número 1 marca uma abertura no topo e o 2 a parede da cúpula. | Corte do Panteão de Roma: 1, óculo; 2, cúpula
+? 1 Como se chama a abertura marcada com o número 1, por onde entra a luz?
++ Óculo | é a abertura redonda no topo da cúpula, com quase 9 metros.
+- Lanternim | é uma torre pequena com janelas, por cima de uma cúpula.
+- Rosácea | é uma janela redonda com vitral, das igrejas góticas.
+- Lunete | é a parte da parede em meia-lua, debaixo de uma abóbada.
+= O óculo é a única fonte de luz do Panteão. Também torna a cúpula mais leve no ponto onde seria mais difícil construí-la.
+%img esq-arcos | Três portas em arco, com as letras A, B e C. A primeira é um meio círculo com uma pedra em destaque no topo; a segunda acaba em bico; a terceira fecha-se em baixo. | A: arco de volta perfeita. B: arco quebrado. C: arco em ferradura
+? 1 Qual destes arcos usaram os romanos no Coliseu e nos aquedutos?
++ O arco A | é o arco de volta perfeita, com a forma de meio círculo.
+- O arco B | é o arco quebrado, típico do gótico.
+- O arco C | é o arco em ferradura, da arte visigótica e islâmica.
+- Nenhum deles | o arco A é o mais usado por Roma.
+= A pedra em destaque no topo é a chave do arco: fecha o arco e faz com que todas as outras se segurem.
+? 3 Um construtor romano faz a base de uma cúpula com betão pesado e o topo com pedra-pomes misturada. Porquê?
++ Para aliviar o peso em cima | quanto mais leve o topo, menos a cúpula empurra as paredes.
+- Para poupar dinheiro na base | a base leva mais material e não menos.
+- Para o topo ficar mais escuro | a cor não resolve o problema do peso.
+- Para impedir a entrada de luz | no Panteão, o topo tem mesmo uma abertura.
+= A pedra-pomes é vulcânica e cheia de ar. Foi assim que se fez a cúpula do Panteão, que continua de pé há dezanove séculos.
+F 2 Os aquedutos romanos precisavam de bombas para levar a água até às cidades.
+= A água corria só pela gravidade, com uma inclinação muito pequena e constante ao longo de dezenas de quilómetros.
+@ m2 c-hc-romesc
+? 2 A estátua equestre de Marco Aurélio não foi derretida na Idade Média porque se pensava que era de Constantino. O que queria mostrar uma estátua de um imperador a cavalo?
++ O poder e o comando militar | o imperador aparece acima de todos, com a mão estendida.
+- A vida simples no campo | o cavalo é aqui um sinal de comando.
+- A derrota perante os bárbaros | a estátua celebra o imperador e não uma derrota.
+- O gosto pelas corridas do circo | nas corridas usavam-se carros, com aurigas.
+= O modelo voltou no Renascimento, com o Gattamelata de Donatello, e continuou nas praças da Europa. Em Lisboa, D. José I também está a cavalo.
+? 2 Na estátua de Augusto de Prima Porta, o imperador tem a cara jovem, embora já fosse velho quando morreu. De onde vem esta idealização?
++ Da escultura grega clássica | a pose segue o Doríforo, de Policleto.
+- Do retrato da República | esse mostrava rugas e defeitos.
+- Da pintura egípcia | nela as figuras aparecem de perfil.
+- Da arte dos etruscos | conhecem-se pelos sarcófagos com casais sorridentes.
+= Augusto quer parecer um herói eterno. Junta o corpo ideal grego à couraça romana, com cenas das suas vitórias.
+V 1 Os romanos guardavam em casa máscaras de cera dos antepassados.
+= Mostravam-nas nos funerais. Este costume ajuda a explicar o gosto romano por retratos fiéis.
+? 3 Num relevo do Arco de Tito, soldados levam o candelabro do Templo de Jerusalém, e as figuras da frente têm mais volume do que as de trás. Que efeito procura o escultor?
++ Dar profundidade à cena | o relevo mais alto à frente e mais baixo atrás cria distância.
+- Poupar mármore no fundo | o mármore já lá está; a diferença é de talhe.
+- Mostrar quem é mais importante | os da frente são soldados, não são chefes.
+- Copiar as pinturas egípcias | essas quase não têm profundidade.
+= É um relevo histórico: conta um facto verdadeiro, a tomada de Jerusalém no ano 70, como quem passa ao lado do cortejo.
+@ m2 c-hc-pinturom
+%img vila-misterios | Friso pintado com várias figuras quase do tamanho natural, de pé e sentadas, sobre um fundo vermelho vivo. | Friso da Vila dos Mistérios, Pompeia, século I a.C.
+? 2 Esta pintura cobre as paredes de uma sala em Pompeia. Que acontecimento a conservou até hoje?
++ A erupção do Vesúvio | as cinzas do ano 79 taparam a cidade e protegeram os frescos.
+- A mudança da capital para Constantinopla | foi em 330 e não teve efeito nesta casa.
+- O incêndio de Roma | foi em 64, noutra cidade, e destruiu em vez de conservar.
+- A proteção dos monges beneditinos | a ordem só aparece no século VI.
+= Pompeia e Herculano ficaram debaixo de cinza e de lama. Foram escavadas a partir do século XVIII e mudaram o gosto da Europa.
+%img vila-livia | Parede pintada com árvores de fruto, flores e pássaros, sobre um fundo azul, com uma cerca baixa. | Jardim pintado da Vila de Lívia, Prima Porta, c. 30-20 a.C.
+? 2 Esta pintura cobria as quatro paredes de uma sala sem janelas. Que ilusão criava?
++ A de estar num jardim | as árvores e o céu fazem desaparecer a parede.
+- A de estar debaixo de água | há pássaros e uma cerca, não há peixes.
+- A de estar num templo | não se vê arquitetura nem deuses.
+- A de estar num mercado | não há pessoas nem bancas.
+= É pintura ilusionista: a parede parece uma janela. Quem se sentava ali no verão tinha um jardim fresco a toda a volta.
+? 1 Em Conímbriga há salas com o chão coberto por desenhos feitos de cubos muito pequenos. Que nome têm esses cubos?
++ Tesselas | são os cubos de pedra, cerâmica ou vidro do mosaico.
+- Aduelas | são as pedras que formam um arco.
+- Métopas | são as placas do friso dórico.
+- Estuques | são massas de gesso para cobrir paredes.
+= O mosaico resiste à água e aos passos. Por isso servia tão bem para o chão das casas e das termas.
+F 2 Um fresco pinta-se sobre a parede já completamente seca.
+= Pinta-se sobre a massa ainda húmida. A cor entra na parede enquanto ela seca, e é por isso que dura tanto.
+? 3 Uma parede de Pompeia mostra colunas pintadas que parecem abrir para um jardim ao longe. A que estilo pompeiano pertence?
++ Ao segundo estilo | é o arquitetónico, com falsas aberturas e profundidade.
+- Ao primeiro estilo | imita placas de mármore em relevo, sem cenas.
+- Ao terceiro estilo | tem paredes lisas com ornamentos finos e quadros pequenos.
+- Ao estilo geométrico | é uma fase da cerâmica grega.
+= Os quatro estilos vão do mármore fingido (primeiro) à ilusão de espaço (segundo), à decoração plana (terceiro) e à mistura de todos (quarto).
+@ m3 c-hc-monges
+%img esq-mosteiro | Planta de um mosteiro: uma igreja comprida (1), um corredor à volta de um pátio verde (2) e duas alas (3 e 4). | Planta simplificada de um mosteiro: 1, igreja; 2, claustro; 3, sala do capítulo e dormitório; 4, refeitório
+? 1 Na planta do mosteiro, os monges leem e caminham no corredor marcado com o 2, à volta do pátio. Como se chama?
++ Claustro | é a galeria coberta que liga todas as partes do mosteiro.
+- Deambulatório | é o corredor à volta da capela-mor de uma igreja.
+- Nártex | é a entrada coberta de uma igreja.
+- Tribuna | é a galeria por cima das naves laterais.
+= O claustro fica encostado à igreja e no centro da vida do mosteiro. O pátio, com um poço ou uma fonte, lembra o Paraíso.
+? 1 A Regra de São Bento resume o dia do monge numa expressão em latim. Qual?
++ Ora et labora | significa reza e trabalha.
+- Carpe diem | significa aproveita o dia e vem do poeta Horácio.
+- Veni, vidi, vici | é uma frase atribuída a Júlio César.
+- Cogito, ergo sum | é de Descartes, no século XVII.
+= O dia divide-se entre as orações, a leitura e o trabalho nos campos, na cozinha ou na oficina de copiar livros.
+? 2 Um monge passa meses a copiar um livro de Aristóteles à mão. Em que sala do mosteiro trabalha?
++ No scriptorium | é a oficina onde se copiam e decoram livros.
+- No refeitório | é a sala das refeições.
+- Na sala do capítulo | é onde a comunidade se reúne e lê a Regra.
+- No calefatório | é a sala aquecida, para os dias frios.
+= Antes da imprensa, os livros copiavam-se um a um. Muitos textos da Antiguidade chegaram até nós pelos mosteiros.
+? 2 Cluny enche as igrejas de escultura, ouro e canto. São Bernardo escreve contra esse luxo. Que ordem segue as ideias dele?
++ A de Cister | defende pobreza, silêncio e igrejas sem decoração.
+- A dos Templários | é uma ordem militar, embora com regra inspirada em Bernardo.
+- A dos Jesuítas | é do século XVI.
+- A dos Franciscanos | nasce no século XIII, nas cidades.
+= Cister nasce em 1098, em França. Em Portugal, a grande abadia cisterciense é Alcobaça.
+V 2 Nos séculos XI e XII, os caminhos de peregrinação para Santiago ajudaram a espalhar o Românico.
+= Pelas mesmas estradas andavam peregrinos, mestres pedreiros e ideias. Por isso há igrejas parecidas em França e em Espanha.
+? 3 O canto gregoriano tem uma só melodia, sem instrumentos, em latim. Porque se ajusta à vida no mosteiro?
++ Porque serve a palavra e a oração | a melodia segue o texto sagrado e não distrai.
+- Porque permite dançar em grupo | é lento e livre, sem ritmo de dança.
+- Porque mostra a técnica de um solista | canta-se em conjunto, sem exibição.
+- Porque foi criado para o teatro | foi feito para a liturgia.
+= É um canto monódico, ou seja, de uma só voz. O ritmo vem das palavras, e o eco da igreja de pedra prolonga-o.
+@ m3 c-hc-romanarq
+%img esq-planta | Planta de uma igreja em cruz latina. O 1 marca o corpo comprido, o 2 o braço da cruz, o 3 o centro da cabeceira, o 4 um corredor curvo e o 5 uma capela redonda. | Igreja de peregrinação: 1, nave; 2, transepto; 3, capela-mor; 4, deambulatório; 5, absidíolo
+? 2 Os peregrinos querem ver as relíquias sem interromper a missa. Por que parte da igreja passam?
++ Pela zona 4 | é o deambulatório, um corredor à volta da capela-mor.
+- Pela zona 3 | é a capela-mor, onde se celebra a missa.
+- Pela zona 2 | é o transepto, o braço da cruz.
+- Pela zona 1 | é a nave, onde estão os fiéis.
+= O deambulatório deixa andar à volta do altar e parar nas capelas com relíquias. É a solução das igrejas de peregrinação, como a de Santiago.
+%img esq-planta | Planta de uma igreja em cruz latina. O 1 marca o corpo comprido, o 2 o braço da cruz, o 3 o centro da cabeceira, o 4 um corredor curvo e o 5 uma capela redonda. | Igreja de peregrinação: 1, nave; 2, transepto; 3, capela-mor; 4, deambulatório; 5, absidíolo
+? 1 Que nome tem a parte marcada com o 2, que dá à planta a forma de cruz?
++ Transepto | é a nave que atravessa a principal.
+- Abside | é o remate curvo da cabeceira.
+- Nártex | é a entrada, na ponta oposta à cabeceira.
+- Cripta | é a sala por baixo da capela-mor.
+= Quando o transepto corta a nave perto da cabeceira, a planta é uma cruz latina, com um braço mais comprido do que os outros.
+%img esq-abobadas | Três abóbadas vistas de cima e de frente, com as letras A, B e C. A é um meio cilindro, B tem duas diagonais finas e C tem duas nervuras grossas que se cruzam. | A: abóbada de berço. B: abóbada de arestas. C: abóbada de cruzaria de ogivas
+? 2 Qual destas abóbadas empurra as paredes por igual em todo o comprimento e, por isso, precisa de muros grossos?
++ A abóbada A | é a de berço, um meio cilindro contínuo.
+- A abóbada B | é a de arestas, que leva o peso aos quatro cantos.
+- A abóbada C | é a de cruzaria, que concentra o peso nas nervuras.
+- As três por igual | só a de berço descarrega ao longo de toda a parede.
+= É a abóbada mais usada no Românico. O peso contínuo explica as paredes grossas, os contrafortes e as janelas pequenas.
+? 2 De um lado e do outro da parede de uma igreja românica há pilares maciços, encostados por fora. Para que servem?
++ Para reforçar a parede | os contrafortes seguram o empurrão da abóbada.
+- Para apoiar uma escada | não têm degraus nem acesso.
+- Para guardar os sinos | os sinos ficam na torre.
+- Para marcar as horas | seria a função de um relógio de sol.
+= São os contrafortes. No Gótico afastam-se da parede e ligam-se a ela por arcobotantes.
+V 1 A Sé de Braga e a Sé Velha de Coimbra começaram a construir-se no período românico.
+= As duas são do Românico, embora tenham mudado depois. A Sé Velha, com ameias, parece quase uma fortaleza.
+@ m3 c-hc-romanesc
+%img esq-portal | Portal com vários arcos encaixados. O 1 marca a zona em meia-lua por cima da porta, o 2 os arcos, o 3 a peça horizontal e o 4 o lado da porta. | Portal românico: 1, tímpano; 2, arquivoltas; 3, lintel; 4, jambas
+? 1 No portal do desenho, em que parte se esculpia muitas vezes o Cristo do Juízo Final?
++ Na parte 1 | é o tímpano, o lugar mais visível do portal.
+- Na parte 2 | são as arquivoltas, com figuras pequenas ou ornamentos.
+- Na parte 3 | é o lintel, a peça que assenta sobre a porta.
+- Na parte 4 | são as jambas, os lados da porta.
+= Quem entrava via primeiro o tímpano. Em Conques, o Juízo Final separa os salvos dos condenados.
+? 2 Num capitel românico, um homem é tão pequeno como a sua cabeça e dobra-se para caber na pedra. Porque é que o escultor o fez assim?
++ Porque a figura se adapta à arquitetura | a forma do capitel manda na forma do corpo.
+- Porque não sabia medir o corpo humano | a deformação é uma escolha e repete-se em toda a Europa.
+- Porque queria fazer um retrato fiel | o retrato fiel não é o objetivo do Românico.
+- Porque o capitel ficava escondido | os capitéis viam-se bem da nave.
+= Chama-se lei do enquadramento: a figura enche o espaço que a arquitetura lhe dá, mesmo que o corpo se torça.
+F 2 A escultura românica procura mostrar o espaço e a profundidade como os vemos.
+= As figuras são planas, simbólicas e sem perspetiva. Interessa a mensagem e não a aparência.
+? 3 Numa porta românica, Cristo aparece dentro de uma forma oval, rodeado por um anjo, um leão, um touro e uma águia. Quem são estas quatro figuras?
++ Os quatro evangelistas | Mateus, Marcos, Lucas e João, pela ordem do enunciado.
+- Os quatro ventos | não se representam com estes animais.
+- As quatro estações | mostram-se com trabalhos do campo.
+- Os quatro doutores da Igreja | aparecem como bispos ou papas a escrever.
+= O conjunto chama-se tetramorfo, e a forma oval é a mandorla. Vem do Apocalipse e é muito comum nos tímpanos.
+@ m3 c-hc-iluminura
+%img teodora | Mosaico com uma imperatriz ao centro, com coroa e manto roxo, rodeada de damas e homens de pé, todos de frente, sobre fundo dourado. | A imperatriz Teodora e a sua corte, São Vital de Ravena, c. 547
+? 2 Neste mosaico, todas as figuras estão de frente, os pés quase não tocam no chão e o fundo é dourado. Que ideia dá o artista da corte?
++ A de um mundo sagrado e eterno | o ouro e a frontalidade tiram a cena do tempo comum.
+- A de uma festa espontânea | ninguém se mexe nem conversa.
+- A de uma viagem perigosa | não há paisagem nem ação.
+- A de um retrato de família | é uma cerimónia oficial.
+= É arte bizantina: o poder imperial e a religião aparecem juntos. A imperatriz tem mesmo uma auréola.
+%img pantocrator | Busto de Cristo de frente, com auréola dourada, a abençoar com uma mão e a segurar um livro com a outra. Os dois lados da cara são diferentes. | Cristo Pantocrator, Mosteiro de Santa Catarina do Sinai, século VI
+? 1 Esta imagem é pintada sobre madeira e usada na oração. Como se chama este tipo de imagem bizantina?
++ Ícone | é uma pintura sagrada, em geral sobre madeira.
+- Vitral | é feito de vidro colorido e chumbo.
+- Iluminura | é a pintura dentro de um livro.
+- Tapeçaria | é tecida com lã ou seda.
+= Pantocrator quer dizer «senhor de tudo». Este é um dos ícones mais antigos que se conhecem.
+%img beato | Página pintada com quatro cavaleiros em faixas de cor lisa: amarelo, vermelho, preto e laranja. | Página de um Beato (comentário ao Apocalipse), séculos X-XI
+? 2 Esta página conta os quatro cavaleiros do Apocalipse. O que mostra que é uma iluminura dos séculos X-XI e não uma pintura do Renascimento?
++ As faixas de cor lisa ao fundo | não há paisagem nem profundidade.
+- O sfumato nos rostos | é uma técnica de Leonardo, no século XVI.
+- O ponto de fuga ao centro | não existe perspetiva linear nesta página.
+- A pincelada solta e rápida | os contornos são marcados e fechados.
+= As cores vivas, os contornos e o fundo plano são próprios dos Beatos, feitos em mosteiros da Península Ibérica.
+V 2 No século VIII, o imperador de Bizâncio mandou destruir imagens religiosas. Esse movimento chama-se iconoclastia.
+= Durou, com uma pausa, de 726 a 843. Os defensores das imagens acabaram por vencer.
+? 3 Na Península Ibérica, cristãos que viviam em terras muçulmanas faziam igrejas com arcos em ferradura. Como se chama esta arte?
++ Moçárabe | é a arte dos cristãos sob domínio islâmico ou vindos de lá.
+- Mudéjar | é a de muçulmanos que trabalham em terras cristãs, depois da Reconquista.
+- Visigótica | é anterior a 711, embora já usasse o arco em ferradura.
+- Bizantina | é a do Império Romano do Oriente.
+= Em Portugal, a igreja de São Pedro de Lourosa (912) tem elementos moçárabes. Mudéjar e moçárabe são quase o inverso um do outro.
+@ m4 c-hc-cidade
+? 1 No século XIII, um rapaz de 15 anos parte para Bolonha para estudar Direito. Que instituição nova, das cidades, o recebe?
++ A universidade | nasce nos séculos XII e XIII, com mestres e estudantes associados.
+- O scriptorium | é a oficina de cópia dos mosteiros.
+- A academia platónica | é da Antiguidade e foi fechada em 529.
+- O conservatório | as escolas de música são muito posteriores.
+= Em Portugal, D. Dinis funda o Estudo Geral em 1290. A universidade esteve em Lisboa e em Coimbra, onde ficou em 1537.
+? 2 Os padeiros de uma cidade medieval juntam-se, fixam preços e decidem quem pode ser mestre. Como se chama esta associação?
++ Corporação | organiza cada ofício: aprendizes, oficiais e mestres.
+- Confraria de peregrinos | junta devotos e não organiza uma profissão.
+- Sindicato | é uma organização de trabalhadores do século XIX.
+- Feudo | é uma terra dada por um senhor em troca de serviço.
+= Muitas corporações pagavam um vitral ou uma capela da catedral. Em Chartres veem-se padeiros e sapateiros nos vitrais.
+? 2 Depois de 1348, aparecem pinturas em que esqueletos dançam com reis, bispos e camponeses. Que tema é este?
++ A dança da morte | lembra que todos morrem, ricos e pobres.
+- O carro do triunfo | celebra uma vitória ou uma virtude.
+- A árvore de Jessé | mostra os antepassados de Cristo.
+- A roda dos meses | mostra os trabalhos do campo ao longo do ano.
+= A Peste Negra matou cerca de um terço dos europeus. A morte passou a ser um tema da arte e da literatura.
+F 1 A catedral é a igreja principal de um mosteiro.
+= A catedral, ou sé, é a igreja do bispo e fica na cidade. O nome vem de cátedra, a cadeira do bispo.
+? 3 No século XIII, as cidades competiam para ter a nave mais alta. A de Beauvais chegou aos 48 metros e parte dela caiu em 1284. O que mostra este caso?
++ Que a altura tinha valor simbólico e limites técnicos | subir era aproximar-se de Deus e vencer a cidade vizinha.
+- Que as catedrais eram construídas em poucos meses, sem cálculo | levavam décadas e havia mestres experientes.
+- Que os arcobotantes tinham sido proibidos | foram usados e até reforçados depois da queda.
+- Que o bispo queria uma igreja baixa e escura, como as românicas | o objetivo era o contrário.
+= O Gótico aprende experimentando. Quando uma solução falhava, a catedral seguinte corrigia-a.
+@ m4 c-hc-gotarq
+%img esq-gotico | Corte de uma catedral. O 1 marca um arco inclinado por fora, o 2 um pilar exterior, o 3 a ponta desse pilar, o 4 o teto e o 5 uma janela alta. | Corte de catedral gótica: 1, arcobotante; 2, contraforte; 3, pináculo; 4, abóbada; 5, janela do clerestório
+? 1 Que nome tem o arco marcado com o 1, que passa por cima da nave lateral?
++ Arcobotante | leva o empurrão da abóbada para fora.
+- Arco triunfal | fica dentro da igreja, à entrada da capela-mor.
+- Arco em ferradura | é uma forma de arco, da arte islâmica.
+- Arquivolta | é cada um dos arcos encaixados de um portal.
+= O arcobotante apoia-se no contraforte (2). Assim a parede deixa de ser precisa para aguentar o peso e pode abrir-se em vitral.
+%img esq-gotico | Corte de uma catedral. O 1 marca um arco inclinado por fora, o 2 um pilar exterior, o 3 a ponta desse pilar, o 4 o teto e o 5 uma janela alta. | Corte de catedral gótica: 1, arcobotante; 2, contraforte; 3, pináculo; 4, abóbada; 5, janela do clerestório
+? 3 Alguém diz que a peça 3 é só um enfeite. Que função estrutural tem também?
++ Faz peso e firma o contraforte | o pináculo empurra para baixo e ajuda a segurar o arco.
+- Leva a água da chuva para longe | isso faz a gárgula.
+- Dá luz ao interior da nave | não tem abertura.
+- Segura os sinos da catedral | os sinos ficam nas torres.
+= O empurrão da abóbada é inclinado. O peso do pináculo endireita-o e leva-o para o chão.
+%img esq-abobadas | Três abóbadas vistas de cima e de frente, com as letras A, B e C. A é um meio cilindro, B tem duas diagonais finas e C tem duas nervuras grossas que se cruzam. | A: abóbada de berço. B: abóbada de arestas. C: abóbada de cruzaria de ogivas
+? 1 Qual destas abóbadas é típica do Gótico?
++ A abóbada C | as nervuras cruzadas levam o peso para quatro pontos.
+- A abóbada A | é a de berço, própria do Românico.
+- A abóbada B | é a de arestas, usada por romanos e românicos.
+- Nenhuma delas | a de cruzaria de ogivas está no desenho.
+= As ogivas são as nervuras. A pedra redonda no centro, onde se cruzam, é o fecho ou chave da abóbada.
+? 2 Nas catedrais góticas, monstros de pedra saem das paredes e deitam água pela boca. Como se chamam?
++ Gárgulas | são a saída da água dos telhados.
+- Cariátides | são colunas em forma de mulher, da arte grega.
+- Atlantes | são figuras masculinas que parecem segurar um peso.
+- Pináculos | são pontas que rematam os contrafortes.
+= A gárgula afasta a água da parede. A forma de monstro lembrava também o mal, que fica fora da igreja.
+V 2 A basílica de Saint-Denis, perto de Paris, onde o abade Suger renovou a cabeceira por volta de 1140, é vista como o início do Gótico.
+= Suger queria uma cabeceira cheia de luz. Juntou o arco quebrado e a abóbada de ogivas, que já existiam, numa solução nova.
+@ m4 c-hc-gotarte
+%img descida-weyden | Dez figuras quase em tamanho natural descem o corpo de Cristo. Uma mulher de azul desmaia na mesma posição que ele. O fundo é dourado e liso. | Rogier van der Weyden, A Descida da Cruz, c. 1435
+? 2 Nesta pintura flamenga, Maria desmaia numa posição muito parecida com a do corpo de Cristo. O que consegue o pintor com essa repetição?
++ Mostrar que a mãe sofre com o filho | os dois corpos fazem a mesma curva.
+- Mostrar que os dois são irmãos | são mãe e filho.
+- Encher o espaço sem significado | a posição igual é uma escolha com sentido.
+- Dar profundidade à paisagem | não há paisagem, o fundo é liso.
+= A emoção está nos gestos e nas lágrimas, pintadas uma a uma. O óleo permite este pormenor.
+%img jardim-delicias | Tríptico com três painéis: à esquerda, um jardim com três figuras; ao centro, uma multidão de figuras nuas e frutos gigantes; à direita, uma cena escura com fogo. | Hieronymus Bosch, O Jardim das Delícias Terrenas, c. 1490-1500
+? 2 Lê este tríptico da esquerda para a direita. Que história conta?
++ Do Paraíso ao Inferno | da criação aos prazeres e, no fim, ao castigo.
+- Da guerra à paz | não há exércitos nem tratados.
+- Da infância à velhice | as figuras não envelhecem de um painel para o outro.
+- Do inverno ao verão | o último painel é o mais escuro.
+= Bosch usa um formato religioso para uma visão muito pessoal. Os frutos enormes lembram prazeres que duram pouco.
+? 2 Numa catedral, um pintor de vidro junta pedaços coloridos com tiras de um metal mole. Que metal usa?
++ Chumbo | dobra-se com facilidade e segura os vidros.
+- Ferro | é duro; usa-se nas barras que seguram o painel.
+- Ouro | era caro e usava-se em folha, na pintura.
+- Bronze | servia para portas, sinos e estátuas.
+= As linhas pretas do vitral são o chumbo. Também desenham os contornos das figuras.
+V 2 No fim da Idade Média, pintores flamengos como Van Eyck aperfeiçoaram a pintura a óleo.
+= O óleo seca devagar e permite camadas finas e transparentes. Por isso as joias e os tecidos destes quadros parecem verdadeiros.
+@ m4 c-hc-gotpt
+? 1 Que mosteiro mandou construir D. João I, em agradecimento pela vitória de Aljubarrota, em 1385?
++ O da Batalha | chama-se também Santa Maria da Vitória.
+- O de Alcobaça | é do século XII, dos monges de Cister.
+- O dos Jerónimos | é de D. Manuel I, já no século XVI.
+- O de Mafra | é de D. João V, do século XVIII.
+= O nome da terra vem da própria batalha. Lá está também o túmulo de D. João I e de D. Filipa de Lencastre, de mãos dadas.
+? 2 Quem entra em Alcobaça vê uma nave altíssima, clara e sem uma única escultura. Que ideia da Ordem de Cister explica este vazio?
++ A decoração distrai da oração | a beleza vem da proporção e da luz.
+- A ordem não tinha dinheiro | era rica e tinha muitas terras.
+- O rei proibiu as imagens em Portugal | não houve essa proibição.
+- A igreja ficou por acabar | a nave foi concluída no século XIII.
+= É o despojamento cisterciense. As três naves quase à mesma altura fazem dela uma igreja-salão.
+? 2 Os túmulos de D. Pedro e de D. Inês de Castro estão frente a frente em Alcobaça. Segundo a tradição, porquê?
++ Para se verem ao ressuscitar | ao levantarem-se no Juízo Final, encontram-se logo.
+- Para ocupar menos espaço | a igreja é enorme.
+- Para mostrar que eram inimigos | foram amantes, e ele mandou-a coroar depois de morta, diz a lenda.
+- Para seguir uma regra de Cister | a ordem não obriga a esta disposição.
+= São a obra-prima da escultura gótica portuguesa. No de D. Pedro vê-se uma roda da vida; no de D. Inês, o Juízo Final.
+F 2 Todas as partes do Mosteiro da Batalha são do mesmo estilo e da mesma época.
+= A obra durou mais de um século. Tem gótico inicial, gótico flamejante e, nas Capelas Imperfeitas, um portal manuelino.
+? 3 Na Sala do Capítulo da Batalha, a abóbada tem 19 metros de lado e nenhum pilar ao centro. O que provou o arquiteto com esta sala?
++ Que dominava a abóbada de nervuras | levou o peso todo para as paredes.
+- Que o betão já se usava em Portugal | o betão romano tinha-se perdido.
+- Que os vitrais aguentam peso | o vidro não suporta a abóbada.
+- Que a sala era de madeira pintada | é toda de pedra.
+= Diz a tradição que o mestre dormiu lá dentro na primeira noite, para mostrar que não caía.
+E 2 Compara o Mosteiro de Alcobaça com o da Batalha.
+m Alcobaça começou em 1178 e é da Ordem de Cister. É um gótico inicial, muito simples: três naves quase à mesma altura, paredes lisas e quase nenhuma decoração. A Batalha começou no fim do século XIV, por promessa de D. João I depois de Aljubarrota. É um gótico mais tardio e decorado, com pináculos, arcobotantes, grandes janelas e pormenores do flamejante.
+c Alcobaça: Cister, simplicidade | cister, simples, despoja, sem decora, sobri, 1178
+c Batalha: promessa de D. João I depois de Aljubarrota | aljubarrota, joao i, promessa, vitoria, 1385
+c Batalha: decoração do gótico flamejante | flamejante, decora, pinaculo, huguet, rendilh, ornament
+= A comparação deve juntar quem mandou construir, quando e o aspeto de cada mosteiro.

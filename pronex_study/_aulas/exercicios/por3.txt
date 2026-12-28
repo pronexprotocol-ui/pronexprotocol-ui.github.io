@@ -1,0 +1,349 @@
+%fonte programa
+@ mg01 c-gr-nome
+? 3 Em «A matilha correu atrás do coelho», «matilha» está no singular. Porque é um nome coletivo?
++ Designa, no singular, um conjunto de cães | é um nome comum coletivo.
+- Designa uma quantidade que não se pode contar | seria não contável, como «areia».
+- Designa um animal específico com nome próprio | é um nome comum.
+- Designa sempre mais do que um conjunto | «matilhas» é que é mais do que um.
+= Um coletivo é contável: uma matilha, duas matilhas. O verbo concorda com o singular: «a matilha correu».
+@ mg01 c-gr-adjetivo
+? 3 «Um pobre homem» e «um homem pobre» dizem o mesmo?
++ Não: um dá pena, o outro tem pouco dinheiro | a posição muda o sentido.
+- Sim: a ordem das palavras nunca muda o sentido | com alguns adjetivos, muda.
+- Não: na primeira, «pobre» é um nome | é adjetivo nas duas.
+- Sim: os dois têm pouco dinheiro | só o segundo.
+= Antes do nome, o adjetivo tende a ter valor subjetivo. O mesmo acontece em «um grande amigo» e «um amigo grande».
+@ mg01 c-gr-verbo
+? 3 O verbo «ficar» tem a mesma subclasse em «A Joana ficou contente» e em «A Joana ficou em casa»?
++ Não: na primeira é copulativo, na segunda é transitivo indireto | pede um predicativo ou um complemento oblíquo.
+- Sim: é copulativo nas duas | «em casa» é o lugar pedido pelo verbo e não uma qualidade dela.
+- Sim: é intransitivo nas duas | os dois casos pedem alguma coisa.
+- Não: na primeira é auxiliar, na segunda é principal | não acompanha nenhum outro verbo.
+= A subclasse vê-se na frase e não no dicionário. Pergunta sempre: o que é que o verbo está a pedir aqui?
+@ mg01 c-gr-auxiliar
+? 3 Em «A casa tinha sido pintada pelo Rui», que auxiliares há e para que servem?
++ «Tinha» forma o tempo composto e «sido» a passiva | auxiliar dos tempos compostos e auxiliar da passiva.
+- «Tinha» forma a passiva e «sido» o tempo composto | está trocado.
+- «Tinha» e «sido» são os dois verbos principais | o principal é «pintar».
+- «Tinha» mostra obrigação e «sido» mostra o aspeto | não têm esses valores.
+= Na ativa: «O Rui tinha pintado a casa.» O «tinha» fica e o «sido» desaparece.
+@ mg02 c-gr-pronome
+? 3 «Comprei este livro; o teu é mais antigo.» O que é «o teu»?
++ Um pronome possessivo | substitui «o teu livro».
+- Um determinante possessivo | não tem nenhum nome a seguir.
+- Um pronome pessoal | não substitui uma pessoa.
+- Um quantificador | não indica quantidade.
+= Com um nome à frente, é determinante («o teu livro»). Sozinho, é pronome.
+@ mg02 c-gr-quantificador
+? 3 «Li três livros» e «Li os três livros». Que informação junta o artigo?
++ Que eram só três e que já se sabia quais | «os» torna o grupo definido e completo.
+- Que foram lidos ao mesmo tempo | não se fala do modo.
+- Que o número é aproximado | três é exato nas duas.
+- Que o leitor não gostou deles | não há nenhuma opinião.
+= Em «Li três livros», podia haver mais por ler. Em «Li os três livros», acabaram-se.
+@ mg02 c-gr-determinante
+F 3 Em «A Marta chegou cedo; esta gosta de pontualidade», «esta» é um determinante demonstrativo.
+= É um pronome demonstrativo: está sozinho e retoma «a Marta». Seria determinante em «esta rapariga».
+@ mg03 c-gr-passiva
+? 3 Porque não se pode pôr na passiva a frase «O João precisa de ajuda»?
++ Porque «de ajuda» não é complemento direto | só o complemento direto passa a sujeito.
+- Porque o verbo está no presente | a passiva existe em todos os tempos.
+- Porque o sujeito é uma pessoa | também não é impedimento.
+- Porque a frase é curta demais | o tamanho não conta.
+= «Precisar» pede um complemento oblíquo. Compara com «O João pede ajuda» > «A ajuda é pedida pelo João».
+? 3 «Vendem-se casas» é uma passiva. Porque está o verbo no plural?
++ Porque o sujeito é «casas» | equivale a «casas são vendidas».
+- Porque há muitos vendedores | não se diz quem vende.
+- Porque «se» é um pronome plural | é uma partícula apassivante.
+- Por erro: devia ser «vende-se casas» | na norma, concorda com «casas».
+= Com «precisa-se de empregados», o verbo fica no singular, porque «de empregados» não pode ser sujeito.
+@ mg03 c-gr-concordancia
+? 3 Qual é a frase correta?
++ A maioria dos alunos já entregou o trabalho. | o núcleo do sujeito, «maioria», está no singular.
+- Haviam muitos alunos na sala. | «haver», com o sentido de existir, não vai para o plural.
+- Fazem dois anos que não o vejo. | «fazer», para o tempo que passou, fica no singular.
+- Foi os alunos que decidiram. | o verbo devia ser «foram».
+= «Havia muitos alunos» e «faz dois anos»: nestes usos, os verbos são impessoais.
+? 3 «Fui eu que ___ o vidro.» Que forma completa a frase segundo a norma?
++ parti | o verbo concorda com «eu», antecedente de «que».
+- partiu | só com «quem»: «Fui eu quem partiu».
+- partimos | não há «nós» na frase.
+- partiram | o sujeito não é plural.
+= Com «que», olha para trás e concorda com o que está antes. Com «quem», usa-se a 3.ª pessoa.
+@ mg04 c-gr-sujeito
+? 3 Qual é o sujeito de «Já me contaram essa história»?
++ Indeterminado | alguém contou, mas não se sabe ou não se diz quem.
+- «Essa história» | é o complemento direto: «já ma contaram».
+- «Me» | é o complemento indireto.
+- Subentendido: «vós» | o verbo está na 3.ª pessoa do plural.
+= Se antes se tivesse falado dos primos, o sujeito seria subentendido: eles. Sem isso, é indeterminado.
+? 3 Em «Dizer a verdade custa», qual é o sujeito?
++ «Dizer a verdade» | uma oração inteira pode ser sujeito.
+- «A verdade» | é o complemento direto de «dizer».
+- «Custa» | é o predicado.
+- Não tem sujeito | tem, e está no início.
+= Troca-se por «isso»: «Isso custa.» O verbo fica no singular, porque uma oração conta como 3.ª pessoa do singular.
+@ mg04 c-gr-mod-frase
+F 3 Em «Sinceramente, a Ana respondeu mal» e em «A Ana respondeu sinceramente», «sinceramente» tem a mesma função.
+= Na primeira, é modificador da frase: a sinceridade é de quem fala. Na segunda, é modificador do grupo verbal: diz como ela respondeu.
+@ mg05 c-gr-cd
+? 3 Qual é o complemento direto em «Disseram-me que vinhas»?
++ «que vinhas» | troca-se por «isso»: «disseram-mo».
+- «me» | é o complemento indireto.
+- «vinhas» | é só uma parte da oração.
+- Não tem | o verbo «dizer» pede-o e ele está lá.
+= Uma oração completiva pode ser complemento direto. O teste é o mesmo: «Disseram-me isso.»
+@ mg05 c-gr-ci
+? 3 Em «Dói-me a cabeça» e «Deram-me um livro», «me» é sempre complemento indireto?
++ Sim: responde a «a quem?» nas duas | «dói a mim», «deram a mim».
+- Não: na primeira é o sujeito | o sujeito é «a cabeça».
+- Não: na primeira é complemento direto | não se diz «dói-o».
+- Não: na segunda é complemento oblíquo | troca-se por «lhe» na 3.ª pessoa.
+= Muda para a 3.ª pessoa: «Dói-lhe a cabeça», «Deram-lhe um livro». Se é «lhe», é indireto.
+@ mg05 c-gr-co
+? 3 Em que frase o grupo «em Lisboa» é complemento oblíquo?
++ O meu irmão mora em Lisboa. | «morar» precisa do lugar.
+- O meu irmão estudou em Lisboa. | pode tirar-se: «O meu irmão estudou.»
+- Encontrei o meu irmão em Lisboa. | também se pode tirar.
+- Em Lisboa, o trânsito é difícil. | também se pode tirar.
+= Tira o grupo: se a frase fica sem sentido ou incompleta, é complemento; se não fica, é modificador.
+E 3 Compara «Fui à praia» com «Vi o Rui à beira da praia». Que função tem o grupo que indica o lugar em cada frase?
+m Em «Fui à praia», o grupo «à praia» é pedido pelo verbo «ir»: sem ele, a frase fica incompleta. É um complemento oblíquo. Em «Vi o Rui à beira da praia», o verbo «ver» só pede o que se viu, «o Rui». O grupo «à beira da praia» acrescenta o lugar e pode tirar-se: «Vi o Rui.» É um modificador do grupo verbal.
+c Primeira frase: complemento oblíquo, pedido pelo verbo «ir» | obliquo, pede, ir, incomplet, obrigat, exig
+c Segunda frase: modificador, pode tirar-se | modificador, tirar, retirar, opcional, acrescent, lugar
+c Usa o teste de retirar o grupo | tirar, retirar, sem ele, incomplet, continua, vi o rui
+= O nome do grupo («lugar») não decide a função. Decide a relação com o verbo.
+@ mg05 c-gr-agente
+? 3 Em qual das frases «pela praia» ou «pelo Rui» é complemento agente da passiva?
++ O quadro foi pintado pelo Rui. | passa a sujeito na ativa: «O Rui pintou o quadro.»
+- O quadro foi levado pela praia. | indica por onde foi levado.
+- O Rui passou pela praia. | a frase é ativa e indica o lugar.
+- Troquei o quadro pelo do Rui. | indica a troca.
+= «Por» tem muitos valores. Só é agente se a frase estiver na passiva e o grupo puder ser o sujeito da ativa.
+@ mg06 c-gr-pred-suj
+? 3 Em que frase há um predicativo do sujeito com um verbo que nem sempre é copulativo?
++ O doente continua fraco. | «continuar» é aqui copulativo.
+- O doente continua o tratamento. | «o tratamento» é complemento direto.
+- O doente ficou no hospital. | «no hospital» é complemento oblíquo.
+- O doente anda devagar. | «devagar» é modificador.
+= Ser, estar, ficar, parecer, permanecer, continuar, andar, tornar-se: podem ser copulativos quando ligam o sujeito a uma qualidade ou a um estado.
+@ mg06 c-gr-pred-cd
+? 3 Em «Nomearam a Rita diretora», que função tem «diretora»?
++ Predicativo do complemento direto | diz o que a Rita passou a ser: «nomearam-na diretora».
+- Complemento direto | o complemento direto é «a Rita».
+- Modificador do nome | não é uma qualidade que ela já tivesse.
+- Complemento indireto | não se troca por «lhe».
+= Verbos como nomear, eleger, considerar, achar e chamar pedem os dois: quem e o quê.
+@ mg06 c-gr-nome-funcoes
+? 3 Em qual das frases «do Rui» é complemento do nome e não modificador?
++ A chegada do Rui foi festejada. | «chegada» vem de um verbo e pede quem chegou.
+- O carro do Rui está na oficina. | indica a posse e pode tirar-se.
+- O casaco do Rui é azul. | também indica a posse.
+- O quarto do Rui tem duas janelas. | também indica a posse.
+= Nomes que vêm de verbos (chegada, construção, medo de, vontade de) costumam pedir complemento.
+? 3 Que diferença faz a vírgula em «Os alunos cansados saíram» e «Os alunos, cansados, saíram»?
++ Sem vírgulas, só alguns saíram; com vírgulas, saíram todos | restritivo e apositivo.
+- Com vírgulas, só alguns saíram; sem vírgulas, saíram todos | está trocado.
+- Nenhuma: as vírgulas marcam só uma pausa na leitura | mudam o grupo de que se fala.
+- Na segunda frase, «cansados» passa a ser o sujeito | o sujeito é «os alunos».
+= O modificador restritivo escolhe uma parte do grupo. O apositivo diz uma coisa sobre o grupo todo.
+@ mg06 c-gr-comp-adj
+? 3 Em «Estou orgulhosa de ti», «de ti» é:
++ complemento do adjetivo | completa o sentido de «orgulhosa».
+- complemento do nome | «orgulhosa» é um adjetivo.
+- complemento oblíquo | não é pedido pelo verbo «estar».
+- modificador do grupo verbal | não indica tempo, lugar nem modo.
+= Outros adjetivos assim: contente com, fácil de, capaz de, favorável a.
+@ mg07 c-gr-coord
+? 3 «Entrou, viu e saiu.» Quantas orações há e como se ligam?
++ Três; duas ligam-se sem conjunção e a última com «e» | assindética e sindética.
+- Três; todas se ligam com uma conjunção | entre a primeira e a segunda há só uma vírgula.
+- Duas; «viu e saiu» conta como uma só | cada verbo faz a sua oração.
+- Uma; o sujeito é sempre o mesmo | o sujeito pode repetir-se sem se escrever.
+= Conta os verbos conjugados que não fazem parte do mesmo complexo verbal. Aqui são três.
+@ mg07 c-gr-explicativa
+? 3 «Leva o casaco, que está frio» e «Levou o casaco porque estava frio». Porque é que a primeira é coordenada e a segunda subordinada?
++ A primeira justifica o que se disse; a segunda dá a causa do que aconteceu | e a primeira não se pode pôr no início.
+- A primeira usa «que» e a segunda usa «porque»; é só isso que as distingue | a palavra não chega: «porque» também pode ser explicativo.
+- A primeira está no presente e a segunda no passado | o tempo não decide.
+- A primeira tem dois sujeitos e a segunda tem um | não é um critério.
+= Teste da ordem: «Porque estava frio, levou o casaco» funciona. «Que está frio, leva o casaco» não.
+@ mg08 c-gr-completivas
+? 3 Que função tem a oração em «Tenho a certeza de que vais gostar»?
++ Complemento do nome | completa «certeza».
+- Complemento direto | esse é «a certeza de que vais gostar», todo junto.
+- Complemento oblíquo | a preposição é pedida pelo nome e não pelo verbo.
+- Sujeito | o sujeito é «eu».
+= Compara com «Estou certo de que vais gostar» (complemento do adjetivo) e «Gosto de que venhas» (complemento oblíquo).
+? 3 Que palavra introduz a completiva em «Não sei se ela vem»?
++ «Se», conjunção subordinativa completiva | troca-se a oração por «isso»: «Não sei isso.»
+- «Se», conjunção subordinativa condicional | não há nenhuma condição.
+- «Se», pronome pessoal reflexo | não se refere ao sujeito.
+- «Se», partícula apassivante | a frase não é passiva.
+= Depois de «saber», «perguntar» e «ver», «se» costuma introduzir uma interrogativa indireta.
+@ mg08 c-gr-infinitivas
+? 3 Em «É preciso estudar todos os dias», que função tem «estudar todos os dias»?
++ Sujeito | «Isso é preciso.»
+- Complemento direto | «ser» não pede complemento direto.
+- Predicativo do sujeito | esse é «preciso».
+- Modificador da frase | não se pode tirar.
+= É uma substantiva completiva não finita infinitiva. Vem depois do verbo, mas é o sujeito.
+@ mg08 c-gr-rel-sem-ant
+? 3 Em «Admiro quem ajuda os outros», «quem» tem um antecedente na frase?
++ Não; por isso, a oração é substantiva relativa | equivale a «as pessoas que ajudam».
+- Sim, é «os outros» | «os outros» é complemento direto de «ajuda».
+- Sim, é o sujeito «eu» | não é retomado por «quem».
+- Não; por isso, a oração é adverbial | tem função de complemento direto.
+= As relativas sem antecedente fazem o papel de um nome. As com antecedente fazem o papel de um adjetivo.
+@ mg09 c-gr-relativas
+? 3 «Os políticos que mentem devem sair» e «Os políticos, que mentem, devem sair». Qual das frases acusa todos?
++ A segunda | a explicativa diz que todos mentem.
+- A primeira | a restritiva fala só dos que mentem.
+- As duas | a primeira escolhe uma parte.
+- Nenhuma | a segunda faz uma acusação geral.
+= Duas vírgulas podem mudar uma opinião justa numa injustiça.
+@ mg09 c-gr-relativos
+? 3 Completa: «O livro ___ te falei está esgotado.»
++ de que | fala-se de um livro: a preposição vai com o relativo.
+- que | é frequente na fala, mas falta a preposição pedida pelo verbo.
+- cujo | indica posse e pede um nome a seguir.
+- o qual | também precisava da preposição: «do qual».
+= Faz a frase simples: «Falei-te do livro.» A preposição que lá aparece tem de ficar.
+? 3 Junta as frases com «cujo»: «Li um autor. Os livros dele foram proibidos.»
++ Li um autor cujos livros foram proibidos. | concorda com «livros» e não leva artigo.
+- Li um autor cujo os livros foram proibidos. | não se usa artigo depois de «cujo».
+- Li um autor que os livros dele foram proibidos. | é uma construção da fala.
+- Li um autor cujo livros foram proibidos. | falta a concordância no plural.
+= «Cujo» concorda com o que vem a seguir, a coisa possuída, e não com quem a possui.
+@ mg10 c-gr-causal-final
+? 3 «Trabalha para viajar» e «Trabalha por gostar». O que indicam as duas orações?
++ Uma finalidade e uma causa | o que se quer e o motivo.
+- Duas finalidades | «por gostar» é a razão.
+- Duas causas | «para viajar» é o objetivo.
+- Uma causa e uma finalidade | está trocado.
+= A finalidade está no futuro («a fim de»); a causa já existe («porque gosta»).
+@ mg10 c-gr-temporal
+? 3 Em «Enquanto uns trabalham, outros descansam», «enquanto» pode ter dois valores. Quais?
++ Tempo e contraste | ao mesmo tempo, e em oposição.
+- Causa e condição | não explica nem põe condições.
+- Fim e consequência | nenhum dos dois.
+- Lugar e modo | nenhum dos dois.
+= Quando os sujeitos fazem coisas opostas, o valor de contraste ganha força.
+@ mg10 c-gr-concess-cond
+? 3 Transforma «Estava doente, mas foi à escola» numa frase com subordinada concessiva.
++ Embora estivesse doente, foi à escola. | «embora» pede o conjuntivo.
+- Embora estava doente, foi à escola. | o verbo tem de estar no conjuntivo.
+- Porque estava doente, foi à escola. | passa a causal e fica sem sentido.
+- Se estivesse doente, iria à escola. | passa a condicional.
+= A ideia de oposição mantém-se; muda a estrutura, de coordenada para subordinada.
+@ mg10 c-gr-consec-compar
+? 3 «Correu mais do que eu» e «Correu tanto que caiu». Que relação há em cada frase?
++ Comparação e consequência | «mais do que» e «tanto que».
+- Consequência e comparação | está trocado.
+- Causa e consequência | a primeira não dá uma causa.
+- Comparação e finalidade | não caiu de propósito.
+= Na comparativa, o verbo costuma ficar subentendido: «mais do que eu (corri)».
+@ mg11 c-gr-tempos
+? 3 «Se eu tivesse estudado, teria passado.» O que diz esta frase sobre a realidade?
++ Não estudei e não passei | é uma hipótese que já não se pode cumprir.
+- Estudei e não passei | «se tivesse» diz que não aconteceu.
+- Ainda posso estudar e passar | seria «se eu estudar, passo».
+- Não sei se estudei | quem fala sabe bem que não.
+= Mais-que-perfeito do conjuntivo e condicional composto: a condição irreal do passado.
+@ mg11 c-gr-valor-temporal
+? 3 «Em 1755, um terramoto destrói Lisboa.» Porque está o verbo no presente?
++ É o presente histórico | aproxima do leitor um facto passado.
+- Porque aconteceu há pouco tempo | foi há mais de dois séculos.
+- Porque é uma verdade de sempre | é um facto único.
+- Por erro do autor | é um uso correto e frequente.
+= O tempo verbal e o tempo real nem sempre coincidem. «Amanhã vou ao cinema» usa o presente para falar do futuro.
+@ mg11 c-gr-aspeto
+F 3 «A água ferve a 100 graus» tem valor aspetual perfetivo.
+= Tem valor genérico: vale sempre, sem princípio nem fim. Perfetivo seria «A água já ferveu».
+@ mg11 c-gr-modal
+? 3 «Que pena não teres vindo!» Que modalidade exprime esta frase?
++ Apreciativa | quem fala avalia o que aconteceu.
+- Deôntica | não obriga nem autoriza.
+- Epistémica | não fala de certeza nem de dúvida.
+- Nenhuma | mostra bem a atitude de quem fala.
+= Epistémica: o que sei. Deôntica: o que se deve ou pode. Apreciativa: o que acho disso.
+@ mg12 c-gr-colocacao
+? 3 Qual é a frase com o pronome no lugar certo?
++ Ninguém me disse nada. | a negação puxa o pronome para antes do verbo.
+- Ninguém disse-me nada. | depois de «ninguém» é próclise.
+- Não esqueças-te do casaco. | devia ser «não te esqueças».
+- Sei que viram-nos ontem. | na subordinada, devia ser «nos viram».
+= Puxam o pronome: negações, «que», «quando», «se», «já», «também», «só», e palavras interrogativas.
+? 3 Põe o pronome em «Daremos o livro à Ana» (o livro > o; à Ana > lhe).
++ Dar-lho-emos | os dois pronomes contraem-se e entram no meio do verbo.
+- Daremos-lho | com o futuro, usa-se a mesóclise.
+- Lho daremos | a frase não pode começar por um pronome átono.
+- Dar-lhe-o-emos | «lhe» e «o» contraem-se em «lho».
+= Com «Não», já seria «Não lho daremos»: a negação evita a mesóclise.
+@ mg12 c-gr-formas-pron
+? 3 «Vocês fizeram o trabalho?» Qual é a resposta certa?
++ Fizemo-lo ontem. | cai o «s» de «fizemos» e o pronome passa a «lo».
+- Fizemos-lo ontem. | o «s» tem de cair.
+- Fizemo-no ontem. | «no» usa-se depois de som nasal.
+- Fizémo-lo ontem. | «fizemo-lo» não leva acento.
+= Depois de -r, -s, -z: lo, la. Depois de som nasal: no, na («fizeram-no»).
+@ mg13 c-gr-virgula
+? 3 Em que frase a vírgula está errada?
++ Os alunos do 12.º ano, organizaram a festa. | separa o sujeito do verbo.
+- No fim do ano, os alunos organizaram a festa. | o modificador vem no início.
+- Os alunos, cansados, organizaram a festa. | isola um modificador apositivo.
+- Os alunos organizaram a festa, mas não ganharam dinheiro. | antes da adversativa.
+= Por mais comprido que seja o sujeito, não se separa do verbo com uma vírgula sozinha.
+E 3 «Vamos comer avó» e «Vamos comer, avó». Explica o papel da vírgula e dá outro exemplo em que ela muda o sentido.
+m Na segunda frase, a vírgula isola «avó», que é um vocativo: estamos a chamá-la para comer. Sem vírgula, «avó» fica como complemento direto, e a frase diz que a vamos comer. Outro exemplo: «Não, quero sair» e «Não quero sair». Na primeira, a pessoa quer sair; na segunda, não quer.
+c Vocativo, com vírgula | vocativo, chama, isola, dirig
+c Complemento direto, sem vírgula | complemento direto, comer a avo, vamos come-la, objeto
+c Outro exemplo com mudança de sentido | nao, exemplo, por exemplo, outro, ,
+= O vocativo fica sempre entre vírgulas, ou com uma se estiver no início ou no fim.
+@ mg14 c-gr-homofonas
+? 3 Completa: «___ duas semanas que não vejo a Rita, que foi ___ Porto e volta daqui ___ três dias.»
++ Há, ao, a | tempo passado com «haver»; contração; tempo futuro com «a».
+- À, ao, há | o primeiro é do verbo «haver» e o último é uma preposição.
+- Há, há, a | «foi ao Porto»: contração de «a» com «o».
+- A, ao, há | o tempo que passou escreve-se com «há».
+= «Há» troca-se por «faz». «Daqui a três dias» não se pode trocar por «faz».
+? 3 Em que frase está tudo bem escrito?
++ Se não te despachares, ficas sem lugar. | é uma condição: «se» mais «não».
+- Senão vieres, ficas sem jantar. | é uma condição: «se não vieres».
+- Despacha-te, se não perdes o comboio. | tem o sentido de «caso contrário»: «senão».
+- Não fez outra coisa se não rir. | tem o sentido de «a não ser»: «senão».
+= «Se não» separa-se quando podes meter uma palavra no meio: «se (tu) não vieres».
+@ mg14 c-gr-formas-verbais
+? 3 Qual é a frase correta?
++ Se ele vir o aviso, telefona. | futuro do conjuntivo de «ver».
+- Se ele ver o aviso, telefona. | «ver» é o infinitivo.
+- Quando ele vir de férias, falamos. | aqui o verbo é «vir», e o futuro do conjuntivo é «vier».
+- Oxalá ele vem amanhã. | «oxalá» pede o conjuntivo: «venha».
+= Ver: se eu vir. Vir: se eu vier. É um dos erros mais comuns.
+@ mg15 c-gr-discurso
+? 3 O professor disse: «Tragam amanhã os livros.» Como fica no discurso indireto?
++ O professor disse que trouxessem no dia seguinte os livros. | o imperativo passa a conjuntivo.
+- O professor disse que trazem amanhã os livros. | perde a ordem e mantém o deítico.
+- O professor disse que traziam no dia seguinte os livros. | passa a ser uma informação e não uma ordem.
+- O professor disse para trazer amanhã os livros. | mantém «amanhã».
+= Também se podia usar «pediu que» ou «mandou que», para mostrar melhor a intenção.
+@ mg16 c-gr-analise
+? 3 «Como não chovia, o Rui, que tinha saudades do mar, foi à praia.» Quantas orações há e qual é a subordinante?
++ Três; «o Rui foi à praia» | uma causal e uma relativa explicativa dependem dela.
+- Três; «Como não chovia» | é a causal, que depende da principal.
+- Duas; «o Rui, que tinha saudades do mar» | aí está a relativa, e falta uma oração.
+- Quatro; «foi à praia» | são três verbos conjugados.
+= Conta os verbos (chovia, tinha, foi), tira as subordinadas e vê o que fica de pé sozinho.
+? 3 Que função tem o pronome «lhe» em «Doeu-lhe que não o tivessem convidado», e qual é o sujeito de «doeu»?
++ Complemento indireto; «que não o tivessem convidado» | «Isso doeu-lhe.»
+- Sujeito; «que não o tivessem convidado» | «lhe» nunca é sujeito.
+- Complemento direto; «ele» | «lhe» é indireto.
+- Complemento indireto; subentendido, «eles» | «eles» é o sujeito de «tivessem convidado».
+= Troca a oração por «isso» e a frase fica clara.
+E 3 Analisa a frase «Os livros que me emprestaste ajudaram-me muito»: indica o sujeito, a oração relativa com a sua função e a função dos dois «me».
+m O sujeito é «Os livros que me emprestaste». A oração «que me emprestaste» é subordinada adjetiva relativa restritiva e tem a função de modificador do nome restritivo, porque diz de que livros se trata. O primeiro «me» é complemento indireto de «emprestaste»: emprestaste a mim, «emprestaste-lhe». O segundo «me» é complemento direto de «ajudaram»: «ajudaram-no».
+c Sujeito com a oração incluída | os livros que me emprestaste, sujeito
+c Relativa restritiva, modificador restritivo do nome | restritiv, relativa, modificador
+c Primeiro «me»: complemento indireto | indireto, a mim, lhe
+c Segundo «me»: complemento direto | direto, ajudaram-no, ajudaram-o, ajudaram-na
+= O mesmo pronome pode ter funções diferentes. Passa-o à 3.ª pessoa: «lhe» ou «o».

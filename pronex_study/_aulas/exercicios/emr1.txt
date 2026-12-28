@@ -1,0 +1,251 @@
+%fonte programa
+@ n1 c-perguntas
+? 3 «De que é feita a chuva?» e «Porque vale a pena viver?» Que diferença há entre as duas perguntas?
++ A primeira resolve-se a observar; a segunda pede um sentido | uma é empírica, a outra é existencial.
+- A primeira é importante; a segunda é uma perda de tempo | as duas são importantes, em planos diferentes.
+- A primeira tem muitas respostas; a segunda tem só uma | é mais o contrário.
+- A primeira é religiosa; a segunda é científica | está trocado.
+= Uma pergunta de sentido não se fecha com uma medida. Responde-se com razões, com a experiência e com aquilo em que se acredita.
+? 3 Num livro da Bíblia, Qohélet, um sábio que teve tudo, conclui: «tudo é vaidade». O que faz este texto numa coleção de livros religiosos?
++ Leva a sério a pergunta pelo sentido, sem a esconder | a fé bíblica inclui a dúvida e a busca.
+- Prova que o autor deixou de acreditar em Deus | o livro termina a falar do temor de Deus.
+- Ensina que se deve gozar a vida sem pensar em mais nada | fala da alegria como dom, mas não fica por aí.
+- Foi posto lá por engano e nunca foi lido nas comunidades | é lido há muitos séculos.
+= Qohélet é o nome hebraico do livro de Eclesiastes. «Vaidade» traduz uma palavra que quer dizer sopro ou vapor.
+@ n1 c-dignidade
+? 3 Kant diz que uma pessoa não tem preço, tem dignidade. O Génesis diz que é imagem de Deus. O que têm em comum e o que as separa?
++ Dão à pessoa um valor que não depende do que faz; diferem no fundamento | um na razão, o outro em Deus.
+- Dizem que só os crentes têm dignidade; diferem na linguagem | nenhum dos dois o diz.
+- Dão valor às pessoas úteis; diferem no critério de utilidade | os dois recusam medir pela utilidade.
+- Chegam a conclusões opostas a partir da mesma razão | é ao contrário: conclusões próximas, razões diferentes.
+= É por isso que crentes e não crentes podem assinar juntos a Declaração Universal dos Direitos Humanos (1948).
+E 3 «Uma pessoa em coma já não tem dignidade, porque não pensa nem decide.» Responde a esta frase na perspetiva cristã e com uma razão que um não crente aceite.
+m Na perspetiva cristã, a dignidade não vem do que a pessoa consegue fazer. Vem de ser criada à imagem de Deus, e isso não se perde com a doença. Um não crente pode dar outra razão: se a dignidade dependesse de pensar e decidir, também os bebés e as pessoas a dormir a perdiam, e os mais fracos ficavam sem proteção. Por isso, faz mais sentido dizer que a dignidade é de todo o ser humano.
+c Razão cristã: criada à imagem de Deus, valor que não se perde | imagem de deus, criad, deus, nao se perde, dom
+c Razão que não depende da fé | bebe, dormir, dorm, direitos, qualquer pessoa, todos, humano, fraco, protec, igual
+c Critica o critério da frase | nao depende, capacidade, consegue fazer, util, pensar, decidir
+= Uma resposta forte mostra o que aconteceria se levássemos a frase a sério noutros casos.
+@ m16 c-pecado
+? 3 No relato de Génesis 3, Adão culpa Eva e Eva culpa a serpente. O que mostra o texto sobre o mal?
++ Que quem falha tende a fugir da responsabilidade | a culpa passa de mão em mão e a relação parte-se.
+- Que o mal é sempre culpa de outra pessoa | o texto mostra a fuga, não a aprova.
+- Que Deus não sabia o que tinha acontecido | a pergunta «onde estás?» chama à resposta.
+- Que os animais também cometem pecados | a serpente é uma figura do relato.
+= A rutura atinge quatro relações: com Deus, com o outro, consigo mesmo (a vergonha) e com a terra.
+F 3 Na perspetiva cristã, ter uma tentação já é cometer um pecado.
+= Segundo os Evangelhos, Jesus foi tentado e não pecou. O pecado está em consentir e não em sentir.
+@ m1 c-revelacao
+? 3 Uma pessoa vê um céu estrelado e pensa em Deus. Outra lê os Evangelhos e pensa em Jesus. Como distingue a teologia estas duas situações?
++ Revelação geral e revelação especial | uma pela criação, a outra pela história e pela Escritura.
+- Revelação falsa e revelação verdadeira | a teologia cristã aceita as duas.
+- Revelação antiga e revelação moderna | não é uma questão de datas.
+- Inspiração e tradução | são outros temas.
+= Para a teologia cristã, a primeira sugere que há um Criador; só a segunda diz quem ele é e o que fez.
+@ m1 c-autoridade
+? 3 Católicos e evangélicos leem a Bíblia como Palavra de Deus. Onde está a principal diferença sobre a autoridade?
++ No lugar da Tradição e do Magistério | para os católicos, interpretam com a Escritura; para os evangélicos, a Escritura é a norma suprema.
+- No número de deuses em que acreditam | os dois são monoteístas.
+- Na existência histórica de Jesus | os dois a afirmam.
+- Na importância de ler a Bíblia | os dois a recomendam.
+= «Sola Scriptura» não quer dizer «só leio a Bíblia». Quer dizer que nada está acima dela.
+@ m2 c-canone
+? 3 Porque têm as Bíblias católicas mais livros no Antigo Testamento do que as protestantes?
++ Seguem a tradição da Bíblia grega dos Setenta; as protestantes seguem o cânone hebraico | é uma diferença com raízes antigas.
+- Os católicos escreveram livros novos no século XVI, durante o Concílio de Trento | Trento confirmou livros já lidos há séculos.
+- Os protestantes perderam alguns livros durante as guerras de religião na Alemanha | foi uma decisão sobre o cânone.
+- Os livros a mais são os Evangelhos, que os protestantes leem à parte | os Evangelhos são iguais nas duas.
+= Chamam-se deuterocanónicos (católicos) ou apócrifos (protestantes): Tobias, Judite, Sabedoria, Ben Sira, Baruc, 1 e 2 Macabeus e partes de Ester e Daniel.
+@ m2 c-texto
+? 3 Não temos nenhum original dos livros da Bíblia, só cópias. Como é que os especialistas procuram o texto mais antigo?
++ Comparam muitos manuscritos e explicam as diferenças | é a crítica textual.
+- Escolhem a tradução mais bonita | a beleza não é critério.
+- Confiam no manuscrito mais bem conservado | pode ser recente e ter erros.
+- Perguntam às igrejas qual preferem | não se decide por votação.
+= Dois critérios: a leitura mais difícil costuma ser a mais antiga (os copistas simplificam), e a que melhor explica como nasceram as outras.
+@ m11 c-leitura
+T 3 Lê esta parábola (texto adaptado de Lucas 10).
+> Um homem descia de Jerusalém para Jericó e caiu nas mãos de assaltantes, que o deixaram meio morto. Passou por ali um sacerdote, viu-o e seguiu pelo outro lado. O mesmo fez um levita. Mas um samaritano, que ia de viagem, encheu-se de compaixão, tratou-lhe as feridas, levou-o a uma estalagem e pagou as despesas. «Qual destes três foi o próximo daquele homem?», perguntou Jesus.
+? 3 Porque era o samaritano uma escolha chocante para quem ouvia a história?
++ Judeus e samaritanos desprezavam-se | o herói é aquele de quem ninguém esperava nada de bom.
+- Os samaritanos eram conhecidos por serem ricos | não é o que choca.
+- Os samaritanos eram os sacerdotes do templo | o sacerdote é outra personagem.
+- Um samaritano não podia viajar | podia.
+= Sem conhecer o contexto, perde-se a força da parábola. «Bom samaritano» seria, para aqueles ouvintes, quase uma contradição.
+? 3 Perguntaram a Jesus «quem é o meu próximo?». Que mudança faz ele na pergunta?
++ De «quem devo amar?» para «de quem me faço próximo?» | deixa de haver uma lista de quem merece.
+- De «quem é o próximo?» para «quem é o culpado?» | não procura os assaltantes.
+- De uma pergunta sobre pessoas para uma sobre dinheiro | as despesas são um pormenor.
+- Não muda nada; responde com uma definição | responde com uma história e outra pergunta.
+= A parábola não define o próximo: põe o ouvinte no lugar de quem passa.
+E 3 Conta uma situação de hoje com a mesma estrutura da parábola e explica quem seria o «samaritano».
+m Numa paragem, um rapaz cai e fica no chão. Passa um grupo da escola que o conhece e ninguém para, porque está atrasado. Passa um professor e diz que alguém há de tratar disso. Para um homem que os outros evitam, um sem-abrigo, que fica com ele e pede ajuda. O «samaritano» é o sem-abrigo: aquele de quem ninguém esperava ajuda. A história mostra que o próximo é quem age, e não quem tem o título certo.
+c Alguém precisa de ajuda e pessoas de quem se esperava não param | cai, caiu, ferid, precis, passa, nao para, ignor
+c Quem ajuda é alguém desprezado ou inesperado | sem-abrigo, imigrante, estrangeir, evit, despreza, ninguem esperava, rival, inimig, preconceit
+c Explica o sentido | proximo, quem age, compaix, preconceito, titulo, nao importa
+= O que faz uma boa atualização é manter o choque: o «samaritano» tem de ser alguém que incomode.
+@ m3 c-pentateuco
+? 3 A Bíblia começa com dois relatos da criação (Gn 1 e Gn 2) com ordens e estilos diferentes. O que se conclui daí?
++ Que cada um quer ensinar uma coisa, e não descrever um processo | um fala da ordem do mundo, o outro da relação entre pessoas.
+- Que um dos dois é falso e devia ser retirado das Bíblias de hoje | foram postos lado a lado de propósito.
+- Que o autor se enganou na ordem e não reviu o que escreveu | é uma hipótese pouco séria para um texto tão cuidado.
+- Que a criação aconteceu duas vezes, em épocas separadas | não é o que dizem os textos.
+= O primeiro é solene, por dias, e acaba no descanso; o segundo põe em cena o ser humano, o jardim e o encontro.
+@ m3 c-lei
+? 3 «Olho por olho» parece uma vingança. Porque era, no seu tempo, um limite?
++ Proibia responder com um mal maior do que o recebido | punha uma medida à vingança.
+- Obrigava a vítima a vingar-se sempre, mesmo que não quisesse | é um limite e não um dever.
+- Só se aplicava aos médicos que tratavam os olhos | é uma expressão geral.
+- Era uma metáfora sobre a inveja entre vizinhos | é uma regra de justiça.
+= Chama-se lei de talião. No Sermão da Montanha, Jesus vai mais longe: pede que não se responda ao mal com o mal.
+? 3 Os Dez Mandamentos começam por lembrar a saída do Egito. Que sentido dá isto às regras que se seguem?
++ São a maneira de um povo libertado viver em liberdade | primeiro vem a libertação e depois a lei.
+- São o preço que o povo tem de pagar para sair do Egito | já tinha saído.
+- São leis egípcias traduzidas para hebraico | são dadas depois da saída.
+- São conselhos que só valem no deserto | são base da aliança.
+= A ordem conta: «Eu te tirei da escravidão» vem antes de «não matarás».
+@ m4 c-historicos
+? 3 O livro de Rute conta a história de uma estrangeira que se torna bisavó do rei David. Que ideia corrige este livro?
++ Que só quem nasce no povo faz parte dele | uma moabita é exemplo de fidelidade.
+- Que os reis de Israel eram sempre justos | não fala do governo dos reis.
+- Que as mulheres não trabalhavam no campo | Rute apanha espigas.
+- Que Moab ficava longe de Belém | não é o assunto.
+= Rute mostra que a história de Israel passa por quem vem de fora. No Evangelho de Mateus, aparece na genealogia de Jesus.
+@ m4 c-arqueologia
+? 3 A estela de Tel Dan, do século IX a.C., fala da «casa de David». O que prova esta pedra?
++ Que, pouco mais de um século depois, um inimigo conhecia uma dinastia com esse nome | é um dado sobre a dinastia.
+- Que todos os episódios contados sobre o rei David aconteceram tal como estão escritos | não fala deles.
+- Que David escreveu os Salmos com a sua própria mão, no palácio | não refere os Salmos.
+- Que os livros bíblicos foram copiados a partir de inscrições em pedra | não há sinal disso.
+= A arqueologia confirma contextos e, às vezes, nomes. Não prova nem desmente a fé.
+@ m5 c-poeticos
+? 3 No livro de Job, os amigos garantem-lhe que, se sofre, é porque pecou. O que diz o livro sobre esta explicação?
++ Rejeita-a | no fim, Deus diz que os amigos não falaram bem.
+- Confirma-a | Job é apresentado como justo desde o início.
+- Não toma posição sobre ela | o final desautoriza os amigos.
+- Aplica-a só aos amigos | não diz que vão sofrer por castigo.
+= Job não recebe uma explicação para o que lhe aconteceu; recebe um encontro. O livro desfaz a ideia de que todo o sofrimento é castigo.
+? 3 «O Senhor é o meu pastor, nada me faltará.» Como se deve ler esta frase do Salmo 23?
++ Como uma imagem de confiança | a poesia diz a verdade através de metáforas.
+- Como um relato sobre a profissão de Deus | seria ler a metáfora à letra.
+- Como uma promessa de que nunca se terá problemas | o salmo fala também do vale escuro.
+- Como um conselho para criar ovelhas | é uma oração.
+= Saber que género se está a ler muda a pergunta que se faz ao texto.
+@ m5 c-profetas
+T 3 Lê estas palavras do profeta Amós, dirigidas a um país rico e muito religioso (texto adaptado de Amós 5 e 8).
+> Detesto as vossas festas. Afastai de mim o barulho dos vossos cânticos. Que o direito corra como as águas, e a justiça como um rio que não seca! Ouvi, vós que esmagais os pobres e dizeis: «Quando passará a festa, para vendermos o trigo? Vamos diminuir as medidas, aumentar os preços e falsificar as balanças.»
+? 3 Porque recusa Deus as festas, segundo Amós?
++ Porque quem canta no culto engana os pobres no mercado | o culto sem justiça é falso.
+- Porque os cânticos eram mal cantados | não é uma questão de música.
+- Porque as festas eram de outra religião | eram as festas do seu povo.
+- Porque se gastava demasiado dinheiro nas festas | a crítica é à exploração.
+= Para os profetas, não há fé verdadeira sem justiça. A crítica dirige-se aos de dentro.
+? 3 A fala dos comerciantes está entre aspas, na primeira pessoa. Que efeito tem?
++ Denunciam-se com as suas próprias palavras | o ouvinte ouve a ganância a falar.
+- Mostra que o profeta concorda com eles | é uma denúncia.
+- Prova que o texto foi escrito por comerciantes | o profeta dá-lhes a voz para os criticar.
+- Torna o texto mais difícil de compreender | torna-o mais vivo.
+= É um recurso forte: em vez de os acusar, deixa-os falar.
+@ m6 c-contexto-nt
+? 3 «Dai a César o que é de César.» A pergunta feita a Jesus sobre o imposto era uma armadilha. Porquê?
++ Um «sim» irritava o povo; um «não» levava a uma queixa aos romanos | as duas respostas eram perigosas.
+- Porque ninguém sabia quanto era o imposto a pagar | não era a dificuldade.
+- Porque Jesus não tinha moeda para pagar | pediu que lhe mostrassem uma.
+- Porque os romanos não cobravam impostos na Judeia | cobravam, e era por isso que a pergunta queimava.
+= A moeda tinha a imagem do imperador. Jesus responde com outra pergunta: e o que tem a imagem de Deus?
+@ m6 c-evangelhos
+? 3 Mateus começa com uma genealogia, Marcos com João Batista, Lucas com o nascimento e João com «No princípio era o Verbo». Porquê?
++ Cada um escolhe o início que serve o que quer mostrar | são retratos, com pontos de vista diferentes.
+- Cada um só conhecia uma parte da vida de Jesus | não chega para explicar inícios tão pensados.
+- Três deles enganaram-se e só um está certo | não são versões de um mesmo relatório.
+- Foram escritos pela mesma pessoa em quatro fases da vida | têm autores e públicos diferentes.
+= Mateus liga Jesus a Abraão e a David; João leva a origem dele para antes da criação.
+? 3 O episódio da mulher que enxugou os pés de Jesus é contado de formas diferentes. Como trabalha um historiador com estas diferenças?
++ Compara as versões e procura a intenção de cada autor | as diferenças também são informação.
+- Junta tudo numa só história e apaga o que não encaixa | perde o que cada um quis dizer.
+- Rejeita tudo, porque testemunhos diferentes são sempre falsos | testemunhas verdadeiras também divergem.
+- Escolhe a versão mais comovente | não é um critério histórico.
+= Os três primeiros evangelhos chamam-se sinóticos, porque se podem ler lado a lado.
+@ m7 c-epistolas
+? 3 Paulo escreve a Filémon e pede-lhe que receba Onésimo, um escravo que fugira, «já não como escravo, mas como irmão». O que há de novo neste pedido?
++ Muda a relação entre os dois, e isso mina a escravatura por dentro | um irmão não se possui.
+- Declara o fim da escravatura em todo o Império Romano | não tem esse poder nem o diz.
+- Manda castigar Onésimo por ter fugido ao seu dono | pede que seja bem recebido.
+- Proíbe os cristãos de terem amigos de outra condição social | é o contrário.
+= A carta foi usada mais tarde pelos dois lados do debate. Os abolicionistas sublinharam a palavra «irmão».
+@ m7 c-apocalipse
+? 3 O Apocalipse foi escrito a comunidades perseguidas e está cheio de símbolos. Que função tinham para esses leitores?
++ Dar esperança e criticar o Império sem o nomear | «Babilónia» era uma maneira de dizer Roma.
+- Dar as datas exatas do fim do mundo | o próprio Novo Testamento diz que ninguém as sabe.
+- Ensinar a história da cidade de Babilónia | Babilónia é uma imagem.
+- Divertir as crianças com monstros | é um texto de resistência.
+= A palavra «apocalipse» quer dizer revelação e não catástrofe.
+@ n2 c-etica
+? 3 Um amigo diz-te que copiou no exame e pede segredo. Outro colega vai perder uma bolsa por causa disso. Que valores estão em conflito?
++ A lealdade e a justiça | guardar o segredo ou proteger quem é prejudicado.
+- A coragem e a beleza | a beleza não está em jogo.
+- A saúde e a riqueza | não são os valores em causa.
+- Nenhum: basta seguir a regra | é por haver dois valores que é difícil.
+= Um dilema moral não se resolve só com uma regra. Pede que se pesem os valores e as consequências para cada pessoa.
+E 3 Aplica a Regra de Ouro ao caso anterior: «Fazei aos outros o que quereis que vos façam.» Chega para decidir?
+m A Regra de Ouro ajuda a mudar de lugar. No lugar do amigo, queria que guardassem o meu segredo. No lugar do colega, queria que alguém dissesse a verdade. A regra dá respostas diferentes conforme a pessoa em que penso, por isso não chega sozinha. Mostra-me que tenho de pensar em todos os afetados. Eu falava primeiro com o amigo, para ele próprio corrigir o que fez.
+c Põe-se no lugar do amigo | amigo, segredo, no lugar
+c Põe-se no lugar do colega prejudicado | colega, bolsa, prejudicad, injust
+c Avalia o limite da regra e propõe uma saída | nao chega, limite, depende, todos, falava, falar, convencer, assumir
+= A Regra de Ouro existe em muitas tradições: no judaísmo, no islão, no budismo, no confucionismo.
+@ n2 c-consciencia
+? 3 «Fiz o que a minha consciência mandou.» Porque é que isto não prova que a ação foi boa?
++ Porque a consciência pode estar mal formada | é preciso segui-la e também educá-la.
+- Porque ninguém tem consciência | é uma experiência comum a todos.
+- Porque só os padres sabem o que é o bem | a tradição cristã reconhece a consciência de cada um.
+- Porque a consciência diz sempre o contrário do bem | muitas vezes acerta.
+= A tradição cristã diz duas coisas ao mesmo tempo: não se deve agir contra a consciência, e tem-se o dever de a formar.
+@ n2 c-amor
+T 3 Lê este texto de Paulo (1 Coríntios 13, texto adaptado).
+> O amor é paciente, o amor é prestável. Não é invejoso, não se enche de orgulho. Não procura o seu próprio interesse, não se irrita, não guarda ressentimento. Não se alegra com a injustiça, alegra-se com a verdade. Tudo desculpa, tudo acredita, tudo espera, tudo suporta.
+? 3 O texto descreve o amor com verbos e atitudes. O que mostra esta escolha?
++ Que o amor se vê no que se faz | mais do que num sentimento passageiro.
+- Que o amor é uma emoção que não se controla | as atitudes dependem de uma decisão.
+- Que o amor só existe entre marido e mulher | Paulo escreve a uma comunidade inteira.
+- Que o amor é impossível de viver | é apresentado como caminho.
+= A palavra grega é «agápê»: um amor que quer o bem do outro.
+? 3 Alguém usa «tudo suporta» para dizer que se deve aceitar uma relação com violência. Que resposta está no próprio texto?
++ «Não se alegra com a injustiça» | o amor não pede que se aceite ser maltratado.
+- «Tudo desculpa» | seria repetir o mesmo erro de leitura.
+- «É paciente» | a paciência não obriga a ficar em perigo.
+- «Não é invejoso» | não responde à questão.
+= Ler uma frase fora do seu contexto pode fazer mal a alguém. Quem vive uma situação de violência deve procurar ajuda: em Portugal, a linha 800 202 148 é gratuita e funciona 24 horas.
+@ m23 c-casamento
+? 3 Efésios 5 pede aos maridos que amem a mulher «como Cristo amou a Igreja». O que tinha isto de novo numa sociedade em que o marido mandava em tudo?
++ Dava ao mais forte o dever de se entregar | o modelo é o de quem serve.
+- Dava ao marido ainda mais poder sobre a mulher | o modelo é o de quem dá a vida.
+- Proibia as mulheres de falar com os maridos | não o diz.
+- Dizia que o casamento não tinha importância | dá-lhe um valor muito alto.
+= Há duas leituras entre os evangélicos: uma fala de papéis diferentes (complementarista), outra de igualdade em tudo (igualitária). As duas recusam o domínio.
+@ n3 c-atributos
+? 3 Dizer «Deus é pai» é dizer que Deus é como os pais humanos em tudo?
++ Não: é uma analogia, com semelhanças e diferenças | aponta para o cuidado, sem os limites de um pai humano.
+- Sim: a palavra tem de querer dizer sempre o mesmo | seria linguagem unívoca.
+- Não: a palavra não quer dizer nada quando se fala de Deus | seria linguagem equívoca.
+- Sim: Deus tem corpo e idade como os pais | a tradição cristã diz que é espírito.
+= Tomás de Aquino distingue três usos: unívoco (igual), equívoco (sem relação) e analógico (parecido em parte).
+@ m14 c-trindade
+? 3 «Deus é como a água: às vezes é gelo, às vezes líquido, às vezes vapor.» Que erro sugere esta comparação?
++ O modalismo: um só que muda de forma | na doutrina cristã, Pai, Filho e Espírito existem ao mesmo tempo.
+- O arianismo: o Filho foi criado pelo Pai | a comparação não o diz.
+- O triteísmo: há três deuses | a água é uma só, por isso o erro é outro.
+- Nenhum: é a comparação usada pelos concílios | os concílios não a usaram.
+= Todas as comparações falham em algum ponto. É útil saber em qual.
+@ m15 c-cristo
+? 3 Porque insistiu o Concílio de Calcedónia (451) em que Cristo é «verdadeiro Deus e verdadeiro homem»?
++ Porque negar um dos lados mudava o sentido da salvação | se não é homem, não nos representa; se não é Deus, não salva.
+- Porque o imperador romano queria ser tratado como um deus | não era essa a questão.
+- Porque era preciso escolher entre os quatro Evangelhos | já estavam no cânone.
+- Porque os historiadores duvidavam de que Jesus tivesse existido | não era a discussão do século V.
+= Calcedónia não explica como é possível. Põe limites: «sem confusão, sem mudança, sem divisão, sem separação».
+@ m15 c-cruz
+? 3 A cruz era o castigo dos escravos e dos rebeldes. Porque escolheram os cristãos este sinal?
++ Porque viram nele o amor levado até ao fim e a vitória sobre a morte | mudaram o sentido de um sinal de vergonha.
+- Porque era já um sinal de honra entre os romanos do século I | era o mais vergonhoso dos castigos.
+- Porque os primeiros cristãos o desenharam logo em todas as igrejas | a cruz só se torna comum na arte séculos depois.
+- Porque o imperador Nero o mandou usar aos cristãos de Roma | Nero perseguiu-os.
+= Paulo chama à cruz «escândalo» e «loucura» para quem a vê de fora (1 Coríntios 1).

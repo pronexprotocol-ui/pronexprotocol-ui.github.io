@@ -1,0 +1,408 @@
+@ m27 c-fil-autoridade-estado
+T 2 Platão: o que dizem as leis a Sócrates
+> Quem não gosta de nós, as leis, nem da cidade, pode ir para onde quiser e levar o que é seu. Mas quem conhece a maneira como fazemos justiça e governamos a cidade, e mesmo assim fica, assumiu por isso um acordo connosco: o de fazer o que mandamos. Pode ainda convencer-nos de que as nossas ordens são injustas; não as impomos com dureza. (Platão, Críton; texto encurtado)
+? 2 Que tipo de consentimento é este?
++ Tácito | ficar na cidade vale como aceitar as suas leis.
+- Explícito | ninguém assinou nem jurou nada.
+- Forçado | as leis dizem que se pode partir.
+- Hipotético | não se pergunta o que alguém aceitaria; aponta-se o que fez.
+= É um dos textos mais antigos com a ideia de um contrato entre o cidadão e o Estado.
+? 3 Que objeção enfraquece este argumento nos dias de hoje?
++ Muita gente não tem como ir viver para outro país | ficar sem alternativa não é consentir.
+- As leis de hoje são sempre justas | não o são sempre, e isso não responde.
+- Ninguém nasce numa cidade sem querer | nascemos sem escolher, e isso reforça a objeção.
+- Sócrates nunca existiu | a existência dele não decide o argumento.
+= Hume fez uma objeção parecida: seria como dizer que quem foi levado a dormir para um navio aceita o capitão por não saltar ao mar.
+T 2 Hobbes: a vida sem Estado
+> Num tempo em que cada homem é inimigo de cada homem, não há lugar para o trabalho, porque o seu fruto é incerto; não há agricultura, nem navegação, nem edifícios; não há conhecimento da terra, nem artes, nem letras, nem sociedade. E, o que é pior de tudo, há um medo contínuo e o perigo de morte violenta. E a vida do homem é solitária, pobre, má, brutal e curta. (Hobbes, Leviatã, cap. XIII; texto encurtado)
+? 2 Porque não há agricultura no estado de natureza de Hobbes?
++ Porque ninguém tem a certeza de poder colher o que semeia | sem segurança, não compensa trabalhar.
+- Porque as pessoas ainda não sabem semear | não é uma questão de saber.
+- Porque a terra é pobre e não dá nada | não o diz.
+- Porque o soberano proíbe o cultivo | não há soberano.
+= O que falta não é inteligência nem boa terra. É confiança em que os outros não vão roubar.
+? 3 Que solução tira Hobbes desta descrição?
++ Entregar o poder a um soberano forte | o medo de todos resolve-se com um poder acima de todos.
+- Voltar a viver sem leis nem governo | seria voltar à guerra.
+- Dividir o poder por muitos partidos | teme que a divisão traga a guerra de volta.
+- Deixar cada um defender-se como puder | é o próprio problema.
+= Hobbes escreveu em plena guerra civil inglesa. Locke, mais tarde, vai achar o remédio demasiado forte.
+T 2 Locke: só com o meu consentimento
+> Sendo os homens, por natureza, todos livres, iguais e independentes, ninguém pode ser tirado desta condição e sujeito ao poder político de outro sem o seu próprio consentimento. O único modo de alguém renunciar à sua liberdade natural é chegar a acordo com outros homens para se juntarem numa comunidade, com o fim de viverem uns com os outros em conforto, segurança e paz. (Locke, Segundo Tratado do Governo, § 95; texto encurtado)
+? 2 Segundo este texto, o que torna legítimo o poder do Estado?
++ O consentimento dos governados | ninguém manda noutro por natureza.
+- A força de quem governa | a força não cria um direito.
+- A vontade de Deus expressa no rei | Locke combate essa ideia.
+- A antiguidade das tradições | não a refere.
+= Se o poder nasce de um acordo com um fim, perde a razão de ser quando deixa de o cumprir. Daí o direito de resistir a um tirano.
+E 3 Compara o ponto de partida de Hobbes com o de Locke.
+m Os dois imaginam a vida antes do Estado e fazem-no nascer de um acordo. Para Hobbes, esse estado é uma guerra de todos contra todos, em que se vive com medo; por isso, aceita-se um soberano com poder quase absoluto. Para Locke, os homens já são livres, iguais e têm direitos; o que falta é um juiz imparcial. Por isso, o Estado serve para proteger esses direitos e o seu poder é limitado.
+c Em comum: estado de natureza e contrato | contrato, acordo, estado de natureza, consentimento
+c Hobbes: guerra, medo, poder quase absoluto | guerra, medo, absolut, soberano, forte
+c Locke: direitos naturais, poder limitado | direitos, livres, iguais, limitad, propriedade, juiz
+= A imagem que se tem da vida sem Estado decide o Estado que se propõe.
+T 3 Thoreau: a consciência e a lei
+> Deve o cidadão alguma vez, por um só momento ou no mais pequeno grau, entregar a sua consciência a quem faz as leis? Para que tem então cada homem uma consciência? Penso que devemos ser primeiro homens e só depois súbditos. Não é desejável cultivar tanto o respeito pela lei como pelo que é justo. (Thoreau, A Desobediência Civil, 1849)
+? 2 O que defende Thoreau quando a lei e a consciência entram em conflito?
++ Seguir a consciência | «primeiro homens e só depois súbditos».
+- Seguir sempre a lei | critica o respeito pela lei acima do justo.
+- Perguntar à maioria | a maioria também pode estar do lado injusto.
+- Não fazer nada | pede uma ação de acordo com o que é justo.
+= Thoreau recusou pagar um imposto por ser contra a escravatura e a guerra com o México. Passou uma noite preso.
+? 3 «Se cada um só cumprir as leis de que gosta, acaba a vida em comum.» Que resposta é mais forte?
++ A desobediência civil faz-se em público e aceita a pena | quem desobedece assim quer mudar a lei e não fugir dela.
+- As leis não fazem falta nenhuma numa sociedade de pessoas boas | não responde ao problema e é difícil de defender.
+- Quem desobedece tem sempre razão, porque segue a sua consciência | uma consciência também se engana.
+- Ninguém desobedece às leis de que não gosta, por ter medo da multa | é falso e não responde.
+= Gandhi e Martin Luther King leram Thoreau. Os dois insistiram em agir sem violência e às claras.
+@ m27 c-fil-liberdade-democ
+T 2 Rousseau: por toda a parte a ferros
+> O homem nasceu livre e por toda a parte está a ferros. Há quem se julgue senhor dos outros e não deixe de ser mais escravo do que eles. Como se deu esta mudança? Não sei. O que é que a pode tornar legítima? A esta pergunta julgo poder responder. (Rousseau, O Contrato Social, livro I, cap. 1)
+? 2 Que pergunta quer Rousseau responder no livro?
++ O que torna legítimo que haja quem mande | não a história, mas o direito.
+- Quando é que apareceu o primeiro Estado | diz que não sabe.
+- Como podemos voltar a viver nos bosques | não propõe um regresso.
+- Porque é que os homens nascem escravos | diz que nascem livres.
+= Repara na distinção: explicar como uma coisa aconteceu não é justificá-la.
+? 3 Para Rousseau, obedecer à lei que demos a nós próprios é liberdade. Que ideia de liberdade é esta?
++ Positiva | ser livre é governar-se a si próprio, em conjunto com os outros.
+- Negativa | seria apenas não ter ninguém a impedir-nos.
+- Natural | seria fazer tudo o que se deseja e se consegue.
+- Aparente | para Rousseau, é a liberdade verdadeira.
+= Berlin avisou para o risco: alguém pode dizer que sabe qual é a minha «verdadeira» vontade e obrigar-me em nome dela.
+T 2 Mill: quando se pode proibir
+> O único fim para o qual os homens estão autorizados, individual ou coletivamente, a interferir na liberdade de ação de outro é a proteção de si próprios. O único propósito com que se pode exercer legitimamente poder sobre um membro de uma comunidade civilizada, contra a sua vontade, é evitar danos aos outros. O seu próprio bem, físico ou moral, não é razão suficiente. (Mill, Sobre a Liberdade)
+? 2 Segundo este princípio, qual destas leis é mais difícil de justificar?
++ Obrigar um adulto a fazer dieta para não adoecer | o dano é sobretudo para ele próprio.
+- Proibir que se conduza depois de beber álcool | põe em risco os outros.
+- Proibir que se fume dentro de um hospital | o fumo prejudica quem lá está.
+- Obrigar uma fábrica a tratar os seus esgotos | a poluição prejudica a população.
+= É o princípio do dano. Posso aconselhar, discutir e pedir, mas não obrigar uma pessoa só para o bem dela.
+? 3 O cinto de segurança é obrigatório. Como podia um seguidor de Mill aceitar esta lei?
++ Mostrando que a falta de cinto também prejudica outros | por exemplo, quem vai no carro ou quem socorre.
+- Dizendo que o Estado sabe sempre melhor o que é bom para cada um | é o paternalismo que Mill recusa.
+- Dizendo que é uma lei muito antiga e que ninguém se queixa dela | não é um critério.
+- Mostrando que a maioria das pessoas concorda com ela | a maioria pode ser tirana.
+= Muitas discussões sobre leis são, no fundo, discussões sobre o que conta como dano aos outros.
+@ m22 c-fil-pos-verdade
+T 2 Mill: calar uma só pessoa
+> Se toda a humanidade menos um tivesse a mesma opinião, e só uma pessoa tivesse a contrária, a humanidade não teria mais direito a calar essa pessoa do que ela, se pudesse, a calar a humanidade. Se a opinião é certa, perde-se a oportunidade de trocar o erro pela verdade; se é errada, perde-se uma coisa quase tão boa: a perceção mais clara e mais viva da verdade, que nasce do choque com o erro. (Mill, Sobre a Liberdade; texto encurtado)
+? 2 Porque é que, para Mill, faz falta ouvir até uma opinião errada?
++ Porque obriga a compreender melhor porque é que a certa é certa | sem discussão, a verdade vira hábito.
+- Porque todas as opiniões têm sempre uma parte igual de verdade | não o diz; admite que a opinião pode ser errada.
+- Porque quem está errado acaba sempre por ganhar o debate | não o diz.
+- Porque é falta de educação interromper uma pessoa que está a falar | a razão não é de boas maneiras.
+= Uma ideia que nunca se discute aprende-se de cor. Depois, ninguém a sabe defender.
+? 3 Que situação de hoje põe à prova este argumento?
++ Mentiras espalhadas de propósito por milhares de contas falsas | o debate deixa de ajudar a verdade a aparecer.
+- Um aluno que discorda do professor e explica porquê | é o debate que Mill quer.
+- Um jornal que publica duas opiniões contrárias | também é.
+- Uma cientista que critica o estudo de um colega | é assim que a ciência se corrige.
+= Mill supõe pessoas que discutem de boa-fé. A desinformação joga com outras regras, e isso obriga a pensar de novo no princípio.
+@ m19 c-fil-cosmo-teleo
+T 2 Tomás de Aquino: a cadeia das causas
+> No mundo das coisas sensíveis encontramos uma ordem de causas eficientes. Não se encontra, nem é possível, uma coisa que seja causa eficiente de si própria, porque então seria anterior a si mesma, o que é impossível. Também não é possível continuar até ao infinito nas causas eficientes. Ora, tirar a causa é tirar o efeito. Se não houver uma primeira causa, não haverá última nem intermédias. (Tomás de Aquino, Suma Teológica, I, q. 2, a. 3; texto encurtado)
+? 2 Qual destas ideias é uma premissa do argumento?
++ Nada é causa de si próprio | é o primeiro passo do texto.
+- O mundo foi feito em seis dias | não entra neste argumento.
+- Deus é bom e justo | o argumento não fala disso.
+- As pessoas sentem que Deus existe | não se apoia no sentimento.
+= O argumento cosmológico parte do que se observa, as coisas causadas, e chega a uma primeira causa.
+? 3 «Se tudo tem uma causa, qual é a causa de Deus?» Como responde quem defende o argumento?
++ A premissa não é «tudo tem uma causa» | é «as coisas do mundo que começam ou mudam têm uma causa».
+- Deus é causa de si próprio, como todas as coisas | o texto diz que isso é impossível.
+- A pergunta não se pode fazer por respeito | não é uma resposta filosófica.
+- Deus foi causado por outro deus anterior | voltava a cadeia infinita.
+= A discussão passa então para outro ponto: porque não pode a cadeia ser infinita, e porque chamar Deus à primeira causa?
+T 3 Hume: o universo não é uma casa
+> Se vemos uma casa, concluímos com a maior certeza que teve um arquiteto ou construtor, porque é precisamente essa espécie de efeito que já vimos nascer dessa espécie de causa. Mas não direis que o universo se parece tanto com uma casa que possamos concluir, com a mesma certeza, uma causa parecida. A diferença é tão grande que o máximo que aqui podeis pretender é um palpite, uma conjetura. (Hume, Diálogos sobre a Religião Natural; texto encurtado)
+? 2 Que argumento está Hume a criticar?
++ O argumento do desígnio | vai da ordem do mundo a um autor inteligente.
+- O argumento ontológico | parte da ideia de Deus.
+- A aposta de Pascal | parte do que se ganha e do que se perde.
+- O argumento do mal | é usado contra a existência de Deus.
+= O argumento do desígnio, ou teleológico, funciona por analogia: relógio e relojoeiro, casa e arquiteto.
+? 3 Porque é fraca a analogia, segundo Hume?
++ Nunca vimos ninguém fazer um universo | já vimos muitas casas a ser construídas.
+- As casas não têm arquitetos | diz que os têm, com certeza.
+- O universo é mais pequeno do que uma casa | não é o tamanho em si que decide.
+- As analogias são sempre falsas | podem ser fortes quando os casos se parecem.
+= Uma analogia vale tanto como as semelhanças que interessam. Entre uma casa e o universo há poucas.
+@ m19 c-fil-ontologico
+T 3 Descartes: Deus e o triângulo
+> Ao voltar a examinar a ideia que tinha de um Ser perfeito, descobri que a existência estava compreendida nela do mesmo modo que na ideia de triângulo está compreendido que os seus três ângulos são iguais a dois retos. E que, por conseguinte, é pelo menos tão certo que Deus, que é esse Ser perfeito, é ou existe, como o pode ser qualquer demonstração de geometria. (Descartes, Discurso do Método, IV)
+? 2 De onde parte este argumento?
++ Da ideia de um ser perfeito | não precisa de observar o mundo.
+- Da ordem que se vê na natureza | é o argumento do desígnio.
+- Da cadeia de causas | é o argumento cosmológico.
+- De um milagre que alguém contou | não há testemunhos.
+= É um argumento a priori: só com conceitos. Santo Anselmo tinha feito um parecido no século XI.
+E 3 Gaunilo imaginou «a ilha mais perfeita que se pode pensar». Usa este exemplo para criticar o argumento de Descartes e diz como ele poderia responder.
+m Se a perfeição inclui a existência, então a ilha mais perfeita também tinha de existir, porque uma ilha que existe é melhor do que uma só imaginada. Mas sabemos que não basta pensar numa ilha perfeita para ela existir. Logo, algo falha no argumento. Descartes responderia que a existência só pertence à essência do Ser sumamente perfeito, e não à de uma ilha, que pode existir ou não. A crítica de Kant continua de pé: existir não é uma qualidade que se junte a um conceito.
+c Aplica o mesmo raciocínio à ilha | ilha, mesmo raciocinio, tambem teria, tambem tinha, existiria
+c Mostra que a conclusão é absurda | absurd, nao existe, nao basta, falha, ridicul, qualquer coisa
+c Uma resposta possível ou a crítica de Kant | so deus, necessari, essencia, kant, predicado, qualidade, ser perfeito, contingente
+= É uma redução ao absurdo: aceita-se o raciocínio para mostrar onde vai dar.
+@ m20 c-fil-mal
+T 2 Hume: as velhas perguntas de Epicuro
+> As velhas perguntas de Epicuro continuam sem resposta. Quer evitar o mal, mas não pode? Então é impotente. Pode, mas não quer? Então é malévolo. Pode e quer? De onde vem então o mal? (Hume, Diálogos sobre a Religião Natural)
+? 2 Que atributos de Deus são postos à prova por estas perguntas?
++ A omnipotência e a bondade | poder tudo e querer o bem.
+- A eternidade e a beleza | não são referidas.
+- A unidade e a invisibilidade | não entram no argumento.
+- A justiça e a memória | também não entram.
+= É o problema lógico do mal: como podem estar juntos um Deus que tudo pode, um Deus que é bom, e o mal?
+? 3 Como responde a defesa do livre-arbítrio a estas perguntas?
++ O mal é o preço de haver pessoas livres | Deus podia impedi-lo, mas só tirando a liberdade.
+- O mal não existe, é uma ilusão dos sentidos | é outra resposta, difícil de aceitar por quem sofre.
+- Deus não sabe que há mal no mundo | negava a omnisciência.
+- O mal só acontece a quem o merece | a experiência mostra o contrário.
+= A resposta funciona melhor para o mal que as pessoas fazem do que para um terramoto. Esse chama-se mal natural.
+@ m20 c-fil-pascal
+T 2 Pascal: é preciso apostar
+> Sim, mas é preciso apostar. Não é voluntário: já estais embarcado. Que escolhereis então? Pesemos o ganho e a perda, escolhendo que Deus existe. Se ganhardes, ganhais tudo; se perderdes, não perdeis nada. Apostai, pois, que ele existe, sem hesitar. (Pascal, Pensamentos; texto encurtado)
+? 2 O que quer provar Pascal com este raciocínio?
++ Que é mais vantajoso acreditar | fala do que se ganha e não do que é verdade.
+- Que Deus existe com toda a certeza | parte de não o podermos saber.
+- Que os jogos de sorte são um pecado | usa a aposta como imagem.
+- Que a razão demonstra a religião | diz que a razão não decide.
+= É um argumento pragmático. Em termos de hoje, multiplica uma hipótese, por pequena que seja, por um ganho infinito.
+? 3 Que objeção se chama «dos muitos deuses»?
++ Há várias religiões e a aposta não diz em qual acreditar | podia ganhar-se com uma e perder-se com outra.
+- Um só deus não chegava para tantas pessoas | não é uma objeção à aposta.
+- Quem acredita em vários deuses ganha mais vezes | não é o que se diz.
+- Os deuses gregos não aceitavam apostas | não tem relação com o argumento.
+= Outra objeção é que não se consegue acreditar só porque convém. Pascal responde que se começa por viver como quem acredita.
+T 3 William James: não decidir também é decidir
+> A nossa natureza afetiva não só pode, de pleno direito, como deve escolher entre proposições, sempre que se trate de uma opção genuína que, por natureza, não possa ser decidida por razões intelectuais. Porque dizer, nessas circunstâncias, «não decidas, deixa a questão em aberto» é já uma decisão afetiva, tal como dizer sim ou não, e corre o mesmo risco de perder a verdade. (William James, A Vontade de Crer, 1896)
+? 2 Em que casos aceita James que se acredite sem provas suficientes?
++ Quando a escolha conta e as razões não a decidem | e adiar já é uma maneira de escolher.
+- Sempre que a crença nos faz sentir melhor | põe condições mais exigentes.
+- Quando a maioria acredita | não é um critério dele.
+- Nunca | é a posição de Clifford, que ele critica.
+= Uma opção genuína é viva, obrigatória e importante. «Acreditar que tenho mais dinheiro no banco» não o é: basta ver o saldo.
+? 3 Que resposta daria Clifford, para quem é sempre errado acreditar sem provas suficientes?
++ Que acreditar sem provas nos torna descuidados e prejudica os outros | uma crença má leva a más ações.
+- Que as provas nunca servem para nada em assuntos importantes | defende o contrário.
+- Que é preciso acreditar em tudo o que nos ajuda a viver melhor | é mais próximo de James.
+- Que a verdade não existe e, por isso, não faz mal acreditar em qualquer coisa | não é a sua tese.
+= Clifford dá o exemplo de um dono de um navio que se convence, sem o examinar, de que o navio é seguro.
+@ m21 c-fil-ia-teorias
+T 3 Descartes: como reconhecer uma máquina
+> Se houvesse máquinas com a imagem do nosso corpo e capazes de imitar as nossas ações, teríamos sempre dois meios seguros para saber que não eram verdadeiros homens. O primeiro é que nunca poderiam usar palavras nem outros sinais, como nós fazemos, para comunicar os nossos pensamentos. O segundo é que, embora fizessem muitas coisas tão bem ou melhor do que nós, falhariam noutras, e assim se via que não agiam por conhecimento. (Descartes, Discurso do Método, V, 1637; texto encurtado)
+? 2 Que duas capacidades são, para Descartes, sinal de pensamento?
++ Usar a linguagem com sentido e adaptar-se a qualquer situação | uma máquina só faria aquilo para que foi feita.
+- Ter um corpo parecido com o nosso e mexer-se com muita rapidez | diz que uma máquina pode ter as duas coisas.
+- Fazer contas sem erros e guardar muitas informações na memória | aí, as máquinas podem ser melhores.
+- Sentir dor e mostrar emoções na cara, como fazem as pessoas | não são os seus dois meios.
+= Em 1950, Alan Turing propôs um teste parecido: conversar sem ver e tentar perceber se do outro lado está uma máquina.
+? 3 Hoje há programas que conversam. O que mudaria no argumento de Descartes?
++ O primeiro teste já não chega | falar bem deixou de ser prova de que se pensa.
+- Fica provado que as máquinas têm consciência | conversar não prova que se sente.
+- Fica provado que as pessoas são máquinas | não se segue.
+- Nada, porque nenhuma máquina usa palavras | já usam.
+= Sobra a pergunta difícil: há diferença entre usar palavras e compreendê-las? Searle responde que sim, com o quarto chinês.
+@ m23 c-fil-raciocinio-cient
+T 2 Hume: acreditar na medida das provas
+> Um homem sensato proporciona a sua crença às provas. Nas conclusões que se fundam numa experiência infalível, espera o acontecimento com o maior grau de certeza. Noutros casos, avança com mais cautela: pesa as experiências contrárias, vê que lado é apoiado pelo maior número delas e inclina-se para esse lado, com dúvida e hesitação. (Hume, Investigação sobre o Entendimento Humano; texto encurtado)
+? 2 Que atitude recomenda Hume?
++ Ter mais ou menos certeza conforme as provas | a crença tem graus.
+- Acreditar em tudo ou não acreditar em nada | recusa esta escolha.
+- Esperar sempre por uma certeza absoluta | aceita inclinar-se com dúvida.
+- Confiar na primeira experiência que se faz | manda pesar as contrárias.
+= Hume usa este princípio para avaliar relatos de milagres: que é mais provável, o milagre ou o engano de quem o conta?
+? 3 Um anúncio diz: «A Joana tomou este chá e curou-se em três dias.» O que faria um «homem sensato»?
++ Perguntava quantos tomaram o chá e não se curaram | um caso não pesa contra os que faltam.
+- Comprava o chá, porque a Joana não tinha razões para mentir | mesmo sincera, podia curar-se sozinha.
+- Concluía que os chás nunca fazem efeito nenhum em ninguém | também seria demasiado, com um só caso.
+- Procurava outras pessoas satisfeitas para ficar mais seguro | só procurava casos a favor.
+= Procurar também o que nos contraria é o contrário do viés de confirmação.
+@ m18 c-fil-essencialistas
+T 2 Tolstoi: a arte contagia
+> A arte é uma atividade humana que consiste em alguém, de modo consciente e por meio de certos sinais exteriores, transmitir aos outros sentimentos que viveu, e em os outros serem contagiados por esses sentimentos e os experimentarem também. (Tolstoi, O Que É a Arte?, 1897-1898)
+? 1 Que teoria da arte está neste texto?
++ A da expressão | arte é comunicar um sentimento vivido.
+- A da imitação | seria representar a realidade.
+- A formalista | seria a relação entre linhas e cores.
+- A institucional | seria o que o mundo da arte aceita como tal.
+= Há três condições: alguém sentiu, transmite de propósito e o público sente o mesmo.
+? 3 Que caso é mais difícil para esta definição?
++ Uma obra abstrata que o artista fez sem sentir nada | parece arte e não cumpre a primeira condição.
+- Uma canção triste escrita por quem perdeu um amigo | cumpre as condições.
+- Um poema de amor que faz chorar quem o lê | também as cumpre.
+- Um filme de guerra feito por um antigo soldado | também as cumpre.
+= Um contraexemplo ataca uma definição por ser demasiado estreita, se deixa de fora o que é arte, ou demasiado larga, se deixa entrar o que não é.
+@ m29 c-fil-juizo-gosto
+T 3 Kant: gosto disto ou isto é belo?
+> No que toca ao agradável, se alguém diz «o vinho das Canárias é agradável», aceita bem que outro o corrija e lhe lembre que devia dizer «é agradável para mim». Vale aqui o princípio: cada um tem o seu gosto. Com o belo é completamente diferente. Seria ridículo alguém que imaginasse uma coisa a seu gosto e julgasse justificar-se dizendo: «isto é belo para mim». (Kant, Crítica da Faculdade do Juízo, § 7; texto encurtado)
+? 2 O que distingue o belo do agradável, segundo Kant?
++ Quem diz «é belo» espera que os outros concordem | quem diz «gosto» fala só de si.
+- O belo é mais caro e mais raro do que o agradável | o preço não conta.
+- O belo prova-se com regras, e o agradável não | também o belo não se prova por conceitos.
+- O agradável é para todos e o belo é só para alguns | é o contrário.
+= É a pretensão de universalidade: o juízo de gosto fala em nome de todos, embora não se possa demonstrar.
+? 3 Duas amigas discutem se um filme é bom. Uma diz: «Gostos não se discutem.» O que diria Kant?
++ Que já estão a discutir, e que isso só faz sentido se o belo não for só gosto pessoal | ninguém discute se gosta de azeitonas.
+- Que a amiga mais velha tem razão, por já ter visto muito mais filmes do que a outra | a idade não decide.
+- Que o filme é bom se tiver ganho prémios e se tiver muito público nas salas | não é um critério dele.
+- Que não há filmes bons nem maus, só há opiniões que valem todas o mesmo | seria reduzir o belo ao agradável.
+= Quando dizemos «vê outra vez, repara na luz», estamos a tentar que o outro veja o que nós vemos.
+@ m29 c-fil-arte-moral
+T 3 Platão: os poetas ficam de fora
+> A poesia alimenta e rega as paixões e deixa-as governar, em vez de as governar. Por isso, quando ouvirmos dizer que Homero educou a Grécia, concordaremos que é um grande poeta, mas não admitiremos na cidade outra poesia além de hinos aos deuses e elogios de homens ilustres. Não serão o prazer e a dor a mandar no nosso Estado, mas a lei e a razão. (Platão, A República, livro X; texto encurtado)
+? 2 Qual é a razão de Platão para afastar a poesia?
++ Dá força às emoções contra a razão | e na cidade deve mandar a razão.
+- Os poemas de Homero são mal escritos | diz que é um grande poeta.
+- A poesia dá muito trabalho a decorar | não é o motivo.
+- Os poetas ganham demasiado dinheiro | não fala disso.
+= Para Platão, a arte tem poder a mais para ficar sem controlo. É uma posição moralista: o valor da arte depende do bem que faz.
+E 3 Aristóteles pensa que a tragédia nos faz bem. Usa a ideia de catarse para responder a Platão e dá a tua opinião.
+m Platão receia que a arte alimente as paixões. Aristóteles responde que a tragédia nos faz sentir medo e compaixão num lugar seguro e, assim, nos alivia e nos ensina a lidar com essas emoções: é a catarse. Penso que os dois têm alguma razão. Um filme violento pode habituar-nos à violência, mas também nos pode fazer perceber o sofrimento de alguém. Proibir seria pior, porque nos tirava a hipótese de pensar sobre isso.
+c Platão: a arte alimenta as paixões | paixoes, emocoes, alimenta, perig, razao
+c Aristóteles: catarse, purificação, aprender com as emoções | catarse, alivi, purific, compaix, medo, aprende
+c Opinião com razão | penso, acho, na minha opiniao, concordo, defendo, porque
+= A pergunta continua atual, em jogos, séries e redes sociais.
+@ m26 c-fil-epicuro-estoicos
+T 2 Epicuro: que prazer é este?
+> Quando dizemos que o prazer é o maior bem, não falamos dos prazeres dos que vivem no excesso, como pensam alguns que não nos conhecem ou nos entendem mal. Falamos de não ter dor no corpo nem perturbação na alma. O que torna a vida agradável não são as bebidas e as festas seguidas, mas o pensamento sóbrio, que examina as razões do que se escolhe e do que se evita. O maior de todos os bens é a prudência. (Epicuro, Carta a Meneceu; texto encurtado)
+? 2 Quem lê «o prazer é o maior bem» e pensa em festas todas as noites engana-se. Porquê?
++ Porque Epicuro fala de tranquilidade | o excesso traz dor e perturbação.
+- Porque Epicuro era contra todo o prazer | diz que é o maior bem.
+- Porque Epicuro só pensava na vida depois da morte | fala desta vida.
+- Porque Epicuro queria que obedecêssemos à lei | não é o tema.
+= Hoje chama-se epicurista a quem gosta de luxo. É quase o contrário do que ele ensinava.
+? 3 Que decisão seguia melhor o conselho de Epicuro?
++ Deitar-se cedo antes de um dia importante | pesa as razões e evita a perturbação de amanhã.
+- Comprar o telemóvel mais caro com dinheiro emprestado | troca um gosto rápido por meses de preocupação.
+- Comer até não poder mais, porque é festa | traz dor a seguir.
+- Fugir de todos os amigos para não ter problemas | para ele, a amizade é um dos maiores bens.
+= A prudência serve para isto: há prazeres que não valem a dor que trazem.
+T 2 Epicteto: o que depende de ti
+> Há coisas que dependem de nós e coisas que não dependem de nós. Dependem de nós a opinião, o impulso, o desejo e a aversão; numa palavra, tudo o que é obra nossa. Não dependem de nós o corpo, os bens, a reputação e os cargos. As primeiras são livres por natureza e ninguém as pode impedir; as outras são frágeis, dependentes e alheias. (Epicteto, Manual; texto encurtado)
+? 1 Segundo Epicteto, o que depende de ti num teste?
++ O esforço e a atenção que lhe dás | são obra tua.
+- A nota que o professor vai dar | depende também de outra pessoa.
+- As perguntas que vão sair | não as escolhes.
+- O que os colegas vão pensar | a reputação não depende de ti.
+= O estoico dá tudo no que é seu e aceita o resto. Assim, ninguém lhe tira a tranquilidade.
+? 3 Que crítica se pode fazer a esta ideia?
++ Pode levar a aceitar injustiças que se podiam mudar | muita coisa depende de nós em conjunto.
+- Pede que nos preocupemos com tudo o que acontece no mundo | pede o contrário.
+- Diz que não temos nenhum poder sobre o que desejamos | diz que o desejo depende de nós.
+- Só serve para quem tem muito dinheiro e um cargo importante | Epicteto tinha sido escravo.
+= Um estoico responderia que lutar contra a injustiça é obra nossa; ganhar ou perder é que não.
+@ m26 c-fil-aristoteles-felic
+T 2 Aristóteles: uma andorinha não faz a primavera
+> O bem do homem é uma atividade da alma de acordo com a excelência e, se houver várias, de acordo com a melhor e a mais perfeita. E temos de acrescentar: numa vida completa. Porque, assim como uma andorinha não faz a primavera, nem um dia só, também um dia ou pouco tempo não faz um homem feliz. (Aristóteles, Ética a Nicómaco, livro I)
+? 2 Que ideia de felicidade é esta?
++ Viver bem, com excelência, ao longo da vida | é uma atividade e não um estado de alegria.
+- Estar contente a cada momento do dia | um dia só não chega.
+- Ter muitos bens e poucos trabalhos | não a define pelos bens.
+- Ser elogiado pelos outros | a honra depende de quem a dá.
+= Em grego, «eudaimonia». Traduz-se por felicidade, mas está mais perto de «vida realizada».
+? 3 «Hoje ganhámos o jogo, sou a pessoa mais feliz do mundo!» O que diria Aristóteles?
++ Que é alegria e não ainda felicidade | falta ver o conjunto da vida.
+- Que tem razão, porque o que conta é o presente | o texto diz o contrário.
+- Que ganhar jogos é mau para a alma | não o diz.
+- Que ninguém pode ser feliz | acha que se pode, com excelência.
+= Podemos avaliar uma vida por momentos ou pelo todo. É uma das grandes diferenças entre Aristóteles e os hedonistas.
+@ m25 c-fil-virtudes-cuidado
+T 2 Aristóteles: aprende-se a ser justo
+> Adquirimos as virtudes depois de as praticarmos, como acontece também com as artes. O que é preciso aprender para fazer, aprendemo-lo a fazer: tornamo-nos construtores a construir e tocadores de harpa a tocar harpa. Do mesmo modo, tornamo-nos justos a praticar ações justas, moderados a praticar ações moderadas, e corajosos a praticar ações corajosas. (Aristóteles, Ética a Nicómaco, livro II)
+? 2 O que é, neste texto, uma virtude?
++ Um hábito que se ganha com a prática | como tocar um instrumento.
+- Um dom com que se nasce | se fosse, não era preciso praticar.
+- Uma regra que se decora | saber a regra não chega para a cumprir.
+- Um prémio que os outros dão | não vem de fora.
+= A ética das virtudes pergunta «que pessoa quero ser?», antes de «que regra devo seguir?».
+? 3 A coragem fica entre a cobardia e a temeridade. Que ideia de Aristóteles ilustra?
++ O justo meio | a virtude falha por falta e por excesso.
+- O meio-termo exato, igual para toda a gente | o meio depende da pessoa e da situação.
+- O dever pelo dever | é de Kant.
+- O maior bem para o maior número | é dos utilitaristas.
+= Quem foge de tudo é cobarde; quem se atira a tudo é temerário. O corajoso sabe o que vale a pena temer.
+@ m24 c-fil-razoes-etica
+T 2 Platão: e se ninguém te visse?
+> Imagina que havia dois anéis que tornavam invisível quem os usasse, e que se dava um ao homem justo e outro ao injusto. Ninguém seria tão firme que se mantivesse na justiça e não tocasse no que é dos outros, se pudesse tirar do mercado o que quisesse, sem receio. As ações do justo seriam iguais às do injusto. E isto é uma prova de que ninguém é justo por vontade própria, mas por obrigação. (Platão, A República, livro II, fala de Gláucon; texto encurtado)
+? 2 Que tese quer defender Gláucon com os anéis?
++ Só somos justos por medo de ser apanhados | sem castigo, todos fariam o mesmo.
+- As pessoas justas são mais felizes | é o que Sócrates vai tentar mostrar.
+- Roubar no mercado não é injusto | diz que é, e que todos o fariam.
+- Os anéis mágicos existem mesmo | é uma experiência mental.
+= Gláucon não acredita nisto até ao fim. Põe a questão com força para obrigar Sócrates a responder.
+E 3 Encontras uma carteira com dinheiro num sítio onde ninguém te vê. Há alguma razão para a devolveres? Responde com uma teoria que conheças.
+m Há. Para Kant, a razão não depende de ser visto: a máxima «fico com o que encontro quando ninguém vê» não pode ser lei universal, porque ninguém poderia confiar em ninguém. Para um utilitarista, a perda do dono pesa mais do que o meu ganho. E Platão diria que ficar com a carteira me fazia mal a mim, porque punha o desejo a mandar na razão. Se só a devolvesse por medo, Gláucon tinha razão a meu respeito.
+c Diz que há, ou que não há, uma razão para além do medo | ha razao, ha, nao ha, mesmo sem, ninguem ve, medo, castigo
+c Usa uma teoria | kant, dever, utilit, consequ, platao, virtude, aristoteles, contrat, hobbes, mill
+c Explica com o caso da carteira | carteira, dono, dinheiro, devolv
+= A experiência dos anéis tira o castigo de cena, para se ver se fica alguma razão.
+@ m32 c-fil-trabalho
+T 2 Locke: o que é meu e porquê
+> Cada homem tem uma propriedade na sua própria pessoa: a ela, ninguém tem direito senão ele. O trabalho do seu corpo e a obra das suas mãos são propriamente seus. Sempre que tira alguma coisa do estado em que a natureza a deixou, misturou com ela o seu trabalho e juntou-lhe algo que é seu, e por isso a torna sua propriedade. (Locke, Segundo Tratado do Governo, § 27; texto encurtado)
+? 2 Segundo Locke, porque é minha a maçã que apanhei de uma árvore sem dono?
++ Porque lhe juntei o meu trabalho | e o meu trabalho é meu.
+- Porque o rei me deu autorização | a propriedade é anterior ao Estado.
+- Porque fui o primeiro a vê-la | ver não é trabalhar.
+- Porque tenho mais fome do que os outros | a necessidade não é a razão dada.
+= Locke põe um limite: tem de sobrar para os outros o bastante e tão bom.
+? 3 Se eu deitar um copo de sumo no mar, o mar passa a ser meu? O que mostra esta pergunta, feita por Nozick?
++ Que «misturar» o que é meu nem sempre dá direito ao todo | posso só ter perdido o sumo.
+- Que ninguém pode ser dono de um copo de sumo | não é o que se discute.
+- Que o mar já pertence a quem lá chegou primeiro | não é a tese em causa.
+- Que o trabalho nunca tem valor | a pergunta não o diz.
+= É uma boa maneira de testar uma ideia: levá-la até a um caso extremo.
+T 2 Thoreau: quanto custa em vida
+> O custo de uma coisa é a quantidade daquilo a que chamarei vida que é preciso dar em troca dela, já ou a longo prazo. (Thoreau, Walden, 1854)
+? 2 Ganhas 6 euros por hora e queres uns ténis de 120 euros. Que pergunta te faria Thoreau?
++ Valem 20 horas da tua vida? | mede o preço em tempo e não em dinheiro.
+- Há uma loja que os tenha mais baratos? | continua a pensar em dinheiro.
+- De que país vieram os ténis? | é outra questão.
+- Os teus amigos têm uns iguais? | não é o critério dele.
+= 120 ÷ 6 = 20. Thoreau viveu dois anos numa cabana que construiu, para ver de quanto precisava para viver.
+F 2 Thoreau conclui daqui que não se deve comprar nada.
+= Convida a fazer a conta antes de decidir. Algumas coisas valem o tempo que custam.
+@ m31 c-fil-tecnologia
+T 3 Thoreau: ferramentas das nossas ferramentas
+> Mas reparem: os homens tornaram-se ferramentas das suas ferramentas. (Thoreau, Walden, 1854)
+? 2 Qual destes exemplos ilustra melhor esta frase?
++ Acordar de noite para responder a notificações | é a pessoa que serve o aparelho.
+- Usar um despertador para acordar a horas | o aparelho serve a pessoa.
+- Usar óculos para ler melhor | a ferramenta aumenta o que se consegue fazer.
+- Usar um martelo para pregar um prego | é a pessoa que decide e comanda.
+= A pergunta a fazer a uma tecnologia é: quem está a servir quem?
+E 3 A tecnologia é neutra, ou já traz em si uma maneira de viver? Defende uma posição com um exemplo.
+m Defendo que não é totalmente neutra. Uma rede social é desenhada para prender a atenção o máximo de tempo, porque vive de anúncios. Posso usá-la bem, mas o desenho empurra-me para ficar. Quem defende que é neutra diz que tudo depende do uso, como uma faca que corta pão ou fere alguém. Mas uma faca não me chama de cinco em cinco minutos: o modo como é feita já favorece certos usos.
+c Uma posição clara | neutra, nao e neutra, defendo, penso, depende
+c Um exemplo concreto | rede, telemovel, faca, carro, algoritmo, internet, televisao, jogo, inteligencia artificial, exemplo
+c Uma razão ligada ao exemplo ou resposta à posição contrária | porque, desenha, prende, uso, favorece, quem defende, mas
+= As duas posições chamam-se instrumentalismo (depende do uso) e substantivismo (a técnica molda-nos).
+@ m28 c-fil-absurdo
+T 3 Nietzsche: o louco na praça
+> Não ouvistes falar daquele louco que, numa manhã clara, acendeu uma lanterna, correu para a praça e gritou sem parar: «Procuro Deus! Procuro Deus!»? Como havia ali muita gente que não acreditava em Deus, provocou grandes gargalhadas. O louco saltou para o meio deles: «Para onde foi Deus? Vou dizer-vos! Matámo-lo, vós e eu! Como pudemos beber o mar? Para onde nos movemos agora? Ainda há um cima e um baixo?» (Nietzsche, A Gaia Ciência, § 125; texto encurtado)
+? 2 O que quer dizer aqui «a morte de Deus»?
++ A crença em Deus deixou de orientar a vida das pessoas | é um acontecimento da cultura.
+- Um deus com corpo que foi morto por um grupo de homens | é uma imagem.
+- Que Nietzsche provou que Deus não existe | não apresenta nenhuma prova.
+- Que os crentes passaram a ser maltratados na praça | o louco fala a pessoas que já não acreditam.
+= O louco fala aos que se riem: deixaram de acreditar e ainda não perceberam o que perderam com isso.
+? 3 «Ainda há um cima e um baixo?» Que problema levanta esta pergunta?
++ De onde vêm os valores, se já não vêm de Deus | é o problema do niilismo.
+- Se a Terra é redonda ou plana | cima e baixo são uma imagem.
+- Se é possível viver sem uma casa | não é o que se pergunta.
+- Se o louco estava perdido na cidade | é uma pergunta para todos.
+= Nietzsche propõe criar valores novos. Camus, mais tarde, propõe viver com lucidez, sem esperar uma resposta de fora.
+@ m22 c-fil-teorias-verdade
+T 3 William James: a verdade acontece a uma ideia
+> Ideias verdadeiras são as que podemos assimilar, validar, confirmar e verificar. Ideias falsas são as que não podemos. A verdade de uma ideia não é uma propriedade parada que lhe pertença. A verdade acontece a uma ideia. Ela torna-se verdadeira, é feita verdadeira pelos acontecimentos. (William James, Pragmatismo, 1907)
+? 2 Que teoria da verdade está neste texto?
++ A pragmatista | é verdadeiro o que se confirma na prática.
+- A da correspondência | é verdadeiro o que coincide com os factos.
+- A da coerência | é verdadeiro o que encaixa nas outras crenças.
+- A relativista | é verdadeiro o que cada grupo aceita.
+= Para James, dizer que uma ideia é verdadeira é dizer que nos podemos apoiar nela e que ela aguenta.
+? 3 Um rapaz perdido na serra acredita num mapa errado e, por sorte, chega a casa. Porque é este caso um problema para James?
++ A crença resultou e, mesmo assim, o mapa era falso | ser útil não parece o mesmo que ser verdadeiro.
+- O rapaz não chegou a usar o mapa | usou-o e chegou.
+- A crença era verdadeira por coerência com as outras | não é o que o caso mostra.
+- Os mapas não podem ser verdadeiros nem falsos | podem representar bem ou mal.
+= James responderia que o mapa ia falhar da próxima vez. O crítico pergunta porquê, e a resposta parece voltar aos factos.

@@ -1,0 +1,165 @@
+%fonte programa
+@ n1 c-perguntas
+E 3 Viktor Frankl, psiquiatra judeu que sobreviveu a campos de concentração, notou que resistia melhor quem tinha uma razão para viver. O que diz isto sobre o sentido da vida, e que lugar pode ter aí a fé?
+m Mostra que o sentido não é um luxo: ajuda a suportar o que parece insuportável. Frankl diz que se pode encontrar sentido num trabalho, no amor por alguém e na atitude perante o sofrimento. A fé pode ser uma dessas fontes, porque dá a confiança de que a vida tem valor mesmo quando corre mal. Mas não é a única: há quem encontre sentido sem ser crente.
+c O sentido ajuda a suportar o sofrimento | suport, resist, aguent, razao, sentido, forca
+c Um exemplo de fonte de sentido | trabalho, amor, familia, alguem, projeto, atitude, ajudar
+c O lugar da fé, sem dizer que é a única via | fe, deus, crente, religi, esperanca
+= Frankl não fala de esquecer a dor. Fala de encontrar uma razão que a atravesse.
+@ m16 c-dignidade
+? 3 Um algoritmo recusa um crédito a uma pessoa por causa do bairro onde vive. Que ideia da dignidade humana é posta em causa?
++ Que cada pessoa vale por si e não pela categoria em que a metem | é tratada como um número de um grupo.
+- Que todas as pessoas devem ter o mesmo dinheiro | a questão é o modo como se decide.
+- Que as máquinas também têm dignidade | não é a pergunta.
+- Que os bancos não deviam existir | não se segue do caso.
+= A pergunta «quem é a pessoa por trás deste dado?» é uma pergunta sobre dignidade.
+@ m3 c-pentateuco
+T 3 Lê este resumo do início do relato de Babel (Génesis 11).
+> Todos falavam a mesma língua. Disseram: «Vamos construir uma cidade e uma torre que chegue ao céu, para ficarmos famosos e não nos espalharmos pela terra.» O Senhor desceu para ver a cidade e a torre. Confundiu-lhes a língua, para que não se entendessem, e espalhou-os por toda a terra.
+? 3 Onde está a ironia do texto?
++ A torre devia chegar ao céu e Deus tem de descer para a ver | o que parece enorme é minúsculo.
+- Os construtores falavam a mesma língua e não se ouviam | entendiam-se bem, no início.
+- A cidade era mais alta do que a torre | não o diz.
+- Os homens ficaram contentes por se espalharem | era o que não queriam.
+= O humor critica o orgulho de um império. «Babel» lembra Babilónia, famosa pelas suas torres.
+? 3 Os Atos dos Apóstolos contam que, no Pentecostes, cada um ouvia os discípulos na sua própria língua. Que relação há com Babel?
++ É o inverso: as línguas ficam diferentes e as pessoas entendem-se | a unidade não apaga a diversidade.
+- É igual: as pessoas voltam a não se entender | entendem-se.
+- É a mesma história contada por outro autor | são acontecimentos diferentes.
+- É o regresso a uma só língua para todos | cada um ouve na sua.
+= Ler um texto à luz de outro chama-se intertextualidade. Aqui, Lucas parece responder ao Génesis.
+@ m5 c-poeticos
+E 3 O Salmo 22 começa: «Meu Deus, meu Deus, porque me abandonaste?» Como pode uma queixa ser uma oração?
+m Quem se queixa a Deus ainda está a falar com ele. O salmista não diz que Deus não existe: pergunta porque está longe. A lamentação é uma forma de confiança, porque só se reclama com quem se espera que ouça. Muitos salmos passam da queixa à esperança. Segundo os Evangelhos, Jesus usou estas palavras na cruz, e isso mostra que a fé cristã não esconde a dor.
+c A queixa dirige-se a Deus: mantém a relação | fala com, dirige, relacao, ainda, conversa, ouvir, escute
+c Mostra confiança ou esperança | confian, esperanca, espera
+c Não esconde a dor, ou exemplo de Jesus | dor, sofr, jesus, cruz, sincer, verdade
+= Cerca de um terço dos salmos são lamentações. Rezar não é só agradecer.
+@ m6 c-contexto-nt
+? 3 Jesus toca num leproso para o curar. Porque era este gesto tão forte naquele tempo?
++ Quem tocava num leproso ficava impuro | Jesus aproxima-se de quem todos evitavam.
+- Os leprosos eram pessoas muito importantes | eram excluídos.
+- As curas só se faziam no templo | não é o ponto.
+- Os judeus nunca tocavam em ninguém | não é verdade.
+= A lepra afastava a pessoa da família, do trabalho e do culto. Curá-la era também devolvê-la à comunidade.
+@ m6 c-evangelhos
+T 3 Lê este episódio (texto adaptado de João 8).
+> Trouxeram-lhe uma mulher apanhada em adultério e disseram: «A Lei manda apedrejá-la. E tu, que dizes?» Jesus inclinou-se e escrevia com o dedo na terra. Como insistiam, disse-lhes: «Quem de vós não tiver pecado atire a primeira pedra.» Foram saindo um a um, a começar pelos mais velhos. Jesus perguntou: «Ninguém te condenou?» «Ninguém.» «Também eu não te condeno. Vai, e não voltes a pecar.»
+? 3 A Lei falava dos dois adúlteros. Só trazem a mulher. O que mostra isto?
++ Que o que querem é usá-la contra Jesus | a justiça não era o verdadeiro objetivo.
+- Que o homem já tinha sido julgado | o texto não o diz.
+- Que Jesus já sabia quem era o homem | também não o diz.
+- Que os homens não cometiam adultério | é a pergunta que falta fazer.
+= Notar quem falta num texto é uma maneira de ler com sentido crítico.
+? 3 «Não te condeno» e «não voltes a pecar». Porque são precisas as duas frases?
++ Uma salva a pessoa e a outra leva-a a sério | perdoar não é dizer que está tudo bem.
+- Uma desmente a outra, porque Jesus mudou de ideias | completam-se.
+- A primeira é para a mulher e a segunda para os acusadores | as duas são para ela.
+- A segunda anula o perdão da primeira | o perdão mantém-se.
+= Distingue-se a pessoa do ato: a pessoa não é condenada, e o ato não é aprovado.
+@ m7 c-epistolas
+? 3 «Já não há judeu nem grego, escravo nem livre, homem e mulher, pois todos sois um só em Cristo Jesus» (Gálatas 3.28). O que afirma Paulo?
++ Que estas diferenças não dão mais nem menos valor diante de Deus | não diz que desaparecem.
+- Que toda a gente deve ter a mesma nacionalidade e a mesma língua | não é o sentido.
+- Que o Império Romano tinha acabado com a escravatura | não tinha.
+- Que só se pode ser cristão depois de mudar de nome | não o diz.
+= Os três pares eram as grandes divisões daquela sociedade: religião e povo, condição social, sexo.
+@ n2 c-etica
+? 3 Jesus cura uma pessoa ao sábado e criticam-no por trabalhar em dia de descanso. Que critério ético usa ele?
++ A regra existe para o bem das pessoas | «o sábado foi feito para o homem».
+- As regras não interessam a ninguém | dá valor ao sábado, mas lembra para que serve.
+- A maioria decide o que está certo | a maioria criticava-o.
+- O que está escrito cumpre-se sem pensar | é a posição que ele critica.
+= Perguntar «para que serve esta regra?» ajuda a cumpri-la bem e a perceber quando há uma exceção.
+@ m23 c-consciencia
+? 3 Martin Luther King, pastor batista, desobedeceu a leis de segregação. Que razão deu para distinguir leis justas de injustas?
++ Uma lei injusta não respeita a dignidade das pessoas | e quem a desobedece deve fazê-lo às claras e aceitar a pena.
+- Uma lei injusta é uma lei de que não gostamos | seria um critério de gosto.
+- Uma lei injusta é a que foi feita há muito tempo | a idade não decide.
+- Nenhuma lei deve ser cumprida por um cristão | defendia o cumprimento das justas.
+= Está na «Carta da Prisão de Birmingham» (1963), onde cita Santo Agostinho e Tomás de Aquino.
+@ n3 c-atributos
+? 3 «Pode Deus criar uma pedra tão pesada que não a consiga levantar?» Qual é a resposta mais comum da teologia clássica?
++ A pergunta contradiz-se: poder tudo não inclui o que é impossível em si | como um círculo quadrado.
+- Pode, e isso prova que não é omnipotente nem criador do mundo | aceita a contradição como se fosse uma coisa.
+- Não pode, porque não tem força nem mãos para levantar pedras | lê a pergunta à letra.
+- Não se deve fazer essa pergunta, por ser uma falta de respeito | a teologia clássica discute-a.
+= Tomás de Aquino: uma contradição não é uma coisa difícil, é um conjunto de palavras que não diz nada.
+@ m14 c-trindade
+? 3 A palavra «Trindade» não aparece na Bíblia. Porque a usam então os cristãos?
++ Porque resume num termo o que leem em muitos textos | é um nome para um conjunto de dados.
+- Porque foi inventada por Jesus na última ceia | não há registo disso.
+- Porque foi traduzida de uma palavra egípcia | vem do latim, de Tertuliano.
+- Porque substitui os textos bíblicos | serve para os ler em conjunto.
+= Também a palavra «Bíblia» não aparece nos textos com o sentido que hoje lhe damos. Um termo pode ser posterior e ser fiel.
+@ m15 c-cruz
+? 3 Duas pessoas explicam a cruz: «Jesus pagou a dívida que era nossa» e «a cruz mostra até onde vai o amor de Deus». Que teorias estão a usar?
++ Substituição ou satisfação, e influência moral | uma fala do que muda perante Deus, a outra do que muda em nós.
+- Resgate e vitória sobre o mal | são outras duas teorias.
+- Influência moral e substituição | está trocado.
+- São a mesma teoria dita de duas maneiras | acentuam lados diferentes.
+= Muitos teólogos dizem que nenhuma teoria sozinha chega: a cruz tem mais do que um sentido.
+@ m20 c-igreja
+F 3 Dizer que a Igreja é «corpo de Cristo» quer dizer que todos os membros devem ter a mesma função.
+= É o contrário: em 1 Coríntios 12, Paulo usa o corpo para dizer que as funções são diferentes e que todas fazem falta.
+@ m21 c-igreja-antiga
+? 3 Os primeiros cristãos recolhiam bebés abandonados e tratavam doentes em tempo de peste. Que ideia sustentava estas práticas?
++ Toda a pessoa é imagem de Deus, mesmo a que a sociedade rejeita | a fé tinha consequências.
+- Era preciso cumprir uma lei do imperador sobre crianças e doentes | a iniciativa era das comunidades.
+- Queriam ter mais escravos para trabalhar | acolhiam-nos como filhos.
+- Pensavam que não podiam adoecer | muitos morreram a cuidar dos outros.
+= Abandonar bebés era legal em Roma. A prática destes grupos espantou os vizinhos e ajuda a explicar porque cresceram.
+@ m21 c-reforma
+? 3 Porque se fala hoje de «Reformas», no plural?
++ Houve várias, com ideias e lugares diferentes, e também uma reforma católica | Lutero, Calvino, anglicanos, anabatistas, Trento.
+- Lutero mudou muitas vezes de ideias ao longo da vida e recomeçou o movimento | não é essa a razão.
+- A Reforma repetiu-se de cem em cem anos | não é o que aconteceu.
+- Foi preciso reformar os edifícios das igrejas | a palavra não fala de obras.
+= Um plural pode ser uma tese: diz que não houve um só movimento nem um só autor.
+@ m22 c-protestantismo
+F 3 Os anglicanos separaram-se de Roma pelas mesmas razões doutrinárias de Lutero.
+= A rutura de Henrique VIII, em 1534, nasceu de uma questão política e do seu casamento. As mudanças de doutrina vieram sobretudo depois.
+@ m22 c-pentecostalismo
+? 3 O pentecostalismo cresceu mais na América Latina, em África e na Ásia do que na Europa. Que razão ajuda a explicar este crescimento?
++ Dá voz e tarefas a gente comum, na língua e na música de cada lugar | qualquer pessoa pode participar.
+- Foi imposto por leis dos governos desses países | cresceu por iniciativa das comunidades.
+- Exige um curso universitário para se poder rezar em público | é o contrário.
+- Proíbe os instrumentos musicais e o canto em todas as reuniões | a música tem um lugar central.
+= Juntam-se outras razões: redes de apoio nas cidades, a oração pela cura e a experiência direta de Deus.
+@ m31 c-razoes
+F 3 Para a tradição cristã, ter dúvidas é o mesmo que não ter fé.
+= Nos Evangelhos, um pai diz a Jesus: «Eu creio; ajuda a minha falta de fé» (Marcos 9). A dúvida pode fazer parte do caminho.
+@ m31 c-ciencia
+F 3 Todas as igrejas cristãs ensinam que a evolução é incompatível com acreditar em Deus criador.
+= As posições variam. A Igreja Católica e muitas igrejas protestantes aceitam a evolução e a criação como respostas a perguntas diferentes; outros grupos rejeitam-na.
+@ m32 c-cultura
+E 3 Dá um exemplo de uma tradição portuguesa em que a fé e a cultura se misturam e explica o que cada uma traz.
+m Nos Santos Populares, em junho, festeja-se Santo António, São João e São Pedro. A fé traz os santos, as procissões e os casamentos de Santo António. A cultura traz as sardinhas, os manjericos, as marchas e as fogueiras, que lembram festas antigas do solstício de verão. Muita gente participa sem ser crente. A festa junta a comunidade, e é difícil dizer onde acaba uma coisa e começa a outra.
+c Um exemplo concreto | santo antonio, sao joao, santos populares, natal, pascoa, romaria, procissao, fatima, folar, presepio, compasso, senhora, festa, janeiras
+c O que vem da fé | santo, missa, procissao, promessa, nascimento, jesus, maria, oracao, fe
+c O que vem da cultura | comida, sardinha, danca, musica, fogueira, traje, marcha, doce, familia, antig, tradic
+= Um bom exemplo é o da tua terra: descreve o que lá se faz mesmo.
+@ n5 c-vida-publica
+? 3 Aristides de Sousa Mendes, cônsul em Bordéus em 1940, deu milhares de vistos a refugiados contra as ordens de Salazar. Que razão apresentou?
++ A sua consciência de cristão | disse que preferia estar com Deus contra os homens.
+- Uma ordem secreta do governo português | as ordens diziam o contrário.
+- O dinheiro que os refugiados lhe pagavam | morreu na pobreza.
+- Um acordo com o governo francês | agiu por sua conta.
+= Foi afastado do serviço e só muito depois reconhecido. Desde 2021, tem um túmulo simbólico no Panteão Nacional.
+@ m37 c-fontes
+F 3 Um texto gerado por uma aplicação de inteligência artificial pode ser citado como fonte primária sobre a Reforma.
+= Não é testemunho da época nem indica com segurança de onde tirou o que diz. Pode ajudar a organizar ideias, mas os factos confirmam-se em fontes que se possam consultar.
+@ m40 c-projeto
+E 3 Um colega apresenta um projeto chamado «A religião no mundo». Que três conselhos lhe davas para o tornar possível?
+m Primeiro, delimitar: escolher um lugar, um grupo e um tempo, por exemplo os jovens da sua escola. Segundo, transformar o tema numa pergunta a que se possa responder, como «Que razões dão os alunos do 12.º ano para participar, ou não, numa comunidade religiosa?». Terceiro, pensar nas fontes e no método: um questionário anónimo, com autorização, e dois ou três livros ou estudos. Assim, sabe quando acaba e o que tem de fazer.
+c Delimitar o tema | delimit, lugar, tempo, grupo, reduzir, escolher, especific, so
+c Fazer uma pergunta | pergunta, questao, ?
+c Fontes e método | fonte, metodo, entrevist, questionario, livro, estudo, dados, inquerito
+= Um projeto bom cabe no tempo que se tem.
+@ m13 x-teol-biblica
+? 3 Na Bíblia, a água aparece no dilúvio, no Mar Vermelho, no Jordão e no batismo. O que faz a Teologia Bíblica com esta repetição?
++ Segue o tema ao longo dos livros e vê como o sentido cresce | morte, passagem, vida nova.
+- Escolhe a passagem mais antiga e deixa de lado as outras | interessa o percurso.
+- Conclui que todos os textos falam do mesmo acontecimento | são acontecimentos diferentes.
+- Estuda a composição química da água nos tempos bíblicos | não é o seu objeto.
+= A Teologia Sistemática pergunta «o que ensina a Bíblia sobre o batismo?». A Teologia Bíblica pergunta «como se foi formando esta ideia?».

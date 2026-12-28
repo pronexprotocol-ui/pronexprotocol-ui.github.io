@@ -59,3 +59,30 @@ Prometeste ao teu avô…       a situação, em duas a cinco frases; linhas com
 
 O vídeo aparece no topo da aula, com os capítulos por baixo; o texto continua lá, para quem prefere ler ou não tem rede.
 Só entram aulas gravadas pelo Kaizer ou por quem ele convidar.
+
+## Exercícios novos (9.7)
+
+Os exercícios juntos na 9.7 estão em `exercicios/`, em texto simples. `compila.py` junta-os ao `disc/<disciplina>.json` da versão 9.6.1
+(`BASE=<versão>` escolhe outra), baralha as opções sempre da mesma maneira e dá a cada um um id que não muda.
+Depois de a 9.7 estar publicada, uma correção pequena faz-se no `.json` **e** no `.txt`; não se volta a correr o `compila.py` por cima.
+
+```
+python3 compila.py hca hca1.txt hca2.txt hca3.txt
+```
+
+```
+@ módulo id-do-topico      onde ficam os exercícios que se seguem
+%img ficheiro | o que se vê | autor, título e data     a imagem do exercício seguinte (de comum/obras/)
+T 2 Título do texto        um texto com perguntas; o nível vai de 1 a 3
+> linha do texto
+%dados título | barras | % os números do texto: barras, linha ou nada (só a tabela), e a unidade
+: País; Segura             a primeira linha são as colunas
+? 2 pergunta               escolha múltipla, com o nível
++ a resposta certa | porquê
+- uma errada | porque é que está errada
+= a explicação
+V 1 / F 2 frase            verdadeiro ou falso
+E 3 pergunta               resposta escrita; m é o modelo, c cada ideia a encontrar, com as palavras que a mostram
+```
+
+Os textos de filósofos e de escritores são de autores em domínio público; os de Filosofia foram traduzidos de propósito para a PRONEX.

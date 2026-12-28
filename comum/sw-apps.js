@@ -47,7 +47,7 @@ self.pxApp = function (o) {
       return;
     }
     if (u.search.startsWith('?v=')) { if (u.search === V) e.respondWith(guardado(CACHE, req, () => true)); return; }
-    if (/\/comum\/(objetos|avatares|materias|kz|cena)\//.test(p)) { e.respondWith(guardado(IMAGENS, req, () => true)); return; }
+    if (/\/comum\/(objetos|avatares|materias|kz|cena|obras)\//.test(p)) { e.respondWith(guardado(IMAGENS, req, () => true)); return; }
     if (o.trata && o.trata(e, u)) return;
     e.respondWith(caches.open(CACHE).then(c => c.match(req, { ignoreSearch: true })).then(h => h || fetch(req)));
   });

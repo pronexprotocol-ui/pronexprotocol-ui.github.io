@@ -1,0 +1,388 @@
+@ m5 c-hc-renasc
+? 1 Um banqueiro de Florença paga estudos, livros e obras a artistas, e os quadros mostram a força da sua família. Como se chama este papel?
++ Mecenas | é quem protege e financia artistas e escritores.
+- Humanista | é quem estuda os autores da Antiguidade.
+- Condottiero | é um chefe militar pago para fazer a guerra.
+- Doge | é o chefe da República de Veneza.
+= Os Médicis de Florença são o exemplo mais conhecido. O mecenato dava prestígio a quem pagava e trabalho a quem criava.
+? 2 Em 1455, Gutenberg imprime uma Bíblia com letras metálicas móveis. Que efeito tem esta técnica no Renascimento?
++ Os livros ficam mais baratos e as ideias espalham-se | um texto passa a existir em centenas de cópias iguais.
+- Os livros passam a ser copiados só em mosteiros | é o contrário: saem dos mosteiros.
+- As imagens deixam de existir nos livros | a gravura multiplicou-as.
+- O latim desaparece logo das universidades | continuou a usar-se durante séculos.
+= Autores antigos, tratados de arquitetura e textos de Lutero circulam pela Europa numa questão de meses.
+? 2 Um professor do século XVI estuda Cícero em latim, Platão em grego e defende que a educação forma pessoas livres. Que movimento segue?
++ O Humanismo | valoriza o ser humano e os autores da Antiguidade.
+- A Escolástica | é o método medieval, centrado na teologia.
+- O Iluminismo | é do século XVIII.
+- O Romantismo | é do século XIX e valoriza a emoção.
+= Erasmo, Thomas More e, em Portugal, Damião de Góis são humanistas. Voltam às fontes antigas para pensar o presente.
+F 2 No Renascimento, o artista continuou a ser visto apenas como um artesão, sem nome nem fama.
+= O artista passa a assinar e a ser visto como criador. Vasari escreve em 1550 as vidas dos artistas mais célebres.
+%img escola-atenas | Fresco com dezenas de homens a conversar e a escrever numa escadaria, dentro de um edifício com três arcos enormes. No centro, dois homens caminham lado a lado. | Rafael, A Escola de Atenas, 1509-1511
+? 2 Esta pintura junta filósofos gregos de épocas diferentes na mesma sala. Que ideia do Renascimento mostra?
++ A admiração pela Antiguidade | os sábios gregos estão no palácio do papa.
+- A condenação dos filósofos pagãos | estão representados com dignidade, num lugar de honra.
+- A recusa da perspetiva | todo o edifício se constrói com ela.
+- O regresso à vida nos mosteiros | não há monges nem claustro.
+= Ao centro estão Platão, que aponta para cima, e Aristóteles, com a mão virada para a terra. Rafael pintou-a no Vaticano.
+@ m5 c-hc-renpint
+%img esq-perspetiva | Desenho de uma sala com chão em quadrícula. Todas as linhas do chão e do teto se encontram num ponto (1), sobre uma linha horizontal (2). | Perspetiva linear: 1, ponto de fuga; 2, linha do horizonte
+? 1 Neste desenho, como se chama o ponto marcado com o 1, onde as linhas se encontram?
++ Ponto de fuga | é o ponto para onde convergem as linhas paralelas.
+- Ponto de tensão | não é um termo da perspetiva linear.
+- Plano de terra | é a superfície horizontal onde assentam os objetos.
+- Eixo de simetria | é uma linha que divide uma figura em partes iguais.
+= Brunelleschi demonstrou este sistema por volta de 1415 e Alberti explicou-o num tratado de 1435.
+%img ultima-ceia | Treze figuras sentadas do mesmo lado de uma mesa comprida, em grupos de três. A do centro tem os braços abertos, à frente de uma janela. | Leonardo da Vinci, A Última Ceia, 1495-1498
+? 2 As linhas do teto e das paredes desta sala encontram-se todas na cabeça da figura central. Para que serve isso?
++ Para levar o olhar até Cristo | a perspetiva aponta para a figura principal.
+- Para esconder os outros apóstolos | estão todos bem visíveis e em movimento.
+- Para mostrar que a sala é redonda | a sala é retangular.
+- Para dar a ideia de que é de noite | há luz do dia nas janelas.
+= A geometria e o sentido trabalham juntos. Os apóstolos reagem, em grupos de três, à frase «um de vós há de trair-me».
+%img tributo | Grupo de homens com mantos à volta de uma figura central, junto a montanhas. A mesma personagem de manto amarelo aparece três vezes. | Masaccio, O Tributo, c. 1425
+? 3 Neste fresco, São Pedro aparece três vezes: ao centro, junto à água e à direita. O que é aqui antigo e o que é novo?
++ Antiga é a narrativa contínua; novos são o volume e a perspetiva | a história em vários momentos é medieval, o corpo com peso é moderno.
+- Antiga é a perspetiva; nova é a ausência de sombras | a perspetiva linear era recente e as figuras têm sombra.
+- Antigo é o tema profano; novo é o fundo dourado | o tema é do Evangelho e o fundo é uma paisagem.
+- Antiga é a pintura a óleo; nova é a tela | é um fresco pintado numa capela.
+= Masaccio ilumina todas as figuras do mesmo lado, como a janela da capela. Os corpos ganham peso e projetam sombra.
+%img nascimento-venus | Uma mulher nua de pé numa concha, sobre o mar, entre duas figuras que sopram e uma mulher que lhe estende um manto. | Sandro Botticelli, O Nascimento de Vénus, c. 1485
+? 1 De onde vem o tema desta pintura, feita em Florença?
++ Da mitologia clássica | Vénus, deusa do amor, nasce da espuma do mar.
+- Do Antigo Testamento | nenhuma passagem bíblica fala desta cena.
+- Da vida de uma santa | a figura é uma deusa pagã.
+- De um conto do século XIX | o quadro é do século XV.
+= No círculo dos Médicis, os mitos antigos voltam a ser pintados em grande formato, coisa rara na Idade Média.
+%img cristo-morto | Corpo deitado visto a partir dos pés, em tamanho muito encurtado, com feridas nas mãos e nos pés e duas figuras a chorar ao lado. | Andrea Mantegna, Lamentação sobre Cristo Morto, c. 1480
+? 2 Mantegna pinta o corpo visto dos pés para a cabeça, com o comprimento muito reduzido. Como se chama este recurso?
++ Escorço | é a representação encurtada de um corpo que avança para nós.
+- Sfumato | é a passagem suave entre a luz e a sombra.
+- Contrapposto | é o equilíbrio do corpo numa perna de apoio.
+- Trompe-l'œil | é uma pintura que engana o olhar e parece real.
+= O escorço aproxima quem vê, como se estivesse aos pés da pedra. É um exercício difícil de perspetiva aplicada ao corpo.
+%img arnolfini | Um homem e uma mulher de mãos dadas num quarto. Atrás deles há um espelho redondo, um candelabro com uma vela e um cão pequeno à frente. | Jan van Eyck, O Casal Arnolfini, 1434
+? 3 O espelho ao fundo deste quadro flamengo mostra o casal de costas e mais duas pessoas à porta. O que permitiu ao pintor este pormenor tão pequeno?
++ A pintura a óleo em camadas finas | seca devagar e deixa corrigir e sobrepor.
+- O fresco sobre massa húmida | seca depressa e não permite tanto pormenor.
+- A xilogravura em várias cores | é uma técnica de impressão.
+- O mosaico de tesselas de vidro | não permite pontos tão pequenos.
+= No Norte da Europa o óleo atinge logo grande perfeição. O tecido, o metal e o pelo do cão parecem de tocar.
+V 2 Na pintura veneziana do século XVI, a cor tem mais importância do que o desenho dos contornos.
+= Ticiano e Giorgione constroem as formas com manchas de cor e luz. Em Florença e em Roma manda o desenho.
+@ m5 c-hc-renarq
+%img esq-plantas | Duas plantas de igreja. A planta A é comprida, com um braço maior do que os outros; a planta B tem quatro braços iguais à volta de um quadrado com um círculo. | A: planta longitudinal, em cruz latina. B: planta centrada, em cruz grega
+? 2 Bramante e Palladio procuram uma forma perfeita, igual para todos os lados. Qual destas plantas preferem?
++ A planta B | todos os braços partem do centro com a mesma medida.
+- A planta A | é a cruz latina, com um eixo comprido até ao altar.
+- As duas por igual | só a B é igual para todos os lados.
+- Nenhuma delas | a planta centrada foi muito desenhada no Renascimento.
+= O círculo e o quadrado eram vistos como imagem da perfeição divina. A Igreja, porém, preferiu muitas vezes a planta longitudinal, por causa das procissões.
+%img cidade-ideal | Praça vazia e simétrica, com chão em quadrícula, edifícios com colunas e um arco ao fundo. | A Cidade Ideal, painel atribuído a um pintor da Itália central, c. 1480
+? 2 Este painel mostra uma cidade que nunca existiu. Que valores do Renascimento se veem nela?
++ Ordem, proporção e simetria | tudo se organiza à volta de um eixo e de um ponto de fuga.
+- Movimento, surpresa e curva | são valores do Barroco.
+- Altura, luz e verticalidade | são valores da catedral gótica.
+- Desordem, ruína e mistério | agradam aos românticos.
+= A cidade ideal é um projeto intelectual: a razão organiza o espaço onde as pessoas vivem.
+? 2 O David de Donatello, em bronze, está nu, de pé e em contrapposto. Porque é uma obra tão marcante no século XV?
++ É o primeiro nu de vulto redondo em mil anos | retoma a escultura livre da Antiguidade.
+- É a primeira estátua de mármore da Europa | é de bronze, e o mármore usava-se há muito.
+- É um retrato fiel de um rei francês | é uma figura bíblica, David.
+- É a primeira escultura com movimento barroco | a pose é calma e equilibrada.
+= A escultura separa-se da parede da igreja. Pode ver-se de todos os lados, como as estátuas gregas.
+? 3 Alberti cobre a fachada de Santa Maria Novella com quadrados e círculos em medidas simples (1:1, 1:2). O que pensava ele que era a beleza?
++ A harmonia entre todas as partes | nada se pode juntar ou tirar sem estragar o conjunto.
+- A abundância de ornamentos | defende o contrário: o ornamento é secundário.
+- A imitação exata de uma pessoa | falava de proporção, não de cópia.
+- A surpresa de quem entra | é um objetivo mais próprio do Barroco.
+= A ideia vem de Vitrúvio, autor romano. As mesmas relações de medida servem para a música, para o corpo e para o edifício.
+F 2 Para construir a cúpula de Florença, Brunelleschi usou uma armação de madeira que enchia toda a igreja.
+= Inventou uma cúpula de duas cascas, com tijolos em espinha de peixe, que se ia segurando a si própria enquanto subia.
+@ m5 c-hc-manuel
+%img esq-simbolos | Três símbolos com as letras A, B e C: uma esfera com anéis, uma cruz vermelha com o centro branco e uma corda grossa com um nó. | A: esfera armilar. B: cruz da Ordem de Cristo. C: corda
+? 1 Os três símbolos do desenho repetem-se no Manuelino. Qual era a divisa pessoal de D. Manuel I?
++ A esfera A | é a esfera armilar, dada a D. Manuel como emblema.
+- A cruz B | é da Ordem de Cristo, que apoiou as navegações.
+- A corda C | é um motivo náutico, sem ser a divisa do rei.
+- As três juntas | só a esfera era a divisa pessoal.
+= A esfera armilar representa o céu e servia para ensinar a navegar. Hoje está na bandeira portuguesa.
+? 2 A Janela do Capítulo, no Convento de Cristo, em Tomar, tem algas, cordas, boias e a cruz de Cristo. Quem a fez?
++ Diogo de Arruda | trabalhou em Tomar por volta de 1510-1513.
+- João de Castilho | foi mestre dos Jerónimos e também de Tomar, mais tarde.
+- Francisco de Arruda | é o autor da Torre de Belém.
+- Diogo Boitaca | começou os Jerónimos e a Igreja de Jesus, em Setúbal.
+= É a obra mais citada do Manuelino. A estrutura é simples; a decoração é que cresce como se viesse do mar.
+F 2 O Manuelino é um estilo novo na estrutura, sem ligação ao Gótico.
+= A estrutura continua a ser do gótico final: abóbadas de nervuras, contrafortes, naves altas. A novidade está sobretudo na decoração.
+? 3 Nos Jerónimos, as três naves têm quase a mesma altura e pilares muito finos, como palmeiras. Como se chama este tipo de igreja?
++ Igreja-salão | o espaço parece único, sem naves laterais baixas.
+- Basílica civil | é um edifício romano, com nave central mais alta.
+- Igreja de peregrinação | tem deambulatório e capelas radiais.
+- Planta centrada | organiza-se à volta de um ponto, sem naves compridas.
+= A luz entra pelos lados e enche tudo. Em 1755, a abóbada resistiu ao terramoto.
+@ m5 c-hc-maneir
+%img virgem-pescoco | Mulher sentada, com pescoço e dedos muito compridos, a segurar uma criança grande deitada no colo. À direita há uma coluna alta e uma figura minúscula. | Parmigianino, A Virgem do Pescoço Comprido, 1534-1540
+? 2 Repara no pescoço, nas mãos e na figura minúscula ao fundo. Que estilo quebra assim as proporções de propósito?
++ O Maneirismo | alonga as figuras e torna o espaço ambíguo.
+- O Renascimento clássico | procura proporções certas e um espaço claro.
+- O Românico | também deforma, mas sem volume nem este requinte.
+- O Realismo | mostra as pessoas como são, no século XIX.
+= O pintor sabia desenhar um corpo certo. Escolheu a elegância em vez da naturalidade.
+%img juizo-final | Dezenas de corpos nus e musculados em movimento, à volta de uma figura jovem com o braço levantado, sobre fundo azul. | Miguel Ângelo, O Juízo Final, Capela Sistina, 1536-1541
+? 3 Este fresco foi pintado na Capela Sistina mais de vinte anos depois do teto. Porque parece tão diferente do equilíbrio renascentista?
++ Porque não há arquitetura nem um espaço estável | os corpos giram num céu vazio, com angústia.
+- Porque as figuras perderam o volume | são muito musculadas e têm volume.
+- Porque foi pintado a óleo sobre tela | é um fresco na parede do altar.
+- Porque representa uma festa pagã | é o Juízo Final cristão.
+= Entre as duas obras houve a Reforma e o saque de Roma. A confiança no ser humano já não é a mesma.
+? 1 Que acontecimento de 1517 abre uma crise religiosa na Europa e marca o tempo do Maneirismo?
++ As teses de Lutero | dão origem à Reforma protestante.
+- A queda de Constantinopla | foi em 1453.
+- O Concílio de Niceia | foi no ano 325.
+- A Revolução Francesa | foi em 1789.
+= A Europa divide-se entre católicos e protestantes. O Concílio de Trento (1545-1563) será a resposta católica.
+V 2 A figura em serpentina, torcida sobre si própria, é típica da escultura maneirista.
+= O Rapto da Sabina, de Giambologna, só se compreende andando à volta. Nenhum ponto de vista chega.
+E 3 Compara a pintura do Renascimento com a do Maneirismo.
+m A pintura do Renascimento procura equilíbrio: figuras com proporções certas, composição em pirâmide ou simétrica e um espaço claro, construído com a perspetiva. O Maneirismo parte dessas regras e quebra-as de propósito. Alonga as figuras, torce as poses, usa cores ácidas e deixa o espaço ambíguo. A mudança acompanha um tempo de crise, com a Reforma e o saque de Roma.
+c Renascimento: equilíbrio, proporção e espaço claro | equilibrio, proporc, simetr, harmonia, perspetiva, espaco claro
+c Maneirismo: figuras alongadas ou torcidas e espaço ambíguo | along, comprid, torc, serpentin, ambigu, deform, acid, desequilibr
+c Contexto de crise | crise, reforma, saque, lutero, inquiet, 1517, 1527
+= A resposta deve partir do que o Maneirismo herda e mostrar o que muda de propósito.
+@ m6 c-hc-barroco
+%img esq-fachadas | Duas fachadas de igreja. A fachada A é direita, com colunas e um frontão triangular; a fachada B tem a parede ondulada, colunas curvas e um remate com volutas. | A: fachada clássica. B: fachada barroca
+? 1 Qual destas fachadas é barroca?
++ A fachada B | a parede ondula e cria sombras, como se se mexesse.
+- A fachada A | é direita, simétrica e estável: é clássica.
+- As duas | só a B usa a curva e a contracurva.
+- Nenhuma | a parede ondulada é uma marca do Barroco.
+= Borromini fez ondular a fachada de San Carlo alle Quattro Fontane, em Roma. O edifício ganha movimento sem sair do sítio.
+%img esq-colunas | Duas colunas. A coluna A tem o fuste direito; a coluna B tem o fuste torcido em espiral. | A: coluna de fuste direito. B: coluna salomónica
+? 2 A coluna B está no baldaquino de Bernini, em São Pedro, e em muitos altares portugueses. Que nome tem?
++ Salomónica | o fuste torcido lembra as colunas atribuídas ao templo de Salomão.
+- Toscana | é uma coluna lisa e simples, romana.
+- Compósita | tem capitel com volutas e folhas, mas o fuste é direito.
+- Adossada | é uma coluna encostada à parede.
+= No Barroco nada fica parado, nem as colunas. Nos altares de talha, cobrem-se ainda de parras, uvas e meninos.
+? 2 Bernini abre a colunata da Praça de São Pedro em duas curvas, como braços. Que mensagem dá a quem chega?
++ A Igreja acolhe todos os fiéis | a praça abraça a multidão.
+- A Igreja fecha-se ao mundo | a colunata está aberta à cidade.
+- O papa prepara uma guerra | não há elementos militares.
+- Roma volta à religião antiga | usa colunas clássicas ao serviço do catolicismo.
+= É arquitetura que fala: o espaço faz sentir uma ideia. É a resposta da Contrarreforma aos protestantes.
+F 1 O Barroco prefere linhas direitas, superfícies lisas e poucos contrastes.
+= Prefere curvas, contrastes fortes de luz, materiais ricos e muita decoração. Quer surpreender e comover.
+@ m6 c-hc-barpint
+%img vocacao-mateus | Homens sentados a uma mesa numa sala escura. À direita, duas figuras de pé; uma delas aponta. Um raio de luz entra pelo mesmo lado. | Caravaggio, A Vocação de São Mateus, 1599-1600
+? 2 Nesta cena, os homens à mesa vestem-se como no tempo do pintor. Que efeito tem isso numa pintura religiosa?
++ Aproxima o Evangelho de quem vê | podia acontecer na taberna da rua ao lado.
+- Mostra que o tema não é religioso | é a chamada de Mateus, do Evangelho.
+- Esconde a figura de Cristo | está à direita, e a luz acompanha o seu gesto.
+- Torna a cena mais solene e distante | a roupa comum faz o contrário.
+= Caravaggio usava modelos da rua. Alguns clientes recusaram quadros seus por acharem os santos demasiado humanos.
+%img meninas | Sala alta com uma menina loira ao centro, com vestido claro, rodeada de raparigas, um cão e um homem com uma paleta diante de uma tela enorme. | Diego Velázquez, As Meninas, 1656
+? 3 Velázquez pinta-se a trabalhar numa tela que não vemos, e o rei e a rainha aparecem num espelho ao fundo. Que pergunta levanta o quadro?
++ Quem está a ser pintado e quem está a olhar | nós ocupamos o lugar do casal real.
+- Quanto custou a decoração do palácio | não há elementos sobre isso.
+- Que batalha ganhou o rei | não há nenhuma cena de guerra.
+- Que santo protege a família | não é uma pintura religiosa.
+= O quadro fala da própria pintura. O pintor mostra-se ao lado da família real, o que era também uma afirmação do seu estatuto.
+%img ronda-noite | Grupo de homens armados a sair de um arco escuro, com lanças, um tambor e uma bandeira. Dois homens à frente estão mais iluminados. | Rembrandt, A Ronda da Noite, 1642
+? 2 Este é um retrato de grupo de uma companhia de milícia de Amesterdão. O que faz Rembrandt de diferente dos retratos de grupo habituais?
++ Mostra-os em ação, com luz desigual | cada um está a meio de um gesto.
+- Alinha-os todos à mesma distância | era isso que se fazia antes.
+- Pinta-os sem armas e em repouso | estão armados e em movimento.
+- Usa um fundo dourado e liso | o fundo é um arco escuro.
+= Alguns ficaram na sombra, embora também tivessem pago. A pintura ganhou vida e perdeu a igualdade.
+%img leiteira | Mulher de avental azul a deitar leite de uma bilha para uma taça, junto a uma janela, com pão em cima da mesa. | Johannes Vermeer, A Leiteira, c. 1658-1660
+? 2 Na Holanda do século XVII, há muitos quadros de cozinhas, salas e mercados. Porque se pintam tanto estes temas?
++ Porque os compradores são burgueses protestantes | querem quadros pequenos para casa, não altares.
+- Porque o rei de França os encomenda | a Holanda era uma república.
+- Porque a Igreja católica os exige | nas igrejas calvinistas quase não há imagens.
+- Porque não se sabia pintar a história | pintou-se também, mas em menor número.
+= Chama-se pintura de género. A luz de Vermeer dá à tarefa mais simples uma calma quase sagrada.
+%img agnus-dei | Um cordeiro branco com as patas atadas, deitado sobre uma pedra cinzenta, com fundo preto. | Francisco de Zurbarán, Agnus Dei, 1635-1640
+? 3 À primeira vista, isto é só um animal atado. Que sentido tinha para um espanhol católico do século XVII?
++ O sacrifício de Cristo | o cordeiro é o símbolo de Jesus, «o cordeiro de Deus».
+- A riqueza dos criadores de gado | nada no quadro fala de comércio.
+- A preparação de um banquete | não há mesa nem cozinha.
+- A crueldade dos caçadores | não é um animal de caça.
+= A luz no escuro concentra tudo na lã e nas patas atadas. É uma natureza-morta que serve para rezar.
+V 2 Rubens dirigia uma grande oficina, onde ajudantes pintavam partes dos quadros.
+= O mestre fazia o esboço e os acabamentos mais importantes. Só assim respondia a encomendas de toda a Europa.
+%img descida-rubens | Várias figuras descem um corpo branco ao longo de um lençol, em diagonal, do canto superior direito para o inferior esquerdo, com fundo escuro. | Peter Paul Rubens, A Descida da Cruz, 1612-1614
+? 2 Nesta Descida da Cruz, o corpo e o lençol formam uma grande diagonal. Que efeito dá esta linha à cena?
++ Movimento e tensão | o olhar escorrega com o peso do corpo.
+- Calma e repouso | seria o efeito de linhas horizontais.
+- Simetria perfeita | a diagonal quebra a simetria.
+- Distância e frieza | a cena está muito perto de nós.
+= A diagonal é a linha preferida da composição barroca. No Renascimento preferia-se a pirâmide.
+@ m6 c-hc-barcen
+? 1 Luís XIV acorda, veste-se e almoça diante da corte, segundo regras precisas. Para que serve este cerimonial?
++ Para mostrar o poder do rei | todos dependem do seu olhar.
+- Para poupar nas despesas do palácio | Versalhes era caríssimo.
+- Para receber os camponeses | a cerimónia era para a nobreza.
+- Para preparar atores de teatro | é uma cerimónia política, embora pareça teatro.
+= No absolutismo, a festa é política. Os nobres ficam em Versalhes, longe das suas terras e sob os olhos do rei.
+? 2 Nos jardins de Le Nôtre, em Versalhes, os caminhos são direitos, os canteiros simétricos e as árvores aparadas. O que diz este jardim sobre o rei?
++ Que manda até na natureza | tudo obedece a um eixo que parte do palácio.
+- Que prefere a natureza selvagem | é o gosto do jardim inglês, no século XVIII.
+- Que gosta de viver escondido | o jardim é feito para ser visto.
+- Que copia os claustros medievais | não há galerias nem igreja ao centro.
+= É o jardim à francesa. O eixo, os lagos e as fontes formam um cenário para festas e passeios.
+? 2 Em 1607, em Mântua, Monteverdi apresenta uma história cantada do princípio ao fim, com orquestra e cenários. Que género novo é este?
++ A ópera | junta música, teatro, dança e cenografia.
+- O canto gregoriano | é medieval, religioso e sem instrumentos.
+- A sinfonia | é música de orquestra, sem história cantada em cena.
+- O auto vicentino | é teatro falado, de Gil Vicente, no século XVI.
+= A obra é o Orfeu. A ópera é a arte barroca por excelência, porque junta todas as outras no mesmo palco.
+? 3 No Teatro Olímpico e nos teatros à italiana, o palco tem ruas pintadas que parecem não acabar. Que invenção do Renascimento usam os cenógrafos?
++ A perspetiva linear | as linhas pintadas fogem para um ponto ao fundo.
+- O contrapposto | é uma pose do corpo.
+- A cera perdida | é uma técnica de escultura em bronze.
+- A técnica do vitral | usa vidro e chumbo.
+= O teatro à italiana separa o palco da sala e põe o público de frente. A ilusão funciona melhor num lugar: o do príncipe.
+V 1 Na igreja barroca, o teto pintado pode dar a ilusão de que se abre para o céu.
+= Chama-se quadratura. Em Roma, na igreja de Santo Inácio, Andrea Pozzo pintou colunas que parecem continuar as verdadeiras.
+@ m6 c-hc-barpt
+? 1 Numa igreja portuguesa do século XVIII, as paredes estão forradas de painéis azuis e brancos com cenas da Bíblia. Que material é este?
++ Azulejo | é uma placa de cerâmica vidrada.
+- Estuque | é uma massa de gesso, moldada.
+- Tapeçaria | é um tecido com figuras.
+- Vitral | é feito de vidro e deixa passar a luz.
+= O azulejo historiado conta histórias e protege as paredes da humidade. O azul e branco segue a moda da porcelana chinesa e da cerâmica holandesa.
+? 2 Uma igreja portuguesa é simples por fora e por dentro está coberta de ouro, azulejo e pintura. Que se procura com esta diferença?
++ A surpresa de quem entra | passa-se da rua para uma espécie de céu.
+- Esconder a riqueza aos turistas | não havia turistas nem essa intenção.
+- Proteger o ouro do sol | não era esse o motivo.
+- Imitar os templos gregos | neles a decoração estava por fora.
+= Chamam-lhe muitas vezes «igreja toda de ouro». São Francisco, no Porto, e Santa Clara são bons exemplos.
+? 2 Nicolau Nasoni, italiano, desenhou uma torre com mais de 75 metros que se vê de todo o Porto. Que torre é?
++ A Torre dos Clérigos | foi terminada em 1763.
+- A Torre de Belém | é manuelina e fica em Lisboa.
+- A Torre dos Sineiros | não é uma obra de Nasoni.
+- A Torre de Menagem de Beja | é medieval e militar.
+= Nasoni marcou o Barroco do Norte. Também se lhe atribui a frente do Palácio de Mateus, em Vila Real.
+? 3 D. João V manda vir de Roma, já montada e benzida pelo papa, uma capela inteira. O que mostra esta encomenda?
++ A vontade de igualar Roma e as grandes cortes | o ouro do Brasil pagou a imagem do rei.
+- A falta de artistas em Portugal | havia-os; a escolha é de prestígio.
+- O desprezo pela arte italiana | é o contrário: manda-a vir.
+- A pobreza do reino nessa altura | foi um tempo de grandes gastos.
+= É a Capela de São João Batista, na Igreja de São Roque, em Lisboa. Foi benzida em Roma, desmontada e trazida em três navios.
+F 2 A Biblioteca Joanina, em Coimbra, é uma obra do Renascimento.
+= É barroca, construída entre 1717 e 1728, no reinado de D. João V. Tem estantes de madeira pintada e dourada, com motivos chineses.
+E 2 Explica o papel do ouro do Brasil na arte do reinado de D. João V.
+m O ouro do Brasil deu à coroa portuguesa muito dinheiro na primeira metade do século XVIII. D. João V gastou-o em obras que mostravam o seu poder, como o Palácio de Mafra, a Biblioteca Joanina e a Capela de São João Batista. Mandou também vir artistas e obras de Itália. Assim, a corte portuguesa procurava estar ao nível de Roma e de Versalhes.
+c O ouro financiou as obras | ouro, brasil, dinheiro, financi, riqueza, pagou
+c Um exemplo de obra | mafra, joanina, capela de sao joao, sao roque, talha, aqueduto
+c A arte mostra o poder do rei | poder, prestigio, absolut, imagem do rei, igualar, versalhes, roma
+= Uma boa resposta liga a riqueza, um exemplo concreto e o objetivo político.
+@ m7 c-hc-luzes
+? 1 Entre 1751 e 1772, Diderot e d'Alembert publicam 28 volumes com artigos sobre ciências, artes e ofícios. Que obra é?
++ A Enciclopédia | quer juntar e espalhar o saber da época.
+- O Contrato Social | é um livro de Rousseau, sobre política.
+- O Espírito das Leis | é de Montesquieu, sobre os poderes do Estado.
+- O Cândido | é um conto de Voltaire.
+= A Enciclopédia foi proibida mais de uma vez. Muitas gravuras mostram oficinas, com o mesmo cuidado que se dava aos palácios.
+? 2 Em Paris, Madame Geoffrin recebe em casa pintores, filósofos e nobres todas as semanas. Porque foram importantes estes salões?
++ Juntavam pessoas de grupos diferentes a discutir ideias | contava a conversa e menos o título.
+- Serviam para vender pinturas em leilão | falava-se de arte, mas não eram leilões.
+- Eram reuniões secretas do exército | eram encontros sociais e culturais.
+- Substituíam as igrejas ao domingo | não tinham função religiosa.
+= A mulher que recebia, a «salonnière», escolhia os convidados e guiava a conversa. É daqui que vem o nome «Cultura do Salão».
+? 2 Montesquieu defende que quem faz as leis não pode ser quem as executa nem quem julga. Que princípio é este?
++ A separação de poderes | evita que uma só pessoa mande em tudo.
+- O direito divino dos reis | diz que o poder do rei vem de Deus.
+- A infalibilidade do papa | é uma questão religiosa, do século XIX.
+- A ditadura do proletariado | é uma ideia do marxismo.
+= As constituições de hoje, incluindo a portuguesa, assentam neste princípio.
+V 1 A Declaração dos Direitos do Homem e do Cidadão foi aprovada em 1789, no início da Revolução Francesa.
+= Diz que os homens nascem livres e iguais em direitos. Em 1791, Olympe de Gouges escreve uma versão para as mulheres, que tinham ficado de fora.
+@ m7 c-hc-rococo
+%img citera | Vários casais elegantes numa paisagem suave, junto a uma estátua de Vénus, a caminho de um barco com meninos alados. | Antoine Watteau, Peregrinação à Ilha de Citera, 1717
+? 2 Casais elegantes passeiam num parque, junto à estátua de Vénus. Como se chama este género, criado para Watteau?
++ Festa galante | mostra a nobreza a conversar e a namorar ao ar livre.
+- Natureza-morta | mostra objetos, flores ou alimentos.
+- Pintura de história | mostra feitos heroicos, sagrados ou antigos.
+- Retrato de aparato | mostra uma pessoa com os sinais do seu poder.
+= A Academia francesa criou a categoria de propósito para ele, em 1717. As cores claras e o tom leve anunciam o Rococó.
+%img baloico | Mulher com vestido cor-de-rosa num baloiço, num jardim cheio de folhas. Um homem deitado olha para ela e outro empurra na sombra. | Jean-Honoré Fragonard, O Baloiço, c. 1767
+? 2 Um sapato voa, um rapaz espreita e uma estátua pede silêncio. Que público comprava quadros assim?
++ A nobreza e a alta burguesia | queriam prazer, graça e segredo para salas pequenas.
+- Os mosteiros de Cister | defendiam a simplicidade e temas religiosos.
+- Os revolucionários de 1789 | preferiam exemplos de virtude romana.
+- Os operários das fábricas | não tinham dinheiro nem casas para isto.
+= O Rococó é uma arte de intimidade. As curvas, os tons pastel e o humor ficam bem num salão, e não num palácio de cerimónia.
+? 1 Numa sala rococó há conchas, folhas e curvas em estuque branco e dourado, sem simetria. Onde foi buscar o estilo estas formas?
++ Às conchas e às rochas de grutas artificiais | é o sentido da palavra «rocaille».
+- Às máquinas das fábricas | são do século XIX.
+- Às pirâmides do Egito | a moda egípcia é posterior.
+- Aos templos dóricos | são simétricos e severos.
+= Em Portugal, vê-se no Palácio de Queluz e em muitas igrejas do Minho.
+F 2 As esculturas de porcelana de Meissen e de Sèvres foram muito apreciadas no Rococó, mas eram de tamanho monumental.
+= Eram pequenas, para decorar mesas e lareiras. A Europa só descobriu como fazer porcelana dura no início do século XVIII, em Meissen.
+@ m7 c-hc-neoclass
+? 2 A partir de 1748, escava-se uma cidade romana coberta pelas cinzas do Vesúvio. Que cidade influenciou assim o Neoclassicismo?
++ Pompeia | mostrou casas, móveis e pinturas romanas do dia a dia.
+- Cartago | foi destruída por Roma e não teve este efeito.
+- Troia | só foi escavada no século XIX.
+- Conímbriga | as escavações são muito mais tardias.
+= Até aí conheciam-se sobretudo templos e estátuas. Pompeia mostrou como viviam os romanos, e a moda entrou nas casas.
+? 1 O Panteão de Paris e o Teatro Nacional D. Maria II têm colunas, frontão triangular e fachada simétrica. Que estilo seguem?
++ Neoclássico | recupera as formas gregas e romanas.
+- Barroco | prefere a curva e o movimento.
+- Manuelino | tem cordas, esferas e nervuras.
+- Arte Nova | usa linhas de plantas e ferro.
+= Museus, teatros, tribunais e parlamentos seguiram este modelo. O frontão dava ao edifício um ar de templo.
+%img esq-gaiola | Estrutura de madeira com traves verticais, horizontais e cruzadas em X, dentro de uma parede. | Gaiola pombalina
+? 2 Esta estrutura fica escondida dentro das paredes da Baixa de Lisboa. O que faz quando a terra treme?
++ Dobra-se sem partir | a madeira cruzada absorve o movimento.
+- Fica completamente rígida | a rigidez é que faz partir as paredes.
+- Levanta o prédio do chão | não tem essa função.
+- Deita abaixo só o telhado | serve para segurar o conjunto.
+= É das primeiras soluções antissísmicas da Europa. Diz-se que foi testada com soldados a marchar à volta de um modelo.
+? 3 Boullée desenha para Newton um monumento em forma de esfera com 150 metros, que nunca se construiu. Porque lhe chamam arquitetura visionária?
++ Usa formas geométricas puras à escala do sonho | a esfera representa o universo de Newton.
+- Copia fielmente uma catedral gótica | não há arcos quebrados nem vitrais.
+- Mostra como construir casas baratas | é um monumento, sem uso prático.
+- Foi feita com computadores | é do século XVIII, em desenho a tinta.
+= Boullée e Ledoux procuram uma arquitetura que fale pela forma. Os modernos do século XX voltaram a olhar para eles.
+V 2 No plano da Baixa Pombalina, muitas peças, como portas e cantarias, eram feitas em série, com medidas iguais.
+= Foi uma forma cedo de pré-fabricação. Permitiu reconstruir depressa e com custos controlados.
+@ m7 c-hc-neopint
+%img horacios | Três homens de braço esticado diante de um velho que segura espadas. À direita, mulheres sentadas e abatidas. Três arcos ao fundo. | Jacques-Louis David, O Juramento dos Horácios, 1784
+? 2 Os homens estão de pé, em linhas retas; as mulheres, sentadas, em curvas. Que contraste quer David mostrar?
++ O dever para com a pátria e a dor da família | os irmãos juram lutar, elas já choram.
+- A riqueza e a pobreza | todos pertencem a famílias romanas livres.
+- O campo e a cidade | a cena passa-se toda no mesmo átrio.
+- A paz e a festa | os homens recebem armas.
+= Três arcos ao fundo separam os três grupos. Cinco anos antes da Revolução, o público leu aqui um apelo ao dever.
+%img morte-socrates | Homem de idade sentado numa cama, com o braço levantado, a estender a mão para uma taça. À volta, homens de luto. | Jacques-Louis David, A Morte de Sócrates, 1787
+? 2 Sócrates foi condenado e vai beber cicuta, mas continua a ensinar. Que tipo de exemplo escolhe a pintura neoclássica?
++ Um exemplo de virtude da Antiguidade | morre fiel ao que pensa.
+- Um episódio da vida íntima da corte | seria um tema rococó.
+- Um acontecimento do século XVIII | Sócrates morreu em 399 a.C.
+- Um milagre de um santo medieval | é um filósofo grego, sem milagre.
+= A pintura quer educar. Quem a vê em 1787 deve perguntar se faria o mesmo pelas suas ideias.
+? 2 Canova esculpe em mármore branco e muito polido figuras calmas, de contorno limpo. Que obra é dele?
++ Eros e Psique | o deus acorda Psique com um beijo.
+- O Êxtase de Santa Teresa | é de Bernini, do Barroco.
+- O Pensador | é de Rodin, de cerca de 1880-1904.
+- O David de bronze | é de Donatello, do século XV.
+= Winckelmann admirava nos gregos uma «nobre simplicidade». Pensava-se então que as estátuas antigas eram brancas; hoje sabe-se que eram pintadas.
+F 1 Na pintura neoclássica, a cor e a pincelada são mais importantes do que o desenho.
+= Manda o desenho: contornos nítidos e superfície lisa, sem marcas de pincel. A pincelada à vista é um gosto romântico.
+? 3 Napoleão faz-se pintar por David a atravessar os Alpes num cavalo empinado. Na verdade, foi de mula e com bom tempo. O que nos ensina esta diferença?
++ Que a pintura também é propaganda | mostra o chefe como ele quer ser lembrado.
+- Que David nunca pintava pessoas reais | foi o pintor oficial de Napoleão.
+- Que o quadro é um documento exato | o próprio Napoleão pediu um retrato ideal.
+- Que o Neoclassicismo recusava temas atuais | David pintou a Revolução e o Império.
+= Perante uma obra de arte, vale a pena perguntar quem pagou, para quem e com que fim.
+E 2 Explica como o Neoclassicismo se liga às ideias das Luzes.
+m O Neoclassicismo e as Luzes têm em comum a confiança na razão. Os artistas recusam o luxo e a leveza do Rococó e procuram formas simples, simétricas e claras, inspiradas na Grécia e em Roma. A arte deve educar: David pinta heróis romanos e filósofos como exemplos de virtude e de dever para os cidadãos. Por isso, o estilo foi adotado pela Revolução Francesa.
+c Confiança na razão: ordem, clareza e simplicidade | razao, racional, ordem, clareza, simpl, simetr, equilibr
+c Modelo da Antiguidade | grecia, roma, grego, romano, antiguidade, classic
+c A arte educa os cidadãos | educa, ensina, virtude, exemplo, dever, cidadao, moral
+= Uma boa resposta liga a forma (simples, clara) à função (ensinar a virtude).

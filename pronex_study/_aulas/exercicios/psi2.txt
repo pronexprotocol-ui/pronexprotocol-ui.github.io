@@ -1,0 +1,235 @@
+%fonte programa
+@ m4 c-ps-percec
+T 1 Simons e Chabris: o gorila que ninguém viu
+> Daniel Simons e Christopher Chabris mostraram um vídeo em que duas equipas passam bolas entre si. Pediram aos participantes que contassem os passes de uma das equipas. A meio, uma pessoa vestida de gorila atravessa a cena, para e bate no peito. No fim, perguntaram se tinham visto alguma coisa estranha.
+%dados Participantes que viram e que não viram o que passou na cena (Simons e Chabris, 1999) | barras | %
+: Resposta; Participantes (%)
+: Viram; 54
+: Não viram; 46
+? 1 Porque é que tanta gente não viu o gorila?
++ Tinha a atenção ocupada com os passes | sem atenção, não damos conta do que está à frente.
+- O gorila passou depressa demais | esteve vários segundos no centro da imagem.
+- O vídeo estava desfocado | via-se com nitidez.
+- Os participantes viam mal | não era um problema dos olhos.
+= Chama-se cegueira por desatenção. Os olhos recebem a imagem, mas não a registamos.
+? 2 Que situação da vida real se explica pela mesma razão?
++ Um condutor ao telemóvel não vê o peão | a atenção está na conversa.
+- Uma pessoa com miopia não lê o quadro | é uma limitação da visão.
+- Alguém não reconhece um colega 20 anos depois | é uma questão de memória.
+- Um turista perde-se por não ter mapa | falta-lhe informação.
+= Olhar não é o mesmo que ver. Conduzir e conversar ao telemóvel disputam a mesma atenção.
+F 2 Este estudo mostra que as pessoas veem tudo e escolhem não o dizer.
+= Muitos ficaram surpreendidos ao rever o vídeo e alguns pensaram que era outro. Não deram mesmo por ele.
+T 2 Gibson e Walk: o abismo visual
+> Eleanor Gibson e Richard Walk montaram uma mesa de vidro grosso. De um lado, o padrão estava logo por baixo do vidro; do outro, estava no chão, a mais de um metro, e parecia um buraco. Puseram ao centro 36 bebés dos 6 aos 14 meses, e a mãe chamava-os de um lado ou do outro. Dos 36, 27 saíram do centro.
+%dados Bebés que gatinharam para cada lado, entre os 27 que se mexeram (Gibson e Walk, 1960) | barras |
+: Lado do vidro; Bebés
+: Lado que parece raso; 27
+: Lado que parece fundo; 3
+? 2 Todos os 27 foram ao lado raso e só 3 passaram ao lado fundo. O que se conclui?
++ Nesta idade já se percebe a profundidade | evitam o que parece um buraco.
+- Os bebés nascem com medo das alturas | foram estudados a partir dos 6 meses.
+- Os bebés não reconhecem a voz da mãe | iam ter com ela pelo lado raso.
+- O vidro magoava-lhes os joelhos | era igual dos dois lados.
+= Percebem a profundidade quando já gatinham. Falta saber se a perceção é inata ou se se aprende.
+? 3 Porque é que este estudo não chega para dizer que a perceção da profundidade é inata?
++ Porque os bebés já tinham meses de experiência | podiam ter aprendido.
+- Porque só se estudaram animais | participaram 36 bebés humanos.
+- Porque os bebés não conseguiam ver o padrão | viam-no e reagiam-lhe.
+- Porque a mãe estava em sítios diferentes | chamou-os dos dois lados.
+= Por isso, os investigadores estudaram também animais que andam logo ao nascer, como pintos e cabritos. Também eles evitaram o lado fundo.
+@ m17 c-ps-neu-exec
+T 2 Stroop: a palavra que atrapalha
+> John Ridley Stroop deu aos participantes 100 quadrados de cor e pediu-lhes que dissessem a cor de cada um. Depois, deu-lhes 100 palavras com nomes de cores escritas com tinta de outra cor, como «azul» a vermelho, e pediu-lhes que dissessem a cor da tinta.
+%dados Tempo para 100 itens (Stroop, 1935) | barras | s
+: Tarefa; Tempo (s)
+: Dizer a cor de quadrados; 63,3
+: Dizer a cor da tinta de palavras; 110,3
+? 2 Porque demoram mais as palavras do que os quadrados?
++ Ler é automático e interfere | é preciso travar a leitura para dizer a cor.
+- As cores das palavras são mais escuras | as cores usadas eram as mesmas.
+- As palavras são mais pequenas | não é o tamanho que explica a diferença.
+- As pessoas não conhecem as cores | dizem-nas sem erro nos quadrados.
+= Chama-se efeito Stroop. Travar uma resposta automática exige controlo, que depende muito dos lobos frontais.
+? 3 Uma criança de 5 anos, que ainda não sabe ler, faz a mesma tarefa. O que é de esperar?
++ Quase não há interferência | sem leitura automática, nada atrapalha.
+- Uma interferência ainda maior | seria preciso que lesse as palavras.
+- Não consegue dizer nenhuma cor | aos 5 anos conhece as cores.
+- Lê as palavras sem dizer a cor | ainda não sabe ler.
+= É uma boa maneira de testar a explicação: se a causa é a leitura, tirar a leitura tira o efeito.
+V 2 O teste de Stroop é usado para avaliar a capacidade de inibir respostas automáticas.
+= Usa-se em neuropsicologia para estudar a atenção e o controlo, por exemplo depois de uma lesão frontal.
+@ m2 c-ps-neuro
+T 2 Dement e Kleitman: acordar no momento certo
+> William Dement e Nathaniel Kleitman puseram elétrodos em pessoas a dormir. Acordaram-nas umas vezes no sono REM, quando os olhos se mexem depressa, e outras vezes noutras fases, e perguntaram-lhes se estavam a sonhar.
+%dados Vezes em que as pessoas contaram um sonho (Dement e Kleitman, 1957) | barras | %
+: Fase em que acordaram; Contaram um sonho (%)
+: Sono REM; 80
+: Outras fases; 7
+? 1 O que mostra a diferença entre as duas barras?
++ Os sonhos lembram-se sobretudo no sono REM | 80 % contra 7 %.
+- Só se dorme bem durante o sono REM | o estudo não mede a qualidade do sono.
+- Fora do sono REM nunca se sonha | houve 7 % de relatos.
+- Toda a gente sonha com a mesma coisa | não se comparou o que sonharam.
+= Uma frase com «sobretudo» respeita os dados. Uma frase com «nunca» não os respeita.
+? 3 Que vantagem trouxe o eletroencefalograma a este estudo?
++ Saber em que fase estava a pessoa sem lhe perguntar | é uma medida objetiva da atividade do cérebro.
+- Ver as imagens do sonho num ecrã, tal como a pessoa as vê | o aparelho regista ondas elétricas, não imagens.
+- Fazer com que a pessoa sonhasse sempre que se queria | só regista, não provoca sonhos.
+- Dispensar o relato da pessoa depois de acordar | continua a ser preciso perguntar.
+= Juntou-se uma medida do corpo a um relato da pessoa. Assim, uma confirma a outra.
+@ m1 c-ps-genes
+T 3 Bouchard e McGue: parecidos no QI
+> Thomas Bouchard e Matt McGue juntaram os resultados de 111 estudos sobre famílias e QI. Para cada tipo de par, calcularam a correlação: 0 quer dizer que não há nenhuma relação entre os dois valores; 1 quer dizer que são iguais.
+%dados Correlação do QI entre pares de pessoas (Bouchard e McGue, 1981) | barras |
+: Par; Correlação
+: Gémeos idênticos, criados juntos; 0,86
+: Gémeos idênticos, criados separados; 0,72
+: Gémeos fraternos, criados juntos; 0,6
+: Irmãos, criados juntos; 0,47
+: Primos; 0,15
+? 2 Que comparação mostra melhor o peso dos genes?
++ Idênticos e fraternos, ambos criados juntos | o ambiente é parecido e os genes não.
+- Idênticos criados juntos e criados separados | aí o que muda é o ambiente.
+- Irmãos criados juntos e primos | mudam os genes e o ambiente ao mesmo tempo.
+- Fraternos e irmãos criados juntos | partilham os mesmos 50 % de genes.
+= Para perceber o efeito de uma coisa, comparam-se pares em que só ela muda.
+? 3 Os gémeos idênticos criados separados têm 0,72 e os criados juntos têm 0,86. O que nos diz esta diferença?
++ Que o ambiente também conta | os genes são iguais e a semelhança baixa.
+- Que os genes não têm efeito | 0,72 é uma correlação alta.
+- Que os gémeos separados são menos inteligentes | a correlação mede semelhança, não o valor do QI.
+- Que 72 % do QI de cada pessoa vem dos genes | a correlação não se lê assim para uma pessoa.
+= Hereditariedade e meio atuam juntos. Uma correlação fala de um conjunto de pessoas e nunca de uma só.
+F 2 Se os genes fossem a única causa, os gémeos fraternos teriam a mesma correlação do que os idênticos.
+= Teriam uma correlação mais baixa, porque partilham em média metade dos genes. E os idênticos teriam 1, criados juntos ou não.
+@ m7 c-ps-ainsw
+T 3 A vinculação em vários países
+> Marinus van IJzendoorn e Pieter Kroonenberg juntaram 32 estudos feitos em oito países com a Situação Estranha, de Mary Ainsworth. Compararam a percentagem de bebés com vinculação segura, evitante e resistente (ou ansiosa).
+%dados Tipos de vinculação em alguns países (van IJzendoorn e Kroonenberg, 1988) | | %
+: País; Segura (%); Evitante (%); Resistente (%)
+: Grã-Bretanha; 75; 22; 3
+: Alemanha Ocidental; 57; 35; 8
+: Japão; 68; 5; 27
+: Israel; 64; 7; 29
+: China; 50; 25; 25
+? 1 O que têm em comum os cinco países da tabela?
++ O tipo mais frequente é o seguro | vai de 50 % a 75 %.
+- O tipo resistente é o menos frequente | no Japão e em Israel é o segundo.
+- O tipo evitante quase não existe | na Alemanha são 35 %.
+- As percentagens são quase iguais | variam bastante de país para país.
+= A vinculação segura aparece como a mais comum em todos. O que muda é a insegura.
+? 3 No Japão, os bebés dessa época quase nunca ficavam sem a mãe. Como pode isso explicar os 27 % de resistentes?
++ A separação assusta-os mais do que a outros | a situação não tem o mesmo significado em toda a parte.
+- As mães japonesas são menos carinhosas | os dados não o dizem e é um juízo de valor.
+- Os bebés japoneses não gostam da mãe | procuram-na muito quando volta.
+- A percentagem foi mal calculada | não há sinal disso.
+= Um teste criado num país pode medir outra coisa noutro. É um cuidado importante quando se comparam culturas.
+F 2 O estudo encontrou mais diferenças entre países do que dentro do mesmo país.
+= Foi o contrário: as diferenças entre estudos do mesmo país foram cerca de uma vez e meia maiores do que as diferenças entre países.
+@ m7 c-ps-vinc
+T 2 Harlow: comida ou conforto?
+> Harry Harlow separou macaquinhos das mães e deu-lhes duas «mães» artificiais. Uma era de arame e, para metade deles, tinha o biberão. A outra era coberta de pano macio e não dava leite a esses. Harlow mediu quantas horas passavam com cada uma. Mesmo os que se alimentavam na de arame passavam a maior parte do dia, cerca de 18 horas, agarrados à de pano.
+? 2 O que pôs em causa este estudo?
++ Que a vinculação nasce só da alimentação | preferiam o conforto a quem dava leite.
+- Que os macacos precisam de comer | iam à mãe de arame só para isso.
+- Que o contacto físico tem importância | foi isso que ficou demonstrado.
+- Que os animais têm emoções | o estudo aponta para que as tenham.
+= Na altura, muitos pensavam que o bebé gosta da mãe porque ela o alimenta. Harlow mostrou o valor do contacto.
+? 3 Os macacos criados assim tiveram, em adultos, graves dificuldades com os outros. Que questão ética levanta o estudo?
++ Se o conhecimento justifica o sofrimento causado | os danos foram profundos e duraram.
+- Se os macacos deram o seu consentimento por escrito | os animais não podem consentir, e a questão é outra.
+- Se o pano usado era de boa qualidade | não é uma questão ética.
+- Se Harlow devia ter estudado mais espécies | é uma questão de método.
+= Hoje, um estudo com animais tem de mostrar que é necessário, usar o menor número possível e reduzir o sofrimento.
+E 2 O que nos diz o estudo de Harlow sobre os cuidados a ter com bebés humanos? Que cuidado é preciso ao passar de macacos para pessoas?
+m Mostra que dar de comer não chega: o colo, o toque e a presença de alguém que acalma são também uma necessidade. Ajudou a mudar a maneira de tratar bebés em hospitais e orfanatos. Mas os macacos não são pessoas. O estudo sugere uma ideia que tem de ser confirmada com estudos em bebés, como os de Bowlby e de Ainsworth.
+c O contacto e o conforto são uma necessidade | contacto, colo, toque, conforto, carinho, afeto, presenca
+c Cuidado ao generalizar de animais para pessoas | macaco, animal, especie, generaliz, confirmar, nao sao iguais, diferente
+= A resposta completa tem as duas partes: o que aprendemos e o limite da comparação.
+@ m15 c-ps-dev-piaget
+T 3 Baron-Cohen, Leslie e Frith: a Sally e a Anne
+> A Sally guarda um berlinde no cesto e sai. A Anne muda-o para a caixa. A Sally volta. «Onde vai a Sally procurar o berlinde?» Para responder «no cesto», é preciso perceber que a Sally pensa uma coisa que já não é verdade. Os investigadores contaram esta história com bonecas a três grupos de crianças.
+%dados Crianças que responderam «no cesto» (Baron-Cohen, Leslie e Frith, 1985) | barras | %
+: Grupo; Acertaram (%)
+: Desenvolvimento típico (4 anos); 85
+: Síndrome de Down; 86
+: Autismo; 20
+? 2 O que avalia esta história?
++ Perceber que o outro pode ter uma crença falsa | chama-se teoria da mente.
+- Lembrar-se de onde está o berlinde | todas as crianças o sabiam.
+- Contar objetos e dizer o seu nome | não é preciso contar.
+- Distinguir o cesto da caixa | todas os distinguiam.
+= As crianças responderam também a perguntas de controlo sobre onde estava e onde tinha estado o berlinde, e todas acertaram.
+? 3 Porque foi importante incluir crianças com síndrome de Down?
++ Para mostrar que o resultado não se deve ao nível intelectual | o grupo tinha uma idade mental mais baixa e acertou.
+- Para aumentar o número total de crianças do estudo e poder publicá-lo | serviam de comparação, não de número.
+- Para provar que o autismo e a síndrome de Down são a mesma condição | os resultados são muito diferentes.
+- Para ter crianças que já conhecessem a história das duas bonecas | nenhuma a conhecia.
+= Um bom grupo de comparação elimina outra explicação possível.
+F 3 O estudo mostra que nenhuma criança com autismo compreende o que os outros pensam.
+= Quatro em cada vinte acertaram. E estudos posteriores mostram que muitas pessoas autistas passam esta prova, embora mais tarde ou de outra forma.
+@ m6 c-ps-emocao
+T 3 Dutton e Aron: a ponte que treme
+> No Canadá, uma entrevistadora abordou homens que atravessavam uma de duas pontes: uma suspensa, a balançar a 70 metros do chão, e outra baixa e firme. Fez-lhes perguntas e deu-lhes o seu número de telefone, para o caso de quererem saber mais sobre o estudo.
+%dados Homens que telefonaram depois à entrevistadora (Dutton e Aron, 1974) | barras | %
+: Ponte; Telefonaram (%)
+: Suspensa, a 70 metros; 50
+: Baixa e firme; 12,5
+? 2 Como explicam os autores esta diferença?
++ Confundiram o medo com atração | o coração acelerado foi atribuído à pessoa.
+- Quem passa numa ponte alta é mais simpático | não se mediu a simpatia.
+- A entrevistadora sorriu mais na ponte alta | fez o mesmo nas duas.
+- O medo faz sempre gostar de toda a gente | o efeito quase não apareceu com um entrevistador homem.
+= Chama-se atribuição errada da ativação. O corpo dá o sinal, e nós procuramos uma causa à volta.
+? 3 Os homens escolheram a ponte que atravessaram. Que problema traz isso?
++ Os dois grupos podiam já ser diferentes | quem escolhe a ponte alta talvez seja mais atrevido.
+- Os homens sabiam o que se estava a estudar | não foram informados.
+- As pontes não se podem comparar em altura | a altura era mesmo a variável.
+- O número de telefone era diferente | não explica a diferença.
+= Sem distribuição ao acaso, fica outra explicação em aberto. Os autores fizeram outro estudo com homens que já tinham atravessado há algum tempo, para a testar.
+T 3 Schachter e Singer: a mesma injeção, outra emoção
+> Stanley Schachter e Jerome Singer deram a voluntários uma injeção de adrenalina, que acelera o coração. A uns, explicaram o que iam sentir. A outros, não disseram nada ou disseram coisas erradas. Depois, cada um esperou ao lado de um ator muito alegre. No fim, disseram como se sentiam: quanto maior o número, mais contentes.
+%dados Quanto se sentiram contentes ao lado do ator alegre (Schachter e Singer, 1962) | barras |
+: Grupo; Pontos
+: Adrenalina, bem informados; 0,98
+: Adrenalina, sem informação; 1,78
+: Adrenalina, mal informados; 1,9
+: Placebo; 1,61
+? 2 Porque ficaram menos contagiados os que sabiam o efeito da injeção?
++ Já tinham uma explicação para o que sentiam | não precisavam de a ir buscar ao ator.
+- Receberam uma dose mais pequena | a dose era igual.
+- Não viram o ator | estiveram todos ao lado dele.
+- Estavam mais cansados do que os outros | não há dados sobre isso.
+= Para esta teoria, a emoção nasce da ativação do corpo mais a interpretação que lhe damos.
+? 3 Repara no grupo do placebo. Porque enfraquece a conclusão dos autores?
++ Ficou contente sem ter adrenalina | a ativação não parece ser precisa.
+- Foi o grupo menos contente dos quatro | o menos contente foi o dos bem informados.
+- Sabia que não tinha recebido adrenalina | não o sabia.
+- Teve o mesmo resultado dos bem informados | 1,61 está bem acima de 0,98.
+= O placebo ficou perto dos grupos sem explicação. A teoria foi muito influente, mas os dados eram mais fracos do que se costuma contar.
+@ m6 c-ps-motiv
+T 2 Lepper, Greene e Nisbett: o prémio que estraga
+> Num jardim de infância, crianças que gostavam muito de desenhar foram divididas em três grupos. A umas prometeu-se um diploma se desenhassem. Outras receberam o mesmo diploma de surpresa. As restantes não receberam nada. Uma a duas semanas depois, mediu-se quanto tempo livre passavam a desenhar.
+%dados Tempo livre passado a desenhar (Lepper, Greene e Nisbett, 1973) | barras | %
+: Grupo; Tempo livre (%)
+: Prémio prometido; 8,59
+: Prémio de surpresa; 18,09
+: Sem prémio; 16,73
+? 1 Que grupo passou menos tempo a desenhar por gosto?
++ O do prémio prometido | cerca de metade dos outros.
+- O do prémio de surpresa | foi o que desenhou mais.
+- O que não teve prémio | ficou perto do grupo da surpresa.
+- Os três desenharam o mesmo | há uma diferença clara.
+= Receber um prémio não fez mal por si. O problema foi desenhar para o receber.
+? 3 Como explica a psicologia esta quebra?
++ A criança passa a achar que desenha pelo prémio | a motivação intrínseca dá lugar à extrínseca.
+- A criança cansa-se por desenhar demais | o tempo de desenho na primeira fase foi igual.
+- A criança não gostou do diploma | o mesmo diploma, de surpresa, não teve este efeito.
+- A criança deixou de saber desenhar | não se mediu a técnica.
+= É o efeito de sobrejustificação. Vale para o que já dá gosto; numa tarefa sem interesse, um prémio pode ajudar a começar.
+E 2 Um pai quer que o filho, que adora ler, leia ainda mais, e pensa pagar-lhe 2 euros por livro. O que lhe dizias, com base neste estudo?
+m Dizia-lhe que pode ter o efeito contrário. O filho já lê por gosto, que é uma motivação intrínseca. Se passar a ler pelo dinheiro, pode começar a pensar que só vale a pena ler quando lhe pagam, como as crianças que desenharam para receber o diploma. Era melhor conversar sobre os livros, deixá-lo escolher ou surpreendê-lo de vez em quando.
+c O filho já tem motivação intrínseca | gosta, gosto, intrinsec, prazer, adora, por si
+c O prémio prometido pode diminuir esse gosto | diminu, estraga, menos, extrinsec, pelo dinheiro, contrario, perder
+c Uma alternativa | surpresa, conversar, escolher, elogi, biblioteca, oferecer, tempo juntos
+= A alternativa é um extra, mas mostra que percebeste como usar o estudo.
