@@ -151,6 +151,10 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node instrumentos.mjs
+      - name: O Nex responde a perguntas reais (nex-perguntas.txt)
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node nex.mjs
       - name: Um treino do princípio ao fim e todos os ecrãs das apps, no telemóvel
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app

@@ -26,7 +26,7 @@
     'the of and to in is are an what how do does you it for on with this that be was were').split(' '));
   // palavras do pedido (não da matéria): saem da pesquisa
   const PERG = new Set(('explica explicar explicas explique explicame diz dizer diga dizme quero queria saber sabes podes pode poderias favor sff pf significa significado define definir definicao exemplo exemplos diferenca diferencas distinguir distingue distinguem resume resumo resumir resumidamente fala falar ajuda ajudar ajudame preciso duvida perceber percebo percebi entender entendo funciona funcionam serve servem usa usar uso usam utiliza utilizar calculo calcular calcula calculam faz fazer faco identifico identificar identifica devo tenho posso existe existem tipo tipos coisa nex ola obrigado obrigada licao licoes materia tema capitulo unidade modulo aula manual pagina disciplina ' +
-    'mostra mostrar mostrame resolvido resolvidos melhor ' +
+    'escreveu autor autora saber traduzir mostra mostrar mostrame resolvido resolvidos melhor nada tudo percebo percebi percebes entendo entendi compreendo consigo consegui sei ajuda ajudas ajudame ajudar gosto gostava coisa coisas assunto tema materia tivesse fosse anos sinto ' +
     'what how when why mean means explain difference between example use').split(' ').flatMap(w => [w, rad(w)]));   // 7.0: também na forma curta, que é a que se compara
   function rad(w) {                                          // radical leve: plural e género
     if (w.length < 4 || /^\d/.test(w)) return w;
@@ -35,6 +35,8 @@
     else if (x.length > 4 && /[aeo]is$/.test(x)) x = x.slice(0, -2) + 'l';
     else if (/ns$/.test(x)) x = x.slice(0, -2) + 'm';
     else if (/[^s]s$/.test(x)) x = x.slice(0, -1);
+    if (x.length > 6 && /acao$/.test(x)) return x.slice(0, -3);                    // 9.6: citação e citar, iluminação e iluminar: a mesma palavra
+    if (x.length > 4 && /[^aeiou]ar$/.test(x)) return x.slice(0, -1);
     if (x.length > 6 && /idade$/.test(x)) x = x.slice(0, -3);                       // validade → valid (como válido)
     else if (x.length > 4 && /[rz]e$/.test(x)) x = x.slice(0, -1);
     else if (x.length > 4 && /[^aeiou][ao]$/.test(x)) x = x.slice(0, -1);          // género: válido/válida, direto/direta
@@ -146,10 +148,23 @@
     const resto = (async () => { if (!tudo) await pausa(450); for (const D of Ds) { if (!KB.feito[D.id]) { await kbDisc(D); await pausa(); } } })();
     if (tudo || !p) await resto; else resto.catch(() => { });
   };
+  /* 9.6: antes, abrir o Nex descarregava as dez matérias. Agora o índice das aulas (o da pesquisa) diz em quais delas a pergunta toca,
+     e só essas se abrem, com a que a pessoa está a estudar. Se nada aparecer, abrem-se as outras e procura-se outra vez. */
+  let IND = null; const indiceDe = () => IND || (IND = fetch('disc/aulas_indice.json').then(r => r.ok ? r.json() : null).then(j => { if (!j) { IND = null; return null; } const o = {}; for (const d in j) { const tit = new Set(), corpo = new Set(); for (const l of j[d]) { toks(l[1]).forEach(w => tit.add(w)); toks(l[3] || '').forEach(w => corpo.add(w)); } o[d] = { tit, corpo }; } return o; }).catch(() => { IND = null; return null; }));
+  TNEX.materiasDe = async function (q, foco) {
+    const I = await indiceDe(), T = [...new Set(toks(semDisc(nrm(q))).filter(w => !PERG.has(w)))], dito = discNoTexto(nrm(q)); if (!I) return null;
+    const P = Object.keys(I).map(d => [d, T.reduce((n, w) => n + (I[d].tit.has(w) ? 3 : I[d].corpo.has(w) ? 1 : 0), 0)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]), alto = P.length ? P[0][1] : 0;
+    return [...new Set([dito, foco].concat(P.filter(x => x[1] >= Math.max(2, alto * .6)).slice(0, 3).map(x => x[0])).filter(Boolean))];
+  };
+  TNEX.carregar = async function (L) { const Ds = (window.XD && XD.DISC) || []; if (L.includes('mat')) { try { await AULAS.carregar('mat'); } catch (e) { /* sem rede: ficam as fórmulas */ } } kbMat(); await Promise.all(L.map(id => { const D = Ds.find(d => d.id === id); return D ? kbDisc(D) : null; })); };
   const ALIAS = [[/\bfiguras? de (estilo|linguagem|retorica)\b/, 'recursos expressivos'], [/\bif clauses?\b/, 'conditional'], [/\bverbos? modais\b/, 'modal verbs'], [/\bdiscurso indireto\b/, 'reported speech'],
     // 1.38: palavras curtas que se confundem (sem acentos, «há» e «à» ficam «ha» e «a» e perdiam-se na pesquisa)
     [/\b(ha ou a|a ou ha|ha e a|a e ha)\b/, 'palavras que se confundem ha'], [/\b(senao ou se nao|se nao ou senao)\b/, 'palavras que se confundem senao'], [/\b(acerca ou ha cerca|ha cerca ou acerca)\b/, 'palavras que se confundem acerca'],
-    [/\b(uv maps?|mapas? uv|uv mapping)\b/, 'uv']];
+    [/\b(uv maps?|mapas? uv|uv mapping)\b/, 'uv'],
+    // 9.6: como as pessoas dizem e como a matéria diz
+    [/\bneuroplasticidade\b/, 'plasticidade cerebral'], [/\b(list|dict) comprehensions?\b/, 'compreensoes'], [/\bretopologia\b/, 'topologia malha'], [/\bkeyframes?\b/, 'fotogramas chave'], [/\b(iluminar|ilumino)\b/, 'iluminacao'], [/\b(leio|lendo)\b/, 'ler'], [/\b(escrevo)\b/, 'escrever'], [/\b(trato|tratamento de)\b/, 'tratar'], [/\binstal\w* (um |o )?pacotes?\b/, 'pacotes ambientes virtuais'], [/\brig\b/, 'armadura'], [/\bsubdivision surface\b/, 'subdivisao'], [/\bvoz passiva\b/, 'passive'], [/\b(cabeca humana|uma cabeca)\b/, 'proporcoes da cabeca'], [/\bfalacias?\b/, 'falacias informais argumento']];
+  // o vocabulário de Inglês está em inglês: a pergunta em português leva a palavra que lá está
+  const VOC = [[/\bambiente\b/, 'environment'], [/\b(trabalho|empregos?|profissoes)\b/, 'work'], [/\btecnologia\b/, 'technology'], [/\b(meios de comunicacao|media|noticias)\b/, 'media'], [/\b(compras|consumo)\b/, 'shopping'], [/\b(direitos humanos)\b/, 'human rights'], [/\b(passatempos|tempos livres)\b/, 'hobbies'], [/\b(juventude|jovens)\b/, 'youth'], [/\b(palavras|vocabulario)\b/, 'vocabulary'], [/\bcultura\b/, 'culture'], [/\b(carta|email|e-mail|e mail) formal\b/, 'formal e-mail'], [/\b(texto|artigo) de opiniao\b/, 'opinion text'], [/\bcondicionais?\b/, 'conditional'], [/\bpassiva\b/, 'passive'], [/\bresumo\b/, 'summary'], [/\bconectores\b/, 'linkers']];
   function procurar(texto, op) {
     op = op || {}; texto = ALIAS.reduce((t, [re, por]) => t.replace(re, por), nrm(texto));
     const qt = [...new Set(toks(texto).filter(w => !PERG.has(w)))], N = KB.docs.length;
@@ -185,7 +200,6 @@
 
   /* ================= 3. Montar respostas ================= */
   const onde = d => d.disc + (d.onde ? ' · ' + d.onde : '');
-  const pagTxt = d => d.pag ? ' · pág. ' + d.pag : '';
   function texDoc(d, cheio) {
     const L = [];
     if (d.tipo === 'conceito') { L.push(b(d.titulo) + ' · ' + onde(d)); if (d.texto) L.push(d.texto); if (d.exemplo) L.push(b('Exemplo') + ': ' + d.exemplo); if (cheio && d.simples) L.push(b('Imagina assim') + ': ' + d.simples); }
@@ -221,7 +235,7 @@
     : d.tipo === 'formula' && d.tt0 >= 0 ? lerAula(d).concat([{ t: 'Treinar este tipo de exercício', a: 'mat', v: d.tt0 }])
       : d.tipo === 'ex' && d.cd ? [{ t: 'Treinar «' + curto(d.cd.titulo, 30) + '»', a: 'conc', did: d.did, cid: d.cd.cid }]
         : d.did !== 'mat' ? [{ t: 'Abrir fichas e glossário de ' + d.disc, a: 'ferr', did: d.did, mid: d.mid || null }] : [];
-  const fonteDe = d => 'Da matéria da app: ' + d.disc + pagTxt(d) + '.';
+  const fonteDe = d => 'Da matéria da app: ' + d.disc + '.';
   function vizinhos(R, d0, n) { const v = [], vis = new Set([nrm(d0 ? d0.titulo : '')]); for (const o of R) { const k = nrm(o.d.titulo); if (o.d.tipo === 'ex' || o.d.tipo === 'parte' || vis.has(k) || o.d.titulo.length > 60 || /[\n=\[\]{}<>]|^[^A-Za-zÀ-ÿ0-9]|\(.*\(/.test(o.d.titulo) || (d0 && (o.d.did !== d0.did || o.cob < .5))) continue; vis.add(k); v.push(o.d.titulo); if (v.length >= (n || 4)) break; } return v; }
   // termos do glossário que aparecem num texto (para explicar as palavras difíceis)
   function termosEm(texto, did, fora) {
@@ -284,7 +298,18 @@
   }
 
   /* ---------- contas ---------- */
+  // 9.6: média, soma e mediana de uma lista de números, com os passos
+  function lista(n) {
+    const m = /\b(media|soma|mediana)\b (?:aritmetica )?(?:de |dos numeros |destes numeros |dos valores |entre )+(.+)$/.exec(n); if (!m || !/\d/.test(m[2])) return null;
+    const t0 = m[2].replace(/\be\b/g, ';').replace(/\bvalores\b/g, '').trim(); if (!/^[\d\s,.;-]+$/.test(t0)) return null;
+    const N = t0.split(/;|,\s+|\s+/).map(x => x.replace(/,$/, '').trim()).filter(Boolean).map(x => +x.replace(',', '.')); if (N.length < 2 || N.some(x => !isFinite(x))) return null;
+    const f = v => (Math.round(v * 1e4) / 1e4).toLocaleString('pt-PT', { maximumFractionDigits: 4 }), S = N.reduce((a, b0) => a + b0, 0), O = [...N].sort((a, b0) => a - b0), k = O.length >> 1;
+    if (m[1] === 'soma') return { text: b('Soma') + ': ' + f(S) + '\n' + N.map(f).join(' + ') + ' = ' + f(S), conf: 1, fonte: 'Conta feita pelo Nex.' };
+    if (m[1] === 'mediana') { const v = O.length % 2 ? O[k] : (O[k - 1] + O[k]) / 2; return { text: b('Mediana') + ': ' + f(v) + '\n1. Põe os números por ordem: ' + O.map(f).join('; ') + '.\n2. ' + (O.length % 2 ? 'O do meio é ' + f(v) + '.' : 'São ' + O.length + ' números: os do meio são ' + f(O[k - 1]) + ' e ' + f(O[k]) + '. A média deles é ' + f(v) + '.'), conf: 1, fonte: 'Conta feita pelo Nex.' }; }
+    return { text: b('Média') + ': ' + f(S / N.length) + '\n1. Soma os números: ' + N.map(f).join(' + ') + ' = ' + f(S) + '.\n2. Divide por quantos são: ' + f(S) + ' ÷ ' + N.length + ' = ' + f(S / N.length) + '.', conf: 1, fonte: 'Conta feita pelo Nex.', sugestoes: ['O que é a mediana?'] };
+  }
   function conta(n) {
+    const l0 = lista(n); if (l0) return l0;
     let s = n.replace(/^(quanto (e|da|vale|sao|fica)|calcula|faz a conta|qual e o resultado de|resultado de|quanto e que da)\s*/, '').replace(/[=?]+\s*$/, '').trim();
     s = s.replace(/,/g, '.').replace(/(\d)\s*[x×]\s*(\d)/g, '$1*$2').replace(/[×]/g, '*').replace(/[÷:]/g, '/').replace(/[−–]/g, '-').replace(/\s+/g, ' ');
     s = s.replace(/(\d+(?:\.\d+)?)\s*%\s*de\s*(\d+(?:\.\d+)?)/g, '($1/100*$2)').replace(/raiz quadrada de\s*(\d+(?:\.\d+)?)/g, 'r($1)').replace(/(\d+(?:\.\d+)?)\s*ao quadrado/g, '($1^2)').replace(/(\d+(?:\.\d+)?)\s*ao cubo/g, '($1^3)');
@@ -312,10 +337,13 @@
     // 1.38: com fronteira de palavra («quem escreveu» já não é «quem és»)
     sobre: /(\bquem es\b|\bo que es\b|\bcomo te chamas\b|\bes uma ia\b|\bes um robo\b|\bo que (e que )?(sabes|consegues|podes) fazer\b|\bpara que serves\b|\bcomo funcionas\b|\bem que (me )?podes ajudar\b|^ajuda$|^ajuda me$)/,
     quizN: /\b(exercicios?|perguntas?|questao|questoes|quiz|desafio|teste)\b/g,
-    quiz: /\b(da|das|faz|faca|cria|quero|queria|manda|propoe|arranja|outro|outra|novo|nova|mais|tens)\b(?: me| nos)?(?: [a-z]+){0,2} (exercicios?|perguntas?|questao|questoes|quiz|desafio|teste)\b|^(testa|pergunta|questiona) me\b|\b(quero|vamos|posso) (treinar|praticar)\b|^(exercicios?|quiz)\b/,
+    quiz: /\b(da|das|faz|faca|cria|quero|queria|manda|propoe|arranja|outro|outra|novo|nova|mais|tens)\b(?: me| nos)?(?: [a-z0-9]+){0,2} (exercicios?|perguntas?|questao|questoes|quiz|desafio|teste)\b|^(testa|pergunta|questiona) me\b|\b(quero|vamos|posso) (treinar|praticar)\b|^(exercicios?|quiz)\b/,
     outro: /^(outro|outra|outro exercicio|outra pergunta|mais um|mais uma|proximo|proxima|seguinte|continua|mais)$/,
     dif: /\b(diferenc\w*|distingu\w+|compar\w+)\b/, exemplo: /\b(exemplos?|exemplifica)\b/, resumo: /\b(resum\w*|sintese|sintetiza|pontos principais|ideias chave|o essencial)\b/,
-    simples: /((de |duma |de uma |numa )?(forma|maneira) (mais |muito |bem )?(simples|facil|clara|curta)|mais simples|mais facil|(de |por )?outra (forma|maneira)|(por )?outras palavras|nao percebi|nao entendi|nao compreendi|nao percebo|explica (me )?(isso |isto )?melhor|explica (me )?(isso|isto|outra vez|de novo)|simplifica|passo a passo|como assim)/,
+    simples: /(como se (eu |tu )?(tivesse|fosse)\w*|para (uma )?crianca|para totos|que uma crianca (perceba|entenda)|(de |duma |de uma |numa )?(forma|maneira) (mais |muito |bem )?(simples|facil|clara|curta)|mais simples|mais facil|(de |por )?outra (forma|maneira)|(por )?outras palavras|nao percebi|nao entendi|nao compreendi|nao percebo|explica (me )?(isso |isto )?melhor|explica (me )?(isso|isto|outra vez|de novo)|simplifica|passo a passo|como assim)/,
+    // 9.6: «tenho teste de Psicologia na quinta» pede um plano, e «estou nervoso com os exames» pede calma, não uma definição
+    teste: /\b(tenho|vou ter|temos|ha|vem ai|e|o meu|a minha|preparar|preparar me|estudar para)\b(?: [a-z0-9]+){0,3} (mini ?testes?|testes?|exames?|provas?|frequencia|oral)\b/, estudar: /\b(estud\w*|prepar\w*|rev(er|ejo)|plano|ajuda\w*|que faco|como faco|hoje|amanha|segunda|terca|quarta|quinta|sexta|sabado|domingo|semanas?|dias?|janeiro|fevereiro|marco|abril|maio|junho|julho|setembro|outubro|novembro|dezembro)\b/,
+    apoio: /\b(estou|ando|sinto me|sinto|fico|tenho|me sinto|ja nao|vou|to|tou)\b.*\b(stress\w*|estress\w*|ansios\w*|ansiedade|nervos\w*|sobrecarregad\w*|desmotivad\w*|panico|desesperad\w*|cansad\w*|exaust\w*|medo (do|da|de|dos)|sem vontade|chumbar|reprovar|triste|frustrad\w*|perdid[oa])\b|\b(nao tenho|sem|falta de) (a )?(vontade|motivacao|cabeca)\b.*\b(estud\w*|isto|nada)?|\bnao (me apetece|consigo) (estudar|concentrar|dormir)\b|\bnao me consigo concentrar\b/,
     erro: /\b(erros?|enganos?|armadilhas?|confus(ao|oes))\b.*\b(comum|comuns|frequentes?|tipicos?|evitar)\b|\b(comum|frequente|tipico)s? (erros?|enganos?)\b|\bcom que (e que )?(se|me) (confund|engan)/,
     plano: /\b(o )?que\b.*\b(estud\w*|trein\w*|rev(er|ejo)|faco)\b.*\b(hoje|agora|a seguir|primeiro)\b|\bplano (de estudo|para hoje|do dia)\b|\bpor onde (comeco|devo comecar)\b/,
     def: /^(o que (e|sao|significa|quer dizer)|que (e|sao)|define|definicao|significado|what is|what are|what does)\b/, como: /^(como|de que forma|quais (sao )?os passos|qual (e )?o metodo)\b/
@@ -328,8 +356,8 @@
   }
 
   function determ(q, p, est) {
-    const o = p.o || null, n = ALIAS.reduce((t, [re, por]) => t.replace(re, por), nrm(q).replace(/[«»"“”]/g, '').replace(/[?!.…\s]+$/g, '').replace(/\s+/g, ' ').trim()), n2 = n.replace(/-/g, ' ');
-    const dCtx = o && o.D ? o.D.id : null, dTxt = discNoTexto(n2), did = dCtx || dTxt || null, pref = did || est.did || p.foco || null;
+    const o = p.o || null, n0 = ALIAS.reduce((t, [re, por]) => t.replace(re, por), nrm(q).replace(/[«»"“”]/g, '').replace(/[?!.…\s]+$/g, '').replace(/\s+/g, ' ').trim()), n00 = n0.replace(/-/g, ' '), dDito = o && o.D ? o.D.id : discNoTexto(n00), n = dDito === 'ingles' ? VOC.reduce((t, [re, por]) => t.replace(re, por), n0) : n0, n2 = n.replace(/-/g, ' ');
+    const dCtx = o && o.D ? o.D.id : null, dTxt = dDito, did = dCtx || dTxt || null, pref = did || est.did || p.foco || null;
     if (p.preset && o) { const r = doPreset(p.preset, o, est); if (r) return r; }
     if (est.pend) { const r = corrige(n2, est); if (r) return r; if (n2.split(' ').length <= 2 && n2.length <= 14) return { text: est.pend.it.tipo === 'mc' ? 'Responde com a letra da opção (A, B, C ou D) ou escreve «não sei».' : 'Responde «verdadeiro» ou «falso», ou escreve «não sei».', conf: 1, sugestoes: est.pend.it.tipo === 'mc' ? est.pend.it.opcoes.map((_, k) => 'ABCD'[k]).concat(['Não sei']) : ['Verdadeiro', 'Falso', 'Não sei'] }; est.pend = null; }
     if (o && !p.preset) { const k = /(porque|onde|em que).*(errad|errei|nao esta cert|falh)/.test(n2) ? 'why' : /porque.*(certa|correta)/.test(n2) ? 'ok' : RX.simples.test(n2) ? 'simple' : RX.quiz.test(n2) ? 'more' : RX.resumo.test(n2) && toks(semDisc(n2).replace(RX.resumo, ' ')).filter(w => !PERG.has(w)).length < 1 ? 'sum' : RX.exemplo.test(n2) && toks(n2).filter(w => !PERG.has(w)).length < 1 ? 'ex' : null; if (k) { const r = doPreset(k, o, est); if (r) return r; } }
@@ -349,7 +377,7 @@
       if (dq === 'mat' || (d && d.did === 'mat')) { const f = d && d.tipo === 'formula' ? d : null; return { text: 'Os exercícios de Matemática têm números novos de cada vez e fazem-se no ecrã de treino' + (f ? ': abre «' + f.titulo + '».' : '. Abre Estudar → Matemática e escolhe o tipo.'), conf: 1, acoes: f && f.tt0 >= 0 ? [{ t: 'Treinar «' + curto(f.titulo, 32) + '»', a: 'mat', v: f.tt0 }] : [{ t: 'Abrir Matemática', a: 'ir', v: 'study' }] }; }
       if (!dq) dq = 'filosofia';
       const r = fazQuiz(dq, d && d.tipo !== 'termo' && d.tipo !== 'linha' ? d : (d && d.mid ? { mid: d.mid } : null), est);
-      if (r) return r;
+      if (r) { const k = +(/\b(\d{1,2}) (?:exercicios|perguntas|questoes)\b/.exec(n2) || [])[1]; if (k > 1) { r.text = 'Vamos a isso, uma de cada vez. Quando responderes, pede «outro exercício».\n' + r.text; r.acoes = [{ t: 'Fazer um treino de ' + nomeDisc(dq), a: 'fazer', did: dq, v: 'teste' }]; } return r; }
       return { text: 'Ainda não consegui abrir os exercícios de ' + nomeDisc(dq) + ' (precisam de ter sido carregados uma vez com internet). Abre a disciplina em Estudar e tenta outra vez.', conf: 1 };
     }
 
@@ -387,12 +415,16 @@
     // pesquisa na matéria
     const prefT = RX.resumo.test(n2) ? ['licao', 'ficha'] : RX.def.test(n2) ? ['conceito', 'termo', 'linha', 'formula'] : RX.como.test(n2) ? ['formula', 'conceito', 'ficha'] : null;
     const fora = o && o.it && !o.r ? d => d.tipo === 'ex' && d.it.id === o.it.id : null;
-    const S = procurar(semDisc(n2), { did: pref, forte: !!did, mid: o && o.m ? o.m.id : null, pref: prefT, fora, n: 10 }), R = S.r;
+    const n3 = RX.simples.test(n2) ? n2.replace(RX.simples, ' ').replace(/\b\d+ anos\b/, ' ') : n2, S = procurar(semDisc(n3), { did: pref, forte: !!did, mid: o && o.m ? o.m.id : null, pref: prefT, fora, n: 10 }), R = S.r;
     if (!S.qt.length) return { text: 'Diz-me a matéria ou a palavra que queres ver. Por exemplo: «o que é a mediana?», «oração subordinada», «present perfect».', conf: 0, sugestoes: ['O que sabes fazer?'] };
     let top = R[0];
     // um exercício só é a resposta principal se não houver matéria (conceito, ficha, lição…) quase tão boa
     if (top && top.d.tipo === 'ex') { const alt = R.find(x => x.d.tipo !== 'ex' && ((x.tc >= 1 && x.cob >= .5) || (x.cob >= .8 && x.s >= top.s * .55))); if (alt) top = alt; }
-    const aceite = top && ((top.tit && (top.d.tt.size >= 2 || top.cob >= .3)) || (top.cob >= .45 && (top.cob >= .7 || top.tc || S.qt.length >= 3)));
+    // 9.6: uma palavra só, perdida no meio de um texto, não chega: «funções» não é uma ficha de distorções cognitivas
+    const perdida = top && S.qt.length === 1 && !top.tc && !/^(termo|linha|parte)$/.test(top.d.tipo) && ((KB.inv.get(S.qt[0]) || []).length / 2) > 10;
+    if (did && top && top.d.did !== did) { const x = R.find(y => y.d.did === did && y.d.tipo !== 'ex' && (y.tc || y.cob >= .6)); top = x || null; }   // «em inglês» não se responde com Python
+    let solta = top && top.d.tipo === 'parte' && (top.cob < .5 || !top.tc); if (solta) { const x = R.filter(y => y.d.tipo !== 'parte' && y.d.tipo !== 'ex' && y.tc && y.cob >= .4).sort((y, z) => z.cob - y.cob)[0]; if (x) { top = x; solta = false; } }   // uma parte de uma aula tem de falar de quase tudo o que se perguntou
+    const aceite = top && !perdida && !solta && ((top.tit && (top.d.tt.size >= 2 || top.cob >= .3)) || (top.cob >= .45 && (top.cob >= .7 || top.tc || S.qt.length >= 3)));
     if (!aceite) {
       const pt = S.desc ? null : R.find(x => x.d.tipo !== 'ex' && x.tc >= 1 && x.cob >= .3), perto = pt ? pt.d : null, viz = vizinhos(R.filter(x => x.cob >= .3 && x.tc >= 1), perto, 4);
       const L = [perto ? 'Não encontrei exatamente isso na matéria da app' + (did ? ' de ' + nomeDisc(did) : '') + '. O mais próximo que há:' : 'Não encontrei isso na matéria da app' + (did ? ' de ' + nomeDisc(did) : '') + '.'];
@@ -413,6 +445,7 @@
       if (fx) { mais = d; d = fx.d; }                           // a ficha é a resposta; a definição curta vai à frente
       else { const c = R.find(x => mesmo(x) && x.d.tipo === 'conceito' && x.cob >= .8) || (eComo || eRes ? R.find(x => mesmo(x) && (x.d.tipo === 'ficha' || x.d.tipo === 'licao') && x.tc >= 1 && x.cob >= .8) : null); if (c) mais = c.d; }
     }
+    if (RX.simples.test(n2) && !eRes) { const c = R.filter(x => x.d.tipo === 'conceito' && x.d.simples && x.d.did === d.did && x.tc >= Math.min(1, top.tc) && x.cob >= top.cob * .9).map(x => x.d).sort((a, b0) => KB.docs.indexOf(a) - KB.docs.indexOf(b0))[0] || (d.simples ? d : null);   /* quem não percebe começa pelo princípio: o primeiro tópico do percurso */ if (c) { est.ult = c; est.did = c.did; est.pool = { did: c.did, d: c }; return { text: maisSimples(c), conf: top.cob, fonte: fonteDe(c), acoes: p.o ? [] : acoesDe(c), sugestoes: ['Dá-me um exercício sobre isto'] }; } }
     let texto;
     if (mais && d.tipo === 'ficha' && (mais.tipo === 'termo' || mais.tipo === 'linha')) { texto = b(mais.titulo) + ': ' + mais.texto + '\n' + texDoc(d, eRes); mais = null; }
     else texto = texDoc(d, eRes) + (mais ? '\n' + (mais.tipo === 'conceito' ? b('Na matéria · ' + mais.titulo) + ': ' + mais.texto + (mais.exemplo ? '\n' + b('Exemplo') + ': ' + mais.exemplo : '') : texDoc(mais)) : '');
@@ -527,15 +560,19 @@
     const est = p.est || (p.est = {}), q = String(p.q || '').trim().slice(0, 600);
     // 9.0: o que é sobre a app (ou uma conta) tem resposta imediata, sem carregar a matéria (js/nex-app.js)
     if (!p.o && !est.pend && NEXAPP.daApp(q)) { const a = NEXAPP.responder(q); if (a) return a; }
-    try { await TNEX.preparar(p.o && p.o.D ? p.o.D.id : null, !(p.o && p.o.D)); } catch (e) { }
-    let r = null;
+    let r = null; const n0 = nrm(q).replace(/[?!.…]+$/, '').replace(/-/g, ' ').replace(/\s+/g, ' ').trim(), solto = !(p.o && p.o.it) && (!est.pend || n0.split(' ').length > 3);
+    if (solto) {   // 9.6: contas, apoio e o plano para um teste não esperam pelas matérias
+      try { r = conta(nrm(q).replace(/[?!…\s]+$/, '').replace(/\.$/, '')); if (!r && RX.apoio.test(n0) && !RX.def.test(n0)) r = await apoio(n0); if (!r && /\b(quanto tempo|quantos dias|quando)\b.*\b(teste|exame)\b/.test(n0)) { const k = testDays(); r = k === null ? { text: 'Ainda não marcaste a data. Escreve-me, por exemplo, «tenho teste de Filosofia na quinta».', conf: 1, acoes: [{ t: 'Marcar o teste', a: 'ir', v: 'pratica' }] } : { text: k === 0 ? 'É hoje. Lê o resumo dos tópicos em que erraste e descansa antes de entrar.' : k === 1 ? 'Falta um dia: é amanhã.' : 'Faltam ' + k + ' dias.', conf: 1, sugestoes: ['O que devo estudar hoje?'] }; } if (!r) r = await comecar(n0); if (!r && RX.teste.test(n0) && RX.estudar.test(n0) && !RX.quiz.test(n0) && !RX.def.test(n0)) r = await planoTeste(n0); } catch (e) { r = null; try { console.warn('Nex', e); } catch (x) { } }
+      if (r) { est.pend = null; return r; }
+    }
+    let tudo = !!(p.o && p.o.D); try { if (p.o && p.o.D) await TNEX.preparar(p.o.D.id, false); else { const L = est.pend || (RX.outro.test(n0) && est.pool) ? [est.pool ? est.pool.did : p.foco] : await TNEX.materiasDe(q, p.foco || est.did); if (L) await TNEX.carregar(L.concat(est.did || [])); else { tudo = true; await TNEX.preparar(null, true); } } } catch (e) { }
     if (!est.pend && !(p.o && p.o.it) && RX.plano.test(nrm(q).replace(/[?!.]+$/, ''))) { try { r = await plano(); } catch (e) { r = null; } }
-    try { r = r || determ(q, p, est); } catch (e) { try { console.warn('Nex', e); } catch (x) { } }
+    const copia = Object.assign({}, est); try { r = r || determ(q, p, est); if (r && r.naoSei && !tudo) { Object.keys(est).forEach(k => { delete est[k]; }); Object.assign(est, copia); await TNEX.preparar(null, true); r = determ(q, p, est) || r; } } catch (e) { try { console.warn('Nex', e); } catch (x) { } }
     if (!r || !r.text) r = { text: 'Não consegui tratar essa pergunta. Escreve-a de outra forma, com o nome da matéria.', conf: 0, sugestoes: ['O que sabes fazer?'] };
     // 9.0: o que não está na matéria procura-se na app e, depois, na Wikipédia
-    if (r.naoSei && !p.o) { const a = NEXAPP.responder(q) || await NEXAPP.geral(q); if (a) return a; r.text = 'Não encontrei isso. Escreve só o nome do tema, ou pergunta a outras pessoas.'; r.sugestoes = []; }
+    if (r.naoSei && !p.o) { const app = NEXAPP.responder(q); if (app) return app; const a = await NEXAPP.geral(q); if (a) { if (/Wikip/.test(a.text + (a.fonte || ''))) a.acoes = (a.acoes || []).concat([{ t: 'Perguntar em Dúvidas', a: 'com', q }]); return a; } r.text = 'Não encontrei isso. Escreve só o nome do tema, ou pergunta a outras pessoas.'; r.sugestoes = []; }
     // 5.0: o que o Nex não sabe pode perguntar-se às pessoas: abre as Dúvidas com a pergunta já escrita
-    if (r.naoSei && !p.o) r.acoes = (r.acoes || []).concat([{ t: 'Perguntar à comunidade', a: 'com', q }]);
+    if (r.naoSei && !p.o) r.acoes = (r.acoes || []).concat([{ t: 'Perguntar em Dúvidas', a: 'com', q }]);
     if (r.modelo) {
       const e0 = await M.ver();
       if ((e0 === 'pronto' || e0 === 'instalado') && M.quota()) {
@@ -561,6 +598,39 @@
       if (!lida && a) { L.push(i++ + '. Ler a aula «' + n.lab + '» (' + a.min + ' min).'); A.push({ t: 'Ler a aula', a: 'aula', did: id, cid }); } L.push(i++ + '. Praticar «' + n.lab + '»: ' + pl(n.n, 'exercício', 'exercícios') + '.'); if (lida || !a) A.push({ t: 'Praticar', a: 'cartao', did: id, cid }); }
     else { L.push(i++ + '. Fazer um teste para confirmar: já praticaste todos os tópicos deste ano.'); A.push({ t: 'Fazer um teste', a: 'fazer', did: id, v: id === 'mat' ? 'sim' : 'teste' }); }
     return { text: L.join('\n'), conf: 1, acoes: A.slice(0, 3), sugestoes: n ? ['Explica-me ' + n.lab] : [] };
+  }
+
+  /* 9.6: um teste marcado: lê a matéria e o dia na frase, reparte o que falta pelos dias e oferece guardar a data */
+  const SEM = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'], MES = ['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  function quando(n) { // em quantos dias, ou null
+    const h = new Date(); h.setHours(12, 0, 0, 0); const dif = d => Math.round((d - h) / 864e5); let m;
+    if (/\bdepois de amanha\b/.test(n)) return 2; if (/\bamanha\b/.test(n)) return 1; if (/\bhoje\b/.test(n) && /\b(e|tenho|ha)\b.*\bhoje\b/.test(n) && !/(estud|rev|faco)\w* hoje/.test(n)) return 0;
+    if ((m = /\b(?:daqui a|dentro de|faltam) (\d{1,2}|um|dois|tres|quatro|cinco|seis|sete) (dias?|semanas?)\b/.exec(n))) { const k = { um: 1, dois: 2, tres: 3, quatro: 4, cinco: 5, seis: 6, sete: 7 }[m[1]] || +m[1]; return k * (/^semana/.test(m[2]) ? 7 : 1); }
+    if ((m = /\b(?:dia |a |no )?(\d{1,2}) de ([a-z]+)\b/.exec(n)) && MES.includes(m[2])) { const d = new Date(h.getFullYear(), MES.indexOf(m[2]), +m[1], 12); if (dif(d) < 0) d.setFullYear(d.getFullYear() + 1); return dif(d); }
+    if ((m = /\bdia (\d{1,2})\b/.exec(n))) { const d = new Date(h); d.setDate(+m[1]); if (dif(d) < 0) d.setMonth(d.getMonth() + 1); return dif(d); }
+    const i = SEM.findIndex(s => new RegExp('\\b' + s + '\\b').test(n)); if (i >= 0) { const k = (i - h.getDay() + 7) % 7; return k || 7; }
+    return /\b(proxima semana|semana que vem|para a semana)\b/.test(n) ? 7 : null;
+  }
+  async function planoTeste(n) {
+    const id = discNoTexto(n) || FOCO.id(), M0 = await FOCO.modelo(id); if (!M0) return null; const k = quando(n), dia = d => { const x = new Date(); x.setDate(x.getDate() + d); return x; }, L = [], A = [];
+    const falta = [].concat(...M0.temas.map(t => t.nos)).filter(x => !x.feito), nn = falta.length ? falta : [].concat(...M0.temas.map(t => t.nos)).filter(x => x.coroas < 3), dias = k === null ? 4 : Math.max(1, Math.min(7, k)), porDia = Math.max(1, Math.min(3, Math.ceil(Math.min(nn.length, dias * 3) / Math.max(1, dias - 1 || 1))));
+    L.push(b(k === null ? 'Plano para o teste de ' + M0.nome : 'Plano até ao teste de ' + M0.nome) + (k === null ? '' : k === 0 ? ': é hoje' : k === 1 ? ': é amanhã' : ': faltam ' + k + ' dias, é ' + dia(k).toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' })) + '.');
+    let i = 0; for (let d = 0; d < dias; d++) { const ult = d === dias - 1, q0 = d === 0 ? 'Hoje' : d === 1 ? 'Amanhã' : k === null ? 'Dia ' + (d + 1) : dia(d).toLocaleDateString('pt-PT', { weekday: 'long' }).replace(/^./, c => c.toUpperCase()), T = ult && dias > 1 ? [] : nn.slice(i, i + porDia); i += T.length;
+      L.push('• ' + q0 + ': ' + (d === 0 && M0.rever ? 'rever ' + pl(M0.rever, 'erro', 'erros') + (T.length ? '; ' : '') : '') + (T.length ? T.map(x => '«' + x.lab + '»').join(', ') + '.' : ult ? 'fazer um teste e rever só o que falhares.' : 'rever os erros dos outros dias.')); }
+    if (nn.length > i) L.push('Ficam de fora ' + pl(nn.length - i, 'tópico', 'tópicos') + '. Pergunta ao professor o que sai, e começa por aí.'); if (k === null) L.push('Diz-me o dia do teste e acerto o plano.');
+    const p0 = nn[0]; if (p0) A.push({ t: 'Começar hoje', a: 'cartao', did: id, cid: id === 'mat' ? AULAS.idMat(p0.id) : String(p0.id).replace(/~p$/, '') }); else A.push({ t: 'Fazer um teste', a: 'fazer', did: id, v: id === 'mat' ? 'sim' : 'teste' });
+    if (k !== null) { const x = dia(k); A.push({ t: 'Guardar a data do teste', a: 'dteste', v: x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0') }); }
+    return { text: L.join('\n'), conf: 1, acoes: A, sugestoes: p0 ? ['Explica-me ' + p0.lab] : [] };
+  }
+  // «quero estudar Python»: diz onde a pessoa ficou e leva-a lá
+  async function comecar(n) {
+    const id = discNoTexto(n); if (!id || !/\b(estudar|aprender|comecar|treinar|praticar|ver|abrir|rever)\b/.test(n) || toks(semDisc(n)).filter(w => !PERG.has(w) && !/^(estuda|aprender|comeca|treina|pratica|ver|abrir|rever|vamo|agora|hoje|gosta|preciso)$/.test(w)).length) return null;
+    const M0 = await FOCO.modelo(id); if (!M0) return null; const T = [].concat(...M0.temas.map(t => t.nos)), f = T.filter(x => x.feito).length, s = M0.seg || T[0];
+    return { text: (f ? 'Em ' + M0.nome + ' já fizeste ' + f + ' de ' + T.length + ' tópicos. A seguir vem' : M0.nome + ' tem ' + T.length + ' tópicos. O primeiro é') + ' «' + s.lab + '».', conf: 1, acoes: [{ t: f ? 'Continuar' : 'Começar', a: 'cartao', did: id, cid: id === 'mat' ? AULAS.idMat(s.id) : String(s.id).replace(/~p$/, '') }], sugestoes: ['Explica-me ' + s.lab, 'Dá-me um exercício de ' + M0.nome] };
+  }
+  async function apoio(n) {
+    const id = discNoTexto(n) || FOCO.id(), M0 = await FOCO.modelo(id).catch(() => null), s = M0 && M0.seg;
+    return { text: 'Percebo. Antes de uma prova é normal sentires isso, e não quer dizer que vais correr mal.\n' + b('Agora, só isto') + '\n1. Para um minuto: inspira devagar, expira ainda mais devagar.\n2. ' + (s ? 'Faz um tópico pequeno: «' + s.lab + '». São uns dez minutos.' : 'Faz dez minutos de uma matéria que já conheces.') + '\n3. Descansa cinco minutos longe do ecrã e decide se continuas.\nSe isto dura há dias, se te tira o sono ou se não consegues estudar, fala com alguém: a psicóloga da escola, um professor ou os teus pais.', conf: 1, acoes: s ? [{ t: 'Fazer esse tópico', a: 'cartao', did: id, cid: id === 'mat' ? AULAS.idMat(s.id) : String(s.id).replace(/~p$/, '') }] : [], sugestoes: ['O que devo estudar hoje?'] };
   }
 
   /* ---------- Matemática: explicação de um exercício e análise do histórico ---------- */
@@ -610,6 +680,7 @@
       else if (a.a === 'cartao') AULAS.folha(a.did, a.cid);
       else if (a.a === 'fazer') { if (a.did === 'mat') startSess(a.v); else XD.fazer(a.did, a.v); }
       else if (a.a === 'mat') startSess('tipo', a.v);
+      else if (a.a === 'dteste') { ME.teste = a.v; saveMeLocal(); syncProfile(); toast('Data guardada. O plano aparece em Praticar, Próximo teste.'); }
       else if (a.a === 'ir') go(a.v);
       else if (a.a === 'ferr') XD.load(a.did).then(j => XD.openTools(XD.DISC.find(d => d.id === a.did), j, a.mid || null)).catch(() => { });
       else if (a.a === 'com') pxPerguntar('', a.q, '');
@@ -633,7 +704,7 @@
     if (needLogin() && !hasProfile) return emptyHTML(   // 9.0: quem já tem perfil neste aparelho não espera pela conta, porque o Nex trabalha aqui
       IC.spark, authErr ? 'Sem ligação ao servidor' : 'A preparar o Nex…', authErr ? 'Verifica a internet e abre a app outra vez.' : 'Só um momento.');
     M.ver().then(e0 => { if (e0 !== vistoM) { vistoM = e0; if (view === 'comm' && commTab === 'ai' && !tutorBusy) renderComm(); } });
-    const foco = FOCO.id(), T0 = topicoAtual(foco), me = M.est, comM = me === 'pronto' || me === 'instalado'; TNEX.preparar(foco === 'mat' ? null : foco, false).catch(() => { });
+    const foco = FOCO.id(), T0 = topicoAtual(foco), me = M.est, comM = me === 'pronto' || me === 'instalado'; TNEX.carregar([foco]).catch(() => { }); indiceDe();
     const ult = TUTOR.length - 1, sugs = TUTOR.length && TUTOR[ult].r === 'a' && !tutorBusy ? (TUTOR[ult].s || []) : [];
     const msgs = TUTOR.map((m, i) => '<div class="msg' + (m.r === 'u' ? ' me' : '') + '">' + (m.r === 'u' ? avatar(ME.nick || '?', ME.cor, 'sm', ME.foto) : pxNex(!m.t ? 'pensar' : m === falou ? 'falar>parado' : 'parado', 60, i === TUTOR.length - 1, 'cara')) + '<div><div class="txt">' + (m.r === 'u' ? E(m.t) : TNEX.corpo(m, i)) + '</div></div></div>').join('');
     const td = testDays();

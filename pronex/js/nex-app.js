@@ -7,21 +7,23 @@ const NEXAPP = (() => {
   'use strict';
   const nrm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
   // «como mudo», «como troco»… contam como o verbo no infinitivo
-  const VB = { mudo: 'mudar', muda: 'mudar', troco: 'trocar', apago: 'apagar', elimino: 'eliminar', ganho: 'ganhar', falo: 'falar', ponho: 'por', meto: 'meter', escolho: 'escolher', saio: 'sair', marco: 'marcar', convido: 'convidar', partilho: 'partilhar', envio: 'enviar', mando: 'mandar', edito: 'editar', pergunto: 'perguntar', revejo: 'rever', ouco: 'ouvir', peco: 'pedir', desafio: 'desafiar', faco: 'fazer' }, verbos = q => q.replace(/\b[a-z]+\b/g, w => Object.prototype.hasOwnProperty.call(VB, w) ? VB[w] : w);
+  const VB = { mudo: 'mudar', muda: 'mudar', troco: 'trocar', apago: 'apagar', elimino: 'eliminar', ganho: 'ganhar', falo: 'falar', ponho: 'por', meto: 'meter', escolho: 'escolher', saio: 'sair', marco: 'marcar', convido: 'convidar', partilho: 'partilhar', envio: 'enviar', mando: 'mandar', edito: 'editar', pergunto: 'perguntar', revejo: 'rever', ouco: 'ouvir', peco: 'pedir', desafio: 'desafiar', faco: 'fazer', altero: 'alterar', crio: 'criar', publico: 'publicar', entro: 'entrar', instalo: 'instalar', vejo: 'ver', encontro: 'encontrar', ligo: 'ligar', desligo: 'desligar', denuncio: 'denunciar', bloqueio: 'bloquear', arranjo: 'arranjar' }, verbos = q => q.replace(/\b[a-z]+\b/g, w => Object.prototype.hasOwnProperty.call(VB, w) ? VB[w] : w);
   const ir = (t, v) => ({ t, a: 'ir', v }), lig = (t, u) => ({ t, a: 'lig', u });
   const APP = [
-    [/(o que|que) (e|es|faz|fazes|sabes)( a| tu| o)?( fazer| nex)?\??$|quem es( tu)?|ajuda-?me$|para que serves/, 'Sou o Nex. Explico a matéria, faço-te perguntas, digo o que estudar hoje e mostro onde está cada coisa na app.'],
+    [/(o que|que) (e|es|faz|fazes|sabes)( a| tu| o)?( fazer| nex)?\??$|quem es( tu)?|ajuda-?me$|para que serves/, 'Sou o Nex. Podes pedir-me uma explicação («o que é a mediana?»), exercícios («dá-me 3 exercícios de Inglês»), um plano («tenho teste de Filosofia na quinta»), uma conta («média de 12, 15 e 9») ou onde está uma coisa na app.'],
     [/o que e (a )?pronex|para que serve (a )?(pronex|app)/, 'A PRONEX junta três coisas numa app: estudar, pedir ou fazer trabalhos e falar com outras pessoas. É de graça.'],
     [/quem (fez|criou|e o dono|desenvolveu).*(pronex|app|isto)|dono da (app|pronex)/, 'Foi o João Paiva, o Kaizer. A PRONEX também é a marca dele de sites e modelação 3D.', [lig('Sobre a PRONEX', '../sobre.html')]],
     [/(quanto custa|preco|orcamento).*(site|logotipo|marca|3d|modelo)|fazer (um |o meu )?site/, 'Um cartão digital custa 120 €, uma página única 290 € e um site profissional 390 €. Em quatro perguntas tens o preço certo.', [lig('Pedir orçamento', '../orcamento.html')]],
     [/(quanto custa|e gratis|e gratuit|paga-?se|e pago|preco da app|assinatura|subscri)/, 'A app é de graça, sem anúncios e sem compras. Só se paga um site ou um modelo 3D feito pela PRONEX.', [lig('Preços dos sites', '../servicos.html')]],
+    [/(descarreg|exportar|copia).*(dados|registos|progresso)/, 'Em Perfil, Definições, Os meus registos: descarregas um ficheiro com tudo o que fizeste.', [{ t: 'Abrir as definições', a: 'defs' }]],
+    [/\bsuporte\b|(pedir|preciso de) ajuda (da|com a) (app|pronex)/, 'Diz-nos o que se passa em Perfil, Reportar um problema, ou por email. Respondemos em 24 horas, nos dias úteis.', [ir('Abrir o perfil', 'profile'), lig('Contacto', '../contacto.html')]],
     [/(instal|descarreg|baixar|play store|app store|no telemovel|no ecra principal)/, 'No Android, abre o menu e toca em Instalar a app. No iPhone, abre no Safari, toca em Partilhar e depois em Adicionar ao ecrã principal.', [lig('Ver como se instala', '../study.html#instalar')]],
-    [/(sem (internet|rede|net|wifi)|offline)/, 'Funciona. As matérias que já abriste ficam guardadas no aparelho. O que fizeres segue para a tua conta quando a internet voltar.'],
-    [/(mudar|trocar|escolher|outra).*(materia|disciplina)|(materia|disciplina).*(mudar|trocar)/, 'Em Hoje, toca em Mudar e escolhe a matéria. O que já fizeste nas outras fica guardado.', [{ t: 'Mudar de matéria', a: 'foco' }]],
+    [/(sem (internet|rede|net|wifi)|offline)/, 'Estudar funciona sem internet, com as matérias que já abriste. O que fizeres segue para a tua conta quando a rede voltar. Trabalhos e Comunidade precisam de internet.'],
+    [/(mudar|trocar|escolher|outra).*(materia|disciplina)|(materia|disciplina).*(mudar|trocar)/, 'Em O meu estudo, toca em Mudar de matéria. O que já fizeste nas outras fica guardado.', [{ t: 'Mudar de matéria', a: 'foco' }]],
     [/(que|quais|quantas).*(materias|disciplinas)/, 'Há dez: Matemática, Filosofia, Português, Inglês, Desenho A, EMR (evangélica), Modelação 3D, Python, Psicologia e História da Cultura e das Artes.', [ir('Ver as matérias', 'study')]],
-    [/(modo|tema) (claro|escuro)|fundo (claro|branco|escuro|preto)|(mudar|trocar) (a cor|o tema)/, 'Toca no sol, na barra de cima. No telemóvel está dentro do menu.', [{ t: 'Mudar agora', a: 'tema' }]],
+    [/(modo|tema) (claro|escuro)|fundo (claro|branco|escuro|preto)|(mudar|trocar) (a cor|o tema)/, 'Toca no sol, na barra de cima: muda entre claro e escuro. No telemóvel está dentro do menu.', [{ t: 'Mudar agora', a: 'tema' }]],
     [/(letra|texto) (maior|grande|pequen)|aumentar.*letra|dislexia|contraste/, 'Está em Perfil, Definições, Acessibilidade: letra maior, mais contraste e menos movimento.', [{ t: 'Abrir as definições', a: 'defs' }]],
-    [/\bavatar|(foto|fotografia|imagem) (de|do) perfil|(mudar|trocar|por|meter) (a|de|o|uma) (foto|imagem)/, 'Em Perfil, Editar. Podes pôr uma fotografia ou escolher um dos avatares.', [{ t: 'Escolher avatar', a: 'edit' }]],
+    [/\bavatar|(foto|fotografia|imagem) (de|do) perfil|(mudar|trocar|alterar|por|meter|tirar|escolher) (a |de |o |uma |outra )?(minha |nova )?(foto|fotografia|imagem|avatar)/, 'Em Perfil, Editar. Podes pôr uma fotografia ou escolher um dos avatares.', [{ t: 'Escolher avatar', a: 'edit' }]],
     [/(mudar|trocar) (o |de |a )?(meu |minha )?(nome|curso|escola)|editar.*perfil/, 'Em Perfil, Editar.', [{ t: 'Editar o perfil', a: 'edit' }]],
     [/(apagar|eliminar|encerrar|fechar).*(conta|dados)/, 'Em Perfil, Conta, no fim da página. Pede confirmação, e depois já não se recupera.', [{ t: 'Abrir a conta', a: 'conta' }]],
     [/(sair|terminar) (da |a )?(conta|sessao)|logout/, 'Em Perfil, Conta, Sair. O teu progresso fica na conta.', [{ t: 'Abrir a conta', a: 'conta' }]],
@@ -35,9 +37,9 @@ const NEXAPP = (() => {
     [/(sequencia|dias seguidos|ofensiva|streak|a chama do)/, 'É o número de dias seguidos em que estudaste. Um exercício por dia chega. Se falhares um dia, uma proteção pode segurá-la.'],
     [/\b(as moedas|ganhar moedas|minhas moedas|loja|baus?)\b/, 'As moedas ganham-se a cumprir missões e a abrir baús. Gastam-se na Loja do Nex, em Perfil.', [ir('Abrir o perfil', 'profile')]],
     [/\b(estrelas?|coroas?)\b/, 'Cada tópico vale até três estrelas: a primeira quando o passas e as outras quando acertas quase tudo.'],
-    [/\b(missoes|missao)\b/, 'São três por dia. Estão em Praticar, Missões.', [ir('Ver as missões', 'pratica')]],
+    [/\b(missoes|missao)\b/, 'São três por dia. Estão em Praticar, Missões de hoje.', [ir('Ver as missões', 'pratica')]],
     [/(objetivo|meta) (do dia|diari|de hoje)|quantos exercicios por dia/, 'Escolhes entre 5 e 40 exercícios por dia em Perfil, Editar.', [{ t: 'Mudar o objetivo', a: 'edit' }]],
-    [/(data|marcar|dia).*(teste|exame)|(teste|exame).*(marcar|data)/, 'Marca a data em Praticar, Teste. Nos dias antes, digo-te o que falta rever.', [ir('Marcar o teste', 'pratica')]],
+    [/(data|marcar|dia).*(teste|exame)|(teste|exame).*(marcar|data)/, 'Marca a data em Praticar, Próximo teste, ou escreve-me «tenho teste de Filosofia na quinta» e faço-te o plano.', [ir('Marcar o teste', 'pratica')]],
     [/(simulacao|modo exame|fazer um teste|teste de treino)/, 'Está em Praticar: Teste para dez perguntas, Modo exame para treinar com tempo.', [ir('Abrir Praticar', 'pratica')]],
     [/(onde|como).*(rever|erros)|o que (falhei|errei)/, 'O que falhas volta em Praticar, Rever os erros, no dia certo para não esqueceres.', [ir('Abrir Praticar', 'pratica')]],
     [/(cartoes|flashcards)/, 'Os cartões de memória estão em Praticar. Cada um volta mais tarde sempre que acertas.', [ir('Abrir Praticar', 'pratica')]],
@@ -45,7 +47,7 @@ const NEXAPP = (() => {
     [/(ouvir (a )?aula|ler em voz|\bvoz\b)/, 'Dentro de uma aula, toca em Ouvir.', [ir('Abrir as aulas', 'aprender')]],
     [/(onde|ver|ha|tens).*\b(aulas?|explicacoes)/, 'Estão em Aprender: cada tópico tem uma aula curta com exemplo.', [ir('Abrir as aulas', 'aprender')]],
     [/(onde|tens|ha|abrir|usar).*(ferramentas?|calculadora|rascunho|formulas|formulario|fichas|dicionario|conjuga)/, 'Em cima de cada exercício tens sempre as mesmas: Pista, Matéria, Fichas, a ferramenta da matéria e Rascunho. Também estão em Aprender, em «Para consultar».', [ir('Abrir Aprender', 'aprender')]],
-    [/(pedir|preciso de|contratar|arranjar).*(ajuda|alguem|trabalho|freelancer|site|logotipo|video)/, 'Em Trabalhos, Pedidos: escreves o que precisas, o prazo e o valor, e recebes propostas.', [lig('Fazer um pedido', '../pronex_link/#pedidos')]],
+    [/(fazer|publicar|criar|abrir|por|pedir) (um |o |outro |um novo )?pedido|(pedir|preciso de|contratar|arranjar|encontrar).*(ajuda|alguem|trabalho|freelancer|site|logotipo|video|musica|fotografo)/, 'Em Trabalhos, toca em Fazer um pedido: respondes a uma pergunta de cada vez e recebes propostas.', [lig('Fazer um pedido', '../pronex_link/#pedidos')]],
     [/(ganhar dinheiro|fazer trabalhos|arranjar trabalho|ser freelancer|oferecer)/, 'Em Trabalhos, Pedidos, vês o que as pessoas precisam e mandas uma proposta. Preenche antes o portefólio.', [lig('Ver pedidos', '../pronex_link/#pedidos')]],
     [/(pagamento|como (se )?paga|recebo o dinheiro|mbway|mb way)/, 'O valor combina-se entre as duas pessoas, na conversa do trabalho. A PRONEX não recebe nem guarda dinheiro.'],
     [/portefolio|portfolio/, 'Está em Perfil, Portefólio. Junta imagens dos teus trabalhos para as pessoas te escolherem.', [lig('Abrir o portefólio', '../pronex_link/#perfil')]],
@@ -59,12 +61,14 @@ const NEXAPP = (() => {
     [/(convidar|partilhar).*(amigo|colega|app)/, 'Em Perfil, Definições, Convidar colegas: há um link e um código QR.', [{ t: 'Abrir as definições', a: 'defs' }]],
     [/^(ola|oi|ei|boas|bom dia|boa tarde|boa noite|hey|hello|tudo bem|como estas)[ !?.,]*(nex)?[ !?.]*$/, 'Olá! Diz-me o que queres estudar ou o que procuras na app.'],
     [/^(obrigad[oa]|valeu|fixe|boa|top|ok|certo|percebi)[ !.]*(nex)?[ !.]*$/, 'De nada. Bom estudo!'],
+    [/^(traduz|traducao|como se diz)\b/, 'Não traduzo palavras soltas. Em Inglês tens o vocabulário por temas, com a palavra dentro de uma frase.', [ir('Ver as matérias', 'study')]],
+    [/^(gosto (muito )?de ti|es (fixe|top|o maior|incrivel)|adoro-?te)/, 'Obrigado! Diz-me o que queres ver a seguir.'],
     [/^(adeus|ate logo|xau|tchau|ate amanha)[ !.]*$/, 'Até já!']
   ];
   const doisD = n => String(n).padStart(2, '0');
   // contas simples: «quanto é 12 x 8», «15% de 240», «raiz de 144». Só algarismos e sinais; nada é executado como código
   function conta(q) {
-    let t = q.replace(/quanto (e|da|sao|fica)|calcula|resultado de|igual a|[?=]/g, ' ').trim(), m;
+    let t = q.replace(/quanto (e|da|sao|fica)|qual e (a|o)|calcula|resultado de|igual a|[?=]/g, ' ').trim(), m;
     if ((m = /^(\d+(?:[.,]\d+)?) ?%? ?(?:%|por cento) de (\d+(?:[.,]\d+)?)$/.exec(t))) return [m[1] + '% de ' + m[2], +m[1].replace(',', '.') * +m[2].replace(',', '.') / 100];
     if ((m = /^raiz (?:quadrada )?de (\d+(?:[.,]\d+)?)$/.exec(t))) return ['Raiz de ' + m[1], Math.sqrt(+m[1].replace(',', '.'))];
     t = t.replace(/vezes|×|(?<=\d)\s*x\s*(?=\d)/g, '*').replace(/a dividir por|dividido por|÷|:/g, '/').replace(/mais/g, '+').replace(/menos/g, '-').replace(/ao quadrado|²/g, '^2').replace(/ao cubo/g, '^3').replace(/,/g, '.').replace(/\s/g, '');
@@ -88,7 +92,9 @@ const NEXAPP = (() => {
     return null;
   }
   // perguntas que são claramente sobre a app, mesmo com nome de matéria pelo meio
-  const daApp = q => { const k = verbos(nrm(q).replace(/^nex[, ]+/, '')); return /\b(app|pronex|vossos?|vossas?|voces|whatsapp|perfil|definicoes|avatar|instalar?|ranking|palavra-?passe|portefolio|notificacoes)\b/.test(k) || /^contactos?\W*$/.test(k) || /^(ola|oi|ei|boas|bom dia|boa (tarde|noite)|obrigad|que horas|que dia|adeus|xau|tchau|hey|fixe|ok)/.test(k) || !!rapido(k) || (/\b(como|onde|posso|consigo|quero|preciso|tens|ha|isto|aqui|minha|meu|meus|minhas|quanto custa|o que sabes|quem es|as|modo|tema)\b/.test(k) && APP.some(x => x[0].test(k))); };
+  // 9.6: uma pergunta que diz a matéria («erros em python», «e-mail formal em inglês») é da matéria, a não ser que fale de um sítio da app
+  const MAT = /\b(ingles|filosofia|python|portugues|matematica|psicologia|hca|desenho|blender|modelacao|teologia|emr|programacao|codigo|ficheiros?|pacotes?|bibliotecas?|modulos?)\b/, SITIO = /\b(app|pronex|perfil|definicoes|conta|avisos?|ranking|praticar|comunidade|trabalhos|mudar|trocar|escolher|marcar|onde (esta|estao|fica|vejo))\b/;
+  const daApp = q => { const k = verbos(nrm(q).replace(/^nex[, ]+/, '')); if (MAT.test(k) && !SITIO.test(k)) return false; if (/\b(sem internet|sem rede|sem net|offline|suporte|os meus dados|meus dados|sabes fazer|para que serves)\b|^(gosto (muito )?de ti|adoro-?te|es (fixe|top))/.test(k)) return true; return /\b(app|pronex|vossos?|vossas?|voces|whatsapp|perfil|definicoes|avatar|instalar?|ranking|palavra-?passe|portefolio|notificacoes)\b/.test(k) || /^contactos?\W*$/.test(k) || /^(ola|oi|ei|boas|bom dia|boa (tarde|noite)|obrigad|que horas|que dia|adeus|xau|tchau|hey|fixe|ok)/.test(k) || !!rapido(k) || (/\b(como|onde|posso|consigo|quero|preciso|tens|ha|isto|aqui|minha|meu|meus|minhas|quanto custa|o que sabes|quem es|as|modo|tema)\b/.test(k) && APP.some(x => x[0].test(k))); };
   /* cultura geral */
   const NAO = /\b(sexo|sexual|porno|nudes?|droga|cocaina|heroina|mdma|canabis|cannabis|bomba|explosiv|arma|pistola|matar|suicid|automutil|anorex|bulimi)\w*/;
   const TIRA = /^(o que (e|sao|foi|foram|significa)|que (e|sao)|quem (e|foi|era|sao|foram)|onde (fica|e|esta|nasceu)|quando (foi|nasceu|morreu|comecou|acabou)|fala-?me (de|do|da|sobre)|explica-?me|sabes (o que e|quem e|quem foi)|define|significado de|historia (de|do|da)|qual (e|foi) (a|o))\s+/;
