@@ -137,6 +137,9 @@ describe('Fluxos reais da app (devem passar)', () => {
     const it1 = { ts: Date.now(), t: 1, tn: 'Hondt', tema: 'Eleições', q: 'q', esc: 'a', cert: 'a', ok: true, mode: 'tipo' };
     await assertSucceeds(setDoc(doc(db, base + 'dia_' + today()), { date: today(), goal: 15, items: [it1] }));
     await assertSucceeds(setDoc(doc(db, base + 'dia_0000-anteriores'), { date: '0000-anteriores', items: [it1] }));
+    // 9.6: um dia com mais de 390 exercícios reparte-se por partes (dia_…_2 a dia_…_5)
+    await assertSucceeds(setDoc(doc(db, base + 'dia_' + today() + '_2'), { date: today(), goal: 15, items: [it1] }));
+    await assertFails(setDoc(doc(db, base + 'dia_' + today() + '_6'), { date: today(), goal: 15, items: [it1] }));
     await assertSucceeds(setDoc(doc(db, base + 'notifs_lidas'), { ids: ['n1'], upd: serverTimestamp() }));
     await assertSucceeds(getDocs(collection(db, 'data/users/' + ALICE)));
     await assertSucceeds(getDocs(collection(ctx.F.admin, 'data/users/' + ALICE)));

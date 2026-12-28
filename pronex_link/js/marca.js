@@ -91,7 +91,7 @@
       primeiro: function (html) { calma(function () { try { var r = JSON.parse(localStorage.getItem(K)) || {}, n = { v: V, p: html, h: ultimo.pxh || '', b: ultimo.tabbar || '', j: document.body.classList.contains('px-jausa') }, s = JSON.stringify(n); if (s.length > 60000 || s === JSON.stringify(r[secao])) return; r[secao] = n; localStorage.setItem(K, JSON.stringify(r)); } catch (e) { /* sem espaço: abre como dantes */ } }); },
       guardar: function (ecra, html) { if (html.length > 900000) return; clearTimeout(T[ecra]); T[ecra] = setTimeout(function () { base('readwrite', function (s, d) { if (!s) return; s.put({ v: V, t: Date.now(), h: html }, ecra); s.transaction.oncomplete = function () { d.close(); }; }); }, 1500); },
       ler: function (ecra) { return new Promise(function (ok) { base('readonly', function (s, d) { if (!s) return ok(null); var q = s.get(ecra); q.onsuccess = function () { ok(q.result || null); d.close(); }; q.onerror = function () { ok(null); d.close(); }; }); }); },
-      limpar: function () { for (var k in T) clearTimeout(T[k]); try { localStorage.removeItem(K); indexedDB.deleteDatabase('pronex-visto'); } catch (e) { /* nada guardado */ } }
+      limpar: function () { for (var k in T) clearTimeout(T[k]); try { localStorage.removeItem(K); } catch (e) { /* nada guardado */ } base('readwrite', function (s, d) { if (!s) return; s.clear(); s.transaction.oncomplete = function () { d.close(); }; }); }
     };
   })();
   window.pxResumo = function (dados) {

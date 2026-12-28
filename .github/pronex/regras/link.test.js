@@ -111,6 +111,10 @@ describe('Pronex_Link · regras', function () {
       await assertFails(setDoc(P(db(ANA), 'link_pedidos', 'pd_3'), pedido('pd_3', RUI)));
       await assertFails(setDoc(P(db(NOVO), 'link_pedidos', 'pd_4'), pedido('pd_4', NOVO)));
     });
+    it('o tamanho do trabalho (9.6): pequeno, médio ou grande', async () => {
+      await assertSucceeds(publicar(ANA, P(db(ANA), 'link_pedidos', 'pd_1'), pedido('pd_1', ANA, { tamanho: 'p' })));
+      await assertFails(publicar(RUI, P(db(RUI), 'link_pedidos', 'pd_2'), pedido('pd_2', RUI, { tamanho: 'enorme' })));
+    });
     it('quem pediu edita o texto; mais ninguém', async () => {
       await semear('pd_1', ANA, {});
       await assertSucceeds(setDoc(P(db(ANA), 'link_pedidos', 'pd_1'), pedido('pd_1', ANA, { titulo: 'Logótipo novo para o clube', editadoEm: Date.now() })));

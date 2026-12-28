@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '9.5.1';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
+const APP_VERSION = '9.6.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -192,6 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '9.6.0', d: 'dezembro de 2026', itens: ['Trabalhos tem dois lados: «Preciso de alguém» e «Quero fazer». Em cada um vês só o que te interessa.', 'Sem internet, continuas a ver o que já lá estava, com a hora da última vez.', 'Os pedidos dizem o tamanho do trabalho, e podes fechá-los ou mantê-los abertos.'] },
   { v: '9.5.1', d: 'dezembro de 2026', itens: ['Um vídeo mostra para que serve a Comunidade: tirar dúvidas, mostrar o que fazes e conhecer pessoas.', 'Se o teu telemóvel tem as animações desligadas, podes ligá-las só na PRONEX.', 'As capas dos vídeos aparecem sempre, mesmo quando a rede falha a meio.', 'Vídeos com uma voz mais natural.'] },
   { v: '9.4.0', d: 'dezembro de 2026', itens: ['Os botões respondem sempre. Um toque perdia-se quando chegava uma mensagem ou um pedido nesse instante.', 'A app corre muito mais lisa, sobretudo nos telemóveis mais lentos.', 'Os cartões entram ao ritmo do teu dedo quando deslizas a página, e um ecrã já não salta a meio.', 'Os vídeos têm legendas novas: uma placa sólida, com as palavras a acender ao ritmo da voz.', 'Enviar sem ter escrito nada leva-te à caixa de texto, e a entrada mostra o campo que falta.'] },
   { v: '9.3.0', d: 'dezembro de 2026', itens: ['Oito fotografias prontas para o teu perfil e para os teus pedidos: gato, guaxinim, foguetão, café e outras.', 'O Nex mostra-te como se pede e como se faz um trabalho: a volta guiada abre no menu quando quiseres.', 'Toca no Nex em qualquer ecrã: ele reage e dá-te uma ideia. As figuras 3D também se arrastam e saltam.', 'O vídeo dos Trabalhos foi refeito: a mala arrumada, as propostas com fotografia e a voz com mais vida.', 'O Nex, a Rita e o Tomás foram redesenhados: mãos, olhos e cabelo novos.', 'A app só aceita imagens que estejam nela ou que tu escolhas do teu aparelho. Nada vem de sites de fora.'] },

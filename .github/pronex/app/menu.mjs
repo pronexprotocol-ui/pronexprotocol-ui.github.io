@@ -66,7 +66,7 @@ for (const [nome, W, H] of TAMANHOS) {
     await p.goto(BASE + url); await p.waitForTimeout(500); await limpo(); await p.click('.pxh-a [data-pxa="menu"]'); await p.waitForTimeout(150);
     const g = await p.evaluate(() => { const d = document.getElementById('pxgav'); return { aberta: !!d && d.open, ecras: d ? d.querySelectorAll('ul a').length : 0 }; }); await p.click('#pxgav [data-pxa="fechar"]'); const fechou = !(await p.evaluate(() => document.getElementById('pxgav').open));
     await p.click('.pxh-a [data-pxa="procurar"]'); await p.waitForSelector('#pxprq', { timeout: 8000 }).catch(() => {}); await p.fill('#pxprq', 'orçamento'); await p.waitForTimeout(500); const acha = await p.evaluate(() => /orçamento/i.test(document.querySelector('#pxprd').innerText)); await p.keyboard.press('Escape');
-    ok(g.aberta && g.ecras === MENU.reduce((a, t) => a + t.subs.length, 0) && fechou && acha, url + ': a gaveta mostra os ' + g.ecras + ' ecrãs, fecha, e a pesquisa encontra o Orçamento'); }
+    ok(g.aberta && g.ecras === MENU.reduce((a, t) => a + t.subs.length + (t.dentro || []).length, 0) && fechou && acha, url + ': a gaveta mostra os ' + g.ecras + ' ecrãs, fecha, e a pesquisa encontra o Orçamento'); }
 
   // o tema escolhido numa parte vale nas outras
   await p.goto(BASE + '/pronex_link/'); await p.waitForTimeout(400); const claro = () => p.evaluate(() => { const h = document.documentElement; return h.classList.contains('claro') || h.classList.contains('x13light') || h.dataset.theme === 'light'; }); const antes = await claro(); await p.evaluate(() => document.querySelector('.pxh-a [data-pxa="tema"]').click()); const T = [await claro()];

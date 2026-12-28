@@ -151,6 +151,10 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node instrumentos.mjs
+      - name: O primeiro ecrã aparece logo e, sem servidor, vê-se o que já lá estava
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node primeiro.mjs
       - name: O Nex responde a perguntas reais (nex-perguntas.txt)
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app

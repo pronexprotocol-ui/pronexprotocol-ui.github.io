@@ -220,7 +220,8 @@ const AULAS = (() => {
     if (fimLeitura) fimLeitura(); const b = art.querySelector('.au-barra i'), fim = art.querySelector('.au-fim'); let q = 0;
     const ver = () => { q = 0; if (!art.isConnected) { fimLeitura(); return; } const r = fim.getBoundingClientRect().top + scrollY - art.offsetTop, k = Math.max(0, Math.min(1, scrollY / Math.max(1, r - innerHeight * .8))); b.style.transform = 'scaleX(' + k.toFixed(4) + ')'; };
     const rola = () => { if (!q) q = requestAnimationFrame(ver); }; addEventListener('scroll', rola, { passive: true });
-    const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); noFim(); } }); setTimeout(() => { if (fim.isConnected) io.observe(fim); }, 2500);
+    const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); noFim(); } }, { rootMargin: '99999px 0px 0px 0px' });   // passar pelo fim também conta: por baixo estão as notas e as fontes
+    setTimeout(() => { if (fim.isConnected) io.observe(fim); }, 2500);
     fimLeitura = () => { removeEventListener('scroll', rola); io.disconnect(); fimLeitura = null; };
   }
   function perguntarAoNex(d, n) {

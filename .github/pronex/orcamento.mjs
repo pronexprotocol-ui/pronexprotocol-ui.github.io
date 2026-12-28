@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 
-const APP = path.join(path.dirname(new URL(import.meta.url).pathname), '../../pronex_study');
+const APP = path.join(path.dirname(new URL(import.meta.url).pathname), '../../pronex');   // 9.6: mede-se o que as pessoas descarregam mesmo (pronex/, com o código compactado)
 const KB = 1024;
 const LIMITE = {
   arranque: 420 * KB, // tudo o que abre a app, comprimido (8.3: 412 KB; 9.0: 416 KB, com as respostas do Nex sobre a app e a pesquisa única; descarrega tudo ao mesmo tempo, por isso abre quatro vezes mais depressa do que a 8.2)

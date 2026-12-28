@@ -148,6 +148,11 @@
     });
     return pyReady;
   }
+  // 9.6: quem estuda Python fica com ele guardado no aparelho (cerca de 10 MB), para o usar sem internet. Só com rede boa, sem poupança de dados, e uma vez
+  function pyGuardar() {
+    const r = navigator.connection || {}; if (L.get('x96-py', 0) || PY || navigator.onLine === false || !navigator.serviceWorker || !navigator.serviceWorker.controller || r.saveData || /2g|3g/.test(r.effectiveType || '') || r.type === 'cellular' || pxLeitura.v.d) return;
+    setTimeout(() => { if (PY || S.sess) return; pyWorker().then(() => { L.set('x96-py', 1); setTimeout(() => { if (!Object.keys(PYQ).length) pyReset(); }, 1500); }).catch(() => { }); }, 6000);
+  }
   let pyN = 0;
   // Um pedido de cada vez; os 8 segundos só contam depois de o Python ter os módulos de que o programa precisa.
   function pyRun(code, tests) {
@@ -403,7 +408,7 @@
     if (mcvf && !r.ok) h += '<p class="xdcerta"><span>Resposta certa</span><b>' + E(ansTxt(it, it.certa)) + '</b></p>';
     if (it.tipo === 'escrita' && r.g) h += '<ul class="xdcr">' + r.g.cr.map(x => '<li class="' + (x.hit ? 'ok' : '') + '">' + (x.hit ? '✓ ' : '○ ') + E(x.c.ideia) + '</li>').join('') + '</ul>' + (!r.ok && !r.gaveup && (r.g.short || r.g.copy) ? '<p class="xdwhy"><b>Porque ainda não:</b> ' + (r.g.copy ? 'a resposta repete o enunciado ou a ajuda. Só conta quando explicas por palavras tuas.' : (r.g.got >= r.g.min ? 'tens as ideias certas, mas a resposta ficou curta. ' : 'a resposta ficou curta. ') + 'Esta pergunta pede pelo menos ' + minWordsOf(it) + ' palavras.') + '</p>' : '') + (!r.ok && r.g.cr.some(x => !x.hit) ? '<p class="xdwhy"><b>O que faltou:</b> ' + r.g.cr.filter(x => !x.hit).map(x => E(x.c.ideia)).join('; ') + '.</p>' : '') + '<div class="xdmodel"><b>Resposta-modelo</b><p>' + E(it.modelo || '') + '</p></div>'
       /* 9.6: a app só confere ideias por palavras; numa resposta longa, a pessoa compara com os critérios e pode pedir a alguém que a leia */
-      + ((it.linhas || 1) >= 4 && s.drafts[KK(it)] && !r.gaveup ? '<div class="xdler"><p>A app procura as ideias pelas palavras que usaste. Compara tu com a resposta-modelo: uma ideia dita de outra maneira também conta.</p><button type="button" class="x8p gh sm" id="xd-ler">Pedir a leitura de alguém</button></div>' : '');
+      + ((it.linhas || 1) >= 4 && S.sess && S.sess.drafts[KK(it)] && !r.gaveup ? '<div class="xdler"><p>A app procura as ideias pelas palavras que usaste. Compara tu com a resposta-modelo: uma ideia dita de outra maneira também conta.</p><button type="button" class="x8p gh sm" id="xd-ler">Pedir a leitura de alguém</button></div>' : '');
     if (it.tipo === 'codigo') h += (r.tests ? '<ul class="xdcr">' + r.tests.map(t => '<li class="' + (t.ok ? 'ok' : '') + '">' + (t.ok ? '✓ ' : '✗ ') + E(t.msg || t.codigo) + (t.err && !t.ok ? '<small>' + E(t.err) + '</small>' + ptErr(t.err) : '') + '</li>').join('') + '</ul>' : '') + (r.gaveup || r.ok ? '<div class="xdmodel"><b>' + (r.ok ? 'Uma solução possível' : 'Solução') + '</b><pre>' + E(it.solucao || '') + '</pre></div>' : '');
     if ((it.tipo === 'desenho' || it.tipo === 'tarefa3d') && FB && fbUser && !isAnon()) h += '<button type="button" class="x8p gh sm xdpeer" id="xd-peer">Pedir a um colega do grupo para confirmar</button><p class="xdhint">A imagem vai só para o teu grupo de estudo e é apagada ao fim de 30 dias.</p>';
     let m = porqueErra && porqueCerta ? '<p>' + E(porqueCerta) + '</p>' : (it.tipo === 'escrita' || it.tipo === 'codigo') && porqueCerta ? '<p>' + E(porqueCerta) + '</p>' : '';
@@ -792,7 +797,7 @@
   function irPara(id, n) { open(id); if (!n) return; load(id).then(j => setTimeout(() => { try { if (S.disc === id && !S.sess) conceptSheet(j, n); } catch (e) { } }, 450)).catch(() => { }); }
   // as frases do caderno, como cartões de memória
   const treinarCartoes = (d, L0) => load(d).then(j => { if (L0.length) { host(); S.disc = d; start(j, shuffle(L0).slice(0, 15), 'As minhas frases'); } }).catch(() => T('Precisas de internet da primeira vez.'));
-  window.XD = { treinarCartoes, registar: record, emSessao: () => S.sess ? { fim: !!S.sess.done, i: S.sess.i, n: S.sess.list.length, combo: S.sess.combo } : null, modelo, fazer, ficha, mudarAno, open, DISC, load, grade, stat, startToday, ptErr, duel, nexOpen, openTools, pyRun, back, resumo, irPara, cur: () => S.disc, memoria: id => load(id).then(j => { open(id); setTimeout(() => memStart(j), 80); }),
+  window.XD = { pyGuardar, treinarCartoes, registar: record, emSessao: () => S.sess ? { fim: !!S.sess.done, i: S.sess.i, n: S.sess.list.length, combo: S.sess.combo } : null, modelo, fazer, ficha, mudarAno, open, DISC, load, grade, stat, startToday, ptErr, duel, nexOpen, openTools, pyRun, back, resumo, irPara, cur: () => S.disc, memoria: id => load(id).then(j => { open(id); setTimeout(() => memStart(j), 80); }),
     ferr: loadFerr, conceitoDe, materia, indice, itensDe, praticar, itens: j => allOf(j), certTxt, ansTxt, treinar: (id, n) => load(id).then(j => { const nd = trail(j).find(x => x.id === n); if (nd) { open(id); setTimeout(() => startConcept(j, nd), 60); } }).catch(() => T(navigator.onLine === false ? 'Sem ligação: esta disciplina ainda não foi descarregada neste dispositivo. Abre-a uma vez com internet.' : 'Não foi possível abrir este conceito. Tenta outra vez.')) };
   // Início: «Revisão de hoje» com o que erraste em todas as disciplinas novas
   function dueCount() { const now = Date.now(), per = {}; let n = 0; (typeof allItems === 'function' ? allItems() : []).forEach(i => { if (i && i.k && i.k.indexOf('d:') === 0) per[i.k.split(':')[1]] = 1; });

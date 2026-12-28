@@ -35,6 +35,8 @@ const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleF
 // Estes ensaios são do modo de demonstração (sem servidor).
 await ctx.addInitScript(() => { try { localStorage.setItem('pronex-link-modo', 'demo'); } catch (e) {} });
 const p = await ctx.newPage();
+// 9.6: Vagas, Guardados e Feitos estão dentro de «Filtrar»
+const verPedidos = async s => { const b = '[data-a="ped-seg"][data-s="' + s + '"]'; if (!(await p.isVisible(b))) await p.click('.afinar summary'); await p.click(b); };
 const erros = [];
 p.on('console', m => { if (m.type() === 'error') erros.push('console: ' + m.text() + ' ' + ((m.location() || {}).url || '')); });
 p.on('pageerror', e => erros.push('pageerror: ' + e.message));
@@ -150,7 +152,7 @@ await p.click('[data-a="propor"]'); await p.fill('#pp-t', 'Faço-te duas propost
 ok(/dias/.test(await erroFolha()), 'proposta exige o número de dias');
 await p.fill('#pp-d', '5'); await enviar();
 ok(await p.isVisible('text=A tua proposta foi enviada'), 'proposta enviada');
-await p.click('.guard.solto'); await p.click('[data-a="voltar"]'); await p.click('[data-a="ped-seg"][data-s="guardados"]');
+await p.click('.guard.solto'); await p.click('[data-a="voltar"]'); await verPedidos('guardados');
 ok(await p.locator('#ped-lista .ped').count() === 1, 'pedido guardado aparece em Guardados');
 
 // ---------- dono: avisos, resposta, escolha ----------
@@ -617,7 +619,7 @@ await p.click('.compor-b'); await p.fill('#po-t', 'Posso levar exercícios de de
 ok(await p.isVisible('.post:has-text("derivadas")'), 'publicar dentro do grupo');
 ok(await p.evaluate(() => { const r = Loja.criarGrupo({ nome: 'Clube de Teatro', tipo: 'clube', descricao: 'Ensaios e cenários.' }); return !!r.ok && Loja.membro(r.id) && !!Loja.criarGrupo({ nome: 'clube de teatro', tipo: 'clube' }).erro; }), 'criar grupo (sem nomes repetidos)');
 // vagas
-await tab('Pedidos'); await p.click('[data-a="ped-seg"][data-s="vagas"]');
+await tab('Pedidos'); await verPedidos('vagas');
 ok(await p.locator('.vaga-c').count() >= 2, 'o separador Vagas mostra vagas abertas');
 await p.click('.vaga-c:has-text("Estágio em design")'); await p.click('[data-a="candidatar"]');
 await p.fill('#cd-t', 'Faço cartazes para a escola há dois anos e sei usar o InDesign.'); await p.click('.folha .btn.pri');
