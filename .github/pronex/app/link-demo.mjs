@@ -101,7 +101,8 @@ await p.goto(ENDERECO);
   // 9.3: 900 → 920 KB. Entraram a volta guiada do Nex, o que ele diz em cada ecrã e as figuras que se arrastam (comum/guia.js, 7 KB comprimidos); saíram 6 KB de estilos que nada usava. Com compressão, tudo junto fica em cerca de 290 KB.
   // 9.4: 920 → 940 KB. Entraram as legendas próprias, o Nex numa linha de trabalho só dele, o que mexe ao deslizar e a espera pelo dedo (cerca de 5 KB comprimidos).
   // 9.5: 940 → 955 KB. Entraram as animações que se podem ligar em cada aparelho, as capas que tentam outra vez e o vídeo da Comunidade (cerca de 3 KB comprimidos).
-  ok(r.js + r.css < 955, 'JS e CSS juntos abaixo de 955 KB (' + (r.js + r.css) + ' KB)');
+  // 9.6: 955 → 995 KB. Entraram o primeiro ecrã que aparece logo, os ecrãs que se veem sem servidor, a forma de ler igual em toda a app e os filtros de Trabalhos (cerca de 10 KB comprimidos).
+  ok(r.js + r.css < 995, 'JS e CSS juntos abaixo de 995 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');
@@ -195,7 +196,8 @@ await usarComo('Tiago S.');
 await p.click(`.mao .pxp:has-text("${T}")`); await p.click('[data-a="entregar"]');
 await p.fill('#et-t', 'Primeira versão do logótipo.'); await p.fill('#et-l', 'drive.exemplo'); await enviar();
 ok(/https/.test(await erroFolha()), 'ligação sem https é recusada');
-await p.fill('#et-l', 'https://exemplo.pt/pasta'); await enviar();
+await p.fill('#et-l', 'https://exemplo.pt/pasta'); await enviar(); ok(/janela privada/.test(await erroFolha()), 'antes de entregar uma ligação, confirma-se que abre sem a conta');
+await p.check('#et-ok'); await enviar();
 await usarComo('Kaizer'); await p.click(`.mao .pxp:has-text("${T}")`);
 await p.click('[data-a="alteracoes"]'); await p.fill('#ft-t', 'A nota musical devia ser maior.'); await enviar();
 await usarComo('Tiago S.'); await p.click(`.mao .pxp:has-text("${T}")`); await p.click('[data-a="entregar"]');
@@ -219,14 +221,14 @@ await usarComo('Tiago S.');
 ok(await p.isVisible('.mao:has-text("Falta avaliares quem pediu")'), 'Início lembra de avaliar quem pediu');
 await p.click(`.mao .pxp:has-text("${T}")`); await p.click('[data-a="avaliar-dono"]'); await p.click('.folha [data-n="5"]'); await enviar();
 ok(await p.isVisible('.card:has-text("Avaliação de quem pediu")'), 'quem fez avalia quem pediu');
-await tab('Perfil'); ok(await p.isVisible('.peca:has-text("clube de música")'), 'trabalho no portefólio'); await perfTab('sobre'); ok(await p.isVisible('.selos:has-text("Primeiro trabalho")'), 'selo no perfil'); await overflow('perfil'); await shot('perfil-tiago');
+await tab('Perfil'); ok(await p.isVisible('.peca:has-text("clube de música")'), 'trabalho no portefólio'); await perfTab('sobre'); ok(await p.isVisible('.pxselos:has-text("Primeiro trabalho")'), 'selo no perfil'); await overflow('perfil'); await shot('perfil-tiago');
 
 // ---------- professor: recomendação ----------
 await usarComo('Prof. Helena C.');
 await tab('Rede'); await overflow('freelancers'); await p.click('.pesb:has-text("Rita M.")');
 await p.click('[data-a="recomendar"]'); await p.fill('#ft-t', 'curta'); await enviar(); ok(/frase/.test(await erroFolha()), 'recomendação exige texto');
 await p.fill('#ft-t', 'A Rita é muito cuidadosa e cumpre sempre os prazos que combina.'); await enviar();
-await pesTab('aval'); ok(await p.isVisible('.card:has-text("Recomendações de professores") >> text=cuidadosa'), 'recomendação aparece no perfil'); await pesTab('sobre'); ok(await p.isVisible('.selos:has-text("Recomendado")'), 'selo de recomendado'); await shot('perfil-rita');
+await pesTab('aval'); ok(await p.isVisible('.card:has-text("Recomendações de professores") >> text=cuidadosa'), 'recomendação aparece no perfil'); await pesTab('sobre'); ok(await p.isVisible('.pxselos:has-text("Recomendado")'), 'selo de recomendado'); await shot('perfil-rita');
 await usarComo('Kaizer'); await tab('Rede'); await p.click('.pesb:has-text("Rita M.")');
 ok(!(await p.isVisible('[data-a="recomendar"]')), 'alunos não podem recomendar');
 
@@ -355,8 +357,8 @@ const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }).ca
 ok(dl && /\.csv$/.test(dl.suggestedFilename()), 'números para a escola em CSV');
 await tab('Início'); ok(await p.isVisible('.aviso.anuncio:has-text("semana da escola")'), 'o anúncio aparece no Início');
 await p.click('[data-a="fechar-anuncio"]'); ok(!(await p.isVisible('.aviso.anuncio')), 'cada pessoa pode fechar o anúncio');
-await perfTab('defs'); await p.click('[data-a="contraste"][data-t="1"]'); ok(await p.evaluate(() => document.documentElement.classList.contains('contraste')), 'contraste alto'); await acess('contraste alto');
-await p.click('[data-a="contraste"][data-t="0"]');
+await perfTab('defs'); await p.check('[data-le="c"]'); ok(await p.evaluate(() => document.documentElement.classList.contains('px-contraste')), 'contraste alto'); await acess('contraste alto');
+await p.uncheck('[data-le="c"]');
 const par = await p.evaluate(() => { const x = DB.pedidos.find(q => q.uid === DB.eu && q.estado === 'aberto'); if (!x) return ''; x.criadoEm = Date.now() - 40 * 864e5; delete x.editadoEm; DB.propostas.filter(r => r.pedidoId === x.id && r.estado === 'pendente').forEach(r => { r.estado = 'recusada'; }); desenhar(); return x.id; });
 if (par) { await tab('Início'); ok(await p.isVisible('.mao:has-text("Aberto há mais de um mês")'), 'pedido parado há mais de um mês pede decisão'); await p.click('[data-a="renovar"][data-id="' + par + '"]'); ok(!(await p.isVisible('[data-a="renovar"][data-id="' + par + '"]')), 'manter aberto renova o pedido'); }
 await tab('Início'); await acess('início');
@@ -541,9 +543,9 @@ ok(await p.evaluate(() => { const l = [...document.querySelectorAll('#vista .pro
 await p.evaluate(() => { DB.denuncias = DB.denuncias.filter(x => !x.id.startsWith('dn_t')); desenhar(); });
 await perfTab('defs'); await p.click('[data-a="tema"][data-t="auto"]');
 ok(await p.evaluate(() => DB.tema === 'auto'), 'tema automático (segue o sistema)'); await p.click('[data-a="tema"][data-t="escuro"]');
-await p.click('[data-a="poupar"]'); await tab('Início');
+await p.click('[data-le="d"]'); await tab('Início');
 ok(await p.evaluate(() => document.querySelectorAll('#vista img[loading="lazy"]').length === 0), 'com poupança, as imagens só aparecem a pedido');
-await perfTab('defs'); await p.click('[data-a="poupar"]');
+await perfTab('defs'); await p.click('[data-le="d"]');
 await p.click('[data-a="sus"]'); for (let i = 0; i < 10; i++) await p.check(`input[name="sus${i}"][value="${i % 2 === 0 ? 5 : 1}"]`);
 await p.click('#f-sus .btn'); ok(await p.isVisible('#toast:has-text("100 em 100")'), 'questionário SUS dá a nota de 0 a 100');
 ok(await p.evaluate(() => notaSUS([3, 3, 3, 3, 3, 3, 3, 3, 3, 3]) === 50 && notaSUS([1, 2]) === null), 'fórmula do SUS');
@@ -688,7 +690,7 @@ ok(await p.evaluate(() => { const eu = DB.eu; Loja.usarComo('ex_helena'); Loja.e
 await p.evaluate(() => { F.estSeg = 'duvidas'; F.estEstado = 'todas'; desenhar(); });
 
 // ---------- definições, limites, dados e conta ----------
-await perfTab('defs'); await p.click('[data-a="texto"][data-t="grande"]'); ok(await p.evaluate(() => document.documentElement.classList.contains('grande')), 'texto maior'); await overflow('texto maior'); await p.click('[data-a="texto"][data-t="normal"]');
+await perfTab('defs'); await p.click('[data-let="115"]'); ok(await p.evaluate(() => document.documentElement.classList.contains('px-zoom')), 'texto maior'); await overflow('texto maior'); await p.click('[data-let="100"]');
 await perfTab('defs'); await p.click('[data-a="tema"][data-t="claro"]'); await shot('perfil-claro'); await tab('Início'); await shot('inicio-claro');
 await p.reload(); ok(await p.isVisible('#vista .pxpn') && await p.evaluate(() => document.documentElement.classList.contains('claro')), 'dados e tema ficam guardados');
 for (const a of ['como-funciona', 'instalar', 'novidades', 'regras']) { await perfTab('defs'); await p.click(`[data-a="${a}"]`); ok(await p.isVisible('.folha'), 'abre ' + a); await p.keyboard.press('Escape'); }

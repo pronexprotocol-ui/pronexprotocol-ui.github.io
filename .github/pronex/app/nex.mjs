@@ -6,7 +6,7 @@ import path from 'node:path';
 import { servir } from './servir.mjs';
 const AQUI = import.meta.dirname, RAIZ = path.resolve(AQUI, '../../..'), MIN = .92;
 const L = fs.readFileSync(path.join(AQUI, 'nex-perguntas.txt'), 'utf8').split('\n').filter(l => l.includes(' => ') && !l.startsWith('#')).map(l => { const i = l.indexOf(' => '); return [l.slice(0, i).trim(), l.slice(i + 4).trim()]; }).filter(x => !process.env.SO || x[0].includes(process.env.SO));
-const { url, fechar } = await servir(RAIZ), b = await chromium.launch({ executablePath: process.env.PW_EXE || undefined }), c = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', locale: 'pt-PT' });
+const { url, fechar } = await servir(RAIZ), b = await chromium.launch({ executablePath: process.env.PW_EXE || undefined, channel: process.env.PW_EXE ? undefined : 'chrome' }), c = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', locale: 'pt-PT' });
 await c.route(x => x.hostname !== 'localhost' && x.hostname !== '127.0.0.1', r => r.abort());
 const p = await c.newPage(), erros = []; let pedidos = 0; p.on('pageerror', e => erros.push(e.message)); p.on('request', r => { if (/\/disc\/.*\.json/.test(r.url())) pedidos++; });
 await p.goto(url + '/pronex/#nex'); await p.waitForFunction(() => typeof TNEX !== 'undefined' && TNEX.responder && typeof FOCO !== 'undefined'); await p.waitForTimeout(1200); const noInicio = pedidos;

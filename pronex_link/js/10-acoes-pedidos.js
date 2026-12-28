@@ -188,7 +188,7 @@ const ACOES = {
       const img = campoImagem(f, 'et-i'), img2 = campoImagem(f, 'et-i2'), img3 = campoImagem(f, 'et-i3');
       // 9.6: uma ligação que só abre para quem a criou é o que mais atrasa uma entrega: confirma-se antes de enviar
       const lg = $('#et-l', f), cf = $('#et-c', f); lg.addEventListener('input', () => { cf.hidden = !lg.value.trim(); $('#et-ok', f).checked = false; });
-      $('form', f).addEventListener('submit', e => { e.preventDefault(); if (lg.value.trim() && !$('#et-ok', f).checked) { const er = $('.erro', f); er.textContent = 'Abre primeiro a ligação numa janela privada, sem a tua conta. Se abrir, marca a caixa por baixo dela.'; er.hidden = false; $('#et-ok', f).focus(); return; } resultado(Loja.entregar(d.id, { texto: $('#et-t', f).value, link: $('#et-l', f).value, img: img(), imgs: [img2(), img3()] }), $('.erro', f), 'Trabalho entregue'); });
+      $('form', f).addEventListener('submit', e => { e.preventDefault(); if (/^https:\/\//i.test(lg.value.trim()) && !$('#et-ok', f).checked) { const er = $('.erro', f); er.textContent = 'Abre primeiro a ligação numa janela privada, sem a tua conta. Se abrir, marca a caixa por baixo dela.'; er.hidden = false; $('#et-ok', f).focus(); return; } resultado(Loja.entregar(d.id, { texto: $('#et-t', f).value, link: $('#et-l', f).value, img: img(), imgs: [img2(), img3()] }), $('.erro', f), 'Trabalho entregue'); });
     });
   },
   desistir: d => folhaTexto('Desistir do trabalho?', 'Porque desistes?', 'O pedido volta a ficar aberto para outra pessoa e o motivo fica na conversa.', 'Desistir do trabalho', 200, t => Loja.desistir(d.id, t), 'Desististe do trabalho'),

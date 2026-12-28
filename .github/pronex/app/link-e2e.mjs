@@ -203,7 +203,7 @@ async function principal() {
     await rui.page.click('[data-a="ver-pedido"]');
     await rui.page.fill('#tarefa-t', 'Esboços a lápis'); await rui.page.click('#f-tarefa .btn');
     ok(await ve(rui.page, '.tarefas li:has-text("Esboços")'), 'tarefa guardada');
-    await rui.page.click('[data-a="entregar"]'); await rui.page.fill('#et-t', 'Logótipo em SVG e PNG, a cores e a uma cor.'); await rui.page.fill('#et-l', 'https://exemplo.pt/pasta'); await rui.page.click('.folha form .btn.pri');
+    await rui.page.click('[data-a="entregar"]'); await rui.page.fill('#et-t', 'Logótipo em SVG e PNG, a cores e a uma cor.'); await rui.page.fill('#et-l', 'https://exemplo.pt/pasta'); await rui.page.check('#et-ok'); await rui.page.click('.folha form .btn.pri');
     ok(await ve(rui.page, 'text=Entregaste o trabalho'), 'Rui entrega'); await foto(rui.page, '02-entregue');
 
     // ---------- Ana conclui e avalia; portefólio do Rui ----------
@@ -213,7 +213,7 @@ async function principal() {
     ok(await ve(ana.page, '.passos li.feito:has-text("Concluído")'), 'Ana conclui e avalia');
     await nav(rui.page, 'Perfil', true);
     ok(await ve(rui.page, `.peca:has-text("${T}")`, 15000), 'o trabalho entra no portefólio do Rui');
-    await rui.page.click('[data-a="perf-tab"][data-t="sobre"]'); ok(await ve(rui.page, '.selos:has-text("Primeiro trabalho")'), 'Rui ganha o selo do primeiro trabalho');
+    await rui.page.click('[data-a="perf-tab"][data-t="sobre"]'); ok(await ve(rui.page, '.pxselos:has-text("Primeiro trabalho")'), 'Rui ganha o selo do primeiro trabalho');
     await nav(rui.page, 'Início', true); await rui.page.click('.mao .pxp:has-text("Falta avaliares quem pediu")');
     await rui.page.click('[data-a="avaliar-dono"]'); await rui.page.click('.folha [data-n="5"]'); await rui.page.click('.folha form .btn.pri');
     ok(await ve(rui.page, '.card:has-text("Avaliação de quem pediu")'), 'Rui avalia quem pediu'); await foto(rui.page, '03-perfil');

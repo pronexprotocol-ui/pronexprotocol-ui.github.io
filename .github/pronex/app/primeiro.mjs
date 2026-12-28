@@ -8,7 +8,7 @@ import { createRequire } from 'node:module'; import { readFileSync } from 'node:
 const { chromium } = createRequire(import.meta.url)('playwright-core'), RAIZ = new URL('../../../', import.meta.url).pathname, S0 = await servir(RAIZ), S = { url: S0.url.replace(/\/?$/, '/'), fechar: S0.fechar }, L = [], ok = (c, t) => { L.push([!!c, t]); console.log((c ? 'ok    ' : 'FALHA ') + t); };
 const sem = n => { const j = JSON.parse(readFileSync(new URL('./dados-antigos/' + n, import.meta.url), 'utf8')); return j.localStorage || j; };
 const D = { ...sem('study-1.48.0.json'), ...sem('freelancer-0.22.0.json'), 'x8-inst': '1', 'x30-video': '1', 'x30-foco': 'psicologia', 'x93-guia': '{"v":{"trabalhos":1,"comunidade":1,"estudar":1},"t":{"freelancer":1,"study":1}}' };
-const b = await chromium.launch({ executablePath: process.env.PW_EXE || undefined, args: ['--no-sandbox'] }), c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: 'pt-PT' });
+const b = await chromium.launch({ executablePath: process.env.PW_EXE || undefined, channel: process.env.PW_EXE ? undefined : 'chrome', args: ['--no-sandbox'] }), c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: 'pt-PT' });
 await c.route(u => u.origin !== S.url.replace(/\/$/, '') && u.protocol !== 'data:', r => r.abort());
 await c.addInitScript(d => { sessionStorage.setItem('pronex-splash', '1'); for (const k in d) if (localStorage.getItem(k) === null) localStorage.setItem(k, typeof d[k] === 'string' ? d[k] : JSON.stringify(d[k])); }, D);
 const p = await c.newPage(), erros = []; p.on('pageerror', e => erros.push(e.message));
