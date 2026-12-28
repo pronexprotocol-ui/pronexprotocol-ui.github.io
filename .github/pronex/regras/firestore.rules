@@ -793,7 +793,8 @@ service cloud.firestore {
        haver duas pessoas a escrever no mesmo documento. */
     match /link_posts/{id} {
       allow read: if conta() && (resource.data.oculto == false || resource.data.uid == lkEu() || lkModera());
-      allow create: if ativo() && idStr(id) && d().keys().hasOnly(['id', 'uid', 'texto', 'img', 'video', 'grupoId', 'partilhaDe', 'em', 'oculto'])
+      allow create: if ativo() && idStr(id) && d().keys().hasOnly(['id', 'uid', 'texto', 'img', 'video', 'grupoId', 'partilhaDe', 'em', 'oculto', 'alt'])
+        && isStr(d().get('alt', ''), 0, 200)   // 9.6: o que se vê na imagem
         && d().id == id && d().uid == lkEu() && d().oculto == false && msOk(d().em, 10)
         && isStr(d().get('texto', ''), 0, 1500) && img(d().get('img', ''), 150000) && lkVideo(d().get('video', ''))
         && (d().get('texto', '') != '' || d().get('img', '') != '' || d().get('partilhaDe', '') != '')
@@ -1139,7 +1140,8 @@ service cloud.firestore {
         return r.keys().hasOnly(['id', 'uid', 'tipo', 'area', 'titulo', 'precisa', 'objetivo', 'finalidade', 'prazo', 'formato', 'img', 'portefolioOk',
                                  'estado', 'freelancerUid', 'propostaId', 'tarefas', 'entregas', 'entrega', 'avaliacao', 'avalDono', 'oculto',
                                  'criadoEm', 'editadoEm', 'inicioEm', 'concluidoEm', 'motivo', 'semResposta', 'vagas', 'equipa', 'novoMembro',
-                                 'recorrente', 'acordo', 'mentorUid', 'notasMentor'])
+                                 'recorrente', 'acordo', 'mentorUid', 'notasMentor', 'tamanho'])
+          && r.get('tamanho', '') in ['', 'p', 'm', 'g']   // 9.6: pequeno (até 2 horas), médio ou grande
           && r.get('recorrente', '') in ['', 'semanal', 'mensal'] && isStr(r.get('mentorUid', ''), 0, 128)
           && r.get('notasMentor', []) is list && r.get('notasMentor', []).size() <= 10
           && (!('vagas' in r) || (isInt(r.vagas, 1, 5) && (r.vagas == 1 || r.tipo == 'equipa')))

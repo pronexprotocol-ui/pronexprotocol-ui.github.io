@@ -9,7 +9,7 @@ const CASA = 'trabalhos';   // o ecrã em que a secção abre e para onde o bot�
 // NAV.v = ecrã ativo; NAV.sub = o que está aberto por cima dele (um pedido, uma pessoa, uma conversa).
 let NAV = { v: CASA, sub: null };
 const PILHA = [];
-const FILTROS_INICIAIS = { perfTab: 'resumo', pnSep: 'res', pnQ: '', pedSeg: 'abertos', pedArea: '', pedQ: '', pedOrd: 'recentes', pedFmt: '', pesArea: '', pesQ: '', pesDisp: false, pesGuard: false, pesEscola: false, pedEscola: false, pesOrd: 'sugeridos', redeSeg: 'pessoas', vagaTipo: '', estSeg: 'duvidas', estArea: '', estExame: '', estEstado: 'todas', estQ: '', cvQ: '' };
+const FILTROS_INICIAIS = { perfTab: 'resumo', pnSep: 'res', pnQ: '', pedSeg: 'abertos', pedArea: '', pedQ: '', pedOrd: 'recentes', pedFmt: '', pesArea: '', pesQ: '', pesDisp: false, pesGuard: false, pesEscola: false, pedEscola: false, pesOrd: 'sugeridos', redeSeg: 'pessoas', vagaTipo: '', lado: '', estSeg: 'duvidas', estArea: '', estExame: '', estEstado: 'todas', estQ: '', cvQ: '' };
 const F = Object.assign({}, FILTROS_INICIAIS);
 
 function ir(v) { PILHA.length = 0; NAV = { v, sub: null }; try { if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v); } catch (e) { /* sem histórico */ } desenhar(true); }
@@ -65,11 +65,11 @@ function proximoPasso(p) {
   return '';
 }
 // quem publicou e quando, na última linha de um cartão
-const quemPediu = (uid, em) => { const q = Loja.pessoa(uid); return '<span class="ped-q">' + avatar(q, 'p') + '<b>' + esc(q ? nomeCurto(q) : 'Conta apagada') + '</b><span>' + (q && q.tipo === 'professor' ? 'Professor, ' : '') + quando(em) + '</span></span>'; };
+const quemPediu = (uid, em) => { const q = Loja.pessoa(uid); return '<span class="ped-q">' + avatar(q, 'p') + '<b>' + esc(q ? nomeCurto(q) : 'Conta apagada') + '</b><span>' + (q && q.tipo === 'professor' ? 'Professor, ' : '') + '<time title="' + esc(dataLonga(em)) + '">' + quando(em) + '</time></span></span>'; };
 function cartaoPedido(p, comPasso) {
   const passo = comPasso ? proximoPasso(p) : '', n = Loja.propostasDe(p.id).filter(x => x.estado === 'pendente' && x.origem === 'proposta').length, pe = pecaArea(p.area);
   return '<div class="ped">' + btnGuardar('pedidos', p.id, p.titulo) + '<button type="button" class="pedb" data-a="ver-pedido" data-id="' + esc(p.id) + '"><span class="ped-f" style="--k:' + corArea(p.area) + '">' + pxFigura(pe, 96) + '</span><span class="ped-t"><strong>' + esc(p.titulo) + '</strong><span>' + esc(passo || AREA(p.area).nome) + '</span>'
-    + (comPasso ? '' : '<span class="ped-r">' + esc(p.precisa) + '</span>') + '<span class="chips">' + (comPasso ? chipEstado(p.estado) : '') + (p.tipo !== 'projeto' ? '<span class="chip">' + esc(TIPO(p.tipo).nome) + '</span>' : '') + chipPrazo(p) + (p.estado === 'aberto' && n && !comPasso ? '<span class="chip">' + (n === 1 ? '1 proposta' : n + ' propostas') + '</span>' : '') + (Loja.vagasLivres(p) > 0 && (p.vagas || 1) > 1 ? '<span class="chip ok">' + (Loja.vagasLivres(p) === 1 ? 'Falta 1 pessoa' : 'Faltam ' + Loja.vagasLivres(p) + ' pessoas') + '</span>' : '') + (p.oculto ? '<span class="chip bad">Oculto pela moderação</span>' : '') + '</span>' + (comPasso ? '' : quemPediu(p.uid, p.criadoEm)) + '</span></button></div>';
+    + (comPasso ? '' : '<span class="ped-r">' + esc(p.precisa) + '</span>') + '<span class="chips">' + (comPasso ? chipEstado(p.estado) : '') + (p.tipo !== 'projeto' ? '<span class="chip">' + esc(TIPO(p.tipo).nome) + '</span>' : '') + chipPrazo(p) + chipTamanho(p) + (p.estado === 'aberto' && n && !comPasso ? '<span class="chip">' + (n === 1 ? '1 proposta' : n + ' propostas') + '</span>' : '') + (Loja.vagasLivres(p) > 0 && (p.vagas || 1) > 1 ? '<span class="chip ok">' + (Loja.vagasLivres(p) === 1 ? 'Falta 1 pessoa' : 'Faltam ' + Loja.vagasLivres(p) + ' pessoas') + '</span>' : '') + (p.oculto ? '<span class="chip bad">Oculto pela moderação</span>' : '') + '</span>' + (comPasso ? '' : quemPediu(p.uid, p.criadoEm)) + '</span></button></div>';
 }
 function cartaoPessoa(p) {
   const n = Loja.avaliacoes(p.uid).length;

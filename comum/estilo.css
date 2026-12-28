@@ -289,7 +289,7 @@ html body .pxgu-a button:focus-visible{outline:3px solid #5B7CFF;outline-offset:
 /* a fala do Nex quando se toca nele, e as figuras que se podem arrastar (comum/guia.js) */
 .pxfala{position:fixed;z-index:2147479000;max-width:min(300px,calc(100vw - 20px));padding:14px 18px;border-radius:22px;background:#fff;color:#0A0F2C;font:700 1.02rem/1.35 var(--corpo,system-ui);box-shadow:0 6px 0 rgba(10,15,44,.16);animation:pxguPop .34s cubic-bezier(.2,1.4,.4,1) both;pointer-events:none}
 .pxfala::after{content:"";position:absolute;left:var(--b,50%);bottom:-9px;width:22px;height:22px;margin-left:-11px;background:#fff;border-radius:4px;transform:rotate(45deg) skew(12deg,12deg)}
-.pxfala.lado::after{left:auto;right:-8px;bottom:auto;top:50%;margin:-11px 0 0}
+.pxfala.baixo::after{bottom:auto;top:-9px}.pxfala.lado::after{left:auto;right:-8px;bottom:auto;top:50%;margin:-11px 0 0}
 .pxfala.fora{opacity:0;transition:opacity .2s ease}
 .kz[data-vivo]{cursor:pointer}:is(.pxp9-f,.pxpn-f)>img{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 @media(prefers-reduced-motion:reduce){.pxfala{animation:none}.pxt-f1,.pxt-l .pxt-f1>span,.pxt-l .pxt-f1>.guia::after{transition:none}.pxt-b button.pxt-sem{animation:none}}

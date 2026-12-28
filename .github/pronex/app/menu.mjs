@@ -89,10 +89,10 @@ for (const [nome, W, H] of TAMANHOS) {
   // 9.3: da primeira vez, cada parte mostra o seu vídeo (com «Passar à frente») e a seguir o Nex dá a volta guiada; à segunda já não aparecem
   for (const [ir, nome] of [['/pronex/', 'Estudar'], ['/pronex_link/', 'Trabalhos'], ['/', 'Início']]) {
     await p.goto(BASE + '/pronex_study/legal/licencas.html'); await p.evaluate(() => { localStorage.removeItem('x93-guia'); sessionStorage.setItem('px-guia', '1'); }); await p.goto(BASE + ir); await p.waitForSelector('.pxt video', { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => { const b = document.querySelector('.pxt [data-t=x]'); if (!b) return false; const r = b.getBoundingClientRect(); return r.height >= 44 && r.right <= innerWidth && /Passar à frente/.test(b.textContent); }), nome + ': o vídeo de apresentação abre da primeira vez, com «Passar à frente»');
+    ok(await p.evaluate(() => { const b = document.querySelector('.pxt [data-t=x]'); if (!b) return false; const r = b.getBoundingClientRect(); return r.height >= 44 && r.right <= innerWidth && /Passar à frente/.test(b.textContent); }), nome + ': o vídeo de apresentação abre da primeira vez, com «Passar à frente»'); ok(await p.evaluate(() => /-curto(-v)?\.mp4$/.test((document.querySelector('.pxt video') || {}).src || '')), nome + ': da primeira vez é a versão curta do vídeo');
     await p.click('.pxt [data-t=x]', { timeout: 5000 }).catch(() => {}); await p.waitForSelector('.pxgu', { timeout: 9000 }).catch(() => {}); await p.waitForTimeout(500); let n = 0;
     while (n < 14 && await p.evaluate(() => !!document.querySelector('.pxgu'))) { const bem = await p.evaluate(() => { const c = document.querySelector('.pxgu-c'), r = c && c.getBoundingClientRect(); return !!r && r.left >= 0 && r.right <= innerWidth + 1 && r.top >= 0 && r.bottom <= innerHeight + 1; }); if (!bem) { ok(false, nome + ': o passo ' + (n + 1) + ' da volta guiada cabe no ecrã'); break; } await p.click('.pxgu [data-g=n]', { timeout: 4000 }).catch(() => {}); n++; await p.waitForTimeout(450); }
-    ok(n >= 5, nome + ': a volta guiada vai até ao fim (' + n + ' passos)');
+    ok(n === 3, nome + ': da primeira vez a volta guiada tem três passos e vai até ao fim (' + n + ')');
     await p.reload(); await p.waitForTimeout(2600); ok(await p.evaluate(() => !document.querySelector('.pxt,.pxgu')), nome + ': à segunda vez, nem o vídeo nem a volta voltam a abrir');
   }
   await p.evaluate(() => sessionStorage.removeItem('px-guia'));

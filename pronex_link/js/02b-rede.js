@@ -75,7 +75,7 @@ Object.assign(Loja, (function () {
       .sort((a, b) => (gid ? b.p.em - a.p.em : b.s - a.s)).map(x => x.p).filter(p => gid || agora - p.em < 120 * DIA);
   }
   const postsDe = uid => DB.posts.filter(p => p.uid === uid && podeVerPost(p)).sort((a, b) => b.em - a.em);
-  function publicarPost(d) {
+  function publicarPost(d) {   // d.alt (9.6): o que se vê na imagem, para quem usa leitor de ecrã
     const texto = limpa(d.texto, 1500), img = d.img || '', video = limpa(d.video, 300).replace(/^https?:\/\/[^/?#]+/i, m => m.toLowerCase()), gid = d.grupoId || '', part = d.partilhaDe || '';
     if (!eu()) return { erro: 'Sem perfil.' };
     if (!texto && !img && !part) return { erro: video ? 'Junta uma frase ao vídeo: diz o que é.' : 'Escreve alguma coisa ou junta uma imagem.' };
@@ -84,7 +84,7 @@ Object.assign(Loja, (function () {
     if (part) { const o = post(part); if (!podeVerPost(o) || o.oculto) return { erro: 'Esta publicação já não está disponível.' }; if (o.partilhaDe) return { erro: 'Partilha a publicação original.' }; }
     if (DB.posts.filter(p => p.uid === DB.eu && Date.now() - p.em < DIA).length >= 20) return { erro: 'Já publicaste 20 vezes hoje. Volta amanhã.' };
     const fl = filtro(texto) || travao() || ritmo('post'); if (fl) return { erro: fl };
-    const p = { id: novoId('ps_'), uid: DB.eu, texto, img, video, grupoId: gid, partilhaDe: part, em: Date.now(), oculto: false };
+    const p = { id: novoId('ps_'), uid: DB.eu, texto, img, video, grupoId: gid, partilhaDe: part, em: Date.now(), oculto: false }; const alt = limpa(d.alt, 200); if (img && alt && Nuvem.aceita96()) p.alt = alt;
     const r = comEspaco(() => { DB.posts.push(p); if (part) { const o = post(part); avisar(o.uid, eu().nome + ' partilhou a tua publicação.', { t: 'post', id: p.id }); } });
     if (r.ok) { marcar('post'); r.id = p.id; }
     return r;

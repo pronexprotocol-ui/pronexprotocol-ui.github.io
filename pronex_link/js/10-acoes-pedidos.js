@@ -45,7 +45,7 @@ function folhaTexto(titulo, rotulo, ajuda, botao, max, acao, msgOk, inicial) { /
 function formPedido(d, editarId) {
   d = Object.assign({ tipo: 'projeto', area: 'design', titulo: '', precisa: '', objetivo: '', finalidade: '', prazo: '', formato: '', img: '', portefolioOk: true }, d || {});
   const grupoDe = t => (t === 'ajuda' ? 'materia' : 'projeto');
-  folha(editarId ? 'Editar pedido' : 'Publicar um pedido', '<form class="form" novalidate>'
+  folha(editarId ? 'Editar pedido' : 'Fazer um pedido', '<form class="form" novalidate>'
     + (editarId ? '' : (LISTA_LOCAL.ler('pl-rascunhos').length ? '<div class="campo"><span class="lb">Os teus rascunhos</span><div class="marcas">' + LISTA_LOCAL.ler('pl-rascunhos').map(r => '<button type="button" data-rascunho="' + esc(r.id) + '">' + esc(r.titulo || 'Sem título') + '</button>').join('') + '</div></div>' : '')
       + '<div class="campo"><span class="lb">Ou começa com um modelo</span><div class="marcas">' + MODELOS.map(m => '<button type="button" data-modelo="' + m.id + '">' + m.nome + '</button>').join('') + LISTA_LOCAL.ler('pl-modelos').map(m => '<button type="button" class="meu" data-meu="' + esc(m.id) + '">' + esc(m.titulo || 'O meu modelo') + '</button>').join('') + '</div></div>')
     + '<div class="campo"><span class="lb" id="np-tl">De que precisas?</span><div class="opc" role="radiogroup" aria-labelledby="np-tl">' + TIPOS_PEDIDO.map(t => '<button type="button" role="radio" aria-checked="' + (t.id === d.tipo) + '" data-tipo="' + t.id + '"><b>' + t.nome + '</b><small>' + t.desc + '</small></button>').join('') + '</div></div>'
@@ -55,6 +55,7 @@ function formPedido(d, editarId) {
     + campo('np-objetivo', 'O que queres alcançar com isto?', '<textarea id="np-objetivo" maxlength="500">' + esc(d.objetivo) + '</textarea>')
     + campo('np-finalidade', 'Para que é?', '<input type="text" id="np-finalidade" maxlength="300" value="' + esc(d.finalidade) + '" placeholder="Projeto pessoal, clube, exame nacional…">', 'Opcional.')
     + '<div class="duas">' + campo('np-prazo', 'Prazo', '<input type="date" id="np-prazo" value="' + esc(d.prazo) + '">', 'Opcional.') + campo('np-formato', 'Como preferes?', '<select id="np-formato">' + FORMATOS.map(x => '<option value="' + x.id + '"' + (x.id === d.formato ? ' selected' : '') + '>' + x.nome + '</option>').join('') + '</select>', 'Na escola ou à distância.') + '</div>'
+    + (Nuvem.aceita96() ? campo('np-tam', 'Que tamanho tem?', '<select id="np-tam"><option value="">Não sei</option>' + TAMANHOS.map(t => '<option value="' + t[0] + '"' + (d.tamanho === t[0] ? ' selected' : '') + '>' + t[1] + ', ' + t[2] + '</option>').join('') + '</select>', 'Ajuda quem responde a saber se tem tempo.') : '')
     + '<div class="campo" id="np-vagas-c"' + (d.tipo === 'equipa' ? '' : ' hidden') + '><label for="np-vagas">Quantas pessoas procuras?</label><select id="np-vagas">' + [1, 2, 3, 4, 5].map(n => '<option value="' + n + '"' + (n === (d.vagas || 1) ? ' selected' : '') + '>' + (n === 1 ? '1 pessoa' : n + ' pessoas') + '</option>').join('') + '</select><small>Cada pessoa tem a sua conversa contigo e o trabalho entra no portefólio de todas.</small></div>'
     + campo('np-rep', 'Repetir este pedido?', '<select id="np-rep">' + [['', 'Não, é só uma vez'], ['semanal', 'Todas as semanas'], ['mensal', 'Todos os meses']].map(o => '<option value="' + o[0] + '"' + ((d.recorrente || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>', 'Quando o período passar, a app lembra-te de o publicar outra vez.')
     + htmlImagem('np-img', 'Imagem de referência', 'Opcional. Um exemplo do que tens em mente.')
@@ -66,7 +67,7 @@ function formPedido(d, editarId) {
     + (editarId ? '' : '<div class="acoes"><button type="button" class="btn mini" id="np-guardar">Guardar para mais tarde</button><button type="button" class="btn mini" id="np-modelo">Guardar como modelo</button></div>') + '</form>', f => {
     const grupo = $('[role=radiogroup]', f), img = campoImagem(f, 'np-img', d.img), v = id => $('#' + id, f).value;
     const tipo = () => $('[aria-checked=true]', grupo).dataset.tipo;
-    const ler = () => ({ recorrente: v('np-rep'), vagas: v('np-vagas'), tipo: tipo(), area: v('np-area'), titulo: v('np-titulo'), precisa: v('np-precisa'), objetivo: v('np-objetivo'), finalidade: v('np-finalidade'), prazo: v('np-prazo'), formato: v('np-formato'), naoNota: $('#np-nota', f).checked, portefolioOk: $('#np-porte', f).checked, img: img() });
+    const ler = () => ({ recorrente: v('np-rep'), vagas: v('np-vagas'), tamanho: ($('#np-tam', f) || {}).value || d.tamanho || '', tipo: tipo(), area: v('np-area'), titulo: v('np-titulo'), precisa: v('np-precisa'), objetivo: v('np-objetivo'), finalidade: v('np-finalidade'), prazo: v('np-prazo'), formato: v('np-formato'), naoNota: $('#np-nota', f).checked, portefolioOk: $('#np-porte', f).checked, img: img() });
     radios(grupo);
     grupo.addEventListener('mudou', e => { const t = e.detail.dataset.tipo; $('#np-vagas-c', f).hidden = t !== 'equipa'; $('#np-area', f).innerHTML = opcoesArea(t === 'ajuda' ? 'mat' : 'design', grupoDe(t)); });
     // modelo: preenche o tipo, a área e as perguntas, sem apagar o que já foi escrito
@@ -144,6 +145,9 @@ const ACOES = {
   'ver-pessoa': d => { if (!d.uid) return; fecharFolha(); if (d.uid === DB.eu) ir('perfil'); else abrir({ t: 'pessoa', uid: d.uid }, 'freelancers'); },
   'ver-conversa': d => { fecharFolha(); Loja.marcarLida(d.id); abrirNoMensageiro({ t: 'conversa', id: d.id }); },
   'ped-seg': d => { F.pedSeg = d.s; desenhar(); },
+  'ped-seg-ir': d => { F.pedSeg = d.s; ir('pedidos'); },
+  'ped-limpar': () => { if (['vagas', 'guardados', 'historico'].includes(F.pedSeg)) F.pedSeg = 'abertos'; F.pedArea = F.pedQ = F.pedFmt = ''; F.pedEscola = F.afinar = false; desenhar(); },
+  lado: d => { F.lado = d.l; desenhar(); },
   'ped-area': d => { F.pedArea = d.area; desenhar(); },
   'pes-area': d => { F.pesArea = d.area; desenhar(); },
   guardar: d => { toast(Loja.guardar(d.t, d.id) ? 'Guardado' : 'Tirado dos guardados'); desenhar(); },
@@ -180,9 +184,11 @@ const ACOES = {
 
   // ----- trabalho em curso -----
   entregar: d => {
-    folha('Entregar trabalho', '<form class="form" novalidate>' + campo('et-t', 'O que entregas?', '<textarea id="et-t" maxlength="800"></textarea>', 'Explica o que fizeste e como usar.') + campo('et-l', 'Ligação para os ficheiros', '<input type="url" id="et-l" maxlength="300" placeholder="https://">', 'Opcional. Uma pasta partilhada ou o endereço do site.') + htmlImagem('et-i', 'Imagem do trabalho') + '<details class="recolher"><summary>Mais imagens (até 3)</summary>' + htmlImagem('et-i2', 'Segunda imagem') + htmlImagem('et-i3', 'Terceira imagem') + '</details>' + ERRO + '<button type="submit" class="btn pri w">Entregar</button></form>', f => {
+    folha('Entregar trabalho', '<form class="form" novalidate>' + campo('et-t', 'O que entregas?', '<textarea id="et-t" maxlength="800"></textarea>', 'Explica o que fizeste e como usar.') + campo('et-l', 'Ligação para os ficheiros', '<input type="url" id="et-l" maxlength="300" placeholder="https://">', 'Opcional. Uma pasta partilhada ou o endereço do site.') + '<label class="chk" id="et-c" hidden><input type="checkbox" id="et-ok"><span>Já abri esta ligação <b>sem a minha conta</b> (numa janela privada) e ela funciona.</span></label>' + htmlImagem('et-i', 'Imagem do trabalho') + '<details class="recolher"><summary>Mais imagens (até 3)</summary>' + htmlImagem('et-i2', 'Segunda imagem') + htmlImagem('et-i3', 'Terceira imagem') + '</details>' + ERRO + '<button type="submit" class="btn pri w">Entregar</button></form>', f => {
       const img = campoImagem(f, 'et-i'), img2 = campoImagem(f, 'et-i2'), img3 = campoImagem(f, 'et-i3');
-      $('form', f).addEventListener('submit', e => { e.preventDefault(); resultado(Loja.entregar(d.id, { texto: $('#et-t', f).value, link: $('#et-l', f).value, img: img(), imgs: [img2(), img3()] }), $('.erro', f), 'Trabalho entregue'); });
+      // 9.6: uma ligação que só abre para quem a criou é o que mais atrasa uma entrega: confirma-se antes de enviar
+      const lg = $('#et-l', f), cf = $('#et-c', f); lg.addEventListener('input', () => { cf.hidden = !lg.value.trim(); $('#et-ok', f).checked = false; });
+      $('form', f).addEventListener('submit', e => { e.preventDefault(); if (lg.value.trim() && !$('#et-ok', f).checked) { const er = $('.erro', f); er.textContent = 'Abre primeiro a ligação numa janela privada, sem a tua conta. Se abrir, marca a caixa por baixo dela.'; er.hidden = false; $('#et-ok', f).focus(); return; } resultado(Loja.entregar(d.id, { texto: $('#et-t', f).value, link: $('#et-l', f).value, img: img(), imgs: [img2(), img3()] }), $('.erro', f), 'Trabalho entregue'); });
     });
   },
   desistir: d => folhaTexto('Desistir do trabalho?', 'Porque desistes?', 'O pedido volta a ficar aberto para outra pessoa e o motivo fica na conversa.', 'Desistir do trabalho', 200, t => Loja.desistir(d.id, t), 'Desististe do trabalho'),

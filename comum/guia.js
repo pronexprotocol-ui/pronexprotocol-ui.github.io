@@ -1,7 +1,7 @@
 /* PRONEX · comum/guia.js (9.3) — o Nex recebe a pessoa: o vídeo da primeira vez e a volta guiada («para que serve cada coisa»). Igual no site, em Estudar e em Trabalhos.
-   pxGuia.primeira({ id, video, titulo, depois }): mostra o vídeo uma vez por aparelho, com o botão «Passar à frente»; a seguir (ou logo, se já o viu) chama depois(viu).
-   pxGuia.volta(id, fim): a volta por uma parte ('site' | 'study' | 'freelancer'). Abre-se também em qualquer botão com data-pxa="volta".
-   O que já se viu fica em «x93-guia»: { v: { estudar: 1 }, t: { study: 1 } }. Só se acrescenta. Num navegador comandado por um ensaio nada abre sozinho
+   pxGuia.primeira({ id, video, titulo, depois }): mostra a versão curta do vídeo (menos de 30 segundos) uma vez por aparelho, com o botão «Passar à frente»; a seguir (ou logo, se já o viu) chama depois(viu).
+   pxGuia.volta(id, fim, curta): a volta por uma parte ('site' | 'study' | 'freelancer'). Da primeira vez é curta: três passos. O resto diz-se quando a pessoa chega a cada ecrã (chegou). A volta inteira abre-se em qualquer botão com data-pxa="volta".
+   O que já se viu fica em «x93-guia»: { v: { estudar: 1 }, t: { study: 1 }, e: { pratica: 1 } }. Só se acrescenta. Num navegador comandado por um ensaio nada abre sozinho
    (sessionStorage «px-guia» = 1 liga-o). O desenho está em comum/estilo.css (.pxgu e .pxfala).
    Tocar no Nex: reage e diz para que serve o ecrã aberto (FALAS). Tocar ou arrastar a figura 3D de um painel: salta, dá a volta e pousa. */
 /* global NAV, view, menuV */   // só existem dentro de Trabalhos (NAV) e de Estudar (view, menuV); ecra() confirma antes de usar
@@ -15,7 +15,7 @@
   function primeira(o) {
     var depois = o.depois || function () { };
     if (visto('v', o.id) || !sozinho() || !window.pxVideo || navigator.onLine === false) { depois(false); return; }
-    marcar('v', o.id); window.pxVideo({ nome: o.video, titulo: o.titulo, dois: true, primeira: true, saltar: EN ? 'Skip' : 'Passar à frente', fim: function () { depois(true); } });
+    marcar('v', o.id); window.pxVideo({ nome: o.video + '-curto', titulo: o.titulo, dois: true, primeira: true, saltar: EN ? 'Skip' : 'Passar à frente', fim: function () { depois(true); } });
   }
 
   /* ---------- a volta ---------- cada passo: [o que se mostra, título, para que serve, gesto do Nex]. Sem nada para mostrar, o Nex fala ao meio do ecrã */
@@ -34,7 +34,7 @@
       ['', 'Olá, sou o Nex!', 'Mostro-te como se pede e como se faz um trabalho aqui. Demora menos de um minuto.', 'acenar'],
       [SUB('trabalhos'), 'Os meus trabalhos', 'O que pediste e o que estás a fazer, com a conversa, as tarefas e as entregas.', 'cima'],
       [SUB('pedidos'), 'Pedidos abertos', 'O que as pessoas precisam. Escolhes a tua área e mandas a tua proposta.', 'cima'],
-      ['[data-a=novo-pedido]', 'Publicar um pedido', 'Precisas de alguma coisa? Respondes a uma pergunta de cada vez, e o pedido fica pronto.', 'mostrar'],
+      ['[data-a=novo-pedido]', 'Fazer um pedido', 'Precisas de alguma coisa? Respondes a uma pergunta de cada vez, e o pedido fica pronto.', 'mostrar'],
       ['#pxavis', 'Avisos', 'Quando chega uma proposta, uma mensagem ou uma entrega, vês aqui.', 'cima'],
       [TAB('comunidade'), 'Comunidade', 'Mostras o que fizeste, segues pessoas e falas com elas.', 'mostrar'],
       [TAB('perfil'), 'Perfil', 'É o teu portefólio: cada trabalho acabado entra lá sozinho, com a opinião de quem o recebeu.', 'certo']],
@@ -55,12 +55,14 @@
     [LIG('contact.html'), 'Contact', 'Write to us or book a call.', 'cima'],
     [TAB('estudar'), 'Study', 'The school side: lessons, exercises and games in ten subjects, free of charge.', 'mostrar'],
     [TAB('trabalhos'), 'Jobs', 'For people who need help with a project and for people building a portfolio.', 'certo']];
+  // da primeira vez: só estes três passos (o lugar de cada um em VOLTAS)
+  var CURTA = { study: [0, 7, 3], freelancer: [0, 3, 2], site: [0, 1, 5] };
   var T = EN ? { seg: 'Next', sair: 'Close', fim: 'Start', de: ' of ' } : { seg: 'Seguinte', sair: 'Sair', fim: 'Começar', de: ' de ' };
   function aVista(sel) { if (!sel) return null; var L = [].slice.call(document.querySelectorAll(sel)); for (var i = 0; i < L.length; i++) { var r = L[i].getBoundingClientRect(); if (r.width > 4 && r.height > 4 && getComputedStyle(L[i]).visibility !== 'hidden') return L[i]; } return null; }
   var aberta = null;
-  function volta(id, fim) {
+  function volta(id, fim, curta) {
     if (aberta) return; id = VOLTAS[id] ? id : document.getElementById('v-home') ? 'study' : window.Loja || document.getElementById('entrada') ? 'freelancer' : 'site'; marcar('t', id);
-    var P = VOLTAS[id].filter(function (p) { return !p[0] || document.querySelector(p[0]); }), i = 0, antes = document.activeElement, calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, d = document.createElement('div'); aberta = d; d.className = 'pxgu'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'pxgu-t'); d.setAttribute('aria-describedby', 'pxgu-p');
+    var P = (curta ? CURTA[id].map(function (n) { return VOLTAS[id][n]; }) : VOLTAS[id]).filter(function (p) { return !p[0] || document.querySelector(p[0]); }), i = 0, antes = document.activeElement, calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, d = document.createElement('div'); aberta = d; d.className = 'pxgu'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'pxgu-t'); d.setAttribute('aria-describedby', 'pxgu-p');
     d.innerHTML = '<i class="pxgu-f" aria-hidden="true"></i><div class="pxgu-c"><span class="pxnex kz pxgu-n" data-kz="falar" data-vivo aria-hidden="true"><img src="' + BASE + 'comum/kz/falar.webp" width="1200" height="920" alt=""></span><div class="pxgu-b"><h2 id="pxgu-t" tabindex="-1"></h2><p id="pxgu-p"></p><div class="pxgu-a"><button type="button" data-g="s"></button><small></small><button type="button" data-g="n"></button></div></div></div>';
     document.body.appendChild(d); var f = d.querySelector('.pxgu-f'), c = d.querySelector('.pxgu-c'), nex = d.querySelector('.pxgu-n'), alvo = null, quadro = 0;
     var onde = function () { quadro = 0; if (!aberta) return; var r = alvo && alvo.getBoundingClientRect(), H = innerHeight; if (r && r.width) { f.style.cssText = 'left:' + (r.left - 8) + 'px;top:' + (r.top - 6) + 'px;width:' + (r.width + 16) + 'px;height:' + (r.height + 12) + 'px;border-radius:' + Math.min(28, (r.height + 12) / 2) + 'px'; d.classList.toggle('acima', r.top > H * .55); d.classList.remove('meio'); } else { f.style.cssText = ''; d.classList.add('meio'); d.classList.remove('acima'); } };
@@ -77,6 +79,13 @@
     d.addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (!b) return; if (b.getAttribute('data-g') === 's' || i === P.length - 1) fecha(); else { i++; mostra(); } });
     document.addEventListener('keydown', tecla, true); addEventListener('resize', pede); addEventListener('scroll', pede, true); mostra();
   }
+  /* o resto da volta: da primeira vez que a pessoa chega a um ecrã, uma frase curta por baixo do nome dele, no menu. Um toque ou deslizar fá-la sair */
+  function chegou() {
+    if (aberta || fala || !sozinho() || document.querySelector('.pxt,.pxgu,.pxmov,.fe,.folha,.x11sh,.x8sheet,dialog[open]')) return; var id = document.getElementById('v-home') ? 'study' : document.getElementById('entrada') || window.Loja ? 'freelancer' : ''; if (!id || !visto('t', id)) return;
+    var e = ecra(), sel = SUB(e), p = VOLTAS[id].filter(function (x) { return x[0] === sel; })[0], a = p && aVista(sel); if (!a || visto('e', e) || CURTA[id].some(function (n) { return VOLTAS[id][n] === p; })) return; marcar('e', e);
+    var b = document.createElement('div'), r = a.getBoundingClientRect(); b.className = 'pxfala baixo'; b.setAttribute('role', 'status'); b.textContent = p[2]; document.body.appendChild(b); var w = b.offsetWidth, m = r.left + r.width / 2, x = Math.max(10, Math.min(innerWidth - w - 10, m - w / 2)); b.style.left = x + 'px'; b.style.top = r.bottom + 14 + 'px'; b.style.setProperty('--b', Math.max(22, Math.min(w - 22, m - x)) + 'px'); fala = b; setTimeout(function () { if (fala === b) cala(); }, 7000);
+  }
+  var ecraDe = ''; document.addEventListener('click', function () { setTimeout(function () { var e = ecra(); if (e !== ecraDe) { ecraDe = e; chegou(); } }, 900); });
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pxa=volta]'); if (!b) return; if (window.pxBarra && pxBarra.fechar) pxBarra.fechar(); var g = document.getElementById('pxgav'); if (g && g.open) g.close(); setTimeout(function () { volta(b.getAttribute('data-volta') || ''); }, 120); });
   /* ---------- tocar no Nex ---------- onde quer que esteja, ele reage e diz uma coisa útil sobre o ecrã aberto (nunca a mesma duas vezes seguidas) */
   var FALAS = {

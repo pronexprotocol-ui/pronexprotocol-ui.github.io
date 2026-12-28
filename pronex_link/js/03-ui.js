@@ -58,7 +58,7 @@ const chipArea = id => { const a = AREA(id); return '<span class="chip area" sty
 // Texto sem acentos e em minúsculas, para a pesquisa encontrar «musica» em «música».
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function chipPrazo(p) {
-  const d = Loja.prazoInfo(p); if (d == null) return '';
+  const d = Loja.prazoInfo(p); if (d == null) return p.estado === 'aberto' && !p.prazo ? '<span class="chip">Sem pressa</span>' : '';
   if (d < 0) return '<span class="chip bad">Prazo ultrapassado</span>';
   if (d === 0) return '<span class="chip warn">Termina hoje</span>';
   if (d <= 3) return '<span class="chip warn">' + (d === 1 ? 'Falta 1 dia' : 'Faltam ' + d + ' dias') + '</span>';
@@ -70,6 +70,9 @@ function copiar(texto, msgOk) {
   const falha = () => folha('Copiar', '<p class="muted">Seleciona o texto e copia.</p><textarea readonly rows="8" style="font-size:14px">' + esc(texto) + '</textarea>', f => { const t = $('textarea', f); t.focus(); t.select(); });
   try { navigator.clipboard.writeText(texto).then(() => toast(msgOk || 'Copiado'), falha); } catch (e) { falha(); }
 }
+// 9.6: o tamanho do trabalho, dito por quem pede
+const TAMANHOS = [['p', 'Pequeno', 'até 2 horas'], ['m', 'Médio', 'uma tarde ou duas'], ['g', 'Grande', 'uma semana ou mais']];
+const chipTamanho = p => { const t = TAMANHOS.find(x => x[0] === p.tamanho); return t ? '<span class="chip">' + t[1] + ', ' + t[2] + '</span>' : ''; };
 const chipEstado = e => { const s = ESTADOS[e] || ESTADOS.aberto; return '<span class="chip ' + s.chip + '">' + s.nome + '</span>'; };
 // O ano e curso só aparecem a quem trabalha (ou trabalhou) com a pessoa, se ela o escondeu.
 // 0.21: com conta, o curso privado nem chega aos outros; no modo de demonstração esconde-se aqui
@@ -83,6 +86,8 @@ function quando(ms) {
   if (d < dia) return 'há ' + Math.floor(d / h) + ' h';
   if (d < 2 * dia) return 'ontem';
   if (d < 30 * dia) return 'há ' + Math.floor(d / dia) + ' dias';
+  if (d < 60 * dia) return 'há 1 mês';
+  if (d < 365 * dia) return 'há ' + Math.floor(d / (30 * dia)) + ' meses';
   return new Date(ms).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 const hora = ms => new Date(ms).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });

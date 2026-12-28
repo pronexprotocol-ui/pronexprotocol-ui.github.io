@@ -57,7 +57,7 @@ function talvezCarregarRede() {
   if (rede && k !== ultimoEcraRede) Nuvem.carregarRede(); ultimoEcraRede = k;
 }
 // 9.0: nas Definições e na Conta vê-se só a lista dos temas
-const TEMA = { tema: '' }, PECAD = { 'Aparência': 'design', 'Poupar dados': 'nuvem', 'O que achas da app?': 'ideia', Privacidade: 'cadeado', 'As tuas respostas rápidas': 'texto', 'Avisos no dispositivo': 'sino', '«Visto» nas conversas': 'comunidade', 'Alertas de pedidos novos': 'alvo', 'Pessoas bloqueadas': 'cuidado', Ajuda: 'pergunta', 'Precisas de ajuda?': 'comunidade', 'Cópia dos teus dados': 'nuvem', 'Apagar a conta': 'cuidado' };
+const TEMA = { tema: '' }, PECAD = { 'Aparência': 'design', 'Poupar dados': 'nuvem', 'O que achas da app?': 'ideia', Privacidade: 'cadeado', 'As tuas respostas rápidas': 'texto', Avisos: 'sino', '«Visto» nas conversas': 'comunidade', 'Alertas de pedidos novos': 'alvo', 'Pessoas bloqueadas': 'cuidado', Ajuda: 'pergunta', 'Alguém te incomoda?': 'cuidado', 'Cópia dos teus dados': 'nuvem', 'Apagar a conta': 'cuidado' };
 function desenhar(topo) {
   if (!topo && window.pxSossego && pxSossego('desenhar', () => desenhar())) return;   // dados que chegam da rede não trocam o botão debaixo do dedo
   talvezCarregarRede();
@@ -105,7 +105,7 @@ const FILMES1 = { trabalhos: ['trabalhos', 'Como funcionam os Trabalhos'], pedid
 let guiaPedido = false;
 function talvezGuia() {
   const f = FILMES1[NAV.v], ocupado = () => document.querySelector('.folha,.pxt,.pxgu,.pxmov'); if (guiaPedido || !window.pxGuia || !f || NAV.sub || pxGuia.visto('v', f[0]) || ocupado()) return; guiaPedido = true;
-  setTimeout(() => { guiaPedido = false; if (ocupado() || !DB || !Loja.eu() || FILMES1[NAV.v] !== f || NAV.sub) return; pxGuia.primeira({ id: f[0], video: f[0], titulo: f[1], depois: viu => { if (viu && f[0] === 'trabalhos') setTimeout(() => pxGuia.volta('freelancer'), 350); } }); }, 2200);
+  setTimeout(() => { guiaPedido = false; if (ocupado() || !DB || !Loja.eu() || FILMES1[NAV.v] !== f || NAV.sub) return; pxGuia.primeira({ id: f[0], video: f[0], titulo: f[1], depois: viu => { if (viu && f[0] === 'trabalhos') setTimeout(() => pxGuia.volta('freelancer', null, true), 350); } }); }, 2200);
 }
 function ligarEntrada() {
   const tipoRadios = f => { const g = $('[role=radiogroup]', f); if (!g) return null; radios(g); g.addEventListener('mudou', e => { const prof = e.detail.dataset.tipo === 'professor'; $('#en-cl').textContent = prof ? 'Disciplina ou área' : 'Ano e curso'; $('#en-curso').placeholder = prof ? 'Matemática' : '11.º, Multimédia'; const pr = $('#en-prof'); if (pr) pr.hidden = !prof; }); return g; };

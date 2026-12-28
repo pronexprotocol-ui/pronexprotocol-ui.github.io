@@ -58,6 +58,9 @@
         return n[3] ? '<a href="' + esc(n[3]) + '">' + d + '</a>' : q ? '<button type="button" data-oque="' + q + '">' + d + '</button>' : '<div>' + d + '</div>';
       }).join('') + '</div>' + (o.extra || '') + '</section>';
   };
+  /* 9.6: quem já estudou em cinco dias diferentes conhece os ecrãs: o painel de cima fica mais baixo no telemóvel. Estudar conta os dias; aqui só se lê */
+  window.pxJaUsa = function (sim) { try { if (sim != null) localStorage.setItem('pronex-jausa', sim ? '1' : '0'); sim = localStorage.getItem('pronex-jausa') === '1'; } catch (e) { sim = !!sim; } if (document.body) document.body.classList.toggle('px-jausa', sim); };
+  if (document.body) window.pxJaUsa(); else document.addEventListener('DOMContentLoaded', function () { window.pxJaUsa(); });
   /* 9.6: tocar numa palavra da app (XP, liga, dias seguidos…) abre uma frase a dizer o que é. Basta pôr data-oque="xp" num botão */
   var OQUE = { xp: 'XP são os teus pontos de estudo: 10 por cada resposta certa e 2 por cada errada. As missões do dia dão mais 20.', liga: 'As ligas são grupos de até 12 pessoas. De segunda a domingo contam os pontos da semana: os primeiros sobem de liga e os últimos descem.', seq: 'Dias seguidos em que fizeste pelo menos um exercício. Se falhares um dia, uma proteção pode segurar a contagem.', estrelas: 'Cada tópico dá até três estrelas: uma quando passas, duas com três quartos certos e três com tudo certo à primeira.', moedas: 'As moedas ganham-se com as missões e os baús. Trocam-se por proteções da sequência e cores.' }, oq = null;
   document.addEventListener('click', function (e) {

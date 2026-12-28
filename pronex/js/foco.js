@@ -75,6 +75,7 @@ const FOCO = (() => {
   function desenhar(M, anima) {
     const el = document.getElementById('v-home'); if (!el) return; if (!M) { el.innerHTML = '<div class="vazio">' + pxPeca('nuvem', 150) + '<b>Sem ligação</b><p class="muted">Liga-te à internet para abrir ' + E(nome(id())) + ' pela primeira vez.</p><button type="button" class="btn pri" id="fc-rep">Tentar outra vez</button></div>'; el.querySelector('#fc-rep').onclick = () => hoje(); return; }
     ultimoM = M; let S = { today: 0, streak: 0 }; try { S = stats(); } catch (e) { } const meta = (ME && ME.goal) || 15, F = fala(M, S, meta), n = M.seg, sess = st.sess, meioS = M.id === 'mat' && sess && sess.list && sess.list.some(([t, k]) => st.ans[K(t, k)] === undefined);
+    if (window.pxJaUsa) pxJaUsa(new Set(HIST.filter(h => (h.items || []).length).map(h => h.date)).size >= 5);
     let bau = ''; try { bau = X12.chestHTML(); } catch (e) { } let inst = ''; try { inst = S.total ? installCardHTML() : ''; } catch (e) { }
     const ver = '<section class="fc-ver"><div><h2>Como estudar com a ' + pxNome('pxnt') + '<span class="pxsr">PRONEX</span></h2><p>Aprender, treinar e rever: o que cada parte faz por ti, em dois minutos e meio.</p></div>' + pxFilme('estudar', 'Como estudar com a PRONEX') + '</section>', novo = !M.feitos && !(n && n.meio) && !pxGuia.visto('v', 'estudar');
     // 9.6: o que falta hoje (erros, o que se está a esquecer, o próximo teste), com o tempo previsto
@@ -193,7 +194,7 @@ const FOCO = (() => {
     if (u && !escolhida()) { põe('x30-foco', u); if (view === 'home') hoje(); }   // 8.3: já estudou noutro aparelho: não volta a escolher
     if (!escolhida() && !vezes && typeof fbUser !== 'undefined' && fbUser && navigator.onLine) { setTimeout(() => chegada(1), 2600); return; }   // dá tempo ao histórico da conta para chegar
     // 9.3: o vídeo de Estudar uma vez, com «Passar à frente»; depois a matéria e, no fim, a volta guiada pelo Nex
-    põe('x30-video', '1'); const nova = !escolhida(), volta = () => setTimeout(() => { if (!pxGuia.visto('t', 'study') && view === 'home' && !document.querySelector('.pxt,.fe,.x11sh')) pxGuia.volta('study'); }, 700);
+    põe('x30-video', '1'); const nova = !escolhida(), volta = () => setTimeout(() => { if (!pxGuia.visto('t', 'study') && view === 'home' && !document.querySelector('.pxt,.fe,.x11sh')) pxGuia.volta('study', null, true); }, 700);
     pxGuia.primeira({ id: 'estudar', video: 'estudar', titulo: 'Como estudar com a PRONEX', depois: viu => { if (!escolhida()) escolher({ primeira: true, depois: volta }); else if (viu || nova) volta(); } });
   }
   /* Definições: o som, o vídeo de boas-vindas e a matéria em foco */

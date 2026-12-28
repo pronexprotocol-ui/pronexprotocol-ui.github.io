@@ -9,6 +9,9 @@ const SEG_REDE = [['pessoas', 'Todas'], ['ligacoes', 'Ligações'], ['grupos', '
 function nomeCurto(p) { return p ? p.nome : 'Conta apagada'; }
 function videoCartao(url) {
   const host = /vimeo/.test(url) ? 'Vimeo' : /drive\.google/.test(url) ? 'Google Drive' : 'YouTube';
+  const y = /(?:v=|youtu\.be\/)([\w-]{6,15})/.exec(url), vm = /vimeo\.com\/(\d{4,15})/.exec(url), g = /drive\.google\.com\/file\/d\/([\w-]{10,80})/.exec(url), src = y ? 'https://www.youtube-nocookie.com/embed/' + y[1] + '?rel=0' : vm ? 'https://player.vimeo.com/video/' + vm[1] : g ? 'https://drive.google.com/file/d/' + g[1] + '/preview' : '';
+  // 9.6: o vídeo abre dentro da app (só depois de a pessoa carregar: até lá nada se pede ao YouTube)
+  if (src) return '<button type="button" class="video-c" data-a="ver-video" data-src="' + esc(src) + '" data-url="' + esc(url) + '" data-host="' + host + '">' + ico('video') + '<span><b>Ver o vídeo</b><span class="muted sm">Está no ' + host + ' e abre aqui</span></span></button>';
   return '<a class="video-c" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer nofollow ugc">' + ico('video') + '<span><b>Ver o vídeo</b><span class="muted sm">Abre no ' + host + '</span></span></a>';
 }
 function textoPost(t, id) {
@@ -28,7 +31,7 @@ function cartaoPost(p, abrirComentarios) {
   const q = Loja.pessoa(p.uid), orig = p.partilhaDe ? Loja.post(p.partilhaDe) : null, r = Loja.reacoesDe(p.id), cs = Loja.comentariosDe(p.id);
   const aberto = abrirComentarios || COMENTARIOS_ABERTOS.has(p.id), minha = r.minha ? REACAO(r.minha) : null;
   let h = '<article class="card post" id="post-' + esc(p.id) + '" aria-label="Publicação de ' + esc(nomeCurto(q)) + '">' + cabecaPost(p, q) + textoPost(p.texto, p.id)
-    + (imgSegura(p.img) ? '<img loading="lazy" decoding="async" class="zoom post-img" tabindex="0" src="' + imgSegura(p.img) + '" alt="Imagem da publicação">' : '')
+    + (imgSegura(p.img) ? '<img loading="lazy" decoding="async" class="zoom post-img" tabindex="0" src="' + imgSegura(p.img) + '" alt="' + esc(p.alt || 'Imagem da publicação, sem descrição') + '">' : '')
     + (p.video ? videoCartao(p.video) : '');
   if (p.partilhaDe) h += orig && Loja.podeVerPost(orig) ? '<div class="post-orig">' + cabecaPost(orig, Loja.pessoa(orig.uid)).replace('class="mais"', 'class="mais" hidden') + textoPost(orig.texto, orig.id + '-o') + (imgSegura(orig.img) ? '<img loading="lazy" decoding="async" class="zoom post-img" tabindex="0" src="' + imgSegura(orig.img) + '" alt="Imagem da publicação partilhada">' : '') + (orig.video ? videoCartao(orig.video) : '') + '<button type="button" class="ligacao sm" data-a="ver-post" data-id="' + esc(orig.id) + '">Abrir a publicação original</button></div>' : '<div class="post-orig muted">A publicação partilhada já não está disponível.</div>';
   // 9.0: três ações com o número ao lado. As outras reações e a ligação para enviar estão nos três pontos
@@ -46,7 +49,7 @@ function compositor(gid) {
 }
 function blocoFeed() {
   const l = Loja.feed().slice(0, 40);
-  return '<div class="col feed">' + compositor('') + (() => { const P = daPronex(), O = l.map(p => cartaoPost(p)); let h = P[0]; O.forEach((x, i) => { h += x; if (i % 2 === 1 && P[(i + 1) / 2]) h += P[(i + 1) / 2]; }); return h + P.slice(1 + Math.floor(O.length / 2)).join(''); })() + '</div>';
+  return '<div class="col feed">' + compositor('') + (() => { const P = daPronex(), O = l.map(p => cartaoPost(p)); let h = '', k = 0; /* 9.6: com publicações de pessoas, a PRONEX aparece no máximo uma vez em cada cinco; sem elas, mostra as quatro para o ecrã não ficar vazio */ if (O.length < 4) return O.join('') + P.slice(0, O.length ? 2 : 4).join(''); O.forEach((x, i) => { h += x; if (i % 4 === 3 && P[k]) h += P[k++]; }); return h; })() + '</div>';
 }
 function cartaoSugestao(x) {
   const p = x.p;
@@ -112,7 +115,6 @@ const ESTADO_CAND = { enviada: 'Candidatura enviada', vista: 'Candidatura vista'
 function blocoVagas() {
   const l = Loja.vagas({ tipo: F.vagaTipo, area: F.pedArea }), minhas = Loja.minhasCandidaturas();
   return '<div class="linhaf"><label class="chk">Tipo <select id="vaga-tipo"><option value="">Todos</option>' + TIPOS_VAGA.map(t => '<option value="' + t[0] + '"' + (F.vagaTipo === t[0] ? ' selected' : '') + '>' + t[1] + '</option>').join('') + '</select></label>' + (Loja.podeVagas() ? '<button type="button" class="btn pri mini" data-a="nova-vaga">' + ico('mais') + 'Publicar uma vaga</button>' : '') + '</div>'
-    + filtrosArea('ped-area', F.pedArea)
     + (minhas.length ? '<details class="recolher"><summary>As tuas candidaturas (' + minhas.length + ')</summary><div class="lista">' + minhas.map(c => { const v = Loja.vaga(c.vagaId); return v ? cartaoVaga(v) : ''; }).join('') + '</div></details>' : '')
     + '<div id="vaga-lista" class="grelha">' + (l.length ? l.map(cartaoVaga).join('') : '<div class="tudo">' + vazio('Não há vagas abertas', 'Estágios, projetos e voluntariado aparecem aqui.') + '</div>') + '</div>';
 }
@@ -165,7 +167,7 @@ function formPost(d) {
   const meus = Loja.grupos().filter(g => Loja.membro(g.id)), edit = d.editar ? Loja.post(d.editar) : null;
   folha(edit ? 'Editar publicação' : d.partilha ? 'Partilhar' : 'Nova publicação', '<form class="form" id="f-post" novalidate>'
     + campo('po-t', d.partilha ? 'Diz alguma coisa sobre isto (opcional)' : 'O que queres partilhar?', '<textarea id="po-t" rows="5" maxlength="1500" placeholder="Um trabalho, uma dica ou uma pergunta">' + esc(edit ? edit.texto : d.x || '') + '</textarea>', 'Não partilhes moradas, telefones nem dados de outras pessoas.')
-    + (edit || d.partilha ? '' : htmlImagem('po-i', 'Imagem (opcional)') + campo('po-v', 'Ligação para um vídeo (opcional)', '<input type="url" id="po-v" maxlength="300" placeholder="https://www.youtube.com/watch?v=…">', 'YouTube, Vimeo ou Google Drive. O vídeo não fica guardado na app.')
+    + (edit || d.partilha ? '' : htmlImagem('po-i', 'Imagem (opcional)') + (Nuvem.aceita96() ? campo('po-a', 'O que se vê na imagem (opcional)', '<input type="text" id="po-a" maxlength="200" placeholder="Cartaz azul com uma guitarra e a data do concerto">', 'Uma frase, para quem usa um leitor de ecrã.') : '') + campo('po-v', 'Ligação para um vídeo (opcional)', '<input type="url" id="po-v" maxlength="300" placeholder="https://www.youtube.com/watch?v=…">', 'YouTube, Vimeo ou Google Drive. O vídeo não fica guardado na app.')
       + (meus.length ? campo('po-g', 'Onde publicar', '<select id="po-g"><option value="">Para toda a gente</option>' + meus.map(g => '<option value="' + esc(g.id) + '"' + (d.g === g.id ? ' selected' : '') + '>No grupo «' + esc(g.nome) + '»</option>').join('') + '</select>') : ''))
     + (d.partilha ? '<div class="post-orig sm">' + esc(((Loja.post(d.partilha) || {}).texto || '').slice(0, 200)) + '</div>' : '')
     + ERRO + '<button type="submit" class="btn pri w">' + (edit ? 'Guardar' : d.partilha ? 'Partilhar' : 'Publicar') + '</button></form>', f => {
@@ -175,13 +177,14 @@ function formPost(d) {
     $('form', f).addEventListener('submit', e => {
       e.preventDefault(); const t = $('#po-t', f).value;
       verificarAntes([t], () => {
-        const r = edit ? Loja.editarPost(edit.id, t) : Loja.publicarPost({ texto: t, img: img(), video: ($('#po-v', f) || {}).value || '', grupoId: ($('#po-g', f) || {}).value || d.g || '', partilhaDe: d.partilha || '' });
+        const r = edit ? Loja.editarPost(edit.id, t) : Loja.publicarPost({ texto: t, img: img(), video: ($('#po-v', f) || {}).value || '', grupoId: ($('#po-g', f) || {}).value || d.g || '', partilhaDe: d.partilha || '', alt: ($('#po-a', f) || {}).value || '' });
         if (resultado(r, $('.erro', f), edit ? 'Publicação guardada' : d.partilha ? 'Partilhado' : 'Publicado')) desenhar();
       });
     });
   });
 }
 Object.assign(ACOES, {
+  'ver-video': d => { const s = String(d.src || ''); if (!/^https:\/\/(www\.youtube-nocookie\.com\/embed|player\.vimeo\.com\/video|drive\.google\.com\/file\/d)\//.test(s)) return; folha('Vídeo', '<div class="video-q"><iframe src="' + esc(s) + '" title="Vídeo da publicação" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="btn" href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer nofollow ugc">Abrir no ' + esc(d.host) + '</a>'); },
   'rede-seg': d => { F.redeSeg = d.s; if (NAV.v !== 'freelancers' || NAV.sub) ir('freelancers'); else desenhar(); },
   'nova-publicacao': d => formPost({ g: d.g || '', m: d.m || '', x: d.x || '' }),
   'ver-anuncio': d => pxVideo({ nome: 'materia-' + d.id, titulo: d.n, dois: true, ir: '../pronex/#disciplina/' + d.id, irTxt: 'Ver a matéria' }),

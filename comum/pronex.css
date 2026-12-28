@@ -851,12 +851,12 @@ html body #v-profile .seg{flex-wrap:wrap!important;overflow:visible!important;wi
   .pxp9-f{margin:0 0 0 auto;width:min(34vw,300px)}.pxp9-f.nex{width:min(42vw,360px);align-self:end}
   .pxp9 h1,.pxp9 h1.longo{font-size:min(clamp(2.2rem,1rem + 4.2vw,4rem),calc((var(--vw,100vw)*.56)/(var(--pl,8)*.74)))}
 }
-/* quem já usa a app há uma semana conhece o ecrã: no telemóvel o painel ocupa metade */
+/* no telemóvel o painel ocupa metade para quem já usa a app há uma semana, e sempre nos ecrãs de lista (Pedidos, Publicações, Pessoas…) */
 @media (max-width:599px){
-  body.px-jausa .pxp9:has(.pxp9-f){display:grid;grid-template-columns:minmax(0,1fr) min(31vw,132px);align-items:center;gap:14px;padding-top:calc(var(--barra) + 104px);padding-bottom:26px}
-  body.px-jausa .pxp9 .pxp9-f{margin:0;width:100%}body.px-jausa .pxp9 .pxp9-f.nex{margin-bottom:-34px;align-self:end}
-  body.px-jausa .pxp9 h1,body.px-jausa .pxp9 h1.longo{font-size:min(clamp(1.7rem,1rem + 4vw,2.5rem),calc((var(--vw,100vw) - 44px - min(31vw,132px))/(var(--pl,8)*.72)))}
-  body.px-jausa .pxp9 p{font-size:1.02rem;margin-top:8px}body.px-jausa .pxp9-l>*+*{margin-top:12px!important}body.px-jausa .pxp9-l>h1+p{margin-top:8px!important}
+  body :is(.px-jausa .pxp9,.pxp9.baixo):has(.pxp9-f){display:grid;grid-template-columns:minmax(0,1fr) min(31vw,132px);align-items:center;gap:14px;padding-top:calc(var(--barra) + 104px);padding-bottom:26px}
+  body :is(.px-jausa .pxp9,.pxp9.baixo) .pxp9-f{margin:0;width:100%}body :is(.px-jausa .pxp9,.pxp9.baixo) .pxp9-f.nex{margin-bottom:-34px;align-self:end}
+  body :is(.px-jausa .pxp9,.pxp9.baixo) h1,body :is(.px-jausa .pxp9,.pxp9.baixo) h1.longo{font-size:min(clamp(1.7rem,1rem + 4vw,2.5rem),calc((var(--vw,100vw) - 44px - min(31vw,132px))/(var(--pl,8)*.72)))}
+  body :is(.px-jausa .pxp9,.pxp9.baixo) p{font-size:1.02rem;margin-top:8px}body :is(.px-jausa .pxp9,.pxp9.baixo)-l>*+*{margin-top:12px!important}body :is(.px-jausa .pxp9,.pxp9.baixo)-l>h1+p{margin-top:8px!important}
 }
 /* telemóvel deitado: título e botão ao lado da figura, tudo à vista */
 @media (max-height:480px) and (orientation:landscape){
@@ -893,3 +893,15 @@ html body .xdtop,html body .playtop{flex-wrap:wrap}
 @media (min-width:1000px){html body .badges,html body #v-profile .badges{grid-template-columns:repeat(6,minmax(0,1fr))}}
 html body .badge .x12star{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:10px;padding:6px 12px;border-radius:999px;background:var(--sup3);color:var(--txt);font:700 .92rem/1.15 var(--corpo);text-align:center}html body .badge.x12top .x12star{background:var(--sol);color:var(--tinta)}
 .pxc-n>button{appearance:none;font:inherit;cursor:pointer}.pxc-n>button small{text-decoration:underline dotted;text-underline-offset:4px}
+
+/* ---------- 27. Trabalhos e Comunidade (9.6) ---------- */
+html body .seg.dois9{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:620px;margin:32px auto 28px;padding:6px;border:0;border-radius:var(--r3);background:var(--sup)}
+html body .seg.dois9 button{min-height:56px;padding:8px 10px;border-radius:18px;font:800 1.05rem/1.15 var(--titulo);color:var(--txt);white-space:normal}html body .seg.dois9 button[aria-pressed="true"]{background:var(--txt);color:var(--fundo)}
+.afl{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 14px;margin:12px 0 20px}.afl .afinar{margin:0;flex:0 1 auto;max-width:100%}.afl .afinar[open]{flex:1 1 100%}.afl>.ligacao{min-height:46px}
+.af-g{flex:1 1 100%;min-width:0}.af-g>b{display:block;margin:0 0 8px;font:700 1rem/1.2 var(--corpo)}.af-g .filtros{margin:0}.af-g .filtros.sub{margin-top:8px}
+.video-q{position:relative;width:100%;aspect-ratio:16/9;border-radius:var(--r2);overflow:hidden;background:#000;margin-bottom:14px}.video-q iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+html body button.video-c{width:100%;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+/* caixas de escolha: 44 px à volta, como os outros botões */
+html body :is(.chk,.af-g label){min-height:44px}html body .chk{display:inline-flex;align-items:center;gap:12px}html body .form .chk{display:flex}html body .chk input[type=checkbox]{flex:none;width:26px;height:26px;margin:9px 0}
+/* 320 px: os dois nomes do menu de Trabalhos cabem */
+@media (max-width:339px){.pxn a,.pxn-g a{font-size:.86rem!important;padding-inline:9px!important}}

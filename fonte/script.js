@@ -136,7 +136,7 @@
   addEventListener('load', () => setTimeout(() => { if ($('.kz[data-vivo],.pxpn-f>img')) carrega('comum/guia.js', () => {}); }, 900));
   // a primeira vez que alguém chega ao Início: o vídeo dos serviços (salta-se com um toque) e, a seguir, a volta guiada
   let conhece = true; try { conhece = !!((JSON.parse(localStorage.getItem('x93-guia')) || {}).v || {}).marca; } catch (e) { conhece = false; }
-  if ($('#cena') && !conhece && !location.hash && (!navigator.webdriver || sessionStorage.getItem('px-guia') === '1')) { const abre = () => guia(() => window.pxGuia.primeira({ id: 'marca', video: EN ? 'marca-en' : 'marca', titulo: _('O que a PRONEX faz', 'What PRONEX makes'), depois: viu => { if (viu) window.pxGuia.volta('site'); } })); const ver = n => { if (!d.getElementById('pxs')) abre(); else if (n < 40) setTimeout(() => ver(n + 1), 150); }; addEventListener('load', () => setTimeout(() => ver(0), 500)); }
+  if ($('#cena') && !conhece && !location.hash && (!navigator.webdriver || sessionStorage.getItem('px-guia') === '1')) { const abre = () => guia(() => window.pxGuia.primeira({ id: 'marca', video: EN ? 'marca-en' : 'marca', titulo: _('O que a PRONEX faz', 'What PRONEX makes'), depois: viu => { if (viu) window.pxGuia.volta('site', null, true); } })); const ver = n => { if (!d.getElementById('pxs')) abre(); else if (n < 40) setTimeout(() => ver(n + 1), 150); }; addEventListener('load', () => setTimeout(() => ver(0), 500)); }
 
   /* ---------- 6 e 7. Perguntas uma de cada vez: o orçamento e a marcação ---------- */
   const WA = 'https://wa.me/351912507674?text=', MAIL = 'pronex.protocol@gmail.com', euro = n => (EN ? '€' + Math.round(n) : Math.round(n) + ' €');
