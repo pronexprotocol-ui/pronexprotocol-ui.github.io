@@ -41,7 +41,7 @@
     site: [
       ['', 'Olá, sou o Nex!', 'Mostro-te o que há na PRONEX. Demora menos de um minuto.', 'acenar'],
       [LIG('servicos.html'), 'Serviços e preços', 'O que fazemos: sites, modelos 3D e animações, com tudo o que cada um inclui.', 'cima'],
-      [LIG('portfolio.html'), 'Trabalhos entregues', 'Sites verdadeiros, feitos para clientes. Podes abri-los e usá-los.', 'cima'],
+      [LIG('portfolio.html'), 'Sites entregues', 'Sites verdadeiros, feitos para clientes. Podes abri-los e usá-los.', 'cima'],
       [LIG('orcamento.html'), 'Calcular o preço', 'Quatro perguntas simples, e ficas a saber quanto custa o que queres.', 'cima'],
       [LIG('contacto.html'), 'Contacto', 'Falas connosco ou marcas uma conversa.', 'cima'],
       [TAB('estudar'), 'Estudar', 'A parte para a escola: aulas, exercícios e jogos de dez matérias, sem pagar.', 'mostrar'],

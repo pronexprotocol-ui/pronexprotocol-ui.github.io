@@ -58,6 +58,8 @@
         return n[3] ? '<a href="' + esc(n[3]) + '">' + d + '</a>' : q ? '<button type="button" data-oque="' + q + '">' + d + '</button>' : '<div>' + d + '</div>';
       }).join('') + '</div>' + (o.extra || '') + '</section>';
   };
+  /* 9.6: «Perguntar» tem dois lados: o Nex, que responde logo, e as Dúvidas, onde respondem as pessoas. Cada um está na sua parte da app; esta escolha aparece nos dois */
+  window.pxQuemPerguntar = function (aqui) { var b = function (id, h, t, s) { return '<a href="' + h + '"' + (id === aqui ? ' aria-current="page"' : '') + '><b>' + t + '</b><small>' + s + '</small></a>'; }; return '<nav class="pxper" aria-label="A quem perguntar">' + b('nex', aqui === 'nex' ? '#nex' : '../pronex/#nex', 'Ao Nex', 'Responde logo') + b('estudo', aqui === 'estudo' ? '#estudo' : '../pronex_link/#estudo', 'Às pessoas', 'Fica em Dúvidas') + '</nav>'; };
   /* 9.6: quem já estudou em cinco dias diferentes conhece os ecrãs: o painel de cima fica mais baixo no telemóvel. Estudar conta os dias; aqui só se lê */
   window.pxJaUsa = function (sim) { try { if (sim != null) localStorage.setItem('pronex-jausa', sim ? '1' : '0'); sim = localStorage.getItem('pronex-jausa') === '1'; } catch (e) { sim = !!sim; } if (document.body) document.body.classList.toggle('px-jausa', sim); };
   if (document.body) window.pxJaUsa(); else document.addEventListener('DOMContentLoaded', function () { window.pxJaUsa(); });

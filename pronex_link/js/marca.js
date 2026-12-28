@@ -52,8 +52,8 @@
     /* v: ecrã aberto (o da secção); pontos: { ecrã: número por ver }; avisos: quantos avisos por ler */
     pintar: function (o) {
       var pontos = o.pontos || {}, tab = null, sub = null, fora = pxResumoLer()[secao === 'study' ? 'freelancer' : 'study'] || {};
-      pxBarra.MENU.forEach(function (t) { t.subs.forEach(function (s) { if (s[2] === secao && s[3] === o.v) { tab = t; sub = s; } }); });
-      estado = { raiz: '../', lingua: 'pt', aqui: secao, study: ESTUDO, tab: tab && tab.id, sub: sub && sub[3], avisos: o.avisos || 0, pontos: function (s) { return (s[2] === secao ? pontos : fora.pontos || {})[s[3]] || 0; } };
+      pxBarra.MENU.forEach(function (t) { t.subs.concat(t.dentro || []).forEach(function (s) { if (s[2] === secao && s[3] === o.v) { tab = t; sub = s; } }); });
+      estado = { raiz: '../', lingua: 'pt', aqui: secao, study: ESTUDO, tab: tab && tab.id, ecra: sub && sub[3], sub: sub && ((tab.dentro || []).indexOf(sub) >= 0 ? sub[6] : sub[3]), avisos: o.avisos || 0, pontos: function (s) { return (s[2] === secao ? pontos : fora.pontos || {})[s[3]] || 0; } };
       por('pxh', pxBarra.topo(estado)); por('tabbar', pxBarra.baixo(estado));
       // o ecrã aberto fica à vista, também quando a linha não cabe toda (ecrãs estreitos ou texto maior)
       var l = document.getElementById('pxn'), at = l && l.querySelector('[aria-current]'); if (at && l.scrollWidth > l.clientWidth && (at.offsetLeft < l.scrollLeft || at.offsetLeft + at.offsetWidth > l.scrollLeft + l.clientWidth)) l.scrollLeft = Math.max(0, at.offsetLeft - l.offsetLeft - 24);

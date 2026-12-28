@@ -35,7 +35,7 @@ function ecraEstudo() {
   if (sub && sub.t === 'sessao') return ecraSessao(sub.id);
   if (sub && sub.t === 'pessoa') return ecraPessoa(sub.uid);
   const seg = SEG_ESTUDO.some(s => s[0] === F.estSeg) ? F.estSeg : 'duvidas';
-  const topo = pagina(seg === 'sessoes' ? 'Sessões de estudo' : 'Dúvidas', '<button type="button" class="pxb1" data-a="' + (seg === 'sessoes' ? 'nova-sessao">Marcar uma sessão' : 'nova-duvida">Fazer uma pergunta') + '</button>') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_ESTUDO.map(s => '<button type="button" data-a="estudo-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
+  const topo = pagina(seg === 'sessoes' ? 'Sessões de estudo' : 'Dúvidas', '<button type="button" class="pxb1" data-a="' + (seg === 'sessoes' ? 'nova-sessao">Marcar uma sessão' : 'nova-duvida">Fazer uma pergunta') + '</button>') + pxQuemPerguntar('estudo') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_ESTUDO.map(s => '<button type="button" data-a="estudo-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
   if (seg === 'sessoes') {
     const minhas = Loja.sessoes({ minhas: true }), outras = Loja.sessoes({ area: F.estArea }).filter(s => !minhas.includes(s));
     return topo

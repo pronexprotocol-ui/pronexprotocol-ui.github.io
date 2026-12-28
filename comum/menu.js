@@ -3,15 +3,16 @@
    · o site escreve-o nas páginas ao construir (fonte/_nao-publicar/gerar.js);
    · Estudar e Trabalhos desenham-no ao abrir (js/marca.js).
    Para juntar um ecrã: acrescenta-o em MENU. Os endereços que já existem não mudam.
-   Cada ecrã: [nome, nome em inglês, parte da app, ecrã dessa parte, endereço, endereço em inglês (só no site)] */
+   Cada ecrã: [nome, nome em inglês, parte da app, ecrã dessa parte, endereço, endereço em inglês (só no site), nome curto, nome curto em inglês].
+   O nome curto usa-se na linha do telemóvel, para caberem todos. «dentro» são ecrãs que se abrem a partir de um da linha: estão no menu completo e na pesquisa, e na linha acende-se o ecrã a que pertencem (sétimo lugar de cada um). */
 (function (g) {
   'use strict';
   var MENU = [
-    { id: 'inicio', nome: 'Início', en: 'Home', subs: [['Serviços e preços', 'Services and prices', 'site', 'servicos', 'servicos.html', 'services.html'], ['Trabalhos entregues', 'Our work', 'site', 'portfolio', 'portfolio.html', 'portfolio.html'], ['Calcular o preço', 'Get a price', 'site', 'orcamento', 'orcamento.html', 'quote.html'], ['Quem faz', 'Who makes it', 'site', 'sobre', 'sobre.html', 'about.html'], ['Contacto', 'Contact', 'site', 'contacto', 'contacto.html', 'contact.html']] },
-    { id: 'estudar', nome: 'Estudar', en: 'Study', subs: [['O meu estudo', 'My study', 'study', 'home', ''], ['Aprender', 'Learn', 'study', 'aprender', '#aprender'], ['Praticar', 'Practise', 'study', 'pratica', '#praticar'], ['Matérias', 'Subjects', 'study', 'study', '#disciplinas'], ['Tutor Nex', 'Nex tutor', 'study', 'nex', '#nex'], ['Dúvidas', 'Questions', 'freelancer', 'estudo', '#estudo']] },
-    { id: 'trabalhos', nome: 'Trabalhos', en: 'Jobs', subs: [['Os meus trabalhos', 'My jobs', 'freelancer', 'trabalhos', '#trabalhos'], ['Pedidos abertos', 'Open requests', 'freelancer', 'pedidos', '#pedidos']] },
-    { id: 'comunidade', nome: 'Comunidade', en: 'Community', subs: [['Publicações', 'Posts', 'freelancer', 'inicio', '#inicio'], ['Conversa geral', 'Open chat', 'study', 'social', '#conversa'], ['Pessoas', 'People', 'freelancer', 'freelancers', '#freelancers'], ['Mensagens', 'Messages', 'freelancer', 'conversas', '#conversas']] },
-    { id: 'perfil', nome: 'Perfil', en: 'Profile', subs: [['O meu progresso', 'My progress', 'study', 'profile', '#perfil'], ['Ranking da semana', 'Weekly ranking', 'study', 'rank', '#ranking'], ['O meu portefólio', 'My portfolio', 'freelancer', 'perfil', '#perfil']] }
+    { id: 'inicio', nome: 'Início', en: 'Home', subs: [['Serviços e preços', 'Services and prices', 'site', 'servicos', 'servicos.html', 'services.html', 'Serviços', 'Services'], ['Sites entregues', 'Our work', 'site', 'portfolio', 'portfolio.html', 'portfolio.html', 'Sites', 'Work'], ['Calcular o preço', 'Get a price', 'site', 'orcamento', 'orcamento.html', 'quote.html', 'Preço', 'Price'], ['Quem faz', 'Who makes it', 'site', 'sobre', 'sobre.html', 'about.html', 'Quem faz', 'About'], ['Contacto', 'Contact', 'site', 'contacto', 'contacto.html', 'contact.html']] },
+    { id: 'estudar', nome: 'Estudar', en: 'Study', subs: [['O meu estudo', 'My study', 'study', 'home', '', '', 'Estudo', 'Study'], ['Aprender', 'Learn', 'study', 'aprender', '#aprender'], ['Praticar', 'Practise', 'study', 'pratica', '#praticar'], ['Matérias', 'Subjects', 'study', 'study', '#disciplinas'], ['Perguntar', 'Ask', 'study', 'nex', '#nex']], dentro: [['Dúvidas', 'Questions', 'freelancer', 'estudo', '#estudo', '', 'nex']] },
+    { id: 'trabalhos', nome: 'Trabalhos', en: 'Jobs', subs: [['Os meus trabalhos', 'My jobs', 'freelancer', 'trabalhos', '#trabalhos', '', 'Os meus', 'Mine'], ['Pedidos abertos', 'Open requests', 'freelancer', 'pedidos', '#pedidos', '', 'Pedidos abertos', 'Requests']] },
+    { id: 'comunidade', nome: 'Comunidade', en: 'Community', subs: [['Publicações', 'Posts', 'freelancer', 'inicio', '#inicio'], ['Conversa geral', 'Open chat', 'study', 'social', '#conversa', '', 'Conversa', 'Chat'], ['Pessoas', 'People', 'freelancer', 'freelancers', '#freelancers'], ['Mensagens', 'Messages', 'freelancer', 'conversas', '#conversas']] },
+    { id: 'perfil', nome: 'Perfil', en: 'Profile', subs: [['O meu progresso', 'My progress', 'study', 'profile', '#perfil', '', 'Progresso', 'Progress'], ['Ranking da semana', 'Weekly ranking', 'study', 'rank', '#ranking', '', 'Ranking', 'Ranking'], ['O meu portefólio', 'My portfolio', 'freelancer', 'perfil', '#perfil', '', 'Portefólio', 'Portfolio']] }
   ];
   var PASTA = { site: '', study: 'pronex/', freelancer: 'pronex_link/' };
   var FLAG = {
@@ -31,16 +32,19 @@
   function entrada(o, t) { return t.id === 'estudar' ? t.subs[0] : t.subs.filter(function (s) { return s[2] === o.aqui; })[0] || t.subs[0]; }
   function liga(o, s, dentro, atual, classe) { return '<a' + (classe ? ' class="' + classe + '"' : '') + ' href="' + morada(o, s) + '"' + (s[2] === o.aqui && s[2] !== 'site' ? ' data-px="' + s[3] + '"' : '') + (atual ? ' aria-current="' + atual + '"' : '') + '>' + dentro + '</a>'; }
   var nome = function (o, x) { return o.lingua === 'en' ? (x.en || x[1]) : (x.nome || x[0]); };
+  // na linha do telemóvel mostra-se o nome curto (quando há); no computador, o inteiro. Só um dos dois está à vista
+  function nomes(o, s) { var c = s[o.lingua === 'en' ? 7 : 6]; return c && c !== nome(o, s) ? '<span class="n-l">' + nome(o, s) + '</span><span class="n-c">' + c + '</span>' : '<span>' + nome(o, s) + '</span>'; }
+  function todos(m) { return m.subs.concat(m.dentro || []); }
   function n(o, s) { return o.pontos ? o.pontos(s) : 0; }
   function abas(o, comIcone) {
     var t = T[o.lingua];
     return MENU.map(function (m) {
-      var soma = m.subs.reduce(function (a, s) { return a + n(o, s); }, 0), at = m.id === o.tab, d = (comIcone ? pxIco(m.id, 0, at) : '') + '<span>' + nome(o, m) + '</span>' + ponto(soma, t);
+      var soma = todos(m).reduce(function (a, s) { return a + n(o, s); }, 0), at = m.id === o.tab, d = (comIcone ? pxIco(m.id, 0, at) : '') + '<span>' + nome(o, m) + '</span>' + ponto(soma, t);
       return m.id === 'inicio' ? '<a data-tab="inicio" href="' + casa(o) + '"' + (at ? ' aria-current="' + (o.sub ? 'true' : 'page') + '"' : '') + '>' + d + '</a>' : liga(o, entrada(o, m), d, at ? 'true' : '').replace('<a', '<a data-tab="' + m.id + '"');
     }).join('');
   }
   // os ecrãs de todas as partes estão no menu; à vista ficam os da parte aberta e, ao passar o rato por outra, os dessa
-  function filhos(o) { return MENU.map(function (m) { return '<span class="pxn-g" data-de="' + m.id + '"' + (m.id === o.tab ? '' : ' hidden') + '>' + m.subs.map(function (s) { return liga(o, s, '<span>' + nome(o, s) + '</span>' + ponto(n(o, s), T[o.lingua]), s[3] === o.sub && m.id === o.tab ? 'page' : ''); }).join('') + '</span>'; }).join(''); }
+  function filhos(o) { return MENU.map(function (m) { return '<span class="pxn-g" data-de="' + m.id + '"' + (m.id === o.tab ? '' : ' hidden') + '>' + m.subs.map(function (s) { return liga(o, s, nomes(o, s) + ponto(n(o, s) + (m.dentro || []).reduce(function (a, d) { return a + (d[6] === s[3] ? n(o, d) : 0); }, 0), T[o.lingua]), s[3] === o.sub && m.id === o.tab ? 'page' : ''); }).join('') + '</span>'; }).join(''); }
   function topo(o) {
     var t = T[o.lingua], b = function (id, rot, ic, c, x) { return '<button type="button"' + (c ? ' class="' + c + '"' : '') + ' data-pxa="' + id + '" aria-label="' + rot + '"' + (x || '') + '>' + pxIco(ic) + '</button>'; };
     return '<div class="pxh-b"><a class="pxh-l" href="' + casa(o) + '" aria-label="' + t.ini + '"><img src="' + o.raiz + 'comum/logo-p.webp" width="30" height="44" alt="">' + g.pxNome() + '</a><nav class="pxh-n" id="snav" aria-label="' + t.menu + '">' + abas(o) + '</nav><div class="pxh-a">'
@@ -52,7 +56,7 @@
   function gaveta(o) {
     var t = T[o.lingua];
     return '<div class="pxgav-t"><a class="pxh-l" href="' + casa(o) + '" aria-label="' + t.ini + '"><img src="' + o.raiz + 'comum/logo-p.webp" width="30" height="44" alt="">' + g.pxNome() + '</a><button type="button" class="pxgav-x" data-pxa="fechar" aria-label="' + t.fecha + '">' + pxIco('fechar', 20) + '</button></div>'
-      + MENU.map(function (m) { return '<details name="pxgav"' + (m.id === o.tab ? ' open' : '') + '><summary>' + nome(o, m) + pxIco('baixo', 20) + '</summary><ul>' + m.subs.map(function (s) { return '<li>' + liga(o, s, nome(o, s), s[3] === o.sub && m.id === o.tab ? 'page' : '') + '</li>'; }).join('') + '</ul></details>'; }).join('')
+      + MENU.map(function (m) { return '<details name="pxgav"' + (m.id === o.tab ? ' open' : '') + '><summary>' + nome(o, m) + pxIco('baixo', 20) + '</summary><ul>' + todos(m).map(function (s) { return '<li>' + liga(o, s, nome(o, s), s[3] === (o.ecra || o.sub) && m.id === o.tab ? 'page' : '') + '</li>'; }).join('') + '</ul></details>'; }).join('')
       + '<div class="pxgav-p">' + (o.outra ? '<a href="' + o.outra + '" hreflang="' + (o.lingua === 'en' ? 'pt' : 'en') + '" lang="' + (o.lingua === 'en' ? 'pt' : 'en') + '">' + FLAG[o.lingua === 'en' ? 'pt' : 'en'] + t.outra + '</a>' : '') + '<button type="button" data-pxa="tema">' + pxIco('sol', 18) + (o.lingua === 'en' ? 'Theme' : 'Tema') + '</button><button type="button" data-pxa="movimento">' + pxIco('raio', 18) + '<span class="mv-l">' + t.mliga + '</span><span class="mv-d">' + t.mdesl + '</span></button><button type="button" data-pxa="volta">' + pxIco('mapa', 18) + t.volta + '</button><button type="button" data-pxa="instalar">' + pxIco('telemovel', 18) + t.inst + '</button></div>'
       + '<div class="pxgav-qr" aria-hidden="true"><img src="' + o.raiz + 'pronex/icons/qr.png" alt="" width="150" height="150" loading="lazy"><b>' + t.app + '</b></div>';
   }

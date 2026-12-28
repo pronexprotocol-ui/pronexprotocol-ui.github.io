@@ -19,7 +19,7 @@
     var v = norm(q).trim(), P = v.split(/\s+/), en = o.lingua === 'en', app = o.base + (o.study || 'pronex/'), R = [], tem = function (t) { t = ' ' + t.replace(/[^a-z0-9]+/g, ' '); return P.every(function (w) { return t.indexOf(' ' + w) >= 0; }); };   // cada palavra escrita tem de começar uma palavra do texto
     var junta = function (g, t, s, p, h, chaves) { var a = norm(t), c = a + ' ' + norm(s) + ' ' + norm(chaves); if (!tem(c)) return; R.push({ g: g, t: t, s: s, p: p, h: h, n: a.indexOf(v) === 0 ? 0 : tem(a) ? 1 : 4 }); };
     var gE = en ? 'Screens' : 'Ecrãs', gM = en ? 'Subjects' : 'Matérias', gA = en ? 'Lessons' : 'Aulas', gS = en ? 'Website' : 'Site';
-    pxBarra.MENU.forEach(function (t) { t.subs.forEach(function (s) { if (s[2] !== 'site') junta(gE, en ? s[1] : s[0], en ? t.en : t.nome, t.id, s[2] === 'study' ? app + s[4] : o.base + 'pronex_link/' + s[4], ''); }); });
+    pxBarra.MENU.forEach(function (t) { t.subs.concat(t.dentro || []).forEach(function (s) { if (s[2] !== 'site') junta(gE, en ? s[1] : s[0], en ? t.en : t.nome, t.id, s[2] === 'study' ? app + s[4] : o.base + 'pronex_link/' + s[4], ''); }); });
     DENTRO.forEach(function (x) { junta(gE, x[0], '', x[3], x[2][0] === '#' ? app + x[2] : o.base + x[2], x[1]); });
     Object.keys(MAT).forEach(function (d) { junta(gM, MAT[d], '', d, app + '#disciplina/' + d, d === 'teologia' ? 'religiao moral' : d === 'hca' ? 'hca arte' : ''); });
     Object.keys(D.aulas).forEach(function (d) { D.aulas[d].forEach(function (a) { junta(gA, a[1], MAT[d] || '', d, app + '#aula/' + d + '/' + a[0], (a[2] || '') + ' ' + (a[3] || '')); }); });
