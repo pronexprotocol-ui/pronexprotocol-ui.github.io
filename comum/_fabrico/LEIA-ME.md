@@ -24,6 +24,7 @@ O desenho atual é o da 9.5 (27-12-2026): figuras 3D de cor sólida com muito po
 | `arranque.mjs` | a imagem que o iPhone mostra ao abrir | `comum/marca/arranque-*.png` |
 | `partilha.mjs` | a imagem que aparece ao partilhar uma ligação | `fonte/imagens/og-9*.jpg` |
 | `ecras.mjs` | as fotografias da app para as lojas e para a instalação | `comum/marca/ecra-*.png` |
+| `lojas.mjs` | as oito imagens para o Google Play e a App Store (1080 × 1920) e a imagem de destaque (1024 × 500) | `fonte/_nao-publicar/lojas/` |
 | `icones.mjs` | os ícones (biblioteca Phosphor) | `comum/icones.js` |
 
 ## Antigo (até à 8.4, já não se usa)
