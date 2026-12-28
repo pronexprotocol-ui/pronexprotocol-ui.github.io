@@ -238,8 +238,8 @@ V 2 Rubens dirigia uma grande oficina, onde ajudantes pintavam partes dos quadro
 - A sinfonia | é música de orquestra, sem história cantada em cena.
 - O auto vicentino | é teatro falado, de Gil Vicente, no século XVI.
 = A obra é o Orfeu. A ópera é a arte barroca por excelência, porque junta todas as outras no mesmo palco.
-? 3 No Teatro Olímpico e nos teatros à italiana, o palco tem ruas pintadas que parecem não acabar. Que invenção do Renascimento usam os cenógrafos?
-+ A perspetiva linear | as linhas pintadas fogem para um ponto ao fundo.
+? 3 No Teatro Olímpico e nos teatros à italiana, o palco tem ruas falsas que parecem não acabar. Que invenção do Renascimento usam os cenógrafos?
++ A perspetiva linear | as linhas do cenário fogem para um ponto ao fundo.
 - O contrapposto | é uma pose do corpo.
 - A cera perdida | é uma técnica de escultura em bronze.
 - A técnica do vitral | usa vidro e chumbo.
@@ -262,7 +262,7 @@ V 1 Na igreja barroca, o teto pintado pode dar a ilusão de que se abre para o c
 ? 2 Nicolau Nasoni, italiano, desenhou uma torre com mais de 75 metros que se vê de todo o Porto. Que torre é?
 + A Torre dos Clérigos | foi terminada em 1763.
 - A Torre de Belém | é manuelina e fica em Lisboa.
-- A Torre dos Sineiros | não é uma obra de Nasoni.
+- A Torre da Universidade de Coimbra | é do arquiteto romano António Canevari.
 - A Torre de Menagem de Beja | é medieval e militar.
 = Nasoni marcou o Barroco do Norte. Também se lhe atribui a frente do Palácio de Mateus, em Vila Real.
 ? 3 D. João V manda vir de Roma, já montada e benzida pelo papa, uma capela inteira. O que mostra esta encomenda?
@@ -374,7 +374,7 @@ V 2 No plano da Baixa Pombalina, muitas peças, como portas e cantarias, eram fe
 = Winckelmann admirava nos gregos uma «nobre simplicidade». Pensava-se então que as estátuas antigas eram brancas; hoje sabe-se que eram pintadas.
 F 1 Na pintura neoclássica, a cor e a pincelada são mais importantes do que o desenho.
 = Manda o desenho: contornos nítidos e superfície lisa, sem marcas de pincel. A pincelada à vista é um gosto romântico.
-? 3 Napoleão faz-se pintar por David a atravessar os Alpes num cavalo empinado. Na verdade, foi de mula e com bom tempo. O que nos ensina esta diferença?
+? 3 David pinta Napoleão a atravessar os Alpes num cavalo empinado. Na verdade, ele foi de mula e com bom tempo. O que nos ensina esta diferença?
 + Que a pintura também é propaganda | mostra o chefe como ele quer ser lembrado.
 - Que David nunca pintava pessoas reais | foi o pintor oficial de Napoleão.
 - Que o quadro é um documento exato | o próprio Napoleão pediu um retrato ideal.

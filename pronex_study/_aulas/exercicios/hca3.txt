@@ -45,8 +45,8 @@ V 2 Millet pinta camponeses com uma dignidade que antes se dava a figuras religi
 - Porque usava pedra já cortada pelos romanos | não tinha paredes de pedra.
 - Porque não tinha teto | tinha uma grande cobertura de vidro.
 = É pré-fabricação: módulos repetidos, transportados de comboio. Foi feito para a Grande Exposição de 1851.
-? 1 Em 1889, muitos artistas assinaram um protesto contra uma torre de ferro com 300 metros, em Paris. Que torre era?
-+ A Torre Eiffel | foi feita para a Exposição Universal.
+? 1 Em 1887, muitos artistas assinaram um protesto contra uma torre de ferro de 300 metros que se ia construir em Paris. Que torre era?
++ A Torre Eiffel | foi feita para a Exposição Universal de 1889.
 - A Torre de Pisa | é medieval, de mármore, em Itália.
 - O Big Ben | é a torre do relógio do Parlamento de Londres.
 - O Arco do Triunfo | é de pedra e do tempo de Napoleão.
@@ -95,9 +95,9 @@ V 2 Millet pinta camponeses com uma dignidade que antes se dava a figuras religi
 %img berco | Mulher sentada olha para um bebé que dorme num berço coberto por um véu branco transparente. | Berthe Morisot, O Berço, 1872
 ? 2 Berthe Morisot participou nas exposições impressionistas desde a primeira. Porque pintou mais interiores e jardins do que cafés e bailes?
 + Porque uma mulher da burguesia não ia sozinha a esses lugares | pintou o mundo a que tinha acesso.
-- Porque a técnica impressionista só serve para interiores, segundo os críticos | nasceu ao ar livre.
-- Porque não conhecia os outros pintores do grupo nem as suas exposições | expunha com eles e era cunhada de Manet.
-- Porque o Salão oficial a obrigava a escolher temas domésticos e pequenos | deixou de expor lá.
+- Porque a técnica impressionista só servia para interiores | nasceu ao ar livre.
+- Porque não conhecia os outros pintores do grupo | expunha com eles e era cunhada de Manet.
+- Porque o Salão oficial a obrigava a escolher temas da casa | deixou de expor lá.
 = A escolha dos temas depende também de quem pode estar onde. O véu, em duas ou três passagens de branco, mostra a sua técnica.
 %img aula-danca | Bailarinas de branco espalhadas por uma sala, muitas de costas ou distraídas, à volta de um professor idoso com um bastão. | Edgar Degas, A Aula de Dança, 1874
 ? 3 Umas bailarinas coçam-se, outras esperam, e a cena parece cortada nas margens. De onde vem este modo de enquadrar?
@@ -115,7 +115,7 @@ V 2 Millet pinta camponeses com uma dignidade que antes se dava a figuras religi
 - A luz do museu | ilumina, mas não faz a mistura.
 = É o pontilhismo, ou divisionismo. Seurat leu estudos científicos sobre a cor e aplicou-os com método.
 %img jogadores | Dois homens de chapéu jogam às cartas, frente a frente, numa mesa pequena, com uma garrafa ao centro. | Paul Cézanne, Os Jogadores de Cartas, c. 1890-1895
-? 2 Os corpos destes jogadores parecem feitos de cilindros e de blocos. Que movimento vai partir daqui, vinte anos depois?
+? 2 Os corpos destes jogadores parecem feitos de cilindros e de blocos. Que movimento vai partir daqui, no início do século XX?
 + O Cubismo | Picasso e Braque estudaram Cézanne.
 - O Surrealismo | parte do sonho e do inconsciente.
 - A Pop Art | parte da publicidade e do consumo.
