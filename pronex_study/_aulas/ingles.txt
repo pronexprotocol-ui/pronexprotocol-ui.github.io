@@ -1878,3 +1878,20 @@ A última pergunta pede o texto inteiro. Escolhe a opção que serve ao princíp
 ! Em is believed to have been stolen há duas passivas: believed e stolen.
 ~ Na pergunta global, afasta-te do texto: que quadro se vê do outro lado da sala?
 
+@x-550-simulada
+? Em que parte do exame perdes mais tempo?
+# Como é a prova
+A prova escrita tem três partes. Parte A: ouves dois textos. Parte B: uso da língua e leitura. Parte C: um e-mail e um texto de opinião. São 105 minutos, com 30 de tolerância. Cada item das Partes A e B vale 8 pontos.
+| Parte | O que pede | Como te preparas
+| A | Ouvir e escolher | Lê as opções antes de ouvir
+| B | Completar, ligar parágrafos, encontrar sinónimos | Procura as palavras que ligam as frases
+| C | E-mail de 60 a 80 palavras e texto de 160 ou mais | Faz um plano de quatro linhas
+# Itens que não contam todos
+Em 2026, a Parte B tinha quatro itens dos quais só contavam os dois melhores. Responde aos quatro: não perdes nada e ganhas margem.
+= Uma frase que falta
+1. O texto diz: ___ Within a month, there were forty.
+2. «Forty» de quê? Falta um número antes.
+3. She asked five friends to cook a little more.
+4. De cinco passaram a quarenta: a frase encaixa.
+! Responder à Parte A sem ler primeiro as opções: ouves tudo e não sabes o que procurar.
+~ Uma prova simulada é um ensaio geral: serve para descobrires o que te falta antes do dia.

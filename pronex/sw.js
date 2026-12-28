@@ -62,6 +62,7 @@ const RESTO = [
   './js/instr/verbos.js',
   './js/instr/portugues.js',
   './js/instr/ingles.js',
+  './js/instr/falar.js',
   './js/instr/desenho.js',
   './js/instr/biblia.js',
   './js/instr/modelo3d.js',

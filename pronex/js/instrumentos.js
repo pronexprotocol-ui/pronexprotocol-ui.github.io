@@ -11,6 +11,7 @@ const INSTR = (() => {
     filosofia: ['Testar argumento', 'cartoes', 'Escreves as frases e vês se a conclusão se segue delas', 'argumento'],
     portugues: ['Verbos e funções', 'texto', 'Conjuga um verbo e descobre a função de um grupo de palavras', 'verbos,portugues'],
     ingles: ['Dicionário', 'livro', 'O que quer dizer cada palavra, em inglês e em português', 'ingles'],
+    falar: ['Falar inglês', 'megafone', 'Gravas a tua voz e comparas com o modelo', 'falar'],   // 9.6: não é de uma matéria; abre-se em Praticar, em Inglês
     desenho: ['Folha de desenho', 'quadro', 'Desenha com guias de perspetiva, proporção e terços', 'desenho'],
     teologia: ['Citações da Bíblia', 'marcador', 'Passagens por tema, com o que querem dizer', 'biblia'],
     modelacao3d: ['Peça para mexer', 'modelacao3d', 'Vértices, arestas e faces numa peça que roda', 'modelo3d'],
