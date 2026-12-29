@@ -258,6 +258,7 @@ async function sessao(u, disc) {
     if (s.fim) break;
     let acao = '';
     // Como um aluno: escolhe; escreve e verifica (até 2 tentativas) e depois vê a resposta-modelo; conclui as tarefas; no código, pede a solução.
+    if (!s.opt && !s.fb && await page.locator('.zn-b:not([disabled])').count()) { await page.locator('.zn-b:not([disabled])').first().click({ timeout: 2000 }).catch(() => {}); await page.locator('#xd-zr').click({ timeout: 2000 }).catch(() => {}); acao = 'tocar na 1.ª zona'; }
     if (s.opt && !s.fb) { await page.locator('.xdopt:not([disabled])').first().click({ timeout: 2000 }).catch(() => {}); acao = 'escolher a 1.ª opção'; }
     else if (s.ta && s.check && tentativas < 2) { tentativas++; await page.fill('#xd-ta', 'Resposta de ensaio: explico o conceito com as palavras da matéria e dou um exemplo concreto.').catch(() => {}); await page.click('#xd-check').catch(() => {}); acao = 'resposta escrita'; }
     else if (s.give) { await page.click('#xd-give').catch(() => {}); acao = 'ver a resposta-modelo'; }
