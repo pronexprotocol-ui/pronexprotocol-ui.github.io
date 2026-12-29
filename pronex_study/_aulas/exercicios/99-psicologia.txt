@@ -127,7 +127,7 @@
 - lt | o lobo temporal trata os sons.
 - lo | pode ver pior, mas quem anda às escuras não cambaleia assim.
 - tr | mantém a respiração; com muito mais álcool, também fica em perigo.
-= Duas alterações diferentes, duas zonas diferentes. É por isso que a polícia manda andar sobre uma linha.
+= Duas alterações diferentes, duas zonas diferentes. O mesmo álcool atinge as duas ao mesmo tempo.
 %zona cer-lobos | lf lp lt lo cb tr | O cérebro visto do lado esquerdo, com a testa à esquerda. As zonas têm cores diferentes: quatro grandes, em cima, e duas mais pequenas, por baixo. | O cérebro visto do lado esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
 ? 3 Num acidente, uma pequena lesão deixa uma pessoa em coma e a precisar de uma máquina para respirar. Toca na zona que explica melhor que uma lesão tão pequena seja tão grave.
 + tr | o tronco cerebral controla a respiração, o coração e o estar acordado, tudo num espaço pequeno.

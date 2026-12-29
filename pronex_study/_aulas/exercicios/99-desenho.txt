@@ -304,7 +304,7 @@
 - ir | a íris regula a quantidade de luz.
 = Quando desenhas de observação, os olhos saltam de ponto em ponto para pôr cada pormenor na fóvea.
 %zona des-olho | co ir cr re fo pc | Um olho cortado ao meio, visto de lado, com a parte da frente à esquerda. À direita sai um cordão. | Corte do olho. Desenho da PRONEX.
-? 3 Fechas o olho esquerdo e olhas com o direito para uma cruz. Um ponto preto, um pouco ao lado, desaparece quando aproximas a folha, e o papel parece branco. Toca no sítio onde caiu a imagem do ponto.
+? 3 Fechas o olho esquerdo e olhas com o direito para uma cruz. Um ponto preto, um pouco à direita da cruz, desaparece quando aproximas a folha, e o papel parece branco. Toca no sítio onde caiu a imagem do ponto.
 + pc | onde sai o nervo ótico não há recetores; o cérebro preenche a falha com o branco à volta.
 - fo | a fóvea está ocupada com a cruz, para onde olhas.
 - re | aqui há recetores: o ponto via-se, embora menos nítido.
