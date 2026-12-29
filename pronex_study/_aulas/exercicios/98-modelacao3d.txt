@@ -1,0 +1,354 @@
+// 9.8 · Modelação 3D: perguntas difíceis (nível 3). As contagens de geometria foram confirmadas no Blender (ver confere98_3d.py).
+@ m1 c-malha
+? 3 Uma malha fechada, sem pegas, tem 12 vértices e 20 faces triangulares. Quantas arestas tem?
++ 30 | V − A + F = 2 dá 12 − A + 20 = 2; ou 20 × 3 ÷ 2, porque cada aresta serve duas faces.
+- 32 | somaste vértices e faces e esqueceste o 2 da fórmula.
+- 60 | contaste cada aresta duas vezes: é partilhada por duas faces.
+- 34 | o 2 subtrai-se: A = V + F − 2.
+= Numa malha fechada sem pegas, V − A + F = 2. Quando a conta não bate certo, há um buraco ou geometria a mais.
+? 3 Um cilindro tem 32 faces de quatro lados à volta e duas tampas feitas com um só n-gon de 32 lados. Quantos triângulos conta a placa gráfica?
++ 124 | 32 quads dão 64 triângulos e cada tampa dá 32 − 2 = 30: 64 + 60.
+- 128 | contaste 32 triângulos por tampa, mas um n-gon de n lados dá n − 2.
+- 96 | contaste só uma tampa de 32 e os 64 dos lados.
+- 66 | contaste cada tampa como um só triângulo.
+= Um quad vale 2 triângulos e um n-gon de n lados vale n − 2. É em triângulos que se mede o peso de um modelo num jogo.
+
+@ m2 c-interface
+? 3 Fizeste um Bevel com 2 segmentos e, a seguir, um Inset. Agora percebes que o Bevel precisava de 4 segmentos. O que fazes?
++ Desfaço as duas operações e repito-as | os valores de uma operação de malha já confirmada não ficam guardados.
+- Carrego em F9 e mudo os segmentos do Bevel | F9 ajusta só a última operação, que é o Inset.
+- Mudo os segmentos no separador Item da barra N | aí só estão as transformações do objeto.
+- Procuro Bevel no F3 e altero o que já existe | F3 faz um Bevel novo por cima do antigo.
+= Depois de fazeres outra coisa, a operação anterior deixa de ser ajustável. Quando prevês mudar de ideias, usa o modificador Bevel.
+
+@ m2 c-ficheiros
+? 3 O cubo usa o material Ouro e mais nenhum objeto o usa. No mesmo slot, trocas Ouro por Prata, gravas, fechas o Blender e abres o ficheiro. O que encontras?
++ Só Prata | Ouro ficou sem utilizadores e não foi gravado.
+- Os dois, com Prata no cubo | seria assim se Ouro tivesse Fake User ou outro objeto a usá-lo.
+- Ouro outra vez no cubo | a troca ficou gravada no ficheiro.
+- Só Ouro, à espera de ser atribuído | é ao contrário: grava-se o que está a ser usado.
+= Um bloco de dados sem utilizadores perde-se ao gravar. O escudo (Fake User) guarda o que ainda não usas.
+
+@ m3 c-transf
+? 3 Um cubo tem Scale (1, 1, 3) por aplicar. Em Edit Mode fazes um Bevel de 0,1 m nas arestas do topo. Que medidas tem o chanfro na cena?
++ 0,1 m na horizontal e 0,3 m na vertical | o Bevel mede-se antes da escala, que depois o estica em Z.
+- 0,1 m na horizontal e 0,1 m na vertical | seria assim com a escala aplicada.
+- 0,3 m na horizontal e 0,3 m na vertical | a escala só é 3 no eixo Z.
+- 0,1 m na horizontal e 0,03 m na vertical | a escala multiplica, não divide.
+= Com Ctrl A › Scale antes do Bevel, o chanfro sai igual nas duas direções. O mesmo vale para Inset, Solidify e física.
+
+@ m3 c-pivo
+? 3 Vistos de cima, há um cubo em (0, 0) e outro em (4, 0), ambos selecionados. Com o pivô em Median Point, rodas 90° no sentido contrário ao dos ponteiros do relógio. Onde fica o segundo cubo?
++ (2, 2) | o ponto médio é (2, 0); o cubo está 2 m à direita dele e passa para 2 m à frente.
+- (4, 0) | só fica no mesmo sítio com Individual Origins.
+- (0, 4) | seria assim com o pivô na origem do mundo.
+- (2, −2) | é o sítio onde fica o primeiro cubo.
+= O pivô decide o centro da rotação. Com Median Point, os objetos giram à volta do ponto médio da seleção.
+
+@ m3 c-hierarquia
+? 3 Uma janela tem 500 vértices. Fazes 19 cópias com Alt D e, em Edit Mode, alargas uma delas. O que acontece?
++ Mudam as 20, e há uma só malha de 500 vértices | as cópias partilham os dados da malha.
+- Muda só essa, e há 20 malhas de 500 vértices | é o que acontece com Shift D.
+- Mudam as 20, e há 20 malhas de 500 vértices | se mudam todas é porque a malha é a mesma.
+- Muda só essa, e há uma só malha de 500 vértices | com uma só malha, a alteração tem de aparecer em todas.
+= Alt D poupa memória e mantém tudo igual. A escala e a posição de cada objeto continuam a ser só dele.
+
+@ m4 c-extrude
+? 3 Num cubo, extrudes a face de cima e, sem mudar a seleção, voltas a extrudir. Quantos vértices, arestas e faces tem?
++ 16, 28 e 14 | cada extrusão junta 4 vértices, 8 arestas e 4 faces a 8, 12 e 6.
+- 16, 28 e 16 | juntaste 5 faces por extrusão, mas a face de cima não é nova: sobe.
+- 12, 20 e 10 | é o resultado de uma só extrusão.
+- 16, 24 e 14 | faltam as arestas verticais de uma das extrusões.
+= Confirma com V − A + F: 16 − 28 + 14 = 2, como em qualquer malha fechada sem pegas.
+? 3 Na face de cima de um cubo carregas em E e cancelas com Esc. Voltas a carregar em E e sobes 1 m. Depois fazes Merge by Distance em tudo. Quantos vértices ficam?
++ 12 | o Merge junta os 4 que a extrusão cancelada deixou sobrepostos: 8 + 4.
+- 16 | é o número antes do Merge, com 4 vértices repetidos.
+- 8 | a segunda extrusão acrescenta 4 vértices que ficam 1 m acima.
+- 20 | houve duas extrusões, não três.
+= Esc cancela o movimento, não a extrusão. Se cancelares, desfaz logo com Ctrl Z.
+
+@ m4 c-normais
+? 3 Fazes o interior de uma sala a partir de um cubo, com a câmara lá dentro. Com Face Orientation ligado, vês as paredes a vermelho. O que fazes antes de a levar para um motor de jogo?
++ Viro as normais para dentro, com Ctrl Shift N | é o lado de dentro que se vai ver, e o motor esconde as costas das faces.
+- Recalculo as normais para fora, com Shift N | já estão para fora: é por isso que as vês a vermelho.
+- Ligo Shade Smooth em todas as paredes da sala | muda o sombreado, não o lado da face.
+- Junto os vértices repetidos com Merge by Distance | não há repetidos; o problema é o lado das faces.
+= Vermelho quer dizer que olhas para as costas da face. Num objeto visto por fora, as normais vão para fora; numa sala vista por dentro, para dentro.
+
+@ m5 c-bridge
+? 3 Um buraco tem um contorno com 15 vértices e o Grid Fill dá erro. Como o fechas só com quads?
++ Subdivido uma aresta do contorno e repito o Grid Fill | passa a ter 16 vértices, um número par.
+- Uso Alt F e depois Subdivide sobre as novas faces | Alt F preenche com triângulos.
+- Carrego em F com o contorno todo selecionado | fica uma só face com 15 lados.
+- Uso Bridge Edge Loops com o contorno selecionado | o Bridge liga dois contornos, e aqui só há um.
+= O Grid Fill precisa de um número par de vértices para formar uma grelha. Um vértice a mais numa aresta não muda a forma.
+
+@ m6 c-pilha
+? 3 Uma parede tem um Bevel e, por baixo dele na pilha, um Boolean que abre a janela. As arestas da janela ficam vivas e as da parede ficam chanfradas. Como chanfras as duas?
++ Arrasto o Bevel para baixo do Boolean | assim chanfra o resultado, já com a janela aberta.
+- Aplico o Bevel e deixo o Boolean por aplicar | a janela continua a ser aberta depois do chanfro.
+- Aumento os segmentos do Bevel que já lá está | chanfra melhor as mesmas arestas, não as novas.
+- Junto um Mirror entre o Bevel e o Boolean | espelha a parede e não chanfra a janela.
+= A pilha avalia-se de cima para baixo: cada modificador só vê o que os de cima fizeram.
+? 3 Um cubo tem Array com 3 cópias afastadas e, a seguir, Subdivision Surface com 1 nível. Quantas faces tem o resultado?
++ 72 | 3 cubos de 6 faces são 18, e cada nível multiplica por 4.
+- 24 | é um só cubo com 1 nível: falta contar as cópias.
+- 54 | multiplicaste por 3 duas vezes; a subdivisão multiplica por 4.
+- 288 | contaste 2 níveis de subdivisão.
+= Array multiplica pelo número de cópias, Subdivision por 4 em cada nível. Com muitas cópias, vale a pena baixar o nível na vista.
+
+@ m6 c-subsurf
+? 3 Um cubo tem Subdivision Surface com Levels Viewport 2 e Render 3. Quantas faces tem na imagem final?
++ 384 | 6 × 4 × 4 × 4: no render conta o nível 3.
+- 96 | é o que vês na vista 3D, com 2 níveis.
+- 72 | cada nível multiplica por 4; não se soma nem se multiplica por 3.
+- 1536 | são 4 níveis: contaste um a mais.
+= Cada nível multiplica as faces por 4. Usa-se um nível baixo na vista, para trabalhar depressa, e um mais alto no render.
+
+@ m7 c-limpeza
+? 3 Uma peça de relógio foi modelada à escala real, com pormenores de 0,05 mm. Fazes Merge by Distance em tudo com 0,0001 m. O que acontece?
++ Os pormenores fundem-se | 0,0001 m são 0,1 mm, mais do que os 0,05 mm dos pormenores.
+- Só se juntam os vértices repetidos | seria assim com uma distância menor do que o pormenor mais fino.
+- Não acontece nada, por ser um valor tão pequeno | é pequeno para uma casa, não para uma peça de relógio.
+- Apaga-se a geometria solta que houver | isso é o Delete Loose.
+= A distância compara-se sempre com o tamanho da peça. Em peças muito pequenas, baixa-a ou trabalha a uma escala maior.
+
+@ m8 c-vidro
+? 3 De frente, um material reflete ((n − 1) / (n + 1))² da luz. O vidro, com n = 1,5, reflete 4 %. Quanto reflete um diamante, com n = 2,4?
++ 17 % | 1,4 ÷ 3,4 dá 0,41, e 0,41 ao quadrado dá 0,17.
+- 41 % | falta elevar ao quadrado.
+- 6 % | multiplicaste os 4 % pela razão dos índices; a relação não é proporcional.
+- 34 % | duplicaste em vez de elevar ao quadrado.
+= É por isso que o diamante brilha muito mais do que o vidro. No Blender basta escrever o IOR: o Principled BSDF faz esta conta.
+
+@ m9 c-uv
+? 3 Um cubo tem 12 arestas e 6 faces. Para o abrir numa só ilha plana, em quantas arestas tens de marcar costura?
++ 7 | para 6 faces ficarem ligadas bastam 5 arestas; as outras 7 cortam-se.
+- 5 | são as arestas que ficam por cortar, a unir as faces.
+- 12 | com todas cortadas, cada face fica numa ilha.
+- 6 | ficavam 6 arestas unidas, e uma face não chegava a assentar no plano.
+= Uma ilha aberta é uma árvore de faces: 6 faces, 5 ligações. Com menos cortes não se estende sem esticar; com mais, parte-se em ilhas.
+? 3 Uma parede com 4 m de largura ocupa 2048 píxeis da textura. Uma porta com 1 m aparece ao lado e deve ter a mesma nitidez. Que largura lhe dás na textura?
++ 512 píxeis | 2048 ÷ 4 são 512 píxeis por metro, e a porta tem 1 m.
+- 2048 píxeis | ficava quatro vezes mais nítida do que a parede.
+- 1024 píxeis | são 1024 píxeis por metro: o dobro da parede.
+- 256 píxeis | ficava com metade da nitidez da parede.
+= A densidade de texels são píxeis por metro. Mantê-la igual evita que uma peça pareça desfocada ao lado de outra.
+
+@ m13 c-keyframes
+? 3 Uma animação tem 96 fotogramas e foi feita a 24 fps. No fim mudas a cena para 30 fps, sem mexer nas chaves. O que acontece?
++ Fica mais rápida: passa de 4 s para 3,2 s | os mesmos 96 fotogramas passam a 30 por segundo.
+- Fica mais lenta: passa de 4 s para 5 s | há mais fotogramas por segundo, por isso acaba antes.
+- Fica igual, com 4 s e mais fluida | as chaves estão presas aos fotogramas, não aos segundos.
+- Perde os últimos 24 fotogramas | nenhuma chave se apaga ao mudar a cadência.
+= A cadência decide-se antes de animar. Mudá-la depois muda a duração de tudo.
+? 3 Um cubo tem chaves de posição em X = 0 no fotograma 1 e em X = 4 m no fotograma 49, com interpolação linear. Onde está no fotograma 13?
++ 1 m | passaram 12 dos 48 intervalos, um quarto do caminho.
+- 1,08 m | dividiste 13 por 48; o movimento começa no fotograma 1, não no 0.
+- 2 m | é a posição do fotograma 25, a meio.
+- 0,6 m | seria perto disso com Bezier, que arranca devagar.
+= Conta intervalos: 49 − 1 = 48 e 13 − 1 = 12. Com Bezier, a opção por omissão, o cubo ainda estaria mais atrás.
+
+@ m10 c-luzes
+? 3 Uma cena tem só uma luz Point, a 2 m da peça. Afasta-la para 4 m sem mudar a potência. Que valor de Exposure devolve à peça o brilho que tinha?
++ 2 | ao dobro da distância chega um quarto da luz, e 2² = 4 compensa.
+- 1 | multiplica só por 2, e a luz caiu para um quarto.
+- 4 | multiplica por 16: ficava quatro vezes mais clara do que antes.
+- 0,5 | multiplica por 1,4, longe dos 4 que são precisos.
+= A luz cai com o quadrado da distância, e cada unidade de Exposure duplica a intensidade da imagem.
+
+@ m10 c-tres-pontos
+? 3 Num retrato, a sombra do nariz tem o bordo recortado. Queres esse bordo esbatido, com a luz a vir do mesmo lado. O que mudas?
++ Aumento o tamanho da luz principal | uma fonte maior faz uma passagem mais larga entre luz e sombra.
+- Aumento a potência da luz de preenchimento | clareia a sombra, mas o bordo continua recortado.
+- Afasto a luz principal na mesma direção | vista da cara fica mais pequena, e o bordo ainda mais duro.
+- Baixo a temperatura de cor da luz principal | muda a cor para mais quente, não a dureza.
+= A dureza depende do tamanho aparente da fonte. Para a suavizar, aumenta-se a luz ou aproxima-se.
+
+@ m10 c-camara
+? 3 Uma câmara com sensor de 36 mm de largura tem de apanhar 90° na horizontal. O campo de visão é 2 · atan(sensor ÷ (2 · f)). Que focal usas?
++ 18 mm | metade de 90° é 45°, cuja tangente é 1: 36 ÷ (2 · f) = 1.
+- 36 mm | dá 53°: é a focal igual à largura do sensor.
+- 50 mm | dá 40°, a focal por omissão do Blender.
+- 9 mm | dá 127°, uma grande angular extrema.
+= Quanto menor a focal, maior o campo de visão. Uma grande angular serve para interiores e deforma o que está perto dos bordos.
+? 3 Uma personagem está a 3 m de uma câmara com 35 mm. Recuas a câmara para 6 m e queres a personagem do mesmo tamanho na imagem. Que focal usas, e o que acontece ao fundo?
++ 70 mm, e o fundo parece mais perto | ao dobro da distância, o dobro da focal; a perspetiva fica mais comprimida.
+- 70 mm, e o fundo parece mais longe | recuar e fechar o ângulo aproxima o fundo.
+- 17,5 mm, e o fundo parece mais longe | uma focal menor deixava a personagem quatro vezes mais pequena.
+- 35 mm, e o fundo fica na mesma | com a mesma focal, a personagem ficava com metade do tamanho.
+= O tamanho na imagem depende da focal a dividir pela distância. A perspetiva depende só da distância: é por isso que o fundo muda.
+
+@ m11 c-motores
+? 3 Um render em Cycles com 128 amostras demora 2 minutos e tem o dobro do ruído que aceitas. Sem usar redução de ruído, quanto tempo precisas, mais ou menos?
++ 8 minutos | metade do ruído pede quatro vezes mais amostras: 512.
+- 4 minutos | com o dobro das amostras o ruído só baixa cerca de 30 %.
+- 16 minutos | oito vezes mais amostras é mais do que precisas.
+- 3 minutos | o tempo cresce com as amostras, que são quatro vezes mais.
+= O ruído desce com a raiz quadrada das amostras. Por isso se usa a redução de ruído (Denoise) em vez de subir as amostras sem fim.
+
+@ m11 c-publicar
+? 3 Uma animação tem 12 s a 25 fps, e cada imagem demora 40 s a calcular. Quanto demora o render?
++ 3 h 20 min | são 300 imagens × 40 s = 12 000 s.
+- 8 min | contaste 12 imagens, uma por segundo.
+- 2 h | contaste 180 imagens, 15 por segundo.
+- 5 h | contaste 60 s por imagem.
+= Faz-se esta conta antes de carregar em render. Em sequência de imagens, se a luz falhar a meio, continua-se a partir da última.
+
+@ m25 c-modular
+? 3 As peças do teu kit têm 2 m e a grelha também. Todas têm a origem num canto, menos uma parede, que a tem ao centro. Ao encaixá-la na grelha, o que acontece?
++ Fica desviada 1 m | metade da parede fica para cada lado do ponto da grelha.
+- Encaixa como as outras | encaixa-se a origem, e a desta está noutro sítio.
+- Fica desviada 2 m | seria uma peça inteira; a origem está a meio.
+- Fica rodada 90° em relação às outras | a origem não muda a orientação.
+= Num kit modular, todas as peças têm a origem no mesmo canto e à cota do pavimento. Corrige-se com o cursor no canto e Set Origin › Origin to 3D Cursor.
+? 3 Uma escada sobe 2,72 m com degraus iguais de 17 cm de altura e 28 cm de fundo. Fazes um degrau e repetes com Array. Que valores usas?
++ Count 16, com 0,28 m em Y e 0,17 m em Z | 2,72 ÷ 0,17 são 16 degraus, contando o primeiro.
+- Count 15, com 0,28 m em Y e 0,17 m em Z | Count já inclui o original: ficava a faltar um degrau.
+- Count 16, com 0,17 m em Y e 0,28 m em Z | trocas o fundo com a altura: ficava uma escada a pique.
+- Count 17, com 0,28 m em Y e 0,16 m em Z | os degraus ficavam com 16 cm, e a medida pedida é 17.
+= Usa Constant Offset, em metros, e não Relative Offset. Count é o número total de cópias, com a primeira incluída.
+
+@ n2 c-camera-match
+? 3 Uma fotografia foi tirada com 24 mm de focal, numa câmara com sensor de 24 mm de largura. No Blender deixas o sensor nos 36 mm. Que focal dá o mesmo enquadramento?
++ 36 mm | o ângulo depende de sensor ÷ focal: 24 ÷ 24 é igual a 36 ÷ 36.
+- 24 mm | com um sensor maior, a mesma focal apanha mais cena.
+- 16 mm | é a conta ao contrário: ainda abria mais o ângulo.
+- 48 mm | fechava demasiado o ângulo.
+= O mais seguro é copiar as duas medidas da câmara real, focal e largura do sensor.
+
+@ m11 c-shadow-catcher
+? 3 Renderizas um objeto com Shadow Catcher e Film › Transparent e gravas em JPEG. Ao pôr a imagem sobre a fotografia, aparece um retângulo à volta. O que falhou?
++ O JPEG não guarda a transparência | grava-se em PNG com RGBA.
+- O plano devia estar escondido no render | sem ele não havia sombra nenhuma.
+- Faltou pôr a luz do mundo a zero | o mundo pode iluminar sem aparecer no fundo.
+- A sombra só funciona sobre fundo branco | a sombra fica guardada no canal alfa, sobre qualquer fundo.
+= Confirma três coisas: Shadow Catcher no plano, Transparent no Film e PNG com RGBA na gravação.
+
+@ m14 c-12-principios
+? 3 Uma bola é atirada ao ar, sobe, abranda e volta a cair. Com Motion Paths ligado, vês um ponto por fotograma. Onde estão os pontos mais juntos?
++ Perto do ponto mais alto | a bola anda menos em cada fotograma quando abranda.
+- Perto do chão | é onde vai mais depressa, com os pontos mais afastados.
+- Em lado nenhum: estão todos à mesma distância | isso é velocidade constante, sem peso.
+- Só na descida | na subida e na descida os pontos repetem-se, por ordem contrária.
+= O spacing é a distância entre posições seguidas. Pontos juntos quer dizer lento; afastados, rápido.
+
+@ m14 c-storyboard
+? 3 O animatic tem planos de 3 s, 2 s, 4 s, 2 s e 5 s, a 24 fps, e começa no fotograma 1. Em que fotograma pões o marcador do quarto plano?
++ 217 | os três primeiros somam 9 s, 216 fotogramas; o quarto começa no seguinte.
+- 216 | é o último fotograma do terceiro plano.
+- 265 | é onde começa o quinto plano.
+- 121 | é onde começa o terceiro plano.
+= Cada marcador fica no primeiro fotograma do seu plano. Com a câmara escolhida, Ctrl B liga-a ao marcador.
+
+@ m26 c-verificar-export
+? 3 Uma peça com 50 mm foi modelada em metros, com 0,05 m. Exportas em STL com escala 1 e abres num programa de impressão que lê milímetros. O que vês, e como corriges?
++ 0,05 mm; exporto com escala 1000 | o STL guarda só o número 0,05, sem unidade.
+- 50 mm; está certo assim | o programa não sabe que eram metros.
+- 5 mm; exporto com escala 10 | o número 0,05 lê-se tal e qual, em milímetros.
+- 50 000 mm; exporto com escala 0,001 | é o erro contrário: um número grande demais.
+= O STL não tem unidades. Confirma sempre a medida no programa de destino antes de imprimir.
+
+@ m16 c-proporcoes
+? 3 Uma personagem estilizada tem 1,50 m e 5 cabeças de altura. Queres manter o tamanho da cabeça e passá-la para 7 cabeças. Que altura fica?
++ 2,10 m | cada cabeça tem 0,30 m, e 7 × 0,30 são 2,10.
+- 1,50 m | com a mesma altura, a cabeça tinha de encolher.
+- 1,07 m | dividiste em vez de multiplicar.
+- 2,25 m | são 7,5 cabeças, a proporção do adulto médio.
+= A cabeça serve de medida para o corpo todo. Quanto menos cabeças, mais infantil ou caricatural parece a personagem.
+
+@ m24 c-rigidos
+? 3 Um dado devia ter 2 cm e cair de 20 cm. Por engano, modelaste tudo 100 vezes maior: 2 m, a cair de 20 m. A altura da queda é h = ½ · g · t². Quanto tempo demora agora a cair?
++ 10 vezes mais | o tempo cresce com a raiz quadrada da altura, e a raiz de 100 é 10.
+- 100 vezes mais | seria assim se o tempo fosse proporcional à altura.
+- O mesmo, porque a gravidade não mudou | com a mesma gravidade, 100 vezes mais altura demora mais.
+- 50 vezes mais | dividiste por 2, mas a relação é a raiz quadrada.
+= Por isso é que objetos grandes demais parecem cair em câmara lenta. A simulação pede medidas reais e escala aplicada.
+
+@ m24 c-tecido
+? 3 Fazes um grupo de vértices com a borda de uma bandeira, com peso 1, e ligas Cloth. Ao dar play, a bandeira cai toda. O que falta?
++ Escolher o grupo em Shape › Pin Group | criar o grupo não chega: o tecido tem de saber qual é.
+- Ligar Collision na própria bandeira | a colisão serve para o obstáculo, não para prender.
+- Aumentar a qualidade da simulação | dá mais precisão, mas nada segura a borda.
+- Pôr o peso do grupo a 0 | com peso 0, os vértices ficavam livres.
+= O Pin Group prende os vértices na posição que têm, na medida do seu peso. Presos, podem seguir um mastro com animação.
+
+@ m20 c-compositor
+? 3 No Compositor, um nó Glare com Threshold 1 está antes da correção de exposição, que multiplica tudo por 2. O que acontece às zonas que saem do render com o valor 0,6?
++ Não brilham, apesar de acabarem em 1,2 | quando passam pelo Glare ainda têm 0,6, abaixo do limiar.
+- Brilham, porque acabam com o valor 1,2 | o Glare só vê o que lhe chega, não o que vem depois.
+- Brilham, porque 0,6 já passa o limiar | o limiar é 1, e 0,6 é menor.
+- Não brilham e ficam com o valor 0,3 | a exposição multiplica por 2, não divide.
+= A ordem dos nós conta: corrige primeiro a exposição, o contraste e a cor e deixa os efeitos para o fim.
+
+@ m20 c-sequencer
+? 3 No Video Sequencer juntas um clip de 120 fotogramas a outro de 100, com um Crossfade de 24 fotogramas entre eles. Quanto dura a montagem?
++ 196 fotogramas | durante o Crossfade os dois clips estão sobrepostos: 120 + 100 − 24.
+- 220 fotogramas | seria um corte direto, sem sobreposição.
+- 244 fotogramas | a transição não acrescenta tempo, tira.
+- 172 fotogramas | descontaste a sobreposição duas vezes.
+= Uma transição gasta material dos dois clips. Grava sempre uns segundos a mais no início e no fim.
+
+@ m28 c-colisoes
+? 3 A malha SM_Mesa tem um tampo e quatro pernas, e o jogador tem de poder empurrar caixas por baixo. Que colisões exportas para o Unreal?
++ Cinco caixas, de UBX_SM_Mesa_01 a _05 | uma por peça, com o nome exato da malha.
+- Cinco caixas, de UBX_Mesa_01 a _05 | o nome tem de repetir SM_Mesa, com o prefixo.
+- Uma UCX_SM_Mesa_01 à volta da mesa toda | uma forma convexa tapa o espaço por baixo do tampo.
+- Uma UCX_SM_Mesa_01 com a forma da mesa | é côncava, e as UCX têm de ser convexas.
+= Uma forma côncava divide-se em várias convexas. Caixas são mais leves de calcular do que formas livres.
+
+@ m18 c-retopo-auto
+? 3 Tens duas esculturas com milhões de faces: uma estátua que fica ao fundo e a cara de uma personagem que fala. Em qual fazes a retopologia à mão?
++ Só na cara | a malha tem de seguir os músculos da boca e dos olhos para dobrar bem.
+- Só na estátua | não se mexe: o QuadriFlow chega.
+- Nas duas, sempre | à mão demora horas, e na estátua ninguém nota a diferença.
+- Em nenhuma: basta um normal map | o normal map dá relevo, mas não faz a boca dobrar.
+= O que se deforma precisa de loops no sítio certo. O que está parado precisa só de poucas faces e da forma certa.
+
+@ m29 c-cdadc
+? 3 Queres fazer um modelo 3D de uma escultura de um artista português que morreu a 10 de maio de 1955. A partir de quando a obra está em domínio público?
++ 1 de janeiro de 2026 | os 70 anos contam-se desde o início do ano a seguir à morte.
+- 10 de maio de 2025 | o prazo não acaba no dia do aniversário da morte.
+- 1 de janeiro de 2006 | seriam 50 anos; em Portugal são 70.
+- 10 de maio de 2055 | seriam 100 anos depois da morte.
+= O CDADC fixa 70 anos depois da morte do autor. A fotografia de outra pessoa à mesma escultura pode ter direitos próprios.
+
+@ m29 c-portefolio
+? 3 No teu computador está tudo certo. O cliente abre o mesmo .blend e vê os objetos cor-de-rosa. O que fazes antes de o voltar a enviar?
++ File › External Data › Pack Resources | mete as imagens dentro do ficheiro.
+- File › Clean Up › Purge Unused Data | limpa o que não se usa; as imagens continuam de fora.
+- Material Override com um material cinzento | dá um render em barro, não traz as texturas.
+- Gravo com a opção Compress ligada | o ficheiro fica mais leve e as imagens continuam em falta.
+= O cor-de-rosa diz que falta a imagem: o ficheiro só guarda o caminho dela. Em alternativa, envia a pasta toda com caminhos relativos.
+
+@ n3 c-seguranca
+? 3 Estás de costas para a janela, e o topo do monitor fica 15 cm abaixo dos teus olhos. O que corriges?
++ Ponho a janela de lado e subo o monitor 15 cm | acaba o reflexo no ecrã e o pescoço deixa de dobrar.
+- Fico de frente para a janela e subo o monitor 15 cm | a luz passa a bater-te nos olhos.
+- Ponho a janela de lado e desço a cadeira 15 cm | os olhos ficam certos, mas os braços ficam altos demais.
+- Aumento o brilho do ecrã e inclino-o para trás | o reflexo mantém-se e a vista cansa-se mais.
+= Topo do monitor à altura dos olhos, a cerca de um braço de distância, e a janela de lado. E pausas regulares.
+
+@ m23 c-gn-grupos
+? 3 O grupo de nós Degrau é usado em três escadas. Queres mudar a altura do degrau só numa delas, mexendo dentro do grupo. O que fazes primeiro?
++ Faço uma cópia só para essa escada | carregas no número ao lado do nome do grupo, que passa a ter um utilizador.
+- Entro no grupo com Tab e mudo o valor | mudava nas três escadas, que usam o mesmo grupo.
+- Aplico o modificador nas outras duas | funciona para já, mas deixam de se poder ajustar.
+- Desfaço o grupo com Ctrl Alt G nas três | perdes a vantagem de ter um só grupo.
+= Um grupo é um bloco de dados partilhado, como uma malha com Alt D. Se a altura muda muitas vezes, liga-a a uma entrada do grupo.
+
+@ m27 c-imp-malha
+? 3 As paredes de uma casa têm 1,2 mm no modelo. Decides imprimi-la a 25 % do tamanho, com um bico de 0,4 mm. O que acontece às paredes?
++ Ficam com 0,3 mm e podem não sair | são mais finas do que o fio que o bico deposita.
+- Ficam com 0,3 mm e saem bem | 0,3 é menor do que os 0,4 mm do bico.
+- Mantêm 1,2 mm, só muda o resto | a escala muda todas as medidas.
+- Ficam com 4,8 mm e gastam mais material | multiplicaste por 4 em vez de dividir.
+= Reduzir a peça reduz também as espessuras. Engrossa as paredes antes de mudar a escala.
+
+@ m31 c-prova-regras
+? 3 Na prova de competência deste curso tiveste 12 no teste teórico, 16 na prova prática e 10 na memória com defesa. Os pesos são 25 %, 60 % e 15 %. Que nota tens?
++ 14,1 | 0,25 × 12 + 0,60 × 16 + 0,15 × 10 = 3 + 9,6 + 1,5.
+- 12,7 | é a média simples, sem os pesos.
+- 13,9 | trocaste o peso do teste com o da memória.
+- 16 | conta só a prova prática.
+= A prova prática vale mais do que as outras duas juntas: um ponto a mais nela vale quatro vezes um ponto a mais na memória.

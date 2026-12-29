@@ -1,8 +1,9 @@
-# Junta exercícios escritos em texto simples a pronex_study/disc/<disciplina>.json. Uso: python3 compila.py hca hca1.txt hca2.txt …   (volta sempre a partir da versão publicada)
+# Junta exercícios escritos em texto simples a pronex_study/disc/<disciplina>.json. Uso (9.7): python3 compila.py hca hca1.txt hca2.txt …
+# Uma versão nova diz o número e de onde parte: V=98 BASE=68a121d python3 compila.py python 98-python.txt   (volta sempre a partir da versão publicada)
 import os,json,sys,re,random,subprocess,hashlib
 AQUI=os.path.dirname(os.path.abspath(__file__))+'/'; R=os.path.abspath(AQUI+'../../..')+'/'; disc,fs=sys.argv[1],sys.argv[2:]; P=f'pronex_study/disc/{disc}.json'
 J=json.loads(subprocess.run(['git','show',os.environ.get('BASE','01a18cf')+':'+P],cwd=R,capture_output=True,text=True).stdout)
-PRE={'hca':'h97','portugues':'p97','teologia':'t97','filosofia':'f97','psicologia':'s97'}[disc]; FONTE={'hca':'programa'}.get(disc)
+VER=os.environ.get('V','97'); PRE={'hca':'h','portugues':'p','teologia':'t','filosofia':'f','psicologia':'s','python':'y','modelacao3d':'b','desenho':'d'}[disc]+VER; FONTE={'hca':'programa'}.get(disc)
 mods={m['id']:m for m in J['modulos']}; conc={}
 def anda():
     for a in J['mapa']['anos']:
@@ -12,7 +13,7 @@ def anda():
         for t in e['temas']: yield e,t
 for a,t in anda():
     for c in t['conceitos']: conc[c['id']]=c
-try: extra=json.load(open(AQUI+disc+'_mapa.json',encoding='utf8'))
+try: extra=json.load(open(AQUI+disc+'_mapa.json',encoding='utf8')) if VER=='97' else {}
 except FileNotFoundError: extra={}
 for t in extra.get('temas',[]):   # temas novos ou refeitos: {ano,id,titulo,sub,conceitos:[id…]}
     pass
@@ -93,10 +94,16 @@ for f in fs:
                 if k=='?': it['_o']=[]
                 elif k in 'VF': it['certa']=k=='V'
                 else: it['modelo']=''; it['criterios']=[]; it['minimo']=2; it['linhas']=4 if it['nivel']<3 else 6
-            elif l[0] in '+-' and l[1]==' ': a,b=l[2:].split(' | '); item['_o'].append([l[0]=='+',a.strip(),b.strip()])
+            elif l[0] in '+-' and l[1]==' ': a,b=l[2:].split(' | ',1); item['_o'].append([l[0]=='+',a.strip(),b.strip()])
+            elif l.startswith('K '): it=novo('codigo',l[2],l[4:].strip().replace('\\n','\n')); it.update(inicio='',testes=[],dica='',solucao='')
+            elif l.startswith('i|'): item['inicio']+=l[2:]+'\n'
+            elif l.startswith('s|'): item['solucao']+=l[2:]+'\n'
+            elif l.startswith('o|'): item['saida']=item.get('saida','')+l[2:]+'\n'
+            elif l.startswith('t| '): a,b=l[3:].split(' || '); item['testes'].append({'codigo':a.replace('\\n','\n'),'msg':b.strip()})
+            elif l.startswith('d '): item['dica']=l[2:].strip()
             elif l.startswith('= '): item['explicacao']=l[2:].strip()
             elif l.startswith('m '): item['modelo']=l[2:].strip()
-            elif l.startswith('c '): a,b=l[2:].split(' | '); item['criterios'].append({'ideia':a.strip(),'chaves':[s.strip() for s in b.split(',')],'peso':1})
+            elif l.startswith('c '): a,b=l[2:].split(' | ',1); item['criterios'].append({'ideia':a.strip(),'chaves':[s.strip() for s in b.split(',')],'peso':1})
             else: erros.append(f'{f}:{ln} não percebo: {l[:60]}')
         except Exception as e: erros.append(f'{f}:{ln} {type(e).__name__} {e}: {l[:70]}')
 fecha()
@@ -104,7 +111,12 @@ for it in tot:
     it.pop('_t',None)
     if it['tipo']=='escrita' and len(it['criterios'])<2: erros.append(it['id']+' poucos critérios')
 if erros: print('\n'.join(erros[:40]))
-j=json.dumps(J,ensure_ascii=False,separators=(',',':')); open(R+P,'w',encoding='utf8').write(j)
+j=json.dumps(J,ensure_ascii=False,separators=(',',':'))
+if os.path.exists(AQUI+VER+'-corrige.json'):   # emendas a textos já publicados: [[antes, depois], …] por disciplina
+    for a,b in json.load(open(AQUI+VER+'-corrige.json',encoding='utf8')).get(disc,[]):
+        if a not in j: sys.exit('emenda sem efeito: '+a[:60])
+        j=j.replace(a,b)
+open(R+P,'w',encoding='utf8').write(j)
 al=[e for m in J['modulos'] for e in m['itens']]; 
 def fl(L):
     for e in L:
@@ -115,4 +127,4 @@ import collections
 nv=collections.Counter(e['nivel'] for e in al)
 print(f"{disc}: +{len(tot)} exercícios (+{sum(1 for _ in fl(tot))} perguntas); total {len(al)}; níveis {dict(nv)} difíceis {nv[3]/len(al):.0%}; certa mais comprida {lg}/{len(mc)}={lg/len(mc):.0%}; V {sum(e['certa'] for e in vf)}/{len(vf)}; {len(j)//1024} KB")
 nc=[e for e in fl(tot) if e['tipo']=='mc']; print('novas: certa mais comprida em',len(longas),'de',len(nc)); 
-if '-l' in __import__('os').environ.get('V',''): [print(' ',*x) for x in sorted(longas,key=lambda x:-x[1])[:60]]
+if os.environ.get('LONGAS'): [print(' ',*x) for x in sorted(longas,key=lambda x:-x[1])[:60]]

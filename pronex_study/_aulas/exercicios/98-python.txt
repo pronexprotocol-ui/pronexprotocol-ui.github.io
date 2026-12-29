@@ -1,0 +1,585 @@
+// 9.8 · Python: perguntas difíceis (nível 3). Cada saída e cada solução foi executada (ver confere98.py).
+@ n1 c-algoritmo
+? 3 Um algoritmo procura o maior valor de uma lista assim: começa com maior = 0 e, para cada valor v, se v > maior então maior = v. Com qual destas listas dá uma resposta errada?
++ [-7, -3, -9] | nenhum valor é maior do que 0, e o algoritmo devolve 0, que nem está na lista.
+- [4, 4, 4] | o primeiro 4 é maior do que 0 e fica guardado: o resultado é 4.
+- [0, 8, 2] | o 8 é maior do que 0 e fica guardado: o resultado é 8.
+- [9, 1, 5] | o 9 entra logo e nenhum outro o ultrapassa: o resultado é 9.
+= Começar em 0 supõe que há pelo menos um valor positivo. O seguro é começar com o primeiro elemento da lista.
+
+@ n1 c-pseudocodigo
+? 3 Segue este pseudocódigo. O que escreve no fim?\na ← 17\nb ← 5\nq ← 0\nENQUANTO a ≥ b FAZER\n    a ← a − b\n    q ← q + 1\nFIM ENQUANTO\nESCREVER q, a
++ 3 e 2 | a passa por 12, 7 e 2 em três voltas; é a divisão de 17 por 5.
+- 2 e 3 | trocas o quociente com o resto: q conta as voltas e é escrito primeiro.
+- 2 e 7 | paraste uma volta cedo: 7 ainda é maior ou igual a 5.
+- 4 e −3 | deste uma volta a mais: com a = 2, a condição a ≥ b já é falsa.
+= O ciclo subtrai 5 enquanto cabe. q fica com o quociente (3) e a com o resto (2).
+
+@ n1 c-fluxograma
+? 3 Um fluxograma faz isto: lê n; pergunta «n > 10?»; se sim, faz n ← n − 4 e volta à pergunta; se não, escreve n e acaba. Entra o número 23. O que escreve?
++ 7 | 23, 19, 15, 11, 7: só com 7 a resposta à pergunta é «não».
+- 11 | 11 ainda é maior do que 10, por isso há mais uma volta.
+- 3 | o ciclo para antes: com 7 a pergunta já dá «não».
+- 10 | n nunca vale 10: desce de 4 em 4 a partir de 23.
+= Num ciclo com a pergunta no início, o valor que sai é o primeiro que já não cumpre a condição.
+
+@ m1 c-print
+? 3 O que mostra este programa?\nprint("a", "b", sep="-", end="|")\nprint("c", end="")\nprint(sep="*")\nprint("d")
++ a-b|c e, na linha seguinte, d | o terceiro print não tem valores: só muda de linha.
+- a-b|c*d, tudo na mesma linha | sep só aparece entre valores, e aquele print não tem nenhum.
+- a-b, na linha seguinte c e depois d | end="|" substitui a mudança de linha do primeiro print.
+- a-b|c, uma linha com * e depois d | sem valores para separar, o * nunca é escrito.
+= sep escreve-se entre os valores de um print; end escreve-se no fim. print(sep="*") sem valores escreve só o end, que é a mudança de linha.
+
+@ m1 c-erros
+? 3 O que acontece quando executas este ficheiro?\nprint("um")\nprint("dois)\nprint(tres)
++ Dá SyntaxError e não escreve nada | o Python lê o ficheiro todo antes de executar a primeira linha.
+- Escreve «um» e depois dá SyntaxError | um erro de sintaxe é descoberto antes de executar qualquer linha.
+- Escreve «um» e depois dá NameError | o NameError só apareceria se o ficheiro chegasse a correr.
+- Dá NameError, porque tres não existe | antes disso falta fechar as aspas na segunda linha.
+= Um SyntaxError impede o programa de começar. Um NameError só aparece quando a execução chega à linha que tem o nome.
+
+@ m2 c-atribuicao
+? 3 O que escreve este programa?\na = 3\nb = a\na, b = b + 1, a * 2\na += b\nprint(a, b)
++ 10 6 | o lado direito calcula-se primeiro com a = 3 e b = 3: fica a = 4 e b = 6; depois a = 10.
+- 12 8 | usaste o a novo para calcular b, mas os dois valores calculam-se antes de guardar.
+- 4 6 | falta a linha a += b, que soma 6 a a.
+- 9 6 | somaste 6 ao a antigo: antes da soma, a já vale 4.
+= Numa atribuição múltipla, o Python calcula primeiro todo o lado direito e só depois guarda os valores.
+
+@ m2 c-tipos
+? 3 O que escreve este programa?\na = True + 2.0\nb = int("7") * "2"\nprint(type(a).__name__, b)
++ float 2222222 | True vale 1, e 1 + 2.0 é float; um inteiro vezes um texto repete o texto.
+- float 14 | o segundo valor é o texto "2": não há multiplicação de números.
+- bool 2222222 | somar um bool com um float dá um float.
+- int 77 | repete-se o texto "2" sete vezes, e a soma tem um float.
+= bool é uma espécie de int. Quando um int se junta a um float, o resultado é float. n * texto repete o texto n vezes.
+
+@ m4 c-es
+? 3 A pessoa escreve 3 e depois 4. O que mostra o programa?\na = input()\nb = input()\nprint(a + b, int(a) + int(b), int(a) * b)
++ 34 7 444 | juntam-se textos, somam-se números e repete-se o texto "4" três vezes.
+- 7 7 12 | input() devolve texto: "3" + "4" é "34".
+- 34 7 12 | b continua a ser texto: 3 * "4" repete, não multiplica.
+- 34 34 444 | na segunda conta os dois valores já são inteiros: dá 7.
+= input() devolve sempre texto. O mesmo operador faz coisas diferentes conforme o tipo dos valores.
+
+@ m4 c-fstrings
+K 3 A variável linha guarda um artigo no formato nome;quantidade;preço. Separa as três partes, converte-as e mostra a linha de baixo: o nome em 8 lugares, à esquerda; a quantidade em 4, à direita; o total em 6, à direita, com duas casas decimais.\ncaneta     3 x 1.20 =   3.60
+i|linha = "caneta;3;1.2"
+s|linha = "caneta;3;1.2"
+s|nome, qtd, preco = linha.split(";")
+s|qtd = int(qtd)
+s|preco = float(preco)
+s|print(f"{nome:<8}{qtd:>4} x {preco:.2f} = {qtd * preco:>6.2f}")
+o|caneta     3 x 1.20 =   3.60
+d Depois dos dois pontos, < alinha à esquerda, > à direita, o número é a largura e .2f são duas casas decimais.
+= split(";") dá sempre textos, por isso convertes antes de multiplicar. Em {total:>6.2f}, 6 é a largura total e .2f as casas decimais.
+
+@ m21 c-match
+? 3 O que escrevem os três print?\ndef tipo(p):\n    match p:\n        case (0, 0):\n            return "origem"\n        case (x, 0) | (0, x):\n            return "eixo"\n        case (x, y) if x == y:\n            return "diagonal"\n        case _:\n            return "outro"\n\nprint(tipo((0, 5)))\nprint(tipo([4, 4]))\nprint(tipo((1, 2, 3)))
++ eixo, diagonal, outro | (0, 5) está num eixo; uma lista de dois valores também serve; três valores não encaixam.
+- eixo, outro, outro | o padrão (x, y) aceita qualquer sequência de dois valores, incluindo uma lista.
+- outro, diagonal, outro | (0, x) apanha (0, 5): o segundo valor fica em x.
+- eixo, diagonal, diagonal | (1, 2, 3) tem três valores e o padrão pede dois.
+= Os casos experimentam-se por ordem. Um padrão de sequência confere o número de elementos, não o tipo exato; o if a seguir é uma guarda.
+
+@ m7 c-while
+? 3 O que escreve este programa?\nn = 7\nd = 2\nwhile d * d <= n:\n    if n % d == 0:\n        print("composto")\n        break\n    d += 1\nelse:\n    print("primo")\nprint(d)
++ primo e, na linha seguinte, 3 | com d = 3, 9 <= 7 é falso: o ciclo acaba sem break e corre o else.
+- primo e, na linha seguinte, 7 | d não chega a 7: o ciclo para quando d * d passa de n.
+- composto e, na linha seguinte, 2 | 7 % 2 é 1, por isso o break não acontece.
+- só o número 3 | o else de um while corre quando o ciclo acaba sem break.
+= O else de um ciclo só é saltado quando há break. Basta procurar divisores até à raiz quadrada de n.
+K 3 Parte-se de um número: se é par, divide-se por 2; se é ímpar, multiplica-se por 3 e soma-se 1. Repete-se até chegar a 1. Escreve passos(n), que devolve quantas vezes se aplicou a regra. Exemplo: 6, 3, 10, 5, 16, 8, 4, 2, 1 são 8 passos.
+i|def passos(n):
+i|    pass
+s|def passos(n):
+s|    conta = 0
+s|    while n != 1:
+s|        if n % 2 == 0:
+s|            n //= 2
+s|        else:
+s|            n = 3 * n + 1
+s|        conta += 1
+s|    return conta
+t| assert passos(6) == 8 || passos(6) deve ser 8
+t| assert passos(1) == 0 || com n = 1 não se aplica a regra: 0 passos
+t| assert passos(27) == 111 || passos(27) deve ser 111
+t| assert type(passos(6)) is int || o resultado é um número inteiro
+d Um while que corre enquanto n é diferente de 1, com um contador. Usa // para n continuar inteiro.
+= Não se sabe à partida quantas voltas são precisas, por isso é um while e não um for. Esta sequência é conhecida como conjetura de Collatz.
+
+@ m7 c-for
+K 3 Escreve primos(n), que devolve a lista dos números primos menores ou iguais a n. Não uses nenhum módulo.
+i|def primos(n):
+i|    pass
+s|def primos(n):
+s|    lista = []
+s|    for k in range(2, n + 1):
+s|        for p in lista:
+s|            if k % p == 0:
+s|                break
+s|        else:
+s|            lista.append(k)
+s|    return lista
+t| assert primos(20) == [2, 3, 5, 7, 11, 13, 17, 19] || até 20 há oito primos
+t| assert primos(2) == [2] || o 2 é primo e o limite conta
+t| assert primos(1) == [] || o 1 não é primo
+t| assert len(primos(1000)) == 168 || até 1000 há 168 primos
+d Para cada k, basta tentar dividi-lo pelos primos que já encontraste. O else do for corre quando não houve break.
+= Um número só é primo se nenhum primo menor o divide. O else do ciclo evita uma variável de controlo.
+
+@ m8 c-listas
+? 3 O que escreve este programa?\nL = [3, 1, 2]\nM = L.sort()\nL.append(M)\nprint(L)
++ [1, 2, 3, None] | sort() ordena a própria lista e devolve None, que é o que se acrescenta.
+- [1, 2, 3, [1, 2, 3]] | M não é a lista ordenada: é None.
+- [3, 1, 2, None] | sort() altera L, que fica ordenada.
+- [1, 2, 3] | append acrescenta sempre um elemento, mesmo que seja None.
+= Os métodos que alteram a lista (sort, append, reverse) devolvem None. Para obter uma lista nova usa-se sorted(L).
+K 3 Escreve roda(lista, k), que devolve uma lista nova com os elementos rodados k posições para a direita. Tem de funcionar com k maior do que o tamanho, com a lista vazia e sem alterar a original.
+i|def roda(lista, k):
+i|    pass
+s|def roda(lista, k):
+s|    if not lista:
+s|        return []
+s|    k = k % len(lista)
+s|    return lista[len(lista) - k:] + lista[:len(lista) - k]
+t| assert roda([1, 2, 3, 4], 1) == [4, 1, 2, 3] || rodar 1 traz o último para o início
+t| assert roda([1, 2, 3, 4], 6) == [3, 4, 1, 2] || rodar 6 numa lista de 4 é rodar 2
+t| assert roda([1, 2, 3], 0) == [1, 2, 3] || rodar 0 não muda a ordem
+t| assert roda([], 5) == [] || a lista vazia continua vazia
+t| x = [1, 2, 3]\nroda(x, 1)\nassert x == [1, 2, 3] || a lista original não pode mudar
+d Usa k % len(lista) para tirar as voltas completas. Cuidado com a divisão por zero e com a fatia [-0:].
+= lista[-k:] + lista[:-k] parece bastar, mas falha com k = 0, porque -0 é 0. Contar a partir de len(lista) resolve o caso.
+
+@ m8 c-tuplos
+? 3 O que escreve este programa?\nt = (1, [2, 3])\nu = t\nt[1].append(4)\nu += (5,)\nprint(t, u)
++ (1, [2, 3, 4]) (1, [2, 3, 4], 5) | a lista de dentro muda nos dois; o += cria um tuplo novo só para u.
+- (1, [2, 3, 4], 5) (1, [2, 3, 4], 5) | um tuplo não cresce: u passa a apontar para outro tuplo.
+- (1, [2, 3]) (1, [2, 3, 4], 5) | a lista é a mesma nos dois tuplos, por isso t também a vê mudada.
+- Dá TypeError na linha do append | não se troca o elemento do tuplo: altera-se a lista que lá está.
+= Imutável é o tuplo, não o que está lá dentro. t e u partilham a mesma lista.
+
+@ m10 c-def
+? 3 O que escreve este programa?\ndef f(x):\n    if x > 0:\n        return x * 2\n    print("neg")\nprint(f(-1), f(2))
++ neg e, na linha seguinte, None 4 | f(-1) escreve «neg» e, sem return, devolve None; só depois corre o print de fora.
+- None 4 e, na linha seguinte, neg | as funções são chamadas antes de o print de fora escrever.
+- neg 4, tudo na mesma linha | «neg» é escrito, não devolvido; o valor devolvido é None.
+- neg e, na linha seguinte, 4 | o print de fora recebe dois valores, e o primeiro é None.
+= Uma função que chega ao fim sem return devolve None. Escrever no ecrã não é o mesmo que devolver.
+K 3 Escreve media_pesada(notas, pesos), que devolve a média pesada arredondada a uma casa decimal. Se as listas tiverem tamanhos diferentes ou os pesos não somarem 100, lança ValueError.
+i|def media_pesada(notas, pesos):
+i|    pass
+s|def media_pesada(notas, pesos):
+s|    if len(notas) != len(pesos):
+s|        raise ValueError("há notas sem peso ou pesos sem nota")
+s|    if sum(pesos) != 100:
+s|        raise ValueError("os pesos têm de somar 100")
+s|    total = 0
+s|    for nota, peso in zip(notas, pesos):
+s|        total += nota * peso
+s|    return round(total / 100, 1)
+t| assert media_pesada([12, 16], [25, 75]) == 15.0 || 12 a 25 % e 16 a 75 % dá 15.0
+t| assert media_pesada([10, 14, 18], [30, 30, 40]) == 14.4 || com três notas dá 14.4
+t| try:\n    media_pesada([10, 12], [100])\n    raise AssertionError\nexcept ValueError:\n    pass || tamanhos diferentes: ValueError
+t| try:\n    media_pesada([10, 12], [50, 40])\n    raise AssertionError\nexcept ValueError:\n    pass || pesos que somam 90: ValueError
+d Confirma primeiro os dados e só depois calcula. zip junta cada nota ao seu peso.
+= Se só usasses zip, uma lista mais curta passava sem aviso: zip para na mais pequena. Por isso se confere o tamanho antes.
+
+@ m12 c-ficheiros
+K 3 Escreve medias(caminho), que lê um ficheiro de texto com linhas no formato nome: nota, nota, nota e devolve um dicionário nome → média com uma casa decimal. Ignora as linhas vazias, as que começam por # e os nomes sem notas.
+i|with open("notas.txt", "w", encoding="utf-8") as f:
+i|    f.write("# 1.º período\nAna: 15, 17\n\nRui: 12, 13, 11\nEva:\n")
+i|
+i|def medias(caminho):
+i|    pass
+s|with open("notas.txt", "w", encoding="utf-8") as f:
+s|    f.write("# 1.º período\nAna: 15, 17\n\nRui: 12, 13, 11\nEva:\n")
+s|
+s|def medias(caminho):
+s|    res = {}
+s|    with open(caminho, encoding="utf-8") as f:
+s|        for linha in f:
+s|            linha = linha.strip()
+s|            if not linha or linha.startswith("#"):
+s|                continue
+s|            nome, _, resto = linha.partition(":")
+s|            notas = [float(x) for x in resto.split(",") if x.strip()]
+s|            if notas:
+s|                res[nome.strip()] = round(sum(notas) / len(notas), 1)
+s|    return res
+t| assert medias("notas.txt") == {"Ana": 16.0, "Rui": 12.0} || a Ana tem 16.0, o Rui 12.0 e a Eva fica de fora
+t| with open("vazio.txt", "w", encoding="utf-8") as f:\n    f.write("\\n# nada\\n")\nassert medias("vazio.txt") == {} || sem notas, o dicionário fica vazio
+d strip() tira a mudança de linha; partition(":") separa o nome do resto; "".split(",") dá [""], que tens de ignorar.
+= Ler dados a sério é tratar as exceções: linhas vazias, comentários e campos em falta. Sem o if notas, a Eva provocava uma divisão por zero.
+
+@ n2 c-json-formato
+? 3 O que escreve este programa?\nimport json\nd = {1: (2, 3), "ok": True}\nprint(json.loads(json.dumps(d)))
++ {'1': [2, 3], 'ok': True} | em JSON as chaves são sempre texto e não há tuplos: voltam como texto e lista.
+- {1: (2, 3), 'ok': True} | a ida e volta não conserva os tipos que o JSON não tem.
+- {'1': (2, 3), 'ok': 'true'} | true é um valor do JSON e volta como True; o tuplo volta como lista.
+- {1: [2, 3], 'ok': True} | a chave 1 é escrita como "1" e volta como texto.
+= O JSON só tem texto, número, true/false, null, lista e objeto. O que não existe nele muda de tipo na viagem.
+
+@ m11 c-modulos
+? 3 Executas main.py. O que aparece no ecrã?\n# medidas.py\nprint("carreguei")\nif __name__ == "__main__":\n    print("teste")\n\n# main.py\nimport medidas\nimport medidas\nprint("fim")
++ carreguei, fim | o módulo só é executado no primeiro import, e __name__ é "medidas".
+- carreguei, carreguei, fim | o segundo import usa o módulo que já está em memória.
+- carreguei, teste, fim | essa parte só corre quando medidas.py é o ficheiro executado.
+- só fim | importar um módulo executa o código que está fora das funções.
+= Importar executa o ficheiro uma vez. if __name__ == "__main__" separa o que serve só para quando o ficheiro é o programa principal.
+
+@ m11 c-venv
+? 3 Recebes um projeto com requirements.txt e sem a pasta .venv. Por que ordem o preparas, para não mexer no Python do sistema?
++ Criar o ambiente, ativá-lo, instalar os requisitos | assim os pacotes ficam só dentro do projeto.
+- Instalar os requisitos, criar o ambiente, ativá-lo | os pacotes ficam fora do ambiente, que nasce vazio.
+- Ativar o ambiente, instalar os requisitos, criá-lo | não se ativa um ambiente que ainda não existe.
+- Criar o ambiente, instalar os requisitos, ativá-lo | sem o ativar, a instalação vai para o Python do sistema.
+= python -m venv .venv cria a pasta; ativá-la faz com que python e pip sejam os do projeto; só então python -m pip install -r requirements.txt.
+
+@ m16 c-classe
+? 3 O que escreve este programa?\nclass Album:\n    faixas = []\n    def junta(self, f):\n        self.faixas.append(f)\na, b = Album(), Album()\na.junta("x")\nb.faixas = ["y"]\na.junta("z")\nprint(a.faixas, b.faixas, Album.faixas)
++ ['x', 'z'] ['y'] ['x', 'z'] | a usa a lista da classe; a atribuição dá a b uma lista só dele.
+- ['x', 'z'] ['y'] [] | a não tem lista própria: append altera a lista da classe.
+- ['x', 'z'] ['x', 'z'] ['x', 'z'] | a atribuição b.faixas = … cria um atributo no objeto b.
+- ['y', 'z'] ['y'] ['y', 'z'] | mudar b.faixas não muda a lista da classe.
+= Um atributo escrito no corpo da classe é partilhado por todos os objetos. Para cada um ter o seu, cria-se em __init__ com self.faixas = [].
+K 3 Escreve a classe Carteira com depositar(valor), levantar(valor) e a propriedade saldo, que só se pode ler. Valores que não sejam positivos e levantamentos acima do saldo lançam ValueError. O atributo movimentos guarda a lista dos valores, com os levantamentos em negativo.
+i|class Carteira:
+i|    pass
+s|class Carteira:
+s|    def __init__(self):
+s|        self.movimentos = []
+s|
+s|    @property
+s|    def saldo(self):
+s|        return sum(self.movimentos)
+s|
+s|    def depositar(self, valor):
+s|        if valor <= 0:
+s|            raise ValueError("o valor tem de ser positivo")
+s|        self.movimentos.append(valor)
+s|
+s|    def levantar(self, valor):
+s|        if valor <= 0:
+s|            raise ValueError("o valor tem de ser positivo")
+s|        if valor > self.saldo:
+s|            raise ValueError("saldo insuficiente")
+s|        self.movimentos.append(-valor)
+t| c = Carteira()\nc.depositar(50)\nc.levantar(20)\nassert c.saldo == 30 and c.movimentos == [50, -20] || 50 menos 20 dá 30, e os movimentos são [50, -20]
+t| c = Carteira()\nc.depositar(10)\ntry:\n    c.levantar(11)\n    raise AssertionError\nexcept ValueError:\n    pass\nassert c.saldo == 10 || um levantamento recusado não muda o saldo
+t| c = Carteira()\ntry:\n    c.saldo = 100\n    raise AssertionError\nexcept AttributeError:\n    pass || não se pode escrever no saldo
+t| a, b = Carteira(), Carteira()\na.depositar(5)\nassert b.movimentos == [] || cada carteira tem os seus movimentos
+d Calcula o saldo a partir dos movimentos, com @property. Cria a lista em __init__, para não ser partilhada.
+= Guardar só os movimentos e calcular o saldo evita que os dois números se desencontrem.
+
+@ m21 c-dataclass
+? 3 O que acontece ao executar isto?\nfrom dataclasses import dataclass\n@dataclass\nclass Aluno:\n    nome: str\n    notas: list = []
++ ValueError logo ao definir a classe | a dataclass recusa uma lista como valor por omissão, para não ser partilhada.
+- Todos os alunos partilham a mesma lista | seria assim numa classe comum; a dataclass impede-o.
+- Cada aluno fica com a sua lista vazia | para isso é preciso field(default_factory=list).
+- TypeError ao criar o primeiro aluno | o erro aparece antes, quando a classe é definida.
+= Valores por omissão que se podem alterar (list, dict, set) escrevem-se com field(default_factory=list): a função corre para cada objeto.
+K 3 Escreve a dataclass Tarefa (nome, prazo, etiquetas) de modo que as tarefas se possam ordenar pelo prazo com sorted() e que cada uma tenha a sua lista de etiquetas, vazia por omissão. O prazo é um texto no formato "2026-12-31". Tarefas com o mesmo prazo ordenam-se pelo nome.
+i|from dataclasses import dataclass, field
+i|
+s|from dataclasses import dataclass, field
+s|
+s|@dataclass(order=True)
+s|class Tarefa:
+s|    ordem: tuple = field(init=False, repr=False)
+s|    nome: str = field(compare=False)
+s|    prazo: str = field(compare=False)
+s|    etiquetas: list = field(default_factory=list, compare=False)
+s|
+s|    def __post_init__(self):
+s|        self.ordem = (self.prazo, self.nome)
+t| a = Tarefa("render", "2027-01-10")\nb = Tarefa("guião", "2026-12-30")\nassert [t.nome for t in sorted([a, b])] == ["guião", "render"] || o prazo mais próximo vem primeiro
+t| a = Tarefa("som", "2027-01-10")\nb = Tarefa("cor", "2027-01-10")\nassert [t.nome for t in sorted([a, b])] == ["cor", "som"] || com o mesmo prazo, conta o nome
+t| a = Tarefa("a", "2027-01-01")\nb = Tarefa("b", "2027-01-01")\na.etiquetas.append("x")\nassert b.etiquetas == [] || cada tarefa tem a sua lista
+t| assert Tarefa("a", "2027-01-01", ["urgente"]).etiquetas == ["urgente"] || também se podem dar as etiquetas ao criar
+d order=True compara os campos pela ordem em que estão escritos. Podes juntar um campo só para ordenar, preenchido em __post_init__, ou escrever __lt__.
+= Datas no formato ano-mês-dia ordenam-se bem como texto. field(compare=False) tira um campo da comparação.
+
+@ m17 c-testes
+? 3 Esta função tem um erro. Qual dos testes o descobre?\ndef media(lista):\n    return sum(lista) // len(lista)
++ media([1, 2]) == 1.5 | a divisão inteira dá 1, e o teste falha.
+- media([2, 4]) == 3 | 6 // 2 é 3: passa apesar do erro.
+- media([5]) == 5 | com um só valor, a divisão inteira não faz diferença.
+- media([1, 2, 3]) == 2 | 6 // 3 é 2: passa apesar do erro.
+= Um bom teste escolhe dados em que a versão errada e a certa dão resultados diferentes. Aqui é preciso uma média que não seja inteira.
+
+@ m18 c-traceback
+? 3 Ao pagar aparece este erro. O que falta e onde?\nFile "loja.py", line 12, in <module>\n    total(carrinho)\nFile "loja.py", line 5, in total\n    soma += preco(p)\nFile "loja.py", line 2, in preco\n    return p["preco"] * p["qtd"]\nKeyError: 'qtd'
++ Um produto do carrinho não tem a chave qtd | a última linha diz a chave que falta; a anterior diz onde foi lida.
+- A função total não recebeu o carrinho | se faltasse o argumento, o erro seria TypeError.
+- A variável qtd não foi criada em preco | isso daria NameError; 'qtd' é uma chave de um dicionário.
+- O produto tem qtd, mas o valor é um texto | com um valor errado o erro seria outro, não KeyError.
+= Lê-se de baixo para cima: o tipo de erro, a linha onde aconteceu e quem chamou. A causa está nos dados, mais acima na cadeia.
+
+@ m14 c-compreensoes
+? 3 O que escreve este programa?\nr = [x * y\n     for x in range(3)\n     for y in range(x)]\nprint(r)
++ [0, 0, 2] | com x = 0 não há y; com x = 1, y é 0; com x = 2, y é 0 e 1.
+- [0, 0, 0, 0, 1, 2, 0, 2, 4] | o segundo ciclo vai até x, não até 3.
+- [0, 1, 4] | os dois ciclos não andam a par: o de dentro corre todo para cada x.
+- [0, 2] | falta o 0 de x = 1 e y = 0.
+= Numa compreensão com dois for, o da esquerda é o de fora. O de dentro pode usar a variável do de fora.
+K 3 Escreve indice(texto), que devolve um dicionário palavra → lista das posições em que aparece (a primeira palavra é a 0), em minúsculas. Usa pelo menos uma compreensão.
+i|def indice(texto):
+i|    pass
+s|def indice(texto):
+s|    palavras = texto.lower().split()
+s|    return {p: [i for i, q in enumerate(palavras) if q == p] for p in palavras}
+t| assert indice("O mar e o sal") == {"o": [0, 3], "mar": [1], "e": [2], "sal": [4]} || «o» aparece nas posições 0 e 3
+t| assert indice("") == {} || sem palavras, o dicionário fica vazio
+t| assert indice("a A a") == {"a": [0, 1, 2]} || maiúsculas e minúsculas contam como a mesma palavra
+d enumerate dá a posição e a palavra. Para cada palavra, junta as posições em que ela aparece.
+= A solução com duas compreensões é curta, mas percorre o texto uma vez por palavra. Num texto grande, um ciclo com setdefault é mais rápido.
+
+@ m19 c-docstrings
+? 3 Corres o doctest neste ficheiro. O que diz?\ndef dobro(x):\n    """Devolve o dobro de x.\n\n    >>> dobro(3)\n    6.0\n    """\n    return x * 2
++ Falha, porque o resultado escrito é 6 e não 6.0 | o doctest compara o texto que aparece no ecrã.
+- Passa, porque 6 e 6.0 são o mesmo número | o doctest não compara números, compara textos.
+- Passa, porque a docstring é só um comentário | o doctest executa os exemplos com >>>.
+- Falha, porque falta escrever print(dobro(3)) | na consola, o valor de uma expressão aparece sozinho.
+= Os exemplos com >>> são executados e o resultado tem de ser igual, letra por letra, ao que está escrito por baixo.
+
+@ m25 c-anotacoes
+? 3 A função procura(nome: str) -> Contacto | None devolve None quando não encontra. O verificador de tipos avisa nesta linha. Porquê?\nprint(procura("Ana").email)
++ O resultado pode ser None, que não tem email | falta confirmar com if antes de usar o resultado.
+- O nome "Ana" devia ser do tipo Contacto | o parâmetro é str, e "Ana" é um texto.
+- Uma função anotada não pode devolver None | Contacto | None diz justamente que pode.
+- As anotações transformam o resultado em texto | as anotações não alteram os valores.
+= Contacto | None obriga a tratar os dois casos: c = procura("Ana") e depois if c is not None. O programa corre sem isso, e falha no dia em que o contacto não existe.
+
+@ m15 c-recursao
+? 3 O que escreve este programa?\ndef f(n):\n    if n == 0:\n        return ""\n    return f(n // 2) + str(n % 2)\nprint(f(10))
++ 1010 | os restos juntam-se depois da chamada: o último a ser calculado fica à esquerda.
+- 0101 | seria assim com str(n % 2) + f(n // 2).
+- 10 | a função não devolve n: devolve os restos da divisão por 2.
+- 1100 | os restos de 10, 5, 2 e 1 são 0, 1, 0 e 1.
+= É a escrita de 10 em binário. O que está depois da chamada recursiva só se junta no regresso, do caso base para fora.
+K 3 Escreve potencia(b, n) com recursão, para n inteiro maior ou igual a 0, aproveitando que b elevado a n é o quadrado de b elevado a n // 2 (vezes b, se n for ímpar). Assim bastam poucas chamadas, mesmo com n = 100 000.
+i|def potencia(b, n):
+i|    pass
+s|def potencia(b, n):
+s|    if n == 0:
+s|        return 1
+s|    meio = potencia(b, n // 2)
+s|    if n % 2 == 0:
+s|        return meio * meio
+s|    return meio * meio * b
+t| assert potencia(2, 10) == 1024 || 2 elevado a 10 é 1024
+t| assert potencia(3, 5) == 243 || 3 elevado a 5 é 243
+t| assert potencia(7, 0) == 1 || o expoente 0 dá 1
+t| assert potencia(2, 100000) == 2 ** 100000 || com n = 100 000 não pode passar o limite de recursão
+d Guarda potencia(b, n // 2) numa variável. Se a chamares duas vezes, perdes a vantagem.
+= Dividir n por 2 em cada chamada dá cerca de 17 níveis para n = 100 000. Com n − 1 seriam 100 000 níveis e um RecursionError.
+
+@ m26 c-pesquisa
+K 3 Escreve posicao(lista, x), que recebe uma lista ordenada e devolve o índice onde x deve entrar para ela continuar ordenada (antes dos iguais). Usa pesquisa binária: não percorras a lista toda nem uses o módulo bisect.
+i|def posicao(lista, x):
+i|    pass
+s|def posicao(lista, x):
+s|    ini, fim = 0, len(lista)
+s|    while ini < fim:
+s|        meio = (ini + fim) // 2
+s|        if lista[meio] < x:
+s|            ini = meio + 1
+s|        else:
+s|            fim = meio
+s|    return ini
+t| assert posicao([10, 20, 30], 25) == 2 || 25 entra antes do 30
+t| assert posicao([10, 20, 20, 30], 20) == 1 || com iguais, entra antes do primeiro
+t| assert posicao([10, 20], 99) == 2 and posicao([10, 20], 1) == 0 || pode entrar no fim ou no início
+t| assert posicao([], 5) == 0 || numa lista vazia entra na posição 0
+t| assert posicao(range(10 ** 12), 777) == 777 || com um bilião de valores tem de ser imediato
+d Guarda dois limites, ini e fim. Se o valor do meio é menor do que x, a posição está à direita do meio.
+= Em cada volta sobra metade da lista: um milhão de valores pede cerca de 20 voltas. fim começa em len(lista) porque x pode entrar depois do último.
+
+@ m22 c-iteradores
+? 3 O que escreve este programa?\nit = iter([1, 2, 3, 4])\nprint(next(it), sum(it), list(it))
++ 1 9 [] | next gasta o 1, sum gasta 2, 3 e 4, e já não sobra nada.
+- 1 10 [1, 2, 3, 4] | um iterador não volta ao princípio: é a lista que se pode percorrer outra vez.
+- 1 9 [2, 3, 4] | sum já gastou esses três valores.
+- 1 9 [4] | sum percorre o iterador até ao fim.
+= Um iterador guarda a posição e só anda para a frente. Para percorrer outra vez, pede-se um iterador novo com iter(lista).
+K 3 Escreve a classe Contagem(inicio, fim), que se pode usar num for e dá os números de inicio até fim, incluindo o fim. Tem de poder ser percorrida mais do que uma vez, até em dois ciclos encaixados.
+i|class Contagem:
+i|    pass
+s|class Contagem:
+s|    def __init__(self, inicio, fim):
+s|        self.inicio = inicio
+s|        self.fim = fim
+s|
+s|    def __iter__(self):
+s|        n = self.inicio
+s|        while n <= self.fim:
+s|            yield n
+s|            n += 1
+t| assert list(Contagem(2, 5)) == [2, 3, 4, 5] || de 2 a 5, incluindo o 5
+t| c = Contagem(1, 3)\nassert list(c) == [1, 2, 3] and list(c) == [1, 2, 3] || a segunda volta tem de dar o mesmo
+t| c = Contagem(1, 2)\nassert [(a, b) for a in c for b in c] == [(1, 1), (1, 2), (2, 1), (2, 2)] || dois ciclos encaixados não se podem estragar um ao outro
+t| assert list(Contagem(3, 1)) == [] || se o início passa do fim, não há números
+d Em __iter__ devolve um iterador novo de cada vez. Um gerador com yield faz isso sozinho.
+= Se __iter__ devolvesse self, a posição ficava no objeto e o segundo ciclo começava onde o primeiro parou.
+
+@ m23 c-decoradores
+? 3 O que escreve este programa?\ndef a(f):\n    return lambda: "a" + f()\ndef b(f):\n    return lambda: "b" + f()\n@a\n@b\ndef g():\n    return "g"\nprint(g())
++ abg | aplica-se primeiro o de baixo: g passa a a(b(g)), e o de fora escreve antes.
+- bag | o decorador mais perto da função é o primeiro a ser aplicado, mas fica por dentro.
+- gba | cada decorador põe a sua letra antes do resultado da função.
+- ag | o decorador b também envolve g: nenhum é ignorado.
+= @a por cima de @b é o mesmo que g = a(b(g)). A ordem conta quando os decoradores mudam o resultado.
+K 3 Escreve o decorador conta, que guarda em chamadas o número de vezes que a função foi chamada, sem lhe mudar o nome nem o resultado. Tem de funcionar com quaisquer argumentos.
+i|from functools import wraps
+i|
+i|def conta(f):
+i|    pass
+s|from functools import wraps
+s|
+s|def conta(f):
+s|    @wraps(f)
+s|    def nova(*args, **kwargs):
+s|        nova.chamadas += 1
+s|        return f(*args, **kwargs)
+s|    nova.chamadas = 0
+s|    return nova
+t| @conta\ndef soma(a, b=1):\n    return a + b\nassert soma(2) == 3 and soma(2, b=5) == 7 || o resultado da função não muda
+t| @conta\ndef f():\n    pass\nf()\nf()\nassert f.chamadas == 2 || depois de duas chamadas, chamadas vale 2
+t| @conta\ndef g():\n    pass\nassert g.__name__ == "g" and g.chamadas == 0 || conserva o nome e começa em 0
+t| @conta\ndef p():\n    pass\n@conta\ndef q():\n    pass\np()\nassert (p.chamadas, q.chamadas) == (1, 0) || cada função tem a sua conta
+d Uma função também pode ter atributos: nova.chamadas = 0. Usa *args e **kwargs para passar tudo o que chegar.
+= wraps copia o nome e a docstring da função original. Guardar a conta na função nova evita uma variável global.
+
+@ m24 c-contextlib
+? 3 O que escreve este programa?\nfrom contextlib import contextmanager\n@contextmanager\ndef cena():\n    print("abre")\n    yield\n    print("fecha")\ntry:\n    with cena():\n        raise ValueError\nexcept ValueError:\n    print("erro")
++ abre, erro | a exceção sai no yield, e a linha a seguir nunca corre.
+- abre, fecha, erro | para «fecha» correr sempre, tinha de estar num finally.
+- abre, erro, fecha | depois de a exceção sair da função, ela não continua.
+- abre, fecha | o except de fora apanha a exceção e escreve «erro».
+= Num gestor feito com yield, o que tem de acontecer sempre escreve-se em try: yield, finally: print("fecha").
+
+@ m27 c-injecao
+? 3 Uma tabela tem 3 alunos. Com nome = "x' OR '1'='1", quantas linhas devolve cada consulta?\nq = "SELECT * FROM aluno WHERE nome = "\n# A\nbd.execute(q + "'" + nome + "'")\n# B\nbd.execute(q + "?", (nome,))
++ A devolve 3 e B devolve 0 | em A o texto passa a fazer parte do SQL; em B procura-se um aluno com esse nome estranho.
+- A devolve 0 e B devolve 3 | é ao contrário: o marcador ? é que protege.
+- A devolve 3 e B dá um erro | B é uma consulta normal: só não encontra ninguém.
+- As duas devolvem 0 | em A, a condição '1'='1' é verdadeira para todos.
+= Quando se junta texto ao SQL, o que a pessoa escreve pode mudar a pergunta feita à base. Com ?, é sempre só um valor.
+K 3 Escreve entrar(bd, nome, resumo), que devolve o id do utilizador com esse nome e esse resumo da palavra-passe, ou None. Usa marcadores e não deixes que o nome mude a consulta. A tabela utilizador tem as colunas id, nome e resumo.
+i|import sqlite3
+i|bd = sqlite3.connect(":memory:")
+i|bd.execute("CREATE TABLE utilizador (id INTEGER PRIMARY KEY, nome TEXT, resumo TEXT)")
+i|bd.executemany("INSERT INTO utilizador (nome, resumo) VALUES (?, ?)", [("ana", "a1"), ("rui", "b2")])
+i|
+i|def entrar(bd, nome, resumo):
+i|    pass
+s|import sqlite3
+s|bd = sqlite3.connect(":memory:")
+s|bd.execute("CREATE TABLE utilizador (id INTEGER PRIMARY KEY, nome TEXT, resumo TEXT)")
+s|bd.executemany("INSERT INTO utilizador (nome, resumo) VALUES (?, ?)", [("ana", "a1"), ("rui", "b2")])
+s|
+s|def entrar(bd, nome, resumo):
+s|    linha = bd.execute("SELECT id FROM utilizador WHERE nome = ? AND resumo = ?", (nome, resumo)).fetchone()
+s|    return linha[0] if linha else None
+t| assert entrar(bd, "ana", "a1") == 1 and entrar(bd, "rui", "b2") == 2 || com os dados certos devolve o id
+t| assert entrar(bd, "ana", "b2") is None || com o resumo errado devolve None
+t| assert entrar(bd, "ana' --", "nada") is None || um nome com SQL lá dentro não pode deixar entrar
+d Os valores vão num tuplo à parte. fetchone() devolve um tuplo com a linha ou None.
+= Com uma f-string, o nome ana' -- transformava o resto da consulta num comentário e deixava entrar sem a palavra-passe.
+
+@ n3 c-ia
+? 3 De 1000 emails, 950 são normais e 50 são spam. Um filtro preguiçoso responde sempre «normal». Que exatidão tem e quantos spam apanha?
++ 95 % de exatidão e nenhum spam | acerta em todos os normais e falha tudo o que interessava.
+- 95 % de exatidão e 47 spam | nunca responde «spam», por isso não apanha nenhum.
+- 50 % de exatidão e nenhum spam | acerta em 950 de 1000, que são 95 %.
+- 5 % de exatidão e 50 spam | trocas as contas: 5 % é a parte de spam nos emails.
+= Quando uma classe é rara, a exatidão engana. Olha-se também para quantos casos da classe rara foram encontrados.
+
+@ n3 c-etica
+? 3 Para um trabalho, um aluno treina um classificador com fotografias de colegas que copiou das redes sociais. Os colegas não sabem. O que tinha de fazer primeiro?
++ Pedir-lhes autorização para este uso | uma fotografia identifica a pessoa, e estar numa rede não autoriza outro uso.
+- Verificar se os perfis eram públicos | poder ver uma imagem não dá o direito de a usar para outro fim.
+- Guardar as imagens sem os nomes | a cara continua a identificar a pessoa.
+- Confirmar que o modelo tem boa exatidão | o problema está nos dados, antes de haver modelo.
+= Fotografias de pessoas são dados pessoais. O consentimento é para uma finalidade: publicar para os amigos não é aceitar entrar num conjunto de treino.
+
+@ m29 c-git
+? 3 Fazes git switch -c ideia, crias novo.py, fazes commit e voltas com git switch main. O ficheiro novo.py desapareceu da pasta. O que aconteceu?
++ Está guardado no ramo ideia | a pasta mostra os ficheiros do ramo em que estás.
+- Foi apagado, porque faltou git push | o push só envia para o servidor; o commit já está no teu computador.
+- Está à espera de git add no main | já foi gravado com commit, no outro ramo.
+- Foi para a stash ao mudar de ramo | a stash só se usa quando a pedes.
+= Volta com git switch ideia ou traz o trabalho para o main com git merge ideia. Um commit não se perde por mudares de ramo.
+
+@ m30 c-mediateca
+? 3 Na Mediateca, a função relatorio() abre a base de dados, faz as contas e escreve no ecrã. Queres testá-la sem base de dados. Qual é a melhor mudança?
++ Receber os dados e devolver o texto | assim o teste dá uma lista e compara o texto devolvido.
+- Apagar a base antes de cada teste | continua a precisar da base e apaga dados verdadeiros.
+- Pôr o código num try para ignorar erros | esconder erros não torna a função testável.
+- Usar uma variável global com a base | a função continua presa à base e ao ecrã.
+= Separar o cálculo da leitura e da escrita é o que torna uma função fácil de testar. Quem chama abre a base e decide onde mostrar o texto.
+
+@ m28 c-processos-async
+? 3 A função t(nome, s) espera s segundos com await asyncio.sleep(s) e devolve o nome. O que mostra e quanto demora isto?\nr = await asyncio.gather(\n    t("a", 2),\n    t("b", 1),\n    t("c", 3))\nprint(r)
++ ['a', 'b', 'c'], ao fim de cerca de 3 s | as esperas correm ao mesmo tempo, e gather mantém a ordem dos pedidos.
+- ['b', 'a', 'c'], ao fim de cerca de 3 s | gather não devolve pela ordem em que acabam.
+- ['a', 'b', 'c'], ao fim de cerca de 6 s | seria assim com três await seguidos.
+- ['b', 'a', 'c'], ao fim de cerca de 6 s | nem a ordem nem o tempo são estes.
+= Com gather, o tempo total é o da espera mais longa. O asyncio ajuda quando se espera (rede, ficheiros), não quando se calcula.
+
+@ m9 c-contagens
+K 3 Escreve anagramas(palavras), que junta as palavras formadas pelas mesmas letras. Devolve uma lista de grupos com pelo menos duas palavras; em cada grupo mantém-se a ordem de entrada e os grupos seguem a ordem da sua primeira palavra. Maiúsculas e minúsculas contam como iguais.
+i|def anagramas(palavras):
+i|    pass
+s|def anagramas(palavras):
+s|    grupos = {}
+s|    for p in palavras:
+s|        chave = "".join(sorted(p.lower()))
+s|        grupos.setdefault(chave, []).append(p)
+s|    return [g for g in grupos.values() if len(g) > 1]
+t| assert anagramas(["amor", "lua", "Roma", "sol", "ramo"]) == [["amor", "Roma", "ramo"]] || amor, Roma e ramo têm as mesmas letras
+t| assert anagramas(["ator", "pato", "rota", "tapo"]) == [["ator", "rota"], ["pato", "tapo"]] || dois grupos, pela ordem em que começam
+t| assert anagramas(["um", "dois"]) == [] || sem repetidos não há grupos
+t| assert anagramas(["aab", "abb"]) == [] || as letras repetidas também contam
+d Duas palavras são anagramas quando as letras ordenadas dão o mesmo texto: usa-o como chave.
+= A chave tem de ser igual para tudo o que pertence ao mesmo grupo. Um set das letras não chega: aab e abb ficavam juntos.
+
+@ m9 c-dict
+K 3 Escreve junta(a, b), que devolve um dicionário novo com as quantidades de dois inventários somadas. As chaves que ficarem com 0 ou menos não aparecem. Os dicionários recebidos não podem mudar.
+i|def junta(a, b):
+i|    pass
+s|def junta(a, b):
+s|    res = dict(a)
+s|    for k, v in b.items():
+s|        res[k] = res.get(k, 0) + v
+s|    return {k: v for k, v in res.items() if v > 0}
+t| assert junta({"tripé": 2, "luz": 1}, {"luz": 3, "cabo": 5}) == {"tripé": 2, "luz": 4, "cabo": 5} || as quantidades da mesma chave somam-se
+t| assert junta({"luz": 2}, {"luz": -2}) == {} || o que fica a 0 não aparece
+t| a = {"luz": 1}\njunta(a, {"luz": 1})\nassert a == {"luz": 1} || o inventário recebido não pode mudar
+t| assert junta({}, {"cabo": 1}) == {"cabo": 1} || um inventário vazio também serve
+d Parte de uma cópia: dict(a). get(k, 0) dá 0 quando a chave ainda não existe.
+= a | b não serve: quando a chave existe nos dois, fica só o valor de b. E res = a não copia, dá outro nome ao mesmo dicionário.
+
+@ m26 c-estruturas
+K 3 Escreve equilibrado(texto), que diz se os parênteses (), [] e {} estão bem fechados e pela ordem certa. O resto do texto não conta.
+i|def equilibrado(texto):
+i|    pass
+s|def equilibrado(texto):
+s|    pares = {")": "(", "]": "[", "}": "{"}
+s|    pilha = []
+s|    for c in texto:
+s|        if c in "([{":
+s|            pilha.append(c)
+s|        elif c in pares:
+s|            if not pilha or pilha.pop() != pares[c]:
+s|                return False
+s|    return not pilha
+t| assert equilibrado("f(x[1], {'a': 2})") is True || está tudo bem fechado
+t| assert equilibrado("(]") is False || abriu ( e fechou ]
+t| assert equilibrado("([)]") is False || os pares cruzam-se
+t| assert equilibrado("((") is False and equilibrado(")") is False || falta fechar, ou fecha sem abrir
+t| assert equilibrado("") is True || sem parênteses está equilibrado
+d Guarda os que abrem numa pilha (append e pop). Ao fechar, o último a abrir tem de ser o par.
+= Contar quantos abrem e quantos fecham não chega: em ([)] as contas batem certo e a ordem está errada. A pilha guarda a ordem.

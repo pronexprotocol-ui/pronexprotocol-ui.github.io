@@ -1,0 +1,160 @@
+// 9.8 · Filosofia: perguntas difíceis (nível 3)
+@ m1 c-fil-questoes
+? 3 Num hospital há dois doentes e um só ventilador. Qual destas perguntas é filosófica?
++ Que critério é justo para escolher entre eles? | não se resolve só com factos: pede razões sobre o que é justo.
+- Qual deles tem mais hipóteses de sobreviver? | responde-se com dados médicos.
+- O que manda a lei fazer nestes casos? | responde-se lendo a lei.
+- Quantos ventiladores faltam no hospital? | responde-se a contar.
+= Os factos ajudam, mas não chegam: saber quem tem mais hipóteses não diz se esse deve ser o critério.
+@ m2 c-fil-argumento
+? 3 Compara: (1) «O exame foi adiado porque o professor adoeceu.» (2) «O exame deve ser adiado, porque o professor adoeceu.» O que os distingue?
++ (1) explica um facto e (2) defende uma conclusão | em (1), todos sabem que foi adiado; em (2), é isso que se quer justificar.
+- (1) defende uma conclusão e (2) explica um facto | é ao contrário: «deve ser» ainda está por decidir.
+- Os dois são argumentos, porque têm «porque» | a palavra aparece nos dois casos com funções diferentes.
+- Nenhum é argumento, porque não têm «logo» | o indicador pode ser outro ou nem existir.
+= Pergunta sempre: a frase quer convencer-me disto ou já o dá como certo e diz a causa?
+@ m2 c-fil-validade
+? 3 «Todas as baleias são peixes. Todos os peixes vivem na água. Logo, todas as baleias vivem na água.» Como classificas este argumento?
++ Válido, mas não sólido | a forma garante a conclusão, mas a primeira premissa é falsa.
+- Sólido, porque a conclusão é verdadeira | um argumento sólido precisa de premissas todas verdadeiras.
+- Inválido, porque uma premissa é falsa | a validade não depende da verdade das premissas.
+- Inválido, porque acerta só por acaso | se as premissas fossem verdadeiras, a conclusão não podia falhar.
+= Um argumento válido pode ter premissas falsas e conclusão verdadeira. O que não pode é ter premissas verdadeiras e conclusão falsa.
+@ m5 c-fil-falacias
+? 3 Num julgamento, o advogado diz: «Não confiem neste testemunho: o senhor Silva já foi apanhado a mentir em tribunal três vezes.» É uma falácia ad hominem?
++ Não: aqui só temos a palavra dele, e ter mentido conta | o caráter da testemunha é relevante para saber se diz a verdade.
+- Sim: fala da pessoa e não do que ela disse | falar da pessoa só é falácia quando isso não interessa para o caso.
+- Sim: mentir antes não permite dizer nada sobre agora | não prova que mente, mas é razão para desconfiar.
+- Não: num tribunal as falácias são permitidas | uma falácia é um erro em qualquer lugar.
+= Se o senhor Silva apresentasse um argumento com premissas que todos podem verificar, atacá-lo a ele já seria ad hominem.
+@ m3 c-fil-contraditoria
+? 3 «Todos os alunos que copiaram foram apanhados.» Que facto prova que a frase é falsa?
++ Um aluno copiou e não foi apanhado | é o contraexemplo: está no sujeito e não no predicado.
+- Um aluno não copiou e foi apanhado | a frase só fala dos que copiaram.
+- Um aluno não copiou e não foi apanhado | também não é dos que copiaram.
+- Um aluno copiou e foi apanhado mais tarde | esse confirma a frase.
+= A negação de «Todos os A são B» é «Algum A não é B». Basta um caso, mas tem de ser o caso certo.
+@ m4 c-fil-formalizar
+? 3 Seja P «entras» e Q «tens bilhete». O cartaz diz «Só entras se tiveres bilhete». O Rui tem bilhete e não o deixam entrar. O cartaz mentiu?
++ Não: P → Q só é falsa se alguém entrar sem bilhete | o cartaz diz que o bilhete é necessário, não que chega.
+- Não: Q → P é verdadeira quando não se entra | com Q verdadeira e P falsa, Q → P é falsa.
+- Sim: P → Q garante que quem tem bilhete entra | isso é Q → P, a condicional ao contrário.
+- Sim: quem escreve «só se» quer dizer «se e só se» | «só se» dá uma só direção.
+= «P só se Q» é P → Q: Q é condição necessária. «P se Q» é Q → P: Q é condição suficiente.
+@ m7 c-fil-objetivismo
+? 3 Um relativista diz: «As culturas discordaram sobre a escravatura; logo, não há verdade moral.» Qual é a melhor resposta de um objetivista?
++ Também se discordou sobre a forma da Terra, e ela tem uma | a discordância não prova que não haja resposta certa.
+- No fundo, todas as culturas sempre pensaram o mesmo | é falso, e o objetivista não precisa disso.
+- A escravatura é errada porque a nossa cultura a condena | é uma razão relativista.
+- As regras morais são certas e nunca têm exceções | isso é absolutismo, uma tese diferente.
+= A conclusão do relativista não se segue da premissa: do facto de se pensar coisas diferentes não se conclui que ninguém se engana.
+@ m9 c-fil-mill-utilidade
+? 3 Com o mesmo dinheiro podes dar 10 unidades de bem-estar a um amigo ou 3 a cada um de 5 desconhecidos. O que te diz o utilitarismo de Mill?
++ Ajuda os desconhecidos: 15 é mais do que 10 | conta a soma, e cada pessoa vale o mesmo.
+- Ajuda o amigo: 10 é mais do que 3 | comparaste uma pessoa com outra e esqueceste as restantes.
+- Ajuda o amigo: tens deveres especiais para com ele | é uma objeção comum ao utilitarismo, não a resposta dele.
+- Tanto faz, desde que a intenção seja boa | para Mill, a intenção avalia quem age, não a ação.
+= A imparcialidade é a força e a dificuldade da teoria: os críticos dizem que pede de mais e que ignora os laços entre pessoas.
+@ m9 c-fil-mill-prazeres
+? 3 O Tiago garante que ver vídeos curtos dá mais prazer do que ler romances. Nunca leu nenhum. O que responderia Mill?
++ A opinião dele não serve de critério | só pode comparar quem conheceu bem os dois prazeres.
+- Tem razão: cada um sabe do seu prazer | nesse caso não haveria prazeres superiores.
+- Está errado: os vídeos não dão prazer nenhum | Mill não nega o prazer, nega que seja da mesma qualidade.
+- Tem razão, se passar mais horas a ver vídeos | isso mede a quantidade, e Mill fala de qualidade.
+= Os críticos perguntam o que acontece quando pessoas que conhecem os dois preferem o inferior. Mill responde que perderam a capacidade de apreciar o outro.
+@ m10 c-fil-posicao-original
+%dados Bem-estar de cada grupo em três sociedades, em unidades imaginadas | |
+: Sociedade; Grupo mais pobre; Grupo do meio; Grupo mais rico
+: A; 10; 50; 120
+: B; 20; 30; 40
+: C; 15; 60; 200
+? 3 Na posição original, ninguém sabe em que grupo vai ficar. Segundo Rawls, que sociedade se escolhe?
++ A sociedade B | o grupo mais pobre fica com 20, mais do que em A e em C.
+- A sociedade C | tem a soma mais alta, mas quem ficar no fundo tem só 15.
+- A sociedade A | tem o pior mínimo das três: 10.
+- A sociedade C ou a A, à sorte | quem não sabe onde vai ficar não arrisca o próprio futuro.
+= É a regra maximin: escolhe-se o melhor dos piores resultados. Harsanyi, um crítico, dizia que seria mais racional escolher a média mais alta.
+@ m10 c-fil-principios-justica
+? 3 Um governo propõe acabar com a liberdade de imprensa. Em troca, todos ficam mais ricos, incluindo os mais pobres. O que diria Rawls?
++ Não: as liberdades básicas vêm primeiro | não se trocam por ganhos económicos.
+- Sim: os mais pobres ficam melhor | o princípio da diferença só se aplica depois de garantidas as liberdades.
+- Sim: a soma da riqueza aumenta | é um raciocínio utilitarista, que Rawls rejeita.
+- Não: a riqueza devia ser igual para todos | Rawls aceita desigualdades que ajudem os mais pobres.
+= Os princípios têm uma ordem. Chama-se prioridade lexical: o segundo só entra quando o primeiro está cumprido.
+@ m12 c-fil-cvj
+? 3 A Rita aprendeu na escola que 7 + 5 = 12. Por isso, diz ela, é conhecimento a posteriori: veio da experiência. Tem razão?
++ Não: conta como se justifica, não como se aprendeu | para confirmar a soma basta pensar.
+- Não: na escola só se aprende por testemunho | o testemunho não decide se é a priori.
+- Sim: tudo o que se aprende é a posteriori | então nem a matemática seria a priori.
+- Sim: precisou de contar com objetos em criança | é a origem da crença, não a sua justificação.
+= A priori não quer dizer «que nasce connosco». Quer dizer que a justificação não depende da experiência.
+@ m13 c-fil-duvida
+? 3 Descartes admite que pode estar a sonhar. Mesmo assim, há crenças que resistem a este argumento. Qual?
++ Que 2 + 3 são 5 | num sonho, a soma continua certa; só o génio maligno a põe em causa.
+- Que estou sentado à lareira | é o que o argumento do sonho põe em dúvida.
+- Que tenho um corpo com mãos | também podia sonhá-lo.
+- Que está frio lá fora | vem dos sentidos, que no sonho enganam.
+= A dúvida sobe por degraus: os sentidos, o sonho e, por fim, o génio maligno. Cada degrau apanha crenças que o anterior deixava de pé.
+@ m15 c-fil-demarcacao
+? 3 No século XVIII, muitos químicos explicavam o fogo com uma substância, o flogisto; a teoria foi testada e abandonada. A astrologia nunca diz que resultado a mostraria errada. Como as classificas?
++ O flogisto é ciência refutada; a astrologia, pseudociência | errar num teste é próprio da ciência; fugir a ele, não.
+- As duas são pseudociência, porque são falsas | ser falso não torna uma teoria pseudocientífica.
+- As duas são ciência, porque quiseram explicar o mundo | explicar não chega: é preciso aceitar ser testado.
+- O flogisto é pseudociência; a astrologia, não ciência | não ciência é a que não finge sê-lo, como a arte.
+= A pergunta que separa não é «é verdade?», mas «que observação te faria mudar de ideias?».
+@ m17 c-fil-kuhn
+? 3 No século XIX, a órbita de Mercúrio não batia certo com as contas de Newton. Em vez de largar Newton, muitos astrónomos procuraram um planeta escondido. O que diria Kuhn?
++ É ciência normal: resolve-se o enigma sem sair do paradigma | uma anomalia sozinha não derruba uma teoria.
+- É uma revolução: a teoria de Newton já tinha caído | só caiu décadas depois, com Einstein.
+- É pseudociência: deviam ter recusado Newton logo | seria a resposta de um falsificacionista muito rígido.
+- É pré-ciência: ainda não havia um paradigma | havia, e muito forte: o de Newton.
+= Com Neptuno, a mesma estratégia tinha dado certo em 1846. Com Mercúrio falhou, e a explicação só chegou com a relatividade geral, em 1915.
+@ m18 c-fil-essencialistas
+? 3 Um músico escreve por encomenda uma canção triste, sem sentir nada, e milhões de pessoas choram a ouvi-la. Que teoria da arte fica em dificuldades?
++ A de Tolstói | exige que o artista tenha vivido o sentimento que transmite.
+- A de Bell | basta-lhe a forma, sinta o artista o que sentir.
+- A da representação | só pergunta se a obra representa alguma coisa.
+- Nenhuma: se faz chorar, é arte para todas | nem o formalismo nem a representação usam esse critério.
+= Tolstói pode responder que não é arte verdadeira. O preço é ter de excluir muitas obras que todos tratam como arte.
+@ m19 c-fil-teismo
+? 3 «Se Deus pode tudo, pode criar uma pedra que não consiga levantar? Seja qual for a resposta, não é omnipotente.» Como responde a maioria dos teístas?
++ O que se pede é contraditório, e não poder fazê-lo não é um limite | é como pedir um quadrado redondo.
+- Deus pode fazer coisas contraditórias, porque está acima da lógica | alguns pensaram assim, mas são poucos, e deixa de se poder argumentar.
+- Deus não é omnipotente, só é muito poderoso | é abandonar o teísmo, não responder.
+- Ninguém sabe levantar pedras tão grandes como essa | não responde ao problema, que é lógico.
+= Para os teístas, a omnipotência é poder fazer tudo o que é logicamente possível. Uma frase contraditória não descreve nenhuma tarefa.
+@ m21 c-fil-ia-conceitos
+? 3 Um programa decide quem precisa de mais cuidados pelo dinheiro já gasto com cada doente. Um grupo com menos acesso a médicos gastou menos. O que acontece, mesmo que ninguém queira discriminar?
++ O programa julga esse grupo mais saudável do que está | confunde gastar pouco com precisar de pouco.
+- O programa trata todos por igual, porque só vê números | os números trazem as desigualdades do passado.
+- O programa favorece esse grupo para compensar | nada nele procura compensar.
+- O programa deixa de funcionar por falta de dados | tem dados; o problema é o que eles medem.
+= Aconteceu nos Estados Unidos: um estudo de Obermeyer e outros (2019) mostrou-o num programa usado em hospitais. O enviesamento estava na escolha do que medir.
+@ m28 c-fil-teorias-sentido
+? 3 Um homem passa os dias a contar grãos de areia. Adora fazê-lo e diz-se realizado. Segundo Susan Wolf, a vida dele tem sentido?
++ Não: gosta muito, mas de algo sem valor | falta a parte objetiva.
+- Sim: sentir-se realizado é quanto basta | é a posição subjetivista, que Wolf critica.
+- Não: só quem acredita em Deus tem sentido na vida | é a resposta religiosa.
+- Sim: qualquer trabalho repetido tem valor | Wolf não diz isso; o valor depende daquilo a que nos dedicamos.
+= Para Wolf, são precisas as duas coisas: gostar do que se faz e fazer algo que mereça ser feito. Fica por explicar o que decide esse valor.
+@ m23 c-fil-raciocinio-cient
+? 3 «Se tivesse chovido, a rua estaria molhada. A rua está molhada. Logo, choveu.» O que dizer deste raciocínio?
++ É inválido, mas pode ser a melhor explicação | tem a forma da afirmação do consequente e o uso de uma abdução.
+- É válido, porque as duas premissas são verdadeiras | a rua podia ter sido lavada: a conclusão pode falhar.
+- É inválido, e por isso não serve para nada | a ciência e os médicos raciocinam assim todos os dias.
+- É uma indução, porque parte de um só caso | não generaliza: escolhe uma explicação.
+= A abdução dá hipóteses, não certezas. Quanto mais explicações rivais se afastam, mais forte fica.
+@ m31 c-fil-ciencia-valores
+? 3 Uma fábrica testa um lote de paraquedas e outra um lote de botões. Para Rudner, o cientista deve exigir a mesma certeza nos dois casos?
++ Não: o que se perde se errar é muito diferente | decidir quanta prova chega envolve um juízo de valor.
+- Sim: a ciência usa sempre a mesma medida | é a ideia que Rudner põe em causa.
+- Não: os botões são mais fáceis de testar | a dificuldade do teste não é o que está em causa.
+- Sim: os valores só entram depois, na venda | para Rudner, entram logo quando se aceita a hipótese.
+= Quem defende uma ciência livre de valores responde que o cientista só diz a probabilidade e que outros decidem. Rudner acha que até aí há uma decisão.
+@ m33 c-fil-meios-persuasao
+? 3 Uma campanha mostra uma médica conhecida, conta a história de uma criança doente e acaba com a percentagem de curas. Por esta ordem, que meios de persuasão usa?
++ Ethos, pathos e logos | a confiança em quem fala, a emoção de quem ouve e os dados.
+- Pathos, ethos e logos | a médica dá confiança; a emoção vem com a criança.
+- Logos, pathos e ethos | os dados só chegam no fim.
+- Ethos, logos e pathos | a história da criança comove, não demonstra.
+= Usar as emoções não é, por si, enganar. Passa a ser quando substituem as razões ou escondem o que os dados dizem.

@@ -1,0 +1,221 @@
+// 9.8 · História da Cultura e das Artes: perguntas difíceis (nível 3)
+@ m1 c-hc-ordens
+? 3 O Pártenon é um templo dórico. À volta da sala da deusa corre, porém, um friso contínuo, sem tríglifos, com a procissão das Panateneias. O que mostra esta mistura?
++ Os arquitetos juntavam ordens quando lhes convinha | um friso contínuo é próprio da ordem jónica.
+- O friso foi posto pelos Romanos, séculos depois | foi feito com o templo, no século V a.C.
+- O templo começou por ser jónico e ficou por acabar | a estrutura foi pensada desde o início como dórica.
+- As ordens só se definiram depois do Pártenon | já existiam há muito quando ele foi construído.
+= As ordens eram um conjunto de regras, não uma prisão. O friso contínuo permitia contar uma procissão inteira sem interrupções.
+@ m1 c-hc-teatro
+? 3 Por volta de 530 a.C., os oleiros de Atenas passam das figuras negras para as figuras vermelhas. Que vantagem lhes trouxe a nova técnica?
++ Pintar os pormenores a pincel, com linhas soltas | nas figuras negras, o cabelo e as pregas tinham de ser riscados no verniz.
+- Cozer os vasos sem precisar de forno nenhum | as duas técnicas precisam de forno e de uma cozedura controlada.
+- Usar muitas cores diferentes no mesmo vaso | continuam a ser o vermelho do barro e o negro do verniz.
+- Fazer figuras em relevo, saídas do vaso | as figuras continuam planas, na superfície.
+= Com o pincel, o músculo e o tecido ganham linhas finas e grossas. É a mesma procura do corpo natural que se vê na escultura.
+
+@ m2 c-hc-urbe
+? 3 Em Conímbriga, uma muralha do fim do Império corta a cidade e deixa de fora casas ricas, com mosaicos e jardins. O que nos diz esta obra sobre a época?
++ A defesa passou à frente da cidade aberta | construiu-se à pressa, com menos espaço para guardar.
+- A cidade cresceu e precisou de mais bairros | uma muralha que deixa casas de fora encolhe a cidade.
+- As casas ricas eram proibidas dentro da cidade | estavam lá antes da muralha.
+- Os Romanos queriam mostrar as casas a quem chegava | ficaram expostas, e muitas foram destruídas.
+= Durante séculos, a paz romana dispensou muralhas em muitas cidades. Quando voltam, mostram que o Império já não garantia a segurança.
+@ m2 c-hc-romarq
+? 3 No Coliseu, entre os arcos, há meias-colunas encostadas à parede, de uma ordem diferente em cada andar. Se as tirássemos, o edifício caía?
++ Não: quem segura o peso são os arcos e os pilares | as colunas gregas passaram a decoração.
+- Não: o peso está todo na cobertura de pano | o toldo era leve e nada segurava.
+- Sim: cada coluna segura o andar de cima | estão encostadas à parede, não debaixo do peso.
+- Sim: foi assim que caiu a parte que falta | essa parte caiu com sismos e serviu de pedreira.
+= Os Romanos constroem com arcos e betão e vestem a parede com a linguagem grega. A estrutura e a decoração separam-se.
+@ m2 c-hc-pinturom
+? 3 Um mosaico de Pompeia, com mais de um milhão de tesselas, mostra Alexandre Magno contra Dario. Julga-se que copia uma pintura grega perdida. O que nos ensina este caso?
++ Conhecemos a pintura grega sobretudo por cópias romanas | os quadros gregos, em madeira, quase todos desapareceram.
+- Os Gregos não sabiam pintar e copiaram os Romanos | é o contrário: a pintura grega é mais antiga e era admirada.
+- Alexandre Magno foi um imperador romano de Pompeia | foi rei da Macedónia, no século IV a.C.
+- O mosaico servia só para imitar tapetes baratos | uma obra destas era caríssima e estava numa casa rica.
+= O mesmo se passa com muita escultura grega em bronze, que só conhecemos por cópias romanas em mármore.
+
+@ m3 c-hc-monges
+? 3 São Bernardo pergunta, por volta de 1125, para que servem os macacos, leões e monstros esculpidos nos claustros, diante de monges que deviam estar a ler. Que igrejas nascem desta crítica?
++ Igrejas claras e sem escultura, como Alcobaça | a Ordem de Cister tira tudo o que distrai da oração.
+- Igrejas com portais cheios de figuras, como Moissac | é o que São Bernardo critica.
+- Igrejas com grandes vitrais de cor, como Chartres | Cister preferia o vidro sem cor nem figuras.
+- Igrejas só com frescos, sem nenhum claustro | o claustro continua a ser o centro do mosteiro.
+= Cluny pensa que a riqueza da arte honra a Deus; Cister pensa que ela distrai. A regra é a mesma, a de São Bento; muda a forma de a viver.
+@ m3 c-hc-romanarq
+? 3 Muitas igrejas românicas têm tribunas, um andar por cima das naves laterais. Além de darem lugar a mais gente, que função têm na construção?
++ Ajudam a segurar a abóbada da nave central | empurram contra ela, de cada lado, à altura onde a abóbada faz força.
+- Permitem abrir janelas enormes na nave central | fazem o contrário: tapam as paredes por onde entraria a luz.
+- Substituem as paredes grossas por pilares finos | as paredes românicas continuam grossas.
+- Seguram os arcobotantes do lado de fora | os arcobotantes são góticos e nascem depois.
+= Uma abóbada de pedra empurra as paredes para fora. O Românico responde com massa: paredes grossas, contrafortes e tribunas.
+@ m3 c-hc-romanesc
+? 3 No portal de Autun, por baixo dos pés de Cristo, lê-se em latim «Gislebertus fez isto». Porque é que esta frase dá tanto que falar aos historiadores?
++ Porque quase nenhum escultor românico assinava | o trabalho era feito para Deus e em equipa.
+- Porque prova que o portal foi feito no Renascimento | a obra é do século XII.
+- Porque o nome de Cristo devia estar nesse lugar | a cena identifica-o sem precisar de nome.
+- Porque o latim já ninguém o sabia escrever | era a língua da Igreja e dos livros.
+= Há quem pense que Gislebertus é o escultor e quem pense que foi quem mandou fazer a obra. De uma forma ou de outra, um nome ali é raro.
+@ m3 c-hc-iluminura
+%img pantocrator | Busto de Cristo de frente, com auréola dourada, a abençoar com uma mão e a segurar um livro com a outra. Os dois lados da cara são diferentes. | Cristo Pantocrator, Mosteiro de Santa Catarina do Sinai, século VI
+? 3 Tapa metade da cara com a mão e depois a outra metade. Um lado parece calmo, o outro severo. Como se costuma interpretar esta diferença?
++ Como sinal das duas naturezas de Cristo | a humana e a divina, juntas na mesma pessoa.
+- Como erro de um pintor pouco treinado | o resto do ícone mostra um pintor muito hábil.
+- Como marca de um restauro feito mais tarde | a diferença é da pintura original.
+- Como retrato de duas pessoas diferentes | é uma só figura, com uma só auréola.
+= No século VI discutia-se muito como podia Cristo ser homem e Deus ao mesmo tempo. O ícone responde com uma imagem.
+
+@ m4 c-hc-cidade
+? 3 Em 1338 e 1339, em Siena, Ambrogio Lorenzetti pinta uma cidade bem governada, com lojas, obras e gente a dançar, e outra mal governada, em ruínas. As pinturas estão na sala onde se reuniam os governantes. A quem falam?
++ Aos próprios governantes | lembram-lhes o que depende das suas decisões.
+- Aos camponeses que não sabiam ler | não entravam naquela sala.
+- Aos monges que rezavam pela cidade | é uma sala de governo, sem função religiosa.
+- Aos inimigos que quisessem atacar Siena | não chegavam a ver a sala por dentro.
+= É uma grande pintura com um tema político, e não religioso. Mostra o orgulho e as preocupações das cidades livres.
+@ m4 c-hc-gotpt
+? 3 No Mosteiro da Batalha há capelas que nunca tiveram teto: chamam-se Capelas Imperfeitas. Que decisão de D. Manuel I se costuma apontar para explicar a obra parada?
++ Dar prioridade aos Jerónimos, em Belém | para lá foram o dinheiro e a atenção do rei.
+- Trocar o Gótico pelo Barroco em todo o reino | o Barroco só chega mais de um século depois.
+- Entregar o mosteiro à Ordem de Cister | a Batalha era dos dominicanos.
+- Proibir novos túmulos dentro das igrejas | os Jerónimos também foram feitos para receber túmulos reais.
+= «Imperfeitas» quer dizer inacabadas. O portal, coberto de pedra rendilhada, mostra o caminho do Gótico final para o Manuelino.
+
+@ m5 c-hc-renasc
+%img entrega-chaves | Praça enorme com chão em quadrícula. À frente, um homem de joelhos recebe umas chaves. Ao fundo há um templo com cúpula entre dois arcos de triunfo. | Pietro Perugino, A Entrega das Chaves a São Pedro, 1481-1482
+? 3 Este fresco está na capela do papa, a Capela Sistina. Que mensagem se ganha ao pôr dois arcos de triunfo romanos ao fundo?
++ A Roma dos papas herda a grandeza da Roma antiga | São Pedro, o primeiro papa, recebe as chaves diante deles.
+- A cena passou-se em Roma e não na Palestina | o pintor não reconstitui o lugar verdadeiro.
+- Os imperadores romanos eram contra os cristãos | nada na cena mostra perseguição.
+- O pintor queria tapar um erro de perspetiva | a perspetiva é rigorosa, e os arcos equilibram-na.
+= O chão em quadrícula leva o olhar até ao templo de planta centrada. A geometria, a Antiguidade e o poder do papa dizem a mesma coisa.
+@ m5 c-hc-renarq
+? 3 A Villa Rotonda, de Palladio, tem quatro fachadas iguais, cada uma com frontão e colunas de templo, e uma sala redonda ao centro. É uma casa de campo. O que há aqui de novo?
++ Dar a uma casa particular a forma de um templo | na Antiguidade, aquela fachada era dos deuses.
+- Construir uma casa sem usar as ordens clássicas | as quatro fachadas são de ordem jónica.
+- Fazer uma igreja fora da cidade, sem altar | foi feita para um proprietário lá viver e receber.
+- Pôr de lado a simetria que Alberti defendia | a casa é simétrica nos dois sentidos.
+= A planta centrada, igual para os quatro lados, liga a casa à paisagem à volta. Foi imitada durante séculos em Inglaterra e nos Estados Unidos.
+
+@ m6 c-hc-barroco
+? 3 Bernini rodeia a Praça de São Pedro com duas filas curvas de colunas e compara-as aos braços da Igreja. O que tem isto de barroco?
++ A arquitetura age sobre quem chega e envolve-o | a praça recebe a multidão e leva-a até à basílica.
+- A forma é um quadrado perfeito e parado | a praça é oval, com movimento.
+- As colunas são todas torcidas em espiral | são direitas; as torcidas estão no baldaquino, dentro da basílica.
+- O espaço é pequeno e pensado para poucos | cabem lá centenas de milhares de pessoas.
+= No Barroco, o edifício não é só para ver: comove, surpreende e conduz. Também por isso serviu a Igreja depois do Concílio de Trento.
+@ m6 c-hc-barcen
+? 3 A Galeria dos Espelhos, em Versalhes, tem 357 espelhos, feitos em França numa época em que Veneza dominava essa indústria. Que mensagem recebia um embaixador estrangeiro?
++ A França já faz sozinha o luxo que antes comprava | é uma afirmação de poder económico e político.
+- O rei gosta de Veneza e paga para a copiar | os espelhos franceses serviam para deixar de depender dela.
+- O palácio precisa de poupar em velas e janelas | os espelhos multiplicam a luz, mas o que se mostra é riqueza.
+- A corte vive com simplicidade e sem enfeites | a galeria é um dos espaços mais ricos da Europa.
+= O ministro Colbert apoiou fábricas reais de espelhos e de tapeçarias. Em Versalhes, a arte é também propaganda da indústria do rei.
+
+@ m7 c-hc-luzes
+? 3 «Ninguém deve ser incomodado pelas suas opiniões, mesmo religiosas», diz a Declaração de 1789. Que filósofo tinha defendido esta ideia num tratado de 1763, depois da execução injusta de um protestante?
++ Voltaire | escreveu o Tratado sobre a Tolerância por causa de Jean Calas.
+- Montesquieu | é o autor da separação de poderes, em 1748.
+- Rousseau | em 1762 escreveu sobre o contrato entre os cidadãos.
+- Diderot | dirigiu a Enciclopédia, com d'Alembert.
+= O caso Calas mostra como as Luzes passavam dos livros à vida: a campanha de Voltaire levou à revisão da sentença.
+E 3 Explica como a Enciclopédia e os salões mudaram a relação das pessoas com o saber.
+m A Enciclopédia juntou num só conjunto de livros os conhecimentos das ciências, das artes e dos ofícios, explicados com textos e gravuras. O saber deixou de estar só na Igreja e nas universidades e passou a poder ser consultado por quem soubesse ler e tivesse acesso aos livros. Nos salões, muitas vezes dirigidos por mulheres, nobres, burgueses, artistas e filósofos discutiam em conjunto. As ideias passaram a ser avaliadas pela razão e pela conversa, e não só pela autoridade.
+c O saber fica reunido, organizado e acessível a mais gente | reun, organiz, acess, divulg, consult, mais pessoas, todos, espalh
+c O saber sai do controlo da Igreja, da corte ou da universidade | igreja, corte, universidade, controlo, autoridade, religi
+c Nos salões discute-se em conjunto, com pessoas de grupos diferentes | discut, debat, convers, nobres, burgues, mulheres, artistas, filosofos
+= A resposta deve falar das duas coisas: o livro que junta e espalha o saber e o salão onde ele se discute.
+@ m7 c-hc-rococo
+? 3 Diderot, que escrevia sobre as exposições de Paris, diz do pintor Boucher: «Este homem tem tudo, menos a verdade.» O que lhe faltava, para um homem das Luzes?
++ Uma arte que ensinasse, em vez de só agradar | Diderot queria exemplos de virtude e emoções verdadeiras.
+- Mais ouro, mais curvas e mais cenas amorosas | é o que Boucher tinha de sobra.
+- Saber desenhar e misturar as cores | «tem tudo» quer dizer que a habilidade não estava em causa.
+- Pintar mais santos e cenas da vida de Cristo | Diderot não pedia mais pintura religiosa.
+= A crítica de arte nasce neste tempo. O gosto muda: do prazer do Rococó para o exemplo moral do Neoclassicismo.
+@ m7 c-hc-neopint
+? 3 Canova esculpe Paulina, irmã de Napoleão, reclinada num leito, meio despida e com uma maçã na mão, como Vénus vencedora. O que junta esta estátua?
++ Uma pessoa viva e o modelo dos deuses antigos | a família de Napoleão quer parecer da Antiguidade.
+- Uma santa cristã e os símbolos do martírio | a maçã é o prémio de Vénus, não um símbolo de santa.
+- Uma mulher do povo e a crítica à riqueza | Paulina era princesa, e a obra celebra-a.
+- Uma dançarina e o gosto por formas partidas | a superfície é lisa, e o contorno, contínuo.
+= O mármore branco e polido, a pose calma e o tema clássico são neoclássicos. A propaganda também: os Bonaparte procuram uma nobreza que não tinham.
+
+@ m8 c-hc-ferro
+%img palacio-cristal | Edifício enorme de ferro e vidro, com uma nave alta em abóbada e várias alas, visto de um jardim. | Palácio de Cristal, em Sydenham, Londres, fotografia do século XIX
+? 3 O crítico inglês John Ruskin não via arquitetura neste edifício: via só uma estufa maior do que as outras. Que ideia de arquitetura está por trás desta crítica?
++ A de que ela pede pedra, ornamento e mão de artesão | o ferro montado parecia-lhe trabalho de engenheiro.
+- A de que um edifício deve mostrar a sua estrutura | o Palácio de Cristal mostra-a toda.
+- A de que as peças devem vir prontas de fábrica | foi assim que se construiu, e era isso que Ruskin não queria.
+- A de que a luz deve entrar por todos os lados | ninguém lhe podia apontar falta de luz.
+= No século XIX, arquitetos e engenheiros disputam o que é belo. No século XX, o ferro, o vidro e a estrutura à vista tornam-se a regra.
+? 3 Em 1893, em Bruxelas, Victor Horta deixa o ferro à vista dentro de uma casa, em colunas que se abrem como caules. Em que se parece e em que se afasta de Eiffel?
++ Mostra o ferro como ele, mas dá-lhe a forma de plantas | o material é o mesmo; o desenho é o da Arte Nova.
+- Esconde o ferro, ao contrário dele, com pedra pintada | o ferro da casa está à vista.
+- Usa o ferro como ele, só porque era mais barato | cada peça foi desenhada para aquela casa rica.
+- Troca o ferro por madeira esculpida em forma de caules | as colunas e as curvas do corrimão são de ferro.
+= A Arte Nova aceita os materiais da indústria e recusa a cópia dos estilos antigos. A natureza dá-lhe o desenho.
+
+@ m9 c-hc-cine
+? 3 Num filme de Eisenstein, de 1925, seguem-se três planos de leões de pedra: um a dormir, um a acordar e um de pé. Nenhum se mexe. O que percebe o público?
++ Que o povo se levanta contra a injustiça | a ideia nasce da ordem dos planos, não de cada um.
+- Que as estátuas foram destruídas pelos soldados | os leões aparecem inteiros.
+- Que a cidade é antiga e tem muitos monumentos | os planos entram logo depois de um massacre, não a meio de um passeio.
+- Que os três planos foram trocados por engano | a ordem é escolhida: dormir, acordar, erguer-se.
+= A montagem faz com três fotografias paradas o que nenhuma diz sozinha. É a grande descoberta do cinema soviético.
+? 3 Em O Gabinete do Dr. Caligari, de 1920, as ruas são tortas, as casas inclinam-se e as sombras estão pintadas no cenário. De que corrente da pintura vem este mundo?
++ Do Expressionismo | o cenário mostra o medo e a loucura das personagens, não o que os olhos veriam.
+- Do Impressionismo | esse estuda a luz real de cada momento.
+- Do Neoplasticismo | esse usa só linhas direitas e cores primárias.
+- Do Realismo | esse mostra o mundo como é, sem o deformar.
+= O cinema alemão dos anos 20 traz para o ecrã as linhas quebradas de pintores como Kirchner. Os filmes de terror ainda hoje usam estas sombras.
+@ m9 c-hc-vang1
+%img rua-kirchner | Pessoas elegantes numa rua cor-de-rosa e azul, com corpos esguios, caras em bico e linhas quebradas. | Ernst Ludwig Kirchner, Rua, Berlim, 1913
+? 3 Na mesma altura, os futuristas italianos pintam a cidade como uma festa de energia e velocidade. Como é a cidade de Kirchner?
++ Um lugar de solidão no meio da multidão | as pessoas estão juntas e ninguém se olha.
+- Um lugar de trabalho, com fábricas e operários | só se vê gente bem vestida, a passear.
+- Um lugar calmo, com luz de fim de tarde | as cores chocam, e as linhas são cortantes.
+- Um lugar do passado, com monumentos antigos | é a Berlim moderna do seu tempo.
+= As caras em bico parecem máscaras. A mesma cidade moderna dá entusiasmo a uns e angústia a outros: é a diferença entre as duas vanguardas.
+@ m9 c-hc-modern
+E 3 Le Corbusier fez a Villa Savoye, branca e sobre pilares. Frank Lloyd Wright fez a Casa da Cascata, com terraços de betão e pedra do local. Compara a relação de cada casa com a natureza.
+m A Villa Savoye está pousada sobre pilares, separada do chão. É uma forma pura e branca, igual em qualquer lugar, e a natureza vê-se de dentro, pela janela em fita e pelo terraço. A Casa da Cascata nasce do sítio: usa a pedra da zona, os terraços seguem as rochas e a água passa por baixo. Na primeira, a casa é uma máquina de habitar que olha para a paisagem; na segunda, faz parte dela.
+c A Villa Savoye separa-se do chão e do lugar | pilares, pilotis, separad, levantad, qualquer lugar, elevad, chao livre, afastad
+c Na Villa Savoye, a natureza é uma vista | janela, vista, terraco, paisagem, contempl, olha
+c A Casa da Cascata usa materiais e formas do sítio | pedra, local, sitio, rocha, material, organic
+c Na Casa da Cascata, a casa e a natureza misturam-se | cascata, agua, integr, faz parte, mistur, une, dentro da natureza
+= Compara sempre pelo mesmo ponto de vista. Aqui é a natureza: numa casa olha-se para ela, na outra vive-se dentro dela.
+@ m9 c-hc-modpt
+? 3 Em 1916, Almada Negreiros apresenta a exposição do amigo Amadeo e chama-lhe «a primeira descoberta de Portugal na Europa do século XX». A que compara a pintura dele?
++ Às viagens dos Descobrimentos | desta vez, Portugal chega ao novo da arte europeia.
+- Aos quadros históricos dos museus | Almada queria romper com eles.
+- Às invenções da indústria portuguesa | fala de arte, não de fábricas.
+- Às fotografias de paisagens do Minho | os quadros de Amadeo não copiam a paisagem.
+= Na exposição, muita gente riu-se e protestou. Para Almada, o país olhava para o passado enquanto Amadeo já estava no presente.
+E 3 Explica porque é que o Modernismo português foi recebido com escândalo.
+m O gosto do público era o Naturalismo: paisagens e retratos fáceis de reconhecer. Os modernistas mostravam quadros com formas partidas e poemas sem as regras habituais, e muita gente achou que eram loucos. Além disso, provocavam de propósito, com revistas como a Orpheu e com o Manifesto Anti-Dantas, em que Almada ataca um escritor respeitado. O país estava longe dos grandes centros da arte moderna, e o choque foi maior.
+c O gosto dominante era o Naturalismo ou a arte académica | naturalis, academic, tradicion, paisage, reconhec, gosto
+c As obras rompiam com as regras da pintura e da poesia | rompe, romp, regras, formas, cubis, futuris, novo, diferente, partid
+c Os artistas provocavam o público de propósito | provoc, orpheu, manifesto, dantas, escandal, choc, atac
+c Portugal estava afastado dos centros da arte moderna | paris, afastad, atras, isolad, europa, longe
+= O escândalo vem dos dois lados: um público habituado a outra coisa e artistas que queriam mesmo provocar.
+
+@ m10 c-hc-consumo
+? 3 Numa colagem de 1956, uma sala tem um culturista com um chupa-chupa gigante, uma televisão, uma lata de fiambre e um aspirador, tudo recortado de revistas. O que faz Richard Hamilton com estas imagens?
++ Um retrato irónico da casa moderna | usa os próprios anúncios para mostrar o que eles prometem.
+- Um anúncio para vender os produtos | ninguém encomendou a colagem para vender nada.
+- Uma lembrança das casas da nobreza | tudo ali é de fábrica e do presente.
+- Um regresso aos interiores holandeses | o tema é uma sala, mas feita de recortes de publicidade.
+= É considerada uma das primeiras obras da Pop Art, e nasceu em Londres. A Pop olha para o consumo com atração e com ironia ao mesmo tempo.
+? 3 Frank Stella pinta riscas iguais, sem figura nem emoção, e diz dos seus quadros: «o que vês é o que vês». Contra que ideia da arte fala?
++ A de que o quadro esconde um sentido por descobrir | para ele, está tudo na superfície.
+- A de que um quadro pode não ter figuras | os dele também não têm.
+- A de que se podem usar formas simples | é o que ele faz.
+- A de que a pintura deve ser vista ao vivo | não é disso que fala.
+= Dez anos antes, o Expressionismo Abstrato via no gesto a alma do artista. O Minimalismo tira o gesto e deixa só a forma.
+@ m10 c-hc-arqcont
+? 3 No Pavilhão de Portugal da Expo 98, Álvaro Siza cobre uma praça de mais de 60 metros com uma pala curva de betão muito fina. O que surpreende quem está por baixo?
++ Um material pesado parece um pano pendurado | o betão assenta em cabos de aço esticados entre dois pórticos.
+- Um edifício pequeno parece uma catedral gótica | não há arcos quebrados nem verticalidade.
+- Um telhado de vidro deixa ver o rio inteiro | a pala é de betão e não deixa passar a luz.
+- Uma praça coberta tem os pilares à vista no meio | não há nenhum pilar no meio: é isso que espanta.
+= Siza usa poucas formas e um só gesto forte. A praça coberta serve para receber gente, como a pala de uma entrada em ponto grande.

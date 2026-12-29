@@ -1,0 +1,187 @@
+// 9.8 · Desenho A: perguntas difíceis (nível 3)
+@ m2 c-esquisso
+? 3 Numa prova, um colega desenha logo os atacadores da sapatilha com todo o pormenor. Uma hora depois, a ponta não cabe na folha. Que etapa saltou?
++ O esboço | é ele que fixa o lugar, o tamanho e as proporções antes do pormenor.
+- O estudo | resolve um problema concreto, como um brilho ou uma fivela.
+- O esquisso | capta a impressão geral, mas não garante medidas.
+- O desenho final | foi por aí que começou.
+= Primeiro a caixa que contém a forma toda, os eixos e as proporções; só depois o pormenor. O erro descobre-se em dois minutos em vez de numa hora.
+@ m12 c-aguarela
+? 3 Vais pintar em aguarela um limão com um brilho branco, a zona amarela e uma sombra esverdeada. Por que ordem trabalhas?
++ Reservo o brilho, pinto o amarelo e, já seco, a sombra | do claro para o escuro, com o branco do papel.
+- Pinto a sombra, depois o amarelo e o brilho a branco | o amarelo transparente não cobre a sombra.
+- Pinto o amarelo todo, a sombra e raspo o brilho no fim | raspar estraga o papel e não devolve um branco limpo.
+- Molho o limão todo e ponho as três cores ao mesmo tempo | espalham-se e misturam-se, e o brilho perde-se.
+= A aguarela é transparente: não há forma de voltar atrás para um tom mais claro. Por isso se decide primeiro onde fica o branco.
+@ m3 c-linha
+%img onda | Onda enorme com a crista em garras de espuma sobre três barcos. Ao fundo, pequeno, um monte com neve. | Katsushika Hokusai, A Grande Onda de Kanagawa, c. 1831
+? 3 A onda parece prestes a cair, e o monte, muito calmo. Com que linhas consegue Hokusai esta diferença?
++ Curvas em gancho na onda, lados direitos no monte | a curva que se dobra pede queda; o triângulo assenta na base.
+- Linhas horizontais na onda, curvas em gancho no monte | é ao contrário do que vês.
+- Linhas direitas nas duas formas, com espessuras diferentes | a onda não tem nenhuma linha direita.
+- Manchas sem contorno na onda, contorno só no monte | as duas formas têm contorno bem marcado.
+= A oposição também está no tamanho: o monte mais alto do Japão cabe por baixo da onda. O contraste faz a tensão.
+@ m5 c-claroescuro
+? 3 No teu desenho, a sombra do jarro parece clara demais. Isolas esse bocado com dois dedos, no desenho e no modelo, e o tom é igual. O que está errado?
++ O fundo, que ficou escuro demais | um tom parece mais claro ao lado de outro mais escuro.
+- A sombra, que tem de ser mais escurecida | o tom dela está certo, como viste ao isolá-la.
+- A luz, que devia vir do outro lado | a direção da luz não muda o tom que mediste.
+- O lápis, que devia ser mais duro | um lápis duro dá tons ainda mais claros.
+= O valor é relativo: vê-se sempre em comparação com o que está ao lado. Antes de escurecer uma zona, confirma as vizinhas.
+E 3 Queres desenhar uma pera de forma a que se sinta bem o volume. Explica que luz escolhes, onde a pões e o que evitas.
+m Escolho uma só luz, de lado e um pouco acima, a cerca de 45 graus. Assim vê-se a passagem da luz para a sombra, a separatriz segue a curva da pera e a sombra projetada diz onde ela está pousada. Evito a luz de frente, que esconde as sombras e achata a forma, e evito duas luzes fortes, que fazem sombras cruzadas. No desenho, deixo a luz refletida mais escura do que os meios-tons.
+c Uma só fonte de luz dominante | uma so, unica, uma luz, um candeeiro, dominante, fonte
+c A luz vem de lado, a cerca de 45 graus | lado, lateral, 45, diagonal, obliqua
+c Vê-se a passagem da luz para a sombra e a sombra projetada | separatriz, passagem, sombra propria, projetada, meio-tom, meios-tons, gradacao
+c Evita a luz de frente ou várias luzes | frente, frontal, achata, plana, varias luzes, duas luzes, cruzad
+= O volume lê-se na passagem da luz para a sombra. Quem escolhe a luz já fez metade do desenho.
+@ m2 c-gestalt
+? 3 Desenhas uma fila de cadeiras. Medidas com o lápis, a primeira tem 8 cm e a última 2 cm. No teu desenho têm 7 e 5. O que te enganou?
++ A constância de tamanho | o cérebro sabe que as cadeiras são iguais e corrige o que os olhos veem.
+- O princípio da proximidade | explica porque juntas as cadeiras num grupo.
+- O ponto cego do olho | é uma falha pequena de visão, que não muda tamanhos.
+- A lei do fecho | completa formas interrompidas.
+= Medir com o lápis, de braço esticado e um olho fechado, serve para desligar esta correção.
+@ n1 c-olho
+? 3 À noite, olhas de frente para uma estrela fraca e ela desaparece. Olhas um pouco ao lado e volta a aparecer. Porquê?
++ No centro da retina só há cones, que pedem muita luz | ao lado estão os bastonetes, que veem com pouca.
+- No centro da retina está o ponto cego | o ponto cego fica de lado, onde sai o nervo ótico.
+- O cristalino não consegue focar tão longe | se não focasse, a estrela não aparecia de lado.
+- Os cones só funcionam em visão de lado | é no centro que estão mais concentrados.
+= Por isso, ao anoitecer, perdes o pormenor e a cor e continuas a ver as formas e o movimento.
+@ m8 c-dimensoes
+? 3 Tens um azul intenso. Num godé juntas-lhe branco; noutro, um cinzento tão claro como ele. O que muda em cada um?
++ O primeiro fica mais claro; o segundo, só menos intenso | o branco sobe a luminosidade; o cinzento igual tira só saturação.
+- O primeiro muda de cambiante; o segundo fica mais claro | os dois continuam azuis, e o segundo tem a mesma luminosidade.
+- Os dois ficam mais claros, com a mesma saturação | os dois perdem saturação, e só o primeiro clareia.
+- Os dois ficam mais escuros e mais saturados | nem o branco nem o cinzento aumentam a saturação.
+= Cambiante, luminosidade e saturação mudam separadamente. Saber qual queres mudar diz-te o que juntar.
+%img esq-cores | Círculo dividido em seis cores: vermelho, laranja, amarelo, verde, azul e roxo. O roxo está em frente do amarelo. | Círculo cromático: as cores opostas são complementares
+? 3 Queres que o amarelo de um limão pareça mais vivo sem lhe tocares. De que cor fazes o fundo?
++ Violeta | é a cor oposta no círculo: lado a lado, as complementares avivam-se.
+- Laranja | é vizinho do amarelo: os dois confundem-se.
+- Verde-claro | também é vizinho, e puxa o amarelo para si.
+- Amarelo mais escuro | separa pelo tom, mas não aviva a cor.
+= É o contraste de complementares. Se as misturares em vez de as pores lado a lado, apagam-se uma à outra.
+@ m12 c-misturas
+? 3 Misturas um vermelho alaranjado com um azul esverdeado para fazer roxo e sai-te um castanho. O que aconteceu?
++ As duas tintas traziam amarelo | juntas têm as três primárias, e o roxo perde a força.
+- As duas tintas traziam branco | o branco daria um roxo claro, não um castanho.
+- As duas tintas eram transparentes | a transparência não muda a cor da mistura.
+- O azul tinha pouca água | a água muda a intensidade, não a cor.
+= Para um roxo limpo, escolhe um vermelho e um azul que já puxem para o roxo, como o carmim e o ultramar.
+@ m9 c-3pf
+? 3 Na lateral de uma casa, a aresta da frente do telhado sobe ao afastar-se e foge para um ponto na vertical do ponto de fuga dessa parede, acima do horizonte. A outra metade do telhado desce, com a mesma inclinação. Para onde foge?
++ Para a mesma vertical, à mesma distância, abaixo do horizonte | sobe e desce o mesmo, por isso é simétrica.
+- Para o mesmo ponto, acima do horizonte | só fogem para o mesmo ponto as linhas paralelas entre si.
+- Para o próprio ponto de fuga da parede, no horizonte | aí fogem as linhas horizontais.
+- Para um ponto na vertical do outro ponto de fuga | essa é a direção da outra parede.
+= Uma linha que sobe ao afastar-se foge para cima do horizonte; uma que desce, para baixo. A vertical é a do plano onde estão.
+@ m13 c-canone
+? 3 Desenhas uma figura de pé com 40 cm, pelo cânone de 8 cabeças. Quanto mede a cabeça e a que distância do topo fica a púbis?
++ 5 cm e 20 cm | 40 ÷ 8 são 5, e a púbis fica a meia altura.
+- 5 cm e 15 cm | 15 cm são 3 cabeças: é por aí que fica o umbigo.
+- 8 cm e 20 cm | trocaste o número de cabeças com a medida.
+- 4 cm e 16 cm | dividiste por 10 em vez de 8.
+= O cânone serve para montar uma figura inventada ou apanhar um erro grosseiro. Perante um modelo, manda a medida.
+@ m14 c-gesto
+? 3 Desenhas uma pessoa em contrapposto e pões a cabeça a meio da distância entre os dois pés. A figura parece cair. O que corriges?
++ Ponho a cabeça na vertical do pé de apoio | é ele que leva o peso do corpo.
+- Ponho os ombros e as ancas paralelos | desfazes o contrapposto e a figura fica rígida.
+- Ponho os dois pés mais afastados | a cabeça continua fora do pé que leva o peso.
+- Ponho a cabeça na vertical da perna solta | essa perna não segura o corpo: caía ainda mais.
+= Uma vertical da cova do pescoço até ao chão mostra logo se a figura se aguenta. Só cai a meio dos pés quando o peso está nos dois.
+@ m14 c-escorco
+%img cristo-morto | Corpo deitado visto a partir dos pés, em tamanho muito encurtado, com feridas nas mãos e nos pés e duas figuras a chorar ao lado. | Andrea Mantegna, Lamentação sobre Cristo Morto, c. 1480
+? 3 Numa fotografia tirada deste ponto, os pés seriam muito maiores do que aqui. Porque é que o pintor os fez mais pequenos?
++ Para não taparem o corpo e a cara | corrige a perspetiva para se ver o que interessa.
+- Porque não conhecia a perspetiva | conhecia-a muito bem: o resto do corpo está encurtado com rigor.
+- Porque os pés estão mais longe de nós | são a parte mais próxima.
+- Porque seguia o cânone de oito cabeças | visto dos pés, nenhum cânone de altura se aplica.
+= Saber a regra permite quebrá-la com intenção. O corpo encurta, as formas sobrepõem-se, e a cara continua a ver-se.
+@ m18 c-cabeca
+? 3 Num retrato de frente, puseste os olhos a um terço da altura da cabeça, a contar de cima. O que parece estar mal e como corriges?
++ Falta crânio; desço os olhos para meia altura | o cabelo e a testa ocupam metade da cabeça.
+- Falta queixo; subo os olhos para um quarto | ficava ainda com menos crânio.
+- Sobra testa; subo os olhos para um quarto | a testa já está curta, não comprida.
+- Está bem assim: a um terço fica o adulto | a um terço, a contar de cima, não fica em idade nenhuma.
+= É o erro mais comum nos retratos: olhamos para a cara e esquecemos o crânio. Marca o topo, o queixo e o meio antes de tudo.
+? 3 O modelo inclina a cabeça para trás, e tu desenha-lo de frente. Onde ficam as orelhas?
++ Mais abaixo do que os olhos | a cara sobe à frente e as orelhas descem atrás.
+- Mais acima do que os olhos | é o que acontece quando a cabeça se inclina para a frente.
+- À mesma altura dos olhos | só com a cabeça direita.
+- Escondidas atrás da cara | de frente continuam a ver-se dos dois lados.
+= Pensa na cabeça como um globo: as linhas dos olhos e das orelhas são círculos que se veem como elipses quando ela roda.
+@ m15 c-transf
+? 3 O octógono regular tem ângulos de 135° e sozinho não enche o plano. Num chão de azulejos, que figura tapa o espaço entre quatro octógonos?
++ Um quadrado | 135 + 135 + 90 são 360 graus à volta de cada vértice.
+- Um triângulo equilátero | 135 + 135 + 60 são 330: ficava uma falha.
+- Um hexágono regular | 135 + 135 + 120 são 390: não cabe.
+- Outro octógono, mais pequeno | 135 × 3 são 405: também não cabe.
+= Para não haver falhas, os ângulos que se encontram num ponto têm de somar 360 graus. É assim que se desenham padrões com mais de uma figura.
+@ m19 c-distorcao
+? 3 Uma passadeira parece feita de blocos no ar quando o condutor se aproxima. Quem passa por cima só vê riscos compridos. Como se constrói este desenho?
++ Projeta-se a imagem a partir do olho do condutor | é uma anamorfose: só fica certa desse ponto.
+- Aumentam-se todas as medidas para o dobro | aumentar por igual não dá relevo.
+- Usa-se uma perspetiva com o ponto de fuga no chão | o ponto de fuga fica no horizonte do condutor.
+- Pintam-se os blocos vistos de cima, em planta | vistos de cima só se via o topo dos blocos.
+= Estica-se o desenho na direção de quem olha. Holbein fez o mesmo com a caveira de Os Embaixadores, em 1533.
+@ m20 c-metodo
+? 3 Qual destas frases serve para a memória descritiva de um cartaz?
++ «Usei duas cores para se ler a cinco metros.» | diz uma decisão e a razão dela.
+- «A composição transmite grande harmonia e beleza.» | elogia, sem dizer o que foi feito.
+- «O resultado é original e muito apelativo.» | é uma opinião sobre o próprio trabalho.
+- «Gostei muito de fazer este trabalho em grupo.» | fala de quem fez, não do cartaz.
+= Uma memória descritiva liga escolhas a motivos: o que fizeste, para quê e como confirmaste que funciona.
+@ m20 c-comunicacao
+? 3 Um folheto A5 mede 148 × 210 mm e tem uma fotografia até ao bordo. A gráfica pede 3 mm de sangria. Que tamanho tem o documento que entregas?
++ 154 × 216 mm | a sangria acrescenta-se dos dois lados: 6 mm em cada medida.
+- 151 × 213 mm | contaste a sangria só de um lado.
+- 148 × 210 mm | é o tamanho depois do corte; sem sangria podem aparecer fios brancos.
+- 142 × 204 mm | tiraste em vez de acrescentar.
+= A folha imprime-se maior e corta-se depois. Pela mesma razão, o texto fica a uns 5 mm ou mais do corte.
+%img moulin-rouge | Cartaz com uma dançarina de perna levantada ao centro, um homem em sombra cinzenta à frente e silhuetas pretas ao fundo. | Henri de Toulouse-Lautrec, Moulin Rouge: La Goulue, 1891
+E 3 Explica como este cartaz leva o olhar até à dançarina.
+m A dançarina está no meio e é a figura com cores mais vivas e claras: a blusa às pintas, a saia branca e as meias vermelhas. O homem da frente é uma sombra cinzenta, sem pormenor, e o público é uma mancha preta sem caras. O contraste entre o branco da saia e o preto do fundo prende o olhar. A mão e o perfil do homem também apontam para ela, e o nome do espetáculo repete-se em cima.
+c A dançarina está ao centro ou é a figura principal | centro, meio, central, principal, destaque
+c Tem as cores mais claras ou mais vivas | branca, clara, vermelh, viva, cor, colorid
+c O homem e o público são manchas sem pormenor | mancha, silhueta, sombra, cinzent, pret, sem pormenor, plano
+c O contraste entre claro e escuro chama a atenção | contraste, claro, escuro, preto e branco
+= Hierarquia é isto: um elemento domina, e os outros apagam-se para o servir. As manchas planas vieram das estampas japonesas.
+@ n2 c-rgb
+? 3 No ecrã, a cor complementar obtém-se tirando cada canal a 255. Qual é a complementar do laranja rgb(255, 128, 0)?
++ rgb(0, 127, 255), um azul | 255 − 255, 255 − 128 e 255 − 0.
+- rgb(128, 0, 255), um roxo | os canais estão certos nas pontas, mas baralhados.
+- rgb(0, 255, 127), um verde | trocaste o verde com o azul.
+- rgb(127, 64, 0), um castanho | dividiste por 2: é um laranja mais escuro.
+= Somadas, as duas cores dão branco no ecrã. Em tinta, o par do laranja também é azul, mas a mistura escurece.
+@ n2 c-edicao
+? 3 Uma fotografia tem 1200 × 1800 píxeis. Para imprimir com qualidade precisas de 300 píxeis por polegada, e uma polegada são 2,54 cm. Qual é o maior tamanho a que a imprimes?
++ Cerca de 10 × 15 cm | 1200 ÷ 300 são 4 polegadas, e 4 × 2,54 são 10,2 cm.
+- Cerca de 4 × 6 cm | são 4 × 6 polegadas: falta passar a centímetros.
+- Cerca de 20 × 30 cm | ficava com 150 píxeis por polegada: perdia nitidez.
+- Cerca de 30 × 45 cm | dividiste por 100 e não por 300.
+= Aumentar a imagem no programa não acrescenta pormenor: inventa píxeis entre os que existem.
+@ m21 c-signos
+? 3 O sinal de proibido fumar tem um cigarro desenhado e um círculo vermelho cortado por uma barra. Na classificação de Peirce, o que é cada parte?
++ O cigarro é ícone e o círculo é símbolo | um parece-se com a coisa; o outro foi combinado.
+- O cigarro é símbolo e o círculo é ícone | o círculo não se parece com nenhuma proibição.
+- O cigarro é índice e o círculo é símbolo | índice seria o fumo ou a beata de quem fumou ali.
+- Os dois são símbolos, porque são desenhos | um desenho parecido com a coisa é um ícone.
+= Muitos sinais juntam os dois: o ícone diz de que se fala e o símbolo diz o que fazer.
+@ n3 c-hist1
+%img ultima-ceia | Treze figuras sentadas do mesmo lado de uma mesa comprida, em grupos de três. A do centro tem os braços abertos, à frente de uma janela. | Leonardo da Vinci, A Última Ceia, 1495-1498
+? 3 Prolonga com uma régua as linhas do teto e das paredes. Onde se encontram, e para que serve?
++ Na cabeça de Cristo: a perspetiva aponta para ele | o desenho do espaço diz quem é o mais importante.
+- Na mão de Judas: a perspetiva acusa o culpado | as linhas não passam por aí.
+- Na janela da direita: a perspetiva mostra a luz | há só um ponto de fuga, ao centro.
+- Fora do quadro: a perspetiva faz a sala maior | o ponto de fuga está dentro, na figura central.
+= Leonardo usa a construção geométrica para contar a história. Vê também os braços abertos, que fazem um triângulo no meio da agitação.
+@ n3 c-hist2
+%img composicao | Retângulos vermelho, azul, amarelo e brancos separados por linhas pretas grossas, horizontais e verticais. | Piet Mondrian, Composição com Vermelho, Azul e Amarelo, 1930
+? 3 Mondrian começou por desenhar árvores. De quadro em quadro foi tirando curvas e pormenores, até ficarem só linhas e retângulos. Que processo de transformação é este?
++ Simplificação | tira-se o que é acessório até ficar a estrutura.
+- Acentuação | exagera uma parte, como um nariz com o triplo do tamanho.
+- Sobreposição | põe formas umas por cima das outras.
+- Repetição | multiplica o mesmo motivo.
+= Levada até ao fim, a simplificação chega à abstração: já não se reconhece a árvore, mas ficam os ritmos dela.
