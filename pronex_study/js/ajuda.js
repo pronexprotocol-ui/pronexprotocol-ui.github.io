@@ -36,7 +36,7 @@ const AJUDA = (() => {
     let risca = -1, u = '';
     if (it.tipo === 'mc') {
       const erradas = (it.opcoes || []).map((o, i) => i).filter(i => i !== it.certa), k = erradas.find(i => it.porque && it.porque[i] && !revela(it, it.porque[i], true)); risca = k == null ? erradas[0] : k;
-      u = '<p>Podes riscar a <b>' + 'ABCD'[risca] + '</b>.' + (k != null ? ' ' + E(limpa(it.porque[k])) : '') + '</p><p>Compara as que sobram com a regra.</p>';
+      u = '<p>Podes riscar a <b>' + (it.z ? 'zona ' + (risca + 1) : 'ABCD'[risca]) + '</b>.' + (k != null ? ' ' + E(limpa(it.porque[k])) : '') + '</p><p>Compara as que sobram com a regra.</p>';
     } else if (it.tipo === 'vf') {
       const m = ABS.exec(String(it.enunciado || '')); u = m ? '<p>Relê a palavra «<b>' + E(m[0]) + '</b>». Basta um caso em que não se cumpra para a frase ser falsa.</p>' : '<p>Separa a frase em duas partes e confirma cada uma com a regra. Para ser verdadeira, as duas têm de estar certas.</p>';
     } else if (it.tipo === 'escrita') {

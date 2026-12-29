@@ -1,0 +1,1828 @@
+{
+"cer-lobos.webp": {
+"lf": {
+"n": "Lobo frontal",
+"o": "à frente, por trás da testa",
+"c": [
+297,
+319
+],
+"d": "M790 68L768 52L733 49L727 39L707 31L680 27L598 28L574 34L556 48L516 47L462 54L364 79L313 112L261 129L237 154L173 201L117 268L104 328L89 373L99 400L101 424L115 455L114 485L122 506L137 524L156 536L186 535L205 546L231 554L325 569L337 512L413 444L440 411L457 399L490 401L509 392L524 393L541 383L561 385L553 349L553 318L575 286L584 229L602 218L638 216L647 212L661 184L667 151L684 132L698 126L745 132L782 118L786 92L779 75Z"
+},
+"lp": {
+"n": "Lobo parietal",
+"o": "em cima, na metade de trás",
+"c": [
+839,
+270
+],
+"d": "M791 68L777 78L786 90L782 119L745 133L707 126L684 133L668 151L660 190L647 213L638 217L602 219L585 229L576 286L554 318L554 349L562 384L583 395L593 396L632 376L651 374L687 396L710 363L721 358L727 366L734 404L744 419L758 424L776 424L810 416L819 433L834 444L855 445L864 440L872 441L917 484L928 506L925 523L936 518L946 519L970 544L977 544L1016 484L1054 457L1057 447L1054 427L1075 409L1088 391L1086 363L1054 280L1042 259L1025 248L1023 230L1014 214L985 187L959 184L958 162L936 138L888 104L869 103L851 84L815 66Z"
+},
+"lt": {
+"n": "Lobo temporal",
+"o": "de lado, por cima da orelha",
+"c": [
+519,
+529
+],
+"d": "M971 549L948 521L927 519L926 502L912 478L868 439L855 446L834 445L815 429L811 413L776 425L758 425L744 420L733 404L725 363L715 359L689 396L674 392L651 375L638 375L593 397L562 386L541 384L525 393L509 393L494 401L457 400L440 412L413 445L338 512L327 559L326 582L333 607L351 627L362 656L372 668L465 690L513 691L549 681L574 653L605 640L654 646L677 643L750 657L821 655L882 647L897 637L918 631L931 619L968 560Z"
+},
+"lo": {
+"n": "Lobo occipital",
+"o": "na ponta de trás",
+"c": [
+1025,
+595
+],
+"d": "M1092 419L1074 410L1054 428L1055 457L1017 484L981 542L970 545L969 560L932 619L918 632L894 642L906 645L956 643L1012 664L1036 666L1056 659L1077 641L1102 580L1110 532L1104 441L1100 428Z"
+},
+"cb": {
+"n": "Cerebelo",
+"o": "em baixo, atrás, separado do resto",
+"c": [
+784,
+745
+],
+"d": "M980 688L970 669L940 644L906 646L893 642L882 648L844 654L750 658L674 643L663 666L672 695L671 724L677 743L676 761L699 770L702 797L721 819L739 829L775 837L819 834L834 828L845 817L850 804L918 794L955 777L979 745Z"
+},
+"tr": {
+"n": "Tronco cerebral",
+"o": "em baixo, ao centro, a descer para a medula",
+"c": [
+610,
+703
+],
+"d": "M529 688L560 737L573 749L575 766L598 805L646 853L674 931L752 931L729 825L701 797L700 770L681 766L675 761L676 743L670 724L672 698L662 672L673 643L664 646L611 641L592 644L574 654L552 680Z"
+}
+},
+"cer-areas.webp": {
+"pf": {
+"n": "Córtex pré-frontal",
+"o": "à frente, por trás da testa",
+"c": [
+180,
+288
+],
+"d": "M274 123L255 133L237 154L186 189L124 256L113 280L104 328L89 368L99 400L101 424L115 455L115 490L130 517L156 536L186 535L213 549L257 559L269 529L285 467L299 356L296 239L288 182Z"
+},
+"br": {
+"n": "Área de Broca",
+"o": "à frente, em baixo, logo antes da faixa que desce a meio",
+"c": [
+397,
+347
+],
+"d": "M472 257L425 247L397 251L353 277L326 315L316 353L322 407L346 449L379 474L423 434L440 411L459 398L479 354L517 297L489 268Z"
+},
+"mo": {
+"n": "Córtex motor",
+"o": "a faixa da frente, das duas que descem a meio",
+"c": [
+546,
+317
+],
+"d": "M781 59L756 49L729 51L700 65L690 87L660 93L629 91L585 125L577 138L571 161L547 178L538 191L521 247L523 282L520 294L480 354L460 398L490 401L509 392L524 393L541 383L561 385L553 349L553 318L575 286L584 229L602 218L638 216L647 212L661 184L667 151L684 132L698 126L745 132L782 118L786 92L779 75L790 68Z"
+},
+"so": {
+"n": "Córtex somatossensorial",
+"o": "a faixa de trás, das duas que descem a meio",
+"c": [
+696,
+192
+],
+"d": "M866 98L841 77L822 68L794 67L777 78L786 90L782 119L745 133L705 126L677 138L666 156L662 184L648 212L638 217L602 219L588 226L583 233L576 286L554 318L554 349L563 386L593 396L632 376L652 375L649 349L659 309L688 276L706 231L715 223L746 213L800 187L820 188L839 200L850 173L853 129L869 114L871 107Z"
+},
+"we": {
+"n": "Área de Wernicke",
+"o": "de lado, para trás, por cima da orelha",
+"c": [
+792,
+634
+],
+"d": "M715 359L698 407L689 466L767 484L788 493L820 521L843 535L870 572L887 578L901 574L912 557L916 536L927 515L926 502L912 478L868 439L855 446L828 442L815 429L811 413L776 425L747 422L733 404L725 363Z",
+"l": [
+822,
+490
+]
+},
+"vi": {
+"n": "Córtex visual",
+"o": "na ponta de trás",
+"c": [
+1025,
+595
+],
+"d": "M1092 419L1074 410L1054 428L1055 457L1017 484L981 542L970 545L969 560L932 619L918 632L894 642L906 645L956 643L1012 664L1036 666L1056 659L1077 641L1102 580L1110 532L1104 441L1100 428Z"
+}
+},
+"cer-dentro.webp": {
+"cc": {
+"n": "Corpo caloso",
+"o": "o arco no meio, por cima das outras peças",
+"c": [
+480,
+202
+],
+"d": "M316 401L324 434L340 446L362 451L366 461L370 453L411 456L437 462L455 474L467 473L469 470L454 454L441 448L391 443L371 436L360 420L360 405L367 390L394 367L450 346L522 342L566 350L624 371L671 396L710 440L740 502L751 513L764 510L788 494L805 438L801 423L789 404L747 378L636 328L597 316L533 306L465 307L386 327L362 340L327 378Z",
+"l": [
+528,
+331
+]
+},
+"ta": {
+"n": "Tálamo",
+"o": "a peça oval no centro, debaixo do arco",
+"c": [
+756,
+317
+],
+"d": "M496 440L495 466L510 484L543 504L576 514L614 516L617 520L651 525L673 516L685 506L697 477L691 460L663 424L625 402L607 397L576 395L553 399L513 422Z",
+"l": [
+672,
+451
+]
+},
+"hi": {
+"n": "Hipocampo",
+"o": "a peça comprida e curva, por baixo do centro",
+"c": [
+564,
+720
+],
+"d": "M711 495L695 478L690 500L673 517L632 532L514 557L500 572L474 583L471 596L476 601L488 602L583 586L626 573L668 554L694 537L711 516Z",
+"l": [
+564,
+576
+]
+},
+"am": {
+"n": "Amígdala",
+"o": "a peça pequena, à frente da comprida e curva",
+"c": [
+336,
+691
+],
+"d": "M444 580L451 586L461 587L503 569L519 551L544 537L519 522L501 517L473 515L464 518L448 531L442 543Z",
+"l": [
+438,
+566
+]
+},
+"cb": {
+"n": "Cerebelo",
+"o": "em baixo, atrás",
+"c": [
+812,
+687
+],
+"d": "M776 536L756 542L737 554L703 595L685 625L692 632L695 657L694 719L687 749L722 798L730 823L758 832L798 835L834 825L843 816L848 798L928 787L958 770L977 744L979 691L970 672L917 631L901 605L888 595L885 582L859 558L817 537Z"
+},
+"tr": {
+"n": "Tronco cerebral",
+"o": "em baixo, ao centro, a descer para a medula",
+"c": [
+708,
+864
+],
+"d": "M501 599L508 637L529 690L538 699L560 738L572 749L576 770L595 802L647 856L673 931L751 931L730 846L725 807L688 752L694 704L694 648L689 629L664 604L607 600L605 581ZM489 506L490 515L519 521L543 534L542 542L515 556L610 536L616 521L614 517L576 515L556 509Z"
+}
+},
+"cer-cima.webp": {
+"fe": {
+"n": "Lobo frontal esquerdo",
+"o": "à frente, do lado esquerdo da pessoa",
+"c": [
+417,
+386
+],
+"d": "M544 33L489 53L469 73L460 91L444 101L408 101L377 128L360 135L344 148L319 151L295 171L286 188L283 223L270 247L254 315L244 340L245 372L220 398L213 415L211 434L224 472L225 502L230 509L240 513L269 511L311 533L326 535L331 556L357 571L374 587L392 624L406 631L395 659L396 671L405 683L427 694L460 700L532 744L543 747L565 744L576 750L590 744L593 734L589 379L591 81L588 68L573 43L564 36Z"
+},
+"fd": {
+"n": "Lobo frontal direito",
+"o": "à frente, do lado direito da pessoa",
+"c": [
+783,
+385
+],
+"d": "M652 33L635 36L626 43L612 64L608 81L606 235L610 379L606 735L609 744L622 750L634 744L655 747L669 743L738 700L771 695L791 685L804 666L792 631L808 622L813 606L831 579L868 556L873 535L892 531L931 511L959 513L969 509L975 499L975 472L987 441L983 406L974 391L954 372L953 332L944 312L931 253L916 223L913 189L902 169L881 152L869 147L855 148L837 134L821 128L791 101L754 101L740 92L717 58L698 47Z"
+},
+"me": {
+"n": "Córtex motor esquerdo",
+"o": "a faixa que atravessa o meio, do lado esquerdo da pessoa",
+"c": [
+310,
+614
+],
+"d": "M223 473L200 525L200 536L208 549L209 566L217 574L245 580L254 632L265 655L278 666L309 672L327 685L342 750L359 783L379 798L426 807L446 804L479 786L496 786L511 794L535 825L556 844L567 847L587 843L592 837L592 824L583 788L590 745L579 750L563 744L538 747L507 732L460 701L427 695L405 684L395 671L394 659L408 632L391 624L373 587L357 572L330 556L326 536L311 534L269 512L240 514L230 510L224 502Z"
+},
+"md": {
+"n": "Córtex motor direito",
+"o": "a faixa que atravessa o meio, do lado direito da pessoa",
+"c": [
+888,
+615
+],
+"d": "M976 473L976 499L969 510L959 514L931 512L892 532L873 536L869 556L832 579L814 606L809 622L791 632L805 660L801 676L791 686L771 696L738 701L693 732L660 747L636 744L620 750L609 745L616 788L606 826L607 837L612 843L629 847L643 844L664 825L684 798L700 787L723 787L758 806L774 807L820 798L842 780L858 747L863 714L873 684L889 673L917 668L933 656L946 628L954 580L984 573L990 565L999 523Z"
+},
+"oe": {
+"n": "Lobo occipital esquerdo",
+"o": "na ponta de trás, do lado esquerdo da pessoa",
+"c": [
+288,
+1116
+],
+"d": "M593 1033L558 1119L547 1129L513 1143L491 1143L451 1134L415 1113L407 1103L390 1107L371 1099L394 1121L427 1137L490 1160L519 1165L541 1164L558 1155L587 1120L594 1066Z",
+"l": [
+432,
+1140
+]
+},
+"od": {
+"n": "Lobo occipital direito",
+"o": "na ponta de trás, do lado direito da pessoa",
+"c": [
+912,
+1116
+],
+"d": "M606 1036L604 1063L612 1120L643 1157L658 1164L692 1164L727 1154L800 1124L828 1099L811 1107L792 1104L784 1113L748 1134L690 1144L652 1129L641 1119Z",
+"l": [
+768,
+1140
+]
+}
+},
+"neuronio.webp": {
+"de": {
+"n": "Dendrites",
+"o": "os ramos finos à volta da parte redonda",
+"c": [
+224,
+91
+],
+"d": "M118 136L128 154L150 174L151 184L91 210L143 199L148 231L138 234L80 215L143 246L145 254L94 262L149 266L140 282L114 304L166 274L199 321L199 328L163 343L133 349L89 340L45 345L86 346L105 353L105 360L79 399L75 413L109 369L122 360L160 360L163 369L150 382L161 377L178 357L223 345L238 346L298 368L299 323L290 317L272 290L270 270L274 264L282 265L309 294L318 289L335 260L297 235L258 227L238 214L185 197L170 188L159 172ZM160 434L175 466L169 474L138 490L140 493L153 484L192 474L206 479L206 485L198 489L233 487L253 496L249 527L237 553L246 559L247 570L241 580L221 587L232 590L225 620L237 597L250 584L257 584L268 599L263 628L266 658L270 625L278 623L281 632L278 603L283 592L295 584L321 580L325 588L323 605L332 571L342 567L337 629L328 654L333 679L335 655L342 642L399 670L355 636L349 627L349 615L360 587L369 589L378 609L374 589L364 575L374 530L413 466L372 459L347 525L340 526L329 488L335 463L328 455L327 442L333 432L321 422L308 399L290 417L262 460L251 468L188 462ZM222 65L287 96L304 123L308 141L300 142L290 128L288 140L273 137L237 88L257 137L239 146L214 148L225 152L274 150L326 185L367 242L409 231L403 223L402 210L418 192L409 199L401 197L397 168L402 143L411 128L391 159L383 159L364 146L388 174L387 196L378 198L353 176L298 90L292 20L289 72L283 82ZM496 432L466 456L483 496L485 557L497 608L510 639L510 591L502 578L501 550L511 545L505 533L505 524L510 521L507 471L510 442L504 442ZM482 175L488 218L484 233L469 244L504 269L511 263L512 226L499 220L498 206L511 176L498 190L491 190Z",
+"l": [
+294,
+168
+]
+},
+"co": {
+"n": "Corpo celular",
+"o": "a parte redonda, com uma bola escura no centro",
+"c": [
+399,
+560
+],
+"d": "M408 231L367 241L373 262L361 272L353 272L337 261L310 294L322 309L321 320L316 325L299 324L298 367L321 379L321 388L308 400L333 434L360 425L373 436L372 458L411 466L426 440L447 438L469 454L480 442L491 438L498 431L490 410L509 386L596 366L585 353L582 337L522 319L501 304L491 289L491 281L502 270L487 255L480 255L468 244L445 260L432 259L422 253ZM585 93L581 137L569 182L538 228L521 230L510 226L510 265L553 256L572 261L602 279L629 273L676 282L646 268L647 259L668 239L641 255L615 261L596 255L567 234L588 161L641 121L636 119L600 141L591 141ZM511 442L511 466L520 474L518 492L510 493L511 521L528 537L526 547L518 547L511 540L511 547L530 555L533 541L548 543L577 597L565 556L567 547L585 540L618 540L593 533L559 536L523 503L522 495L530 473L557 464L529 464L515 453L515 446L522 444Z",
+"l": [
+392,
+371
+]
+},
+"ax": {
+"n": "Axónio",
+"o": "o prolongamento comprido que sai da parte redonda",
+"c": [
+784,
+140
+],
+"d": "M583 337L589 360L596 365L637 359L650 373L696 364L703 345L714 339L742 340L753 358L797 359L809 342L837 342L848 348L851 364L860 370L902 378L915 364L929 364L955 375L957 390L965 398L1011 409L1025 394L1053 395L1068 402L1076 421L1125 425L1134 419L1139 406L1181 400L1178 369L1139 368L1126 349L1084 347L1072 364L1051 364L1033 356L1031 342L1022 334L981 324L966 338L949 338L926 328L923 313L915 305L868 295L855 310L828 310L814 305L808 290L793 283L752 283L741 302L729 307L698 307L692 296L681 290L641 298L629 307L627 322Z",
+"l": [
+784,
+301
+]
+},
+"mi": {
+"n": "Bainha de mielina",
+"o": "os troços grossos que envolvem o prolongamento comprido",
+"c": [
+784,
+140
+],
+"d": "M981 324L966 338L954 340L946 369L956 376L961 396L1011 409L1025 394L1036 393L1043 362L1033 356L1027 336ZM868 295L855 310L843 312L838 343L848 348L853 367L902 378L915 364L926 363L934 333L925 327L919 307ZM686 291L641 298L631 304L628 321L618 327L626 358L637 359L650 373L699 361L703 345L713 340L710 311L698 307ZM1062 365L1057 396L1068 402L1076 421L1129 424L1138 407L1150 402L1149 371L1138 367L1129 350L1084 347L1072 364ZM750 284L741 302L730 306L732 338L742 340L753 358L797 359L809 342L819 340L822 308L812 303L803 285Z",
+"l": [
+784,
+301
+]
+},
+"no": {
+"n": "Nós de Ranvier",
+"o": "os intervalos destapados entre os troços grossos",
+"c": [
+938,
+546
+],
+"d": "M617 328L583 337L589 360L596 365L625 358ZM1178 369L1150 371L1151 402L1181 400ZM935 334L927 364L945 369L954 339ZM1044 362L1037 392L1056 396L1061 365ZM823 309L820 340L837 342L842 312ZM710 308L714 339L730 338L729 307Z",
+"l": [
+890,
+371
+]
+},
+"te": {
+"n": "Terminais do axónio",
+"o": "as pontas arredondadas, na extremidade",
+"c": [
+1302,
+574
+],
+"d": "M1267 239L1244 243L1231 260L1234 293L1222 353L1208 365L1187 365L1178 370L1182 400L1205 400L1222 415L1223 454L1228 470L1223 500L1229 513L1246 524L1270 520L1284 498L1278 475L1269 467L1244 458L1243 432L1247 426L1253 426L1283 449L1295 477L1310 488L1336 485L1350 466L1349 448L1339 434L1326 428L1295 433L1256 403L1260 393L1290 393L1310 411L1328 414L1345 406L1354 391L1351 368L1331 353L1311 355L1291 373L1259 370L1264 359L1294 338L1320 344L1337 340L1353 318L1348 295L1335 284L1317 282L1299 292L1289 318L1255 342L1248 342L1246 318L1250 305L1278 295L1288 284L1292 270L1285 250Z",
+"l": [
+1288,
+420
+]
+}
+},
+"sinapse.webp": {
+"pr": {
+"n": "Terminal que envia",
+"o": "a peça de cima, por dentro",
+"c": [
+572,
+86
+],
+"d": "M138 503L138 525L146 548L158 565L185 587L226 601L316 609L744 610L832 605L832 588L812 532L813 522L821 514L833 514L841 521L857 563L864 520L874 513L883 514L890 520L892 596L916 586L942 564L952 550L961 526L961 502L956 482L945 459L927 435L893 404L826 353L730 290L696 254L684 226L678 191L678 36L671 35L422 36L422 182L414 230L403 254L389 272L364 294L269 356L184 423L153 461Z"
+},
+"ve": {
+"n": "Vesículas",
+"o": "as bolsas redondas, dentro da peça de cima",
+"c": [
+165,
+271
+],
+"d": "M436 373L419 359L403 354L378 357L358 371L348 389L346 410L353 430L372 448L372 454L351 466L344 465L329 442L310 432L288 431L267 440L254 454L247 472L248 494L257 512L269 523L291 531L308 530L335 519L351 542L374 553L394 553L414 544L430 524L434 498L429 481L409 460L409 453L427 444L443 423L446 396ZM601 299L587 293L567 292L545 301L533 313L525 332L525 352L534 377L495 376L477 385L466 397L459 413L458 431L465 451L479 466L502 475L519 474L536 467L550 453L558 432L557 412L548 389L568 392L590 390L615 372L624 351L624 332L615 312ZM696 361L667 359L652 365L640 375L630 393L628 415L634 433L646 447L646 453L623 454L607 460L594 471L586 484L582 501L586 523L601 543L615 551L643 553L658 547L672 535L679 523L683 503L679 484L665 465L665 459L686 458L705 451L725 427L728 416L725 390L716 375ZM762 437L743 444L731 454L721 472L719 492L726 513L736 525L757 536L776 537L794 531L809 518L818 500L819 478L813 462L800 447L785 439ZM520 188L497 196L485 207L476 225L475 247L482 265L495 279L516 288L533 288L550 282L564 270L573 253L575 234L569 214L555 198L539 190ZM465 514L452 528L445 546L446 569L457 589L466 597L475 592L458 563L458 548L464 534L481 520L504 518L520 526L532 543L533 564L528 576L517 588L519 596L527 596L542 578L547 560L546 544L538 526L520 510L500 504L481 506Z",
+"l": [
+363,
+382
+]
+},
+"rc": {
+"n": "Transportador de recaptação",
+"o": "o canal na membrana de cima, à direita",
+"c": [
+1023,
+493
+],
+"d": "M821 515L814 522L813 532L831 578L835 628L843 634L851 634L861 624L868 624L876 633L890 632L897 618L889 585L889 520L880 514L865 520L861 555L854 556L840 521L830 514Z",
+"l": [
+880,
+567
+]
+},
+"fe": {
+"n": "Fenda sináptica",
+"o": "o espaço entre as duas peças",
+"c": [
+99,
+659
+],
+"d": "M154 612L154 703L967 703L967 612L896 612L897 625L886 635L876 634L869 628L865 612L862 612L860 628L851 635L843 635L834 628L832 612Z",
+"l": [
+209,
+659
+]
+},
+"re": {
+"n": "Recetores",
+"o": "os encaixes na membrana da peça de baixo",
+"c": [
+1001,
+776
+],
+"d": "M683 712L675 720L675 739L689 771L688 832L695 838L708 834L728 838L735 830L733 774L746 745L747 719L740 712L730 713L725 719L721 744L714 755L708 755L698 736L697 718L690 712ZM252 712L244 720L244 739L258 772L257 832L264 838L277 834L297 838L304 830L302 773L315 745L316 719L309 712L299 713L294 719L290 744L283 755L277 755L267 737L266 718L259 712ZM359 712L352 719L352 740L366 773L364 830L371 838L380 838L385 834L404 838L412 829L409 780L412 764L424 740L423 717L416 712L407 713L401 721L399 742L391 755L385 755L375 737L373 717L367 712ZM788 713L783 719L783 740L797 773L795 830L802 838L811 838L816 834L836 838L843 830L840 782L843 764L855 740L855 719L850 713L838 713L832 722L830 742L822 755L816 755L806 737L804 717L798 712ZM467 712L460 719L459 735L474 775L472 831L479 838L493 834L512 838L520 828L517 778L519 766L531 743L532 720L524 712L513 714L509 720L508 739L500 754L493 755L483 738L481 717L477 713ZM575 712L567 721L567 737L582 776L580 831L587 838L600 834L620 838L627 831L625 776L639 742L639 718L632 712L621 714L617 720L614 743L607 754L600 754L591 739L588 716Z",
+"l": [
+847,
+752
+]
+},
+"po": {
+"n": "Neurónio que recebe",
+"o": "a peça de baixo, por dentro",
+"c": [
+550,
+1010
+],
+"d": "M93 853L94 879L103 913L118 940L131 954L161 974L226 1006L292 1045L326 1074L341 1108L347 1195L352 1196L752 1195L758 1108L773 1074L809 1044L873 1006L940 973L967 955L984 936L994 918L1006 871L1005 844L999 823L983 797L965 781L929 769L844 764L841 782L844 830L836 839L827 839L821 834L819 816L819 830L813 838L802 839L796 834L797 782L794 764L736 765L736 830L728 839L720 839L713 834L711 820L711 831L705 838L695 839L687 832L689 779L686 764L629 764L626 776L628 831L620 839L610 838L603 828L595 839L587 839L580 833L581 776L578 764L521 764L518 778L521 828L512 839L504 839L497 833L496 822L495 832L487 839L479 839L472 833L473 775L470 764L413 764L410 780L413 829L404 839L396 839L389 833L388 817L388 830L383 837L371 839L365 834L366 784L362 764L306 763L303 773L305 830L297 839L288 839L282 834L280 818L280 830L274 838L264 839L256 832L258 780L255 764L177 768L144 776L116 797L100 824Z"
+}
+},
+"des-cubos.svg": {
+"p1": {
+"n": "As arestas que se afastam são paralelas",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V450H14Z"
+},
+"p2": {
+"n": "As arestas que se afastam vão-se abrindo",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V450H466Z"
+},
+"p3": {
+"n": "As arestas que se afastam juntam-se no ponto de fuga",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+504
+],
+"d": "M14 466H450V902H14Z"
+},
+"p4": {
+"n": "As arestas que se afastam juntam-se acima do horizonte",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+504
+],
+"d": "M466 466H902V902H466Z"
+}
+},
+"des-esquina.svg": {
+"p1": {
+"n": "As arestas verticais inclinam-se",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V450H14Z"
+},
+"p2": {
+"n": "Cada lado foge para o seu ponto, e os dois pontos estão no horizonte",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V450H466Z"
+},
+"p3": {
+"n": "As arestas de trás são maiores do que a da frente",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+504
+],
+"d": "M14 466H450V902H14Z"
+},
+"p4": {
+"n": "Um lado foge para um ponto acima do horizonte",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+504
+],
+"d": "M466 466H902V902H466Z"
+}
+},
+"des-copos.svg": {
+"p1": {
+"n": "A boca está mais aberta do que o fundo",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V450H14Z"
+},
+"p2": {
+"n": "As elipses acabam em bico",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V450H466Z"
+},
+"p3": {
+"n": "O fundo é uma linha reta",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+504
+],
+"d": "M14 466H450V902H14Z"
+},
+"p4": {
+"n": "As duas elipses são redondas nas pontas e o fundo está mais aberto",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+504
+],
+"d": "M466 466H902V902H466Z"
+}
+},
+"des-pratos.svg": {
+"r1": {
+"n": "Está acima dos olhos",
+"o": "o primeiro a contar de cima",
+"c": [
+122,
+90
+],
+"d": "M180 90A190 44 0 0 1 560 90A190 44 0 0 1 180 90Z"
+},
+"r2": {
+"n": "Está acima dos olhos",
+"o": "o segundo a contar de cima",
+"c": [
+122,
+230
+],
+"d": "M180 230A190 24 0 0 1 560 230A190 24 0 0 1 180 230Z"
+},
+"r3": {
+"n": "Está à altura dos olhos: vê-se de lado, como uma linha",
+"o": "o terceiro a contar de cima",
+"c": [
+122,
+370
+],
+"d": "M180 370A190 24 0 0 1 560 370A190 24 0 0 1 180 370Z"
+},
+"r4": {
+"n": "Está abaixo dos olhos",
+"o": "o quarto a contar de cima",
+"c": [
+122,
+510
+],
+"d": "M180 510A190 24 0 0 1 560 510A190 24 0 0 1 180 510Z"
+},
+"r5": {
+"n": "Está abaixo dos olhos",
+"o": "o quinto a contar de cima",
+"c": [
+122,
+650
+],
+"d": "M180 650A190 44 0 0 1 560 650A190 44 0 0 1 180 650Z"
+},
+"r6": {
+"n": "Está abaixo dos olhos",
+"o": "o de baixo",
+"c": [
+122,
+800
+],
+"d": "M180 800A190 68 0 0 1 560 800A190 68 0 0 1 180 800Z"
+}
+},
+"des-pratos-erro.svg": {
+"r1": {
+"n": "A abertura está certa",
+"o": "o primeiro a contar de cima",
+"c": [
+122,
+90
+],
+"d": "M180 90A190 44 0 0 1 560 90A190 44 0 0 1 180 90Z"
+},
+"r2": {
+"n": "A abertura está certa",
+"o": "o segundo a contar de cima",
+"c": [
+122,
+230
+],
+"d": "M180 230A190 24 0 0 1 560 230A190 24 0 0 1 180 230Z"
+},
+"r3": {
+"n": "A abertura está certa",
+"o": "o terceiro a contar de cima",
+"c": [
+122,
+370
+],
+"d": "M180 370A190 24 0 0 1 560 370A190 24 0 0 1 180 370Z"
+},
+"r4": {
+"n": "A abertura está certa",
+"o": "o quarto a contar de cima",
+"c": [
+122,
+510
+],
+"d": "M180 510A190 24 0 0 1 560 510A190 24 0 0 1 180 510Z"
+},
+"r5": {
+"n": "Abre menos do que o prato de cima, e devia abrir mais",
+"o": "o quinto a contar de cima",
+"c": [
+122,
+650
+],
+"d": "M180 650A190 24 0 0 1 560 650A190 24 0 0 1 180 650Z"
+},
+"r6": {
+"n": "A abertura está certa",
+"o": "o de baixo",
+"c": [
+122,
+800
+],
+"d": "M180 800A190 68 0 0 1 560 800A190 68 0 0 1 180 800Z"
+}
+},
+"des-postes.svg": {
+"r1": {
+"n": "O topo está na linha dos outros",
+"o": "o mais próximo",
+"c": [
+66,
+330
+],
+"d": "M88.2 55.2H152.5V525H88.2Z",
+"l": [
+120,
+330
+]
+},
+"r2": {
+"n": "O topo está na linha dos outros",
+"o": "o segundo",
+"c": [
+244,
+508
+],
+"d": "M216.6 86.5H270.4V458.2H216.6Z"
+},
+"r3": {
+"n": "O topo passa acima da linha dos outros",
+"o": "o terceiro",
+"c": [
+338,
+440
+],
+"d": "M330.6 49.8H375.1V398.9H330.6Z"
+},
+"r4": {
+"n": "O topo está na linha dos outros",
+"o": "o quarto",
+"c": [
+448,
+398
+],
+"d": "M428.8 138.2H465.4V347.8H428.8Z",
+"l": [
+447,
+342
+]
+},
+"r5": {
+"n": "O topo está na linha dos outros",
+"o": "o quinto",
+"c": [
+525,
+104
+],
+"d": "M509.8 158H539.8V305.6H509.8Z",
+"l": [
+525,
+164
+]
+},
+"r6": {
+"n": "O topo está na linha dos outros",
+"o": "o mais afastado",
+"c": [
+620,
+330
+],
+"d": "M577.6 174.5H602.1V270.3H577.6Z",
+"l": [
+590,
+264
+]
+}
+},
+"des-corredor.svg": {
+"r1": {
+"n": "As linhas de cima e de baixo vão ter ao ponto de fuga",
+"o": "a porta mais próxima, à esquerda",
+"c": [
+207,
+363
+],
+"d": "M173.5 564.9L173.5 187.1L239.6 206.9L239.6 494.5Z"
+},
+"r2": {
+"n": "As linhas de cima e de baixo vão ter ao ponto de fuga",
+"o": "a porta mais afastada, à esquerda",
+"c": [
+316,
+321
+],
+"d": "M293.3 437.1L293.3 223L338.1 236.4L338.1 389.4Z"
+},
+"r3": {
+"n": "A linha de cima não vai ter ao ponto de fuga",
+"o": "a porta mais próxima, à direita",
+"c": [
+693,
+359
+],
+"d": "M726.5 564.9L726.5 187.1L660.4 191.1L660.4 494.5Z"
+},
+"r4": {
+"n": "As linhas de cima e de baixo vão ter ao ponto de fuga",
+"o": "a porta mais afastada, à direita",
+"c": [
+584,
+321
+],
+"d": "M606.7 437.1L606.7 223L561.9 236.4L561.9 389.4Z"
+},
+"r5": {
+"n": "A porta do fundo está de frente e não foge",
+"o": "a porta do fundo, de frente",
+"c": [
+450,
+385
+],
+"d": "M417.1 366.5L417.1 237.1L482.9 237.1L482.9 366.5Z",
+"l": [
+450,
+300
+]
+}
+},
+"des-praia.svg": {
+"r1": {
+"n": "Os olhos estão na linha do horizonte",
+"o": "a pessoa mais próxima, à esquerda",
+"c": [
+150,
+365
+],
+"d": "M77.8 184.8H222.2V526H77.8Z"
+},
+"r2": {
+"n": "Os olhos estão na linha do horizonte",
+"o": "a pessoa de tamanho médio, à esquerda do meio",
+"c": [
+330,
+300
+],
+"d": "M283.4 193H376.6V406H283.4Z"
+},
+"r3": {
+"n": "Os olhos estão abaixo do horizonte: ficou baixa demais",
+"o": "a pessoa do meio",
+"c": [
+500,
+424
+],
+"d": "M480.4 247.8H519.6V326H480.4Z",
+"l": [
+500,
+314
+]
+},
+"r4": {
+"n": "Os olhos estão na linha do horizonte",
+"o": "a pessoa grande, à direita do meio",
+"c": [
+650,
+330
+],
+"d": "M588.4 188.2H711.6V476H588.4Z"
+},
+"r5": {
+"n": "Os olhos estão na linha do horizonte",
+"o": "a pessoa mais afastada, à direita",
+"c": [
+820,
+390
+],
+"d": "M778 200.9H822V291H778Z",
+"l": [
+800,
+279
+]
+}
+},
+"des-chao.svg": {
+"p1": {
+"n": "A diagonal passa pelos cantos de todos os quadrados",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V440H14Z"
+},
+"p2": {
+"n": "As filas têm sempre a mesma altura: a diagonal falha os cantos",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V440H466Z"
+},
+"p3": {
+"n": "As linhas que se afastam não vão ter ao ponto de fuga",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+494
+],
+"d": "M14 456H450V882H14Z"
+},
+"p4": {
+"n": "As filas crescem com a distância",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+494
+],
+"d": "M466 456H902V882H466Z"
+}
+},
+"des-telhado.svg": {
+"r1": {
+"n": "Fica perto demais da esquina",
+"o": "o primeiro ponto, a contar da esquina da casa",
+"c": [
+330,
+170
+],
+"d": "M296 58H364V138H296Z",
+"l": [
+330,
+102
+]
+},
+"r2": {
+"n": "É o meio medido na folha, não na parede",
+"o": "o segundo ponto, a contar da esquina da casa",
+"c": [
+485,
+170
+],
+"d": "M451 58H519V138H451Z",
+"l": [
+485,
+102
+]
+},
+"r3": {
+"n": "Está por cima do cruzamento das diagonais da parede",
+"o": "o terceiro ponto, a contar da esquina da casa",
+"c": [
+636,
+170
+],
+"d": "M601.6 58H669.6V138H601.6Z",
+"l": [
+636,
+102
+]
+},
+"r4": {
+"n": "Fica fora da parede",
+"o": "o quarto ponto, a contar da esquina da casa",
+"c": [
+795,
+170
+],
+"d": "M761 58H829V138H761Z",
+"l": [
+795,
+102
+]
+}
+},
+"des-canto.svg": {
+"r1": {
+"n": "As linhas não vão ter aos pontos de fuga",
+"o": "o ponto da esquerda",
+"c": [
+282,
+163
+],
+"d": "M344 190.5A24 24 0 1 0 392 190.5A24 24 0 1 0 344 190.5Z",
+"l": [
+368,
+191
+]
+},
+"r2": {
+"n": "As arestas de trás ficam paralelas às da frente",
+"o": "o ponto de cima",
+"c": [
+480,
+56
+],
+"d": "M456 134A24 24 0 1 0 504 134A24 24 0 1 0 456 134Z",
+"l": [
+480,
+134
+]
+},
+"r3": {
+"n": "As duas arestas de trás vão ter aos pontos de fuga",
+"o": "o ponto do meio, em baixo",
+"c": [
+480,
+267
+],
+"d": "M456 192.5A24 24 0 1 0 504 192.5A24 24 0 1 0 456 192.5Z",
+"l": [
+480,
+193
+]
+},
+"r4": {
+"n": "As linhas não vão ter aos pontos de fuga",
+"o": "o ponto da direita",
+"c": [
+694,
+161
+],
+"d": "M578 188.5A24 24 0 1 0 626 188.5A24 24 0 1 0 578 188.5Z",
+"l": [
+602,
+189
+]
+}
+},
+"des-candeeiro.svg": {
+"r1": {
+"n": "Fica do lado da luz",
+"o": "o ponto entre o candeeiro e a vara",
+"c": [
+270,
+484
+],
+"d": "M244 422A26 26 0 1 0 296 422A26 26 0 1 0 244 422Z",
+"l": [
+270,
+422
+]
+},
+"r2": {
+"n": "Não segue a direção que vem do pé do candeeiro",
+"o": "o ponto para trás, à direita da vara",
+"c": [
+560,
+268
+],
+"d": "M534 330A26 26 0 1 0 586 330A26 26 0 1 0 534 330Z",
+"l": [
+560,
+330
+]
+},
+"r3": {
+"n": "É onde o raio que passa pela ponta da vara toca no chão",
+"o": "o ponto mais longe, à direita",
+"c": [
+805,
+478
+],
+"d": "M779.4 539.8A26 26 0 1 0 831.4 539.8A26 26 0 1 0 779.4 539.8Z",
+"l": [
+805,
+540
+]
+},
+"r4": {
+"n": "Tem a direção certa, mas é curta demais",
+"o": "o ponto perto da vara, à direita",
+"c": [
+560,
+548
+],
+"d": "M534 486A26 26 0 1 0 586 486A26 26 0 1 0 534 486Z",
+"l": [
+560,
+486
+]
+}
+},
+"des-sombras.svg": {
+"r1": {
+"n": "A sombra é um pouco maior do que a altura",
+"o": "a sombra do candeeiro de cima, à esquerda",
+"c": [
+368,
+250
+],
+"d": "M116 224H321.8V272H116Z"
+},
+"r2": {
+"n": "A sombra é muito mais curta do que a altura",
+"o": "a sombra da árvore",
+"c": [
+710,
+235
+],
+"d": "M556 209H663.8V257H556Z"
+},
+"r3": {
+"n": "A sombra é um pouco maior do que a altura",
+"o": "a sombra da casa",
+"c": [
+413,
+440
+],
+"d": "M196 414H367.2V462H196Z"
+},
+"r4": {
+"n": "A sombra é um pouco maior do que a altura",
+"o": "a sombra do candeeiro alto, à direita",
+"c": [
+854,
+520
+],
+"d": "M556 494H807.8V542H556Z"
+},
+"r5": {
+"n": "A sombra é um pouco maior do que a altura",
+"o": "a sombra da pessoa, em baixo",
+"c": [
+324,
+620
+],
+"d": "M136 594H278.5V642H136Z"
+}
+},
+"des-esfera.svg": {
+"br": {
+"n": "Brilho",
+"o": "a mancha pequena e branca, do lado da luz",
+"c": [
+140,
+200
+],
+"d": "M323 128.1L316.9 121.9L306.6 117.8L291.2 117.8L290.2 118.9L286.1 118.9L285.1 119.9L273.8 123L256.3 132.2L245 140.4L237.9 147.6L236.8 147.6L225.5 159.9L216.3 173.3L211.2 183.5L211.2 185.6L208.1 192.8L208.1 195.8L207.1 196.9L207.1 213.3L212.2 223.5L217.3 227.6L223.5 230.7L227.6 230.7L228.6 231.8L240.9 231.8L242 230.7L247.1 230.7L248.1 229.7L254.3 228.7L257.4 226.6L259.4 226.6L273.8 219.4L292.3 206.1L304.6 193.8L304.6 192.8L311.8 184.5L317.9 175.3L324.1 162L325.1 155.8L326.1 154.8L326.1 150.7L327.1 149.7L327.1 138.4Z",
+"l": [
+261,
+171
+]
+},
+"mt": {
+"n": "Meio-tom",
+"o": "a faixa cinzenta clara, a meio da esfera",
+"c": [
+640,
+62
+],
+"d": "M519.1 136.3L518 136.3L501.6 123L495.5 119.9L490.3 115.8L485.2 113.7L483.1 111.7L461.6 101.4L459.5 101.4L456.5 99.4L454.4 99.4L438 93.2L434.9 93.2L433.9 92.2L430.8 92.2L425.7 90.1L421.6 90.1L420.5 89.1L408.2 88.1L407.2 87.1L399 87.1L398 86L362 86L361 87.1L352.8 87.1L368.2 88.1L369.2 89.1L373.3 89.1L374.4 90.1L379.5 91.2L382.6 93.2L384.6 93.2L393.9 99.4L401 106.6L406.2 114.8L406.2 116.8L408.2 119.9L409.2 126.1L410.3 127.1L410.3 132.2L411.3 133.2L411.3 148.6L410.3 149.7L409.2 160.9L408.2 162L408.2 165L407.2 166.1L407.2 169.2L406.2 170.2L404.1 178.4L392.8 202L390.8 204L386.7 212.3L376.4 226.6L367.2 236.9L367.2 237.9L355.9 249.2L355.9 250.2L340.5 264.6L339.5 264.6L334.3 269.7L333.3 269.7L321 280L308.7 288.2L305.6 289.2L298.4 294.4L274.8 305.6L272.8 305.6L259.4 310.8L256.3 310.8L255.3 311.8L252.2 311.8L247.1 313.9L242 313.9L240.9 314.9L214.3 314.9L213.2 313.9L209.1 313.9L195.8 308.7L189.6 304.6L180.4 295.4L175.3 287.2L175.3 285.1L173.2 282L172.2 274.9L171.2 273.8L171.2 265.6L170.1 264.6L171.2 250.2L170.1 258.4L169.1 259.5L169.1 264.6L168.1 265.6L168.1 271.8L167.1 272.8L167.1 281L166 282L166 318L167.1 319L167.1 327.2L168.1 328.2L169.1 340.5L170.1 341.6L170.1 345.7L171.2 346.7L173.2 358L174.2 359L179.4 376.5L184.5 386.7L184.5 388.8L195.8 410.3L212.2 433.9L225.5 448.3L232.7 453.4L245 459.6L247.1 459.6L251.2 461.6L254.3 461.6L255.3 462.7L258.4 462.7L259.4 463.7L273.8 464.7L274.8 465.7L291.2 465.7L292.3 464.7L308.7 463.7L309.7 462.7L313.8 462.7L314.8 461.6L318.9 461.6L320 460.6L327.1 459.6L331.3 457.5L334.3 457.5L335.4 456.5L346.6 453.4L349.7 451.4L351.8 451.4L354.9 449.3L362 447.3L390.8 432.9L392.8 430.8L395.9 429.8L398 427.8L401 426.7L418.5 415.5L421.6 412.4L433.9 404.2L443.1 396L444.1 396L450.3 389.8L451.3 389.8L481.1 361.1L481.1 360L489.3 351.8L489.3 350.8L495.5 344.6L502.6 334.4L506.7 330.3L508.8 326.2L511.9 323.1L520.1 310.8L528.3 295.4L530.3 293.3L543.7 264.6L544.7 259.5L547.8 253.3L547.8 250.2L549.8 246.1L549.8 243L550.9 242L550.9 238.9L552.9 233.8L553.9 221.5L555 220.5L555 194.8L553.9 193.8L553.9 188.7L552.9 187.6L552.9 184.5L551.9 183.5L551.9 180.4L550.9 179.4L549.8 174.3L541.6 158.9Z",
+"l": [
+444,
+192
+]
+},
+"se": {
+"n": "Sombra própria, junto à linha separatriz",
+"o": "a faixa mais escura da esfera",
+"c": [
+700,
+210
+],
+"d": "M547.8 166.1L544.7 163L550.9 174.3L550.9 176.3L552.9 180.4L552.9 183.5L553.9 184.5L553.9 187.6L555 188.7L555 193.8L556 194.8L556 220.5L555 221.5L553.9 233.8L552.9 234.8L550.9 246.1L548.8 250.2L548.8 253.3L545.7 259.5L542.7 269.7L539.6 274.9L539.6 276.9L527.3 300.5L507.8 330.3L503.7 334.4L496.5 344.6L490.3 350.8L490.3 351.8L482.1 360L482.1 361.1L451.3 390.8L450.3 390.8L444.1 397L443.1 397L433.9 405.2L421.6 413.4L418.5 416.5L406.2 424.7L392.8 431.9L390.8 433.9L362 448.3L360 448.3L346.6 454.5L344.6 454.5L334.3 458.6L331.3 458.6L327.1 460.6L324.1 460.6L318.9 462.7L314.8 462.7L313.8 463.7L309.7 463.7L308.7 464.7L292.3 465.7L291.2 466.8L274.8 466.8L273.8 465.7L265.6 465.7L264.5 464.7L259.4 464.7L258.4 463.7L255.3 463.7L254.3 462.7L251.2 462.7L250.2 461.6L245 460.6L232.7 454.5L226.6 449.3L240.9 463.7L242 463.7L258.4 477L264.5 480.1L269.7 484.2L274.8 486.3L276.9 488.3L303.5 500.6L305.6 500.6L322 506.8L333.3 508.8L334.3 509.9L344.6 510.9L345.6 511.9L351.8 511.9L352.8 512.9L361 512.9L362 514L398 514L399 512.9L407.2 512.9L408.2 511.9L410.3 511.9L420.5 500.6L420.5 499.6L437 483.2L437 482.2L480.1 439.1L480.1 438L562.2 357L563.2 357L579.6 340.5L580.6 340.5L591.9 330.3L591.9 328.2L592.9 327.2L592.9 319L594 318L594 282L592.9 281L592.9 272.8L591.9 271.8L590.9 259.5L589.9 258.4L589.9 254.3L588.8 253.3L586.8 242L585.8 241L580.6 223.5L578.6 220.5L578.6 218.4L568.3 196.9L566.3 194.8L564.2 189.7L560.1 184.5L559.1 181.5Z",
+"l": [
+565,
+278
+]
+},
+"lr": {
+"n": "Luz refletida",
+"o": "a zona um pouco mais clara, no bordo do lado da sombra",
+"c": [
+720,
+345
+],
+"d": "M591.9 331.3L580.6 341.6L579.6 341.6L563.2 358L562.2 358L519.1 401.1L518 401.1L438 482.2L438 483.2L421.6 499.6L421.6 500.6L411.3 511.9L420.5 510.9L421.6 509.9L425.7 509.9L426.7 508.8L438 506.8L439 505.8L456.5 500.6L466.7 495.5L468.8 495.5L483.1 488.3L485.2 486.3L490.3 484.2L495.5 480.1L498.5 479.1L519.1 463.7L543.7 439.1L543.7 438L557 421.6L560.1 415.5L564.2 410.3L566.3 405.2L568.3 403.1L578.6 381.6L578.6 379.5L580.6 376.5L580.6 374.4L586.8 358L586.8 354.9L587.8 353.9L587.8 350.8L589.9 345.7L589.9 341.6L590.9 340.5Z",
+"l": [
+535,
+425
+]
+},
+"sp": {
+"n": "Sombra projetada",
+"o": "a mancha comprida no plano da mesa",
+"c": [
+800,
+545
+],
+"d": "M513.3 472Q810 454.8 825 500Q788.5 549.4 530.5 543Z",
+"l": [
+702,
+504
+]
+},
+"sc": {
+"n": "Sombra de contacto",
+"o": "a linha estreita e escura, onde a esfera toca na mesa",
+"c": [
+300,
+590
+],
+"d": "M337 507.5A90.3 24 0 1 0 517.6 507.5A90.3 24 0 1 0 337 507.5Z",
+"l": [
+402,
+515
+]
+}
+},
+"des-esferas.svg": {
+"p1": {
+"n": "O contorno está escuro a toda a volta: parece um disco",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V410H14Z"
+},
+"p2": {
+"n": "A luz refletida está mais clara do que os meios-tons",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V410H466Z"
+},
+"p3": {
+"n": "A sombra projetada está do lado da luz",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+464
+],
+"d": "M14 426H450V822H14Z"
+},
+"p4": {
+"n": "A sombra cai do lado contrário à luz e a luz refletida é discreta",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+464
+],
+"d": "M466 426H902V822H466Z"
+}
+},
+"des-cabecas.svg": {
+"p1": {
+"n": "Os olhos estão a meio da altura, com um olho de intervalo",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V430H14Z"
+},
+"p2": {
+"n": "Os olhos estão altos demais: o crânio ficou curto",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V430H466Z"
+},
+"p3": {
+"n": "Os olhos estão afastados demais",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+484
+],
+"d": "M14 446H450V862H14Z"
+},
+"p4": {
+"n": "As orelhas estão baixas demais: deviam ir dos olhos à base do nariz",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+484
+],
+"d": "M466 446H902V862H466Z"
+}
+},
+"des-idades.svg": {
+"r1": {
+"n": "Adulto: os olhos estão a meio",
+"o": "a cabeça da esquerda",
+"c": [
+58,
+372
+],
+"d": "M6 6H354V424H6Z"
+},
+"r2": {
+"n": "Criança: os olhos estão abaixo do meio e o crânio é grande",
+"o": "a cabeça do meio",
+"c": [
+418,
+372
+],
+"d": "M366 6H714V424H366Z"
+},
+"r3": {
+"n": "Adulto de cabeça mais estreita: os olhos estão a meio",
+"o": "a cabeça da direita",
+"c": [
+778,
+372
+],
+"d": "M726 6H1074V424H726Z"
+}
+},
+"des-figuras.svg": {
+"r1": {
+"n": "Os braços são curtos: os pulsos ficam muito acima da púbis",
+"o": "a primeira figura a contar da esquerda",
+"c": [
+130,
+222
+],
+"d": "M19 8H241V632H19Z"
+},
+"r2": {
+"n": "A cabeça é grande: a figura tem pouco mais de cinco cabeças",
+"o": "a segunda figura a contar da esquerda",
+"c": [
+363,
+222
+],
+"d": "M252 8H474V632H252Z"
+},
+"r3": {
+"n": "Oito cabeças de altura, com a púbis a meio",
+"o": "a terceira figura a contar da esquerda",
+"c": [
+597,
+222
+],
+"d": "M486 8H708V632H486Z"
+},
+"r4": {
+"n": "As pernas são curtas: a púbis está muito abaixo do meio",
+"o": "a figura da direita",
+"c": [
+830,
+222
+],
+"d": "M719 8H941V632H719Z"
+}
+},
+"des-apoio.svg": {
+"p1": {
+"n": "A vertical cai a meio dos dois pés",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V450H14Z"
+},
+"p2": {
+"n": "A vertical cai fora, do lado de lá do pé de apoio",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V450H466Z"
+},
+"p3": {
+"n": "A vertical cai no pé que não tem peso",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+504
+],
+"d": "M14 466H450V902H14Z"
+},
+"p4": {
+"n": "A vertical cai no pé que segura o peso",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+504
+],
+"d": "M466 466H902V902H466Z"
+}
+},
+"des-visada.svg": {
+"r1": {
+"n": "O gargalo está comprido demais: tem mais de uma largura e meia, e no modelo tem uma",
+"o": "o gargalo do desenho",
+"c": [
+761,
+205
+],
+"d": "M639 119.3H691V282.8H639Z",
+"l": [
+683,
+205
+]
+},
+"r2": {
+"n": "O ombro tem a mesma proporção nos dois",
+"o": "o ombro do desenho",
+"c": [
+791,
+320
+],
+"d": "M647 282.8H683C683 306.8 713 306.4 713 340.4H617C617 306.4 647 306.8 647 282.8Z",
+"l": [
+697,
+320
+]
+},
+"r3": {
+"n": "O corpo tem a mesma proporção nos dois",
+"o": "o corpo do desenho",
+"c": [
+777,
+555
+],
+"d": "M617 340.4H713V590H617Z",
+"l": [
+705,
+555
+]
+},
+"r4": {
+"n": "O rótulo tem a mesma proporção nos dois",
+"o": "o rótulo do desenho",
+"c": [
+665,
+460
+],
+"d": "M617 410.3H713V510.1H617Z"
+}
+},
+"des-metade.svg": {
+"r1": {
+"n": "A barriga é mais estreita do que a da outra metade",
+"o": "a primeira metade, a contar da esquerda",
+"c": [
+178,
+404
+],
+"d": "M13 357H223V677H13Z"
+},
+"r2": {
+"n": "Tem as mesmas larguras, à mesma altura",
+"o": "a segunda metade, a contar da esquerda",
+"c": [
+413,
+404
+],
+"d": "M248 357H458V677H248Z"
+},
+"r3": {
+"n": "A base é mais larga do que a da outra metade",
+"o": "a terceira metade, a contar da esquerda",
+"c": [
+648,
+404
+],
+"d": "M483 357H693V677H483Z"
+},
+"r4": {
+"n": "A barriga começa mais abaixo do que na outra metade",
+"o": "a quarta metade, a contar da esquerda",
+"c": [
+883,
+404
+],
+"d": "M718 357H928V677H718Z"
+}
+},
+"des-serra.svg": {
+"p1": {
+"n": "Os montes de trás são os mais escuros: vêm para a frente",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V410H14Z"
+},
+"p2": {
+"n": "Os tons estão sem ordem",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V410H466Z"
+},
+"p3": {
+"n": "Do mais escuro, à frente, para o mais claro, atrás",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+464
+],
+"d": "M14 426H450V822H14Z"
+},
+"p4": {
+"n": "Todos os montes têm o mesmo tom",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+464
+],
+"d": "M466 426H902V822H466Z"
+}
+},
+"des-planos.svg": {
+"r1": {
+"n": "O tom está certo para a distância",
+"o": "o plano mais afastado",
+"c": [
+520,
+234
+],
+"d": "M0 208.6L20 213L40 216.3L60 218.2L80 218.4L100 216.7L120 213.3L140 208.4L160 202.5L180 196.2L200 189.9L220 184.2L240 179.7L260 176.4L280 174.6L300 174L320 174.6L340 175.8L360 177.2L380 178.5L400 179.3L420 179.3L440 178.6L460 177.3L480 175.6L500 174L520 172.8L540 172.5L560 173.4L580 175.8L600 179.5L620 184.6L640 190.7L660 197.2L680 203.6L700 209.3L720 213.9L740 216.8L760 218L780 217.4L800 215.2L820 211.7L840 207.3L860 202.6L880 198.2L900 194.3L900 266.1L880 273.4L860 281.2L840 288.9L820 296L800 302.1L780 306.8L760 310L740 311.5L720 311.5L700 310.1L680 307.8L660 304.8L640 301.7L620 298.7L600 296.4L580 294.7L560 293.9L540 293.9L520 294.4L500 295.3L480 296.2L460 296.6L440 296.2L420 294.8L400 292.1L380 288.2L360 283.1L340 277L320 270.4L300 263.7L280 257.3L260 251.8L240 247.6L220 245L200 244.3L180 245.4L160 248.3L140 252.7L120 258.3L100 264.5L80 270.9L60 277L40 282.4L20 286.9L0 290.1Z"
+},
+"r2": {
+"n": "Está escuro demais para a distância a que está",
+"o": "o segundo plano, a contar do fundo",
+"c": [
+280,
+331
+],
+"d": "M0 290.1L20 286.9L40 282.4L60 277L80 270.9L100 264.5L120 258.3L140 252.7L160 248.3L180 245.4L200 244.3L220 245L240 247.6L260 251.8L280 257.3L300 263.7L320 270.4L340 277L360 283.1L380 288.2L400 292.1L420 294.8L440 296.2L460 296.6L480 296.2L500 295.3L520 294.4L540 293.9L560 293.9L580 294.7L600 296.4L620 298.7L640 301.7L660 304.8L680 307.8L700 310.1L720 311.5L740 311.5L760 310L780 306.8L800 302.1L820 296L840 288.9L860 281.2L880 273.4L900 266.1L900 344.5L880 349.3L860 354.1L840 358.6L820 362.4L800 365.5L780 367.7L760 369L740 369.6L720 369.5L700 369.1L680 368.6L660 368.4L640 368.7L620 369.8L600 371.8L580 374.9L560 378.9L540 383.9L520 389.6L500 395.8L480 402L460 407.9L440 413.2L420 417.4L400 420.3L380 421.6L360 421.3L340 419.2L320 415.5L300 410.4L280 404.1L260 397L240 389.5L220 382.1L200 375L180 368.6L160 363.3L140 359.1L120 356.2L100 354.5L80 353.9L60 354.3L40 355.2L20 356.5L0 357.8Z"
+},
+"r3": {
+"n": "O tom está certo para a distância",
+"o": "o plano do meio",
+"c": [
+100,
+422
+],
+"d": "M0 357.8L20 356.5L40 355.2L60 354.3L80 353.9L100 354.5L120 356.2L140 359.1L160 363.3L180 368.6L200 375L220 382.1L240 389.5L260 397L280 404.1L300 410.4L320 415.5L340 419.2L360 421.3L380 421.6L400 420.3L420 417.4L440 413.2L460 407.9L480 402L500 395.8L520 389.6L540 383.9L560 378.9L580 374.9L600 371.8L620 369.8L640 368.7L660 368.4L680 368.6L700 369.1L720 369.5L740 369.6L760 369L780 367.7L800 365.5L820 362.4L840 358.6L860 354.1L880 349.3L900 344.5L900 459.8L880 459.3L860 458.1L840 456.2L820 453.4L800 449.9L780 445.9L760 441.3L740 436.5L720 431.7L700 427.1L680 423L660 419.7L640 417.4L620 416.2L600 416.3L580 417.8L560 420.7L540 424.9L520 430.3L500 436.7L480 443.9L460 451.7L440 459.7L420 467.6L400 475.3L380 482.3L360 488.4L340 493.6L320 497.7L300 500.5L280 502.2L260 502.7L240 502.3L220 501.1L200 499.3L180 497.1L160 494.7L140 492.5L120 490.5L100 489.1L80 488.2L60 488L40 488.5L20 489.6L0 491.2Z"
+},
+"r4": {
+"n": "O tom está certo para a distância",
+"o": "o segundo plano, a contar da frente",
+"c": [
+840,
+524
+],
+"d": "M0 491.2L20 489.6L40 488.5L60 488L80 488.2L100 489.1L120 490.5L140 492.5L160 494.7L180 497.1L200 499.3L220 501.1L240 502.3L260 502.7L280 502.2L300 500.5L320 497.7L340 493.6L360 488.4L380 482.3L400 475.3L420 467.6L440 459.7L460 451.7L480 443.9L500 436.7L520 430.3L540 424.9L560 420.7L580 417.8L600 416.3L620 416.2L640 417.4L660 419.7L680 423L700 427.1L720 431.7L740 436.5L760 441.3L780 445.9L800 449.9L820 453.4L840 456.2L860 458.1L880 459.3L900 459.8L900 603.4L880 600.2L860 596.1L840 591L820 585.2L800 578.7L780 571.7L760 564.3L740 556.8L720 549.2L700 541.8L680 534.8L660 528.2L640 522.4L620 517.4L600 513.3L580 510.2L560 508L540 506.9L520 506.7L500 507.5L480 509L460 511.2L440 514L420 517.2L400 520.7L380 524.2L360 527.6L340 530.8L320 533.7L300 536.2L280 538.1L260 539.5L240 540.3L220 540.5L200 540.2L180 539.5L160 538.4L140 537.1L120 535.8L100 534.5L80 533.4L60 532.6L40 532.4L20 532.8L0 533.9Z"
+},
+"r5": {
+"n": "O tom está certo para a distância",
+"o": "o plano mais próximo",
+"c": [
+520,
+573
+],
+"d": "M0 533.9L20 532.8L40 532.4L60 532.6L80 533.4L100 534.5L120 535.8L140 537.1L160 538.4L180 539.5L200 540.2L220 540.5L240 540.3L260 539.5L280 538.1L300 536.2L320 533.7L340 530.8L360 527.6L380 524.2L400 520.7L420 517.2L440 514L460 511.2L480 509L500 507.5L520 506.7L540 506.9L560 508L580 510.2L600 513.3L620 517.4L640 522.4L660 528.2L680 534.8L700 541.8L720 549.2L740 556.8L760 564.3L780 571.7L800 578.7L820 585.2L840 591L860 596.1L880 600.2L900 603.4L900 640L0 640Z"
+}
+},
+"des-rolos.svg": {
+"p1": {
+"n": "Está inclinado: ainda se vê muito do comprimento",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V430H14Z"
+},
+"p2": {
+"n": "Aponta quase para ti: a elipse abriu e o comprimento encurtou",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V430H466Z"
+},
+"p3": {
+"n": "Está quase de lado: a elipse é estreita e vê-se o comprimento todo",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+484
+],
+"d": "M14 446H450V862H14Z"
+},
+"p4": {
+"n": "Aponta em parte para ti",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+484
+],
+"d": "M466 446H902V862H466Z"
+}
+},
+"des-harmonias.svg": {
+"p1": {
+"n": "Tríade: três cores à mesma distância",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V450H14Z"
+},
+"p2": {
+"n": "Análogas: três cores vizinhas",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V450H466Z"
+},
+"p3": {
+"n": "Complementares divididas: uma cor e as duas vizinhas da oposta",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+504
+],
+"d": "M14 466H450V902H14Z"
+},
+"p4": {
+"n": "Complementares: duas cores opostas",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+504
+],
+"d": "M466 466H902V902H466Z"
+}
+},
+"des-gestalt.svg": {
+"p1": {
+"n": "Semelhança: juntas as formas iguais",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V450H14Z"
+},
+"p2": {
+"n": "Fecho: completas o triângulo que não está desenhado",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V450H466Z"
+},
+"p3": {
+"n": "Continuidade: segues as duas linhas que se cruzam",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+504
+],
+"d": "M14 466H450V902H14Z"
+},
+"p4": {
+"n": "Proximidade: juntas os pontos que estão perto",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+504
+],
+"d": "M466 466H902V902H466Z"
+}
+},
+"des-tangencia.svg": {
+"r1": {
+"n": "A boca da garrafa toca mesmo na linha do peitoril: parecem estar à mesma distância",
+"o": "onde acaba a garrafa, em cima",
+"c": [
+240,
+170
+],
+"d": "M315 236A40 40 0 1 0 395 236A40 40 0 1 0 315 236Z",
+"l": [
+338,
+226
+]
+},
+"r2": {
+"n": "A pera tapa parte da garrafa: percebe-se o que está à frente",
+"o": "onde a pera encontra a garrafa",
+"c": [
+250,
+590
+],
+"d": "M372 545A40 40 0 1 0 452 545A40 40 0 1 0 372 545Z",
+"l": [
+400,
+552
+]
+},
+"r3": {
+"n": "A pera tapa parte do vaso: percebe-se o que está à frente",
+"o": "onde a pera encontra o vaso",
+"c": [
+600,
+588
+],
+"d": "M462 545A38 38 0 1 0 538 545A38 38 0 1 0 462 545Z",
+"l": [
+512,
+555
+]
+},
+"r4": {
+"n": "A linha da mesa passa por trás da garrafa",
+"o": "onde a linha da mesa encontra a garrafa",
+"c": [
+200,
+400
+],
+"d": "M263 448A36 36 0 1 0 335 448A36 36 0 1 0 263 448Z",
+"l": [
+290,
+440
+]
+},
+"r5": {
+"n": "O vaso fica todo abaixo do peitoril, com espaço",
+"o": "entre o vaso e o peitoril da janela",
+"c": [
+760,
+340
+],
+"d": "M580 340A40 40 0 1 0 660 340A40 40 0 1 0 580 340Z",
+"l": [
+650,
+340
+]
+}
+},
+"des-olho.svg": {
+"co": {
+"n": "Córnea",
+"o": "a película curva e transparente, à frente",
+"c": [
+110,
+200
+],
+"d": "M287.6 177C170 212 170 388 287.6 423L284 400Q256 300 284 200Z",
+"l": [
+224,
+266
+]
+},
+"ir": {
+"n": "Íris",
+"o": "a peça que abre e fecha, à frente da peça oval",
+"c": [
+150,
+510
+],
+"d": "M290 174L316 174L324 264L292 264ZM290 426L316 426L324 336L292 336Z",
+"l": [
+306,
+396
+]
+},
+"cr": {
+"n": "Cristalino",
+"o": "a peça oval, por trás da abertura",
+"c": [
+430,
+300
+],
+"d": "M314 300A38 82 0 1 0 390 300A38 82 0 1 0 314 300Z",
+"l": [
+370,
+300
+]
+},
+"re": {
+"n": "Retina, longe do centro",
+"o": "a camada do fundo, em cima",
+"c": [
+640,
+60
+],
+"d": "M657.2 200.5L654.8 196L652.2 191.7L649.6 187.3L646.9 183.1L644 178.9L641.1 174.8L638 170.7L634.9 166.8L631.7 162.9L628.4 159.1L625 155.3L621.5 151.7L617.9 148.1L614.2 144.6L610.5 141.2L606.6 137.9L602.7 134.7L598.8 131.6L594.7 128.6L590.6 125.6L586.4 122.8L582.1 120.1L577.8 117.5L573.4 114.9L569 112.5L564.5 110.2L559.9 108L555.3 105.9L550.7 103.9L546 102.1L541.2 100.3L536.4 98.7L531.6 97.2L526.8 95.7L521.9 94.4L517 93.3L512 92.2L507.1 91.3L502.1 90.4L497.1 89.7L492 89.1L487 88.7L482 88.3L476.9 88.1L471.9 88L466.8 88L461.7 88.2L456.7 88.4L451.6 88.8L446.6 89.3L441.6 89.9L436.6 90.6L431.6 91.5L426.6 92.5L421.7 93.6L416.8 94.8L411.9 96.1L407.1 97.6L402.3 99.1L397.5 100.8L406.4 125.2L410.6 123.7L414.8 122.4L419 121.1L423.3 120L427.6 118.9L432 117.9L436.3 117.1L440.7 116.3L445.1 115.7L449.5 115.1L453.9 114.7L458.3 114.4L462.8 114.1L467.2 114L471.6 114L476.1 114.1L480.5 114.3L484.9 114.6L489.3 115L493.7 115.5L498.1 116.1L502.5 116.9L506.9 117.7L511.2 118.6L515.5 119.7L519.8 120.8L524.1 122L528.3 123.4L532.5 124.8L536.7 126.4L540.8 128L544.9 129.7L548.9 131.6L552.9 133.5L556.8 135.5L560.7 137.6L564.6 139.8L568.4 142.1L572.1 144.5L575.8 147L579.4 149.6L583 152.2L586.5 155L589.9 157.8L593.2 160.7L596.5 163.7L599.8 166.7L602.9 169.9L606 173.1L608.9 176.3L611.9 179.7L614.7 183.1L617.4 186.6L620.1 190.1L622.7 193.8L625.2 197.4L627.6 201.2L629.9 204.9L632.1 208.8L634.2 212.7Z",
+"l": [
+564,
+123
+]
+},
+"fo": {
+"n": "Fóvea",
+"o": "a cova pequena, no centro do fundo",
+"c": [
+800,
+250
+],
+"d": "M639 300A27 27 0 1 0 693 300A27 27 0 1 0 639 300Z",
+"l": [
+666,
+300
+]
+},
+"pc": {
+"n": "Ponto cego",
+"o": "onde o nervo sai do olho",
+"c": [
+560,
+470
+],
+"d": "M630 365.8A31 31 0 1 0 692 365.8A31 31 0 1 0 630 365.8Z",
+"l": [
+661,
+366
+]
+}
+},
+"des-linha.svg": {
+"p1": {
+"n": "Engrossa do lado da sombra e junto ao apoio",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V450H14Z"
+},
+"p2": {
+"n": "Tem sempre a mesma espessura",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V450H466Z"
+},
+"p3": {
+"n": "Engrossa do lado da luz",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+504
+],
+"d": "M14 466H450V902H14Z"
+},
+"p4": {
+"n": "Engrossa e afina ao acaso",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+504
+],
+"d": "M466 466H902V902H466Z"
+}
+},
+"des-latas.svg": {
+"p1": {
+"n": "As elipses estão torcidas em relação ao eixo da lata",
+"o": "desenho em cima, à esquerda",
+"c": [
+52,
+52
+],
+"d": "M14 14H450V430H14Z"
+},
+"p2": {
+"n": "As elipses acabam em bico",
+"o": "desenho em cima, à direita",
+"c": [
+504,
+52
+],
+"d": "M466 14H902V430H466Z"
+},
+"p3": {
+"n": "As elipses estão deitadas, como se a lata estivesse de pé",
+"o": "desenho em baixo, à esquerda",
+"c": [
+52,
+484
+],
+"d": "M14 446H450V862H14Z"
+},
+"p4": {
+"n": "O eixo menor de cada elipse segue o eixo da lata",
+"o": "desenho em baixo, à direita",
+"c": [
+504,
+484
+],
+"d": "M466 446H902V862H466Z"
+}
+}
+}

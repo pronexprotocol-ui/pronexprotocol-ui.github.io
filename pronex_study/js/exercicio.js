@@ -16,7 +16,8 @@ const EXE = (() => {
   /* ---------- teclas ---------- */
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return; const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return; const c = cartao(); if (!c || !livre()) return;
-    if (e.key === 'Enter') { if (t && /^(BUTTON|A|SUMMARY)$/.test(t.tagName)) return; const b = c.querySelector('#xd-next,#next:not(:disabled),#falta'); if (b && (b.id !== 'next' || c.querySelector('.fb'))) { e.preventDefault(); b.click(); } return; }
+    const zn = '123456789'.includes(e.key) && c.querySelector('.zn-b[data-zn="' + (e.key - 1) + '"]:not(:disabled)'); if (zn) { e.preventDefault(); zn.click(); return; }   // 9.9: os números escolhem a zona
+    if (e.key === 'Enter') { if (t && /^(BUTTON|A|SUMMARY)$/.test(t.tagName)) return; const b = c.querySelector('#xd-next,#next:not(:disabled),#falta') || (c.querySelector('.zn-b.on') && c.querySelector('#xd-zr')); if (b && (b.id !== 'next' || c.querySelector('.fb'))) { e.preventDefault(); b.click(); } return; }
     const O = [...c.querySelectorAll('.xdopts:not(.vf) .xdopt:not(:disabled),.opts .opt:not(:disabled)')], V = [...c.querySelectorAll('.xdopts.vf .xdopt:not(:disabled)')], k = e.key.toLowerCase(), i = '1234'.includes(k) ? +k - 1 : 'abcd'.indexOf(k);
     const b = V.length ? (k === 'v' || k === '1' ? V[0] : k === 'f' || k === '2' ? V[1] : null) : i >= 0 ? O[i] : null; if (b) { e.preventDefault(); b.click(); }
   });
@@ -26,7 +27,7 @@ const EXE = (() => {
   const limpo = el => { const c = el.cloneNode(true); c.querySelectorAll('button,svg,.pxsr,small,.xpgain,pre,details,.pxnex').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-exouvir]'); if (!b) return; const c = b.closest('.xdplay,#qcard'); if (!c) return; if (b.getAttribute('aria-pressed') === 'true') { pxCalar(); b.removeAttribute('aria-pressed'); return; }
-    const L = b.dataset.exouvir === 'p' ? [...c.querySelectorAll('.xdq,.xdsubq,.ctx,.q')].map(limpo).concat([...c.querySelectorAll('.xdopts:not(.vf) .xdopt,.opts .opt')].map((o, i) => 'ABCD'[i] + ': ' + limpo(o).replace(/^[ABCD](?=\S)/, '') + '.')) : [...c.querySelectorAll('.xdfb,.fb')].map(limpo);
+    const L = b.dataset.exouvir === 'p' ? [...c.querySelectorAll('.xdq,.xdsubq,.ctx,.q')].map(limpo).concat([...c.querySelectorAll('.xdopts:not(.vf) .xdopt,.opts .opt')].map((o, i) => 'ABCD'[i] + ': ' + limpo(o).replace(/^[ABCD](?=\S)/, '') + '.'), [...c.querySelectorAll('.zn-b:not(:disabled)')].map(b => b.getAttribute('aria-label') + '.')) : [...c.querySelectorAll('.xdfb,.fb')].map(limpo);
     const ing = c.querySelector('[data-lingua=en]'); b.setAttribute('aria-pressed', 'true'); pxFalar(L.join('. ').replace(/\.\s*\./g, '.'), ing ? 'en-GB' : 'pt-PT', () => b.removeAttribute('aria-pressed'), () => { b.removeAttribute('aria-pressed'); toast('Este aparelho não tem voz para ler.'); });
   });
 

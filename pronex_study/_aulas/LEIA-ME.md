@@ -72,6 +72,20 @@ Estão nos ficheiros `98-<disciplina>.txt`. Compilam-se a partir da 9.7 publicad
 Um exercício de código escreve-se com `K nível enunciado`, `i|` (ponto de partida), `s|` (solução), `o|` (saída), `t| teste || mensagem` e `d` (dica). `confere98.py` corre cada solução com os testes e mostra a saída dos programas das perguntas; `confere98_3d.py` confirma no Blender as contagens de Modelação 3D.
 As emendas a textos que já estavam publicados ficam em `98-corrige.json`.
 
+## Tocar na zona certa (9.9)
+
+Os exercícios estão em `99-psicologia.txt` e `99-desenho.txt`; os tópicos novos em `99-psicologia-mapa.json`. Compilam-se a partir da 9.8 publicada: `V=99 BASE=0b9c567 python3 compila.py psicologia 99-psicologia.txt`.
+
+```
+%zona cer-lobos | fr pa te oc | o que se vê, sem dizer a resposta | legenda     a figura e as zonas em que se pode tocar
+%depois des-cubos-ok | o que se vê | legenda                                    o desenho corrigido (só aparece na explicação)
+? 1 Pergunta que acaba a pedir o toque
++ oc | porquê                                                                   a zona certa
+- fr | porque é que não é esta
+```
+
+As zonas de cada figura (nome, onde ficam, contorno e número) estão em `zonas.json`, que os programas de `comum/_fabrico/` escrevem. O texto «onde fica» lê-se antes de responder: não pode ter o nome da zona. O `validar-conteudo.mjs` confirma isso e a distância entre os números.
+
 ## Prova simulada (9.8)
 
 `exercicios/prova_hca.py` escreve `disc/prova_hca.json`. A estrutura é a do exame 724 de 2026 (IAVE); as perguntas são originais, os textos antigos são de domínio público e foram traduzidos para a PRONEX. Uma prova nova de outra matéria faz-se com um ficheiro igual, uma linha em `PROVAS` (`js/instrumentos.js`) e o ficheiro em `CONTEUDO` (`sw.js`).

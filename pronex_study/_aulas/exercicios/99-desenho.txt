@@ -1,0 +1,322 @@
+// 9.9 · Desenho A: desenhos para comparar, corrigir e completar (ponto 53). Os desenhos fazem-se com comum/_fabrico/desenhos.py
+@ m7 c-1pf
+%zona des-cubos | p1 p2 p3 p4 | Quatro desenhos de uma caixa vista de frente. Em todos há uma linha azul, a do horizonte, com um ponto marcado. Muda a direção das arestas que se afastam. | Quatro caixas e um ponto de fuga. Desenho da PRONEX.
+%depois des-cubos-ok | As mesmas quatro caixas, com as arestas prolongadas a tracejado. Só na terceira os prolongamentos se juntam no ponto marcado. | As arestas prolongadas. Desenho da PRONEX.
+? 2 Quatro colegas desenharam a mesma caixa, vista de frente. A linha azul é o horizonte e o ponto é o de fuga. Toca na caixa bem construída.
++ p3 | prolongas as arestas que se afastam e elas juntam-se todas no ponto de fuga.
+- p1 | as arestas são paralelas entre si: nunca se vão juntar.
+- p2 | as arestas abrem-se com a distância, e a parte de trás fica maior do que a da frente.
+- p4 | as arestas juntam-se, mas num sítio acima do horizonte.
+= Para confirmar, prolonga as arestas com o lápis bem leve. Se não se juntarem num só ponto do horizonte, há um erro.
+%zona des-postes | r1 r2 r3 r4 r5 r6 | Seis postes ao longo de uma estrada reta que se afasta. Os postes vão ficando mais baixos e mais juntos. | Postes iguais numa estrada reta. Desenho da PRONEX.
+%depois des-postes-ok | Os seis postes com uma linha tracejada a passar por todos os topos e outra por todos os pés. As duas juntam-se num ponto do horizonte. | Topos e pés em linha com o ponto de fuga. Desenho da PRONEX.
+? 2 Os seis postes são iguais e estão numa estrada plana e direita. Um está mal desenhado. Toca nele.
++ r3 | o topo está acima da linha que une os topos dos outros.
+- r1 | é o mais alto porque é o que está mais perto.
+- r2 | o topo está na linha que une os topos.
+- r4 | o topo está na linha que une os topos.
+- r5 | é baixo porque está longe, e o topo está na linha.
+- r6 | é o mais baixo porque é o mais afastado.
+= Se os postes são iguais, os topos ficam todos numa linha reta que vai ter ao ponto de fuga. Os pés também.
+%zona des-corredor | r1 r2 r3 r4 r5 | Um corredor visto de frente, com duas portas na parede da esquerda, duas na da direita e uma ao fundo. | Corredor com um ponto de fuga. Desenho da PRONEX.
+%depois des-corredor-ok | O mesmo corredor com linhas tracejadas a passar por cima e por baixo das portas de cada lado. Juntam-se todas num ponto, ao centro. | As linhas das portas vão ter ao ponto de fuga. Desenho da PRONEX.
+? 2 Todas as portas têm a mesma altura. Uma delas parece torta. Toca nela.
++ r3 | a linha de cima sobe ligeiramente, em vez de descer para o ponto de fuga.
+- r1 | a linha de cima desce e a de baixo sobe, para o mesmo ponto.
+- r2 | segue as mesmas linhas da porta que está à frente dela.
+- r4 | segue as linhas que a porta da frente devia ter.
+- r5 | está de frente: as linhas de cima e de baixo são horizontais e não fogem.
+= Numa parede lateral, tudo o que está acima dos olhos desce ao afastar-se, e tudo o que está abaixo sobe.
+%zona des-chao | p1 p2 p3 p4 | Quatro chãos aos quadrados, claros e escuros, vistos em perspetiva. Muda a forma como as filas e as linhas se afastam. | Quatro chãos quadriculados. Desenho da PRONEX.
+%depois des-chao-ok | Os mesmos quatro chãos. Num deles, uma diagonal tracejada passa pelos cantos de todos os quadrados; nos outros falha. | A prova da diagonal. Desenho da PRONEX.
+? 2 Um chão de quadrados iguais, visto em perspetiva. Só um destes desenhos está certo. Toca nele.
++ p1 | as linhas juntam-se no ponto de fuga e as filas encolhem cada vez mais.
+- p2 | as filas têm todas a mesma altura, como se o chão estivesse em pé.
+- p3 | as linhas que se afastam quase não se aproximam: não vão ter ao ponto de fuga.
+- p4 | as filas crescem com a distância, e deviam encolher.
+= Há uma prova rápida: a diagonal do chão tem de passar pelos cantos dos quadrados. Se falhar, as filas estão mal medidas.
+@ m7 c-lh
+%zona des-pratos | r1 r2 r3 r4 r5 r6 | Seis pratos iguais, uns por cima dos outros. Os do cimo e os de baixo veem-se muito abertos; os do meio, quase de lado. | Seis pratos a alturas diferentes. Desenho da PRONEX.
+? 3 Os seis pratos são iguais e desenhaste-os sentado. Agora levantas-te e os teus olhos ficam à altura do prato 1. Toca no prato que vais ver mais aberto.
++ r6 | é o que fica mais longe da altura dos olhos, por isso a elipse abre mais.
+- r1 | fica à altura dos olhos: vais vê-lo de lado, como uma linha.
+- r2 | fica pouco abaixo dos olhos, e a elipse é estreita.
+- r3 | era uma linha quando estavas sentado; agora abre, mas menos do que os de baixo.
+- r4 | abre mais do que antes, mas ainda há dois pratos mais longe dos teus olhos.
+- r5 | abre bastante, mas o prato de baixo está mais longe.
+= Quando os olhos sobem, a linha do horizonte sobe com eles. O que conta é a distância de cada prato a essa linha.
+%zona des-praia | r1 r2 r3 r4 r5 | Cinco pessoas de pé numa praia, a distâncias diferentes. Ao fundo vê-se a linha do mar. | Cinco pessoas e a linha do mar. Desenho da PRONEX.
+%depois des-praia-ok | A mesma praia. Uma linha tracejada segue o horizonte e passa pelos olhos das cinco pessoas. | Os olhos de todos na linha do horizonte. Desenho da PRONEX.
+? 3 Estas cinco pessoas são da altura de quem desenha e estão todas de pé na mesma areia plana. Uma está mal desenhada. Toca nela.
++ r3 | tem os olhos abaixo do horizonte: naquele sítio da areia devia ser mais alta.
+- r1 | é grande porque está perto, e os olhos estão na linha do mar.
+- r2 | os olhos estão na linha do mar.
+- r4 | os olhos estão na linha do mar.
+- r5 | é a mais pequena, mas está muito longe, e os olhos estão na linha do mar.
+= A linha do mar é o horizonte, à altura dos olhos de quem desenha. Quem tem a mesma altura tem os olhos nela, esteja perto ou longe.
+@ m9 c-2pf
+%zona des-esquina | p1 p2 p3 p4 | Quatro desenhos de uma caixa vista pela esquina. Em todos há uma linha azul, a do horizonte, com um ponto em cada ponta. | Quatro caixas e dois pontos de fuga. Desenho da PRONEX.
+%depois des-esquina-ok | As mesmas quatro caixas, com as arestas prolongadas a tracejado. Só na segunda os prolongamentos vão ter aos dois pontos do horizonte. | As arestas prolongadas. Desenho da PRONEX.
+? 3 Quatro desenhos da mesma caixa, vista pela esquina, com o olhar na horizontal. Os dois pontos azuis são os de fuga. Toca no desenho certo.
++ p2 | cada lado foge para o seu ponto, as verticais mantêm-se direitas e a aresta da frente é a maior.
+- p1 | as verticais fecham-se para baixo, e com o olhar na horizontal mantêm-se verticais.
+- p3 | as arestas de trás são maiores do que a da frente: a caixa abre-se ao afastar-se.
+- p4 | o lado direito foge para um ponto acima do horizonte.
+= Confirma por esta ordem: verticais direitas, aresta da frente maior, dois pontos no mesmo horizonte.
+%zona des-canto | r1 r2 r3 r4 | Uma caixa vista pela esquina, de cima, com as duas faces da frente desenhadas. Falta o canto de trás da tampa. Há quatro pontos possíveis. | Que ponto fecha a tampa? Desenho da PRONEX.
+%depois des-canto-ok | A caixa completa. Linhas tracejadas prolongam as arestas da tampa até aos dois pontos do horizonte. | A tampa completa. Desenho da PRONEX.
+? 2 Falta desenhar o canto de trás da tampa desta caixa. Os dois pontos azuis são os de fuga. Toca no ponto onde fica o canto.
++ r3 | é onde se cruzam as linhas que vão dos cantos da tampa aos pontos de fuga.
+- r1 | daqui, as arestas de trás não apontam para os pontos de fuga.
+- r2 | ficavam paralelas às da frente, como numa caixa sem perspetiva.
+- r4 | daqui, as arestas de trás não apontam para os pontos de fuga.
+= O canto de trás não se adivinha: une cada canto ao ponto de fuga do lado contrário, e o cruzamento diz onde é.
+%zona des-telhado | r1 r2 r3 r4 | Uma casa vista pela esquina. A parede comprida encolhe muito ao afastar-se. Por cima há quatro pontos à mesma altura. | Onde fica o bico do telhado? Desenho da PRONEX.
+%depois des-telhado-ok | A casa com o telhado. As diagonais da parede cruzam-se num ponto, e uma vertical a partir dele sobe até ao bico. | O meio da parede, em perspetiva. Desenho da PRONEX.
+? 3 O telhado tem duas águas iguais, por isso o bico fica por cima do meio da parede comprida. Toca no ponto onde o vais desenhar.
++ r3 | as diagonais da parede cruzam-se por baixo dele: é o meio visto em perspetiva.
+- r1 | fica perto da esquina, muito antes do meio.
+- r2 | é o meio medido com a régua na folha. A metade mais próxima parece maior do que a outra.
+- r4 | já nem fica por cima da parede.
+= Em perspetiva, o meio não se mede: acha-se com as duas diagonais.
+@ m10 c-elipses
+%zona des-pratos | r1 r2 r3 r4 r5 r6 | Seis pratos iguais, uns por cima dos outros. Os do cimo e os de baixo veem-se muito abertos; os do meio, quase de lado. | Seis pratos a alturas diferentes. Desenho da PRONEX.
+? 1 Seis pratos iguais, a alturas diferentes. A que altura estavam os olhos de quem desenhou? Toca no prato que está a essa altura.
++ r3 | à altura dos olhos, o prato vê-se de lado e fica uma linha.
+- r1 | vê-se aberto: está muito acima dos olhos.
+- r2 | vê-se um pouco aberto: está acima dos olhos.
+- r4 | vê-se um pouco aberto: está abaixo dos olhos.
+- r5 | vê-se aberto: está abaixo dos olhos.
+- r6 | é o mais aberto: é o que está mais longe da altura dos olhos.
+= Quanto mais longe da altura dos olhos, para cima ou para baixo, mais a elipse abre.
+%zona des-pratos-erro | r1 r2 r3 r4 r5 r6 | Seis pratos iguais, uns por cima dos outros, a várias alturas. As elipses têm aberturas diferentes. | Seis pratos, um deles errado. Desenho da PRONEX.
+%depois des-pratos-erro-ok | Os seis pratos, com uma linha azul à altura dos olhos. A elipse corrigida, a vermelho, abre mais do que a de cima dela. | A abertura certa. Desenho da PRONEX.
+? 3 Os pratos são iguais e o terceiro está à altura dos olhos. Um dos outros tem a abertura errada. Toca nele.
++ r5 | está mais abaixo do que o prato 4 e, mesmo assim, está menos aberto.
+- r1 | é o mais afastado dos olhos, para cima, e é o mais aberto desse lado.
+- r2 | está perto da altura dos olhos: abre pouco, e bem.
+- r3 | está à altura dos olhos: vê-se como uma linha.
+- r4 | está perto da altura dos olhos: abre pouco, e bem.
+- r6 | é o mais afastado dos olhos e o mais aberto.
+= Percorre a coluna a partir da altura dos olhos: a abertura tem de crescer sempre, para cima e para baixo.
+%zona des-copos | p1 p2 p3 p4 | Quatro desenhos de um copo em cima de uma mesa. Mudam a forma e a abertura da boca e do fundo. | Quatro copos numa mesa. Desenho da PRONEX.
+%depois des-copos-ok | Os mesmos quatro copos com marcas a vermelho nos erros. No quarto, os eixos mostram que o fundo abre mais do que a boca. | Onde estão os erros. Desenho da PRONEX.
+? 2 O copo está pousado na mesa, abaixo dos teus olhos. Só um destes desenhos está certo. Toca nele.
++ p4 | as pontas das elipses são redondas, e o fundo, mais longe dos olhos, abre mais do que a boca.
+- p1 | a boca abre mais do que o fundo; para isso, os olhos tinham de estar mais perto do fundo.
+- p2 | as elipses acabam em bico, e uma circunferência em perspetiva nunca tem bicos.
+- p3 | o fundo é uma linha reta, embora se veja a boca aberta.
+= A base assenta na mesa, que é plana, mas continua a ser um círculo: vê-se como uma elipse.
+@ m10 c-solidos
+%zona des-metade | r1 r2 r3 r4 | Metade esquerda de um jarro, encostada a um eixo tracejado. Por baixo, quatro metades direitas para escolher. | Que metade completa o jarro? Desenho da PRONEX.
+%depois des-metade-ok | O jarro completo, com linhas a mostrar que cada largura é igual dos dois lados do eixo. | As larguras iguais dos dois lados. Desenho da PRONEX.
+? 1 Este jarro foi feito na roda do oleiro, por isso os dois lados são iguais. Toca na metade que o completa.
++ r2 | cada largura repete-se do outro lado do eixo, à mesma altura.
+- r1 | a barriga é estreita demais.
+- r3 | a base alarga mais do que do lado esquerdo.
+- r4 | a parte mais larga está mais abaixo do que do lado esquerdo.
+= Marca primeiro o eixo. Depois mede cada largura de um lado e passa-a para o outro, à mesma altura.
+%zona des-latas | p1 p2 p3 p4 | Quatro desenhos de uma lata deitada no chão, a afastar-se para a direita. Muda a inclinação da elipse da frente. | Quatro latas deitadas. Desenho da PRONEX.
+%depois des-latas-ok | As mesmas latas com o eixo a azul e o eixo maior da elipse a vermelho. Na quarta, os dois fazem um ângulo reto e a elipse é redonda nas pontas. | O eixo da lata e o da elipse. Desenho da PRONEX.
+? 3 Uma lata deitada no chão afasta-se para a direita. Toca no desenho em que a boca da lata está certa.
++ p4 | o eixo menor da elipse segue o eixo da lata, e o maior atravessa-o em ângulo reto.
+- p1 | a elipse está torcida em relação ao corpo da lata.
+- p2 | a elipse tem bicos.
+- p3 | a elipse está quase na horizontal, como a de uma lata de pé.
+= Desenha primeiro o eixo da lata. A elipse põe-se atravessada nele, seja qual for a direção para onde a lata aponta.
+@ m5 c-sombra
+%zona des-sombras | r1 r2 r3 r4 r5 | Um candeeiro, uma árvore, uma casa, outro candeeiro mais alto e uma pessoa, todos com sombra para a direita. O sol está em cima, à esquerda. | Cinco sombras à mesma hora. Desenho da PRONEX.
+%depois des-sombras-ok | A mesma cena, com um raio de sol tracejado do topo de cada coisa até à ponta da sombra. Os cinco raios têm a mesma inclinação. | Os raios de sol são paralelos. Desenho da PRONEX.
+? 2 São quatro da tarde para todos, e o chão é plano. Toca na sombra que não pode estar certa.
++ r2 | é muito mais curta do que a árvore, e as outras são um pouco maiores do que o que as faz.
+- r1 | é um pouco maior do que o candeeiro, como as outras.
+- r3 | é um pouco maior do que a casa.
+- r4 | é a mais comprida porque o candeeiro é o mais alto.
+- r5 | é curta porque a pessoa é baixa, mas a proporção é a mesma.
+= Com o sol, os raios são paralelos: à mesma hora, a relação entre a altura e a sombra é igual para tudo.
+%zona des-candeeiro | r1 r2 r3 r4 | Um candeeiro de pé, aceso, e uma vara espetada no chão, à direita dele. Há quatro pontos marcados no chão. | Até onde vai a sombra? Desenho da PRONEX.
+%depois des-candeeiro-ok | A sombra da vara. Uma linha liga o pé do candeeiro ao pé da vara, outra liga a lâmpada à ponta da vara, e as duas cruzam-se no chão. | A construção da sombra. Desenho da PRONEX.
+? 3 A única luz é a do candeeiro. Toca no ponto onde acaba a sombra da vara.
++ r3 | a linha que passa pela lâmpada e pela ponta da vara toca aí no chão.
+- r1 | fica entre a luz e a vara, e a sombra cai do lado contrário à luz.
+- r2 | a sombra sai na direção que vem do pé do candeeiro, e este ponto está fora dela.
+- r4 | a direção está certa, mas o raio que passa pela ponta da vara toca no chão mais longe.
+= São duas linhas: uma pelos pés, que dá a direção, e outra pela lâmpada e pela ponta, que dá o comprimento.
+@ m5 c-claroescuro
+%zona des-esfera | br mt se lr sp sc | Uma bola cinzenta numa mesa, com o sol em cima, à esquerda. Tem tons que vão do branco ao quase preto, e uma mancha escura na mesa. | As zonas do claro-escuro. Desenho da PRONEX.
+? 1 Toca na zona que diz que a bola está mesmo pousada na mesa, e não no ar.
++ sc | a sombra de contacto é a mais escura e a mais estreita: aparece onde a bola toca na mesa.
+- br | o brilho mostra onde está a luz.
+- mt | os meios-tons mostram a curva da bola.
+- se | a sombra própria mostra que lado não apanha luz.
+- lr | a luz refletida vem da mesa para a bola.
+- sp | a sombra projetada diz de onde vem a luz; se a bola estivesse no ar, também existia.
+= Sem esta sombra, os objetos parecem flutuar. É pequena e é das últimas a fazer.
+%zona des-esfera | br mt se lr sp sc | Uma bola cinzenta numa mesa, com o sol em cima, à esquerda. Tem tons que vão do branco ao quase preto, e uma mancha escura na mesa. | As zonas do claro-escuro. Desenho da PRONEX.
+? 2 A mesa clara devolve um pouco de luz à bola. Toca na zona onde isso se nota.
++ lr | a luz refletida clareia um pouco o bordo do lado da sombra, sem chegar aos meios-tons.
+- br | o brilho vem diretamente da luz principal.
+- mt | os meios-tons apanham a luz principal de lado.
+- se | aqui não chega nem a luz principal nem a que a mesa devolve.
+- sp | esta mancha está na mesa, não na bola.
+- sc | aqui a bola toca na mesa, e quase não entra luz.
+= Se a fizeres tão clara como os meios-tons, a bola perde volume. Fica sempre dentro do lado escuro.
+%zona des-esferas | p1 p2 p3 p4 | Quatro desenhos de uma bola numa mesa, com o sol em cima, à esquerda. Muda o sítio dos tons claros e escuros. | Quatro bolas à mesma luz. Desenho da PRONEX.
+? 3 A luz vem de cima, da esquerda. Só numa destas bolas o claro-escuro está certo. Toca nela.
++ p4 | o lado claro está virado para a luz, a sombra cai para o lado contrário e a luz refletida é discreta.
+- p1 | escurece a toda a volta, como se a luz viesse de quem olha. A sombra na mesa diz o contrário.
+- p2 | o bordo do lado da sombra está quase branco, mais claro do que os meios-tons.
+- p3 | os tons da bola estão certos, mas a sombra na mesa cai para o lado da luz.
+= Confirma três coisas: lado claro virado para a luz, sombra para o outro lado, luz refletida mais escura do que os meios-tons.
+@ m18 c-cabeca
+%zona des-cabecas | p1 p2 p3 p4 | Quatro desenhos de uma cabeça adulta, de frente e sem cabelo. Mudam os sítios dos olhos e das orelhas. | Quatro cabeças de frente. Desenho da PRONEX.
+%depois des-cabecas-ok | As mesmas cabeças com uma linha a meio da altura, dividida em cinco larguras de olho. | A linha do meio e as cinco larguras de olho. Desenho da PRONEX.
+? 2 Quatro desenhos da mesma cabeça adulta, de frente. Toca no que respeita as proporções.
++ p1 | os olhos estão a meio da altura, há um olho de distância entre eles, e as orelhas vão dos olhos ao nariz.
+- p2 | os olhos estão altos demais: falta espaço para o crânio.
+- p3 | entre os olhos cabem mais de dois olhos, e devia caber um.
+- p4 | as orelhas descem até abaixo da boca.
+= É muito comum pôr os olhos altos demais, porque o cabelo esconde o tamanho do crânio.
+%zona des-idades | r1 r2 r3 | Três cabeças de frente, sem cabelo, desenhadas com a mesma altura. | Três cabeças com a mesma altura. Desenho da PRONEX.
+%depois des-idades-ok | As três cabeças com uma linha a meio da altura. Na do meio, os olhos ficam abaixo da linha. | A linha a meio da altura. Desenho da PRONEX.
+? 1 As três cabeças foram desenhadas com a mesma altura. Toca na de uma criança.
++ r2 | os olhos ficam abaixo do meio, porque o crânio é grande em relação ao rosto.
+- r1 | os olhos estão a meio da altura, como num adulto.
+- r3 | é mais estreita, mas os olhos estão a meio, como num adulto.
+= Para dar menos idade a um rosto, desce os olhos e junta as peças na parte de baixo.
+@ m13 c-canone
+%zona des-figuras | r1 r2 r3 r4 | Quatro bonecos de pé, da mesma altura, com braços caídos. Mudam o tamanho da cabeça, dos braços e das pernas. | Quatro figuras da mesma altura. Desenho da PRONEX.
+%depois des-figuras-ok | As quatro figuras sobre nove linhas horizontais, que dividem a altura em oito partes iguais. A linha do meio está a vermelho. | A altura dividida em oito cabeças. Desenho da PRONEX.
+? 2 Toca na figura que segue o cânone de oito cabeças.
++ r3 | a cabeça cabe oito vezes na altura e a púbis fica a meio.
+- r1 | a cabeça e as pernas estão certas, mas os pulsos ficam muito acima da púbis.
+- r2 | a cabeça cabe menos de seis vezes na altura.
+- r4 | a púbis está muito abaixo do meio, e as pernas ficaram curtas.
+= Duas medidas bastam para um primeiro controlo: a altura da cabeça e a linha da púbis.
+@ m13 c-estrutura
+%zona des-figuras | r1 r2 r3 r4 | Quatro bonecos de pé, da mesma altura, com braços caídos. Mudam o tamanho da cabeça, dos braços e das pernas. | Quatro figuras da mesma altura. Desenho da PRONEX.
+%depois des-figuras-ok | As quatro figuras sobre nove linhas horizontais, que dividem a altura em oito partes iguais. A linha do meio está a vermelho. | A altura dividida em oito cabeças. Desenho da PRONEX.
+? 2 Uma destas pessoas não conseguia tirar nada do bolso das calças. Toca na figura com os braços curtos demais.
++ r1 | os pulsos ficam muito acima da púbis, e deviam ficar à mesma altura.
+- r2 | os braços estão certos; a cabeça é que é grande.
+- r3 | os pulsos chegam à altura da púbis.
+- r4 | os braços chegam a meio da altura; as pernas é que são curtas.
+= Com os braços caídos, os pulsos ficam à altura da púbis. Mede isto antes de desenhares as mãos.
+%zona des-apoio | p1 p2 p3 p4 | Quatro bonecos com o peso todo na perna da esquerda e a outra perna solta. Muda a inclinação do tronco. | Peso todo na perna da esquerda. Desenho da PRONEX.
+%depois des-apoio-ok | Os mesmos bonecos com uma linha vertical tracejada, da base do pescoço até ao chão. Só no quarto ela cai no pé da esquerda. | A vertical a partir da base do pescoço. Desenho da PRONEX.
+? 3 Nestas figuras, o peso está todo na perna que vês à esquerda. Três delas iam cair. Toca na que se aguenta.
++ p4 | a vertical que desce da base do pescoço cai no pé que segura o peso.
+- p1 | a vertical cai entre os dois pés: só se aguentava com o peso repartido.
+- p2 | a vertical cai fora dos dois pés.
+- p3 | a vertical cai no pé que não tem peso.
+= Antes dos pormenores, traça esta vertical. Se não cair no pé de apoio, a figura parece a cair.
+@ m4 c-visada
+%zona des-visada | r1 r2 r3 r4 | Duas garrafas lado a lado: à esquerda o modelo, à direita o desenho, mais pequeno. Cada uma tem ao lado uma régua dividida em larguras do seu corpo. | O modelo, à esquerda, e o desenho, à direita. Desenho da PRONEX.
+%depois des-visada-ok | O modelo e o desenho corrigido. O gargalo do desenho tem agora uma largura do corpo, como no modelo. | O desenho corrigido. Desenho da PRONEX.
+? 3 À esquerda está o modelo; à direita, o desenho, feito mais pequeno. Cada régua azul marca as larguras do corpo da garrafa. Toca na parte do desenho que saiu com a proporção errada.
++ r1 | no modelo, o gargalo mede uma largura do corpo; no desenho, mede mais de uma e meia.
+- r2 | o ombro mede pouco mais de meia largura nos dois.
+- r3 | o corpo mede cerca de duas larguras e meia nos dois.
+- r4 | o rótulo mede cerca de uma largura nos dois.
+= O desenho pode ter outro tamanho. O que tem de ser igual é quantas vezes a unidade cabe em cada parte.
+@ m11 c-atmosferica
+%zona des-serra | p1 p2 p3 p4 | Quatro desenhos dos mesmos quatro montes, uns atrás dos outros, em tons de azul. Muda a ordem dos tons. | Quatro montes em tons de azul. Desenho da PRONEX.
+? 1 As formas são iguais nos quatro desenhos. Toca no que dá mais sensação de distância.
++ p3 | o monte da frente é o mais escuro, e os outros vão ficando mais claros.
+- p1 | o monte de trás é o mais escuro e parece vir para a frente.
+- p2 | os tons estão misturados e não se percebe o que está longe.
+- p4 | com um só tom, os montes parecem recortes no mesmo plano.
+= O ar entre ti e os montes clareia-os e tira-lhes contraste. Quanto mais ar, mais claros.
+%zona des-planos | r1 r2 r3 r4 r5 | Uma paisagem com cinco montes, uns atrás dos outros, em vários tons de azul. | Cinco planos de uma paisagem. Desenho da PRONEX.
+%depois des-planos-ok | A mesma paisagem com os cinco montes por ordem: o de trás quase branco e o da frente quase preto. | Os tons por ordem. Desenho da PRONEX.
+? 2 Um destes montes tem o tom errado e salta para a frente. Toca nele.
++ r2 | é mais escuro do que o monte que está à frente dele.
+- r1 | é o mais afastado e o mais claro.
+- r3 | é mais claro do que os dois da frente, e bem.
+- r4 | é mais escuro do que o do meio e mais claro do que o da frente.
+- r5 | é o mais próximo e o mais escuro.
+= Semicerra os olhos: o tom que estiver fora de ordem nota-se logo.
+@ m14 c-escorco
+%zona des-rolos | p1 p2 p3 p4 | Quatro rolos iguais, vistos de direções diferentes. Num vê-se quase só a tampa redonda; noutro, quase só o comprimento. | Quatro rolos iguais. Desenho da PRONEX.
+? 2 Os quatro rolos têm o mesmo comprimento. Imagina que são braços esticados. Toca no que aponta mais para ti.
++ p2 | vê-se quase só a ponta: a elipse está muito aberta e o comprimento quase desapareceu.
+- p1 | ainda se vê muito do comprimento.
+- p3 | está quase de lado: a elipse é uma fatia fina.
+- p4 | aponta para ti, mas menos: ainda se vê bem o comprimento.
+= Num braço em escorço, abre as elipses e encurta o comprimento. O que sabes sobre o tamanho do braço não conta.
+@ m16 c-harmonias
+%zona des-harmonias | p1 p2 p3 p4 | Quatro círculos de doze cores. Em cada um só duas ou três cores estão pintadas, ligadas por uma linha. | Quatro esquemas de harmonia. Desenho da PRONEX.
+? 1 Toca no esquema de cores complementares.
++ p4 | são duas cores em lados opostos do círculo.
+- p1 | são três cores à mesma distância: uma tríade.
+- p2 | são três cores vizinhas: análogas.
+- p3 | é uma cor com as duas vizinhas da oposta: complementares divididas.
+= A posição no círculo chega para reconhecer o esquema, mesmo sem saber o nome das cores.
+%zona des-harmonias | p1 p2 p3 p4 | Quatro círculos de doze cores. Em cada um só duas ou três cores estão pintadas, ligadas por uma linha. | Quatro esquemas de harmonia. Desenho da PRONEX.
+? 3 Fazes um cartaz com duas cores opostas, e o choque cansa a vista. Queres manter o contraste, mas mais suave, trocando só uma das cores por duas. Toca no esquema que serve.
++ p3 | ficas com uma das cores e trocas a outra pelas duas vizinhas dela.
+- p1 | mudavas duas cores de sítio, e as três ficavam com o mesmo peso.
+- p2 | três cores vizinhas são suaves, mas perdes o contraste.
+- p4 | é o que já tens: duas cores opostas.
+= Nas complementares divididas o contraste continua, porque as duas cores novas ainda estão do outro lado do círculo.
+@ m2 c-gestalt
+%zona des-gestalt | p1 p2 p3 p4 | Quatro desenhos feitos só com pontos, quadrados e círculos recortados. | Quatro leis da Gestalt. Desenho da PRONEX.
+? 1 Toca no desenho em que vês um triângulo que ninguém desenhou.
++ p2 | é a lei do fecho: a cabeça completa os lados que faltam.
+- p1 | aqui vês filas, porque juntas as formas iguais: é a semelhança.
+- p3 | aqui vês duas linhas a cruzarem-se: é a continuidade.
+- p4 | aqui vês três colunas, porque juntas os pontos próximos: é a proximidade.
+= Um contorno interrompido no sítio certo diz mais do que um contorno completo.
+%zona des-gestalt | p1 p2 p3 p4 | Quatro desenhos feitos só com pontos, quadrados e círculos recortados. | Quatro leis da Gestalt. Desenho da PRONEX.
+? 3 Num cartaz, ninguém percebe a que concerto pertence cada data. Encostas cada data ao nome da banda e afastas os pares uns dos outros, sem mudar letras nem cores. Toca no desenho que usa a mesma lei.
++ p4 | os pontos são todos iguais; só a distância diz quais vão juntos.
+- p1 | aqui o que junta é a forma e a cor, e no cartaz não mudaste nenhuma.
+- p2 | aqui completas uma forma que falta.
+- p3 | aqui segues uma linha.
+= A proximidade é a lei mais forte e a mais barata: só se mexe no espaço.
+@ m6 c-equilibrio
+%zona des-tangencia | r1 r2 r3 r4 r5 | Uma garrafa, uma pera e um vaso numa mesa, à frente de uma parede com janela. Há cinco sítios marcados. | Natureza-morta com um erro de composição. Desenho da PRONEX.
+%depois des-tangencia-ok | A mesma natureza-morta com a garrafa mais alta, a passar para lá da linha do peitoril. | A garrafa cruza a linha. Desenho da PRONEX.
+? 2 Num destes sítios, duas coisas que estão a distâncias diferentes parecem coladas. Toca na tangência.
++ r1 | a boca da garrafa toca mesmo na linha do peitoril: deixa de se perceber qual está à frente.
+- r2 | a pera tapa um bocado da garrafa: vê-se bem que está à frente.
+- r3 | a pera tapa um bocado do vaso: vê-se bem que está à frente.
+- r4 | a linha da mesa passa por trás da garrafa, sem dúvidas.
+- r5 | há espaço entre o vaso e a janela.
+= Uma tangência resolve-se de duas maneiras: ou se cruzam as formas, ou se afastam.
+@ n1 c-olho
+%zona des-olho | co ir cr re fo pc | Um olho cortado ao meio, visto de lado, com a parte da frente à esquerda. À direita sai um cordão. | Corte do olho. Desenho da PRONEX.
+? 1 Olhas para o lápis na mão e depois para o quadro da sala, e os dois ficam nítidos. Toca na peça que muda de forma para focar.
++ cr | o cristalino fica mais curvo para ver ao perto e mais plano para ver ao longe.
+- co | a córnea também desvia a luz, mas não muda de forma.
+- ir | a íris abre e fecha para deixar entrar mais ou menos luz.
+- re | a retina recebe a imagem, não a foca.
+- fo | a fóvea é a parte da retina com mais pormenor.
+- pc | aqui sai o nervo ótico.
+= Com a idade, o cristalino perde elasticidade. É por isso que muita gente precisa de óculos para ler.
+%zona des-olho | co ir cr re fo pc | Um olho cortado ao meio, visto de lado, com a parte da frente à esquerda. À direita sai um cordão. | Corte do olho. Desenho da PRONEX.
+? 2 Lês a palavra para onde estás a olhar, mas não a que está três linhas abaixo. Toca no sítio onde cai a imagem da palavra que lês.
++ fo | na fóvea os cones estão muito juntos, e é aí que se vê o pormenor.
+- re | aqui cai a imagem do resto da página: vês que há letras, mas não as lês.
+- pc | a imagem que cai aqui não se vê.
+- cr | o cristalino foca a imagem, mas ela forma-se no fundo do olho.
+- co | a córnea deixa entrar a luz.
+- ir | a íris regula a quantidade de luz.
+= Quando desenhas de observação, os olhos saltam de ponto em ponto para pôr cada pormenor na fóvea.
+%zona des-olho | co ir cr re fo pc | Um olho cortado ao meio, visto de lado, com a parte da frente à esquerda. À direita sai um cordão. | Corte do olho. Desenho da PRONEX.
+? 3 Fechas o olho esquerdo e olhas com o direito para uma cruz. Um ponto preto, um pouco ao lado, desaparece quando aproximas a folha, e o papel parece branco. Toca no sítio onde caiu a imagem do ponto.
++ pc | onde sai o nervo ótico não há recetores; o cérebro preenche a falha com o branco à volta.
+- fo | a fóvea está ocupada com a cruz, para onde olhas.
+- re | aqui há recetores: o ponto via-se, embora menos nítido.
+- cr | o cristalino não recebe a imagem.
+- co | a córnea não recebe a imagem.
+- ir | a íris não recebe a imagem.
+= Temos um em cada olho e quase nunca damos por ele, porque o que falta a um é visto pelo outro.
+@ m3 c-linha
+%zona des-linha | p1 p2 p3 p4 | Quatro desenhos da mesma maçã, com o sol em cima, à esquerda. Muda a espessura do contorno. | Quatro contornos da mesma maçã. Desenho da PRONEX.
+? 2 A luz vem de cima, da esquerda. Toca na maçã em que a linha, sozinha, dá volume e peso.
++ p1 | a linha engrossa do lado da sombra e em baixo, onde a maçã assenta.
+- p2 | a linha é igual a toda a volta: a maçã parece um recorte.
+- p3 | a linha engrossa do lado da luz, e devia afinar.
+- p4 | a linha muda de espessura sem razão.
+= Uma linha modulada muda de espessura com um motivo: a sombra, o peso ou a proximidade.

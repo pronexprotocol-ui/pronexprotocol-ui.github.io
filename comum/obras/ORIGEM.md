@@ -103,6 +103,77 @@ Desenhados por código para a PRONEX (`comum/_fabrico/esquemas.py`).
 | `esq-teatro.svg` | Teatro grego: 1, koilon; 2, orquestra; 3, skene |
 | `esq-templo.svg` | Partes de um templo dórico: 1, frontão; 2, friso; 3, arquitrave; 4, capitel; 5, fuste |
 
+## Cérebro e neurónio (9.9)
+
+O cérebro é um modelo anatómico verdadeiro: **BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International** (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html). Só mudaram as cores, a luz e os cortes (`comum/_fabrico/figuras/anatomia.py`). As áreas de Broca, de Wernicke e pré-frontal foram marcadas pela PRONEX sobre as circunvoluções do modelo; as fronteiras são aproximadas. O neurónio e a sinapse são modelos da PRONEX (`comum/_fabrico/figuras/neuronio.py`).
+
+| Ficheiro | O que mostra |
+| --- | --- |
+| `cer-lobos.webp` | Lobos, cerebelo e tronco cerebral, do lado esquerdo |
+| `cer-areas.webp` | Áreas motora, do tato, de Broca, de Wernicke, visual e pré-frontal |
+| `cer-dentro.webp` | Corpo caloso, tálamo, hipocampo, amígdala, cerebelo e tronco cerebral |
+| `cer-cima.webp` | Os dois hemisférios vistos de cima |
+| `neuronio.webp` | Um neurónio típico |
+| `sinapse.webp` | Uma sinapse química, cortada ao meio |
+
+## Desenhos para comparar, corrigir e completar (9.9)
+
+Feitos por código para a PRONEX (`comum/_fabrico/desenhos.py`): a perspetiva é calculada ponto a ponto e os erros são de propósito.
+
+| Ficheiro | O que mostra |
+| --- | --- |
+| `des-apoio-ok.svg` | Vertical do equilíbrio (certo ou completo) |
+| `des-apoio.svg` | Vertical do equilíbrio |
+| `des-cabecas-ok.svg` | Proporções da cabeça (certo ou completo) |
+| `des-cabecas.svg` | Proporções da cabeça |
+| `des-candeeiro-ok.svg` | Sombra com uma luz próxima (certo ou completo) |
+| `des-candeeiro.svg` | Sombra com uma luz próxima |
+| `des-canto-ok.svg` | O canto que falta numa caixa (certo ou completo) |
+| `des-canto.svg` | O canto que falta numa caixa |
+| `des-chao-ok.svg` | Chão quadriculado (certo ou completo) |
+| `des-chao.svg` | Chão quadriculado |
+| `des-copos-ok.svg` | Copos abaixo dos olhos (certo ou completo) |
+| `des-copos.svg` | Copos abaixo dos olhos |
+| `des-corredor-ok.svg` | Corredor com portas (certo ou completo) |
+| `des-corredor.svg` | Corredor com portas |
+| `des-cubos-ok.svg` | Caixas de frente, um ponto de fuga (certo ou completo) |
+| `des-cubos.svg` | Caixas de frente, um ponto de fuga |
+| `des-esfera.svg` | Zonas do claro-escuro |
+| `des-esferas.svg` | Quatro claros-escuros |
+| `des-esquina-ok.svg` | Caixas de esquina, dois pontos de fuga (certo ou completo) |
+| `des-esquina.svg` | Caixas de esquina, dois pontos de fuga |
+| `des-figuras-ok.svg` | Cânone de oito cabeças (certo ou completo) |
+| `des-figuras.svg` | Cânone de oito cabeças |
+| `des-gestalt.svg` | Leis da Gestalt |
+| `des-harmonias.svg` | Esquemas de harmonia |
+| `des-idades-ok.svg` | Cabeças de adulto e de criança (certo ou completo) |
+| `des-idades.svg` | Cabeças de adulto e de criança |
+| `des-latas-ok.svg` | Latas deitadas (certo ou completo) |
+| `des-latas.svg` | Latas deitadas |
+| `des-linha.svg` | Linha modulada |
+| `des-metade-ok.svg` | Metades de um jarro (certo ou completo) |
+| `des-metade.svg` | Metades de um jarro |
+| `des-olho.svg` | Corte do olho |
+| `des-planos-ok.svg` | Cinco planos, um com o tom errado (certo ou completo) |
+| `des-planos.svg` | Cinco planos, um com o tom errado |
+| `des-postes-ok.svg` | Postes numa estrada (certo ou completo) |
+| `des-postes.svg` | Postes numa estrada |
+| `des-praia-ok.svg` | Pessoas e linha do horizonte (certo ou completo) |
+| `des-praia.svg` | Pessoas e linha do horizonte |
+| `des-pratos-erro-ok.svg` | Pratos, um com a abertura errada (certo ou completo) |
+| `des-pratos-erro.svg` | Pratos, um com a abertura errada |
+| `des-pratos.svg` | Pratos a várias alturas |
+| `des-rolos.svg` | Escorço |
+| `des-serra.svg` | Perspetiva atmosférica |
+| `des-sombras-ok.svg` | Sombras ao sol (certo ou completo) |
+| `des-sombras.svg` | Sombras ao sol |
+| `des-tangencia-ok.svg` | Tangência numa natureza-morta (certo ou completo) |
+| `des-tangencia.svg` | Tangência numa natureza-morta |
+| `des-telhado-ok.svg` | O meio de uma parede em perspetiva (certo ou completo) |
+| `des-telhado.svg` | O meio de uma parede em perspetiva |
+| `des-visada-ok.svg` | Modelo e desenho, medidos por visada (certo ou completo) |
+| `des-visada.svg` | Modelo e desenho, medidos por visada |
+
 ## Para juntar uma imagem
 
 1. Confirmar que o autor morreu há mais de 70 anos e que a obra é plana (pintura, gravura, mosaico, fresco).

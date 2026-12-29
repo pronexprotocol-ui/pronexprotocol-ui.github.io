@@ -3,6 +3,12 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.9 · POR-PUBLICAR · perguntas em que se toca na zona certa da figura (Study 9.9.0, Freelancer 9.9.0)
+Pontos 53 e 54 da lista das 200 coisas. Os dados de quem já usa a app não mudaram: nenhuma chave nova, os ids são os mesmos e um tópico já concluído continua concluído.
+- **Tocar na zona certa.** A pessoa toca na zona ou no número dela, pode mudar e só depois responde. Os nomes das zonas só aparecem no fim. Funciona com o dedo, o rato, o teclado (1 a 9 e Enter) e o leitor de ecrã; sem internet, responde-se pela descrição de cada zona (`pronex_study/js/figura.js`). **Ensaio novo:** `zonas.mjs`.
+- **Psicologia.** 31 perguntas com o cérebro (quatro vistas), o neurónio e a sinapse, e três tópicos novos com aula. O cérebro é feito a partir do modelo BodyParts3D (CC BY 4.0).
+- **Desenho A.** 37 perguntas com 51 desenhos para comparar, corrigir e completar. Onde há um erro, a explicação mostra o desenho corrigido.
+
 ## site-v9.8 · 29-12-2026 · prova simulada de História da Cultura e das Artes e perguntas difíceis em cinco matérias (Study 9.8.0, Freelancer 9.8.0)
 Pontos 31 e 69 da lista das 200 coisas. Os dados de quem já usa a app não mudaram; entrou uma chave nova (`x98-prova`, as provas de cada pessoa neste aparelho).
 - **Prova simulada** com a estrutura do exame 724 de 2026: 4 grupos, 15 itens, 200 pontos, com ou sem relógio. Guarda-se a meio. Os itens fechados corrigem-se sozinhos; nas respostas escritas, a pessoa confirma as ideias que lá estão (`pronex_study/js/instr/prova.js`). **Ensaio novo:** `prova.mjs`.

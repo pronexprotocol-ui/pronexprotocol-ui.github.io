@@ -39,6 +39,26 @@ Muitos axónios estão envolvidos por uma bainha de mielina, uma camada isolante
 ! A medula faz parte do sistema nervoso central, não do periférico. E os neurónios não se tocam: na sinapse a mensagem é química.
 ~ O impulso é um carro numa estrada que acaba num rio. Na margem, a mensagem passa para um barco (o neurotransmissor), que a leva à estrada do outro lado.
 
+@c-ps-ver-neuronio
+? Se cortasses um neurónio ao meio, por onde entrava a mensagem e por onde saía?
+# As peças, pela ordem do percurso
+| Peça | O que faz |
+| Dendrites | Recebem os sinais de outros neurónios |
+| Corpo celular | Junta os sinais e, se passarem o limiar, dispara |
+| Axónio | Conduz o impulso para longe |
+| Terminais | Libertam o neurotransmissor |
+# A mielina e os intervalos
+A bainha de mielina cobre o axónio em troços. Entre eles ficam os nós de Ranvier, onde o axónio está destapado. O impulso renova-se em cada nó e salta para o seguinte, por isso chega muito mais depressa.
+# Dentro da sinapse
+Os terminais têm vesículas cheias de neurotransmissor. Quando o impulso chega, algumas abrem-se para a fenda sináptica. O neurotransmissor atravessa a fenda, liga-se aos recetores do outro neurónio e, no fim, o que sobra é recolhido por transportadores.
+= Descobrir que peça falhou
+1. A mensagem parte? Se não, procura nas dendrites ou no corpo celular.
+2. Parte e chega tarde? Procura no caminho: o axónio e a mielina.
+3. Chega ao fim e não sai? Procura nas vesículas.
+4. Sai e não faz efeito? Procura nos recetores.
+! A mielina não conduz o impulso: isola o axónio, para ele não se perder pelo caminho.
+~ É uma corrida de estafetas numa estrada com pontes: o estafeta só pousa o pé nas pontes e, na última, atira a mensagem para a outra margem.
+
 @c-ps-cortex
 ? O que acontece a uma pessoa quando se perde a parte do cérebro que planeia e controla?
 # Cada lado controla o lado oposto
@@ -52,6 +72,29 @@ O hemisfério esquerdo comanda os movimentos do lado direito do corpo e o direit
 4. Conclusão: o lobo frontal é importante para planear, decidir e controlar o comportamento.
 ! Os lobos têm funções predominantes, não exclusivas. Quase tudo o que fazemos usa várias zonas ao mesmo tempo.
 ~ O cérebro é uma equipa: cada jogador tem uma posição em que é melhor, mas ninguém ganha o jogo sozinho.
+
+@c-ps-ver-cerebro
+? Se te apontassem para um sítio da cabeça, sabias dizer o que se passa lá dentro?
+# Por fora
+| Zona | Onde fica | Do que trata mais |
+| Lobo frontal | Atrás da testa | Planear, decidir, travar impulsos |
+| Lobo parietal | Em cima, atrás | Tato e espaço |
+| Lobo temporal | À altura da orelha | Sons, vozes, parte da memória |
+| Lobo occipital | Ponta de trás | Visão |
+| Cerebelo | Em baixo, atrás | Equilíbrio e coordenação |
+| Tronco cerebral | Em baixo, ao centro | Respiração, coração, estar acordado |
+# Por dentro
+- Tálamo: distribui a informação dos sentidos pelo córtex.
+- Hipocampo: forma recordações novas de factos e acontecimentos.
+- Amígdala: dá o alarme perante o perigo.
+- Corpo caloso: liga os dois hemisférios.
+= Um susto, peça a peça
+1. O barulho entra pelos ouvidos e passa pelo tálamo.
+2. A amígdala dá o alarme e o coração acelera, com a ajuda do tronco cerebral.
+3. O lobo temporal reconhece o som: foi só uma porta.
+4. O lobo frontal acalma-te, e o hipocampo guarda o episódio.
+! O lobo da visão não fica atrás dos olhos: fica na ponta contrária.
+~ Pensa numa casa: cada divisão serve mais para uma coisa, mas os corredores ligam-nas todas.
 
 @c-ps-percec
 ? Porque vemos um círculo quando o desenho tem falhas no traço?
@@ -573,6 +616,26 @@ Broca: percebe bem, mas fala com esforço, em frases curtas. Wernicke: fala com 
 4. Conclusão: a memória declarativa depende do hipocampo; a procedimental, não. A isto chama-se dissociação.
 ! Afasia não é falta de inteligência nem problema na boca. É uma perturbação da linguagem causada por lesão cerebral.
 ~ Broca: sabe o que quer dizer e não lhe sai. Wernicke: sai-lhe tudo, mas não faz sentido.
+
+@c-ps-ver-lesoes
+? Uma pessoa mexe a mão mas não a sente. Que zona ias ver primeiro?
+# As áreas que mais se perguntam
+| Área | Onde fica | Se falhar |
+| Córtex motor | Faixa à frente do sulco central | Não se mexe o lado contrário do corpo |
+| Córtex somatossensorial | Faixa atrás do sulco central | Não se sente o lado contrário do corpo |
+| Área de Broca | Lobo frontal esquerdo, em baixo | Fala curta e com esforço; compreende |
+| Área de Wernicke | Lobo temporal esquerdo, atrás | Fala fácil e sem sentido; não compreende |
+| Córtex pré-frontal | Atrás da testa | Não planeia nem trava impulsos |
+| Córtex visual | Ponta de trás | Perde uma parte do que se vê |
+# Tudo se cruza
+Cada hemisfério comanda e sente o lado contrário do corpo. Com a visão é igual: o que está à tua esquerda é tratado no lobo occipital direito, mesmo quando o vês com o olho direito.
+= Do sintoma à lesão
+1. Escreve o que se perdeu: não mexe o braço direito.
+2. Escreve o que ficou igual: sente o braço e fala bem.
+3. Procura a zona que explica as duas coisas: a faixa do movimento.
+4. Escolhe o lado contrário ao do sintoma: hemisfério esquerdo.
+! Broca e Wernicke trocam-se muito. Broca: sabe o que quer dizer e não consegue. Wernicke: diz muito e não faz sentido.
+~ É como procurar uma avaria em casa: vês que lâmpadas se apagaram e que lâmpadas continuam acesas, e só depois vais ao quadro.
 
 @c-ps-edu-estudo
 ? Porque é que reler o caderno cinco vezes parece estudar e quase não resulta?

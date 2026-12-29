@@ -14,6 +14,10 @@ O desenho atual é o da 9.5 (27-12-2026): figuras 3D de cor sólida com muito po
 | `figuras/toon.py` | transforma uma cena 3D num desenho a tinta: três tons, traço, luz de contorno | |
 | `figuras/mat3d.py` | a figura de cada matéria, em 3D e sem linhas à volta (desde a 9.5). O `mat2d.py` é o desenho a tinta anterior | `comum/materias/` |
 | `figuras/lobos.py` | o cérebro com cada zona da sua cor, para a ferramenta de Psicologia | `comum/objetos/cerebro/` |
+| `figuras/anatomia.py` | o cérebro das perguntas de Psicologia (lobos, áreas, interior, visto de cima), a partir do modelo BodyParts3D, que se descarrega à parte (`BP3D=pasta dos STL`), e um mapa com uma cor por zona | `comum/obras/cer-*.webp` |
+| `figuras/neuronio.py` | o neurónio e a sinapse, modelados aqui, com o mesmo mapa de zonas | `comum/obras/neuronio.webp`, `sinapse.webp` |
+| `zonas.py` | lê os mapas, tira o contorno de cada zona e põe o número no sítio (`python3 zonas.py pasta-das-imagens`) | `pronex_study/_aulas/exercicios/zonas.json` |
+| `desenhos.py` | os 51 desenhos de Desenho A, calculados com a perspetiva certa; o erro é sempre um só e está escrito no código | `comum/obras/des-*.svg` e o mesmo `zonas.json` |
 | `icone_app.py` | os ícones da app e do separador, a partir do logótipo verdadeiro | `comum/marca/`, `favicon.ico` |
 | `dicionario/` | o dicionário de Inglês (`dicionario.py`) e as palavras de ligação escritas à mão (`ligacao.txt`) | `pronex_study/disc/dic/` |
 | `figuras/av2d.py`, `corta_av.py` | os avatares (`corta_av.py grava`) | `comum/avatares/` |

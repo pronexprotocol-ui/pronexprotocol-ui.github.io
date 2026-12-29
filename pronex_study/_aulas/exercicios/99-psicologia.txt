@@ -1,0 +1,266 @@
+// 9.9 · Psicologia: tocar na zona certa do neurónio, da sinapse e do cérebro (ponto 54)
+@ m2 c-ps-ver-neuronio
+%zona neuronio | de co ax te | Um neurónio na horizontal. À esquerda, uma parte redonda com ramos finos à volta; daí sai um prolongamento comprido que acaba, à direita, em cinco pontas arredondadas. | Um neurónio típico. Modelo da PRONEX.
+? 1 Um neurónio recebe mensagens de muitos outros ao mesmo tempo. Toca na parte por onde elas entram.
++ de | as dendrites são os ramos que recebem os sinais dos outros neurónios.
+- co | o corpo celular junta os sinais, depois de eles entrarem pelas dendrites.
+- ax | o axónio leva o sinal para fora; não é por aí que as mensagens costumam entrar.
+- te | os terminais são o fim do percurso: é por aí que a mensagem sai.
+= O caminho é sempre este: dendrites, corpo celular, axónio, terminais.
+%zona neuronio | de co ax te | Um neurónio na horizontal. À esquerda, uma parte redonda com ramos finos à volta; daí sai um prolongamento comprido que acaba, à direita, em cinco pontas arredondadas. | Um neurónio típico. Modelo da PRONEX.
+? 1 Do fundo das costas até ao pé, um impulso pode percorrer cerca de um metro dentro do mesmo neurónio. Toca na parte que o leva até tão longe.
++ ax | o axónio é o prolongamento que conduz o impulso para longe do corpo celular.
+- de | as dendrites são curtas e trazem os sinais para dentro.
+- co | o corpo celular é onde o impulso começa a ser decidido, não o caminho.
+- te | os terminais são só o fim do caminho.
+= Os axónios mais compridos do corpo vão da medula até aos pés.
+%zona neuronio | de co mi no te | Um neurónio na horizontal. O prolongamento comprido está coberto por troços grossos, com intervalos destapados entre eles. | Um neurónio típico. Modelo da PRONEX.
+? 1 Toca na camada isolante que faz o impulso andar mais depressa.
++ mi | a bainha de mielina envolve o axónio em troços, como o plástico à volta de um fio elétrico.
+- no | os nós de Ranvier são os intervalos sem essa camada.
+- co | o corpo celular tem o núcleo e junta os sinais.
+- de | as dendrites recebem os sinais e não têm esta cobertura.
+- te | os terminais libertam o neurotransmissor.
+= Sem mielina o impulso também passa, mas muito mais devagar.
+%zona neuronio | de co mi no te | Um neurónio na horizontal. O prolongamento comprido está coberto por troços grossos, com intervalos destapados entre eles. | Um neurónio típico. Modelo da PRONEX.
+? 2 O impulso não avança de forma contínua por baixo da bainha: salta de um ponto para o seguinte. Toca nos pontos para onde salta.
++ no | nos nós de Ranvier o axónio está destapado, e é aí que o impulso se renova.
+- mi | por baixo da mielina o impulso passa depressa, mas não se renova.
+- de | as dendrites ficam antes do axónio; o salto acontece depois.
+- co | o corpo celular fica antes de começar o axónio.
+- te | os terminais são a chegada, não os pontos do salto.
+= É a condução saltatória: como atravessar um ribeiro de pedra em pedra, em vez de o fazer a pé pelo fundo.
+%zona neuronio | de co ax te | Um neurónio na horizontal. À esquerda, uma parte redonda com ramos finos à volta; daí sai um prolongamento comprido que acaba, à direita, em cinco pontas arredondadas. | Um neurónio típico. Modelo da PRONEX.
+? 2 Um neurónio recebe dez sinais fracos, e nenhum chega sozinho para o fazer disparar. Toca na parte onde eles se somam.
++ co | o corpo celular junta os sinais que chegam; se a soma passar o limiar, o impulso parte.
+- de | as dendrites trazem os sinais, mas é no corpo celular que eles se juntam.
+- ax | o axónio só conduz o impulso depois de ele ter sido disparado.
+- te | os terminais atuam no fim, quando o impulso já lá chegou.
+= Se a soma não chegar ao limiar, não há impulso nenhum: é a lei do tudo-ou-nada.
+%zona neuronio | de co mi no te | Um neurónio na horizontal. O prolongamento comprido está coberto por troços grossos, com intervalos destapados entre eles. | Um neurónio típico. Modelo da PRONEX.
+? 3 Na esclerose múltipla, as defesas do corpo atacam uma peça do neurónio. A célula continua lá, mas as mensagens chegam tarde ou perdem-se pelo caminho. Toca na peça atacada.
++ mi | sem a mielina, o impulso perde velocidade e pode não chegar ao fim.
+- de | se fossem as dendrites, o sinal nem entrava; aqui ele entra e atrasa-se.
+- co | se o corpo celular fosse destruído, a célula morria.
+- no | os nós já não têm mielina; é nos troços entre eles que ela se perde.
+- te | se fossem os terminais, a mensagem chegava a horas e parava na sinapse.
+= Mensagens que partem bem e chegam mal apontam para o caminho, e não para a partida nem para a chegada.
+%zona sinapse | pr fe re po | O fim de um neurónio, em cima, muito perto do começo de outro, em baixo. Há um espaço entre os dois, com bolinhas soltas. | Uma sinapse química, cortada ao meio. Modelo da PRONEX.
+? 1 Os dois neurónios não se tocam. Toca no espaço que a mensagem tem de atravessar.
++ fe | a fenda sináptica é o espaço entre os dois; o neurotransmissor atravessa-o.
+- pr | este é o terminal do neurónio que envia a mensagem.
+- re | os recetores são os encaixes que esperam do outro lado.
+- po | este já é o neurónio que recebe a mensagem.
+= A fenda mede umas dezenas de milionésimos de milímetro: o neurotransmissor atravessa-a em menos de um milésimo de segundo.
+%zona sinapse | ve rc fe re | O fim de um neurónio, em cima, com bolsas redondas cheias de bolinhas. Em baixo, outro neurónio, com encaixes na membrana. Há bolinhas soltas entre os dois. | Uma sinapse química, cortada ao meio. Modelo da PRONEX.
+? 2 O neurotransmissor já atravessou o espaço entre os dois neurónios. Toca nas peças a que ele se liga para passar a mensagem.
++ re | os recetores são os encaixes do neurónio seguinte; cada neurotransmissor tem os seus.
+- ve | as vesículas guardam o neurotransmissor antes de ele sair.
+- rc | por aqui o neurotransmissor volta para trás, depois de ter passado a mensagem.
+- fe | a fenda é o espaço que ele já atravessou.
+= O neurotransmissor e o recetor funcionam como uma chave e uma fechadura.
+%zona sinapse | ve rc fe re po | O fim de um neurónio, em cima, com bolsas redondas cheias de bolinhas e um canal na membrana. Em baixo, outro neurónio, com encaixes na membrana. | Uma sinapse química, cortada ao meio. Modelo da PRONEX.
+? 3 Muitos antidepressivos fazem com que a serotonina fique mais tempo entre os dois neurónios, porque travam a recolha da que sobra. Toca na peça que eles bloqueiam.
++ rc | o transportador recolhe a serotonina para o neurónio que a libertou; bloqueado, ela fica mais tempo na fenda.
+- ve | se bloqueassem as vesículas, saía menos serotonina, e o efeito era o contrário.
+- fe | a fenda é onde a serotonina se acumula, mas não é uma peça que se bloqueie.
+- re | bloquear os recetores impedia a mensagem de passar.
+- po | estes medicamentos atuam na membrana do neurónio que envia, não dentro do que recebe.
+= Chamam-se inibidores da recaptação da serotonina: o nome diz exatamente o que fazem.
+%zona sinapse | pr ve fe re po | O fim de um neurónio, em cima, com bolsas redondas cheias de bolinhas. Em baixo, outro neurónio, com encaixes na membrana. Há um espaço entre os dois. | Uma sinapse química, cortada ao meio. Modelo da PRONEX.
+? 3 A toxina do botulismo impede as bolsas de se abrirem. O impulso chega ao fim do axónio, mas o músculo não se mexe. Toca no sítio onde deixa de haver neurotransmissor.
++ fe | as bolsas continuam cheias, mas nada chega à fenda; por isso o músculo não recebe a ordem.
+- ve | as vesículas estão cheias; o problema é que não se abrem.
+- pr | dentro do terminal continua a haver neurotransmissor, guardado.
+- re | os recetores estão bons, à espera de uma mensagem que não vem. São peças, não o sítio por onde ela passa.
+- po | dentro da célula que recebe nunca há este neurotransmissor: ele liga-se por fora.
+= É a mesma toxina que se usa, em doses minúsculas, para relaxar músculos que se contraem sem controlo.
+%zona sinapse | ve rc fe re | O fim de um neurónio, em cima, com bolsas redondas cheias de bolinhas. Em baixo, outra célula, com encaixes na membrana. Há bolinhas soltas entre as duas. | Uma sinapse química, cortada ao meio. Modelo da PRONEX.
+? 3 Na miastenia, as defesas do corpo destroem umas peças da ligação entre o nervo e o músculo. O neurotransmissor sai na quantidade certa, mas o músculo responde cada vez pior. Toca nas peças destruídas.
++ re | com menos recetores, há menos sítios onde o neurotransmissor se possa ligar.
+- ve | se faltassem vesículas, saía pouco neurotransmissor, e o caso diz que sai o normal.
+- rc | sem recolha, o neurotransmissor ficava mais tempo, e a resposta não piorava assim.
+- fe | a fenda é um espaço; não se destrói.
+= Quando a mensagem sai bem e a resposta falha, procura-se em quem recebe.
+@ m2 c-ps-ver-cerebro
+%zona cer-lobos | lf lp lt lo cb tr | O cérebro visto do lado esquerdo, com a testa à esquerda. As zonas têm cores diferentes: quatro grandes, em cima, e duas mais pequenas, por baixo. | O cérebro visto do lado esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 1 Abres os olhos e vês logo o quarto. Toca no lobo que trata o que os olhos mandam.
++ lo | o lobo occipital, na ponta de trás, recebe e trata a informação da visão.
+- lf | o lobo frontal, atrás da testa, planeia e decide. Está mais perto dos olhos, mas não é ele que vê.
+- lp | o lobo parietal trata o tato e o espaço.
+- lt | o lobo temporal trata os sons.
+- cb | o cerebelo afina os movimentos.
+- tr | o tronco cerebral mantém a respiração e o coração a funcionar.
+= Os olhos estão à frente e a visão trata-se atrás: a informação atravessa o cérebro todo.
+%zona cer-lobos | lf lp lt lo cb tr | O cérebro visto do lado esquerdo, com a testa à esquerda. As zonas têm cores diferentes: quatro grandes, em cima, e duas mais pequenas, por baixo. | O cérebro visto do lado esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 1 Apetece-te ir ao café, mas tens teste amanhã e decides ficar a estudar. Toca no lobo que mais pesa nesta decisão.
++ lf | o lobo frontal planeia, decide e trava os impulsos.
+- lp | o lobo parietal trata as sensações do corpo e o espaço.
+- lt | o lobo temporal trata os sons e parte da memória.
+- lo | o lobo occipital trata a visão.
+- cb | o cerebelo afina os movimentos e o equilíbrio.
+- tr | o tronco cerebral trata de funções automáticas, como respirar.
+= É a parte que acaba de amadurecer mais tarde, já depois dos vinte anos.
+%zona cer-lobos | lf lp lt lo cb tr | O cérebro visto do lado esquerdo, com a testa à esquerda. As zonas têm cores diferentes: quatro grandes, em cima, e duas mais pequenas, por baixo. | O cérebro visto do lado esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 2 De olhos fechados, percebes que letra um amigo te está a desenhar nas costas com o dedo. Toca no lobo que trata o que sentes na pele.
++ lp | o lobo parietal recebe o tato e percebe a forma e o sítio do toque.
+- lf | o lobo frontal decide a resposta, mas não é ele que sente o toque.
+- lt | o lobo temporal trata os sons.
+- lo | o lobo occipital trata a visão, e tens os olhos fechados.
+- cb | o cerebelo coordena os movimentos.
+- tr | o toque passa por aqui a caminho do cérebro, mas não é aqui que percebes a letra.
+= Reconhecer uma forma só pelo toque é uma das provas que se fazem para saber se esta zona está bem.
+%zona cer-lobos | lf lp lt lo cb tr | O cérebro visto do lado esquerdo, com a testa à esquerda. As zonas têm cores diferentes: quatro grandes, em cima, e duas mais pequenas, por baixo. | O cérebro visto do lado esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 2 Atendes o telefone e, pela voz, sabes logo quem é. Toca no lobo que trata os sons.
++ lt | o lobo temporal, à altura da orelha, trata os sons e ajuda a reconhecer vozes.
+- lf | o lobo frontal decide o que respondes, depois de reconheceres a voz.
+- lp | o lobo parietal trata o tato e o espaço.
+- lo | o lobo occipital trata a visão, e aqui só há som.
+- cb | o cerebelo afina os movimentos.
+- tr | o som passa por aqui, mas ainda não é reconhecido.
+= A posição ajuda a decorar: o lobo do som fica mesmo por dentro da orelha.
+%zona cer-lobos | lf lp lt lo cb tr | O cérebro visto do lado esquerdo, com a testa à esquerda. As zonas têm cores diferentes: quatro grandes, em cima, e duas mais pequenas, por baixo. | O cérebro visto do lado esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 3 Depois de muitas cervejas, uma pessoa diz tudo o que lhe vem à cabeça e não consegue andar em linha reta. Toca na zona que mais explica o andar.
++ cb | o cerebelo coordena os movimentos e o equilíbrio, e o álcool afeta-o muito.
+- lf | explica dizer tudo o que lhe vem à cabeça, porque é ele que trava os impulsos. O andar é outra coisa.
+- lp | o lobo parietal trata o tato e o espaço, mas quem acerta os movimentos é outra zona.
+- lt | o lobo temporal trata os sons.
+- lo | pode ver pior, mas quem anda às escuras não cambaleia assim.
+- tr | mantém a respiração; com muito mais álcool, também fica em perigo.
+= Duas alterações diferentes, duas zonas diferentes. É por isso que a polícia manda andar sobre uma linha.
+%zona cer-lobos | lf lp lt lo cb tr | O cérebro visto do lado esquerdo, com a testa à esquerda. As zonas têm cores diferentes: quatro grandes, em cima, e duas mais pequenas, por baixo. | O cérebro visto do lado esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 3 Num acidente, uma pequena lesão deixa uma pessoa em coma e a precisar de uma máquina para respirar. Toca na zona que explica melhor que uma lesão tão pequena seja tão grave.
++ tr | o tronco cerebral controla a respiração, o coração e o estar acordado, tudo num espaço pequeno.
+- lf | uma lesão aqui muda a forma de decidir, mas a pessoa respira sozinha.
+- lp | uma lesão aqui afeta o tato e o espaço.
+- lt | uma lesão aqui afeta a audição, a linguagem ou a memória.
+- lo | uma lesão aqui afeta a visão.
+- cb | uma lesão aqui afeta o equilíbrio e a coordenação.
+= A gravidade de uma lesão depende mais do sítio do que do tamanho.
+%zona cer-dentro | cc ta hi am cb tr | O cérebro cortado ao meio, com a testa à esquerda. No centro há um arco, uma peça oval, uma peça comprida e curva e outra pequena; por baixo, outras duas maiores. | O interior do cérebro, sem o hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 2 Contas a uma amiga o que jantaste ontem. Toca na peça sem a qual não terias guardado esse jantar.
++ hi | o hipocampo é preciso para formar recordações novas de factos e acontecimentos.
+- am | a amígdala dá força às recordações com emoção, mas não é ela que as forma.
+- cc | o corpo caloso liga os dois hemisférios.
+- ta | o tálamo distribui a informação dos sentidos.
+- cb | o cerebelo ajuda a aprender movimentos, como andar de bicicleta, e não acontecimentos.
+- tr | o tronco cerebral trata de funções automáticas.
+= Há um de cada lado. O nome vem do cavalo-marinho, pela forma curva.
+%zona cer-dentro | cc ta hi am cb tr | O cérebro cortado ao meio, com a testa à esquerda. No centro há um arco, uma peça oval, uma peça comprida e curva e outra pequena; por baixo, outras duas maiores. | O interior do cérebro, sem o hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 2 Um cão ladra mesmo atrás de ti e o teu coração dispara antes de pensares. Toca na peça que mais depressa dá o alarme.
++ am | a amígdala deteta o perigo e põe o corpo em alerta.
+- hi | o hipocampo pode lembrar-te de outro cão, mas não é ele que dá o alarme.
+- cc | o corpo caloso liga os dois hemisférios.
+- ta | o som passa pelo tálamo, que o distribui; o alarme é dado a seguir.
+- cb | o cerebelo afina os movimentos do salto que dás.
+- tr | o tronco cerebral acelera o coração, mas cumpre a ordem de outra peça.
+= Fica encostada à ponta da frente do hipocampo, e trabalham em conjunto: o que nos assusta fica bem guardado.
+%zona cer-dentro | cc ta hi am cb tr | O cérebro cortado ao meio, com a testa à esquerda. No centro há um arco, uma peça oval, uma peça comprida e curva e outra pequena; por baixo, outras duas maiores. | O interior do cérebro, sem o hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 2 O que vês, o que ouves e o que sentes na pele passa quase tudo pelo mesmo sítio, que manda cada coisa para a zona certa do córtex. Toca nele.
++ ta | o tálamo recebe a informação dos sentidos, menos a do olfato, e distribui-a.
+- cc | o corpo caloso passa informação entre os hemisférios, não dos sentidos para o córtex.
+- hi | o hipocampo forma recordações.
+- am | a amígdala dá o alarme perante o perigo.
+- cb | o cerebelo afina os movimentos.
+- tr | muita informação passa por aqui, mas a distribuição faz-se mais acima.
+= Funciona como uma estação de correios: tudo entra e cada carta segue para a sua morada.
+%zona cer-dentro | cc ta hi am cb tr | O cérebro cortado ao meio, com a testa à esquerda. No centro há um arco, uma peça oval, uma peça comprida e curva e outra pequena; por baixo, outras duas maiores. | O interior do cérebro, sem o hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 3 A doente S.M. perdeu a mesma peça dos dois lados do cérebro. Reconhece de quem é um rosto, mas não percebe quando ele mostra medo. Toca na peça que ela perdeu.
++ am | sem as duas amígdalas, S.M. deixou de reconhecer o medo na cara dos outros.
+- hi | sem os hipocampos, não formava recordações novas, e o caso não fala disso.
+- cc | há só um corpo caloso, no meio. O caso fala de uma peça de cada lado.
+- ta | sem o tálamo, perdia muito mais do que o medo.
+- cb | uma lesão no cerebelo afetava o equilíbrio.
+- tr | uma lesão no tronco cerebral punha a vida em risco.
+= O estudo é de Adolphs e colegas, de 1994. Mostrou que reconhecer quem é a pessoa e o que ela sente depende de peças diferentes.
+@ m17 c-ps-ver-lesoes
+%zona cer-areas | pf br mo so we vi | O cérebro visto do lado esquerdo, com a testa à esquerda. Há zonas marcadas a cor: uma redonda à frente, duas faixas a meio, uma por cima da orelha e a ponta de trás. | Áreas do hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX. As fronteiras são aproximadas.
+? 1 Queres levantar a mão e ela levanta-se. Toca na zona que dá a ordem aos músculos.
++ mo | o córtex motor é a faixa logo à frente do sulco central, e comanda os movimentos voluntários.
+- so | esta faixa recebe o tato; fica logo atrás da que dá a ordem.
+- pf | o córtex pré-frontal decide que queres levantar a mão, mas não fala com os músculos.
+- br | a área de Broca prepara a fala.
+- we | a área de Wernicke serve para compreender a linguagem.
+- vi | o córtex visual trata o que vês.
+= As duas faixas são vizinhas: à frente a que manda mexer, atrás a que sente.
+%zona cer-areas | pf br mo so we vi | O cérebro visto do lado esquerdo, com a testa à esquerda. Há zonas marcadas a cor: uma redonda à frente, duas faixas a meio, uma por cima da orelha e a ponta de trás. | Áreas do hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX. As fronteiras são aproximadas.
+? 2 Uma doente percebe tudo o que lhe dizes. Quando quer contar o fim de semana, só consegue dizer, com muito esforço: «sábado… praia… filho». Toca na zona mais provável da lesão.
++ br | a área de Broca serve para produzir a fala; a compreensão fica quase igual.
+- we | uma lesão aqui dava uma fala fácil, mas sem sentido, e a doente não te percebia.
+- mo | a doente mexe a boca; falta-lhe montar as frases.
+- pf | uma lesão aqui muda a forma de planear, não a de construir frases.
+- so | uma lesão aqui afetava o tato.
+- vi | uma lesão aqui afetava a visão.
+= Fala curta e esforçada, com compreensão boa: afasia de Broca.
+%zona cer-areas | pf br mo so we vi | O cérebro visto do lado esquerdo, com a testa à esquerda. Há zonas marcadas a cor: uma redonda à frente, duas faixas a meio, uma por cima da orelha e a ponta de trás. | Áreas do hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX. As fronteiras são aproximadas.
+? 2 Perguntas a um doente como se chama e ele responde, depressa e a sorrir: «Pois, a porta ontem foi muito verde». Não percebeu a pergunta. Toca na zona mais provável da lesão.
++ we | a área de Wernicke serve para compreender; sem ela, a fala sai fácil mas sem sentido.
+- br | uma lesão aqui dava o contrário: poucas palavras, com esforço, e boa compreensão.
+- pf | uma lesão aqui deixava a linguagem quase igual.
+- mo | não há nenhum problema em mexer a boca.
+- so | uma lesão aqui afetava o tato.
+- vi | o doente ouviu a pergunta; não é a visão que falha.
+= Fala fluente e sem sentido, com compreensão má: afasia de Wernicke. Muitas vezes a pessoa nem dá pelo problema.
+%zona cer-areas | pf br mo so we vi | O cérebro visto do lado esquerdo, com a testa à esquerda. Há zonas marcadas a cor: uma redonda à frente, duas faixas a meio, uma por cima da orelha e a ponta de trás. | Áreas do hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX. As fronteiras são aproximadas.
+? 2 Depois de uma lesão, um doente mexe bem a mão direita, mas queima-se sem dar por isso e não sabe que moeda tem no bolso. Toca na zona mais provável da lesão.
++ so | o córtex somatossensorial recebe o que se sente na pele; a mão mexe-se, mas não sente.
+- mo | se fosse aqui, a mão não se mexia bem.
+- pf | uma lesão aqui não tira a sensação da mão.
+- br | uma lesão aqui afetava a fala.
+- we | uma lesão aqui afetava a compreensão do que se ouve.
+- vi | o doente vê a mão; o que lhe falta é senti-la.
+= Mexe e não sente: faixa de trás. Sente e não mexe: faixa da frente.
+%zona cer-areas | pf br mo so we vi | O cérebro visto do lado esquerdo, com a testa à esquerda. Há zonas marcadas a cor: uma redonda à frente, duas faixas a meio, uma por cima da orelha e a ponta de trás. | Áreas do hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX. As fronteiras são aproximadas.
+? 2 Os olhos de uma doente estão saudáveis, mas ela só vê metade da página do jornal. Toca na zona que o médico vai querer ver primeiro.
++ vi | o córtex visual trata o que os olhos mandam; uma lesão aqui tira uma parte do que se vê.
+- pf | uma lesão aqui afeta o planear e o decidir.
+- br | uma lesão aqui afeta a produção da fala.
+- mo | uma lesão aqui afeta os movimentos.
+- so | uma lesão aqui afeta o tato.
+- we | se fosse aqui, ela via a página toda e não percebia o texto.
+= Ver é trabalho dos olhos e do cérebro. Com olhos bons, procura-se atrás.
+%zona cer-areas | pf br mo so we vi | O cérebro visto do lado esquerdo, com a testa à esquerda. Há zonas marcadas a cor: uma redonda à frente, duas faixas a meio, uma por cima da orelha e a ponta de trás. | Áreas do hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX. As fronteiras são aproximadas.
+? 3 Depois de uma operação, o Rui fala, lembra-se de tudo e faz contas como antes. Mas gasta o ordenado em dois dias, diz o que não deve e não acaba nada do que começa. Toca na zona mais provável da lesão.
++ pf | o córtex pré-frontal planeia e trava os impulsos; o resto pode ficar igual.
+- br | a fala do Rui está bem.
+- we | o Rui percebe o que lhe dizem.
+- mo | o Rui mexe-se sem dificuldade.
+- so | nada no caso fala de tato.
+- vi | nada no caso fala de visão.
+= Nos testes de memória e de cálculo pode sair-se bem. É no dia a dia que a lesão aparece, como no caso de Phineas Gage.
+%zona cer-cima | fe fd me md oe od | O cérebro visto de cima, com a testa para cima. A metade esquerda da figura é a esquerda da pessoa. Cada metade tem três zonas marcadas: à frente, uma faixa a meio e a ponta de trás. | O cérebro visto de cima. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 2 Vês o cérebro de cima, com a testa para cima. Depois de um AVC, uma pessoa deixou de conseguir mexer o braço direito, mas sente quando lhe tocam. Toca na zona mais provável da lesão.
++ me | o córtex motor do hemisfério esquerdo comanda o lado direito do corpo.
+- md | este comanda o lado esquerdo do corpo.
+- fe | o lobo frontal, mais à frente, planeia; não dá a ordem aos músculos.
+- fd | além de não dar a ordem aos músculos, fica do lado do braço que falhou: os comandos cruzam-se.
+- oe | uma lesão aqui afetava a visão.
+- od | uma lesão aqui afetava a visão.
+= Os comandos cruzam-se a caminho do corpo: um braço direito parado leva a procurar à esquerda.
+%zona cer-cima | fe fd me md oe od | O cérebro visto de cima, com a testa para cima. A metade esquerda da figura é a esquerda da pessoa. Cada metade tem três zonas marcadas: à frente, uma faixa a meio e a ponta de trás. | O cérebro visto de cima. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 3 Vês o cérebro de cima, com a testa para cima. Um doente deixou de ver tudo o que está à esquerda, com qualquer dos olhos. Os olhos estão saudáveis. Toca na zona mais provável da lesão.
++ od | o lobo occipital direito trata o que está à esquerda, visto pelos dois olhos.
+- oe | este trata o que está à direita.
+- fe | o lobo frontal planeia e decide.
+- fd | o lado está certo, mas o lobo frontal não trata a visão.
+- me | o córtex motor comanda os movimentos.
+- md | o lado está certo, mas esta faixa comanda os movimentos.
+= Se fosse um problema do olho esquerdo, tapá-lo resolvia. Como falha nos dois, procura-se no cérebro.
+%zona cer-dentro | cc ta hi am cb tr | O cérebro cortado ao meio, com a testa à esquerda. No centro há um arco, uma peça oval, uma peça comprida e curva e outra pequena; por baixo, outras duas maiores. | O interior do cérebro, sem o hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 3 Um doente conversa contigo meia hora. Sais da sala, voltas cinco minutos depois e ele apresenta-se outra vez. Lembra-se bem da infância. Toca na peça mais provavelmente lesada, dos dois lados.
++ hi | sem os hipocampos não se formam recordações novas; as antigas mantêm-se.
+- am | uma lesão aqui mudava as reações ao perigo, não a memória da conversa.
+- ta | uma lesão aqui afetava sobretudo a informação dos sentidos.
+- cc | cortar a ligação entre os hemisférios não apaga a memória recente desta forma.
+- cb | uma lesão aqui afetava o equilíbrio.
+- tr | uma lesão aqui afetava a respiração e o estar acordado.
+= Foi o que aconteceu a H.M., operado em 1953: guardava o passado e perdia o presente.
+%zona cer-dentro | cc ta hi am cb tr | O cérebro cortado ao meio, com a testa à esquerda. No centro há um arco, uma peça oval, uma peça comprida e curva e outra pequena; por baixo, outras duas maiores. | O interior do cérebro, sem o hemisfério esquerdo. Modelo BodyParts3D, © DBCLS, CC BY 4.0, com cores da PRONEX.
+? 3 Para travar uma epilepsia grave, os médicos cortaram uma peça. De olhos tapados, a doente apalpa uma chave com a mão esquerda: sabe usá-la, mas não consegue dizer o nome. Toca na peça cortada.
++ cc | a mão esquerda informa o hemisfério direito; sem o corpo caloso, a informação não chega ao esquerdo, que tem a linguagem.
+- ta | sem o tálamo, nem chegava a sentir a chave.
+- hi | se fosse o hipocampo, esquecia-se da chave daí a pouco, mas dizia o nome na altura.
+- am | a amígdala está ligada ao medo.
+- cb | uma lesão aqui tornava a mão desajeitada.
+- tr | cortar aqui punha a vida em risco.
+= Roger Sperry estudou estes doentes e recebeu o Prémio Nobel em 1981. Com a chave na mão direita, a doente dizia logo o nome.

@@ -42,14 +42,14 @@
   function load(id) {
     if (CACHE[id]) return Promise.resolve(CACHE[id]);
     setTimeout(() => { try { loadFerr(id).catch(() => { }); } catch (e) { } }, 0); return fetch('disc/' + id + '.json').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(j => { mix(j); verRefs(j); j.mods = j.modulos || []; j.byId = {}; j.mods.forEach(m => (m.itens || []).forEach(it => { it._m = m.id; it._d = j.disc; j.byId[it.id] = it; (it.perguntas || []).forEach((q, k) => { q.id = q.id || (it.id + '-' + (k + 1)); q._m = m.id; q._pai = it.id; q._d = j.disc; }); })); CACHE[id] = j; return j; });
+      .then(j => { mix(j); verRefs(j); j.mods = j.modulos || []; j.byId = {}; j.mods.forEach(m => (m.itens || []).forEach(it => { it._m = m.id; it._d = j.disc; j.byId[it.id] = it; if (it.z) it.zonas = it.z.map(k => j.zonas[it.img.f][k]); (it.perguntas || []).forEach((q, k) => { q.id = q.id || (it.id + '-' + (k + 1)); q._m = m.id; q._pai = it.id; q._d = j.disc; }); })); CACHE[id] = j; return j; });
   }
   // A posição da opção certa é baralhada de forma fixa por exercício (a mesma em todos os dispositivos),
   // para a resposta certa não cair sempre na mesma letra.
   function seeded(str) { let h = 2166136261; for (const ch of String(str)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
   // não baralhar quando o texto se refere às opções pela letra (ex.: «a opção B»)
   const LETR = t => /\b(op[cç][aã]o|option|al[ií]nea|letra|answer|resposta)\s*\(?[A-D]\b/i.test(t) || /(^|[\s«"])\(?[A-D]\)[\s.,;:]/.test(t);
-  function mixOne(q, key) { if (!q || q.tipo === 'vf' || !Array.isArray(q.opcoes) || q.opcoes.length < 2 || typeof q.certa !== 'number' || q._mx || LETR(String(q.explicacao || '') + ' ' + String(q.enunciado || ''))) return; const r = seeded(key), idx = q.opcoes.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [idx[i], idx[k]] = [idx[k], idx[i]]; } q.opcoes = idx.map(i => q.opcoes[i]); if (Array.isArray(q.porque) && q.porque.length === idx.length) q.porque = idx.map(i => q.porque[i]); q.certa = idx.indexOf(q.certa); q._mx = 1; }
+  function mixOne(q, key) { if (!q || q.z || q.tipo === 'vf' || !Array.isArray(q.opcoes) || q.opcoes.length < 2 || typeof q.certa !== 'number' || q._mx || LETR(String(q.explicacao || '') + ' ' + String(q.enunciado || ''))) return; const r = seeded(key), idx = q.opcoes.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [idx[i], idx[k]] = [idx[k], idx[i]]; } q.opcoes = idx.map(i => q.opcoes[i]); if (Array.isArray(q.porque) && q.porque.length === idx.length) q.porque = idx.map(i => q.porque[i]); q.certa = idx.indexOf(q.certa); q._mx = 1; }
   function mix(j) { (j.modulos || []).forEach(m => (m.itens || []).forEach(it => { mixOne(it, j.disc + it.id); (it.perguntas || []).forEach((q, k) => mixOne(q, j.disc + it.id + 'p' + k)); (it.verificacao || []).forEach((q, k) => mixOne(q, j.disc + it.id + 'v' + k)); })); }
   // Os itens "texto" desdobram-se: o excerto aparece com cada pergunta.
   function flat(it) { return it.tipo === 'texto' ? (it.perguntas || []).map(q => Object.assign({ nivel: it.nivel, pag: it.pag }, q, { _excerto: it.excerto, _titulo: it.enunciado, _ouvir: !!it.ouvir, img: q.img || it.img, dados: q.dados || it.dados })) : [it]; }
@@ -360,7 +360,7 @@
     if (it._rq && !r) h += '<p class="xdrq">Outra vez: este falhou há pouco.</p>';
     h += '<div class="xdcard" style="--xd:' + D.cor + '"><div class="xdmeta">' + (it._excerto || !['mc', 'vf'].includes(it.tipo) ? '<span class="xdtag">' + tagOf(it) + '</span>' : '') + (it.nivel >= 3 ? '<span class="xdtag ex">Exame</span>' : '') + '</div>';
     if (it._excerto) h += (it._d === 'ingles' || S.disc === 'ingles' ? '<button type="button" class="x8p gh sm xdspk" id="xd-spk">' + IC2.ear + ((s.listen || it._ouvir) && !r ? ' Ouvir o texto' : ' Ouvir') + '</button>' : '') + ((s.listen || it._ouvir) && !r ? '<p class="xdhint">Ouve o texto (podes repetir) e responde sem o ler. O texto aparece depois de responderes.</p>' : '<details class="xdexc" open><summary>' + E(it._titulo || 'Lê o texto') + '</summary><div>' + E(it._excerto).replace(/\n/g, '<br>') + '</div></details>');
-    if (FIG.tem(it)) h += FIG.html(it, !!r && !s.exam);   // 9.7: imagem de uma obra ou números de um estudo
+    if (FIG.tem(it) && !it.zonas) h += FIG.html(it, !!r && !s.exam);   // 9.7: imagem de uma obra ou números de um estudo
     const en = String(it.enunciado || ''), cut = en.indexOf('\n');
     h += (it._excerto || D.id === 'python' ? '' : EXE.botaoOuvir('p', 'Ouvir a pergunta')) + '<h2 class="xdq"' + (D.id === 'ingles' && !/[ãõçáéíóúâêô]/i.test(en) ? ' lang="en" data-lingua="en"' : '') + '>' + E(cut > 0 ? en.slice(0, cut) : en) + '</h2>' + (cut > 0 ? (S.disc === 'python' || /[=#{}()\[\]]|^\s{2,}/m.test(en.slice(cut)) ? '<pre class="xdpre">' + E(en.slice(cut + 1)) + '</pre>' : '<p class="xdsubq">' + E(en.slice(cut + 1)).replace(/\n/g, '<br>') + '</p>') : '') + body(it, r) + (!r && !s.duel && ['mc', 'vf'].includes(it.tipo) ? '<label class="exe-cz"><input type="checkbox" id="xd-cz"' + (s.cz ? ' checked' : '') + '><span>Tenho a certeza</span></label>' : '') + '</div>';
     if (comAjuda && nPista) h += AJUDA.painel(AJUDA.pistas(it, conceitoDe(CACHE[it._d || S.disc] || s.j, it)), nPista);
@@ -373,6 +373,7 @@
   }
   function body(it, r) {
     const s = S.sess, lock = !!r;
+    if (it.zonas) return FIG.toque(it, { r, exame: s.exam, sel: (s.zona || {})[KK(it)], risca: s.risca ? s.risca[KK(it)] : null });   // 9.9: a resposta é um sítio da figura
     if (it.tipo === 'mc') return '<div class="xdopts">' + (it.opcoes || []).map((o, k) => '<button type="button" class="xdopt' + (lock && !s.exam ? (k === it.certa ? ' ok' : (r.ans === k ? ' bad' : '')) : (lock && r.ans === k ? ' pick' : '')) + (!lock && s.risca && s.risca[KK(it)] === k ? ' risca' : '') + '" data-o="' + k + '" ' + (lock ? 'disabled' : '') + '>' + EXE.sinal('ABCD'[k], lock && !s.exam ? (k === it.certa ? 'ok' : r.ans === k ? 'bad' : '') : '') + E(o) + '</button>').join('') + '</div>';
     if (it.tipo === 'vf') return '<div class="xdopts vf">' + [[true, 'Verdadeiro'], [false, 'Falso']].map(([v, n]) => '<button type="button" class="xdopt' + (lock && !s.exam ? (v === it.certa ? ' ok' : (r.ans === v ? ' bad' : '')) : (lock && r.ans === v ? ' pick' : '')) + '" data-v="' + v + '" ' + (lock ? 'disabled' : '') + '>' + EXE.sinal('', lock && !s.exam ? (v === it.certa ? 'ok' : r.ans === v ? 'bad' : '') : '') + n + '</button>').join('') + '</div>';
     if (it.tipo === 'escrita') { const att = s.att[KK(it)] || 0; const curta = shortAns(it), enD = (it._d || S.disc) === 'ingles'; return '<textarea class="xdta" id="xd-ta" aria-label="A tua resposta" rows="' + (curta ? 2 : Math.max(3, Math.min(10, (it.linhas || 3) + 1))) + '" placeholder="' + (curta ? 'Escreve a palavra ou expressão pedida…' : enD ? 'Escreve a tua resposta…' : 'Escreve a tua resposta por palavras tuas…') + '" ' + (lock ? 'disabled' : '') + '>' + E(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : (lock ? '' : drGet(it) || '')) + '</textarea>' + (lock ? '' : (() => { const mw = minWordsOf(it), cur = wcount(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : drGet(it) || ''); return '<p class="xdhint">' + (att ? 'Tentativa 2 de 2: acrescenta o que falta.' : mw >= 8 ? 'Escreve pelo menos ' + mw + ' palavras, por palavras tuas.' : (it.linhas || 3) >= 3 ? 'Desenvolve: explica com 2 ou 3 frases.' : curta ? 'Escreve só a palavra ou expressão pedida.' : enD && (+it.linhas || 1) <= 1 ? 'Uma frase chega.' : 'Uma ou duas frases chegam.') + (mw >= 8 ? ' <span class="xdwc' + (cur >= mw ? ' ok' : '') + '" id="xd-wc" data-min="' + mw + '">' + cur + ' / ' + mw + ' palavras</span>' : '') + '</p>'; })()); }
@@ -399,7 +400,7 @@
       if (it.tipo === 'escrita') return '<button type="button" class="x8p l" id="xd-check">Verificar resposta</button>' + (livre || s.att[KK(it)] ? '<button type="button" class="x8p gh" id="xd-give">' + (s.att[KK(it)] ? 'Ver a resposta-modelo' : 'Não sei') + '</button>' : '');
       if (it.tipo === 'codigo') return '<button type="button" class="x8p l" id="xd-check">Verificar com os testes</button>' + (livre || (s.att[KK(it)] || 0) >= 2 ? '<button type="button" class="x8p gh" id="xd-give">' + ((s.att[KK(it)] || 0) >= 2 ? 'Ver a solução' : 'Não sei') + '</button>' : '');
       if (it.tipo === 'desenho' || it.tipo === 'tarefa3d') return '<button type="button" class="x8p l" id="xd-check">Concluir exercício</button>';
-      return livre ? '<button type="button" class="x8p gh" id="xd-skip">Não sei</button>' : '';
+      return (it.zonas ? '<button type="button" class="x8p l" id="xd-zr">Responder</button>' : '') + (livre ? '<button type="button" class="x8p gh" id="xd-skip">Não sei</button>' : '');
     }
     return '<button type="button" class="x8p l" id="xd-next">' + (last ? 'Ver resultado' : 'Seguinte') + '</button>';
   }
@@ -410,6 +411,7 @@
     const pq = it.tipo === 'mc' && Array.isArray(it.porque) ? it.porque : null, porqueErra = pq && !r.ok && typeof r.ans === 'number' && pq[r.ans], porqueCerta = pq && pq[it.certa] ? limpa(pq[it.certa]) : it.explicacao || '';
     if (porqueErra) h += '<p>' + E(limpa(porqueErra)) + '</p>'; else if (porqueCerta && it.tipo !== 'escrita' && it.tipo !== 'codigo') h += '<p>' + E(porqueCerta) + '</p>';
     if (mcvf && !r.ok) h += '<p class="xdcerta"><span>Resposta certa</span><b>' + E(ansTxt(it, it.certa)) + '</b></p>';
+    if (it.depois) h += FIG.html({ img: it.depois }, true);   // 9.9: o desenho corrigido ou completo
     if (it.tipo === 'escrita' && r.g) h += '<ul class="xdcr">' + r.g.cr.map(x => '<li class="' + (x.hit ? 'ok' : '') + '">' + (x.hit ? '✓ ' : '○ ') + E(x.c.ideia) + '</li>').join('') + '</ul>' + (!r.ok && !r.gaveup && (r.g.short || r.g.copy) ? '<p class="xdwhy"><b>Porque ainda não:</b> ' + (r.g.copy ? 'a resposta repete o enunciado ou a ajuda. Só conta quando explicas por palavras tuas.' : (r.g.got >= r.g.min ? 'tens as ideias certas, mas a resposta ficou curta. ' : 'a resposta ficou curta. ') + 'Esta pergunta pede pelo menos ' + minWordsOf(it) + ' palavras.') + '</p>' : '') + (!r.ok && r.g.cr.some(x => !x.hit) ? '<p class="xdwhy"><b>O que faltou:</b> ' + r.g.cr.filter(x => !x.hit).map(x => E(x.c.ideia)).join('; ') + '.</p>' : '') + '<div class="xdmodel"><b>Resposta-modelo</b><p>' + E(it.modelo || '') + '</p></div>'
       /* 9.6: a app só confere ideias por palavras; numa resposta longa, a pessoa compara com os critérios e pode pedir a alguém que a leia */
       + ((it.linhas || 1) >= 4 && S.sess && S.sess.drafts[KK(it)] && !r.gaveup ? '<div class="xdler"><p>A app procura as ideias pelas palavras que usaste. Compara tu com a resposta-modelo: uma ideia dita de outra maneira também conta.</p><button type="button" class="x8p gh sm" id="xd-ler">Pedir a leitura de alguém</button></div>' : '');
@@ -440,7 +442,7 @@
     // à moda do Duolingo: o que falhou volta no fim da lição (com as opções noutra ordem), até acertares
     if (!ok && s.requeue && !s.exam && !it._rq && ['mc', 'vf'].includes(it.tipo)) {
       const c = Object.assign({}, it, { _rq: 1, _key: it.id + '#2' });
-      if (it.tipo === 'mc' && (it.opcoes || []).length > 1) { const ord = shuffle(it.opcoes.map((_, k) => k)); if (ord.every((v, k) => v === k)) ord.push(ord.shift()); c.opcoes = ord.map(k => it.opcoes[k]); if (Array.isArray(it.porque)) c.porque = ord.map(k => it.porque[k]); c.certa = ord.indexOf(it.certa); }
+      if (it.tipo === 'mc' && !it.zonas && (it.opcoes || []).length > 1) { const ord = shuffle(it.opcoes.map((_, k) => k)); if (ord.every((v, k) => v === k)) ord.push(ord.shift()); c.opcoes = ord.map(k => it.opcoes[k]); if (Array.isArray(it.porque)) c.porque = ord.map(k => it.porque[k]); c.certa = ord.indexOf(it.certa); }
       s.list.push(c); }
     render();
     setTimeout(() => { const f = document.querySelector('.xdfb,.xdplay [role=status],#xd-next'); if (f) { /* 8.3: só desce o que faltar para ler a resposta; uma explicação comprida começa a dois quintos do ecrã, e a pergunta fica à vista por cima */ const n = document.querySelector('.xdnav.xdfix'), t = document.querySelector('.xdtop'), r = f.getBoundingClientRect(), falta = Math.min(r.bottom + 16 - innerHeight + (n ? n.offsetHeight + 12 : 0), r.top - Math.max(innerHeight * .4, t ? t.offsetHeight + 24 : 0)); if (falta > 0) scrollBy({ top: falta, behavior: 'smooth' }); try { f.focus({ preventScroll: true }); } catch (e) { } } }, 60);
@@ -476,6 +478,9 @@
     const fy = q('#xd-fyes'); if (fy) fy.onclick = () => { flashRate(it, true); s.combo++; s.best = Math.max(s.best, s.combo); adv(); };
     const fn = q('#xd-fno'); if (fn) fn.onclick = () => { flashRate(it, false); s.combo = 0; adv(); };
     if (s.done) return;
+    if (it.zonas && !s.res[KK(it)]) { const K = KK(it), esc1 = k => { (s.zona = s.zona || {})[K] = k; FIG.escolhe(el, k); try { if (typeof haptic === 'function') haptic(6); } catch (e) { } }, zr = q('#xd-zr');
+      el.querySelectorAll('[data-zn]').forEach(b => b.onclick = () => esc1(+b.dataset.zn)); el.querySelectorAll('[data-zp]').forEach(z => z.onclick = () => esc1(+z.dataset.zp));
+      if (zr) zr.onclick = () => { const k = (s.zona || {})[K]; if (k == null) { T('Toca primeiro numa zona da figura.'); return; } finish(it, k === it.certa, k); }; }
     el.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const k = +b.dataset.o; finish(it, k === it.certa, k); });
     el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { const v = b.dataset.v === 'true'; finish(it, v === it.certa, v); });
     if (it.tipo === 'escrita') {
@@ -685,7 +690,7 @@
   const NEXH = {};
   // 1.33: o Nex (js/nex.js) responde com a matéria da app em qualquer dispositivo
   const nexOk = () => typeof TNEX !== 'undefined';
-  const ansTxt = (it, a) => it.tipo === 'mc' && typeof a === 'number' ? 'ABCD'[a] + ') ' + (it.opcoes || [])[a] : it.tipo === 'vf' && typeof a === 'boolean' ? (a ? 'Verdadeiro' : 'Falso') : String(a == null ? '' : a).slice(0, 1500);
+  const ansTxt = (it, a) => it.tipo === 'mc' && typeof a === 'number' ? (it.z ? a + 1 : 'ABCD'[a]) + ') ' + (it.opcoes || [])[a] : it.tipo === 'vf' && typeof a === 'boolean' ? (a ? 'Verdadeiro' : 'Falso') : String(a == null ? '' : a).slice(0, 1500);
   function nexCtx(o) {
     const D = o.D, m = o.m, it = o.it, r = o.r, L1 = (m && m.licao) || {}; let c = 'Disciplina: ' + D.n + '.\n';
     if (m) c += 'Tema do manual: ' + short(m.titulo) + (m.pags ? ' (págs. ' + m.pags.join('–') + ')' : '') + '.\n' + (L1.resumo ? 'Resumo da lição: ' + L1.resumo + '\n' : '') + ((L1.pontos || []).length ? 'Ideias-chave: ' + L1.pontos.join(' | ') + '\n' : '') + (L1.exemplo ? 'Exemplo do manual: ' + String(L1.exemplo).slice(0, 600) + '\n' : '');
@@ -694,7 +699,8 @@
     if (it) {
       if (it._excerto) c += 'Texto: ' + String(it._excerto).slice(0, 900) + '\n';
       c += 'Exercício: ' + String(it.enunciado || '').slice(0, 900) + '\n';
-      if (it.tipo === 'mc') c += 'Opções: ' + (it.opcoes || []).map((x, k) => 'ABCD'[k] + ') ' + x).join('  ') + '\n';
+      if (it.zonas) c += 'Zonas da figura: ' + it.zonas.map((z, k) => (k + 1) + ') ' + (r ? it.opcoes[k] : z.o)).join('  ') + '\n';
+      else if (it.tipo === 'mc') c += 'Opções: ' + (it.opcoes || []).map((x, k) => 'ABCD'[k] + ') ' + x).join('  ') + '\n';
       if (r) {
         if (it.tipo === 'mc') c += 'Resposta certa: ' + ansTxt(it, it.certa) + '\n';
         if (it.tipo === 'vf') c += 'Resposta certa: ' + (it.certa ? 'Verdadeiro' : 'Falso') + '\n';

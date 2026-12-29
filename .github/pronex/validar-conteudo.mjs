@@ -7,6 +7,7 @@ const DIR = path.join(path.dirname(new URL(import.meta.url).pathname), '../../pr
 const erros = [];
 const err = (f, m) => erros.push(f + ': ' + m);
 let total = 0;
+const simples = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const obras = new Set();
 
 // 9.8: prova simulada (disc/prova_*.json): itens, pontos, figuras e respostas certas
@@ -48,6 +49,19 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
       if (!g.leg) err(f, it.id + ': falta a legenda da imagem (autor, título e data)');
       obras.add(g.f);
     }
+    // 9.9: tocar na zona certa. Cada opção é uma zona que existe, descrita sem dizer o nome, com o número dentro da figura e longe dos outros (34 px num telemóvel de 360)
+    if (it.z) {
+      const Z = (j.zonas || {})[it.img && it.img.f] || {}, g = it.img || {}, px = 300 / g.w;
+      if (it.tipo !== 'mc' || it.z.length !== (it.opcoes || []).length || it.z.length < 3) err(f, it.id + ': zonas e opções não batem certo');
+      it.z.forEach((k, i) => {
+        const z = Z[k]; if (!z) { err(f, it.id + ': falta a zona ' + k + ' de ' + g.f); return; }
+        if (!z.o || !/^M[\d.]+ [\d.]+/.test(z.d || '')) err(f, it.id + ': a zona ' + k + ' não tem descrição ou contorno');
+        if (simples(z.o).includes(simples(it.opcoes[i]))) err(f, it.id + ': a descrição da zona ' + k + ' diz o nome dela');
+        const r = 17 / px; if (z.c[0] < r - 6 || z.c[1] < r - 6 || z.c[0] > g.w - r + 6 || z.c[1] > g.h - r + 6) err(f, it.id + ': o número da zona ' + k + ' sai da figura');
+        it.z.slice(0, i).forEach((q) => { const w = Z[q]; if (w && Math.hypot(w.c[0] - z.c[0], w.c[1] - z.c[1]) * px < 34) err(f, it.id + ': os números das zonas ' + q + ' e ' + k + ' tapam-se num telemóvel'); });
+      });
+    }
+    if (it.depois) { const g = it.depois; if (!existsSync(path.join(DIR, '../../comum/obras', String(g.f || ''))) || !(g.w > 1 && g.h > 1) || !g.alt || g.alt.length < 30 || !g.leg) err(f, it.id + ': o desenho corrigido não existe ou não está descrito'); obras.add(g.f); }
     if (it.dados) {
       const d = it.dados, cs = (d.cols || []).length;
       if (!d.titulo || cs < 2 || !(d.linhas || []).length) err(f, it.id + ': números sem título, colunas ou linhas');
@@ -63,7 +77,7 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
       // 1.37: todas as escolhas múltiplas explicam cada opção (é o que o aluno lê quando falha)
       if (!Array.isArray(it.porque)) err(f, it.id + ': falta «porque» (uma explicação por opção)');
       else if (Number.isInteger(it.certa) && !/^Certo/.test(String(it.porque[it.certa] || ''))) err(f, it.id + ': a explicação da opção certa tem de começar por «Certo»');
-      if (Array.isArray(it.opcoes) && Number.isInteger(it.certa) && it.opcoes[it.certa] != null) {
+      if (!it.z && Array.isArray(it.opcoes) && Number.isInteger(it.certa) && it.opcoes[it.certa] != null) {
         const ops = it.opcoes.map((o) => String(o).trim());
         if (new Set(ops).size < ops.length) err(f, it.id + ': opções repetidas');
         const L = ops.map((o) => o.length), k = it.certa, outros = L.filter((_, i) => i !== k);
