@@ -3,7 +3,7 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
-## site-v9.8 · POR-PUBLICAR · prova simulada de História da Cultura e das Artes e perguntas difíceis em cinco matérias (Study 9.8.0, Freelancer 9.8.0)
+## site-v9.8 · 29-12-2026 · prova simulada de História da Cultura e das Artes e perguntas difíceis em cinco matérias (Study 9.8.0, Freelancer 9.8.0)
 Pontos 31 e 69 da lista das 200 coisas. Os dados de quem já usa a app não mudaram; entrou uma chave nova (`x98-prova`, as provas de cada pessoa neste aparelho).
 - **Prova simulada** com a estrutura do exame 724 de 2026: 4 grupos, 15 itens, 200 pontos, com ou sem relógio. Guarda-se a meio. Os itens fechados corrigem-se sozinhos; nas respostas escritas, a pessoa confirma as ideias que lá estão (`pronex_study/js/instr/prova.js`). **Ensaio novo:** `prova.mjs`.
 - **174 perguntas novas do nível 3:** Python 50, Modelação 3D 46, História da Cultura e das Artes 30, Desenho A 26 e Filosofia 22. Todas as matérias passam a ter pelo menos 25 %.
