@@ -20,6 +20,32 @@ Os testes correm `gerar.mjs --ver` e falham se um tópico com exercícios não t
 
 Código e comandos ficam entre linhas com três acentos graves. As partes e os exemplos aparecem pela ordem em que são escritos.
 
+## O esquema de uma aula (9.10)
+
+Cada aula pode ter um esquema, em `esquemas/<disciplina>.txt`. O `gerar.mjs` junta-o à aula e a app desenha-o (`js/esquema.js`, `css/esquema.css`). É texto a sério: lê-se, ouve-se, amplia-se e os nomes tapam-se para treinar de memória.
+
+```
+@c-id-do-topico forma Título do esquema      «mono» antes do título põe os nomes em letra de código
+nome | nota                                  até 88 letras cada; a nota é a pista que fica quando o nome está tapado
+= remate                                     uma frase por baixo (opcional)
+```
+
+| Forma | Para quê | Linhas |
+|---|---|---|
+| `fluxo` | passos por ordem | `nome \| nota`; um terceiro campo dá a forma do fluxograma: `oval`, `dado`, `losango`, `rect` |
+| `ciclo` | passos que recomeçam | igual ao fluxo |
+| `soma` | partes que dão um resultado | a última linha começa por `= ` |
+| `arvore` | uma coisa e os seus tipos | a raiz; `- ` para cada ramo; `-- ` para o que está dentro dele |
+| `lados` | comparar duas coisas | `esquerda \| direita`; a primeira linha são os títulos |
+| `cruz` | dois critérios cruzados | títulos das colunas, títulos das linhas e quatro linhas `nome \| nota` |
+| `linha` | datas | `data \| nome \| nota` |
+| `escala` | de uma ponta à outra | as duas pontas e depois os graus |
+| `camadas`, `estratos` | uma pirâmide; camadas do mesmo tamanho | de cima para baixo |
+| `dentro` | uma coisa dentro da outra | de fora para dentro |
+| `frase` | uma frase, conta ou linha de código por peças | `peça \| o que é` |
+
+Só entra o que a aula já diz. Escolhe-se a forma pela relação entre as ideias, e não pelo aspeto.
+
 ## Regras
 
 - Português de Portugal; na disciplina de Inglês, os exemplos são em inglês britânico.
@@ -85,6 +111,11 @@ Os exercícios estão em `99-psicologia.txt` e `99-desenho.txt`; os tópicos nov
 ```
 
 As zonas de cada figura (nome, onde ficam, contorno e número) estão em `zonas.json`, que os programas de `comum/_fabrico/` escrevem. O texto «onde fica» lê-se antes de responder: não pode ter o nome da zona. O `validar-conteudo.mjs` confirma isso e a distância entre os números.
+
+## Antes e depois no Blender (9.10)
+
+Os exercícios estão em `910-modelacao3d.txt`, no mesmo formato, com as figuras `bl-*` (`comum/_fabrico/figuras/antesdepois.py`). Compilam-se a partir da 9.9 publicada: `V=910 BASE=8c58fc2 python3 compila.py modelacao3d 910-modelacao3d.txt`.
+Nas figuras de quatro imagens, as zonas chamam-se `p1` a `p4` (em cima à esquerda, em cima à direita, em baixo à esquerda, em baixo à direita).
 
 ## Prova simulada (9.8)
 

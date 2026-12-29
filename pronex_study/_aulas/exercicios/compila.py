@@ -67,7 +67,7 @@ def novo(tipo,niv,en):
         if dados: it['dados']=dados
         if zona: it['z']=zona
         if depois: it['depois']=depois
-        if int(VER)>=99: it['ad']='9.9'   # não conta para dizer que um tópico já feito deixou de estar feito
+        if int(VER)>=99: it['ad']='9.9' if VER=='99' else VER[0]+'.'+VER[1:]   # não conta para dizer que um tópico já feito deixou de estar feito
         zona=depois=None; img=dados=None; mod['itens'].append(it)
         for c in con: conc[c]['itens'].append(i)
         tot.append(it)

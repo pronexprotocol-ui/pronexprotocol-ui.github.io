@@ -1,0 +1,96 @@
+// Esquemas das aulas de Psicologia. O formato está em ../LEIA-ME.md
+@c-ps-genes soma Do que herdas ao que se vê
+Genótipo | os genes que herdaste
+Meio | alimentação, família, escola, experiências
+= Fenótipo | o que se vê: o corpo e o comportamento
+
+@c-ps-inacab lados Nascer pronto ou nascer por acabar
+Potro | Bebé humano
+Anda horas depois de nascer | Demora cerca de um ano a andar
+Traz comportamentos já definidos | Traz sobretudo a capacidade de aprender
+= O que não vem definido completa-se com a cultura.
+
+@c-ps-neuro arvore As duas partes do sistema nervoso
+Sistema nervoso
+- Central | recebe, trata e decide
+-- Encéfalo | dentro do crânio
+-- Medula espinal | dentro da coluna
+- Periférico | liga o centro ao resto do corpo
+-- Nervos sensitivos | levam a informação dos sentidos ao centro
+-- Nervos motores | levam as ordens aos músculos
+
+@c-ps-ver-neuronio fluxo O percurso da mensagem
+Dendrites | recebem os sinais
+Corpo celular | junta-os e, passado o limiar, dispara
+Axónio | leva o impulso para longe
+Terminais | libertam o neurotransmissor
+Fenda sináptica | o neurotransmissor chega ao neurónio seguinte
+
+@c-ps-cortex lados Cada lado comanda o lado oposto
+Hemisfério esquerdo | Hemisfério direito
+Move o lado direito do corpo | Move o lado esquerdo do corpo
+Pesa mais na linguagem, na maioria das pessoas | 
+= Os dois trabalham em conjunto.
+
+@c-ps-ver-cerebro arvore O mapa, por fora e por dentro
+O que está na cabeça
+- Por fora
+-- Lobo frontal | planear e decidir
+-- Lobo parietal | tato e espaço
+-- Lobo temporal | sons e vozes
+-- Lobo occipital | visão
+- Por dentro
+-- Tálamo | distribui a informação dos sentidos
+-- Hipocampo | forma recordações novas
+-- Amígdala | dá o alarme perante o perigo
+-- Corpo caloso | liga os dois hemisférios
+
+@c-ps-percec fluxo Da luz até «é um rosto»
+Estímulo | a luz chega ao olho
+Sensação | a retina recebe-a
+Perceção | o cérebro interpreta: «é um rosto»
+
+@c-ps-memoria fluxo Os três momentos da memória
+Codificação | transformar para poder guardar
+Armazenamento | conservar
+Recuperação | ir buscar quando é preciso
+
+@c-ps-condic cruz O que faz um comportamento aumentar ou diminuir
+Dá-se algo | Retira-se algo
+Aumenta | Diminui
+Reforço positivo | recebe-se algo agradável
+Reforço negativo | tira-se algo desagradável
+Punição por adição | segue-se algo desagradável
+Punição por subtração | perde-se algo agradável
+= Quando deixa de haver consequência, o comportamento desaparece aos poucos: é a extinção.
+
+@c-ps-social-ap fluxo Aprender um passo de dança por um vídeo
+Atenção | reparar nos movimentos do modelo
+Retenção | guardar a sequência na memória
+Reprodução | conseguir executá-la
+Motivação | ter uma razão para o fazer
+
+@c-ps-emocao arvore As três componentes do medo
+Medo
+- Fisiológica | o coração acelera
+- Cognitiva | avalias a situação como perigosa
+- Comportamental | a cara muda, a voz treme, ou foges
+
+@c-ps-motiv camadas A pirâmide de Maslow
+Autorrealização | desenvolver o próprio potencial
+Estima | reconhecimento e confiança em si
+Pertença | amigos, família, grupo
+Segurança | casa e estabilidade
+Fisiológicas | comer e dormir
+
+@c-ps-vinc ciclo A figura de vinculação como base segura
+Exploração | a criança afasta-se para conhecer
+Perigo ou cansaço | sente que precisa de proteção
+Regresso | volta para junto de quem cuida dela
+Conforto | acalma-se e ganha confiança
+
+@c-ps-ainsw arvore Do cuidador ao estilo de vinculação
+Como responde o cuidador
+- Segura | repara nos sinais e responde bem
+- Evitante | rejeita ou ignora o pedido de conforto
+- Ambivalente | umas vezes responde, outras não

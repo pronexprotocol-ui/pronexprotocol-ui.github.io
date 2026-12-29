@@ -1,0 +1,74 @@
+@m-vve arvore De todos os inscritos aos votos que contam
+Inscritos | podiam votar
+- Votantes | foram votar
+-- Votos validamente expressos | escolheram alguém: são estes que decidem
+-- Votos brancos | o boletim não tem marca
+-- Votos nulos | têm uma marca que não vale
+- Abstenção | não foram votar
+
+@m-abst soma Duas partes do mesmo todo
+Participação | quem foi votar
+Abstenção | quem não foi
+= 100 % | todos os inscritos
+
+@m-pctc frase A conta, peça a peça
+1940 | votos do candidato
+÷ 4850 | total dos votos validamente expressos
+× 100 | para dar em percentagem
+= 40 % | o resultado
+
+@m-maj lados Mais do que cada um, ou mais do que todos juntos
+Maioria simples | Maioria absoluta
+Mais votos do que cada um dos outros | Mais votos do que todos os outros juntos
+Pode ficar abaixo de metade | Passa metade dos VVE
+
+@m-simples fluxo Só conta o primeiro lugar
+Olha para a linha do 1.º | tapa as outras
+Soma por candidato | A tem 12; B tem 9 + 8 = 17
+Compara | 17 é mais do que 12: ganha B
+
+@m-borda fluxo Todos os lugares dão pontos
+Dá pontos a cada lugar | com 3 candidatos: 3, 2 e 1
+Multiplica | votos da coluna × pontos do lugar
+Soma | tudo o que cada candidato juntou
+Compara | ganha quem tiver mais pontos
+
+@m-menos fluxo Só conta o último lugar
+Olha para a última linha | tapa as outras
+Soma por candidato | C tem 12 + 8 = 20; A tem 9
+Compara | 20 é o maior: C é o menos desejado
+
+@m-cond fluxo Um frente a frente de cada vez
+Escolhe dois candidatos | tapa os outros
+Vê cada coluna | o voto vai para o que está mais acima
+Soma | vê quem ganha este confronto
+Repete com outro par | até os fazeres todos
+Vencedor de Condorcet | ganha a todos os outros, se houver algum
+
+@m-hondt fluxo Entregar os lugares um a um
+Divide | cada votação por 1, 2, 3…
+Ordena | os quocientes, do maior para o menor
+Entrega | um lugar a cada um dos maiores
+Para | quando acabarem os lugares
+
+@m-sl lados Mudam os divisores, muda o resultado
+Hondt | Sainte-Laguë
+Divide por 1, 2, 3… | Divide por 1, 3, 5…
+Favorece as listas grandes | Ajuda as listas pequenas
+
+@m-falta fluxo Quantos votos faltaram à lista C?
+Último quociente escolhido | 200
+C tem de o ultrapassar | precisa de 201
+C já tem | 150
+Faltam | 201 − 150 = 51 votos
+
+@m-liq fluxo Do contrato à conta
+Salário bruto | base mais subsídio de alimentação
+Segurança Social | tira 11 % do salário base
+IRS | tira a sua percentagem do salário base
+Salário líquido | o que cai na conta
+
+@m-hora frase Quanto vale uma hora
+1040 × 12 | o que ganhas num ano
+÷ (52 × 40) | as horas que trabalhas num ano
+= 6 € | o que vale cada hora

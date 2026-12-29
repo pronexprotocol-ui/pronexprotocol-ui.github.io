@@ -1,0 +1,98 @@
+@c-fil-questoes arvore Que tipo de pergunta é?
+Como se responde
+- Questão empírica | a recolher dados: «Quantas pessoas mentem por dia?»
+- Questão filosófica | a argumentar: «Mentir é sempre errado?»
+
+@c-fil-problema-tese fluxo Da pergunta à discussão
+Problema | a pergunta em aberto
+Tese | a resposta que se defende
+Argumento | as razões a favor
+Objeção | uma razão contra
+Contra-argumento | um argumento completo pela tese contrária
+
+@c-fil-definicoes lados Uma definição falha de duas maneiras
+Demasiado ampla | Demasiado estreita
+Deixa entrar o que não devia | Deixa de fora o que devia entrar
+«Ave é um animal que voa» inclui o morcego | «Ave é um animal que voa» exclui o pinguim
+= Um só contraexemplo chega para a deitar abaixo.
+
+@c-fil-argumento frase As peças de um argumento
+Todos os seres humanos são mortais. | 1.ª premissa
+Sócrates é humano. | 2.ª premissa
+Logo, | indicador de conclusão
+Sócrates é mortal. | conclusão
+
+@c-fil-validade cruz Validade é uma coisa, verdade das premissas é outra
+Premissas todas verdadeiras | Alguma premissa falsa
+Forma válida | Forma inválida
+Sólido | a conclusão é verdadeira
+Válido, mas não sólido | a conclusão pode ser falsa
+Inválido | a conclusão pode ser falsa
+Inválido | a conclusão pode ser falsa
+
+@c-fil-cogencia dentro Três exigências, umas dentro das outras
+Válido | se as premissas forem verdadeiras, a conclusão também é
+Sólido | além disso, as premissas são mesmo verdadeiras
+Cogente | além disso, dá razões a quem ainda duvida
+
+@c-fil-indutivos escala A força tem graus
+Fraco | Forte
+Uma pessoa | «O meu primo gostou, toda a gente vai gostar»
+Muitas pessoas, todas parecidas | «500 alunos da minha escola gostaram»
+Muitas pessoas, de todo o género | «1000 pessoas de todo o país, escolhidas ao acaso, gostaram»
+
+@c-fil-falacias arvore Onde está o truque?
+Falácia informal
+- Nas opções
+-- Falso dilema | só duas saídas, quando há mais
+- Na outra pessoa
+-- Espantalho | deforma a tese dela para a atacar
+-- Ad hominem | ataca-a a ela, e não às razões
+- Nas razões
+-- Apelo ilegítimo à autoridade | quem é citado não é especialista
+-- Falsa causa | toma uma coincidência por causa
+-- Derrapagem | cada passo fica por justificar
+
+@c-fil-quadrado cruz O quadrado da oposição
+Afirma | Nega
+Universal | Particular
+A | Todo o S é P
+E | Nenhum S é P
+I | Algum S é P
+O | Algum S não é P
+= Em diagonal estão as contraditórias: A com O, E com I.
+
+@c-fil-contraditoria lados A negação exata
+O que se diz | A contraditória
+Todos mentem | Pelo menos um não mente
+Ninguém mente | Pelo menos um mente
+= Para negar «todos» chega um que não.
+
+@c-fil-conectivas arvore Quando é que a fórmula é falsa?
+É falsa…
+- ¬P | quando P é verdadeira
+- P ∧ Q | quando pelo menos uma é falsa
+- P ∨ Q | só quando as duas são falsas
+- P → Q | só com P verdadeira e Q falsa
+- P ↔ Q | quando têm valores diferentes
+
+@c-fil-formalizar lados Do português para a lógica
+Em português | Em símbolos
+Se P, Q | P → Q
+P só se Q | P → Q
+P se Q | Q → P
+P se e só se Q | P ↔ Q
+Nem P nem Q | ¬P ∧ ¬Q
+
+@c-fil-inferencias cruz Duas formas certas e dois enganos parecidos
+Afirma | Nega
+Válida | Falácia
+Modus ponens | se P, Q; P; logo, Q
+Modus tollens | se P, Q; não Q; logo, não P
+Afirmação do consequente | se P, Q; Q; logo, P
+Negação do antecedente | se P, Q; não P; logo, não Q
+
+@c-fil-la-problema lados Duas ideias que se confundem
+Determinismo | Fatalismo
+O futuro resulta do passado e das leis da natureza | O resultado acontece faças o que fizeres
+O que fazes conta: é parte da cadeia de causas | O que fazes não muda nada

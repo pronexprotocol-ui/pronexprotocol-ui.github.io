@@ -1,0 +1,76 @@
+@c-perguntas lados Duas perguntas diferentes
+Como? | Para quê?
+«Como apareceu a vida?» | «Para que vivo?»
+Procura causas e factos | Procura sentido
+A ciência ajuda | Há respostas religiosas e não religiosas
+
+@c-dignidade arvore Imagem de Deus: três leituras
+Onde está a imagem de Deus?
+- Estrutural | em capacidades, como a razão e a vontade
+- Relacional | na relação com Deus e com os outros
+- Funcional | em representar Deus a cuidar da criação
+
+@c-pecado fluxo O percurso descrito em Tiago 1.13-15
+Desejo | ser tentado ainda não é pecar
+Consentimento | a vontade diz que sim
+Ato | o pecado acontece
+
+@c-revelacao lados Duas formas de Deus se dar a conhecer
+Revelação geral | Revelação especial
+Para todos | A pessoas concretas
+Pela criação e pela consciência | Na história de Israel, nos profetas e em Cristo
+Sl 19.1; Rm 1.20 | Hb 1.1-2
+
+@c-autoridade lados O que mede e o que é medido
+Norma normans | Norma normata
+A Escritura | Credos e confissões
+Mede e não é medida | Valem enquanto concordam com ela
+= A Igreja Católica junta a Tradição e o Magistério.
+
+@c-canone arvore Quatro critérios para reconhecer um livro
+Este livro pertence ao cânone?
+- Apostolicidade | vem dos apóstolos ou de quem andou com eles
+- Ortodoxia | concorda com a fé recebida
+- Catolicidade | é lido em muitas igrejas
+- Antiguidade | é da época apostólica
+
+@c-texto linha As divisões chegaram muito depois do texto
+Início do século XIII | Capítulos | Estêvão Langton
+1551 | Versículos do Novo Testamento | Robert Estienne
+
+@c-leitura fluxo Três perguntas, por esta ordem
+Na época | o que queria dizer aos primeiros leitores?
+Na Bíblia toda | que lugar tem?
+Hoje | o que muda na vida de quem lê?
+
+@c-pentateuco fluxo O fio dos cinco livros
+Génesis | a família
+Êxodo | a libertação
+Levítico | viver diante do Deus santo
+Números | o deserto
+Deuteronómio | a renovação da aliança
+
+@c-lei fluxo Primeiro a libertação, depois a lei
+Libertação | Deus tira o povo do Egito
+Aliança | «Eu sou o Senhor teu Deus»
+Mandamentos | a resposta de quem já foi libertado
+
+@c-historicos ciclo O ciclo do livro de Juízes
+Infidelidade | o povo afasta-se de Deus
+Opressão | outro povo domina-o
+Clamor | pede ajuda a Deus
+Libertador | Deus levanta um juiz
+Paz | dura algum tempo
+= Cada volta é pior do que a anterior.
+
+@c-arqueologia linha Da queda ao regresso
+722 a.C. | Cai o Reino do Norte | perante a Assíria
+587/586 a.C. | Cai Jerusalém | destruída pela Babilónia
+538 a.C. | Ciro permite o regresso | a política persa para os povos exilados
+Depois | O segundo templo | com Esdras e Neemias
+
+@c-poeticos arvore O que faz a segunda linha?
+Paralelismo
+- Sinonímico | repete a ideia da primeira
+- Antitético | diz o contrário
+- Sintético | completa-a

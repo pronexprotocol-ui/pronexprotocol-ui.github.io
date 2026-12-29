@@ -174,6 +174,40 @@ Feitos por código para a PRONEX (`comum/_fabrico/desenhos.py`): a perspetiva é
 | `des-visada-ok.svg` | Modelo e desenho, medidos por visada (certo ou completo) |
 | `des-visada.svg` | Modelo e desenho, medidos por visada |
 
+## Imagens feitas no Blender para Modelação 3D (9.10)
+
+Modelos da PRONEX, feitos com `comum/_fabrico/figuras/antesdepois.py`. A cabeça de macaco é a Suzanne, a malha de teste que vem com o Blender.
+
+| Ficheiro | O que mostra |
+|---|---|
+| `bl-apoio.webp` | O mesmo modificador, com e sem arestas de apoio |
+| `bl-array.webp` | Array |
+| `bl-bevel.webp` | Bevel com quatro segmentos |
+| `bl-boo4.webp` | Os três modos do Boolean |
+| `bl-bridge.webp` | De dois contornos a um tubo |
+| `bl-caixa.webp` | Do cubo à caixa |
+| `bl-diss4.webp` | Quatro operações na mesma chapa |
+| `bl-escala.webp` | O mesmo Bevel, com e sem a escala aplicada |
+| `bl-extrude.webp` | Extrude de uma face |
+| `bl-inset.webp` | Inset de uma face |
+| `bl-lente.webp` | A mesma cena, com 16 mm e com 100 mm |
+| `bl-lod4.webp` | Quatro níveis de detalhe |
+| `bl-loop.webp` | Dois cortes em anel |
+| `bl-luz.webp` | A mesma luz, em dois tamanhos |
+| `bl-mat4.webp` | Metallic e Roughness |
+| `bl-mirror.webp` | Mirror |
+| `bl-monte.webp` | O mesmo vértice, subido de duas maneiras |
+| `bl-normais.webp` | Face Orientation ligado |
+| `bl-pilha.webp` | Bevel e Boolean por ordens diferentes |
+| `bl-porta.webp` | A mesma rotação, com a origem em sítios diferentes |
+| `bl-smooth.webp` | A mesma malha, duas maneiras de a ver |
+| `bl-solidify.webp` | Solidify |
+| `bl-spin.webp` | Do perfil ao jarro |
+| `bl-sub4.webp` | Quatro caminhos a partir de um cubo |
+| `bl-topo4.webp` | Quatro malhas para verificar |
+| `bl-tres.webp` | De uma luz a três |
+| `bl-uv.webp` | Xadrez de teste |
+
 ## Para juntar uma imagem
 
 1. Confirmar que o autor morreu há mais de 70 anos e que a obra é plana (pintura, gravura, mosaico, fresco).

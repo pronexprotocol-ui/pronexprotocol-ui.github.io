@@ -173,3 +173,191 @@ Tens um milhão de nomes por ordem alfabética. Queres saber se «Tomás» lá e
 - 500 000 :: É a média de ir um a um.
 - 1000 :: É a raiz quadrada de um milhão. Cortar a meio é muito mais rápido.
 = Só funciona porque a lista está ordenada. É assim que procuras num dicionário de papel.
+
+@py-15 c-traceback 1
+# O total que só conta o último
+O programa devia somar todos os preços:
+  def total(precos):
+      for p in precos:
+          soma = 0
+          soma += p
+      return soma
+Com [4, 10, 6], devolve 6 em vez de 20.
+? O que está errado?
++ soma = 0 está dentro do ciclo. :: A cada volta, a soma volta a zero. Fica só o último preço. Tem de estar antes do for.
+- return soma está fora do ciclo. :: Está certo. Dentro do ciclo, o programa acabava à primeira volta e devolvia 4.
+- Falta converter p com int(p). :: Os preços já são números inteiros.
+- O for salta os dois primeiros valores. :: O ciclo passa por todos. O que se perde é a soma.
+= Põe um print(p, soma) no fim do ciclo. Três linhas mostram o erro.
+
+@py-16 c-fstrings 1
+# «Tens 18 anos»
+Escreves:
+  idade = 18
+  print("Tens " + idade + " anos")
+O Python responde: TypeError: can only concatenate str (not "int") to str.
+? Qual é a maneira mais simples de corrigir?
++ print(f"Tens {idade} anos") :: A f-string converte o valor em texto. Não é preciso juntar pedaços com +.
+- print("Tens " + int(idade) + " anos") :: idade já é inteiro. O que falta é texto: str(idade).
+- print("Tens idade anos") :: Escreve a palavra «idade», e não o valor.
+- print("Tens " + "idade" + " anos") :: Também escreve a palavra «idade».
+= Lê a última linha do erro: diz o que tentaste juntar, texto com um inteiro.
+
+@py-17 c-aritmetica 2
+# Pacotes de cinco
+Há 17 maçãs para pôr em sacos de 5. Queres saber quantos sacos ficam cheios e quantas maçãs sobram.
+? Que contas fazes?
++ 17 // 5 e 17 % 5 :: Dá 3 sacos cheios e sobram 2. // é a divisão inteira e % é o resto.
+- 17 / 5 e 17 % 5 :: 17 / 5 dá 3.4. Não há 3,4 sacos cheios.
+- 17 // 5 e 17 / 5 :: A segunda dá 3.4, e não o que sobra.
+- 17 % 5 e 17 // 5 :: São as contas certas pela ordem trocada: dá 2 sacos e sobram 3.
+= O mesmo par serve para passar segundos a minutos: 200 // 60 e 200 % 60.
+
+@py-18 c-listas 2
+# A lista que desapareceu
+Queres mostrar os nomes por ordem alfabética:
+  nomes = ["Ana", "Rui", "Eva"]
+  nomes = nomes.sort()
+  print(nomes)
+Aparece None.
+? Porquê?
++ sort() ordena a própria lista e devolve None. :: Ao escreveres nomes = nomes.sort(), trocaste a lista por None. Basta nomes.sort(), ou nomes = sorted(nomes).
+- A lista só tem três nomes, e sort() precisa de mais. :: sort() funciona com qualquer tamanho, até com uma lista vazia.
+- Os nomes têm maiúsculas, e isso impede a ordenação. :: As maiúsculas podem mudar a ordem, mas não a impedem.
+- Falta escrever return antes de sort(). :: return só se usa dentro de uma função.
+= Os métodos que mudam a lista (sort, append, reverse) devolvem None. sorted() devolve uma lista nova.
+
+@py-19 c-parametros 3
+# O carrinho partilhado
+Uma loja usa esta função:
+  def junta(artigo, carrinho=[]):
+      carrinho.append(artigo)
+      return carrinho
+A primeira cliente chama junta("livro") e recebe ["livro"]. A segunda chama junta("caneta") e recebe ["livro", "caneta"].
+? O que aconteceu?
++ A lista por omissão é criada uma só vez, e as chamadas partilham-na. :: Usa carrinho=None e, dentro da função, cria uma lista nova quando for None.
+- append() acrescenta sempre a todas as listas do programa. :: Só acrescenta à lista em que é chamado. Aqui, é sempre a mesma.
+- A função devia devolver uma cópia do artigo. :: O artigo está certo. O que se partilha é o carrinho.
+- As duas clientes têm de usar nomes de função diferentes. :: A função pode ser a mesma, se cada chamada tiver a sua lista.
+= Regra para levar: nunca uses uma lista ou um dicionário como valor por omissão.
+
+@py-20 c-conjuntos 2
+# Quem foi às duas aulas
+Tens dois conjuntos com os nomes de quem foi à aula de segunda e à de quarta:
+  seg = {"Ana", "Rui", "Eva", "Tó"}
+  qua = {"Rui", "Eva", "Zé"}
+? Como sabes quem foi às duas?
++ seg & qua :: É a interseção: Rui e Eva.
+- seg | qua :: É a união: toda a gente que foi a pelo menos uma.
+- seg - qua :: É a diferença: quem foi só na segunda, Ana e Tó.
+- seg + qua :: Os conjuntos não se somam com +. Dá TypeError.
+= Com listas, precisavas de um ciclo e de um if. Com conjuntos, é um sinal.
+
+@py-21 c-json-ficheiros 2
+# O jogo que esquece tudo
+O teu jogo guarda os pontos num dicionário. Quando fechas o programa e o voltas a abrir, os pontos estão a zero.
+? O que falta?
++ Gravar o dicionário num ficheiro ao sair e lê-lo ao entrar. :: json.dump escreve e json.load lê. As variáveis só existem enquanto o programa corre.
+- Usar uma variável global para os pontos. :: Uma global também desaparece quando o programa acaba.
+- Trocar o dicionário por uma lista. :: As listas também ficam só na memória.
+- Pôr um while True à volta do programa. :: Só ajudava se nunca fechasses o programa.
+= Na primeira vez, o ficheiro ainda não existe. Trata disso com try e FileNotFoundError.
+
+@py-22 c-logicos 2
+# Quem entra no concerto?
+Entra quem tem 18 anos ou mais. Quem tem 16 ou 17 entra com autorização.
+? Que condição está certa?
++ idade >= 18 or (idade >= 16 and autorizado) :: Basta uma das duas: ser adulto, ou ter 16 e estar autorizado.
+- idade >= 18 and (idade >= 16 or autorizado) :: Com and, quem tem 17 fica sempre de fora.
+- idade >= 16 or autorizado :: Deixa entrar quem tem 16 sem autorização, e um autorizado de 10 anos.
+- idade >= 16 and autorizado :: Um adulto sem autorização ficava à porta.
+= Testa com quatro pessoas: 20 sem papel, 17 com papel, 17 sem papel e 15 com papel.
+
+@py-23 c-classe 3
+# O dinheiro que aparece na conta errada
+A Ana deposita 50 euros, e o movimento aparece também na conta do Rui:
+  class Conta:
+      movimentos = []
+      def __init__(self, dono):
+          self.dono = dono
+      def deposita(self, valor):
+          self.movimentos.append(valor)
+? O que tens de mudar?
++ Criar a lista em __init__: self.movimentos = [] :: Escrita fora, a lista é da classe, e todas as contas usam a mesma. Em __init__, cada conta tem a sua.
+- Tirar self de self.movimentos.append(valor) :: Sem self, o Python não encontra movimentos e dá NameError.
+- Dar um nome diferente a cada objeto. :: Já têm: um para a Ana e outro para o Rui. A lista é que é a mesma.
+- Trocar append por extend. :: extend espera uma lista. E o problema de partilhar continuava.
+= Pergunta para cada variável: é de todos os objetos ou é deste?
+
+@py-24 c-recursao 2
+# A função que nunca pára
+Escreves o fatorial:
+  def fatorial(n):
+      return n * fatorial(n - 1)
+Ao chamar fatorial(4), aparece RecursionError.
+? O que falta?
++ Um caso base: devolver 1 quando n é 1 ou menos. :: Sem ele, a função passa pelo 0 e continua nos negativos, até o Python a parar.
+- Um ciclo for à volta do return. :: O ciclo não diz à função quando deve deixar de se chamar.
+- Mais memória para o Python. :: Com mais memória, demorava mais a dar o mesmo erro.
+- Escrever fatorial(n) em vez de fatorial(n - 1). :: Ficava pior: o número nem sequer diminuía.
+= Antes de escreveres a parte que se repete, escreve a parte que acaba.
+
+@py-25 c-compreensoes 2
+# Só as positivas
+Tens as notas [7, 12, 15, 9, 18] e queres uma lista só com as que são 10 ou mais.
+? Que linha a cria?
++ [n for n in notas if n >= 10] :: Percorre as notas e guarda as que passam no teste: [12, 15, 18].
+- [n >= 10 for n in notas] :: Cria uma lista de True e False, uma por nota.
+- [n for n in notas] >= 10 :: Compara uma lista com um número. Dá TypeError.
+- [if n >= 10: n for n in notas] :: O if vem no fim e não leva dois pontos. Dá SyntaxError.
+= Lê em voz alta: «n, para cada n nas notas, se n for 10 ou mais».
+
+@py-26 c-geradores 3
+# A segunda vez vem vazia
+Uma função com yield lê as linhas de um ficheiro enorme. Contas as linhas e funciona. A seguir procuras uma palavra no mesmo gerador, e não encontras nada, embora ela lá esteja.
+? Porquê?
++ Um gerador só se percorre uma vez, e a contagem gastou-o. :: Chama a função outra vez para teres um gerador novo, ou faz as duas coisas na mesma volta.
+- A palavra está escrita com maiúsculas. :: Podia acontecer, mas aqui o ciclo nem chega a correr.
+- yield guarda só a última linha do ficheiro. :: Entrega as linhas uma a uma, por ordem.
+- Os geradores não funcionam com ficheiros grandes. :: É para isso que servem melhor: não carregam tudo na memória.
+= Se precisas dos dados duas vezes e cabem na memória, guarda-os numa lista.
+
+@py-27 c-regex 2
+# O código do cacifo
+Um código de cacifo tem três letras minúsculas e dois algarismos, sem mais nada: abc12.
+? Que expressão aceita só estes códigos, com re.fullmatch?
++ [a-z]{3}\d{2} :: Três letras de a a z e dois algarismos. fullmatch obriga a usar o texto todo.
+- [a-z]+\d+ :: Aceita um ou mais de cada: a1 e abcdef12345 também passavam.
+- [a-z]{2}\d{3} :: Trocou as quantidades: aceita ab123.
+- [abc]{3}[12]{2} :: Só aceita as letras a, b e c e os algarismos 1 e 2.
+= Experimenta sempre com um código certo e com três errados, cada um com um defeito diferente.
+
+@py-28 c-raise 2
+# A idade de duzentos anos
+Uma função regista a idade de um utilizador. Alguém escreve 200, e o programa guarda-a sem dizer nada. Só se dá pelo erro um mês depois.
+? O que deve fazer a função?
++ Lançar um ValueError que diga qual é o problema. :: raise ValueError("idade fora do intervalo") pára ali. Quem chamou decide o que fazer.
+- Devolver -1 e esperar que alguém repare. :: Quem não verificar guarda -1 como idade.
+- Mudar para 120, que é o máximo possível. :: Inventa um dado. É pior do que recusar.
+- Pôr try e except: pass à volta de tudo. :: Esconde o erro, que é o que já estava a acontecer.
+= Um erro que aparece logo, com uma frase clara, custa cinco minutos. Um mês depois custa dias.
+
+@py-29 c-git 2
+# «trabalho_final_v3_mesmo_final.py»
+Quatro colegas fazem um projeto e trocam ficheiros por mensagem. Já há sete versões, e ninguém sabe qual tem a correção de ontem.
+? O que resolve o problema de raiz?
++ Um repositório Git, com um commit por alteração e uma mensagem clara. :: Há um só projeto, com a história toda. Vê-se quem mudou o quê e volta-se atrás.
+- Combinar que só um colega pode escrever código. :: Evita versões diferentes, mas três pessoas ficam paradas.
+- Pôr a data no nome de cada ficheiro. :: Sabe-se quando foi, mas continua a haver sete ficheiros para juntar à mão.
+- Guardar todas as versões numa pasta partilhada. :: Junta os ficheiros, mas não as alterações de cada um.
+= Uma boa mensagem de commit completa a frase: «Se aplicares isto, vai…».
+
+@py-30 c-etica 2
+# O programa que escolhe candidatos
+Uma empresa treina um programa com os currículos de quem contratou nos últimos dez anos. Quase todos eram homens. O programa passa a dar notas mais baixas às candidaturas de mulheres.
+? O que explica o resultado?
++ Os dados de treino traziam o desequilíbrio, e o programa aprendeu-o. :: Um modelo repete os padrões que vê. Se a história foi injusta, a previsão também é.
+- O programa tem opiniões sobre homens e mulheres. :: Não tem opiniões. Tem contas feitas sobre os exemplos que lhe deram.
+- Faltavam mais exemplos do mesmo tipo. :: Mais exemplos iguais reforçavam o mesmo padrão.
+- É um erro de sintaxe no código. :: O código corre bem. O problema está nos dados e em quem não os verificou.
+= Antes de usares um modelo com pessoas, compara os resultados por grupo. E deixa sempre alguém responsável pela decisão.

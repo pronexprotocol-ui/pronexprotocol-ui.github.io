@@ -17,6 +17,7 @@ O desenho atual é o da 9.5 (27-12-2026): figuras 3D de cor sólida com muito po
 | `figuras/anatomia.py` | o cérebro das perguntas de Psicologia (lobos, áreas, interior, visto de cima), a partir do modelo BodyParts3D, que se descarrega à parte (`BP3D=pasta dos STL`), e um mapa com uma cor por zona | `comum/obras/cer-*.webp` |
 | `figuras/neuronio.py` | o neurónio e a sinapse, modelados aqui, com o mesmo mapa de zonas | `comum/obras/neuronio.webp`, `sinapse.webp` |
 | `zonas.py` | lê os mapas, tira o contorno de cada zona e põe o número no sítio (`python3 zonas.py pasta-das-imagens`) | `pronex_study/_aulas/exercicios/zonas.json` |
+| `figuras/antesdepois.py` | as 27 imagens de Modelação 3D com o antes e o depois, ou com quatro resultados (`python3 antesdepois.py PASTA` e depois `junta PASTA`); as contagens verdadeiras ficam em `contagens.json` | `comum/obras/bl-*.webp` e o mesmo `zonas.json` |
 | `desenhos.py` | os 51 desenhos de Desenho A, calculados com a perspetiva certa; o erro é sempre um só e está escrito no código | `comum/obras/des-*.svg` e o mesmo `zonas.json` |
 | `icone_app.py` | os ícones da app e do separador, a partir do logótipo verdadeiro | `comum/marca/`, `favicon.ico` |
 | `dicionario/` | o dicionário de Inglês (`dicionario.py`) e as palavras de ligação escritas à mão (`ligacao.txt`) | `pronex_study/disc/dic/` |

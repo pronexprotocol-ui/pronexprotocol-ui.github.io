@@ -155,3 +155,164 @@ Na recolha de sangue participaram 12 dos 30 alunos do 12.º A e 15 dos 50 do 12.
 - O 12.º B, com 30% :: 15 ÷ 50 = 0,30 está certo. Mas 30% é menos do que 40%.
 - Ficaram iguais, porque a diferença é só de 3 alunos :: A diferença entre 40% e 30% não é pequena.
 = Para comparar grupos de tamanhos diferentes, usa percentagens.
+
+@mat-16 m-vve 1 Eleições
+# O referendo da escola
+A escola perguntou se o portão deve abrir à hora de almoço. Foram votar 820 alunos: 400 disseram sim, 380 disseram não, 30 votaram em branco e 10 fizeram votos nulos. O regulamento diz que o sim precisa de mais de metade dos votos validamente expressos.
+? O sim ganhou?
++ Sim: 400 em 780, que é mais de metade. :: Os brancos e os nulos saem da conta: 820 − 40 = 780. Metade são 390, e 400 passa.
+- Não: 400 em 820 não chega a metade. :: Contaste os brancos e os nulos. O regulamento só conta quem escolheu uma opção.
+- Sim: basta ter mais votos do que o não. :: Isso seria maioria simples. O regulamento pede mais de metade, e é preciso confirmar.
+- Não: os brancos juntam-se ao não. :: Um voto branco não escolheu nenhum lado. Não se pode somar a nenhum.
+= Uma só palavra no regulamento muda o resultado: «votantes» ou «votos validamente expressos».
+
+@mat-17 m-menos 2 Eleições
+# O vencedor que ninguém queria
+Vinte pessoas ordenam três filmes para a noite de cinema:
+   8 pessoas: Ação, Comédia, Terror
+   7 pessoas: Terror, Comédia, Ação
+   5 pessoas: Comédia, Terror, Ação
+Ganha o filme com mais primeiros lugares.
+? Quantas pessoas vão ver o filme de que menos gostam?
++ 12 :: Ganha o de ação, com 8 primeiros lugares. Os outros 12 puseram-no em último.
+- 8 :: São as que o puseram em primeiro. Essas ficam contentes.
+- 7 :: Esqueceste o grupo de 5, que também pôs o de ação em último.
+- 5 :: Esqueceste o grupo de 7, que também o pôs em último.
+= A comédia nunca ficou em último. Outro método de votação dava-lhe a vitória.
+
+@mat-18 m-cond 3 Eleições
+# Pedra, papel, tesoura
+24 pessoas ordenam três nomes para a banda:
+   9 pessoas: Ares, Bruma, Cinza
+   8 pessoas: Bruma, Cinza, Ares
+   7 pessoas: Cinza, Ares, Bruma
+Comparam os nomes dois a dois, a ver qual vence todos os outros.
+? O que descobrem?
++ Nenhum vence todos: Ares ganha a Bruma, Bruma a Cinza e Cinza a Ares. :: Ares–Bruma 16 a 8, Bruma–Cinza 17 a 7, Cinza–Ares 15 a 9. É o paradoxo de Condorcet.
+- Ares vence todos, porque tem mais primeiros lugares. :: Tem 9 primeiros lugares, mas perde com Cinza por 15 a 9.
+- Bruma vence todos, porque nunca fica em último. :: Fica em último no grupo de 7. E perde com Ares por 16 a 8.
+- Há empate, porque cada nome ganha uma vez. :: Cada um ganha uma vez, mas não é empate: há um círculo sem vencedor.
+= Num círculo assim, quem decide a ordem das votações pode decidir quem ganha.
+
+@mat-19 m-pctc 2 Eleições
+# Dois jornais, a mesma noite
+Votaram 1000 pessoas. Houve 50 votos brancos e nulos. A candidata Lima teve 450 votos. Um jornal escreve que ela teve 45 %. Outro escreve 47,4 %.
+? Quem se enganou?
++ Nenhum: dividiram por totais diferentes. :: 450 ÷ 1000 = 45 % dos votantes. 450 ÷ 950 = 47,4 % dos votos validamente expressos.
+- O primeiro: devia ter contado os 50 a favor dela. :: Os brancos e os nulos não são de ninguém.
+- O segundo: não há maneira de chegar a 47,4 %. :: Há: 450 a dividir por 950.
+- Os dois: a percentagem certa é 50 %. :: Para 50 % dos validamente expressos eram precisos 475 votos.
+= Uma percentagem sem dizer «de quê» está incompleta.
+
+@mat-20 m-hondt 3 Partilha
+# Juntos ou separados?
+Há 4 lugares na assembleia. A lista A tem 500 votos, a B tem 240 e a C tem 160. Usa-se o método de Hondt. A B e a C perguntam-se se deviam ter concorrido juntas, com os mesmos votos.
+? O que mudava?
++ Passavam de 1 lugar para 2. :: Separadas: 500, 250, 240 e 166,7 dão A 3, B 1, C 0. Juntas têm 400: 500, 400, 250 e 200 dão 2 a cada lado.
+- Nada: os votos são os mesmos. :: São os mesmos, mas a C tinha 160 votos que não davam nenhum lugar.
+- Ficavam com 3 lugares, por serem duas listas. :: O quarto quociente era 200, da coligação. Para um terceiro, precisavam de mais votos do que A.
+- Perdiam o lugar que a B já tinha. :: O primeiro quociente da coligação é 400, muito maior do que os 240 da B.
+= O método de Hondt favorece as listas grandes. É por isso que há coligações.
+
+@mat-21 m-sl 2 Partilha
+# Oito computadores para três escolas
+Há 8 computadores para três escolas, com 520, 260 e 60 alunos. A direção propõe duas contas. Pelo método de Hondt, a escola pequena não recebe nenhum. Pelo de Sainte-Laguë, recebe um.
+? Porque é que o segundo método lhe dá um?
++ Os divisores são 1, 3, 5, 7…, e baixam mais depressa os quocientes das grandes. :: Depois do primeiro computador, 520 passa a 173 em vez de 260. O 60 chega a tempo do sétimo lugar.
+- Começa sempre por dar um a cada escola. :: Não há essa regra. Com 20 alunos, a escola voltava a ficar sem nenhum.
+- Conta cada aluno da escola pequena a dobrar. :: Todos os alunos contam o mesmo. O que muda são os divisores.
+- Arredonda para cima a parte de cada escola. :: Não se arredonda nada: entregam-se os maiores quocientes, um a um.
+= Pelo Sainte-Laguë fica 5, 2 e 1. Pelo de Hondt, 5, 3 e 0. A escola do meio não vai gostar da troca.
+
+@mat-22 m-hora 2 Finanças
+# Qual paga melhor?
+Tens duas propostas: 1000 euros por mês com 40 horas por semana, ou 920 euros por mês com 35 horas por semana.
+? Qual paga melhor cada hora de trabalho?
++ A de 920 €, com cerca de 6,07 € por hora. :: 920 × 12 ÷ (52 × 35) = 6,07. A outra dá 1000 × 12 ÷ (52 × 40) = 5,77.
+- A de 1000 €, porque o salário é maior. :: É maior por mês, mas trabalhas mais 5 horas por semana.
+- A de 1000 €, com 6,25 € por hora. :: Dividiste por 4 semanas. Um mês tem um pouco mais: usa 12 meses e 52 semanas.
+- São iguais, porque a diferença é só de 80 €. :: Oitenta euros por mais de vinte horas por mês é pouco.
+= A melhor proposta pode ser a outra, se precisas do dinheiro ao fim do mês. Mas agora sabes quanto custa essa escolha.
+
+@mat-23 m-mtic 2 Finanças
+# A mota de três mil euros
+Uma loja anuncia: «Mota de 3000 euros por apenas 98 euros por mês, durante 36 meses.» Em letra pequena está uma comissão inicial de 120 euros.
+? Quanto custa pedir este crédito?
++ 648 € :: 36 × 98 = 3528, mais 120 de comissão, dá 3648 € no total. Menos os 3000 da mota, são 648.
+- 528 € :: Esqueceste a comissão de 120 euros.
+- 3528 € :: É a soma das prestações, e não o que o crédito custa a mais.
+- 3648 € :: É tudo o que vais pagar. Já inclui os 3000 euros da mota.
+= Faz sempre a mesma conta na loja: prestação vezes meses, mais comissões, menos o preço a pronto.
+
+@mat-24 m-max 2 Finanças
+# Cabe mais uma prestação?
+A tua irmã ganha 1500 euros por mês e já paga 210 euros de crédito. Quer comprar um carro com uma prestação de 340 euros. O banco não deixa passar dos 35 % do rendimento em prestações.
+? O que lhe dizes?
++ Que não passa: só lhe sobram 315 € por mês para prestações. :: 35 % de 1500 são 525. Menos os 210 que já paga, dá 315.
+- Que passa: 340 € são menos de 35 % de 1500. :: Esqueceste os 210 euros que já paga. Juntos, são 550, quase 37 %.
+- Que passa, porque lhe sobram 525 €. :: 525 é o limite para todas as prestações, e não só para a nova.
+- Que não passa: só lhe sobram 185 €. :: Trocaste a ordem: 525 menos 340 não responde à pergunta.
+= Com um prazo maior, a prestação desce para caber. Mas vai pagar mais juros.
+
+@mat-25 m-acerto 2 Finanças
+# Quem teve sorte com o IRS?
+A Sara e o Nuno ganham o mesmo e têm a pagar os mesmos 900 euros de IRS por ano. À Sara descontaram 1300 euros durante o ano, e recebe 400 de reembolso. Ao Nuno descontaram 900, e não recebe nada. O Nuno acha que ficou a perder.
+? Tem razão?
++ Não: os dois pagaram 900 €. :: O reembolso é dinheiro que a Sara adiantou a mais. O Nuno teve esses 400 euros no bolso durante o ano.
+- Sim: a Sara pagou menos 400 € do que ele. :: Pagou 1300 e recebeu 400. Ficou nos mesmos 900.
+- Sim: o Estado dá 400 € a quem desconta mais. :: Não dá nada: devolve o que recebeu a mais.
+- Não: o Nuno é que pagou menos. :: Descontou menos durante o ano, mas no fim pagaram o mesmo.
+= Um reembolso grande não é um prémio. É um empréstimo que fizeste ao Estado, sem juros.
+
+@mat-26 m-jc 3 Finanças
+# Mil euros debaixo do colchão
+A tua avó guarda 1000 euros numa gaveta durante 10 anos. Imagina que os preços sobem 3 % por ano, todos os anos.
+? Daqui a 10 anos, o que consegue comprar com eles?
++ O que hoje se compra com cerca de 744 €. :: Os preços ficam multiplicados por 1,03¹⁰, que é 1,344. E 1000 ÷ 1,344 dá 744.
+- O mesmo que hoje, porque continuam a ser 1000 €. :: As notas são as mesmas, mas tudo custa mais 34 %.
+- O que hoje se compra com 700 €. :: Tiraste 3 % de 1000 dez vezes. A subida acumula-se sobre preços que já subiram.
+- O que hoje se compra com 1344 €. :: Isso era se o dinheiro tivesse rendido 3 % por ano. Na gaveta não rende.
+= É o mesmo cálculo do juro composto, visto do outro lado.
+
+@mat-27 m-stmedia 1 Estatística
+# Doze nos testes, dezasseis nos trabalhos
+Numa disciplina, os testes valem 70 % e os trabalhos 30 %. Tens 12 de média nos testes e 16 nos trabalhos. Um colega diz que ficas com 14.
+? Com quanto ficas?
++ 13,2 :: 0,7 × 12 + 0,3 × 16 = 8,4 + 4,8. Os testes pesam mais e puxam a nota para baixo.
+- 14 :: Só era verdade se as duas partes valessem 50 %.
+- 14,8 :: Trocaste os pesos: deste 70 % aos trabalhos.
+- 12,6 :: Confirma a conta dos trabalhos: 30 % de 16 são 4,8.
+= Se quiseres subir para 14 sem mexer nos trabalhos, precisas de pouco mais de 13,1 nos testes. Experimenta a conta.
+
+@mat-28 m-stbox 2 Estatística
+# Duas filas para o almoço
+Mediram durante um mês o tempo de espera, em minutos, em duas cantinas:
+  Norte: mínimo 4, Q1 9, mediana 12, Q3 14, máximo 19
+  Sul:   mínimo 2, Q1 5, mediana 12, Q3 20, máximo 35
+Tens aula 20 minutos depois de entrares na fila.
+? Qual escolhes, e porquê?
++ A Norte: nunca esperaram mais de 19 minutos. :: A mediana é igual. Mas na Sul um quarto das pessoas esperou 20 minutos ou mais.
+- A Sul: o mínimo é mais baixo. :: Dois minutos aconteceu a alguém com sorte. O que te interessa é não chegar tarde.
+- Tanto faz: a mediana é a mesma. :: A mediana é igual, mas a dispersão não. É ela que mede o risco.
+- A Sul: um quarto espera 5 minutos ou menos. :: É verdade. E outro quarto espera 20 ou mais, e chega tarde.
+= Quando a média ou a mediana empatam, olha para a dispersão.
+
+@mat-29 m-stcorr 2 Estatística
+# Bombeiros a mais?
+Um estudo mostra que, quanto mais bombeiros vão a um incêndio, maiores são os estragos. O coeficiente de correlação é 0,9. Alguém propõe mandar menos bombeiros.
+? O que está errado na proposta?
++ O tamanho do incêndio explica as duas coisas. :: Um fogo grande chama mais bombeiros e causa mais estragos. A correlação não mostra que uma cause a outra.
+- Uma correlação de 0,9 é fraca. :: É forte. O erro não está no número, está na conclusão.
+- A correlação devia ser negativa: enganaram-se nas contas. :: As contas podem estar certas. Os dois valores sobem mesmo juntos.
+- Faltam dados: com mais incêndios, a ligação desaparecia. :: Com mais dados, a ligação continuava lá. A causa é que é outra.
+= Antes de concluir, procura uma terceira coisa que mexa nas duas ao mesmo tempo.
+
+@mat-30 m-stmoda 1 Estatística
+# Que números de ténis comprar?
+Uma loja vai repor um modelo de ténis e só pode encomendar muitos pares de um número. No mês passado, a média dos números vendidos foi 39,6 e a mediana 40. O número que mais se vendeu foi o 38.
+? Que medida deve usar, e porquê?
++ A moda: é o número que mais pessoas pedem. :: A pergunta é «qual se vende mais?». É isso que a moda diz.
+- A média, arredondada para 40. :: A média mistura números pequenos e grandes. Podia dar um número que ninguém calça.
+- A mediana, porque não sofre com valores extremos. :: É boa para o centro, mas não diz qual é o mais pedido.
+- Nenhuma: os números de ténis não são dados. :: São. E, neste caso, tratam-se quase como categorias.
+= A mesma lista tem três «centros». Qual é o certo depende da pergunta.

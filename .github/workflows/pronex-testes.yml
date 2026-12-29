@@ -175,6 +175,10 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node zonas.mjs
+      - name: Os esquemas das aulas veem-se inteiros, em todos os tamanhos
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node esquemas.mjs
   # O WebKit do Playwright só existe para versões de Ubuntu que ele conhece: por isso corre à parte, em 24.04.
   webkit:
     runs-on: ubuntu-24.04

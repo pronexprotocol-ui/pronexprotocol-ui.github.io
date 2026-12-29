@@ -1,0 +1,101 @@
+@c-pt-verso frase Dez sílabas métricas num verso de Camões
+Al | 1
+ma | 2
+mi | 3
+nha | 4
+gen | 5
+til | 6
+que | 7
+te | 8
+par | 9
+tis | 10, a última tónica
+te | não conta
+
+@c-pt-recursos fluxo Explicar um recurso expressivo
+Nomear | «É uma metáfora.»
+Transcrever | copiar as palavras do texto
+Explicar | dizer o que fazem ao sentido
+
+@c-pt-leitura-expressiva arvore Marcas para preparar a leitura
+No texto, a lápis
+- Uma barra | pausa curta
+- Duas barras | pausa longa
+- Sublinhado | palavra a destacar
+- Seta | subir ou descer o tom
+
+@c-pt-origem estratos As camadas da língua, da mais recente à mais antiga
+Palavras árabes | alface, almofada, azeite
+Superstrato | a língua dos suevos e dos visigodos
+Latim vulgar | o que falavam soldados, colonos e comerciantes
+Substrato | a língua que já lá estava
+
+@c-pt-fonologicos arvore O que pode acontecer a um som
+Um som
+- Entra
+-- Prótese | no início: stare > estar
+-- Epêntese | no meio
+-- Paragoge | no fim
+- Cai
+-- Aférese | no início
+-- Síncope | no meio
+-- Apócope | no fim: mare > mar
+- Muda
+-- Sonorização | lupu > lobo
+-- Palatalização | pluvia > chuva
+-- Vocalização | nocte > noite
+-- Metátese | semper > sempre
+
+@c-pt-evolucao fluxo De «dolore(m)» a «dor»
+dolore | cai o m final: apócope
+doore | cai o l entre vogais: síncope
+dore | as duas vogais iguais fundem-se: crase
+dor | cai o e final: apócope
+
+@c-pt-divergentes lados Dois caminhos contrários
+Divergentes | Convergentes
+Um étimo, várias palavras | Étimos diferentes, uma só forma
+macula deu «mágoa», «malha» e «mácula» | rivu e rideo deram «rio»
+
+@c-pt-variacao arvore Porque não falamos sempre da mesma maneira
+Variação
+- Geográfica | autocarro ou ônibus
+- Social | grupo, profissão, idade, escolaridade
+- Situacional | do informal ao formal
+- Histórica | fremoso > formoso
+
+@c-pt-rel-semanticas lados Dois testes para distinguir
+É um tipo de… | Faz parte de…
+O gato é um tipo de animal | A vela faz parte do barco
+Hipónimo e hiperónimo | Merónimo e holónimo
+
+@c-pt-campos arvore Três maneiras de juntar palavras
+O que têm em comum?
+- Campo lexical | o tema: onda, barco, areia
+- Campo semântico | são sentidos de uma só palavra: coração é órgão e bondade
+- Família de palavras | o radical: mar, marinho, maré
+
+@c-pt-amigo-amor lados Quem fala, e de quem
+Cantiga de amigo | Cantiga de amor
+Fala a donzela | Fala o trovador
+O amigo está ausente | A senhor é idealizada e distante
+Mar, fonte, mãe e amigas | Serve-a como um vassalo e sofre a coita
+
+@c-pt-escarnio lados Dizer mal de duas maneiras
+Escárnio | Maldizer
+Crítica encoberta | Crítica aberta
+Palavras de dois sentidos e ironia | Palavras duras
+Deixa adivinhar quem é | Muitas vezes diz o nome
+
+@c-pt-fernao-lopes arvore Como nos faz ver a cena
+A arte de narrar
+- Povo | é uma personagem coletiva
+- Visualismo | parece que estamos a ver
+- Movimento | verbos de ação, uns atrás dos outros
+- Vozes | gritos em discurso direto
+- Leitor | é chamado com perguntas e apelos
+
+@c-pt-farsa fluxo O que acontece a Inês
+Rejeita Pêro Marques | rico, mas simples
+Casa com o Escudeiro | promete muito e fecha-a em casa
+Fica viúva | ele morre em África, a fugir
+Casa com Pêro Marques | e é ele que a leva às costas

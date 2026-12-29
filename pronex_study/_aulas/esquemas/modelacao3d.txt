@@ -1,0 +1,77 @@
+@c-malha soma O que é preciso para haver uma imagem
+Modelo | posições, ligações e materiais
+Câmara e luz | de onde se vê e o que ilumina
+Motor de render | EEVEE ou Cycles: calcula cada píxel
+= Imagem | o que se entrega
+
+@c-interface arvore Teclas que te tiram de apuros
+Estás perdido?
+- F3 | procura qualquer comando pelo nome
+- F9 | ajusta a última operação
+- Num . | enquadra o que está selecionado
+- Ctrl Z | desfaz
+
+@c-ficheiros lados Duas maneiras de gravar
+Ctrl S | Ctrl Alt S
+Grava por cima do mesmo ficheiro | Grava com o número seguinte
+A versão anterior fica em .blend1 | mesa_v004 e, a seguir, mesa_v005
+
+@c-eixos arvore Para que lado é para cima?
+Convenções
+- Blender | metros, Z para cima, mão direita
+- Unreal | centímetros, Z para cima, mão esquerda
+- glTF e Unity | Y para cima
+
+@c-transf frase mono Subir um objeto 40 cm
+G | o verbo: mover
+Z | o eixo: para cima
+0.4 | o número, em metros
+Enter | confirma
+
+@c-pivo arvore Três pontos diferentes
+Que ponto é este?
+- Origem | o ponto laranja: a posição do objeto
+- Cursor 3D | onde nascem os objetos novos
+- Pivô | em torno do que rodas e escalas agora
+
+@c-hierarquia lados Duas cópias que não são iguais
+Shift D | Alt D
+Cópia independente | Partilha a mesma malha
+Editas uma e as outras ficam | Editas uma e mudam todas
+
+@c-selecao lados X tem duas famílias
+Delete | Dissolve
+Apaga o elemento | Apaga o elemento
+Fica um buraco | As faces vizinhas juntam-se
+
+@c-extrude arvore As três operações de todos os dias
+Tens uma face escolhida
+- Extrude (E) | puxa a face e cria paredes
+- Inset (I) | faz uma face mais pequena dentro dela
+- Bevel (Ctrl B) | corta a quina
+
+@c-normais fluxo Faces pretas: encontrar e corrigir
+Ver | Overlays › Face Orientation
+Vermelho | estás a ver essa face por trás
+Shift N | vira todas para fora
+Alt N › Flip | vira só as que escolheste
+
+@c-spin fluxo Como no torno de um oleiro
+Perfil | metade do contorno, de um lado do eixo
+Cursor 3D | em cima do eixo
+Spin | roda o perfil 360°
+Merge by Distance | junta os vértices repetidos
+
+@c-bridge arvore Com que ferramenta se fecha?
+O que tens aberto?
+- Bridge Edge Loops | dois contornos com os mesmos vértices
+- F | um contorno, com uma face só
+- Grid Fill | um contorno, com uma grelha de quads
+- Alt F | um contorno, com triângulos
+
+@c-pilha fluxo A ordem habitual, de cima para baixo
+Mirror ou Array | repete a peça
+Boolean | corta ou junta
+Bevel | corta as quinas
+Subdivision | suaviza
+Weighted Normal | acerta o sombreado

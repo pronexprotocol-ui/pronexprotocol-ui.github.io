@@ -148,3 +148,153 @@ Na manhã de Todos os Santos, com as igrejas cheias, um terramoto destrói Lisbo
 - Falta dizer se ele viu a mensagem. :: Ajudava a perceber o caso, mas a forma do raciocínio continuava errada.
 - Nada: é um modus ponens. :: No modus ponens partes de «está zangado» e concluis «não responde». Aqui foi ao contrário.
 = Troca as palavras e vê-se logo: «Se chove, o chão fica molhado. O chão está molhado. Logo, choveu.» E se lavaram a rua?
+
+@fil-16 c-fil-contraditoria 1
+# «Todos os políticos mentem»
+Num debate, alguém diz: «Todos os políticos mentem.» Queres mostrar que a frase é falsa, sem dizer mais do que precisas.
+? O que tens de provar?
++ Que há pelo menos um político que não mente. :: É a contraditória de «todos». Basta um caso para a frase cair.
+- Que nenhum político mente. :: É muito mais do que precisas, e muito mais difícil de provar.
+- Que a maioria dos políticos não mente. :: A frase já é falsa com um só. Não precisas da maioria.
+- Que alguns políticos mentem. :: Isso é compatível com a frase dele. Não a contradiz.
+= Quando alguém diz «todos», procura um. Quando alguém diz «nenhum», procura um também.
+
+@fil-17 c-fil-definicoes 2
+# O que é um amigo?
+A Rita define: «Um amigo é uma pessoa com quem falas todos os dias.» O Tomás responde que fala todos os dias com o motorista do autocarro e que o melhor amigo dele vive no Canadá.
+? O que mostram os dois exemplos do Tomás?
++ Que falar todos os dias não é suficiente nem necessário para ser amigo. :: O motorista cumpre a condição e não é amigo. O amigo do Canadá é amigo e não a cumpre.
+- Que a condição é necessária, mas não suficiente. :: O amigo do Canadá mostra que se pode ser amigo sem isso. Não é necessária.
+- Que a condição é suficiente, mas não necessária. :: O motorista mostra que não chega.
+- Que a palavra «amigo» não se pode definir. :: Só mostra que esta definição falha. Pode haver outra melhor.
+= Testa qualquer definição com dois contraexemplos: um que caiba e não devia, outro que devia caber e não cabe.
+
+@fil-18 c-fil-indutivos 2
+# O inquérito do bar
+O João quer saber o que os alunos da escola acham do almoço. Pergunta a quarenta pessoas que estão na fila do refeitório. Trinta e quatro dizem que gostam. Conclui: «Quase toda a escola gosta do almoço.»
+? Qual é o ponto mais fraco do argumento?
++ A amostra só tem quem escolheu almoçar ali. :: Quem não gosta foi comer a outro lado. A amostra não representa a escola.
+- A amostra é demasiado grande para uma escola. :: Uma amostra maior costuma ajudar, não estragar.
+- Trinta e quatro em quarenta não chega para dizer «quase toda». :: São 85 %. O problema não é a conta, é a quem se perguntou.
+- Um argumento com números não é um argumento filosófico. :: É uma generalização, e avalia-se como as outras.
+= Antes de confiares numa percentagem, pergunta quem ficou de fora.
+
+@fil-19 c-fil-kant-dever 2
+# O troco a mais
+A caixa do supermercado enganou-se e deu-te vinte euros a mais. O Pedro devolvia-os porque há câmaras. A Inês devolvia-os porque lhe sabe bem fazer felizes os outros. O Rui devolvia-os porque acha que é o que se deve fazer, mesmo sem vontade nenhuma.
+? Segundo Kant, que ação tem valor moral?
++ Só a do Rui. :: Age por dever: é o respeito pela regra que o move, e não o medo nem o gosto.
+- As três, porque os vinte euros voltam todos à caixa. :: O resultado é igual. Para Kant, o valor está no motivo.
+- A da Inês, porque é a mais simpática. :: Merece elogio, mas a ação nasce de uma inclinação. Num dia sem vontade, não a fazia.
+- A do Pedro, porque é a única que cumpre a lei. :: Está de acordo com o dever, mas foi feita por medo das consequências.
+= Agir de acordo com o dever e agir por dever podem parecer iguais a quem vê de fora.
+
+@fil-20 c-fil-mill-utilidade 2
+# O concerto na praça
+A associação de estudantes quer fazer um concerto numa praça até à uma da manhã. Vão divertir-se quinhentas pessoas. À volta da praça moram trinta, e quatro delas entram ao trabalho às cinco.
+? O que faria um utilitarista antes de decidir?
++ Comparar o bem-estar e o incómodo de todos os afetados, e procurar uma opção melhor. :: Conta cada pessoa da mesma maneira. Acabar às onze pode dar quase a mesma alegria com muito menos dano.
+- Aprovar logo, porque quinhentos são mais do que trinta. :: Não basta contar cabeças. Também contam a força do incómodo e as alternativas.
+- Recusar logo, porque quem trabalha tem mais valor do que quem se diverte. :: Para Mill, o bem-estar de cada um conta o mesmo.
+- Ver se a regra «faz barulho à noite» se pode querer para toda a gente. :: Esse teste é o de Kant, não o de Mill.
+= A pergunta utilitarista quase nunca é «sim ou não». É «qual destas opções dá o melhor saldo?».
+
+@fil-21 c-fil-mill-prazeres 1
+# Uma tarde livre
+Tens uma tarde livre. Podes ver vídeos curtos durante quatro horas ou ir a um ensaio de teatro onde te custa entrar, mas de onde sais sempre diferente. Conheces bem as duas coisas.
+? O que te aconselhava Mill?
++ Contar a qualidade do prazer, e não só a quantidade. :: Para Mill, quem conhece os dois tipos prefere os que usam as faculdades superiores, mesmo que deem mais trabalho.
+- Escolher os vídeos, porque dão prazer mais depressa. :: Isso seria medir só a quantidade, a rapidez e a facilidade.
+- Escolher o teatro, porque sofrer melhora o carácter. :: Mill não dá valor ao sofrimento em si. Interessa-lhe a felicidade.
+- Não escolher, porque os prazeres não se podem comparar. :: Podem: ouvindo quem experimentou os dois.
+= Quem pode julgar é quem conhece os dois lados. É esse o teste dos «juízes competentes».
+
+@fil-22 c-fil-principios-justica 2
+# Quem recebe mais na cooperativa
+Uma cooperativa pode pagar a todos 900 euros, ou pagar 1000 aos ajudantes e 1600 a quem gere as encomendas. Com a segunda opção vende mais, e é por isso que os ajudantes passam a receber mais. O lugar de gestão está aberto a todos.
+? O que diz o princípio da diferença de Rawls?
++ Aceita a segunda, porque a desigualdade melhora a situação de quem está pior. :: Os ajudantes passam de 900 para 1000. E o lugar está aberto a todos em condições justas.
+- Aceita só a primeira, porque só a igualdade total é justa. :: Rawls não exige salários iguais. Exige que a diferença seja boa para os que têm menos.
+- Aceita a segunda, porque o total de dinheiro é maior. :: Isso seria um argumento utilitarista. Rawls olha para quem fica pior.
+- Recusa as duas, porque os salários não são assunto da justiça. :: A distribuição do rendimento é um dos temas centrais da teoria.
+= Pergunta sempre pelo grupo que tem menos: fica melhor com esta diferença do que sem ela?
+
+@fil-23 c-fil-criticos-rawls 2
+# Os bilhetes da cantora
+Uma cantora pede 1 euro por espetador. Todos pagam de livre vontade, e no fim do ano ela tem muito mais dinheiro do que o resto da cidade. O Estado quer tributá-la para distribuir pelos que têm menos.
+? Que objeção faria Nozick?
++ Se todos deram o dinheiro de livre vontade, o que ela tem é justo. :: Para Nozick, conta como se chegou à distribuição. Corrigi-la à força interfere com a liberdade.
+- O imposto é injusto porque é pouco dinheiro. :: O valor não interessa. Interessa haver ou não consentimento.
+- A cantora não merece o talento, e por isso não merece o dinheiro. :: Esse argumento está mais perto de Rawls, que vê o talento como sorte.
+- Os espetadores deviam ter dado o dinheiro à comunidade. :: Uma crítica assim aproxima-se de Sandel, que discute os valores da comunidade.
+= Podes discordar de Nozick, mas tens de dizer em que ponto da história entrou a injustiça.
+
+@fil-24 c-fil-animais 2
+# O porco e o cão
+O teu amigo nunca faria mal a um cão e come porco todas as semanas. Diz-te: «O porco é diferente.» Tu sabes que os porcos sentem dor e aprendem tão depressa como os cães.
+? O que lhe perguntaria Singer?
++ Que diferença entre os dois justifica dar mais peso à dor de um do que à do outro. :: Interesses iguais devem contar de forma igual. Se a única diferença for o hábito, não chega.
+- Se o porco também tem deveres para com as pessoas. :: É uma pergunta de quem liga direitos a deveres, e Singer recusa essa condição.
+- Se ele alguma vez teve um porco em casa. :: A afeição explica o que sentimos, mas não justifica a diferença.
+- Se comer porco é proibido por lei no país dele. :: O que a lei permite não decide o que é moralmente correto.
+= O argumento não diz que os animais e as pessoas são iguais. Diz que uma dor igual conta o mesmo.
+
+@fil-25 c-fil-pobreza 2
+# Os sapatos novos
+Passas por um lago e vês uma criança a afogar-se. Podes salvá-la, mas estragas uns sapatos de 80 euros. Toda a gente entra na água. À tarde recebes um pedido: com 80 euros, uma organização de confiança paga tratamentos que salvam vidas longe daqui.
+? O que quer Singer mostrar com a comparação?
++ Que a distância, só por si, não muda o dever de ajudar. :: Se podemos evitar um mal muito grande sem sacrificar nada de importância comparável, devemos fazê-lo.
+- Que é errado gastar dinheiro em sapatos. :: O problema não são os sapatos. É o que deixamos de fazer com o mesmo dinheiro.
+- Que salvar a criança do lago é um favor, e não um dever. :: É ao contrário: parte de que toda a gente o vê como dever.
+- Que devemos ajudar só quem está perto, porque é mais eficaz. :: O argumento põe precisamente isso em causa.
+= Quem discorda tem de dizer que diferença entre os dois casos é que conta, e porquê.
+
+@fil-26 c-fil-cetico 2
+# A mensagem do banco
+Recebes uma mensagem do banco e dizes que sabes que é verdadeira, porque veio do mesmo número de sempre. Um amigo pergunta como sabes que o número não foi copiado. Respondes que o banco o garante. Ele pergunta como sabes que quem garante é o banco.
+? Que problema levantam as perguntas dele?
++ Cada justificação precisa de outra, e não se vê onde acaba. :: É a regressão infinita. O cético conclui que nenhuma crença fica justificada por completo.
+- As tuas crenças são falsas. :: Podem ser verdadeiras. O que ele põe em causa é a justificação.
+- As mensagens não são uma fonte de conhecimento. :: O mesmo problema aparecia com o que vês ou com o que te dizem na escola.
+- Ele não percebe nada de bancos. :: Isso ataca a pessoa e deixa as perguntas sem resposta.
+= Há três saídas: a cadeia não acaba, anda em círculo, ou para numa crença que se aceita sem prova. Qual te parece melhor?
+
+@fil-27 c-fil-forquilha 2
+# Duas maneiras de ter razão
+A Marta diz duas coisas: «Um triângulo tem três lados» e «Em Coimbra choveu ontem.» O irmão pede provas das duas.
+? Segundo Hume, como se confirma cada uma?
++ A primeira pelo raciocínio; a segunda pela experiência. :: A primeira é uma relação de ideias: negá-la é contraditório. A segunda é uma questão de facto: podia não ter chovido.
+- As duas pela experiência, porque todas as ideias vêm dos sentidos. :: As ideias vêm das impressões, mas não é preciso medir triângulos para saber quantos lados têm.
+- As duas pelo raciocínio, porque as duas são frases. :: Pensar não chega para saber se choveu.
+- A primeira pela experiência; a segunda pelo raciocínio. :: Está trocado.
+= Faz o teste: tenta negar a frase. Se deres com uma contradição, é uma relação de ideias.
+
+@fil-28 c-fil-conjeturas 3
+# A planta que não crescia
+Uma turma acha que as plantas da estufa não crescem por falta de água. Regam o dobro durante um mês, e nada muda. Um aluno sugere: «Vamos dizer que a água ainda não teve tempo.» Outro sugere: «Vamos supor que é falta de luz e tapar metade.»
+? Que sugestão está mais de acordo com Popper?
++ A segunda: propõe outra conjetura que se pode pôr à prova. :: A primeira foi refutada. O conhecimento avança a eliminar erros e a arriscar hipóteses novas.
+- A primeira: uma boa teoria defende-se até ao fim. :: Acrescentar desculpas para a salvar torna-a impossível de refutar.
+- A primeira: um mês não chega para provar nada. :: Se pensavam assim, deviam tê-lo dito antes do teste, e não depois de falhar.
+- Nenhuma: só conta a hipótese que for confirmada muitas vezes. :: Para Popper, as confirmações nunca provam uma teoria geral. As refutações é que ensinam.
+= Antes de uma experiência, escreve num papel o resultado que te faria mudar de ideias.
+
+@fil-29 c-fil-autoridade-estado 2
+# A multa sem razão
+Vives num país e nunca assinaste contrato nenhum com o Estado. Mesmo assim, pagas impostos e cumpres as leis. Um colega pergunta-te porque tens de obedecer a uma coisa que não escolheste.
+? Que resposta segue a ideia de consentimento tácito de Locke?
++ Ao usares as estradas, a proteção e os bens do país, aceitas as leis dele. :: Locke defende que quem usufrui do território consente em obedecer, mesmo sem o dizer.
+- O Estado é mais forte do que tu, e por isso tem razão. :: Ter força não é o mesmo que ter autoridade legítima.
+- As leis vêm de Deus, e quem governa foi escolhido por ele. :: É a ideia do direito divino, que Locke criticou.
+- A maioria obedece, e tu deves fazer o mesmo que a maioria. :: O hábito dos outros não te dá uma obrigação.
+= A objeção de Hume é forte: quem não tem dinheiro nem língua para sair do país consentiu mesmo em ficar?
+
+@fil-30 c-fil-pascal 3
+# A aposta
+Um amigo diz-te: «Acredito em Deus porque compensa. Se existir, ganho tudo; se não existir, perco quase nada.»
+? Qual destas é uma objeção ao raciocínio dele, e não à existência de Deus?
++ Há várias religiões, e apostar numa pode ser perder nas outras. :: É a objeção dos muitos deuses. A aposta supõe só duas hipóteses, e há mais.
+- A ciência nunca encontrou Deus num laboratório. :: Isso discute se Deus existe. O argumento de Pascal não depende de o provar.
+- Muitas pessoas que acreditam são infelizes. :: Mesmo que fosse verdade, a aposta fala de um ganho infinito, e não desta vida.
+- Pascal era matemático, e não teólogo. :: Quem ele era não torna o argumento melhor nem pior.
+= Outra objeção: consegues decidir acreditar? Pascal respondia que se começa por viver como quem acredita.

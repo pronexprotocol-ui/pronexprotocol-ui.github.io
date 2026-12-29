@@ -1,0 +1,293 @@
+// 9.10 · Modelação 3D: imagens feitas no Blender, com o antes e o depois (ponto 55). Fazem-se com comum/_fabrico/figuras/antesdepois.py; as contagens vêm de lá.
+@ m4 c-extrude
+%img bl-extrude | Dois cubos, antes e depois. Antes, a face de cima está escolhida. Depois, o modelo é mais alto, tem uma linha a toda a volta e a face de cima continua escolhida. | Extrude de uma face. Modelo da PRONEX, feito no Blender.
+? 1 Escolheste a face de cima do cubo e, com uma tecla, chegaste ao modelo da direita. Que tecla foi?
++ E | o Extrude puxa a face e cria quatro paredes novas.
+- I | o Inset fazia uma face mais pequena dentro da primeira, sem subir.
+- S | escalar esticava a face, sem deixar arestas a meio.
+- G | mover a face deixava o cubo mais alto, mas sem a linha a toda a volta.
+= A linha a meio denuncia o Extrude: as arestas antigas ficaram lá.
+%img bl-extrude | Dois cubos, antes e depois. Antes, a face de cima está escolhida. Depois, o modelo é mais alto, tem uma linha a toda a volta e a face de cima continua escolhida. | Extrude de uma face. Modelo da PRONEX, feito no Blender.
+? 2 O cubo tinha 6 faces. Depois do Extrude, com quantas ficou o modelo da direita?
++ 10 | a face de cima sobe e nascem quatro paredes: 6 + 4.
+- 11 | contaste uma face no meio, mas o Extrude não a deixa lá dentro.
+- 8 | nascem quatro paredes, uma por cada aresta da face, e não duas.
+- 12 | seriam 12 se fossem dois cubos soltos.
+= Uma face de n lados ganha n paredes quando fazes Extrude.
+%img bl-inset | Dois cubos, antes e depois. Antes, a face de cima está escolhida. Depois, dentro dela, à mesma altura, há uma face mais pequena rodeada por quatro faces estreitas. | Inset de uma face. Modelo da PRONEX, feito no Blender.
+? 1 A face de cima ficou com outra mais pequena por dentro, à mesma altura. Que operação fizeste?
++ Inset | faz uma face mais pequena dentro da escolhida e liga as duas.
+- Extrude | fazia a face subir ou descer.
+- Bevel | cortava as quinas de fora.
+- Subdivide | dividia a face em quatro partes iguais.
+= A tecla é o I. O Inset prepara muitas vezes o passo seguinte: uma janela, um botão, uma caixa.
+%img bl-caixa | Um cubo com a face de cima escolhida e, ao lado, uma caixa aberta, com uma borda larga e o fundo escolhido lá em baixo. | Do cubo à caixa. Modelo da PRONEX, feito no Blender.
+? 2 Partiste do cubo e fizeste a caixa em dois passos. Quais, e por que ordem?
++ Inset e depois Extrude para baixo | o Inset deixa a borda; o Extrude cava o interior.
+- Extrude para baixo e depois Inset | sem borda, a face descia colada às paredes de fora.
+- Bevel e depois Extrude para baixo | o Bevel arredondava as quinas, e elas estão vivas.
+- Delete na face e depois Extrude | sem a face, ficavas com paredes sem espessura.
+= Caixas, gavetas e janelas fazem-se quase sempre assim: I e, a seguir, E.
+%img bl-bevel | Um cubo de quinas vivas e, ao lado, o mesmo cubo com as quinas redondas, feitas de várias faces estreitas. | Bevel com quatro segmentos. Modelo da PRONEX, feito no Blender.
+? 2 Fizeste um Bevel às quinas do cubo. Que valor subiste para elas ficarem redondas, em vez de cortadas a direito?
++ Os segmentos | com um só, a quina fica cortada a direito.
+- A largura | diz quanto da quina se corta, não quão redonda fica.
+- O Shade Smooth | muda a maneira como a luz se vê, sem criar faces.
+- A escala do objeto | muda o tamanho de tudo.
+= Com Ctrl B a correr, a roda do rato acrescenta segmentos.
+%img bl-loop | Um cubo e, ao lado, o mesmo cubo com duas linhas laranja a toda a volta, que dividem os lados em três partes iguais. | Dois cortes em anel. Modelo da PRONEX, feito no Blender.
+? 1 O cubo da direita ganhou duas linhas a toda a volta, e a forma não mudou. O que fizeste?
++ Loop Cut com dois cortes | corta as faces em anel, sem mudar a forma.
+- Extrude duas vezes | o cubo ficava mais alto.
+- Inset duas vezes | as linhas ficavam só na face de cima.
+- Bevel às arestas de cima | as quinas deixavam de estar vivas.
+= O atalho é Ctrl R. A roda do rato escolhe quantos cortes fazes.
+%img bl-loop | Um cubo e, ao lado, o mesmo cubo com duas linhas laranja a toda a volta, que dividem os lados em três partes iguais. | Dois cortes em anel. Modelo da PRONEX, feito no Blender.
+? 3 O cubo tinha 6 faces. Com quantas ficou depois dos dois cortes à volta?
++ 14 | os quatro lados dividem-se em três, o que dá 12; juntam-se a de cima e a de baixo.
+- 18 | dividiste as seis faces em três, mas os cortes não passam pela de cima nem pela de baixo.
+- 12 | esqueceste as faces de cima e de baixo.
+- 8 | cada corte acrescenta quatro faces, uma por lado, e não uma.
+= Cada corte em anel num cubo junta quatro faces: 6 + 4 + 4.
+
+@ m4 c-selecao
+%zona bl-diss4 | p1 p2 p3 p4 | Quatro chapas aos quadrados, cada uma com uma mudança diferente a meio. | Quatro operações na mesma chapa. Modelo da PRONEX, feito no Blender.
+? 2 Escolhes as quatro faces do meio de uma chapa, carregas em X e escolhes Dissolve Faces. Toca no resultado.
++ p4 | as quatro faces passam a ser uma só, e não fica buraco.
+- p1 | é um Inset: há faces a mais, não a menos.
+- p2 | é Delete: as faces desapareceram e ficou um buraco.
+- p3 | é um Extrude: as faces subiram.
+= Dissolve apaga as linhas e guarda a superfície. Delete apaga tudo.
+%zona bl-diss4 | p1 p2 p3 p4 | Quatro chapas aos quadrados, cada uma com uma mudança diferente a meio. | Quatro operações na mesma chapa. Modelo da PRONEX, feito no Blender.
+? 1 Escolhes as quatro faces do meio de uma chapa, carregas em X e escolhes Faces, na parte de cima do menu. Toca no resultado.
++ p2 | as faces são apagadas e fica um buraco.
+- p1 | é um Inset.
+- p3 | é um Extrude.
+- p4 | é Dissolve Faces: a superfície ficou inteira.
+= Se querias só tirar as linhas e ficou um buraco, desfaz com Ctrl Z e usa Dissolve.
+
+@ m4 c-normais
+%img bl-normais | Uma cabeça de robô feita de blocos, duas vezes. Antes, umas faces estão azuis e outras vermelhas. Depois, estão todas azuis. | Face Orientation ligado. Modelo da PRONEX, feito no Blender.
+? 3 Ligaste Face Orientation e viste a cabeça da esquerda. Com tudo escolhido em modo de edição, um atalho deixou-a como à direita. Qual?
++ Shift N | vira para fora todas as normais, sejam quais forem as que estavam mal.
+- Alt N › Flip | virava todas: as azuis passavam a vermelhas.
+- Ctrl N | abre um ficheiro novo.
+- Ctrl J | junta objetos num só.
+= Azul: estás a ver a face pelo lado de fora. Vermelho: estás a vê-la por trás.
+%img bl-normais | Uma cabeça de robô feita de blocos, duas vezes. Antes, umas faces estão azuis e outras vermelhas. Depois, estão todas azuis. | Face Orientation ligado. Modelo da PRONEX, feito no Blender.
+? 3 Exportas a cabeça da esquerda para um motor de jogo que só desenha o lado de fora de cada face. O que acontece às faces vermelhas?
++ Vê-se através delas | o lado que apontam para fora é o de trás, e esse não se desenha.
+- Aparecem vermelhas no jogo | o vermelho é só um aviso da vista 3D do Blender.
+- Aparecem iguais às outras | o motor não corrige as normais sozinho.
+- São apagadas do ficheiro | as faces continuam lá; só não se veem desse lado.
+= Um modelo com buracos no jogo, e inteiro no Blender, tem quase sempre normais viradas.
+
+@ m5 c-spin
+%img bl-spin | À esquerda, uma linha laranja quebrada, com metade do contorno de um jarro, ao lado de um eixo azul. À direita, um jarro inteiro. | Do perfil ao jarro. Modelo da PRONEX, feito no Blender.
+? 1 Desenhaste metade do contorno de um jarro, ao lado do eixo, e uma ferramenta fez o resto. Qual?
++ Spin | roda o perfil 360° à volta do eixo.
+- Bridge Edge Loops | liga dois contornos fechados, e aqui só há uma linha.
+- Array | repetia a linha lado a lado, sem a rodar.
+- Solidify | dava espessura à linha, sem a fechar em volta.
+= Tudo o que se podia fazer num torno faz-se assim: copos, garrafas, colunas, peões.
+%img bl-spin | À esquerda, uma linha laranja quebrada, com metade do contorno de um jarro, ao lado de um eixo azul. À direita, um jarro inteiro. | Do perfil ao jarro. Modelo da PRONEX, feito no Blender.
+? 3 O perfil tem 10 vértices, e só o de baixo está em cima do eixo. Fazes um Spin de 360° com 24 passos e um Merge by Distance. Quantos vértices tem o jarro?
++ 217 | nove vértices repetem-se 24 vezes, o que dá 216, e o do eixo fica um só.
+- 250 | é o número antes do Merge: 10 vértices em 25 posições.
+- 240 | contaste o vértice do eixo 24 vezes, mas o Merge junta-os num.
+- 216 | esqueceste o vértice que está no eixo.
+= O Merge faz duas coisas: fecha a última volta com a primeira e junta os pontos do eixo.
+
+@ m5 c-bridge
+%img bl-bridge | À esquerda, duas argolas soltas, uma grande em baixo e uma mais pequena em cima. À direita, um tubo que as liga. | De dois contornos a um tubo. Modelo da PRONEX, feito no Blender.
+? 1 Tinhas duas argolas soltas, com 16 vértices cada, e ficaste com um tubo aberto. Que comando usaste?
++ Bridge Edge Loops | liga os dois contornos com uma face por cada par de arestas.
+- F | fazia uma face só a tapar o contorno.
+- Grid Fill | tapava uma argola com uma grelha de quads.
+- Spin | rodava as argolas à volta de um eixo.
+= Está em Ctrl E. Corre melhor quando os dois contornos têm o mesmo número de vértices.
+
+@ m6 c-pilha
+%img bl-mirror | À esquerda, metade de uma cabeça de robô, cortada a direito. À direita, a cabeça inteira, igual dos dois lados. | Mirror. Modelo da PRONEX, feito no Blender.
+? 1 Modelas só metade da cabeça, e a outra metade aparece e muda contigo. Que modificador puseste?
++ Mirror | espelha a malha em relação à origem do objeto.
+- Array | repetia a metade ao lado, sem a virar.
+- Solidify | dava espessura às paredes.
+- Boolean | cortava ou juntava com outro objeto.
+= Trabalhas metade e a cabeça sai sempre simétrica.
+%img bl-solidify | À esquerda, uma folha curva sem espessura nenhuma. À direita, a mesma curva com uma espessura igual em todo o lado. | Solidify. Modelo da PRONEX, feito no Blender.
+? 2 Uma folha curva, sem espessura, tem de passar a chapa grossa. Queres poder mudar a espessura até ao fim do trabalho. O que usas?
++ O modificador Solidify | a espessura fica num número, e a folha original não se perde.
+- Um Extrude em modo de edição | dava espessura, mas ficava feita na malha.
+- O modificador Bevel | arredondava as quinas, e uma folha não ganha espessura com isso.
+- Escalar em Z | esticava a curva para cima.
+= É trabalho não destrutivo: decides hoje e mudas de ideias amanhã.
+%zona bl-boo4 | p1 p2 p3 p4 | Quatro resultados de um cubo e de um cilindro que o atravessa de cima a baixo. | Os três modos do Boolean. Modelo da PRONEX, feito no Blender.
+? 2 Um cilindro atravessa um cubo. Juntas ao cubo um Boolean em modo Difference, com o cilindro como objeto, e escondes o cilindro. Toca no resultado.
++ p3 | ao cubo tira-se o espaço que o cilindro ocupava.
+- p1 | é Union: os dois passam a um só.
+- p2 | é Intersect: fica só a parte comum.
+- p4 | ainda são dois objetos soltos: nada foi cortado.
+= Difference serve para furos, janelas e encaixes.
+%zona bl-boo4 | p1 p2 p3 p4 | Quatro resultados de um cubo e de um cilindro que o atravessa de cima a baixo. | Os três modos do Boolean. Modelo da PRONEX, feito no Blender.
+? 2 Um cilindro atravessa um cubo, e só te interessa a parte que está dentro dos dois. Toca no resultado do Boolean que a dá.
++ p2 | Intersect guarda só o que é comum aos dois.
+- p1 | Union junta tudo, também o que é só de um.
+- p3 | Difference guarda o cubo sem o cilindro: é o contrário.
+- p4 | aqui não há Boolean nenhum.
+= Os nomes dizem o que fazem: juntar, tirar, cruzar.
+%img bl-pilha | Dois cubos de quinas redondas com um furo redondo em cima. No 1, a borda do furo está viva. No 2, a borda do furo também está redonda. | Bevel e Boolean por ordens diferentes. Modelo da PRONEX, feito no Blender.
+? 3 Os dois cubos têm os mesmos dois modificadores, Bevel e Boolean, mas por ordens diferentes. Em qual deles está o Boolean em primeiro lugar?
++ No 2 | o Bevel já recebe o cubo furado, e por isso arredonda também a borda do furo.
+- No 1 | aí o furo foi feito depois do Bevel, e ficou com a borda viva.
+- Nos dois | se a ordem fosse a mesma, as bordas eram iguais.
+- Em nenhum | sem Boolean, não havia furo.
+= Cada modificador trabalha sobre o que o de cima lhe entregou.
+
+@ m6 c-array
+%img bl-array | À esquerda, um só degrau. À direita, seis degraus iguais que sobem, como numa escada. | Array. Modelo da PRONEX, feito no Blender.
+? 1 De um só degrau fizeste uma escada, e se mudares o primeiro mudam todos. Que modificador usaste?
++ Array | repete a peça, sempre com a mesma distância.
+- Mirror | fazia só mais uma cópia, virada ao contrário.
+- Solidify | engrossava o degrau.
+- Subdivision Surface | arredondava o degrau.
+= A cópia não é geometria a sério enquanto não aplicares o modificador.
+%img bl-array | À esquerda, um só degrau. À direita, seis degraus iguais que sobem, como numa escada. | Array. Modelo da PRONEX, feito no Blender.
+? 3 O Y aponta para o fundo e o Z para cima. Cada degrau começa onde o anterior acaba, e sobe a sua altura. Que Relative Offset tem o Array?
++ X 0, Y 1, Z 1 | cada cópia anda uma profundidade inteira e sobe uma altura inteira.
+- X 0, Y 1, Z 0 | os degraus ficavam todos no chão, em fila.
+- X 0, Y 0, Z 1 | os degraus empilhavam-se uns em cima dos outros.
+- X 1, Y 0, Z 1 | a escada subia para o lado, ao comprido de cada degrau.
+= No Relative Offset, 1 quer dizer «uma vez o tamanho da peça».
+
+@ m6 c-subsurf
+%zona bl-sub4 | p1 p2 p3 p4 | Quatro modelos diferentes que partiram de um cubo ou se parecem com o que ele podia dar. | Quatro caminhos a partir de um cubo. Modelo da PRONEX, feito no Blender.
+? 2 Juntas um Subdivision Surface, com nível 2, a um cubo simples, sem mais cortes nenhuns. Toca no resultado.
++ p2 | sem arestas de apoio, o cubo perde as quinas e fica quase uma bola.
+- p1 | é um Bevel: só as quinas mudaram.
+- p3 | é uma esfera UV: as linhas juntam-se num polo, em cima.
+- p4 | é o modo Simple: divide as faces e não suaviza.
+= Conta as linhas: não há polo nenhum, porque a bola nasceu de um cubo e só tem quads.
+%img bl-apoio | O modelo 1 é quase uma bola. O modelo 2 é um cubo com as quinas só um pouco redondas e linhas muito juntas perto delas. | O mesmo modificador, com e sem arestas de apoio. Modelo da PRONEX, feito no Blender.
+? 3 Os dois partiram do mesmo cubo e têm o mesmo Subdivision Surface, com nível 2. O que fizeste ao cubo do modelo 2?
++ Juntei cortes encostados às quinas | as arestas de apoio seguram a forma quando o modificador suaviza.
+- Apliquei a escala com Ctrl A | não cria arestas, e por isso não segura nada.
+- Usei Shade Flat | mostrava as facetas da bola, mas ela continuava bola.
+- Virei as normais para fora | muda o lado da face, não a forma.
+= Quanto mais perto da quina está o corte, mais viva ela fica.
+%img bl-smooth | Duas esferas do mesmo tamanho. Na 1 veem-se as faces uma a uma. A 2 parece lisa, mas o contorno tem os mesmos bicos. | A mesma malha, duas maneiras de a ver. Modelo da PRONEX, feito no Blender.
+? 2 As duas esferas têm exatamente a mesma malha. Porque parece a 2 mais lisa?
++ Tem Shade Smooth | a luz passa suave de uma face para a outra, sem haver mais faces.
+- Tem um Bevel | criava faces novas, e a malha é a mesma.
+- Tem um Subdivision Surface | também criava faces novas.
+- Está mais longe da câmara | são do mesmo tamanho na imagem.
+= Olha para o contorno: continua com bicos. O Shade Smooth engana a luz, não a forma.
+
+@ m7 c-topologia
+%zona bl-topo4 | p1 p2 p3 p4 | Quatro chapas quase iguais, divididas em quadrados. Numa delas não há nada de estranho. | Quatro malhas para verificar. Modelo da PRONEX, feito no Blender.
+? 1 Vais entregar uma malha só com quads e sem buracos. Toca na que está pronta.
++ p3 | todas as faces têm quatro lados, e não falta nenhuma.
+- p1 | uma das faces está cortada ao meio: são dois triângulos.
+- p2 | falta uma face: há um buraco.
+- p4 | falta uma linha: duas faces juntaram-se numa só, com seis vértices.
+= Numa peça grande não se procura a olho: Select › Select All by Trait encontra triângulos, n-gons e buracos.
+%zona bl-topo4 | p1 p2 p3 p4 | Quatro chapas quase iguais, divididas em quadrados. Numa delas não há nada de estranho. | Quatro malhas para verificar. Modelo da PRONEX, feito no Blender.
+? 2 Uma destas malhas tem um n-gon, que vai fazer pregas quando a suavizares. Toca nela.
++ p4 | falta uma linha, e a face que sobra tem seis vértices.
+- p1 | tem triângulos: faces com três vértices.
+- p2 | tem um buraco: não há face nenhuma ali.
+- p3 | só tem quads.
+= Um n-gon é uma face com mais de quatro vértices. Numa zona plana que não dobra, muitas vezes não faz mal.
+
+@ m3 c-transf
+%img bl-escala | Duas caixas compridas, do mesmo tamanho, com as quinas redondas. Na 1, as quinas estão esticadas ao comprido. Na 2, são iguais para todos os lados. | O mesmo Bevel, com e sem a escala aplicada. Modelo da PRONEX, feito no Blender.
+? 3 Esticaste um cubo em modo de objeto até ter este comprimento e puseste-lhe um Bevel. Saiu a caixa 1, com as quinas esticadas. O que faltou, para sair a 2?
++ Aplicar a escala com Ctrl A | a Scale tinha ficado diferente em X, e o Bevel esticou com ela.
+- Recalcular as normais | não mudam a largura do Bevel.
+- Subir os segmentos | as quinas ficavam mais redondas, mas esticadas na mesma.
+- Pôr a origem no centro | muda o ponto em torno do qual roda, não a proporção das quinas.
+= Antes de um Bevel, olha para a Scale na barra N: tem de estar a 1 nos três eixos.
+%img bl-monte | Duas chapas aos quadradinhos. Na 1, um só vértice subiu e fez um bico. Na 2, os vizinhos subiram com ele e fizeram um monte. | O mesmo vértice, subido de duas maneiras. Modelo da PRONEX, feito no Blender.
+? 2 Nas duas chapas escolheste só o vértice do meio e subiste-o o mesmo. O que ligaste antes de o subir na 2?
++ Proportional Editing | arrasta também os vizinhos, cada vez menos à medida que se afastam.
+- Snap | encaixa o que moves na grelha ou noutro vértice.
+- X-Ray | deixa escolher o que está por trás.
+- Auto Merge | junta vértices que ficam no mesmo sítio.
+= Liga-se com o O. Enquanto moves, a roda do rato muda o tamanho da zona que vem atrás.
+
+@ m3 c-pivo
+%img bl-porta | Duas portas entreabertas na mesma ombreira. A 1 rodou pelo meio: metade ficou para cada lado. A 2 rodou presa ao lado esquerdo. | A mesma rotação, com a origem em sítios diferentes. Modelo da PRONEX, feito no Blender.
+? 1 A porta 1 roda pelo meio, como uma porta giratória. A 2 roda pela dobradiça. O que mudaste na 2?
++ O sítio da origem | passou do centro da porta para a aresta da dobradiça.
+- O tamanho da porta | é o mesmo nas duas.
+- O eixo da rotação | as duas rodam em torno do Z.
+- O ângulo | as duas abriram o mesmo.
+= Põe o cursor 3D na dobradiça e usa Object › Set Origin › Origin to 3D Cursor.
+
+@ m9 c-uv
+%img bl-uv | Uma caixa comprida com um xadrez azul e branco, duas vezes. Antes, os quadrados estão esticados ao comprido. Depois, são quadrados e todos do mesmo tamanho. | Xadrez de teste. Modelo da PRONEX, feito no Blender.
+? 3 Puseste um xadrez de teste na caixa, e os quadrados saíram esticados. Como chegaste à imagem da direita?
++ Apliquei a escala e desdobrei outra vez | o unwrap passou a respeitar o comprimento verdadeiro da caixa.
+- Usei uma imagem com mais resolução | os quadrados ficavam mais nítidos e igualmente esticados.
+- Liguei o Shade Smooth | muda a luz, não o mapeamento.
+- Subi a Roughness | muda o brilho, não o desenho.
+= O xadrez serve para isto: se os quadrados não forem quadrados, a textura final também vai esticar.
+
+@ m8 c-principled
+%zona bl-mat4 | p1 p2 p3 p4 | Quatro bolas da mesma cor, com brilhos diferentes. | Metallic e Roughness. Modelo da PRONEX, feito no Blender.
+? 1 As quatro bolas têm a mesma cor. Só uma tem Metallic a 1 e Roughness quase a 0. Toca nela.
++ p1 | reflete a sala como um espelho, com a cor do próprio metal.
+- p2 | é metal, mas com Roughness alta: o reflexo está desfeito.
+- p3 | tem reflexos nítidos, mas brancos e pequenos: é plástico.
+- p4 | quase não tem reflexo: é uma superfície baça.
+= Num metal, o reflexo tem a cor do metal. Num plástico, o reflexo é branco.
+%zona bl-mat4 | p1 p2 p3 p4 | Quatro bolas da mesma cor, com brilhos diferentes. | Metallic e Roughness. Modelo da PRONEX, feito no Blender.
+? 2 Precisas de uma borracha baça: Metallic a 0 e Roughness alta. Toca na bola que serve.
++ p4 | a cor vê-se por igual, sem reflexos marcados.
+- p1 | é metal polido.
+- p2 | é baça, mas é metal: escurece onde não reflete nada.
+- p3 | é brilhante: tem a Roughness baixa.
+= Metallic diz de que é feito. Roughness diz se está polido.
+
+@ m10 c-luzes
+%img bl-luz | O mesmo busto duas vezes, com a luz vinda da esquerda. Na 1, a sombra no chão tem a borda nítida. Na 2, a borda desfaz-se. | A mesma luz, em dois tamanhos. Modelo da PRONEX, feito no Blender.
+? 2 Nas duas imagens a luz está no mesmo sítio e tem a mesma potência. O que aumentou na 2?
++ O tamanho da luz | uma luz grande chega por vários lados e desfaz a borda da sombra.
+- A potência | a imagem ficava mais clara, com a sombra igualmente nítida.
+- A distância da câmara | não muda a sombra.
+- A temperatura da cor | mudava a cor da luz, não a borda da sombra.
+= É por isso que os fotógrafos põem um pano grande à frente da luz.
+
+@ m10 c-tres-pontos
+%img bl-tres | O mesmo busto duas vezes, em fundo escuro. Na 1, a parte direita está quase preta. Na 2, essa parte vê-se melhor e há um contorno claro na cabeça. | De uma luz a três. Modelo da PRONEX, feito no Blender.
+? 2 A 1 tem só a luz principal, à esquerda. Que luzes se juntaram na 2?
++ Preenchimento e recorte | uma abriu o lado escuro e a outra desenhou o contorno claro.
+- Só preenchimento | não explica o contorno claro na cabeça.
+- Só recorte | não explica que o lado direito se veja melhor.
+- Outra principal, do mesmo lado | o lado direito continuava quase preto.
+= Principal, preenchimento, recorte: cada uma resolve um problema.
+
+@ m10 c-camara
+%img bl-lente | O mesmo busto, do mesmo tamanho, entre duas filas de colunas azuis. Na 1, as colunas afastam-se depressa e ficam pequenas. Na 2, parecem grandes e encostadas ao busto. | A mesma cena, com 16 mm e com 100 mm. Modelo da PRONEX, feito no Blender.
+? 3 O busto tem o mesmo tamanho nas duas imagens, e nada na cena mudou de sítio. Uma foi feita com uma lente de 16 mm e a outra com 100 mm. Qual é a de 100 mm?
++ A 2: o fundo parece colado ao busto | para o busto caber, a câmara recuou muito, e as distâncias achataram.
+- A 1: o fundo parece mais longe | é o efeito da grande-angular, com a câmara muito perto.
+- A 1: vê-se mais cenário | também é da grande-angular: o ângulo é mais aberto.
+- Não se consegue saber | consegue: basta comparar o tamanho das colunas do fundo.
+= Quem muda a perspetiva é a distância da câmara. A lente só decide quanto cabe na imagem.
+
+@ m26 c-lod
+%zona bl-lod4 | p1 p2 p3 p4 | A mesma cabeça de macaco feita de triângulos, quatro vezes. Muda a quantidade de triângulos. | Quatro níveis de detalhe. Modelo da PRONEX, feito no Blender.
+? 2 Esta personagem vai aparecer ao fundo da rua, com dois centímetros de altura no ecrã. Toca na versão que deves pôr lá.
++ p2 | tem 76 triângulos, e a essa distância ninguém nota.
+- p1 | tem 484: são muitos para dois centímetros.
+- p3 | tem 968: é a versão para ver de perto.
+- p4 | tem 212: serve para meia distância, e ainda há uma mais leve.
+= Num jogo com cem personagens ao longe, a versão leve poupa quase noventa mil triângulos.
+%zona bl-lod4 | p1 p2 p3 p4 | A mesma cabeça de macaco feita de triângulos, quatro vezes. Muda a quantidade de triângulos. | Quatro níveis de detalhe. Modelo da PRONEX, feito no Blender.
+? 1 Vais fazer um grande plano da cara. Toca na versão que deves usar.
++ p3 | tem mais triângulos, 968, e guarda as curvas dos olhos e das orelhas.
+- p1 | tem metade: as orelhas já se veem com bicos.
+- p2 | é a versão para ver ao longe.
+- p4 | perdeu quase toda a forma dos olhos.
+= Ao nível com mais detalhe chama-se LOD 0.

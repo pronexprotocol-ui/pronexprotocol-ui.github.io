@@ -1,0 +1,88 @@
+@c-algoritmo arvore As três peças de qualquer algoritmo
+Algoritmo
+- Sequência | um passo depois do outro
+- Seleção | escolher um caminho, uma vez
+- Repetição | voltar a fazer enquanto for preciso
+
+@c-pseudocodigo frase mono PARA i DE 1 ATÉ n, em Python
+for | PARA
+i | a variável que muda a cada volta
+in range(1, n + 1) | DE 1 ATÉ n
+: | FAZER: o que se repete vem por baixo, recuado
+
+@c-fluxograma fluxo Que forma tem cada passo?
+Início | | oval
+Lê a nota | entrada | dado
+nota ≥ 10? | decisão: Sim ou Não | losango
+resultado ← «Aprovado» | processo, no caminho do Sim | rect
+Escreve o resultado | saída | dado
+Fim | | oval
+
+@c-print lados Calcular não é mostrar
+Só a conta | Com print
+`60 * 60 * 24` | `print(60 * 60 * 24)`
+O Python calcula e deita fora | Aparece 86400
+
+@c-erros lados Dois momentos diferentes
+Erro de sintaxe | Erro de execução
+Uma linha está mal escrita | Uma linha bem escrita falha ao correr
+`print("olá"` | `10 / 0`
+Nada corre | Corre até à linha que falha
+
+@c-atribuicao fluxo Mudar o a não muda o b
+`a = 5` | a é 5
+`b = a` | a é 5 e b é 5
+`a = 7` | a é 7 e b continua 5
+
+@c-tipos arvore Os tipos básicos
+Valores em Python
+- int | `1920`, para contar
+- float | `2.5`, para medir
+- str | `"ola"`, para texto
+- bool | `True`, para sim ou não
+- NoneType | `None`, quando ainda não há valor
+
+@c-aritmetica arvore Três divisões com os mesmos números
+17 e 4
+- `17 / 4` | 4.25: sempre float
+- `17 // 4` | 4: arredonda para baixo
+- `17 % 4` | 1: o resto
+
+@c-precedencia escala O que se calcula primeiro
+Primeiro | No fim
+`**` | potência, da direita para a esquerda
+`-x` | o sinal
+`*  /  //  %` | multiplicar e dividir
+`+  -` | somar e subtrair
+`<  ==  >` | comparar
+`not`, depois `and`, depois `or` | juntar condições
+
+@c-es fluxo Porque 2 mais 3 dava 23
+Escreves 2 | no teclado
+`input()` | devolve o texto `"2"`
+`int(...)` | transforma-o no número 2
+Conta | agora 2 + 3 dá 5
+
+@c-fstrings frase mono Uma f-string por dentro
+f" | o f antes das aspas
+{preco | o valor a mostrar
+:.2f} | o formato: duas casas decimais
+ €" | o resto do texto
+
+@c-fatias frase mono Contar do zero
+F | 0
+o | 1
+t | 2
+o | 3
+g | 4
+r | 5
+a | 6
+f | 7
+i | 8
+a | 9, ou −1
+
+@c-metodos-str lados O texto original não muda
+Sem guardar | A guardar
+`s.upper()` | `s = s.upper()`
+Cria um texto novo, que se perde | Cria um texto novo e chama-lhe s
+s fica igual | s fica em maiúsculas

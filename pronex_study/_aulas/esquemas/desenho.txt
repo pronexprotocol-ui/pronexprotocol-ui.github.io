@@ -1,0 +1,89 @@
+@c-esquisso arvore Para que serve cada um
+O que quero com este desenho?
+- Esquisso | captar a impressão geral, em poucas linhas
+- Esboço | fixar a estrutura e a composição
+- Estudo | resolver um problema, em várias versões
+- Desenho final | comunicar, com tudo decidido
+
+@c-contorno arvore Três contornos
+Contorno
+- Puro | linha única e atenta, sem sombra
+- Cego | olhas só para o modelo, nunca para a folha
+- Modulado | a linha engrossa e afina
+
+@c-visada fluxo Medir com o lápis
+Estica o braço | cotovelo travado, para a unidade não mudar
+Fecha um olho | os dois veem imagens diferentes
+Escolhe a unidade | algo curto, como a largura
+Conta | quantas vezes cabe na altura
+
+@c-meios-secos escala Do lápis duro ao macio
+Duro e claro | Macio e escuro
+2H | linhas de construção
+HB e 2B | desenho corrente
+4B a 8B | escuros profundos
+
+@c-formatos dentro Cada folha é metade da anterior
+A3 | 29,7 × 42 cm
+A4 | 21 × 29,7 cm
+A5 | 14,8 × 21 cm
+
+@c-aguarela fluxo Do claro para o escuro
+Papel branco | reserva-se desde o início
+Aguadas claras | com muita água
+Velaturas | camadas finas sobre outras já secas
+Escuros | no fim, porque não se volta atrás
+
+@c-mista fluxo A ordem dos materiais
+Cera | repele a água e guarda o branco
+Aguada | aguarela, com a folha ainda sem lápis de cor
+Meios secos | pastel ou lápis de cor, com o papel seco
+
+@c-linha arvore O que sugere cada linha
+Direção da linha
+- Horizontal | repouso
+- Vertical | firmeza
+- Oblíqua | movimento, instabilidade
+- Curva | suavidade
+- Quebrada | tensão
+= São tendências: o contexto decide.
+
+@c-mancha lados Um existe, o outro desenha-se
+Limite | Contorno
+Existe na natureza | Somos nós que o pomos
+É onde um valor acaba e outro começa | É a linha que indica o limite
+
+@c-enquadramento escala Do longe ao perto
+Longe | Perto
+Plano geral | o lugar
+Plano médio | a figura e um pouco do que a rodeia
+Plano aproximado | a figura quase enche a folha
+Grande plano | o rosto
+Pormenor | uma parte
+
+@c-equilibrio arvore Cinco esquemas de composição
+Como arrumo as formas?
+- Simétrico | calma
+- Assimétrico | tensão equilibrada
+- Radial | tudo parte de um centro
+- Triângulo | estabilidade
+- Diagonal | movimento
+
+@c-claroescuro arvore As oito zonas da esfera
+Uma esfera iluminada
+- Do lado da luz
+-- Brilho | o reflexo da luz
+-- Luz | a parte mais clara
+-- Meio-tom | começa a virar
+- Do lado da sombra
+-- Separatriz | onde a sombra começa, e a mais escura
+-- Sombra própria | não apanha luz direta
+-- Luz refletida | clareia um pouco o bordo
+- Na mesa
+-- Sombra projetada | a que a esfera faz
+-- Sombra de contacto | onde ela toca na mesa
+
+@c-sombra lados Candeeiro ou sol?
+Candeeiro | Sol
+Os raios saem de um ponto | Os raios são paralelos
+As sombras abrem em leque | As sombras vão todas na mesma direção

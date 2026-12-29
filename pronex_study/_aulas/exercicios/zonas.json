@@ -1824,5 +1824,233 @@
 ],
 "d": "M466 446H902V862H466Z"
 }
+},
+"bl-sub4.webp": {
+"p1": {
+"n": "Bevel nas quinas",
+"o": "imagem em cima, à esquerda",
+"c": [
+66,
+66
+],
+"d": "M5 5h580v430h-580z"
+},
+"p2": {
+"n": "Subdivision Surface",
+"o": "imagem em cima, à direita",
+"c": [
+676,
+66
+],
+"d": "M615 5h580v430h-580z"
+},
+"p3": {
+"n": "Esfera UV",
+"o": "imagem em baixo, à esquerda",
+"c": [
+66,
+526
+],
+"d": "M5 465h580v430h-580z"
+},
+"p4": {
+"n": "Subdivision em modo Simple",
+"o": "imagem em baixo, à direita",
+"c": [
+676,
+526
+],
+"d": "M615 465h580v430h-580z"
+}
+},
+"bl-boo4.webp": {
+"p1": {
+"n": "Union",
+"o": "imagem em cima, à esquerda",
+"c": [
+66,
+66
+],
+"d": "M5 5h580v430h-580z"
+},
+"p2": {
+"n": "Intersect",
+"o": "imagem em cima, à direita",
+"c": [
+676,
+66
+],
+"d": "M615 5h580v430h-580z"
+},
+"p3": {
+"n": "Difference",
+"o": "imagem em baixo, à esquerda",
+"c": [
+66,
+526
+],
+"d": "M5 465h580v430h-580z"
+},
+"p4": {
+"n": "Dois objetos, sem Boolean",
+"o": "imagem em baixo, à direita",
+"c": [
+676,
+526
+],
+"d": "M615 465h580v430h-580z"
+}
+},
+"bl-mat4.webp": {
+"p1": {
+"n": "Metal polido",
+"o": "imagem em cima, à esquerda",
+"c": [
+66,
+66
+],
+"d": "M5 5h580v430h-580z"
+},
+"p2": {
+"n": "Metal baço",
+"o": "imagem em cima, à direita",
+"c": [
+676,
+66
+],
+"d": "M615 5h580v430h-580z"
+},
+"p3": {
+"n": "Plástico brilhante",
+"o": "imagem em baixo, à esquerda",
+"c": [
+66,
+526
+],
+"d": "M5 465h580v430h-580z"
+},
+"p4": {
+"n": "Plástico baço",
+"o": "imagem em baixo, à direita",
+"c": [
+676,
+526
+],
+"d": "M615 465h580v430h-580z"
+}
+},
+"bl-diss4.webp": {
+"p1": {
+"n": "Inset",
+"o": "imagem em cima, à esquerda",
+"c": [
+66,
+66
+],
+"d": "M5 5h580v430h-580z"
+},
+"p2": {
+"n": "Delete › Faces",
+"o": "imagem em cima, à direita",
+"c": [
+676,
+66
+],
+"d": "M615 5h580v430h-580z"
+},
+"p3": {
+"n": "Extrude",
+"o": "imagem em baixo, à esquerda",
+"c": [
+66,
+526
+],
+"d": "M5 465h580v430h-580z"
+},
+"p4": {
+"n": "Dissolve Faces",
+"o": "imagem em baixo, à direita",
+"c": [
+676,
+526
+],
+"d": "M615 465h580v430h-580z"
+}
+},
+"bl-topo4.webp": {
+"p1": {
+"n": "Tem dois triângulos",
+"o": "imagem em cima, à esquerda",
+"c": [
+66,
+66
+],
+"d": "M5 5h580v430h-580z"
+},
+"p2": {
+"n": "Tem um buraco",
+"o": "imagem em cima, à direita",
+"c": [
+676,
+66
+],
+"d": "M615 5h580v430h-580z"
+},
+"p3": {
+"n": "Só tem quads",
+"o": "imagem em baixo, à esquerda",
+"c": [
+66,
+526
+],
+"d": "M5 465h580v430h-580z"
+},
+"p4": {
+"n": "Tem um n-gon",
+"o": "imagem em baixo, à direita",
+"c": [
+676,
+526
+],
+"d": "M615 465h580v430h-580z"
+}
+},
+"bl-lod4.webp": {
+"p1": {
+"n": "484 triângulos",
+"o": "imagem em cima, à esquerda",
+"c": [
+66,
+66
+],
+"d": "M5 5h580v430h-580z"
+},
+"p2": {
+"n": "76 triângulos",
+"o": "imagem em cima, à direita",
+"c": [
+676,
+66
+],
+"d": "M615 5h580v430h-580z"
+},
+"p3": {
+"n": "968 triângulos",
+"o": "imagem em baixo, à esquerda",
+"c": [
+66,
+526
+],
+"d": "M5 465h580v430h-580z"
+},
+"p4": {
+"n": "212 triângulos",
+"o": "imagem em baixo, à direita",
+"c": [
+676,
+526
+],
+"d": "M615 465h580v430h-580z"
+}
 }
 }

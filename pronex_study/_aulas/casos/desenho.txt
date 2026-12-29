@@ -137,3 +137,163 @@ Um boneco com saia e um boneco com calças, na porta de um café.
 - Porque estão ligados à causa, como o fumo ao fogo. :: Isso seria um índice. Aqui não há relação de causa.
 - Porque todas as culturas do mundo os leem assim. :: Os símbolos mudam de sítio para sítio. Por isso há quem acrescente texto.
 = Boa pergunta para um projeto teu: que sinal fazias, se não pudesses usar roupa?
+
+@des-15 c-esquisso 1
+# Vinte minutos numa praça
+Tens vinte minutos numa praça antes de o autocarro partir. Queres trazer desenhos que te ajudem a pintar o quadro em casa.
+? Como usas melhor esse tempo?
++ Vários esquissos rápidos, de sítios diferentes, com notas de luz e de cor. :: O esquisso recolhe informação e ideias. As notas dizem-te em casa o que o traço não guardou.
+- Um só desenho, muito acabado, da janela que está mais perto. :: Ficavas com uma janela pronta e sem saber nada da praça.
+- Só a contagem das janelas, para desenhares tudo certo em casa. :: O número não te diz onde estava o sol nem como as pessoas ocupavam o espaço.
+- Uma fotografia, porque os esquissos só servem para treinar a mão. :: A fotografia ajuda, mas não escolhe por ti. Esquissar obriga a decidir o que interessa.
+= Um esquisso é bom quando, uma semana depois, ainda te serve para alguma coisa.
+
+@des-16 c-contorno 1
+# O carro que começou pelo farol
+Começaste a desenhar um carro pelo farol, com todos os reflexos. Quando chegaste à traseira, já não havia folha.
+? Por que ordem devias ter trabalhado?
++ Do geral para o particular: a caixa que envolve o carro, os volumes e só depois o farol. :: Primeiro garantes que tudo cabe e que está na proporção. O pormenor entra num sítio já certo.
+- Do particular para o geral, mas com um lápis mais fino para caber mais. :: O lápis fino não muda a proporção. A traseira continuava a não caber.
+- Da esquerda para a direita, sem saltar partes, como quem escreve. :: Só descobrias o erro de tamanho quando chegasses à margem.
+- Primeiro o contorno todo, com um traço escuro e definitivo. :: Um traço escuro no início custa a corrigir, e a proporção ainda não foi confirmada.
+= Tapa o desenho a cinco minutos do início. Se já se percebe que é um carro e onde acaba, vais bem.
+
+@des-17 c-meios-secos 1
+# Cinzento onde querias preto
+Estás a desenhar um gato preto com um lápis 2H. Carregas com toda a força e o pelo continua cinzento. O papel já brilha e está marcado.
+? O que resolve o problema?
++ Trocar para um 6B ou para carvão. :: As minas B têm mais grafite e as H mais argila. Só uma mina macia dá um preto fundo.
+- Afiar melhor o 2H. :: O traço ficava mais fino, com o mesmo cinzento.
+- Passar por cima com um 4H, que é mais escuro. :: É ao contrário: quanto maior o número nas H, mais dura e mais clara é a mina.
+- Molhar a mina do 2H. :: Uma mina de grafite normal não escurece com água. Só marcavas mais o papel.
+= Num estojo pequeno chegam três lápis: 2H para construir, HB para definir e 6B para os escuros.
+
+@des-18 c-formatos 2
+# O mural do ginásio
+O teu desenho está numa folha A4, que tem 21 por 29,7 centímetros. A parede do ginásio tem 4 metros de largura por 2 de altura. Queres passar o desenho para lá, a ocupar a parede toda, com uma quadrícula.
+? O que tens de decidir antes de fazer a quadrícula?
++ Que parte da parede fica livre, porque a folha e a parede não têm a mesma proporção. :: Deitada, a folha é 1,41 vezes mais larga do que alta; a parede é 2 vezes. Se forçares, a figura estica.
+- Quantos quadrados pões na parede, porque têm de ser mais do que os da folha. :: Têm de ser exatamente os mesmos. O que muda é o tamanho de cada um.
+- Se os quadrados da parede podem ser retângulos, para encher o espaço todo. :: Era isso que deformava o desenho: as figuras ficavam mais largas.
+- Nada: a quadrícula ajusta o desenho sozinha. :: A quadrícula copia as relações que lhe deres. Se as proporções forem diferentes, copia o erro.
+= Com 2 metros de altura, o desenho completo pede 2,83 metros de largura. O resto da parede também faz parte da composição.
+
+@des-19 c-aguarela 1
+# A nuvem que desapareceu
+Pintaste um céu azul com aguarela e só no fim te lembraste das nuvens. Pões aguarela branca por cima e quase não se vê.
+? Porque é que isto aconteceu, e o que fazes da próxima vez?
++ A aguarela é transparente: o branco é o do papel, e tens de o deixar por pintar. :: Planeiam-se primeiro as zonas claras. Também podes levantar a tinta com um pincel húmido enquanto está fresca.
+- O azul ainda estava molhado: basta esperar que seque. :: Depois de seco, o branco transparente continuava a deixar ver o azul.
+- Faltou água no branco: quanto mais diluído, mais cobre. :: É ao contrário. Com mais água, a tinta fica ainda mais transparente.
+- O papel era demasiado grosso: num papel fino, o branco cobria. :: Um papel fino ondula com a água e não muda a transparência da tinta.
+= Na aguarela pinta-se do claro para o escuro. O mais claro de todos é não pintar.
+
+@des-20 c-equilibrio 2
+# O cartaz do torneio
+Um cartaz tem o título, a data, o local, três fotografias e cinco patrocinadores. Está tudo do mesmo tamanho. Quem passa não percebe do que se trata.
+? O que mudas primeiro?
++ A hierarquia: um elemento muito maior e os outros a diminuir por ordem de importância. :: Sem um ponto que ganhe, o olhar não sabe por onde começar.
+- As cores: uma diferente para cada informação. :: Com nove cores e o mesmo tamanho, continuava tudo a gritar ao mesmo tempo.
+- O espaço: juntar tudo ao centro, para ficar simétrico. :: A simetria equilibra os pesos, mas não diz o que se lê primeiro.
+- As fotografias: juntar mais uma, para o cartaz ficar cheio. :: O problema é haver demasiadas coisas com a mesma força.
+= Olha para o cartaz a três metros, durante dois segundos. O que ficaste a saber é o que ele diz.
+
+@des-21 c-sombra 2
+# A sombra do poste
+Desenhas uma rua ao fim da tarde. O sol está baixo, à tua esquerda. Pintaste a sombra do poste curta e virada para a esquerda.
+? O que está errado?
++ A direção e o comprimento: devia ir para a direita e ser longa. :: A sombra cai do lado contrário à luz. Quanto mais baixo está o sol, mais comprida ela fica.
+- Só a direção: ao fim da tarde, as sombras são curtas. :: São curtas perto do meio-dia, quando o sol está alto.
+- Só o comprimento: a sombra vai sempre para o lado do sol. :: Vai sempre para o lado oposto.
+- Nada: a sombra de um poste depende da altura dele, não do sol. :: Depende das duas coisas. Com o mesmo poste, a sombra muda ao longo do dia.
+= Antes de pores sombras, desenha uma seta pequena na margem a marcar de onde vem a luz.
+
+@des-22 c-1pf 2
+# O corredor da escola
+Estás ao meio de um corredor, a olhar em frente. Desenhas o chão, o teto e as portas dos dois lados. As linhas do chão convergem para um ponto e as do teto para outro, mais acima.
+? O que corriges?
++ Todas essas linhas devem ir para o mesmo ponto, à altura dos teus olhos. :: O chão, o teto e as portas têm arestas paralelas entre si. Paralelas que se afastam partilham o ponto de fuga.
+- As linhas do chão devem ser horizontais, porque o chão é plano. :: Horizontais ficam só as que atravessam o corredor de um lado ao outro.
+- As linhas do teto devem ir para um ponto fora da folha. :: Isso acontecia se o teto fosse inclinado em relação ao chão.
+- As portas devem ter todas a mesma altura no papel. :: Têm a mesma altura na escola. No desenho, diminuem com a distância.
+= Em qualquer fotografia de um corredor, prolonga o rodapé e a aresta do teto. Onde se cruzam estavam os olhos de quem fotografou.
+
+@des-23 c-harmonias 2
+# O logótipo do clube de surf
+O clube quer três cores: um azul-petróleo como base e mais duas que se deem bem com ele, sem nenhuma lutar para aparecer.
+? Que esquema de harmonia escolhes?
++ Análogas: azul-petróleo, azul e verde. :: São vizinhas no círculo cromático. Dão unidade e um contraste suave.
+- Complementares: azul-petróleo e laranja, em partes iguais. :: É o par que mais contrasta. Em partes iguais, as duas disputam a atenção.
+- Tríade: azul, vermelho e amarelo, todas saturadas. :: Três cores à mesma distância no círculo, e vivas, puxam cada uma para seu lado.
+- Monocromático: só o azul-petróleo, em três tons. :: Dava unidade, mas o clube pediu três cores.
+= Se mais tarde precisares de um botão que se veja bem, é aí que entra um pouco de laranja.
+
+@des-24 c-cor-meios 2
+# O verde sujo
+Queres um verde vivo em guache. Misturas um azul que puxa para o violeta com um amarelo que puxa para o laranja. Sai um verde acastanhado.
+? O que aconteceu na mistura?
++ Os dois traziam um pouco de vermelho, e três primárias juntas apagam a cor. :: O violeta e o laranja têm vermelho. Para um verde vivo, usa um azul e um amarelo que puxem para o verde.
+- Puseste pouco branco, que é o que torna um verde vivo. :: O branco aclara a mistura e tira-lhe saturação.
+- O guache não permite misturar verdes: têm de vir do tubo. :: Permite, desde que as duas cores de partida sejam as certas.
+- Misturaste tempo a mais, e as cores gastam-se com o pincel. :: Mexer mais tempo não muda os pigmentos que lá estão.
+= Faz uma folha com todos os azuis que tens a misturar com todos os amarelos. Nunca mais adivinhas.
+
+@des-25 c-2pf 2
+# O prédio de esquina
+Desenhas um prédio visto pela esquina. Puseste os dois pontos de fuga dentro da folha, a dez centímetros um do outro. O prédio parece a proa de um navio.
+? Como corriges?
++ Afastas os pontos de fuga, mesmo que fiquem fora da folha. :: Pontos muito próximos dão uma perspetiva muito forçada, como a de quem está colado à esquina.
+- Juntas ainda mais os pontos, para as linhas serem menos inclinadas. :: Quanto mais juntos, mais inclinadas ficam.
+- Sobes um dos pontos acima da linha do horizonte. :: Num prédio assente num chão plano, os dois ficam à altura dos olhos.
+- Inclinas as arestas verticais, para compensar. :: Com dois pontos de fuga, as verticais mantêm-se verticais.
+= Prende a folha a uma mesa grande e marca os pontos com fita-cola na mesa. É o que faz quem desenha com régua.
+
+@des-26 c-cabeca 1
+# Os olhos na testa
+Fizeste um retrato de frente. A pessoa parece não ter espaço para a testa nem para o cabelo, e o queixo é enorme.
+? Qual é a causa mais provável?
++ Os olhos estão demasiado acima: ficam perto de metade da altura da cabeça. :: Como olhamos mais para a cara do que para o crânio, quase toda a gente os sobe.
+- A boca está demasiado perto do nariz. :: Isso mudava a parte de baixo da cara, mas não tirava espaço à testa.
+- As orelhas estão demasiado abaixo: começam na altura da boca. :: Ficam entre as sobrancelhas e a base do nariz. E não explicam a testa pequena.
+- O contorno do queixo ficou mais escuro do que o resto. :: Um traço escuro chama a atenção, mas não muda as medidas.
+= Mede-te ao espelho com um lápis: do cimo da cabeça aos olhos e dos olhos ao queixo.
+
+@des-27 c-escorco 3
+# A mão que aponta para ti
+Um colega aponta o dedo na tua direção. Desenhas o braço com o comprimento que sabes que ele tem, e a mão parece estar ao lado do corpo, não à frente.
+? O que tens de fazer para o braço vir na tua direção?
++ Encurtar muito o braço e aumentar a mão, a medir pelo que vês. :: É um escorço. O que vem para ti aparece mais curto, e o que está mais perto aparece maior.
+- Manter o comprimento e escurecer a mão. :: O valor ajuda a destacar, mas um braço comprido continua a apontar para o lado.
+- Desenhar a mão mais pequena, porque está ao fim do braço. :: Está no fim do braço, mas é a parte que está mais perto de ti.
+- Dobrar o cotovelo, para o braço caber. :: Mudavas a pose, em vez de resolveres o problema.
+= Semicerra os olhos e desenha a mancha que vês, como se não soubesses que é um braço.
+
+@des-28 c-tracados 3
+# A capa do disco
+Tens uma fotografia de uma pessoa sozinha num campo, para a capa de um disco. A capa é quadrada. Queres que pareça que ela está a chegar, e não que está parada.
+? Onde a pões?
++ Num dos terços, virada para o espaço vazio. :: O espaço à frente dela lê-se como caminho. A assimetria dá tensão e direção.
+- Exatamente ao centro, com espaço igual dos dois lados. :: O centro dá estabilidade. Num quadrado, ainda mais: ela parecia parada.
+- Encostada à margem para onde olha. :: Parecia que ia sair da imagem ou que tinha batido numa parede.
+- Num canto, sem espaço à frente, para mostrar mais céu. :: Ficava perdida no canto, e o céu não lhe dava direção.
+= Experimenta com o telemóvel: a mesma pessoa, três sítios. Mostra as três a alguém e pergunta para onde ela vai.
+
+@des-29 c-ilustracao 2
+# O artigo sobre o sono
+Pedem-te a ilustração para um artigo que defende que dormir pouco estraga a memória. O texto já fala de camas, despertadores e olheiras.
+? Que ideia acrescenta mais ao texto?
++ Uma cabeça vista de lado, com folhas a sair para o vento por uma janela aberta. :: Junta duas ideias, a noite e a perda de memória, numa imagem que o texto não tinha.
+- Uma pessoa a dormir numa cama, bem desenhada. :: Repete uma palavra do texto e não diz nada sobre a memória.
+- Um despertador grande, com a hora em que o autor acorda. :: É um pormenor. Quem vê a imagem não percebe do que trata o artigo.
+- O título do artigo, escrito com letras cansadas. :: Ilustra o tom, mas não a ideia que o artigo defende.
+= Lê o texto e escreve a ideia principal numa frase. Ilustra essa frase, não as palavras soltas.
+
+@des-30 c-dinamica 2
+# A bicicleta parada
+Desenhaste uma rapariga a descer uma rua de bicicleta. A anatomia está certa e a bicicleta também, mas parece uma fotografia tirada num estúdio.
+? O que lhe dá movimento?
++ Uma diagonal no corpo e na rua, e menos nitidez no que passa depressa. :: As diagonais são instáveis. Uma borda desfeita sugere que o olho não teve tempo de a fixar.
+- Mais pormenor nos raios das rodas, para se verem todos. :: Rodas com todos os raios nítidos leem-se como rodas paradas.
+- Um fundo totalmente branco, para ela se destacar. :: Destaca a figura, mas tira-lhe as referências que mostram que se está a deslocar.
+- Uma composição simétrica, com ela ao centro. :: Horizontais, verticais e simetria transmitem calma.
+= Compara a fotografia de uma corrida com a de um carro à venda. Vê onde estão as diagonais.

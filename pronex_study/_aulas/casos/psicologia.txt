@@ -137,3 +137,163 @@ Queres saber se a música ajuda a decorar palavras. Um grupo estuda com música 
 - Dar mais tempo ao grupo que estuda em silêncio. :: Mudavas duas coisas ao mesmo tempo. Não sabias qual contou.
 - Perguntar no fim quem acha que decorou mais. :: A opinião deles não é a medida. Conta as palavras certas.
 = Podes fazer esta experiência na tua turma, amanhã.
+
+@psi-15 c-ps-genes 2
+# Gémeas com alturas diferentes
+Duas gémeas verdadeiras foram separadas à nascença. Uma cresceu com boa alimentação. A outra passou fome durante a infância e, em adulta, é quatro centímetros mais baixa.
+? O que mostra este caso?
++ O mesmo genótipo pode dar fenótipos diferentes, conforme o meio. :: Os genes são os mesmos. A altura que se vê resulta deles e das condições em que se cresceu.
+- Afinal, não tinham os mesmos genes. :: As gémeas verdadeiras vêm do mesmo ovo. A diferença explica-se pelo meio.
+- A altura não depende dos genes. :: Depende, e bastante. Mas não só.
+- A fome mudou o genótipo de uma delas. :: Mudou a forma como o corpo cresceu, e não os genes que herdou.
+= Para separar o peso dos genes e do meio, estudam-se muitos pares, e não um só. Um par serve de exemplo, não de prova.
+
+@psi-16 c-ps-percec 1
+# O logótipo que se completa sozinho
+Vês um símbolo feito de três manchas pretas soltas. Ninguém desenhou um triângulo, mas tu vês um triângulo branco no meio.
+? O que explica isto?
++ O cérebro fecha as formas incompletas. :: É a lei do fechamento, da Gestalt. A perceção organiza o que os olhos recebem.
+- Os olhos captam linhas que os outros não veem. :: Quase toda a gente vê o triângulo. Não há linha nenhuma para captar.
+- Já tinhas visto o símbolo e lembras-te dele. :: Acontece também na primeira vez.
+- É uma alucinação. :: Uma alucinação é ver algo sem estímulo. Aqui há um, organizado de certa maneira.
+= Muitos logótipos usam este truque: dão-te metade e deixam-te acabar.
+
+@psi-17 c-ps-social-ap 2
+# O irmão mais novo
+O Tiago, de seis anos, vê o irmão mais velho pedir desculpa depois de uma discussão e receber um abraço da mãe. No dia seguinte, sem ninguém lhe dizer, faz o mesmo na escola.
+? Que explicação daria Bandura?
++ Aprendeu por observação, e o abraço ao irmão serviu de reforço para ele. :: É um reforço vicariante: vemos o que acontece aos outros e ajustamos o que fazemos.
+- Aprendeu por condicionamento clássico, porque associou a mãe a comida. :: Não há aqui um estímulo neutro associado a outro.
+- Aprendeu porque foi premiado sempre que pediu desculpa. :: Isso seria condicionamento operante. Ele ainda não tinha sido premiado.
+- Não aprendeu nada: é inato pedir desculpa. :: Pedir desculpa varia com a cultura e com a família.
+= Quem tem irmãos mais novos ensina o dia inteiro, mesmo quando não quer.
+
+@psi-18 c-ps-emocao 2
+# O coração na ponte
+Num estudo de 1974, um grupo de homens atravessou uma ponte alta e a abanar; outro, uma ponte baixa e firme. No fim, a mesma mulher fazia-lhes perguntas e dava o número de telefone. Telefonaram mais os da ponte alta.
+? Qual é a explicação mais provável?
++ Atribuíram à mulher a agitação que vinha da ponte. :: O corpo estava acelerado, e a cabeça procurou uma causa. É a ideia da emoção com dois fatores.
+- Os homens corajosos são mais simpáticos. :: Se fosse só isso, a ponte não fazia falta. O estudo quis ver o efeito da ativação do corpo.
+- A mulher foi mais simpática na ponte alta. :: Era a mesma, com o mesmo guião.
+- O medo impede de sentir outras emoções. :: Foi o contrário: a ativação do medo pareceu atração.
+= O estudo é de Dutton e Aron. Os homens não foram distribuídos ao acaso pelas pontes, e isso é uma limitação.
+
+@psi-19 c-ps-dev-piaget 1
+# O copo mais alto
+Pões a mesma quantidade de sumo em dois copos iguais. A tua prima de quatro anos concorda que têm o mesmo. À frente dela, passas um deles para um copo alto e estreito. Ela diz que agora esse tem mais.
+? O que ainda não adquiriu?
++ A noção de conservação. :: No estádio pré-operatório, a criança centra-se numa dimensão, a altura, e não reverte a ação na cabeça.
+- A noção de permanência do objeto. :: Essa aparece muito antes, até aos dois anos, e ela sabe que o sumo continua lá.
+- O pensamento abstrato. :: Só surge no estádio das operações formais, a partir dos 11 ou 12 anos. Aqui nem é preciso.
+- A capacidade de contar. :: Mesmo que saiba contar, o problema está em perceber que mudar de copo não muda a quantidade.
+= Volta a perguntar daqui a três ou quatro anos. Vai olhar para ti como se a pergunta fosse parva.
+
+@psi-20 c-ps-dev-erikson 2
+# Três estilos num ano
+Num só ano, a Beatriz foi gótica, vegetariana, quis ser médica, depois atriz, e mudou duas vezes de grupo de amigos. Os pais perguntam se há algum problema com ela.
+? O que diria Erikson?
++ Está a experimentar papéis para construir a identidade. :: É a tarefa da adolescência: identidade ou confusão de papéis. Experimentar faz parte.
+- Regrediu à fase da confiança ou desconfiança. :: Essa é a do primeiro ano de vida.
+- Já devia ter a identidade fechada há anos. :: Na adolescência a procura é esperada. Fechar cedo demais também tem riscos.
+- Precisa de um diagnóstico urgente. :: Mudar de gostos não é sinal de doença. O que preocupa é o sofrimento ou deixar de conseguir fazer a vida.
+= Pergunta mais útil do que «o que queres ser?»: «o que experimentaste este ano, e o que aprendeste com isso?»
+
+@psi-21 c-ps-atitude 2
+# Fumar e saber que faz mal
+O Rui sabe que fumar faz mal e fuma todos os dias. Quando lhe falam nisso, responde: «O meu avô fumou até aos 90. E relaxa-me para estudar.»
+? Que nome se dá ao que ele está a fazer?
++ Reduzir a dissonância cognitiva. :: O que sabe e o que faz não batem certo, e isso incomoda. Em vez de mudar o comportamento, juntou razões que o justificam.
+- Conformar-se com o grupo. :: Ninguém o está a pressionar neste momento.
+- Obedecer a uma autoridade. :: O avô serve de exemplo, e não deu nenhuma ordem.
+- Um estereótipo sobre fumadores. :: Não está a atribuir características a um grupo.
+= Festinger mostrou que muitas vezes não mudamos o comportamento para o ajustar às ideias. Mudamos as ideias.
+
+@psi-22 c-ps-confor 1
+# Todos dizem B
+Numa sala, sete pessoas respondem em voz alta qual de três linhas é igual a uma quarta. É evidente que é a C. As seis primeiras dizem B. Tu és a última.
+? O que mostrou Asch com esta situação?
++ Que muita gente dá uma resposta errada para não destoar do grupo. :: Cerca de um terço das respostas acompanhou o grupo. As seis pessoas estavam combinadas.
+- Que as pessoas veem mal quando estão nervosas. :: Sozinhas, quase ninguém errava.
+- Que toda a gente cede sempre à maioria. :: Cerca de um quarto das pessoas nunca cedeu.
+- Que é preciso uma autoridade para as pessoas errarem. :: Não havia ninguém a mandar. Isso é mais próximo da experiência de Milgram.
+= Bastava uma pessoa do grupo responder certo para a pressão cair muito. Às vezes, essa pessoa és tu.
+
+@psi-23 c-ps-confl 2
+# Os azuis e os vermelhos
+Num campo de férias, dois grupos inventam nomes e bandeiras, competem durante uma semana e acabam a insultar-se. Os monitores tentam juntá-los a ver um filme, mas piora.
+? O que tem mais hipóteses de resolver?
++ Um problema que só se resolve com a ajuda dos dois grupos. :: É o que Sherif chamou objetivos supraordenados. Foi a cooperação, e não a simples proximidade, que baixou o conflito.
+- Mais uma competição, para verem quem é melhor. :: Foi a competição que criou o conflito.
+- Separar os grupos até ao fim das férias. :: Evita as lutas, mas a hostilidade fica igual.
+- Uma palestra sobre o respeito. :: Informar ajuda pouco quando os grupos continuam a ser rivais.
+= Sherif cortou a água do campo, e os dois grupos tiveram de procurar a avaria. Que «avaria» havia na tua escola?
+
+@psi-24 c-ps-ajuda 2
+# A pessoa caída na estação
+Numa estação cheia, um homem senta-se no chão, pálido. Passam dezenas de pessoas, e ninguém para. Tu queres ajudar e não sabes primeiros socorros.
+? O que é mais eficaz?
++ Aproximar-te dele e pedir a uma pessoa em concreto que ligue para o 112. :: Quando todos veem, cada um espera pelo outro. Escolher alguém quebra a difusão da responsabilidade.
+- Gritar «alguém ajude!» e esperar. :: «Alguém» não é ninguém. Cada pessoa pensa que é com as outras.
+- Seguir caminho, porque há muita gente e alguém trata disso. :: É exatamente o que as outras dezenas estão a pensar.
+- Filmar, para haver provas. :: Não o ajuda, e mostra-o num momento frágil sem ele o ter permitido.
+= «A senhora de casaco verde, ligue para o 112, por favor.» Funciona melhor do que qualquer grito.
+
+@psi-25 c-ps-neu-exec 2
+# Estudar com as notificações ligadas
+A Marta estuda com o telemóvel ao lado. Diz que faz duas coisas ao mesmo tempo sem problema. Demora duas horas no que costuma demorar uma.
+? O que está a acontecer?
++ A atenção salta de uma tarefa para a outra, e cada salto custa tempo e erros. :: Com tarefas que pedem atenção, o cérebro alterna em vez de fazer as duas.
+- O cérebro dela só usa 10 % da capacidade. :: É um mito. Usamos todo o cérebro, embora nem tudo ao mesmo tempo com a mesma força.
+- Tem um problema de memória. :: Nada aqui aponta para isso. Tira o telemóvel e compara.
+- Está a treinar o cérebro para fazer duas coisas, e vai melhorar. :: Uma tarefa automática, como andar, combina com outra. Ler e responder a mensagens não.
+= Experimenta 25 minutos com o telemóvel noutra divisão. Conta quantas páginas fazes.
+
+@psi-26 c-ps-met-experimental 3
+# A bebida que dá energia
+Uma marca quer provar que a bebida dela melhora a atenção. Dá a bebida a 40 pessoas, faz-lhes um teste e publica: «Melhoraram 15 %!» As pessoas sabiam o que estavam a beber.
+? O que falta para se poder acreditar?
++ Um grupo sorteado que beba o mesmo sem a substância, e ninguém saber o que bebeu. :: Só assim se separa o efeito da bebida do efeito de esperar melhorar, o placebo, e da prática no teste.
+- Mais 400 pessoas a beber a mesma bebida, de várias idades e de várias cidades. :: Uma amostra maior sem grupo de controlo repete o mesmo problema.
+- Uma pergunta no fim: «Sentiu-se mais atento?» :: A resposta também muda com a expectativa.
+- Um teste mais difícil. :: Não resolve a falta de comparação.
+= Sempre que leres «melhorou», pergunta: em comparação com quê?
+
+@psi-27 c-ps-cli-stress 1
+# Duas maneiras de lidar
+A Inês e o Duarte têm um exame difícil daqui a dez dias, com data fixa. Ela divide a matéria e pede ajuda no que não percebe. Ele vai correr todos os dias para se acalmar, mas não abre o livro.
+? Como se distinguem as duas estratégias?
++ A dela resolve o problema; a dele alivia a emoção. :: Coping centrado no problema e coping centrado na emoção. Aqui, a segunda sozinha não chega.
+- A dela é saudável; a dele é sempre errada. :: Correr ajuda. O que falha é não mexer no problema, quando se pode mexer.
+- A dela é stress; a dele não é. :: Os dois estão sob pressão. O que muda é a resposta.
+- São iguais, porque os dois estão a fazer alguma coisa. :: Fazem coisas com efeitos diferentes.
+= Quando não podes mudar a situação, aliviar a emoção é o mais sensato. Quando podes, junta as duas.
+
+@psi-28 c-ps-edu-estudo 1
+# Três sublinhadores
+O André estuda a sublinhar e a reler. Na véspera, sente que sabe tudo. No teste, não se lembra.
+? Que mudança o ajuda mais?
++ Fechar o caderno e tentar responder de memória, em dias diferentes. :: Ir buscar a informação e espaçar o estudo fixam melhor do que voltar a ler.
+- Usar mais cores, uma para cada assunto. :: Pode organizar, mas continua a ser reler.
+- Reler mais vezes na véspera. :: Dá sensação de familiaridade, que se confunde com saber.
+- Descobrir se é um aluno visual ou auditivo. :: Ensinar conforme o «estilo de aprendizagem» não tem apoio nos estudos.
+= Sentir que se sabe e saber são coisas diferentes. Só uma pergunta sem o livro à frente as separa.
+
+@psi-29 c-ps-for-entrevista 2
+# As fotografias na esquadra
+Uma testemunha vê seis fotografias. O agente sabe qual é o suspeito e, quando ela hesita na terceira, diz: «Veja com calma essa.» Ela acaba por escolher a terceira e diz que tem a certeza.
+? O que põe em causa esta identificação?
++ O agente deu uma pista, mesmo sem querer. :: Quem mostra as fotografias não deve saber quem é o suspeito. E a confiança dela pode ter subido depois da frase.
+- Seis fotografias são de mais. :: Um número razoável de pessoas parecidas protege um inocente.
+- As testemunhas mentem quase sempre. :: O problema mais comum é o erro honesto, e não a mentira.
+- Nada: se ela tem a certeza, é porque acertou. :: A certeza dita depois de uma pista diz pouco sobre a exatidão.
+= Muitos inocentes libertados por testes de ADN tinham sido identificados por testemunhas convencidas de que tinham razão.
+
+@psi-30 c-ps-org-lider 2
+# O chefe que respondia a tudo
+A Carla gere uma loja com seis pessoas. Decide tudo sozinha, até a ordem das prateleiras. Quando está de férias, ninguém resolve nada. Dois empregados com experiência despediram-se.
+? O que devia mudar primeiro?
++ Dar decisões a quem sabe e combinar só o resultado que se espera. :: Uma equipa com experiência precisa de autonomia. A falta dela tira motivação e deixa a loja parada.
+- Dar ordens mais claras e por escrito. :: Ordens claras ajudam quem começa. Aqui o problema é não poder decidir.
+- Aumentar o ordenado de todos e manter o resto. :: O dinheiro reduz a insatisfação, mas não dá responsabilidade.
+- Deixar de aparecer na loja. :: Passar do controlo total à ausência deixa a equipa sem apoio.
+= Não há um estilo de liderança certo para tudo. Depende da tarefa e de quem a faz.

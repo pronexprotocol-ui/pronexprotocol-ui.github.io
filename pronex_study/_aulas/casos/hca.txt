@@ -137,3 +137,163 @@ Num museu há um monte de rebuçados num canto. Podes tirar um e comer. O artist
 - Porque os rebuçados se estragam se ninguém os comer. :: O museu volta a encher o monte. A obra recomeça.
 - Porque o artista quis criticar o excesso de açúcar. :: Nada na obra aponta para aí. O peso é que é a chave.
 = Na arte contemporânea, a pergunta útil não é «é bonito?». É «o que me fazem fazer, e porquê?».
+
+@hca-15 c-hc-polis 2
+# Quem vota em Atenas
+Estás em Atenas, no ano 430 a. C. Na colina da Pnix vai votar-se uma lei. À entrada estão um cidadão pobre, a mulher dele, um comerciante de outra cidade que vive ali há vinte anos e um escravo.
+? Quem pode votar?
++ Só o cidadão pobre. :: A cidadania dependia de ser homem, adulto, livre e filho de pais atenienses. A riqueza não contava.
+- O cidadão pobre e a mulher. :: As mulheres não participavam na assembleia.
+- O cidadão e o comerciante, porque ambos são livres. :: O comerciante é um meteco: paga impostos, mas não vota.
+- Os quatro, porque era uma democracia. :: Era direta, mas só para uma parte pequena dos habitantes.
+= A palavra é a mesma de hoje. A pergunta «quem conta como povo?» teve respostas muito diferentes.
+
+@hca-16 c-hc-teatro 1
+# O ator que se ouve ao longe
+Num teatro grego ao ar livre cabem milhares de pessoas. Tens um só ator em cena, que faz três personagens, e quem está na última fila tem de perceber quem fala.
+? O que resolve o problema?
++ Uma máscara para cada personagem. :: Mostra ao longe quem é e o que sente, e deixa o mesmo ator mudar de papel.
+- Luzes de cor diferente para cada personagem. :: As peças faziam-se de dia, com a luz do sol.
+- Um cenário novo sempre que muda a personagem. :: Mudar o cenário demorava, e a ação corria quase sempre no mesmo sítio.
+- Um microfone escondido na roupa. :: Não havia eletricidade. O que ajudava o som era a encosta em meia-lua.
+= A forma do teatro, em leque e numa encosta, ainda se usa hoje, porque resolve a vista e o som ao mesmo tempo.
+
+@hca-17 c-hc-urbe 2
+# Uma cidade em Conímbriga
+Andas nas ruínas de Conímbriga, perto de Coimbra. O guia diz que ali viviam romanos. Vês um chão com salas aquecidas por baixo, uma piscina de água fria e, no centro, uma praça rodeada de colunas.
+? Que dois edifícios estás a reconhecer?
++ As termas e o fórum. :: As salas aquecidas e a piscina são dos banhos públicos. A praça central era o sítio da política, da religião e dos negócios.
+- Um anfiteatro e um templo. :: O anfiteatro é oval, com bancadas, para combates. Não tem salas aquecidas.
+- Uma basílica cristã e um claustro. :: O claustro é uma forma dos mosteiros medievais.
+- Um aqueduto e um circo. :: O aqueduto traz a água de longe, e o circo é uma pista comprida para corridas de carros.
+= Em qualquer cidade romana, procura primeiro o fórum. O resto organiza-se a partir dele.
+
+@hca-18 c-hc-monges 2
+# O dia no mosteiro
+Estás num mosteiro beneditino do século XI. Um noviço pergunta-te porque há horas certas para rezar, para trabalhar no campo e para copiar livros.
+? O que lhe respondes?
++ A Regra de São Bento divide o dia entre a oração e o trabalho. :: Resume-se muitas vezes em «ora et labora», reza e trabalha. Um mosteiro procurava bastar-se a si próprio.
+- O abade gosta de ver toda a gente ocupada. :: O horário vem da Regra, e o abade também tem de a cumprir.
+- O rei manda copiar livros para pagar os impostos. :: Os livros copiavam-se sobretudo para o culto e para o estudo do mosteiro.
+- Assim os monges não têm tempo para falar com os turistas. :: Os mosteiros recebiam peregrinos, e a Regra manda acolher os hóspedes.
+= A planta de um mosteiro lê-se como um horário: a igreja, a sala de trabalho e o refeitório estão todos à volta do claustro.
+
+@hca-19 c-hc-iluminura 2
+# O livro que custa um rebanho
+Num museu, vês uma Bíblia do século XII, escrita à mão em pergaminho, com letras grandes pintadas a ouro. Um amigo diz que se podia ter feito em papel, que era mais barato.
+? O que lhe explicas?
++ Nesta época, na Europa, o suporte comum era a pele de animal, e um livro destes gastava muitas. :: O papel só se espalhou mais tarde. Por isso um livro era caro e a decoração mostrava o valor do texto.
+- O papel já se usava em todo o lado, mas os monges preferiam gastar mais. :: O papel vindo do mundo islâmico ainda era raro na Europa cristã do século XII.
+- O ouro não agarra ao papel, e por isso não havia escolha. :: Dá para dourar papel. A questão era o que existia.
+- O livro foi impresso, e as máquinas precisavam de pele. :: A imprensa de Gutenberg aparece por volta de 1450.
+= Uma inicial iluminada também é prática: num livro sem números de página, ajuda a encontrar o sítio.
+
+@hca-20 c-hc-cidade 1
+# A torre que sobe
+No século XIII, uma cidade rica decide fazer uma catedral mais alta do que a da cidade vizinha. A obra vai demorar mais de cem anos. Quem a começa sabe que não a vai ver pronta.
+? O que melhor explica este esforço?
++ A fé e o orgulho da cidade, pagos com o dinheiro do comércio. :: A catedral era a igreja do bispo e o símbolo da cidade. Burgueses e corporações ajudavam a pagá-la.
+- O medo de ataques: a torre servia de castelo. :: Para defesa havia muralhas e castelos. As paredes de vidro não protegiam de nada.
+- A vontade de um rei, que obrigava as cidades a competir. :: Os reis apoiaram algumas, mas a iniciativa vinha muitas vezes do bispo e da cidade.
+- A falta de casas: as famílias viviam lá dentro. :: Era usada por todos, até para reuniões, mas não era habitação.
+= Repara nos vitrais oferecidos por padeiros ou sapateiros. Muitos têm o ofício desenhado num canto.
+
+@hca-21 c-hc-gotpt 2
+# A promessa de Aljubarrota
+Em 1385, D. João I vence a batalha de Aljubarrota e manda fazer um mosteiro em agradecimento. Visitas a Batalha e vês arcos em ogiva, contrafortes, vitrais e, mais tarde, portais cheios de decoração.
+? Porque há dois aspetos diferentes no mesmo mosteiro?
++ A obra durou mais de um século, e o gosto mudou pelo caminho. :: Começou gótica. No reinado de D. Manuel I juntou-se a decoração manuelina, nas Capelas Imperfeitas e no claustro.
+- Um terramoto destruiu metade, e refez-se noutro estilo. :: O terramoto de 1755 causou alguns estragos, mas não é daí que vem o Manuelino.
+- Havia dois arquitetos a competir ao mesmo tempo. :: Houve vários mestres, mas uns a seguir aos outros.
+- O gótico português mistura sempre os dois estilos. :: Há igrejas góticas acabadas muito antes de o Manuelino existir.
+= Num edifício antigo, a pergunta «de que época é?» tem muitas vezes mais do que uma resposta.
+
+@hca-22 c-hc-renpint 2
+# O sorriso sem contorno
+Olhas para o retrato de uma mulher do início do século XVI. Os cantos da boca e dos olhos não têm linha: passam da luz para a sombra como fumo.
+? Que técnica é esta?
++ O sfumato. :: Leonardo da Vinci usou-o para dar volume e deixar a expressão em aberto. A palavra vem de «fumo».
+- O tenebrismo. :: É um contraste violento entre luz e escuro, do Barroco, como em Caravaggio.
+- O pontilhismo. :: São pontos de cor pura lado a lado, no final do século XIX.
+- O fresco. :: É pintar sobre reboco húmido. Seca depressa e não deixa fazer passagens tão lentas.
+= Experimenta com um lápis macio e um dedo: apaga o contorno de uma boca e vê como a expressão muda.
+
+@hca-23 c-hc-renarq 2
+# A cúpula sem andaime
+Em Florença, a catedral tem um buraco de mais de quarenta metros à espera de uma cúpula. Não há madeira que chegue para um andaime que a segure toda. Brunelleschi ganha a encomenda.
+? Que ideia tornou a obra possível?
++ Duas cascas, uma dentro da outra, com tijolos que se seguram enquanto sobem. :: Os tijolos em espinha prendem cada anel ao anterior. A cúpula sustém-se durante a construção.
+- Uma estrutura de ferro, como a da Torre Eiffel. :: As grandes estruturas de ferro são do século XIX.
+- Contrafortes voadores a toda a volta, como nas catedrais de França. :: Florença não os queria. A cúpula tem anéis que apertam por dentro.
+- Encher a igreja de terra até acima e tirá-la no fim. :: Conta-se que alguém o sugeriu, mas não foi assim que se fez.
+= Brunelleschi foi estudar os edifícios romanos antes de inventar o seu. Olhar para trás também é inovar.
+
+@hca-24 c-hc-maneir 2
+# O pescoço comprido
+Um quadro de cerca de 1535 mostra uma Virgem com o pescoço muito longo, dedos sem fim e um menino enorme ao colo. Um colega diz que o pintor não sabia anatomia.
+? O que lhe respondes?
++ Sabia, e alongou de propósito, à procura de uma elegância artificial. :: É o Maneirismo. Parmigianino conhecia o equilíbrio do Renascimento e quis afastar-se dele.
+- Tens razão: a anatomia só se estudou no século XIX. :: Leonardo e Miguel Ângelo já tinham estudado corpos muito antes.
+- O quadro foi esticado quando o mudaram de moldura. :: O fundo não está deformado. Só as figuras é que são longas.
+- Era o modelo: a senhora era mesmo assim. :: Nenhum corpo tem aquelas proporções. Foi uma escolha.
+= Quando uma coisa parece um erro num pintor bom, pergunta primeiro o que ganhava ele com isso.
+
+@hca-25 c-hc-barcen 2
+# Um rei a acordar
+Em Versalhes, os nobres disputam o direito de ver Luís XIV acordar e vestir-se. O quarto dele fica no centro do palácio, e os jardins partem dali em linhas direitas até ao horizonte.
+? Que ideia de poder mostra o palácio?
++ O rei é o centro de tudo, como o Sol, e a vida dele é um espetáculo. :: É o absolutismo feito em arquitetura. A nobreza ficava ali, ocupada com cerimónias e vigiada.
+- O rei é um cidadão como os outros, e por isso abre a porta. :: Ver o rei vestir-se era um privilégio, com ordem e hierarquia.
+- A Igreja manda no rei, e o palácio segue a planta de uma igreja. :: No centro está o quarto do rei, e não a capela.
+- O rei tem medo e quer sempre testemunhas. :: A distribuição do espaço mostra domínio, não defesa.
+= Procura o eixo principal de um palácio ou de uma praça. O que está no fim dessa linha é o que se quer mostrar.
+
+@hca-26 c-hc-luzes 1
+# O livro que explica tudo
+Em 1751 sai o primeiro volume de uma obra que quer reunir todo o saber: ciências, artes e ofícios, com desenhos de máquinas e de oficinas. O rei e a Igreja tentam proibi-la.
+? Porque é que uma enciclopédia assustava o poder?
++ Defendia que qualquer pessoa podia pensar e julgar pela razão. :: É a ideia central das Luzes. Punha em causa a tradição e a autoridade que não se justificam.
+- Ensinava a fazer armas em casa. :: Tinha desenhos de ofícios, mas o que incomodava eram as ideias.
+- Era escrita em latim, e ninguém a percebia. :: Estava em francês, para chegar a mais pessoas.
+- Custava tanto que arruinava o Estado. :: Foi paga por assinantes, e não pelo rei.
+= Diderot e D'Alembert puseram os ofícios ao lado da filosofia. Para a época, isso também era uma opinião.
+
+@hca-27 c-hc-ferro 2
+# O palácio de vidro
+Londres, 1850. Falta menos de um ano para uma exposição mundial, e é preciso um edifício enorme, que se monte depressa e se possa desmontar no fim.
+? Que solução resolve os três problemas?
++ Peças iguais de ferro e vidro, feitas em fábrica e montadas no local. :: Foi o Palácio de Cristal, de Joseph Paxton. A produção em série tornou-o rápido, leve e desmontável.
+- Pedra talhada, com esculturas à volta das portas. :: Demorava anos e não se desmontava.
+- Betão armado, moldado no próprio terreno. :: O betão armado só se espalhou no final do século.
+- Madeira pintada, para parecer mármore. :: Não aguentava aqueles vãos nem deixava entrar tanta luz.
+= Paxton fazia estufas para plantas. A solução veio de quem não era arquiteto.
+
+@hca-28 c-hc-pos 2
+# A montanha pintada muitas vezes
+Um pintor volta dezenas de vezes à mesma montanha do sul de França. Em cada quadro, as casas e as rochas parecem mais feitas de blocos de cor, como se as construísse.
+? De quem é esta maneira de ver, e quem lhe deu continuação?
++ De Cézanne, e deu origem ao Cubismo. :: Procurava a estrutura por baixo da aparência. Picasso e Braque partiram dele.
+- De Van Gogh, e deu origem ao Impressionismo. :: Van Gogh vem depois do Impressionismo, e a pincelada dele é agitada.
+- De Monet, e deu origem à Pop Art. :: Monet também repetia motivos, mas queria a luz de cada hora, não a estrutura.
+- De Seurat, e deu origem ao Surrealismo. :: Seurat trabalhava com pontos de cor, e o Surrealismo parte do sonho.
+= Escolhe uma coisa que vês da tua janela e desenha-a cinco vezes só com retângulos. Percebes o que ele procurava.
+
+@hca-29 c-hc-cine 2
+# O comboio que assusta
+Paris, 1896. Numa sala escura, projeta-se um comboio a chegar a uma estação. Dura menos de um minuto, não tem som nem história, e toda a gente fala disso.
+? O que era verdadeiramente novo?
++ Ver uma imagem mexer-se, projetada para muita gente ao mesmo tempo. :: O cinematógrafo dos irmãos Lumière filmava e projetava. Nasceu um espetáculo de massas.
+- Ver uma história contada com atores famosos. :: As primeiras vistas mostravam cenas do dia a dia. As histórias vieram logo a seguir, com Méliès.
+- Ouvir o som do comboio sincronizado com a imagem. :: O cinema sonoro só se espalha a partir de 1927.
+- Ver imagens a cores tiradas na rua. :: Era a preto e branco. As cores, quando havia, eram pintadas à mão.
+= Conta-se que a plateia fugiu com medo do comboio. É uma boa história, mas não há provas de que tenha acontecido.
+
+@hca-30 c-hc-modern 2
+# A cadeira de tubos
+Tens de desenhar uma cadeira que se produza aos milhares, seja barata, leve e fácil de limpar. Não podes pôr nada que não sirva para nada.
+? De que escola são estas exigências?
++ Da Bauhaus. :: Juntava arte, artesanato e indústria. A forma nasce da função, do material e da produção em série.
+- Da Arte Nova. :: Gostava de curvas inspiradas nas plantas e de peças trabalhadas à mão.
+- Do Rococó. :: É decoração delicada, para palácios.
+- Do Romantismo. :: Valorizava a emoção, a natureza e o passado, não a produção em série.
+= Marcel Breuer dobrou tubo de aço, como o das bicicletas, e fez uma cadeira que ainda hoje se vende.

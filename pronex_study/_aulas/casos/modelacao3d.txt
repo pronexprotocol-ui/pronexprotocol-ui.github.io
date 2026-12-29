@@ -137,3 +137,163 @@ Quem vê portefólios decide em poucos segundos. Tens 25 trabalhos: 5 muito bons
 - Os 15 melhores, sem dizer quais são os razoáveis. :: Quem vê percebe a diferença na mesma.
 - Os 10 primeiros, para mostrares a evolução. :: Interessa a quem te conhece. Quem contrata quer saber o que fazes agora.
 = Escolhe hoje o teu trabalho mais fraco do portefólio e tira-o.
+
+@m3d-15 c-ficheiros 1
+# O ficheiro que ficou estragado
+Trabalhaste três semanas num modelo, sempre por cima do mesmo ficheiro. Ontem apagaste sem querer metade da malha, gravaste e fechaste o Blender.
+? O que te teria salvado?
++ Gravar com números: modelo_01.blend, modelo_02.blend… :: Save Incremental cria a versão seguinte. Perdias um dia, e não três semanas.
+- Carregar em Ctrl Z depois de voltar a abrir. :: O histórico de anulações perde-se quando fechas o programa.
+- Exportar em OBJ no fim de cada dia, para uma pasta com a data. :: Guarda a malha, mas perde modificadores, materiais e luzes.
+- Ter um computador com mais memória. :: A memória não guarda versões antigas.
+= Procura também o ficheiro .blend1 na mesma pasta: é a cópia da gravação anterior.
+
+@m3d-16 c-hierarquia 1
+# O carro que deixou as rodas para trás
+Modelaste um carro com cinco objetos: a carroçaria e quatro rodas. Animas a carroçaria a andar, e as rodas ficam paradas no sítio.
+? O que fazes, para as rodas ainda poderem girar sozinhas?
++ Escolher as rodas, a carroçaria por último, e carregar em Ctrl P. :: As rodas passam a filhas da carroçaria. Vão com ela e continuam a rodar no seu eixo.
+- Juntar tudo num só objeto com Ctrl J e animar o objeto todo. :: Andava tudo junto, mas as rodas deixavam de girar.
+- Copiar os fotogramas-chave da carroçaria para as quatro rodas. :: Funcionava até mudares o caminho do carro. Depois tinhas de corrigir cinco vezes.
+- Pôr as rodas dentro da carroçaria, para irem com ela. :: Estar perto não liga os objetos.
+= A mesma ligação serve para um braço com mão, uma lâmpada com candeeiro, um planeta com a lua.
+
+@m3d-17 c-pilha 2
+# A cabeça com uma racha
+Modelas metade de uma cabeça com um Mirror. Aparece inteira, mas com uma racha fina de cima a baixo, mesmo ao meio.
+? O que resolve a racha?
++ Pôr os vértices do meio em X = 0 e ligar o Clipping no Mirror. :: As duas metades só se unem se a borda estiver no plano do espelho. O Clipping impede-a de fugir.
+- Subir o nível do Subdivision Surface que vem a seguir. :: Arredondava as duas bordas, e a racha ainda se via mais.
+- Tapar a racha com uma face comprida, desenhada à mão. :: Ficava uma tira a meio da cara, que não se move com as metades.
+- Pôr o mesmo material nas duas metades. :: A metade espelhada já usa o mesmo material.
+= Escolhe a borda do meio e escreve S X 0. Todos os vértices ficam alinhados num só gesto.
+
+@m3d-18 c-limpeza 1
+# O modelo com o dobro dos vértices
+O teu copo devia ter 800 vértices e tem 1600. Por fora parece perfeito, mas quando o suavizas aparecem manchas escuras.
+? Qual é a causa mais provável?
++ Há vértices repetidos no mesmo sítio. :: Acontece quando se carrega em E e se cancela o movimento. Mesh › Merge › By Distance junta-os.
+- O copo tem demasiada luz. :: A luz não muda o número de vértices.
+- O material tem a Roughness muito alta. :: Escurece os reflexos, mas por igual.
+- O copo está muito longe da origem do mundo. :: A posição não duplica vértices.
+= Depois de cancelar um Extrude, faz Ctrl Z. O Esc cancela o movimento, mas a malha nova fica lá.
+
+@m3d-19 c-referencias 1
+# A cadeira do gigante
+Modelas uma cadeira bonita e, ao pô-la na sala de um colega, fica maior do que a porta.
+? O que devias ter feito no início?
++ Escolher as unidades e medir com um objeto de referência. :: Uma pessoa com 1,75 metros ao lado mostra logo o erro. O assento de uma cadeira anda pelos 45 centímetros.
+- Modelar tudo muito pequeno, para caber em qualquer lado. :: Trocavas uma cadeira de gigante por uma de boneca.
+- Usar mais polígonos, para a cadeira ficar mais exata. :: O detalhe não tem nada que ver com o tamanho.
+- Deixar o tamanho para quem monta a cena. :: O colega fica a adivinhar, e a física e as luzes deixam de bater certo.
+= Guarda um ficheiro com uma pessoa, uma porta e uma mesa em tamanho real. Começa sempre por lá.
+
+@m3d-20 c-vidro 2
+# O copo que parece de loiça
+Queres um copo de vidro. Pões a cor branca e a Roughness a 0. Fica um copo branco e brilhante, mas não se vê através dele.
+? O que falta no Principled BSDF?
++ Transmission a 1, com um IOR perto de 1,45. :: A transmissão deixa passar a luz, e o índice de refração curva-a, como no vidro.
+- Metallic a 1, para refletir a sala. :: Ficava um copo de metal polido.
+- Alpha a 0. :: O copo desaparecia, sem refração nem reflexos certos.
+- Emission forte, para o copo ganhar luz por dentro. :: O copo passava a emitir luz.
+= O copo também precisa de espessura. Um vidro sem parede não curva a luz como deve ser.
+
+@m3d-21 c-texturas 2
+# A relva cor-de-rosa
+Abres o projeto no computador da escola, e todos os objetos com textura estão cor-de-rosa.
+? O que aconteceu?
++ O Blender não encontra os ficheiros das imagens. :: Estavam só no teu computador. File › External Data › Pack Resources leva-as dentro do .blend.
+- A placa gráfica da escola é antiga. :: Podia ficar lento ou sem render, mas não cor-de-rosa em todas as texturas.
+- As normais estão viradas. :: Isso dá faces escuras ou invisíveis.
+- Falta uma luz na cena. :: Sem luz ficava tudo escuro.
+= Antes de levar um projeto para outro sítio, abre a pasta e pergunta: está aqui tudo o que ele usa?
+
+@m3d-22 c-interpolacao 2
+# O elevador que hesita
+Um elevador vai do piso 0 ao piso 5 sem parar. Puseste um fotograma-chave em cada andar, com os tempos a olho. Ele acelera e abranda pelo caminho, sem razão.
+? O que resolve?
++ Tirar as chaves dos andares onde não pára. :: Cada chave a olho obriga a uma velocidade diferente. Com a de partida e a de chegada, o movimento sai liso.
+- Juntar mais chaves entre os andares. :: Ficavas com mais pontos onde ele hesita.
+- Passar a cena de 24 para 60 fotogramas por segundo. :: A hesitação continuava, vista com mais nitidez.
+- Aumentar a velocidade do elevador. :: Passava depressa, mas aos solavancos.
+= Menos chaves e bem postas dão quase sempre melhor movimento. As curvas do Graph Editor mostram onde está a mais.
+
+@m3d-23 c-camara 2
+# O quarto minúsculo
+Fazes o render de um quarto de 12 metros quadrados com uma lente de 85 mm. Só se vê a almofada. O cliente quer perceber o quarto todo.
+? O que mudas?
++ A lente, para cerca de 24 mm. :: Uma distância focal mais curta abre o ângulo. Abaixo de 18 mm, as bordas começam a deformar muito.
+- A potência das luzes. :: Via-se a almofada mais clara.
+- A resolução do render. :: Via-se a mesma almofada, com mais pixéis.
+- A lente, para 135 mm. :: Fechava ainda mais o ângulo.
+= Quem fotografa casas usa grande-angular, mas mantém a câmara direita, para as paredes não caírem.
+
+@m3d-24 c-shadow-catcher 2
+# O robô que flutua na fotografia
+Compões um robô 3D numa fotografia do pátio da escola. A luz e o ângulo estão certos, mas ele parece colado por cima.
+? O que lhe falta?
++ A sombra dele no chão da fotografia. :: Um plano com Shadow Catcher recebe só a sombra e deixa ver a fotografia por baixo.
+- Um contorno preto à volta. :: Reforçava a ideia de autocolante.
+- Mais polígonos nos pés, para parecerem pesados. :: Ninguém vê os polígonos. Vê-se que os pés não tocam em nada.
+- Um fundo desfocado. :: Separava ainda mais o robô do pátio.
+= Compara a direção e a cor da tua sombra com as de uma pessoa ou de um banco que estejam na fotografia.
+
+@m3d-25 c-pesos 3
+# O braço que puxa o casaco
+Dobras o cotovelo da personagem, e um bocado da barriga vai atrás do braço.
+? Onde está o erro?
++ Nos pesos: vértices da barriga obedecem ao osso do antebraço. :: Aconteceu porque os braços estavam muito perto do corpo ao criar os pesos. Limpa-os em Weight Paint.
+- Na câmara, que está demasiado perto. :: A câmara mostra o erro, mas não o causa.
+- No cotovelo, que tem poucos cortes. :: Poucos cortes dão uma dobra feia no braço. Não mexem na barriga.
+- No material do casaco. :: Um material nunca move vértices.
+= Modelar a personagem com os braços afastados, em A ou em T, evita metade deste trabalho.
+
+@m3d-26 c-tecido 2
+# A toalha que atravessa a mesa
+Deixas cair uma toalha sobre uma mesa. A toalha cai, passa pela mesa e continua a cair.
+? O que esqueceste?
++ Dar Collision à mesa, no separador Physics. :: O tecido só reage ao que está marcado como obstáculo.
+- Dar Cloth à mesa também. :: A mesa passava a cair e a dobrar como pano.
+- Pôr mais luz para se ver o contacto entre as duas. :: A física não depende da luz.
+- Aumentar o peso da toalha. :: Caía mais depressa, e atravessava na mesma.
+= Se já tem Collision e ainda atravessa um pouco, sobe os Quality Steps ou a distância de colisão.
+
+@m3d-27 c-bake 3
+# Dois milhões de triângulos
+Esculpiste um dragão com dois milhões de triângulos. O jogo aceita quinze mil, e queres manter as escamas.
+? Que caminho segues?
++ Fazer uma malha leve por cima e passar as escamas para um mapa de normais. :: Retopologia e bake. A forma vem da malha leve, e o relevo fino vem da imagem.
+- Decimate até quinze mil triângulos e está pronto. :: As escamas desaparecem, e a malha fica má para animar.
+- Comprimir o ficheiro em ZIP. :: O jogo descomprime e volta a ter dois milhões.
+- Usar uma textura com muito mais resolução na malha original do dragão. :: O número de triângulos ficava igual.
+= Quase todas as personagens dos jogos têm uma irmã muito mais pesada, que nunca aparece no ecrã.
+
+@m3d-28 c-gltf 2
+# O modelo para o site
+Um café quer mostrar no site um bolo em 3D que se roda com o dedo. Tens de entregar um só ficheiro, leve, com as cores e as texturas.
+? Em que formato o entregas?
++ glTF binário, .glb :: Foi feito para a web. Leva malha, materiais e texturas num só ficheiro.
+- .blend :: Só o Blender o abre bem. Um navegador não o mostra.
+- .stl :: Serve para impressão. Leva só a forma, sem cores.
+- .mp4 :: É um vídeo: vê-se a rodar, mas não se roda com o dedo.
+= Antes de enviares, abre o .glb num visualizador da internet. É assim que o cliente o vai ver.
+
+@m3d-29 c-storyboard 1
+# Dez segundos para a pastelaria
+Uma pastelaria pede uma animação de dez segundos. Começas logo a modelar o pastel e, quatro dias depois, ela diz que afinal queria ver a loja.
+? O que devia ter vindo primeiro?
++ Um storyboard de seis quadros, aprovado pela pastelaria. :: Seis desenhos fazem-se numa hora. Mudar de ideias no papel custa pouco.
+- Um render em alta resolução do pastel. :: Demora mais e continua a ser a coisa errada.
+- A escolha da música, para acertar o ritmo dos planos. :: Ajuda no ritmo, mas não diz o que se vê.
+- Um contrato que a proíba de mudar de ideias. :: Protege-te, mas ela ficava com uma animação que não queria.
+= Os quadros podem ser bonecos de palitos. Têm de mostrar o que se vê, de onde e durante quanto tempo.
+
+@m3d-30 c-imp-malha 2
+# A caneca que perde a parede
+Mandas imprimir uma caneca. O programa da impressora avisa que a peça não é fechada, e a parede sai com falhas.
+? O que verificas no Blender?
++ Se a malha é estanque, sem buracos nem faces soltas, e se a parede tem espessura. :: A impressora precisa de saber o que está dentro e o que está fora. O 3D Print Toolbox mostra onde falha.
+- Se o material é opaco. :: O material do Blender não passa para o STL.
+- Se o render está limpo. :: Um render perfeito pode esconder buracos.
+- Se a caneca tem quads em todo o lado, porque os triângulos deixam falhas na impressão. :: O STL converte tudo em triângulos.
+= Uma boa imagem de uma malha responde a «parece?». Uma peça impressa responde a «é?».

@@ -137,3 +137,166 @@ It was raining hard. The match went ahead anyway.
 - Although the hard rain, the match went ahead. :: Falta o verbo. Com um nome, usa despite.
 - In spite it was raining hard, the match went ahead. :: É in spite of, e também pede um nome.
 = Although + sentence. Despite + noun.
+
+@en-15 c-10-1-2 1
+# The new flatmate
+You share a flat in Leeds. A new flatmate asks where Tom is. Tom works in a café every weekend, but this Saturday he's at home, in the shower.
+? What do you tell her?
++ He's having a shower. He usually works on Saturdays. :: Present continuous para o que acontece agora; present simple para o hábito.
+- He has a shower. He's usually working on Saturdays. :: Trocaste os dois. Assim, o duche parece um hábito.
+- He's having a shower. He's usually work on Saturdays. :: Depois de he, o present simple leva -s: he usually works.
+- He have a shower now. He usually works on Saturdays. :: «Now» pede o continuous: he's having.
+= Ask yourself: is it a habit, or is it happening right now?
+
+@en-16 c-10-2-2 1
+# The spilled coffee
+Your laptop stopped working. You explain to the technician how it happened: you were in the middle of an essay, and your cat jumped on the desk.
+? Which sentence tells the story best?
++ I was writing an essay when the cat jumped on the desk. :: A ação longa vai para o past continuous; a que a interrompe, para o past simple.
+- I wrote an essay when the cat was jumping on the desk. :: Parece que o gato já lá andava aos saltos quando começaste a escrever.
+- I was writing an essay when the cat was jumping on the desk. :: Duas ações longas ao mesmo tempo. O salto foi um instante.
+- I write an essay when the cat jumped on the desk. :: Falta pôr a primeira ação no passado.
+= Long action: was/were + -ing. Short interruption: past simple.
+
+@en-17 c-10-3-2 2
+# Who did it?
+You're writing a short news story for the school website. Someone broke three windows last night. Nobody knows who.
+? Which headline sentence works best?
++ Three windows were broken last night. :: Quem fez não se sabe. A passiva põe em primeiro lugar o que interessa: as janelas.
+- Someone breaks three windows last night. :: «Last night» pede o passado. E «someone» não acrescenta nada.
+- Three windows broke last night by someone. :: Broke sem were quer dizer que se partiram sozinhas. E não leva by.
+- Three windows are broken by nobody. :: Quer dizer que ninguém as parte. Não é isso que aconteceu.
+= Use the passive when the action matters more than the person who did it.
+
+@en-18 c-10-3-3 1
+# Which hostel?
+You're choosing a hostel in Edinburgh for four friends:
+  Castle: 28 pounds, 5 minutes from the station
+  Park:   22 pounds, 15 minutes
+  Bridge: 19 pounds, 40 minutes
+? Which message is true?
++ Bridge is the cheapest, but Castle is much closer to the station. :: Superlativo entre os três; comparativo com much entre dois.
+- Bridge is cheaper than all, and Castle is the more close. :: Entre três usa-se the cheapest. E close faz closer, the closest.
+- Park is the most cheap, but Bridge is nearer. :: Cheap é curto: the cheapest. E o Bridge é o mais longe.
+- Castle is as cheap as Park, but it's closer. :: O Castle custa mais 6 libras. As as só se usa quando é igual.
+= Short adjectives take -er and -est. Long ones take more and the most.
+
+@en-19 c-10-4-3 2
+# The phone is ringing
+You're cooking with a friend. The phone rings. Your hands are clean and hers are not. You decide to answer it.
+? What do you say?
++ I'll get it. :: É uma decisão tomada neste momento. Pede will.
+- I'm going to get it. :: Going to é para o que já tinhas decidido antes.
+- I get it. :: Quer dizer «percebo». Não serve para uma decisão.
+- I'm getting it tomorrow. :: O present continuous com tempo futuro é para planos marcados.
+= Decided now: will. Already planned: going to. In the diary: present continuous.
+
+@en-20 c-10-5-3 2
+# The lottery ticket
+Your friend never buys lottery tickets. She likes to imagine anyway: a million pounds, and the first thing she would do with it.
+? How does she say it?
++ If I won a million, I'd buy my mum a house. :: Situação imaginária no presente: if + past simple, would + infinitivo.
+- If I win a million, I'll buy my mum a house. :: É possível para quem comprou bilhete. Ela nunca compra.
+- If I would win a million, I'd buy my mum a house. :: Depois de if não se usa would nesta frase.
+- If I had won a million, I'd have bought my mum a house. :: Fala do passado: uma lotaria que já saiu.
+= The past tense here doesn't mean «yesterday». It means «not real».
+
+@en-21 c-10-6-3 1
+# Two messages, one problem
+You're going to be late. You have to write to your best friend and to the director of the company where you're doing your internship.
+? Which pair is right?
++ Friend: 'Running late, sorry! Be there in 10.' Director: 'I'm afraid I will be ten minutes late. I apologise for the inconvenience.' :: O amigo aceita abreviações. Ao diretor escreve-se com frases completas e sem contrações a mais.
+- Friend: 'I would like to apologise for my forthcoming delay.' Director: 'gonna be late, soz' :: Está trocado. O diretor ficava com má impressão, e o amigo achava que era uma piada.
+- Friend: 'Running late, sorry! Be there in 10.' Director: 'Hey! Running late, sorry! Be there in ten minutes, OK? See you soon, mate! Thanks a lot!' :: A segunda é simpática, mas demasiado informal para o diretor.
+- Friend: 'Dear friend, I hope this message finds you well. I regret to inform you.' Director: 'I will be late.' :: O amigo não precisa de tanta cerimónia. Ao diretor falta um pedido de desculpa.
+= Same information, different relationship. That's what register means.
+
+@en-22 c-11-1-3 3
+# The guitar in the attic
+You gave up guitar lessons when you were twelve. Now a band at school is looking for a guitarist, and you can't play.
+? Which sentence describes this exactly?
++ If I hadn't given up my lessons, I could play in the band now. :: Causa no passado, resultado no presente: é uma mixed conditional.
+- If I hadn't given up my lessons, I could have played in the band now. :: Could have played fala do passado, e now fala do presente.
+- If I didn't give up my lessons, I could play in the band now. :: A desistência já aconteceu. Precisa do past perfect: hadn't given up.
+- If I hadn't given up my lessons, I can play in the band now. :: O resultado é imaginário: could, e não can.
+= Look at the time of each half. They don't have to match.
+
+@en-23 c-11-3-3 1
+# At the till
+You bought headphones online and they don't work. You go to the shop's desk with the receipt. You don't want another pair: you want your money.
+? What do you ask for?
++ I'd like a refund, please. :: Refund é a devolução do dinheiro.
+- I'd like an exchange, please. :: Exchange é trocar por outro artigo.
+- I'd like a discount, please. :: Discount é um desconto no preço.
+- I'd like a receipt, please. :: Receipt é o recibo, e já o tens na mão. Cuidado: recipe é receita de cozinha.
+= Get a refund, keep the receipt, make a complaint. Learn the verb with the noun.
+
+@en-24 c-11-4-3 2
+# The meeting that moved
+Your manager says: 'We'll have to put the meeting off till Thursday. Could you find out who can come, and take on the presentation?'
+? What do you have to do?
++ Check who is free on Thursday and prepare the presentation yourself. :: Put off é adiar, find out é descobrir, take on é aceitar uma tarefa.
+- Cancel the meeting and throw away the presentation. :: Cancel seria call off. Put off só muda a data.
+- Go to the meeting today and take the presentation home. :: A reunião passou para quinta. Take on não é levar.
+- Find a new room and give the presentation to someone else. :: Find out é descobrir uma informação. E a apresentação ficou para ti.
+= One verb, many particles: put off, put on, put up with. Learn them in sentences.
+
+@en-25 c-12-1-3 2
+# Stop talking or stop to talk?
+Two students are walking to an exam. They meet a friend in the corridor. One says later: 'We stopped to talk to Anna, and that's why we were late.'
+? What happened?
++ They stopped walking in order to have a conversation. :: Stop + infinitivo dá a finalidade: pararam para falar.
+- They were talking to Anna and then went silent. :: Isso seria we stopped talking to Anna.
+- They never talk to Anna any more. :: Também é o sentido de stopped talking.
+- They forgot to talk to Anna. :: Seria we forgot to talk.
+= The same happens with remember and forget: 'I remember locking the door' is not 'Remember to lock the door'.
+
+@en-26 c-12-3-2 2
+# What the papers say
+You're writing about a famous singer. Several websites say she is leaving the band, but nobody has confirmed it. You don't want to state it as a fact.
+? Which sentence protects you?
++ The singer is said to be leaving the band. :: A passiva com is said to atribui a informação a outros, sem a garantires.
+- The singer is leaving the band. :: Apresenta como certo o que ninguém confirmou.
+- The singer says she is leaving the band. :: Quer dizer que foi ela a dizê-lo. Não foi.
+- The singer said to leave the band. :: Quer dizer que ela mandou alguém sair.
+= It is believed that…, she is thought to…, he is reported to have… All of them say: «this is not mine».
+
+@en-27 c-12-4-4 2
+# A review nobody can use
+A friend shows you a film review: 'It was very good. I liked it very much. The actors were good and the story was good too. You must see it.'
+? What does it need most?
++ Reasons and examples: what was good, and for whom. :: Quem lê uma crítica quer decidir. Uma cena, uma comparação ou um defeito ajudam mais do que quatro good.
+- A summary of the whole story, including the ending. :: Contar o final estraga o filme a quem lê.
+- Longer sentences, so that it sounds more serious. :: Frases compridas sem informação nova continuam vazias.
+- A list of the names of all the actors. :: Os nomes não dizem se vale a pena ver.
+= Swap every 'good' for something you can prove: gripping, badly lit, twenty minutes too long.
+
+@en-28 c-x11-4 2
+# The Portuguese accent of a sentence
+A classmate writes to an English pen friend: 'I have 17 years, I am agree with you, and I've been in London the last year.'
+? Which version is right?
++ I'm 17, I agree with you, and I was in London last year. :: A idade usa be, agree é um verbo, e last year pede o past simple, sem the.
+- I have 17, I agree with you, and I've been in London last year. :: A idade continua errada. E o present perfect não se junta a last year.
+- I'm 17, I'm agree with you, and I was in London last year. :: Agree já é o verbo: I agree, e não I'm agree.
+- I'm with 17 years, I agree you, and I went in London last year. :: Diz-se I'm 17, agree with someone e go to London.
+= Keep a list of your own translations from Portuguese. Most people repeat the same five.
+
+@en-29 c-x5-1 3
+# Never in my life
+You're giving a speech at the end of the school year. You want to say, with emphasis, that you have never been so proud.
+? Which sentence can you say to the audience?
++ Never have I been so proud of a group of people. :: Quando a negativa vai para o início, o auxiliar passa para antes do sujeito.
+- Never I have been so proud of a group of people. :: Falta a inversão: have I.
+- Never have been I so proud of a group of people. :: Só o auxiliar passa à frente. Been fica no lugar dele.
+- Never did I have been so proud of a group of people. :: O tempo já tem auxiliar, have. Não precisa de did.
+= It works with rarely, seldom, not only and under no circumstances too. Use it once in a speech, not ten times.
+
+@en-30 c-x2-3 2
+# Whose idea was it?
+Three friends talk about the weekend. Ana: 'Let's go to the beach.' Leo: 'I didn't eat your sandwich!' Kate: 'I'll bring the towels, I give you my word.'
+? How do you report what they said?
++ Ana suggested going to the beach, Leo denied eating the sandwich, and Kate promised to bring the towels. :: Suggest e deny pedem -ing; promise pede to + infinitivo.
+- Ana suggested to go to the beach, Leo denied to eat the sandwich, and Kate promised bringing the towels. :: Trocaste a forma nos três.
+- Ana suggested us to go to the beach, Leo refused eating the sandwich, and Kate promised to bring the towels. :: Suggest não leva a pessoa a seguir. E refuse é recusar fazer, e não negar que se fez.
+- Ana told to go to the beach, Leo denied the sandwich, and Kate said to bring the towels. :: Tell precisa de uma pessoa. E said to bring quer dizer que mandou outra pessoa levar as toalhas.
+= Learn the pattern with the verb: suggest doing, deny doing, promise to do, remind someone to do.

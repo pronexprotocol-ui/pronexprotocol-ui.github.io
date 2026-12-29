@@ -1,0 +1,80 @@
+@c-hc-polis arvore Quem votava em Atenas?
+Habitantes de Atenas
+- Cidadãos | homens livres, filhos de pais atenienses: votam
+- Mulheres | não votam
+- Metecos | estrangeiros livres, pagam imposto: não votam
+- Escravos | não são livres: não votam
+
+@c-hc-ordens estratos Um templo, de cima para baixo
+Cornija | entablamento
+Friso | entablamento
+Arquitrave | entablamento
+Capitel | coluna
+Fuste | coluna
+Base | coluna; a ordem dórica não tem
+Estilóbato | o degrau onde a coluna assenta
+
+@c-hc-escgrega linha As três fases da escultura grega
+Séculos VII e VI a.C. | Arcaica | frontal e rígida, com um pé à frente e sorriso arcaico
+Séculos V e IV a.C. | Clássica | contrapposto e rosto sereno
+Séculos IV a I a.C. | Helenística | corpo torcido, dor e emoção
+
+@c-hc-teatro arvore As três partes do teatro
+Teatro grego
+- Koilon | a bancada, apoiada na encosta
+- Orquestra | o círculo onde o coro canta e dança
+- Skene | a construção atrás dos atores
+
+@c-hc-urbe arvore O que há numa cidade romana
+Planta em quadrícula
+- Cardo | rua larga, de norte a sul
+- Decumano | rua larga, de este a oeste
+- Fórum | praça da política, da religião e do comércio
+- Termas | banhos e convívio
+- Anfiteatro | combates de gladiadores
+
+@c-hc-romarq fluxo Do arco à cúpula
+Arco de volta perfeita | desvia o peso para os lados
+Abóbada | um arco prolongado
+Cúpula | um arco a rodar sobre si
+
+@c-hc-romesc lados Dois rostos, duas intenções
+Grécia clássica | Roma
+Rosto sereno, sem idade | Rugas e defeitos à vista
+Mostra o ideal | Mostra quem a pessoa era
+
+@c-hc-pinturom linha Os quatro estilos de Pompeia
+Primeiro | Imita mármore | placas em relevo
+Segundo | Abre a parede | colunas e paisagens falsas
+Terceiro | Parede lisa | ornamentos finos e quadros pequenos ao centro
+Quarto | Mistura | junta os anteriores, muito decorado
+
+@c-hc-monges lados Duas ordens, duas ideias de igreja
+Cluny | Cister
+910 | 1098
+Uma casa de Deus rica | Pobreza e silêncio
+Escultura, ouro e canto | Paredes nuas
+= As duas seguem a Regra de São Bento.
+
+@c-hc-romanarq fluxo Porque é tão escura uma igreja românica
+Abóbada de berço | em pedra, pesa e empurra as paredes
+Paredes grossas | com contrafortes, para não cederem
+Janelas pequenas | abrir mais enfraquecia as paredes
+Pouca luz | o interior fica escuro
+
+@c-hc-romanesc arvore Onde se põe a escultura
+Um livro de pedra
+- Tímpano | o meio círculo sobre a porta
+- Arquivoltas | os arcos à volta do tímpano
+- Capitéis | o cimo das colunas
+
+@c-hc-iluminura lados Dois nomes que se trocam
+Moçárabe | Mudéjar
+Arte de cristãos | Arte de muçulmanos
+Viveram sob domínio muçulmano | Trabalham em terras cristãs
+
+@c-hc-cidade linha A cidade cresce e entra em crise
+A partir do século XII | As cidades crescem | comércio, feiras e dinheiro
+1284 | Beauvais | cai parte da abóbada, com 48 metros
+1290 | Estudo Geral | D. Dinis funda a universidade portuguesa
+1347-1348 | Peste Negra | morre cerca de um terço dos europeus

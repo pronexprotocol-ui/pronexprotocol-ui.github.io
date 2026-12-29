@@ -139,3 +139,163 @@ Um ator perdeu o pai há um mês. Hoje, no palco, faz de um filho que perde o pa
 - O artista mente ao público para o conseguir comover. :: A dor existiu. O que mudou foi a forma dela.
 - A emoção do público tem de ser igual à do artista. :: Em Pessoa, quem lê sente uma dor que é só sua.
 = Lê «Autopsicografia» a pensar neste ator: a dor vivida, a dor construída e a dor de quem lê.
+
+@pt-15 c-gr-virgula 1
+# O convite da festa
+Escreves num convite: «A Joana, vai fazer uma surpresa.» Uma amiga diz que a vírgula está errada.
+? Porque tem razão?
++ A vírgula separa o sujeito do verbo. :: «A Joana» é o sujeito de «vai fazer». Entre os dois não se põe vírgula.
+- Antes de um verbo nunca há vírgula. :: Pode haver: «A Joana, a minha prima, vai fazer uma surpresa.» Aí são duas, à volta do aposto.
+- Falta outra vírgula antes de «uma surpresa». :: Separava o verbo do complemento direto. Ficavam dois erros.
+- A vírgula só se usa em enumerações. :: Usa-se em muitos casos: com vocativos, apostos, orações intercaladas.
+= Lê outra vez: «Joana, vais fazer uma surpresa?» Aqui a vírgula está certa, porque estás a chamar por ela.
+
+@pt-16 c-gr-colocacao 2
+# «Me empresta»
+Um colega brasileiro escreve «Me empresta o carregador?» e tu dizes «Empresta-me o carregador?». A professora pede uma carta formal em português europeu, com a frase «Não ___ o carregador».
+? Que forma completa a frase da carta?
++ me emprestou :: A palavra «não» atrai o pronome para antes do verbo. É a próclise.
+- emprestou-me :: A ênclise é a regra geral no português europeu, mas não depois de uma negação.
+- emprestou me :: Quando fica depois do verbo, o pronome liga-se com um hífen. E aqui nem fica depois.
+- emprestar-me-ia :: É a mesóclise, com o condicional. Muda o tempo do verbo, e depois de «não» também não se usa.
+= Também atraem o pronome: «que», «quem», «nunca», «já», «também». Experimenta com «Já ___ disse».
+
+@pt-17 c-gr-concordancia 1
+# A notícia do trânsito
+Estás a rever uma notícia para o jornal da escola: «Haviam muitos carros na rua e faziam dois anos que não havia obras.»
+? Como fica a frase certa?
++ «Havia muitos carros na rua e fazia dois anos que não havia obras.» :: «Haver» com o sentido de existir e «fazer» a indicar tempo são impessoais: ficam no singular.
+- «Haviam muitos carros na rua e fazia dois anos que não haviam obras.» :: «Haviam» continua errado. «Muitos carros» é complemento direto, e não sujeito.
+- «Havia muitos carros na rua e faziam dois anos que não havia obras.» :: Falta corrigir «faziam». «Dois anos» não é o sujeito.
+- «Haviam muitos carros na rua e faziam dois anos que não haviam obras.» :: Pôs tudo no plural, e nenhum destes verbos tem sujeito.
+= Troca «haver» por «existir» e já concorda: «Existiam muitos carros.» É outro verbo, com sujeito.
+
+@pt-18 c-pt-coesao-ref 2
+# Quem perdeu o telemóvel?
+Uma mensagem do grupo diz: «A Marta encontrou a Sofia no autocarro. Ela disse que tinha perdido o telemóvel dela.» Agora ninguém sabe a quem ligar.
+? Como tornas a mensagem clara sem a complicar?
++ «A Marta encontrou no autocarro a Sofia, que tinha perdido o telemóvel.» :: O relativo «que» retoma a palavra mais próxima, «a Sofia». Fica uma só leitura.
+- «A Marta encontrou a Sofia. Esta disse que ela tinha perdido o telemóvel dela.» :: «Esta» aponta para a Sofia, mas «ela» e «dela» continuam a poder ser qualquer uma.
+- «A Marta encontrou a Sofia, e a mesma perdeu o telemóvel da mesma.» :: «A mesma» não escolhe entre as duas, e soa a papel de repartição.
+- «Ela encontrou-a no autocarro e tinha perdido o telemóvel.» :: Tiraste os nomes. Agora falta tudo.
+= Um pronome só ajuda quando há uma única pessoa a quem ele possa pertencer.
+
+@pt-19 c-pt-amigo-amor 1
+# Quem é que canta?
+Encontras dois poemas medievais. No primeiro, uma rapariga pergunta às ondas do mar se viram o namorado. No segundo, um homem diz a uma senhora que morre por ela, e que nem isso merece.
+? Como os classificas?
++ O primeiro é uma cantiga de amigo; o segundo, uma cantiga de amor. :: Na de amigo fala uma voz feminina, perto da natureza. Na de amor, o trovador serve uma dama distante.
+- O primeiro é uma cantiga de amor; o segundo, uma cantiga de amigo. :: Está trocado. «Amigo» quer dizer namorado, na boca da rapariga.
+- Os dois são cantigas de amor, porque falam de amor. :: O tema não chega. Conta quem fala e como trata a outra pessoa.
+- O primeiro é de amigo; o segundo, de maldizer. :: A de maldizer critica alguém pelo nome. Aqui há elogio e sofrimento.
+= Nas cantigas de amigo fala uma mulher, mas quem as escrevia eram homens.
+
+@pt-20 c-pt-farsa 2
+# O marido certo
+Uma rapariga recusa um pretendente rico e desajeitado, porque quer um homem que saiba falar e tocar viola. Casa com um escudeiro elegante, que a fecha em casa. Fica viúva e casa então com o primeiro, em quem manda como quer.
+? Que provérbio resume a Farsa de Inês Pereira?
++ «Mais quero asno que me leve que cavalo que me derrube.» :: É o mote que terá sido dado a Gil Vicente. O asno é Pero Marques; o cavalo, o escudeiro Brás da Mata.
+- «Quem vê caras não vê corações.» :: Serve para o escudeiro, mas não explica porque é que ela volta ao primeiro.
+- «Deus escreve direito por linhas tortas.» :: Não há castigo nem lição divina no fim. Inês é que aprende a tirar partido.
+- «Água mole em pedra dura tanto bate até que fura.» :: Pero Marques não insiste. É ela que muda de ideias.
+= A peça faz rir, mas a pergunta é séria: que escolhas tinha uma rapariga em 1523?
+
+@pt-21 c-pt-sonetos 2
+# O que muda sempre
+Camões escreve que mudam os tempos e as vontades, o ser e a confiança. No fim, diz que o que mais o espanta é que já nem se muda como dantes.
+? O que acrescenta o fecho à ideia de mudança?
++ Que até a maneira de mudar muda. :: O soneto fecha com um paradoxo: nem na mudança se pode confiar.
+- Que o mundo deixou de mudar. :: É o contrário. A mudança ficou ainda mais imprevisível.
+- Que tudo volta a ser como era. :: A natureza volta à primavera, mas nele o canto passou a choro.
+- Que é preciso mudar de vida depressa. :: Não dá conselhos. Observa e lamenta.
+= No último terceto de um soneto está quase sempre a chave. Se te perderes, começa por aí.
+
+@pt-22 c-pt-fernao-lopes 2
+# Uma cidade a gritar
+Fernão Lopes conta que correu a notícia de que matavam o Mestre no paço, e que as gentes saíram à rua, a perguntar umas às outras, com vontade de o ir salvar.
+? Quem é a personagem principal desta cena?
++ O povo de Lisboa. :: O cronista mostra a multidão a agir como uma só pessoa. É uma das marcas dele.
+- O Mestre de Avis. :: Toda a gente fala dele, mas quem age e enche a cena é a multidão.
+- O rei de Castela. :: Só cerca Lisboa mais tarde.
+- O próprio cronista. :: Fernão Lopes escreveu décadas depois, a partir de documentos e testemunhos.
+= Repara nos verbos: correr, gritar, perguntar, juntar. É uma cena de cinema, escrita no século XV.
+
+@pt-23 c-pt-amor-perdicao 2
+# Presos pelo amor
+Dois jovens de famílias inimigas apaixonam-se. Ela vai para um convento, para não casar com outro. Ele mata o rival e entrega-se. Uma terceira pessoa, filha de um ferrador, ama-o e ajuda-o sem pedir nada.
+? O que faz de Mariana uma figura especial em Amor de Perdição?
++ Ama sem ser correspondida e segue Simão até à morte. :: É o amor que se dá inteiro. Para muitos leitores, é a figura mais forte da novela.
+- É a única que consegue ser feliz no fim. :: Atira-se ao mar abraçada ao corpo de Simão.
+- É quem denuncia Simão à justiça. :: Simão entrega-se por vontade própria. Ela cuida dele na prisão.
+- É nobre, e por isso a família dele aceita-a. :: É filha de João da Cruz, um ferrador do povo.
+= Pergunta para discutir: Camilo escreveu um livro sobre Teresa e Simão ou sobre Simão e Mariana?
+
+@pt-24 c-pt-cesario 2
+# Um passeio ao anoitecer
+Num poema, alguém caminha por Lisboa ao fim da tarde. Vê varinas, calceteiros, lojas a acender o gás, prédios que parecem gaiolas, e sente um desejo absurdo de sofrer.
+? O que torna Cesário Verde moderno nesta caminhada?
++ A cidade vista por quem passa, com pormenores reais que mexem com ele. :: O olhar é concreto, quase de repórter, mas cada coisa desperta uma sensação.
+- A natureza pura, longe das pessoas. :: O campo aparece noutros poemas dele. Aqui está a cidade, com trabalho e doença.
+- Os heróis do passado, que voltam a viver. :: Há uma estátua de Camões, mas serve de contraste com o presente.
+- O sonho, sem nada que se possa ver ou tocar. :: É ao contrário: há cheiros, ferramentas, luzes, roupas.
+= Experimenta: anda cinco minutos numa rua e aponta só o que vês, ouves e cheiras. Só depois, o que sentes.
+
+@pt-25 c-pt-alvaro-campos 2
+# Três disposições
+Lês três textos do mesmo poeta. Num, grita de entusiasmo com máquinas, óleo e rodas. Noutro, não quer nada nem ninguém. Noutro, tem saudades de quando lhe festejavam os anos.
+? O que concluis sobre Álvaro de Campos?
++ Que a escrita dele passa por fases, da euforia ao cansaço. :: Costuma falar-se na fase decadentista, na futurista e na intimista, com o tédio e a saudade da infância.
+- Que os textos são de três heterónimos diferentes. :: Caeiro e Reis nunca gritam assim. A frase longa e o desabafo são de Campos.
+- Que só o primeiro é dele, porque era engenheiro. :: Era engenheiro, mas a biografia não o prende a um só tema.
+- Que não escrevia com sinceridade. :: Pessoa responderia que fingir é a maneira de o poeta conhecer o que sente.
+= Se encontrares um «Ah!» e versos muito compridos, desconfia de Campos. Depois confirma com o assunto.
+
+@pt-26 c-pt-mensagem 2
+# Uma estátua por fazer
+Vais desenhar o cartaz de uma peça sobre a Mensagem, de Fernando Pessoa. Um colega propõe só naus e batalhas, porque o livro fala de reis e navegadores.
+? O que falta no cartaz dele?
++ A ideia de futuro: um império do espírito, ainda por cumprir. :: Os heróis são símbolos. O livro acaba a dizer que é a hora.
+- Os nomes de todos os reis, por ordem. :: Há muitos nomes, mas o livro não é uma lista. Escolhe alguns pelo que representam.
+- O mapa do Brasil, que é o centro do livro. :: O livro fala do mar e de Portugal. O território conquistado já passou.
+- A tristeza de quem desistiu do país. :: Há nevoeiro e desânimo, mas também uma chamada para agir.
+= «Falta cumprir-se Portugal» é um verso do livro. O que lhe punhas no cartaz, ao lado dele?
+
+@pt-27 c-pt-saramago 2
+# A máquina que voa com vontades
+Num romance passado em 1711 e nos anos seguintes, um rei promete um convento, milhares de homens arrastam uma pedra gigantesca, um padre inventa uma máquina de voar e uma mulher vê por dentro das pessoas.
+? A quem dá Saramago o lugar de herói em Memorial do Convento?
++ Aos que trabalharam e ficaram sem nome. :: O narrador chega a pôr uma lista de nomes, de A a Z, para que nenhum fique esquecido.
+- Ao rei D. João V, que mandou construir o convento. :: É tratado com ironia. Mandou fazer, mas não carregou pedras.
+- Ao arquiteto, que resolveu os problemas da obra. :: Aparece, mas não é dele que o romance se ocupa.
+- À Igreja, que abençoou a construção. :: A Inquisição é uma ameaça constante, e acaba por levar Baltasar.
+= Quem fez a tua escola? O nome de quem a inaugurou está numa placa. E o dos outros?
+
+@pt-28 c-pt-contra-argumentar 2
+# «Os telemóveis deviam ser proibidos»
+Num debate sobre telemóveis na escola, defendes que não devem ser proibidos. A outra equipa diz: «Distraem. Um estudo mostra que as notas baixam quando estão em cima da mesa.»
+? Qual é a melhor resposta?
++ Aceitar que distraem na aula e defender regras de uso, em vez da proibição total. :: Reconheces a parte forte do argumento e mostras que não leva à conclusão deles.
+- Dizer que o estudo é mentira. :: Sem prova, perdes credibilidade. Se quiseres atacar o estudo, tens de dizer o que falha.
+- Lembrar que o capitão da outra equipa está sempre ao telemóvel. :: É um ataque à pessoa. Não responde ao argumento.
+- Repetir mais alto que é preciso acompanhar a evolução. :: Repetir a tua tese não é responder à deles.
+= Uma boa resposta começa quase sempre por «Têm razão numa coisa».
+
+@pt-29 c-pt-sintese-cortar 1
+# Duzentas palavras em cinquenta
+Tens de resumir uma notícia. Diz que a biblioteca vai fechar aos sábados por falta de funcionários, conta a história da D. Amélia, que lá ia com o neto, e lembra que o edifício é de 1952.
+? O que não pode faltar no resumo?
++ Que a biblioteca fecha aos sábados, e porquê. :: É a informação principal. O resto ilustra ou situa.
+- A história da D. Amélia, porque comove. :: É um exemplo. Num resumo, os exemplos caem primeiro.
+- O ano do edifício, porque é um número. :: É um pormenor de contexto. Ser exato não o torna importante.
+- A tua opinião sobre o fecho. :: Um resumo diz o que o texto diz, e não o que tu pensas.
+= Teste: se tirares uma frase e o leitor ainda perceber a notícia, essa frase podia sair.
+
+@pt-30 c-pt-cartoon 2
+# O náufrago com rede
+Num cartoon, um homem numa ilha deserta levanta o telemóvel para o céu. Atrás dele passa um navio de salvamento, e ele nem olha.
+? Que crítica faz o cartoon?
++ Que a procura de ligação nos pode cegar para a ajuda que está perto. :: O exagero e a ironia vêm do contraste: procura rede e perde a salvação.
+- Que as ilhas desertas deviam ter internet. :: Isso é levar a imagem à letra. A ilha é só a situação.
+- Que os navios de salvamento são lentos. :: O navio está lá. Quem não o vê é o homem.
+- Que é perigoso viajar de barco. :: Nada no desenho fala do naufrágio em si.
+= Para ler um cartoon: o que vejo, o que não bate certo, e quem está a ser criticado.

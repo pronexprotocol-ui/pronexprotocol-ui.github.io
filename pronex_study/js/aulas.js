@@ -16,11 +16,15 @@ const AULAS = (() => {
   const cor = d => FOCO.cor(d);
 
   /* ================= 1. Textos e registo de leitura ================= */
+  // 9.10: o desenho dos esquemas só se descarrega com a primeira aula; se falhar, a aula abre na mesma, sem esquema
+  let esq = null;
+  const traz = (t, o) => new Promise(ok => { const e = Object.assign(document.createElement(t), o); e.onload = ok; e.onerror = () => { e.remove(); ok(); }; document.head.appendChild(e); });
+  const esquemas = () => typeof ESQ !== 'undefined' ? Promise.resolve() : esq || (esq = (v => Promise.all([traz('link', { rel: 'stylesheet', href: 'css/esquema.css' + v }), traz('script', { src: 'js/esquema.js' + v })]))(((document.querySelector('script[src*="aulas.js"]') || { src: '' }).src.match(/\?.*$/) || [''])[0]).then(() => { if (typeof ESQ === 'undefined') esq = null; }));
   function carregar(d) {
     if (BD[d]) return Promise.resolve(BD[d]);
-    return PED[d] || (PED[d] = fetch('disc/aulas_' + d + '.json')
-      .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(j => (BD[d] = j.aulas))
+    return PED[d] || (PED[d] = Promise.all([fetch('disc/aulas_' + d + '.json')
+      .then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }), esquemas()])
+      .then(([j]) => (BD[d] = j.aulas))
       .catch(e => { delete PED[d]; throw e; }));
   }
   const de = (d, id) => (BD[d] || {})[id] || null;
@@ -95,6 +99,7 @@ const AULAS = (() => {
     : n.ficha && n.ficha.texto ? '<section class="au-def" data-b="-1"><h2>Em poucas palavras</h2><p>' + E(n.ficha.texto) + '</p>' + (n.ficha.exemplo ? '<div class="au-ex1"><b>Exemplo</b>' + (d === 'python' ? '<pre class="au-cod"><code>' + E(n.ficha.exemplo) + '</code></pre>' : '<p>' + E(n.ficha.exemplo) + '</p>') + '</div>' : '') + '</section>' : '';
   // o corpo da aula é igual na página e na folha que se abre a meio de um exercício
   const corpo = (d, n, a, aberto) => definicao(d, n) + (a.s ? aviso('ideia', 'Imagina assim', '<p>' + linha(a.s) + '</p>', 'luz') : '')
+    + (a.g && typeof ESQ !== 'undefined' ? ESQ.html(a.g) : '')
     + a.b.map((b, i) => bloco(b, i, aberto)).join('') + aviso('cuidado', 'O erro mais comum', a.e.map(x => '<p>' + linha(x) + '</p>').join(''), 'mal')
     + ((n.ficha || {}).mais || []).map(x => '<details class="au-ap"><summary>' + E(x.t) + '</summary><p>' + E(x.p) + '</p></details>').join('')
     + (((n.ficha || {}).refs || []).length ? '<details class="au-ap"><summary>Referências</summary><ul>' + n.ficha.refs.map(r => '<li>' + E(r) + '</li>').join('') + '</ul></details>' : '');
@@ -142,10 +147,10 @@ const AULAS = (() => {
   /* ================= 6. Ouvir a aula, com a voz do aparelho ================= */
   let aLer = false;
   const calar = () => { aLer = false; pxCalar(); document.querySelectorAll('.au .lendo').forEach(x => x.classList.remove('lendo')); };
-  const falado = (el, o) => { const c = el.cloneNode(true); c.querySelectorAll('pre,button,.au-re,small,table').forEach(x => x.remove()); c.querySelectorAll('li,p,h2').forEach(x => x.append('. ')); return c.textContent.replace(/\s+/g, ' ').replace(/([.!?:])\s*\./g, '$1').trim(); };
+  const falado = (el, o) => { const c = el.cloneNode(true); c.querySelectorAll('pre,button,.au-re,small,table:not(.es-la,.es-cr),.es-b').forEach(x => x.remove()); c.querySelectorAll('li,p,h2,td,th,.es-c').forEach(x => x.append('. ')); return c.textContent.replace(/\s+/g, ' ').replace(/([.!?:])\s*\./g, '$1').trim(); };
   function ouvir(bt, el) {
     if (aLer) { calar(); bt.querySelector('span').textContent = 'Ouvir'; return; }
-    const P = [...el.querySelectorAll('.au-q,.au-def,.au-b,.au-av')]; let i = 0;
+    const P = [...el.querySelectorAll('.au-q,.au-def,.au-esq,.au-b,.au-av')]; let i = 0;
     aLer = true; bt.querySelector('span').textContent = 'Parar';
     const proximo = () => {
       document.querySelectorAll('.au .lendo').forEach(x => x.classList.remove('lendo'));

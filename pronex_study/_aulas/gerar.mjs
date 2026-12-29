@@ -65,6 +65,29 @@ function chaves(aulas) {
   };
 }
 
+// 9.10: o esquema de cada aula (_aulas/esquemas/<disciplina>.txt). Devolve { tópico: { t, h, m, i, r } }
+const FORMAS = { fluxo: [2, 6], ciclo: [3, 6], soma: [3, 5], arvore: [2, 6], lados: [1, 6], cruz: [4, 4], linha: [2, 6], escala: [2, 7], camadas: [3, 7], estratos: [2, 8], dentro: [2, 4], frase: [2, 12] };
+export function lerEsquemas(texto, nome) {
+  const R = {}; let G = null, n = 0; const mal = t => erros.push(nome + ':' + n + ' ' + t);
+  for (const linha of texto.split('\n')) {
+    n++; if (!linha.trim() || /^\/\//.test(linha)) continue;
+    const c = /^@([cxm]-[\w-]+) (\w+)( mono)? (.+)$/.exec(linha);
+    if (c) { if (!FORMAS[c[2]]) mal('forma desconhecida ' + c[2]); if (R[c[1]]) mal('esquema repetido ' + c[1]); G = R[c[1]] = { t: c[2], h: c[4].trim(), i: [] }; if (c[3]) G.m = 1; continue; }
+    if (!G) { mal('texto antes do primeiro esquema'); continue; }
+    const v = linha.split(/ \|(?= |$)/).map(x => x.trim());
+    if (/^= /.test(linha) && G.t !== 'soma' && G.t !== 'frase') { G.r = linha.slice(2).trim(); continue; }
+    if (G.t === 'arvore') { const p = /^(-{1,2}) (.*)$/.exec(linha); if (!p) { if (G.i.length) mal('a árvore já tem raiz'); G.i.push([v[0], v[1] || '', []]); continue; } const w = p[2].split(/ \|(?= |$)/).map(x => x.trim()), no = [w[0], w[1] || '']; if (p[1] === '-') G.i[0][2].push([...no, []]); else { const r = G.i[0][2]; if (!r.length) mal('folha sem ramo'); else r[r.length - 1][2].push(no); } continue; }
+    if (G.t === 'soma') v[0] = v[0].replace(/^= /, '');
+    G.i.push(v.length > 1 || G.t === 'lados' ? v : [v[0], '']);
+  }
+  for (const [k, g] of Object.entries(R)) {
+    const [a, b] = FORMAS[g.t] || [0, 99], q = g.t === 'arvore' ? (g.i[0] || [0, 0, []])[2].length : g.i.length - (g.t === 'lados' || g.t === 'escala' ? 1 : g.t === 'cruz' ? 2 : 0), P = JSON.stringify(g.i).match(/"[^"]*"/g) || [];
+    if (q < a || q > b) erros.push(k + ': o esquema «' + g.t + '» tem ' + q + ' peças (de ' + a + ' a ' + b + ')'); if (g.h.length > 60) erros.push(k + ': título do esquema comprido'); P.filter(x => x.length > 88).forEach(x => erros.push(k + ': texto comprido no esquema: ' + x));
+    if (g.t === 'lados' && g.i.some(l => l.length !== g.i[0].length)) erros.push(k + ': colunas diferentes no esquema'); if (/→/.test(g.h)) erros.push(k + ': seta no título');
+  }
+  return R;
+}
+
 const conceitos = d => { const m = JSON.parse(fs.readFileSync(path.join(DISC, d + '.json'), 'utf8')).mapa; return [].concat(...m.anos.map(a => a.temas), (m.extra || {}).temas || []).flatMap(t => t.conceitos).concat(m.exames || []); };
 export const topicos = d => {
   if (d === 'mat') { const s = fs.readFileSync(path.join(JS, '01-matematica-geradores.js'), 'utf8'); return [...new Set([...s.matchAll(/\{t:'[^']+',n:'[^']+',(?:pri:1,)?h:'(\w+)'/g)].map(m => 'm-' + m[1]))]; }
@@ -72,10 +95,11 @@ export const topicos = d => {
 };
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const ver = process.argv.includes('--ver'), indice = {}; let total = 0, pal = 0;
+  const ver = process.argv.includes('--ver'), indice = {}; let total = 0, pal = 0, desenhos = 0;
   const grava = (nome, novo) => { const f = path.join(DISC, nome); if (!ver) fs.writeFileSync(f, novo); else if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== novo) erros.push('disc/' + nome + ' não corresponde ao texto: corre node pronex_study/_aulas/gerar.mjs'); };
   for (const f of fs.readdirSync(AQUI).filter(f => f.endsWith('.txt')).sort()) {
     const d = f.slice(0, -4), txt = fs.readFileSync(path.join(AQUI, f), 'utf8'), aulas = ler(txt, f, d === 'mat' ? Object.fromEntries(topicos('mat').map(t => [t, 'x '.repeat(80)])) /* o cartão da fórmula */ : Object.fromEntries(conceitos(d).map(c => [c.id, ((c.ficha || {}).texto || '') + ' ' + ((c.ficha || {}).exemplo || '')]))), T = topicos(d);
+    const fe = path.join(AQUI, 'esquemas', f); if (fs.existsSync(fe)) { const G = lerEsquemas(fs.readFileSync(fe, 'utf8'), 'esquemas/' + f); for (const [k, g] of Object.entries(G)) if (aulas[k]) { aulas[k].g = g; desenhos++; } else erros.push('esquemas/' + f + ': não há aula ' + k); }
     T.filter(t => !aulas[t]).forEach(t => erros.push(d + ': o tópico ' + t + ' tem exercícios e não tem aula'));
     Object.keys(aulas).filter(t => !T.includes(t)).forEach(t => erros.push(d + ': a aula ' + t + ' não pertence a nenhum tópico'));
     const novo = JSON.stringify({ disc: d, v: 1, aulas }); grava('aulas_' + d + '.json', novo);
@@ -84,5 +108,5 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import
   }
   grava('aulas_indice.json', JSON.stringify(indice)); // a pesquisa da app procura aqui, sem abrir as disciplinas todas
   const semTexto = fs.readdirSync(DISC).filter(f => /^[a-z0-9]+\.json$/.test(f)).map(f => f.slice(0, -5)).filter(d => !fs.existsSync(path.join(AQUI, d + '.txt'))); semTexto.forEach(d => { try { if (topicos(d).length) erros.push(d + ': disciplina sem aulas'); } catch (e) { } });
-  console.log(total + ' aulas, ' + pal + ' palavras'); if (erros.length) { console.error(erros.slice(0, 60).join('\n') + '\n' + erros.length + ' problemas'); process.exit(1); }
+  console.log(total + ' aulas, ' + desenhos + ' com esquema, ' + pal + ' palavras'); if (erros.length) { console.error(erros.slice(0, 60).join('\n') + '\n' + erros.length + ' problemas'); process.exit(1); }
 }

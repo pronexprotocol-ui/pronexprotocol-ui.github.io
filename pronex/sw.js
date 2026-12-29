@@ -1,7 +1,7 @@
 /* PRONEX · Estudar · service worker
    Guarda a app no aparelho para funcionar sem internet. O modo de guardar está em comum/sw-apps.js, igual para as duas apps.
    Para publicar uma atualização corre-se `node fonte/_nao-publicar/versao.mjs X.Y.Z`, que muda o número em todos os sítios. */
-const NUMERO = '9.9.0';
+const NUMERO = '9.10.0';
 importScripts('../comum/sw-apps.js?v=' + NUMERO);
 // 8.4: este ficheiro está em /pronex/ (o endereço da app) e em /pronex_study/ (o antigo, para quem a instalou lá). Cada um tem a sua cópia.
 const ANTIGO = /\/pronex_study\/$/.test(new URL(self.registration.scope).pathname);
@@ -72,6 +72,8 @@ const RESTO = [
   './js/instr/artes.js',
   './js/instr/prova.js',
   './css/prova.css',
+  './js/esquema.js',
+  './css/esquema.css',
   '../site.webmanifest',
   '../comum/marca/icone-192.png',
   '../comum/marca/icone-180.png',
