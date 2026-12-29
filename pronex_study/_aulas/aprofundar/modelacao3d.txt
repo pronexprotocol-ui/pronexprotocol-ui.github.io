@@ -1,0 +1,51 @@
+@c-malha
++ Porque é que tudo acaba em triângulos :: Três pontos estão sempre no mesmo plano. Quatro podem não estar: uma folha com um canto levantado já não é plana. A placa gráfica precisa de saber exatamente onde está a superfície, e por isso corta cada quad em dois.
++ Outras maneiras de descrever uma forma :: Nem tudo é malha. Uma curva guarda poucos pontos e calcula o resto. Um volume guarda a densidade em cada zona do espaço, e serve para fumo e nuvens. A malha ganhou porque é rápida de desenhar no ecrã.
+
+@c-interface
++ Vistas locais :: Escolhe um objeto e carrega na barra do teclado numérico: tudo o resto desaparece, até carregares outra vez. É a melhor maneira de trabalhar numa peça no meio de uma cena cheia. Não apaga nada: só esconde.
++ Fazer o Blender teu :: Clica com o botão direito num comando de menu e escolhe «Add to Quick Favorites». Fica guardado na tecla Q. Põe lá os cinco que mais procuras. Ao fim de uma semana, sabes quais são.
+
+@c-ficheiros
++ O escudo e o 2 ao lado do nome :: O escudo é o Fake User: guarda um material mesmo que ninguém o use. Um número ao lado do nome diz quantos objetos partilham aquele bloco. Se mudares a cor de um e mudarem três, carrega no número para fazer uma cópia só tua.
++ Append e Link :: File › Append traz uma cópia de outro ficheiro. File › Link traz uma ligação: se o original mudar, muda em todo o lado. Num trabalho de grupo, liga os cenários e copia o que vais alterar.
+
+@c-eixos
++ O bloqueio dos eixos :: Quando dois eixos de rotação ficam alinhados, perde-se uma direção: é o gimbal lock. Numa animação, o braço dá uma volta estranha. Resolve-se com outra ordem de rotação ou com quaterniões, que não têm este problema.
++ Global e local :: G X move no X do mundo. Carrega outra vez em X, G X X, e move no X do próprio objeto. Num avião inclinado, o segundo leva-o para a frente do nariz; o primeiro, para um lado qualquer.
+
+@c-transf
++ Quando não aplicar a escala :: Se vários objetos partilham a mesma malha (Alt D), não a podes aplicar só num: a escala faz parte do que os distingue. Primeiro tornas a malha única. Também não vale a pena numa peça que só vai ser vista e não leva modificadores.
++ Contas nos campos :: Em qualquer campo de número podes escrever 1.8/2 ou 45+30, e o Blender faz a conta. E, a meio de um G, escreve = para entrares numa expressão. Poupa a calculadora.
+
+@c-pivo
++ Cursor com precisão :: Shift S abre um menu para levar o cursor à seleção, ou a seleção ao cursor. É assim que se põe uma maçaneta exatamente no meio de uma aresta: cursor na aresta, objeto no cursor.
++ Pousar no chão :: Põe a origem na base da peça, e não no centro. Assim, Z = 0 pousa-a no chão sem contas. Num motor de jogo, quem montar o cenário agradece: larga a cadeira e ela fica de pé.
+
+@c-hierarquia
++ Vazios que mandam :: Um Empty não aparece no render. Serve de pai a um grupo: animas o Empty e vai tudo atrás. Um planeta com luas, um carro com rodas, uma câmara que dá voltas a uma mesa fazem-se assim.
++ Coleções não são hierarquias :: Uma coleção arruma objetos em grupos, para os mostrar e esconder. Não os move juntos. Um objeto pode estar em várias coleções, mas só pode ter um pai. Usa as duas: coleções para arrumar, pais para mover.
+
+@c-selecao
++ Selecionar por característica :: Em Select › Select All by Trait encontras faces com mais ou menos de quatro lados, peças soltas, faces escondidas lá dentro. E Select Similar (Shift G) escolhe tudo o que se parece com o que tens: mesma área, mesmo material, mesma direção.
++ Dissolver com regra :: Limited Dissolve junta de uma vez as faces que estão no mesmo plano. Limpa modelos vindos de CAD, cheios de triângulos inúteis. Deixa n-gons grandes: ótimo numa parede, mau numa cara.
+
+@c-extrude
++ Extrude ao longo das normais :: Alt E dá outras versões. Extrude Along Normals puxa várias faces, cada uma para o seu lado, com a mesma espessura. Extrude Individual Faces separa-as: é assim que se fazem teclas, azulejos ou escamas.
++ Inset com truques :: Durante o Inset, a tecla O faz a moldura para fora, e a tecla I trata cada face à parte. Com Ctrl, a face afunda ou sobe ao mesmo tempo: moldura e profundidade num só movimento.
+
+@c-normais
++ Normais que mentem :: A luz pode usar normais diferentes das da geometria. O Shade Smooth faz a média entre faces vizinhas. Um mapa de normais guarda milhões delas numa imagem. A forma fica igual, mas parece ter parafusos e rugas.
++ Quinas mistas :: Shade Smooth by Angle alisa as faces quase planas e deixa vivas as quinas acima de um ângulo, por exemplo 30°. Numa caneca, o corpo fica liso e a borda marcada, sem escolheres arestas à mão.
+
+@c-spin
++ Screw, o irmão que sobe :: O modificador Screw também roda um perfil, mas pode subir enquanto roda. Com altura, dá parafusos, molas e escadas em caracol. E, como é um modificador, mudas o número de voltas quando quiseres.
++ Quantos passos? :: Pensa no tamanho no ecrã. Um copo em grande plano pede 48 ou 64. Uma garrafa ao fundo fica bem com 16. Escolhe um múltiplo de 4: assim há sempre vértices nas direções da frente e do lado, e é mais fácil juntar outras peças.
+
+@c-bridge
++ Contornos com números diferentes :: Com 16 vértices de um lado e 12 do outro, o Bridge ainda funciona, mas faz triângulos. O melhor é igualar antes: junta cortes ao contorno mais pobre ou dissolve vértices no outro.
++ Pontes com curva :: Em F9, Number of Cuts divide a ponte, e Smoothness curva-a. Dois buracos virados para lados diferentes passam a um cano dobrado. É a maneira mais rápida de fazer uma asa de caneca.
+
+@c-pilha
++ Um modificador não chega a todos :: Muitos têm um campo Vertex Group: o efeito só atua nos vértices desse grupo. Com ele, um Bevel arredonda a tampa e deixa a base viva. O grupo cria-se no separador Object Data.
++ Quanto custa cada um :: Cada modificador volta a calcular-se quando mexes na malha. Um Subdivision alto no meio da pilha obriga os seguintes a trabalhar com muito mais faces. Desliga-o na vista com o ícone do ecrã e deixa-o ligado só no render.

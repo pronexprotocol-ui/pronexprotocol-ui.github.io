@@ -4,9 +4,10 @@ Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…),
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
 ## site-v9.10 · POR-PUBLICAR · um esquema nas aulas, imagens do Blender e 30 casos por matéria (Study 9.10.0, Freelancer 9.10.0)
-Pontos 55, 56 e 74 da lista das 200 coisas. Os dados de quem já usa a app não mudaram: nenhuma chave nova, os ids são os mesmos e um tópico já concluído continua concluído.
+Pontos 55, 56 e 74 da lista das 200 coisas, e parte do 57. Os dados de quem já usa a app não mudaram: nenhuma chave nova, os ids são os mesmos e um tópico já concluído continua concluído.
 - **Um esquema por aula, nos primeiros tópicos de cada matéria.** 133 esquemas, de doze formas, desenhados com texto a sério (`pronex_study/js/esquema.js`, textos em `_aulas/esquemas/`). «Tapar os nomes» esconde as palavras, para a pessoa as dizer de memória. **Ensaio novo:** `esquemas.mjs`.
 - **Modelação 3D.** 37 perguntas com 27 imagens feitas no Blender: o que se fez entre as duas, quantas faces ficaram, qual é o resultado certo. As contagens são as do programa.
+- **Aprofundar.** As mesmas aulas têm uma segunda camada, com mais um exemplo e o que foge à regra: 119 tópicos, além dos 59 de Psicologia, que já a tinham (`_aulas/aprofundar/`).
 - **30 casos reais por matéria** (eram 14 ou 15): mais 158 situações para resolver com a matéria.
 
 ## site-v9.9 · 29-12-2026 · perguntas em que se toca na zona certa da figura (Study 9.9.0, Freelancer 9.9.0)

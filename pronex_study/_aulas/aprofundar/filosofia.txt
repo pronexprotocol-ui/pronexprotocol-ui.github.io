@@ -1,0 +1,55 @@
+@c-fil-questoes
++ Uma pergunta que mudou de lado :: «De que são feitas as coisas?» foi filosofia durante séculos: Tales respondia «de água». Hoje é a física que a estuda, porque se encontrou maneira de a testar. Já «o que é uma boa explicação?» continua na filosofia. A fronteira não está fechada.
++ Quando os dois tipos se misturam :: «Devíamos proibir os testes em animais?» tem uma parte empírica (que resultados dão, que alternativas existem) e uma parte filosófica (que peso tem o sofrimento de um animal). Discussões longas costumam emperrar porque um fala de uma e o outro responde com a outra.
+
+@c-fil-problema-tese
++ Outro exemplo: a eutanásia :: Problema: é permissível ajudar alguém a morrer a seu pedido? Tese: sim, em certas condições. Argumento: a pessoa tem direito a decidir sobre a sua vida. Objeção: o pedido pode não ser livre, se nascer do medo de ser um peso. Repara que a objeção não diz «não»: ataca a premissa da liberdade.
++ Responder a uma objeção :: Há três saídas honestas. Mostrar que a objeção assenta num erro. Aceitá-la e corrigir a tese, por exemplo com uma condição a mais. Ou aceitá-la e mostrar que a tese contrária tem um problema maior. Repetir a tese com outras palavras não é nenhuma das três.
+
+@c-fil-definicoes
++ Jogos e semelhanças de família :: Tenta definir «jogo». Competição? A paciência joga-se sozinho. Diversão? Há jogadores a sofrer. Wittgenstein defendeu que os jogos se parecem uns com os outros como os membros de uma família, sem uma característica que todos tenham. Se tiver razão, nem todas as palavras têm condições necessárias e suficientes.
++ Definir não é descrever :: «O ser humano é o animal que cozinha» pode acertar em todos os casos que conheces e ser má definição. Imagina um ser humano que nunca cozinhou: continua a sê-lo. Uma definição tem de aguentar os casos possíveis, e não só os que existem.
+
+@c-fil-argumento
++ Premissas que se escondem :: «Ela não estudou, logo vai chumbar» só funciona com «quem não estuda chumba». Escrita, a premissa parece logo fraca. É por isso que vale a pena escrevê-la: metade das discussões ganha-se a mostrar o que o outro estava a supor.
++ Argumentos em cadeia :: Num texto real, a conclusão de um argumento serve muitas vezes de premissa ao seguinte. Numera todas as frases, marca quais apoiam quais, e só depois avalia. Se a primeira ligação falhar, cai tudo o que está pendurado nela.
+
+@c-fil-validade
++ Dois casos estranhos :: Se as premissas se contradizem («chove e não chove»), nunca são todas verdadeiras ao mesmo tempo. Então não há caso com premissas verdadeiras e conclusão falsa, e o argumento é válido, conclua o que concluir. Não serve para nada, porque nunca será sólido, mas mostra o que «válido» quer dizer.
++ Válido não quer dizer convincente :: «A capital de Portugal é Lisboa; logo, a capital de Portugal é Lisboa» é válido e sólido, e não convence ninguém de nada. Para isso é preciso o que se estuda a seguir: a cogência.
+
+@c-fil-cogencia
++ Depende de quem ouve :: «A Bíblia diz que Deus existe; o que a Bíblia diz é verdade; logo, Deus existe» pode parecer forte a quem já acredita. Para quem duvida, a segunda premissa é tão duvidosa como a conclusão. O mesmo argumento pode ser cogente para um público e não para outro.
++ Petições de princípio bem disfarçadas :: Nem sempre se repete a frase. «Os livros proibidos são perigosos, senão não os proibiam» usa a proibição para provar o perigo e o perigo para justificar a proibição. Pergunta: consigo aceitar a premissa sem já aceitar a conclusão?
+
+@c-fil-indutivos
++ Argumentos de autoridade :: Também são não dedutivos. São fortes quando a pessoa é especialista no assunto, os especialistas concordam entre si e ninguém ganha com a resposta. Um dentista a falar de dentes serve. O mesmo dentista a falar de vacinas vale tanto como tu.
++ A melhor explicação :: Chegas a casa e vês a porta aberta, gavetas no chão e a televisão desaparecida. Concluis que houve um assalto. Não deduziste nem generalizaste: escolheste a explicação que melhor junta os factos. Chama-se abdução, e é o que fazem médicos e detetives.
+
+@c-fil-falacias
++ Quando não é falácia :: Dizer que uma decisão leva a outra pior só é derrapagem (bola de neve) se não se explicarem os passos. Se cada passo for provável e estiver justificado, é um argumento. O mesmo com a autoridade: citar quem sabe não é falácia; citar quem é famoso, sim.
++ Três que se veem todos os dias :: Causa falsa: «passei a usar esta pulseira e as dores passaram». Generalização precipitada: «dois turistas foram antipáticos, são todos assim». Apelo ao povo: «milhões de pessoas não podem estar enganadas». Podem, e já estiveram muitas vezes.
+
+@c-fil-quadrado
++ A linguagem do dia a dia engana :: «Todos os alunos não entregaram o trabalho» tem duas leituras: ninguém entregou, ou nem todos entregaram. Antes de usar o quadrado, escreve a frase numa das quatro formas. Se hesitares entre E e O, a frase é ambígua.
++ E se não houver nenhum S? :: «Todos os unicórnios são brancos» é verdadeira ou falsa? A lógica de Aristóteles supõe que há S. A lógica moderna diz que é verdadeira, porque não há nenhum unicórnio que falhe. Por isso, nela, «todos» deixa de garantir «algum».
+
+@c-fil-contraditoria
++ Negar frases com «só» e «sempre» :: «Só os sócios entram» nega-se com «há alguém que entra e não é sócio». «Ela chega sempre atrasada» nega-se com «houve pelo menos uma vez em que não chegou». Procura a palavra que faz a frase valer para tudo: é nela que se mexe.
++ Porque é que a contrária é uma armadilha :: Se te dizem «todos os ricos são egoístas» e respondes «nenhum rico é egoísta», ofereces ao outro uma vitória fácil: basta-lhe mostrar um. A contraditória não corre esse risco. Quanto menos afirmas, menos tens para defender.
+
+@c-fil-conectivas
++ O «ou» de todos os dias :: «Sopa ou salada?» quer dizer uma das duas, e não ambas: é a disjunção exclusiva. Em lógica, o símbolo ∨ aceita as duas ao mesmo tempo. Para dizer «uma e só uma», escreve-se (P ∨ Q) ∧ ¬(P ∧ Q).
++ A linha que confunde toda a gente :: «Se a Lua é de queijo, então 2 + 2 = 4» é verdadeira em lógica, porque o antecedente é falso. Parece absurdo porque, na conversa, «se… então» sugere uma ligação entre as partes. A tabela só olha para os valores de verdade.
+
+@c-fil-formalizar
++ Frases que enganam :: «Embora chova, vou sair» é uma conjunção: P ∧ Q. O «embora» mostra surpresa, mas afirma as duas coisas. «Vou, exceto se chover» é ¬P → Q. E «basta estudar para passar» é diferente de «é preciso estudar para passar»: trocam o lado da seta.
++ O dicionário vem primeiro :: Escreve sempre o que cada letra quer dizer, e sempre pela positiva: P: «chove», e não P: «não chove». Se começares com uma negação dentro da letra, enganas-te a negar mais à frente.
+
+@c-fil-inferencias
++ Modus tollens na ciência :: Se a teoria está certa, vemos o planeta naquele ponto. Não o vemos. Logo, a teoria não está certa. É a forma lógica da refutação de que fala Popper. E ver o planeta não prova a teoria: isso seria afirmar o consequente.
++ Dilema :: P ou Q; se P, R; se Q, R; logo, R. É uma forma válida e muito usada: «ou digo a verdade e zangam-se, ou minto e descobrem; de qualquer maneira, há problemas». Para sair de um dilema, mostra que há uma terceira opção ou que uma das setas é falsa.
+
+@c-fil-la-problema
++ A experiência de Libet :: Nos anos 80, Benjamin Libet mediu a atividade do cérebro de pessoas que mexiam a mão quando queriam. A atividade começava uns décimos de segundo antes de elas dizerem que tinham decidido. Uns viram aqui uma prova contra o livre-arbítrio; outros respondem que mexer um dedo sem razão não é o mesmo que tomar uma decisão.
++ O acaso não ajuda :: A física moderna aceita acontecimentos sem causa determinada. Isso salva a liberdade? Não parece. Se a tua escolha dependesse de um sorteio dentro do cérebro, também não era tua. O problema não é só «determinado ou não»: é o que faz uma ação ser nossa.

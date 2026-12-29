@@ -1,0 +1,51 @@
+@m-vve
++ Nem todas as eleições fazem a mesma conta :: Na eleição do Presidente da República, a Constituição manda não contar os votos em branco para saber se alguém passou de metade. Noutras votações, um regulamento pode dizer «maioria dos presentes». Lê sempre que total é que a regra escolhe.
++ Voto branco e voto nulo dizem coisas diferentes? :: Quem vota em branco vai à urna e não escolhe ninguém. Um nulo pode ser engano ou protesto. Nenhum dos dois dá lugares, mas publicam-se à parte, porque 1 % ou 6 % contam histórias diferentes sobre uma eleição.
+
+@m-abst
++ Abstenção a mais no papel :: Os cadernos eleitorais têm pessoas que emigraram ou que já morreram e ainda não saíram da lista. O número de inscritos fica maior do que o de pessoas que podiam mesmo votar, e a abstenção calculada também. Chama-se abstenção técnica.
++ Pontos percentuais :: Se a abstenção passa de 40 % para 44 %, subiu 4 pontos percentuais, e não 4 %. Em percentagem, subiu 10 %, porque 4 ÷ 40 = 0,1. Os títulos dos jornais trocam muitas vezes as duas coisas.
+
+@m-pctc
++ Percentagens que não somam 100 :: Três listas com 33,3 % cada somam 99,9 %. Não há erro: é do arredondamento. Se a soma der 98 % ou 103 %, aí sim, falta uma lista ou o total está errado.
++ Do voto ao lugar :: 10 % dos votos quase nunca são 10 % dos lugares. Depende do método e do número de lugares em disputa. Num círculo com 3 lugares, uma lista com 10 % não elege ninguém; num com 48, elege quatro ou cinco.
+
+@m-maj
++ Maioria qualificada :: Há decisões que pedem ainda mais do que metade. Para mudar a Constituição portuguesa são precisos dois terços dos deputados: em 230, são 154. A ideia é que uma regra importante não mude por um voto.
++ O que acontece se ninguém lá chega? :: Cada regulamento decide. Uma segunda volta entre os dois mais votados é a solução das presidenciais. Outra é aceitar a maioria simples à segunda votação. Se o regulamento não disser nada, há sarilho: escreve isso antes de votar.
+
+@m-simples
++ O problema dos votos divididos :: Dois candidatos parecidos repartem os mesmos eleitores: 30 e 28. Um terceiro, com 42, ganha, mesmo que os outros 58 o tenham em último. É o ponto fraco da maioria simples, e a razão para existirem outros métodos.
++ Voto útil :: Quem prefere um candidato sem hipóteses pode votar no menos mau dos dois que vão à frente. É racional, mas faz com que o resultado deixe de mostrar aquilo de que as pessoas gostam. Um bom método devia deixar-te dizer a verdade.
+
+@m-borda
++ Pode ser manipulado :: Se achas que B é o rival de A, podes pô-lo em último, mesmo gostando dele, só para lhe tirar pontos. Quando Borda ouviu esta crítica, terá respondido que o método era para pessoas honestas.
++ Onde se usa :: O Festival da Eurovisão dá 12, 10, 8, 7 até 1: é uma variante, com mais peso no topo. Os prémios de melhor jogador também somam pontos por posição. Mudar a tabela de pontos pode mudar o vencedor com os mesmos votos.
+
+@m-menos
++ Eliminar um a um :: Uma ideia parecida é tirar, em cada volta, o candidato com menos primeiros lugares e passar os votos dele à preferência seguinte, até alguém ter mais de metade. É o voto alternativo, usado na Austrália para eleger deputados.
++ O mais votado e o mais detestado :: Pode ser a mesma pessoa. Se 45 % a põem em primeiro e 55 % em último, ganha na maioria simples. Antes de escolheres um método para o teu grupo, pergunta o que é pior: desagradar a muitos ou não entusiasmar ninguém.
+
+@m-cond
++ Arrow e o método perfeito :: Em 1951, Kenneth Arrow provou que, com três ou mais opções, nenhum método que ordene os candidatos a partir das preferências cumpre ao mesmo tempo um pequeno grupo de regras que todos achamos justas. Escolher um método é escolher o defeito com que se vive.
++ O favorito de todos pode não ter primeiros lugares :: Um candidato que é a segunda escolha de quase toda a gente ganha muitos duelos e tem poucos primeiros lugares. Ganha em Condorcet e perde na maioria simples. É o caso clássico do candidato do centro.
+
+@m-hondt
++ O tamanho do círculo conta muito :: Nas legislativas, há círculos com mais de 40 deputados e outros com 2. Num círculo de 2, uma lista com 25 % dos votos pode não eleger ninguém. Nos grandes, bastam cerca de 2 %. A conta é a mesma; o número de lugares muda tudo.
++ Uma leitura do último quociente :: O último quociente escolhido é, mais ou menos, o preço de um lugar em votos. Divide os votos de cada lista por esse número e ignora as casas decimais: dá os lugares de cada uma. Serve para confirmar a tabela.
+
+@m-sl
++ Com que país se parece? :: A Suécia, a Noruega e a Alemanha usam Sainte-Laguë ou versões dele. A Suécia muda o primeiro divisor para 1,2, para ser um pouco mais difícil ganhar o primeiro lugar. Um pormenor na tabela decide quem entra no parlamento.
++ Porquê os ímpares :: Dividir por 1, 3, 5 é o mesmo que arredondar à unidade mais próxima, em vez de arredondar sempre para baixo, como no Hondt. É por isso que as listas pequenas ficam mais perto do que lhes cabia.
+
+@m-falta
++ E para perder um lugar? :: A mesma conta, ao contrário: quantos votos podia ter a menos a lista que ganhou o último lugar, sem o perder? Compara o quociente dela com o primeiro que ficou de fora. Assim vê-se se um resultado foi folgado ou por um fio.
++ Votos a mais noutras listas :: O cálculo supõe que só aquela lista muda. Na vida real, os votos que ganha vêm de algum lado: se vierem da lista que tinha o último lugar, são precisos menos. O exercício simplifica, e faz bem em dizê-lo.
+
+@m-liq
++ O que a empresa paga e tu não vês :: Além do teu bruto, a empresa paga à Segurança Social 23,75 % por cima. Com um salário de 1000 €, custas-lhe 1237,50 €, fora seguro e subsídios. Ajuda a perceber porque é que um aumento custa mais do que parece.
++ Catorze meses :: Em Portugal, o normal é receber 12 meses mais os subsídios de férias e de Natal. Quando comparares um salário português com um estrangeiro, passa tudo a um ano: 1000 € × 14 são 14 000 €, e não 12 000 €.
+
+@m-hora
++ Trabalho suplementar :: As horas a mais pagam-se com um acréscimo sobre o valor da hora. No Código do Trabalho, até 100 horas por ano, é de 25 % na primeira hora de um dia útil e de 37,5 % nas seguintes. Com 6 € por hora, dá 7,50 € e 8,25 €.
++ Quanto custa uma coisa em horas :: Divide o preço pelo que ganhas por hora, já sem descontos. Uns ténis de 90 €, a 5 € líquidos por hora, são 18 horas de trabalho. Não te diz se deves comprar. Diz-te o que estás a trocar.

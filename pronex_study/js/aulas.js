@@ -97,12 +97,14 @@ const AULAS = (() => {
   const aviso = (peca, titulo, texto, classe) => '<section class="au-av ' + classe + '">' + pxPeca(peca, 56) + '<div><h2>' + titulo + '</h2>' + texto + '</div></section>';
   const definicao = (d, n) => n.formula ? '<div class="au-form">' + helpCard(n.formula) + '</div>'
     : n.ficha && n.ficha.texto ? '<section class="au-def" data-b="-1"><h2>Em poucas palavras</h2><p>' + E(n.ficha.texto) + '</p>' + (n.ficha.exemplo ? '<div class="au-ex1"><b>Exemplo</b>' + (d === 'python' ? '<pre class="au-cod"><code>' + E(n.ficha.exemplo) + '</code></pre>' : '<p>' + E(n.ficha.exemplo) + '</p>') + '</div>' : '') + '</section>' : '';
+  // a segunda camada (9.10): mais um exemplo e as exceções, para quem quer ir além do que se pede
+  const aprofundar = L => L.length ? '<section class="au-apr"><h2>Aprofundar</h2><p>Mais um exemplo e o que foge à regra. Abre o que te interessar.</p>' + L.map(x => '<details class="au-ap"><summary>' + x[0] + pxIco('baixo', 18) + '</summary><p>' + x[1] + '</p></details>').join('') + '</section>' : '';
   // o corpo da aula é igual na página e na folha que se abre a meio de um exercício
   const corpo = (d, n, a, aberto) => definicao(d, n) + (a.s ? aviso('ideia', 'Imagina assim', '<p>' + linha(a.s) + '</p>', 'luz') : '')
     + (a.g && typeof ESQ !== 'undefined' ? ESQ.html(a.g) : '')
     + a.b.map((b, i) => bloco(b, i, aberto)).join('') + aviso('cuidado', 'O erro mais comum', a.e.map(x => '<p>' + linha(x) + '</p>').join(''), 'mal')
-    + ((n.ficha || {}).mais || []).map(x => '<details class="au-ap"><summary>' + E(x.t) + '</summary><p>' + E(x.p) + '</p></details>').join('')
-    + (((n.ficha || {}).refs || []).length ? '<details class="au-ap"><summary>Referências</summary><ul>' + n.ficha.refs.map(r => '<li>' + E(r) + '</li>').join('') + '</ul></details>' : '');
+    + aprofundar(((n.ficha || {}).mais || []).map(x => [E(x.t), E(x.p)]).concat((a.m || []).map(x => [linha(x[0]), linha(x[1])])))
+    + (((n.ficha || {}).refs || []).length ? '<details class="au-ap"><summary>Referências' + pxIco('baixo', 18) + '</summary><ul>' + n.ficha.refs.map(r => '<li>' + E(r) + '</li>').join('') + '</ul></details>' : '');
   function ligarPassos(el) {
     el.querySelectorAll('[data-passo],[data-passos]').forEach(b => b.onclick = () => {
       const c = b.parentNode, L = [...c.previousElementSibling.children], esc1 = L.filter(x => x.hidden);
@@ -202,7 +204,7 @@ const AULAS = (() => {
     el.querySelectorAll('.au-lado [data-p]').forEach(b => b.onclick = () => { const s = q('#au-b' + b.dataset.p); if (s) s.scrollIntoView({ block: 'start', behavior: pxCalmo() ? 'auto' : 'smooth' }); });
     q('#au-nex').onclick = () => perguntarAoNex(d, n);
     
-    termos(d, n, a).then(T => { const c = q('#au-termos'); if (!c || !T.length) return; c.innerHTML = '<section class="au-gl"><h2>Palavras desta aula</h2>' + T.map(g => '<details><summary>' + E(g.termo) + '</summary><p>' + E(g.def) + '</p></details>').join('') + '</section>'; });
+    termos(d, n, a).then(T => { const c = q('#au-termos'); if (!c || !T.length) return; c.innerHTML = '<section class="au-gl"><h2>Palavras desta aula</h2>' + T.map(g => '<details><summary>' + E(g.termo) + pxIco('baixo', 18) + '</summary><p>' + E(g.def) + '</p></details>').join('') + '</section>'; });
     perguntas(d, n).then(P => { const c = q('#au-pergs'); if (!c || !P.length) return; c.innerHTML = '<section class="au-ps"><h2>Confirma se percebeste</h2>' + P.map(perguntaHTML).join('') + '</section>'; ligarPerguntas(c, P); }).catch(() => { });
     video(d, n.id).then(v => { const c = q('#au-video'); if (c && v) mostrarVideo(c, v, n.lab); });
     seguirLeitura(art, () => marcar(d, n.id));

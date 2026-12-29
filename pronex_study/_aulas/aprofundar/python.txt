@@ -1,0 +1,51 @@
+@c-algoritmo
++ Dois algoritmos para o mesmo problema :: Para achar uma palavra num dicionário de papel, podes ler página a página ou abrir ao meio e decidir para que lado vais. Os dois acertam. Com mil páginas, o primeiro pode precisar de mil passos; o segundo, de dez. É disto que trata a eficiência.
++ Heurísticas :: Nem sempre se procura a resposta perfeita. Para visitar 20 cidades pelo caminho mais curto, há combinações a mais para as experimentar todas. Usa-se uma regra razoável, como ir sempre à mais próxima, e aceita-se um resultado bom em vez do melhor.
+
+@c-pseudocodigo
++ Não há uma só maneira certa :: Uns escrevem SE… ENTÃO, outros usam indentação, outros misturam português e símbolos. Nos exames, segue a forma do enunciado. Fora deles, serve a que outra pessoa conseguir ler sem te perguntar nada.
++ Escrever primeiro, programar depois :: Quando um programa não sai, muitas vezes o problema não é Python: é não saberes ainda o que queres. Escreve os passos em comentários, um por linha, e transforma cada comentário em código. No fim, já tens o programa explicado.
+
+@c-fluxograma
++ Um ciclo é uma seta que volta :: Não há símbolo próprio para a repetição. Há um losango com a condição, e uma das saídas acaba por voltar atrás. Se nenhuma seta sair desse círculo, o programa nunca acaba.
++ Quando deixam de ajudar :: Um fluxograma de dez caixas esclarece. Um de cem é um labirinto. Para programas maiores, desenha um por função, ou usa pseudocódigo. A pergunta é sempre a mesma: percebe-se mais depressa do que lendo o código?
+
+@c-print
++ Ver tudo o que se passa :: `print(a, b, c, sep=" | ")` mostra vários valores com um separador. E `print(f"{a=}")` escreve o nome e o valor: `a=7`. É a maneira mais rápida de espreitar um programa sem o complicar.
++ print não é return :: Uma função que faz print mostra o valor no ecrã, mas não o entrega a quem a chamou. Se escreveres `x = soma(2, 3)` e x for None, é quase sempre porque a função imprimiu em vez de devolver.
+
+@c-erros
++ Três famílias :: Erro de sintaxe: a frase está mal escrita. Erro de execução: a frase está bem escrita, mas pede o impossível. Erro de lógica: corre sem protestar e dá o resultado errado. O terceiro é o mais difícil, porque ninguém te avisa.
++ Ler a mensagem até ao fim :: `NameError: name 'nota' is not defined. Did you mean: 'notas'?` As versões recentes do Python até sugerem a correção. Copia a última linha para uma pesquisa, sem os nomes das tuas variáveis, e encontras quem já teve o mesmo erro.
+
+@c-atribuicao
++ Duas etiquetas na mesma lista :: `a = [1, 2]; b = a; b.append(3)`. Agora a também tem o 3, porque a e b são dois nomes para a mesma lista. Com números isto não se nota, porque um número nunca muda: cria-se outro.
++ Atalhos :: `x += 1` é o mesmo que `x = x + 1`. Também há -=, *= e //=. Em muitas linguagens existe `x++`; em Python não, e escrever `++x` não dá erro nem soma: são só dois sinais de mais.
+
+@c-tipos
++ None não é zero :: None quer dizer «não há valor». Uma nota 0 é uma nota; None é não ter feito o teste. Se misturares os dois, a média sai errada. É por isso que se pergunta com `is None`.
++ bool é um número disfarçado :: True vale 1 e False vale 0. `sum([True, False, True])` dá 2. É um truque útil para contar: `sum(n >= 10 for n in notas)` diz quantas positivas há.
+
+@c-aritmetica
++ Dinheiro sem surpresas :: `0.1 + 0.2` dá `0.30000000000000004`, porque o computador escreve em base 2, e 0,1 aí é uma dízima infinita. Com dinheiro, trabalha em cêntimos, com inteiros, ou usa o módulo decimal.
++ Para que serve o resto :: `n % 2 == 0` diz se é par. `n % 10` dá o último algarismo. Os dias da semana andam à volta com `% 7`, e as horas com `% 24`. Sempre que alguma coisa dá a volta e recomeça, há um %.
+
+@c-precedencia
++ Parênteses são de graça :: Podes decorar a tabela ou pôr parênteses. Quem ler o código agradece os parênteses. `(a and b) or c` e `a and (b or c)` são diferentes, e sem eles tens de parar para pensar qual é.
++ Curto-circuito :: Em `x != 0 and 10 / x > 2`, se x for 0 o Python nem olha para a segunda parte, e não há divisão por zero. A ordem protege-te. Ao contrário, `10 / x > 2 and x != 0`, dava erro.
+
+@c-es
++ Quando a pessoa escreve o que não deve :: `int(input())` rebenta com «vinte». Um programa simpático repete a pergunta: um `while True` com `try`, e um `break` quando a conversão corre bem. Começa simples e junta isto no fim.
++ Vários valores numa linha :: `a, b = input().split()` lê «3 5» e separa pelos espaços. Continuam a ser textos. Com map, `a, b = map(int, input().split())` dá logo dois inteiros. Aparece muito em concursos de programação.
+
+@c-fstrings
++ Contas dentro das chavetas :: `f"{preco * 1.23:.2f} €"` calcula, arredonda para duas casas e escreve. Lá dentro cabe qualquer expressão, até uma chamada a uma função. Se ficar comprida, faz a conta antes e põe só o nome.
++ Alinhar colunas :: `f"{nome:<10}{nota:>4}"` encosta o nome à esquerda em 10 lugares e a nota à direita em 4. Com três linhas assim já tens uma tabela que se lê, sem mais nada.
+
+@c-fatias
++ O terceiro número :: `s[inicio:fim:passo]`. `s[::2]` dá um carácter sim, um não. `s[::-1]` vira o texto ao contrário. Um passo negativo anda da direita para a esquerda.
++ Índice dá erro, fatia não :: Em "Olá", `s[10]` dá IndexError, mas `s[0:10]` devolve "Olá". A fatia dá o que houver. Umas vezes ajuda, outras esconde um erro: se esperavas dez caracteres e vieram três, ninguém te avisa.
+
+@c-metodos-str
++ Encadear métodos :: `"  Ana SILVA ".strip().lower().title()` dá "Ana Silva". Cada método trabalha sobre o que o anterior devolveu, da esquerda para a direita. Se passar de três, separa em linhas.
++ Comparar sem tropeçar em maiúsculas :: `"Sim" == "sim"` é False. Põe os dois em minúsculas antes de comparar: `resposta.strip().lower() == "sim"`. E, para aceitar várias formas, `resposta in ("s", "sim", "yes")`.

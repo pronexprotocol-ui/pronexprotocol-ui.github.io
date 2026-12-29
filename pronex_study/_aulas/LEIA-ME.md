@@ -112,6 +112,17 @@ Os exercícios estão em `99-psicologia.txt` e `99-desenho.txt`; os tópicos nov
 
 As zonas de cada figura (nome, onde ficam, contorno e número) estão em `zonas.json`, que os programas de `comum/_fabrico/` escrevem. O texto «onde fica» lê-se antes de responder: não pode ter o nome da zona. O `validar-conteudo.mjs` confirma isso e a distância entre os números.
 
+## Aprofundar (9.10)
+
+A segunda camada de uma aula: mais um exemplo e o que foge à regra. Escreve-se em `aprofundar/<disciplina>.txt`, com pelo menos duas partes por tópico, e o `gerar.mjs` junta-a à aula (campo `m`).
+
+```
+@c-fil-questoes
++ Título curto :: Texto de 22 a 75 palavras. `Código` entre acentos graves.
+```
+
+Em Psicologia, esta camada vem da ficha do tópico (`mais`, em `disc/psicologia.json`). Faltam os tópicos que ainda não têm.
+
 ## Antes e depois no Blender (9.10)
 
 Os exercícios estão em `910-modelacao3d.txt`, no mesmo formato, com as figuras `bl-*` (`comum/_fabrico/figuras/antesdepois.py`). Compilam-se a partir da 9.9 publicada: `V=910 BASE=8c58fc2 python3 compila.py modelacao3d 910-modelacao3d.txt`.

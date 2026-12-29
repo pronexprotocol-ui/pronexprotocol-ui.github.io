@@ -1,0 +1,51 @@
+@c-esquisso
++ Os cadernos dos artistas :: Nos cadernos de Leonardo há músculos, máquinas, gatos e listas de compras na mesma página. Não eram para mostrar. Um diário gráfico serve para isso: juntar o que viste antes de saberes para que te vai servir.
++ Quando o esquisso é a obra :: Há artistas que expõem esquissos, porque a energia do primeiro traço se perde quando se acaba. A função decide o nome, mas quem olha pode dar-lhe outra. Num trabalho escolar, diz sempre para que serve o teu.
+
+@c-contorno
++ Desenhar o que não é o objeto :: Em vez da cadeira, desenha os buracos entre as pernas: o espaço negativo. O cérebro não tem símbolo para um buraco, e por isso és obrigado a ver. Quando voltares à cadeira, a proporção já lá está.
++ Linha que desaparece :: Num lado iluminado, o contorno pode interromper-se, e quem olha completa-o. A linha perdida dá luz e ar. Se o contorno tiver a mesma força a toda a volta, o objeto parece recortado com uma tesoura.
+
+@c-visada
++ Usar a folha como instrumento :: Marca na folha, com um risco leve, o sítio mais alto, o mais baixo e os lados do modelo. Mede uma unidade e confirma se cabe o número certo de vezes. Só depois começas a desenhar. Demora dois minutos e evita recomeçar.
++ Verticais que ajudam :: Segura o lápis na vertical, à frente do modelo, e vê o que fica alinhado: o nariz com o pé, a orelha com o cotovelo. Estes alinhamentos corrigem mais erros do que medir tudo, porque ligam partes distantes.
+
+@c-meios-secos
++ O papel também desenha :: Num papel liso, a grafite desliza e brilha. Num papel com grão, o lápis só toca nos altos e deixa pontos brancos. O carvão precisa de grão para agarrar. Antes de culpares o lápis, experimenta-o noutro papel.
++ Tirar em vez de pôr :: Cobre a folha com carvão, esfuma, e desenha com a borracha de miolo de pão: cada toque é uma luz. Obriga-te a pensar em manchas e a procurar a luz, e não o contorno.
+
+@c-formatos
++ Porque é que é a raiz de 2 :: Procura-se um retângulo que, dobrado ao meio, dê outro com a mesma forma. Se os lados são 1 e x, a metade tem x ÷ 2 e 1. Para serem semelhantes, x ÷ 1 = 1 ÷ (x ÷ 2), logo x² = 2. É a única proporção que o permite.
++ O formato já é composição :: Um retângulo deitado convida a contar uma história da esquerda para a direita. Ao alto, dá presença a uma figura. Um quadrado concentra. Antes de começares, roda a folha e vê qual ajuda a ideia.
+
+@c-aguarela
++ Quanta água? :: Testa num papel à parte. Se a tinta corre sozinha, há água a mais. Se o pincel arrasta e deixa falhas, há a menos. No ponto certo, fica uma gota no fundo da pincelada, que segues até ao fim. Uma mancha lisa é uma gota bem conduzida.
++ Escurecer sem preto :: O preto do tubo costuma apagar a cor. Mistura complementares: azul ultramarino com terra de Siena queimada dá um cinzento muito escuro, quente ou frio conforme a parte de cada um. As sombras ficam vivas.
+
+@c-mista
++ Cera que repele a água :: Desenha com uma vela branca e passa uma aguada por cima: a cera guarda o papel e aparece o desenho. Serve para chuva, reflexos e texturas. Só tens uma oportunidade: depois da aguada, já não tiras a cera.
++ Colagem :: Um recorte de jornal num desenho traz três coisas: uma cor, uma textura e palavras que se leem. Picasso e Braque usaram-na a partir de 1912. Se o texto se ler, escolhe-o: também vai fazer parte do sentido.
+
+@c-linha
++ Tramas :: Linhas paralelas, mais juntas ou mais afastadas, dão cinzentos. Cruzadas, escurecem. Se seguirem a curva do objeto, dão volume ao mesmo tempo. Numa gravura de Dürer não há um único cinzento: há milhares de linhas.
++ A velocidade nota-se :: Um traço rápido é liso e afina no fim. Um traço lento treme um pouco. Quem olha sente isso sem saber porquê. Repete a mesma curva dez vezes, cada vez mais depressa, e compara.
+
+@c-mancha
++ Começar pelo escuro :: Semicerra os olhos: os tons juntam-se em três ou quatro manchas. Põe primeiro a mais escura, mesmo que feche partes que conheces. Um grupo de pessoas à sombra pode ser uma só mancha, e percebe-se na mesma.
++ Bordas duras e bordas suaves :: Onde a mancha acaba de repente, o olhar pára. Onde se desfaz, o olhar passa. Escolhe duas ou três bordas duras, no sítio mais importante, e suaviza o resto.
+
+@c-enquadramento
++ Um visor de cartão :: Corta uma janela num cartão, com a proporção da tua folha. Aproxima-a e afasta-a do olho, à procura do que interessa. É mais rápido do que fazer cinco esboços, e mostra logo o que fica a mais.
++ Cortar com intenção :: Uma figura cortada pelo joelho ou pelo pescoço parece um acidente. A meio da coxa ou do peito, parece uma escolha. Evita que a margem toque ao de leve num objeto: ou o corta a sério, ou deixa-o respirar.
+
+@c-equilibrio
++ Testar ao contrário :: Vira o desenho de cabeça para baixo ou vê-o ao espelho. Deixas de reconhecer as coisas e passas a ver pesos. Se um lado cair, é aí que tens de mexer. Os pintores faziam isto muito antes dos telemóveis.
++ O vazio também pesa :: Uma figura pequena num canto, com muito espaço à volta, pode ser mais forte do que uma folha cheia. O vazio dá silêncio, solidão ou calma. Se o encheres só porque sobrou, perdes a ideia.
+
+@c-claroescuro
++ Chave alta e chave baixa :: Um desenho quase todo claro (chave alta) parece leve. Um quase todo escuro (chave baixa) parece grave. Escolhe antes de começar: a mesma cadeira conta duas histórias.
++ A cor engana no valor :: O amarelo parece mais claro do que é, e o azul mais escuro. Fotografa o modelo a preto e branco e compara com o que tinhas pensado. Com o tempo, passas a adivinhar sem a fotografia.
+
+@c-sombra
++ Sol e candeeiro :: O sol está tão longe que os raios chegam paralelos: as sombras de vários postes seguem todas a mesma direção no chão. Um candeeiro está perto: as sombras abrem em leque a partir dele. Se desenhares uma rua com sombras em leque, puseste lá um candeeiro.
++ A sombra que cola ao chão :: Se a sombra toca na base do objeto, ele está pousado. Se fica separada, está no ar. Com um pequeno espaço, uma bola salta. É o truque mais barato para dar altura.

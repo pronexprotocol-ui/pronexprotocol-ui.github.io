@@ -65,6 +65,15 @@ function chaves(aulas) {
   };
 }
 
+// 9.10: a segunda camada de cada aula (_aulas/aprofundar/<disciplina>.txt): «@tópico» e, em cada linha, «+ título :: texto». Devolve { tópico: [[título, texto], …] }
+export function lerAprofundar(texto, nome) {
+  const R = {}; let k = null;
+  texto.split('\n').forEach((l, i) => { const mal = t => erros.push(nome + ':' + (i + 1) + ' ' + t); if (!l.trim()) return;
+    if (l[0] === '@') { k = l.slice(1).trim(); if (R[k]) mal('tópico repetido ' + k); R[k] = []; return; }
+    const m = /^\+ (.+?) :: (.+)$/.exec(l); if (!m || !k) return mal('linha que não percebo'); const w = m[2].split(/\s+/).length;
+    if (m[1].length > 60) mal('título comprido'); if (w < 22 || w > 75) mal('texto com ' + w + ' palavras (de 22 a 75)'); if ((m[2].match(/`/g) || []).length % 2) mal('falta fechar o código'); if (/→/.test(m[1])) mal('seta no título'); R[k].push([m[1], m[2]]); });
+  Object.entries(R).forEach(([t, L]) => { if (L.length < 2) erros.push(nome + ': ' + t + ' tem ' + L.length + ' parte(s); são pelo menos duas'); }); return R;
+}
 // 9.10: o esquema de cada aula (_aulas/esquemas/<disciplina>.txt). Devolve { tópico: { t, h, m, i, r } }
 const FORMAS = { fluxo: [2, 6], ciclo: [3, 6], soma: [3, 5], arvore: [2, 6], lados: [1, 6], cruz: [4, 4], linha: [2, 6], escala: [2, 7], camadas: [3, 7], estratos: [2, 8], dentro: [2, 4], frase: [2, 12] };
 export function lerEsquemas(texto, nome) {
@@ -95,11 +104,12 @@ export const topicos = d => {
 };
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const ver = process.argv.includes('--ver'), indice = {}; let total = 0, pal = 0, desenhos = 0;
+  const ver = process.argv.includes('--ver'), indice = {}; let total = 0, pal = 0, desenhos = 0, fundo = 0;
   const grava = (nome, novo) => { const f = path.join(DISC, nome); if (!ver) fs.writeFileSync(f, novo); else if (!fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== novo) erros.push('disc/' + nome + ' não corresponde ao texto: corre node pronex_study/_aulas/gerar.mjs'); };
   for (const f of fs.readdirSync(AQUI).filter(f => f.endsWith('.txt')).sort()) {
     const d = f.slice(0, -4), txt = fs.readFileSync(path.join(AQUI, f), 'utf8'), aulas = ler(txt, f, d === 'mat' ? Object.fromEntries(topicos('mat').map(t => [t, 'x '.repeat(80)])) /* o cartão da fórmula */ : Object.fromEntries(conceitos(d).map(c => [c.id, ((c.ficha || {}).texto || '') + ' ' + ((c.ficha || {}).exemplo || '')]))), T = topicos(d);
     const fe = path.join(AQUI, 'esquemas', f); if (fs.existsSync(fe)) { const G = lerEsquemas(fs.readFileSync(fe, 'utf8'), 'esquemas/' + f); for (const [k, g] of Object.entries(G)) if (aulas[k]) { aulas[k].g = g; desenhos++; } else erros.push('esquemas/' + f + ': não há aula ' + k); }
+    const fa = path.join(AQUI, 'aprofundar', f); if (fs.existsSync(fa)) for (const [k, m] of Object.entries(lerAprofundar(fs.readFileSync(fa, 'utf8'), 'aprofundar/' + f))) if (aulas[k]) { aulas[k].m = m; fundo++; } else erros.push('aprofundar/' + f + ': não há aula ' + k);
     T.filter(t => !aulas[t]).forEach(t => erros.push(d + ': o tópico ' + t + ' tem exercícios e não tem aula'));
     Object.keys(aulas).filter(t => !T.includes(t)).forEach(t => erros.push(d + ': a aula ' + t + ' não pertence a nenhum tópico'));
     const novo = JSON.stringify({ disc: d, v: 1, aulas }); grava('aulas_' + d + '.json', novo);
@@ -108,5 +118,5 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import
   }
   grava('aulas_indice.json', JSON.stringify(indice)); // a pesquisa da app procura aqui, sem abrir as disciplinas todas
   const semTexto = fs.readdirSync(DISC).filter(f => /^[a-z0-9]+\.json$/.test(f)).map(f => f.slice(0, -5)).filter(d => !fs.existsSync(path.join(AQUI, d + '.txt'))); semTexto.forEach(d => { try { if (topicos(d).length) erros.push(d + ': disciplina sem aulas'); } catch (e) { } });
-  console.log(total + ' aulas, ' + desenhos + ' com esquema, ' + pal + ' palavras'); if (erros.length) { console.error(erros.slice(0, 60).join('\n') + '\n' + erros.length + ' problemas'); process.exit(1); }
+  console.log(total + ' aulas, ' + desenhos + ' com esquema, ' + fundo + ' com «Aprofundar» (e as ' + conceitos('psicologia').filter(c => ((c.ficha || {}).mais || []).length).length + ' de Psicologia), ' + pal + ' palavras'); if (erros.length) { console.error(erros.slice(0, 60).join('\n') + '\n' + erros.length + ' problemas'); process.exit(1); }
 }

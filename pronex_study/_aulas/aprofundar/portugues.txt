@@ -1,0 +1,55 @@
+@c-pt-verso
++ Quando o poeta não faz a sinalefa :: As vogais costumam juntar-se, mas nem sempre. Às vezes, o poeta separa-as para acertar a medida ou para dar uma pausa: é o hiato. Se contares nove sílabas num poema em que todos os versos têm dez, procura onde faltou separar.
++ O verso livre também tem ritmo :: Um poema sem rima nem medida certa não é prosa cortada ao acaso. Repetições, frases paralelas, o lugar da quebra e o tamanho dos versos fazem o ritmo. Em Álvaro de Campos, os versos longos parecem falta de fôlego, e isso faz parte do sentido.
+
+@c-pt-recursos
++ Dois recursos no mesmo verso :: «Amor é fogo que arde sem se ver»: há uma metáfora (o amor é fogo) e um paradoxo (arde e não se vê). Juntos dizem que o sentimento é forte e não se mostra. Quando houver dois, nomeia os dois e explica o que fazem em conjunto.
++ Antítese ou paradoxo? :: A antítese põe lado a lado ideias opostas: «uns têm tudo, outros nada». O paradoxo junta-as na mesma coisa, como se fosse possível: «contentamento descontente». Se o absurdo desaparecer quando separas as partes, era uma antítese.
+
+@c-pt-leitura-expressiva
++ A pontuação não chega :: Num verso sem vírgula pode haver pausa, e numa vírgula de poema pode quase não se parar. O sentido manda. Lê primeiro em prosa, como se contasses a alguém. Depois volta ao verso e guarda as pausas que descobriste.
++ Gravar e ouvir :: Grava-te com o telemóvel e ouve sem olhar para o texto. Anota duas coisas: onde te perdeste e onde a voz ficou sempre igual. Muda só essas duas e grava outra vez. Três voltas chegam para notares a diferença.
+
+@c-pt-origem
++ Palavras de cada camada :: Do latim vem quase tudo: mãe, água, noite. Dos povos germânicos, guerra e roupa. Do árabe, azeite, almofada, alface e outras centenas, muitas a começar por «al», que era o artigo. Das línguas africanas e do tupi, palavras como cachimbo e ananás.
++ Galego e português :: Na Idade Média, a norte e a sul do Minho falava-se a mesma língua, o galego-português. Foi nela que se escreveram as cantigas. Com reinos diferentes, seguiram caminhos separados. É por isso que hoje se percebem tão bem um ao outro.
+
+@c-pt-fonologicos
++ Assimilação e dissimilação :: Na assimilação, um som fica parecido com o vizinho: ipse > isse > esse. Na dissimilação, dois sons iguais afastam-se: liliu > lírio. São os dois processos que mais se confundem. Pergunta se os sons ficaram mais iguais ou mais diferentes.
++ Ainda acontece hoje :: Quando alguém diz «tá» em vez de «está», faz uma aférese. «Prontos» é uma paragoge, e «stôr» mostra várias quedas seguidas. Muitas mudanças da língua começaram como maneiras rápidas de falar que alguém achou erradas.
+
+@c-pt-evolucao
++ Um caso com quatro passos :: Lacte > laite > leite. Primeiro, o c passou a vogal, i: vocalização. Depois, o a aproximou-se do i e passou a e: assimilação. O mesmo caminho explica nocte > noite e octo > oito. Se conheces uma, tens ajuda para as outras.
++ De que caso latino partimos :: A maioria das palavras portuguesas vem do acusativo, que acabava em -m. É por isso que as etimologias trazem o m entre parênteses: dolore(m), lupu(m). A queda desse m é uma apócope e dá-se quase sempre como certa.
+
+@c-pt-divergentes
++ Três filhas da mesma mãe :: De macula(m) vieram mancha, malha e mágoa, por via popular, e mácula, por via erudita. Todas guardam a ideia de marca: na roupa, na rede, no coração, na honra. Pares como estes mostram como o sentido também se desdobra.
++ Como reconhecer a via erudita :: A forma erudita está mais perto do latim e aparece muitas vezes em textos formais: frio e frígido, cheio e pleno, inteiro e íntegro. Se uma das palavras parece «mais fina», é quase sempre ela.
+
+@c-pt-variacao
++ Não há falantes sem sotaque :: Quem acha que fala sem sotaque só não repara no seu. Em Portugal, o norte troca o v pelo b em muitos sítios, e no Alentejo abre-se a frase com gerúndio: «estou fazendo». A norma padrão é uma variedade com prestígio, e não a única com regras.
++ Mudar de registo é uma competência :: A mesma pessoa diz «bora» aos amigos, «vamos» à mãe e «propomos que se avance» numa ata. Não é falsidade: é adequação. O problema não é usar gíria. É não ter outra coisa para usar quando ela não serve.
+
+@c-pt-rel-semanticas
++ Antónimos que não são iguais :: Vivo e morto: se um é verdade, o outro é falso. Quente e frio: há morno pelo meio. Comprar e vender: um não existe sem o outro. São três tipos de oposição, e só o primeiro não admite graus.
++ Usar o hiperónimo com cuidado :: «O golfinho saltou. O peixe era enorme.» Aqui o hiperónimo está errado: o golfinho é um mamífero. «O animal» servia. Um hiperónimo mal escolhido não é só repetição evitada: é uma informação falsa.
+
+@c-pt-campos
++ Polissemia ou homonímia? :: «Folha» de árvore e «folha» de papel têm sentidos ligados: é polissemia. «Canto» de cantar e «canto» da sala vêm de palavras diferentes e só por acaso são iguais: é homonímia. O dicionário ajuda: a polissemia tem uma só entrada; a homonímia, duas.
++ O campo lexical como pista :: Num texto com «ferro», «grades», «chave», «escuro» e «silêncio», ninguém escreveu «prisão», mas é lá que estás. Reunir o campo lexical é uma maneira segura de provar o ambiente de um texto com palavras dele.
+
+@c-pt-amigo-amor
++ Homens a escrever como mulheres :: As cantigas de amigo têm voz feminina, mas foram compostas por trovadores e jograis. Para uns, seguem cantos antigos de mulheres; para outros, são uma convenção de corte. Nos testes, distingue sempre quem escreve (o trovador) de quem fala (a donzela).
++ Onde estão guardadas :: Conhecemos cerca de 1680 cantigas profanas graças a três cancioneiros: o da Ajuda, o da Biblioteca Nacional e o da Vaticana. Só poucas têm música: seis de Martim Codax e sete de D. Dinis. O resto era para cantar, e a melodia perdeu-se.
+
+@c-pt-escarnio
++ Um equívoco à moda antiga :: No escárnio, uma palavra inocente tem um segundo sentido que só o público percebe. A vítima não pode queixar-se sem admitir que entendeu. É o que faz hoje quem publica uma indireta: não diz o nome, e toda a gente sabe para quem é.
++ O que interessa aos historiadores :: Estas cantigas falam de cobardia na guerra, de médicos que matam, de nobres sem dinheiro e de padres com filhos. Exageram, claro. Mas mostram o que uma corte do século XIII achava ridículo, e isso raramente aparece nas crónicas.
+
+@c-pt-fernao-lopes
++ Verdade com ponto de vista :: Fernão Lopes promete «escrever verdade sem outra mistura». Compara documentos e corrige outros autores. Mas escreve para a dinastia que ganhou, a de Avis. As duas coisas são verdade: é rigoroso para a época e tem um lado.
++ Som e imagem :: Lê uma passagem em voz alta e conta os verbos de som e de movimento. Depois procura os diminutivos e as perguntas ao leitor. É assim que se prova o visualismo: com palavras do texto, e não com «parece que estamos lá».
+
+@c-pt-farsa
++ Inês ganhou ou perdeu? :: No fim, vai às costas do marido ter com um ermitão que a namorou em tempos. Uns veem uma mulher livre e esperta; outros, uma crítica a quem engana. Gil Vicente não explica. Numa resposta, escolhe uma leitura e prova-a com a última cena.
++ O riso tem camadas :: Rimo-nos da linguagem (Pêro Marques não sabe usar uma cadeira), da situação (o Escudeiro treina as mentiras com o moço) e do carácter (Inês repete o erro que criticava). Dizer de que rimos vale mais do que dizer que é cómico.

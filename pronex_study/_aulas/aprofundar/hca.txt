@@ -1,0 +1,51 @@
+@c-hc-ordens
++ A lenda da folha de acanto :: O romano Vitrúvio conta que o escultor Calímaco viu um cesto sobre o túmulo de uma rapariga, com um acanto a crescer à volta, e desenhou daí o capitel coríntio. Não há provas. Mas mostra como os antigos ligavam a arquitetura à natureza e à memória.
++ Correções que não se veem :: No Pártenon, quase não há linhas direitas. O chão sobe um pouco ao centro, as colunas incham a meio e inclinam-se para dentro, e as dos cantos são mais grossas. Uma explicação antiga é que isto corrige enganos do olho; outra é que dá vida ao edifício.
+
+@c-hc-escgrega
++ Vemos cópias :: Muitas estátuas gregas eram de bronze e foram derretidas. Conhecemo-las por cópias romanas em mármore, com troncos de árvore junto às pernas, porque a pedra não aguenta o peso como o bronze. Se vires um tronco sem razão, desconfia de que é uma cópia.
++ Eram pintadas :: O mármore branco é um engano do tempo. As análises mostram restos de vermelho, azul e ouro nos cabelos, nos olhos e nas roupas. O gosto pelo branco vem do Renascimento e do Neoclassicismo, que só viram a pedra nua.
+
+@c-hc-romarq
++ O segredo do betão romano :: Nos portos, os Romanos juntavam cinza vulcânica à cal e à água do mar. A mistura continuou a ganhar resistência durante séculos, enquanto o nosso betão armado se estraga em décadas, porque o ferro enferruja. Os engenheiros ainda hoje o estudam.
++ Porque é que o Panteão não cai :: A cúpula tem mais de 43 metros de diâmetro e fica mais leve à medida que sobe: paredes mais finas, pedra mais leve e caixotões que tiram peso. O óculo no topo não enfraquece: o anel à volta aperta e distribui as forças.
+
+@c-hc-romesc
++ Uma cabeça que se troca :: Havia estátuas feitas com o corpo já pronto, à espera da cabeça do cliente. E quando um imperador caía em desgraça, o Senado mandava destruir ou refazer os retratos dele. Chama-se a isto «damnatio memoriae»: a condenação da memória.
++ O retrato do Fayum :: No Egito romano, pintavam-se retratos em tábuas que se punham sobre as múmias. Os olhos grandes e as sombras parecem de hoje. São a melhor pista que temos da pintura de cavalete da Antiguidade, que quase toda se perdeu.
+
+@c-hc-romanarq
++ O românico português :: É mais simples e mais forte do que o francês: granito no norte, poucas esculturas, igrejas que serviam de refúgio. A Sé Velha de Coimbra, a Sé de Braga e a Rota do Românico, no vale do Sousa, mostram-no bem. Um reino em guerra constrói a pensar na defesa.
++ Quem fazia as igrejas :: Não havia arquitetos como hoje. Um mestre de obras dirigia grupos de pedreiros que iam de terra em terra, e deixavam marcas nas pedras para serem pagos. Se fores a uma igreja românica, procura letras e sinais gravados nos blocos.
+
+@c-hc-romanesc
++ Também tinha cor :: Os portais estavam pintados. Em Santiago de Compostela, o Pórtico da Glória foi restaurado e recuperou parte das cores. Imagina um Juízo Final a vermelho, azul e ouro à entrada: para quem nunca via imagens, devia ser impressionante.
++ Os monstros têm explicação? :: Nem sempre. Alguns representam pecados; outros protegem a entrada; outros parecem brincadeira do escultor. São Bernardo perguntava para que serviam aqueles monstros ridículos nos claustros. Se nem ele sabia, podes escrever que o sentido é discutido.
+
+@c-hc-polis
++ O ostracismo :: Uma vez por ano, os atenienses podiam votar para expulsar alguém por dez anos. Escreviam o nome num caco de cerâmica, um «óstraco». Bastava ser visto como perigoso, sem julgamento. A palavra ficou: pôr alguém no ostracismo é afastá-lo.
++ Democracia por sorteio :: Quase todos os cargos eram sorteados, e não eleitos. Para os atenienses, eleger favorecia os ricos e os conhecidos; o sorteio dava a mesma hipótese a todos. Hoje há países que voltam a sortear cidadãos para discutir leis.
+
+@c-hc-teatro
++ Um concurso com jurados :: As peças apresentavam-se em competição, nas festas de Dioniso, e havia um vencedor. Um cidadão rico pagava o coro, e ganhar dava-lhe fama. Sófocles venceu muitas vezes. Mesmo assim, das mais de cem peças que escreveu só temos sete completas.
++ O deus que desce do teto :: Quando a história não tinha saída, um ator aparecia no ar, preso a uma grua, a fazer de deus, e resolvia tudo. É o «deus ex machina». Usa-se hoje para criticar um filme que acaba com uma solução caída do céu.
+
+@c-hc-urbe
++ Viver num prédio romano :: Em Roma, os ricos tinham uma domus, com pátio. A maioria vivia em insulae, prédios de cinco ou seis andares, com lojas em baixo. Quanto mais alto, mais barato e mais perigoso: não havia água, e os incêndios eram frequentes.
++ Cidades romanas debaixo dos pés :: O traçado de Braga, de Évora e de Beja ainda guarda a rede romana. Em Coimbra, o Museu Machado de Castro assenta sobre um criptopórtico, as galerias que seguravam o fórum de Aeminium. Conímbriga ficava a cerca de 16 quilómetros.
+
+@c-hc-pinturom
++ Pintar por jornadas :: Como o reboco seca depressa, o pintor só cobre o que consegue acabar num dia. Essa parte chama-se jornada. De perto veem-se as uniões, e contando-as sabe-se quantos dias demorou a parede. A mesma técnica foi usada por Miguel Ângelo na Capela Sistina.
++ O mosaico de Alexandre :: Encontrado em Pompeia, mostra Alexandre contra o rei Dario, com mais de um milhão de tesselas. Tem sombras, cavalos vistos de trás e um rosto refletido num escudo. É provável que copie uma pintura grega perdida.
+
+@c-hc-monges
++ A vida ao som do sino :: O dia dividia-se em horas de oração: matinas a meio da noite, laudes ao nascer do dia, vésperas ao fim da tarde, completas antes de dormir. O sino marcava-as, e quem vivia à volta regulava-se por ele. Os relógios mecânicos nasceram desta necessidade.
++ Alcobaça e os amores de Pedro e Inês :: O mosteiro cisterciense de Alcobaça tem paredes nuas, como São Bernardo queria. Mas guarda dois túmulos góticos cheios de figuras, os de D. Pedro I e de Inês de Castro. O contraste ajuda a perceber que um edifício vai somando épocas.
+
+@c-hc-iluminura
++ De onde vinham as cores :: O azul mais caro fazia-se com lápis-lazúli, trazido do que é hoje o Afeganistão. O vermelho podia vir de minérios de chumbo, o «minium», e daí a palavra «miniatura», que nada tinha a ver com o tamanho. O ouro colava-se em folha e polia-se.
++ Um comentário nas margens :: Muitos copistas deixaram notas: que tinham frio, que a tinta era má, que já só faltavam três dedos para acabar o dia. E desenharam caracóis a lutar com cavaleiros. Ainda se discute o que queriam dizer.
+
+@c-hc-cidade
++ O ar da cidade liberta :: Em muitas terras da Europa, um servo que vivesse um ano e um dia numa cidade ficava livre do senhor. Dizia-se que o ar da cidade liberta. Ajuda a explicar porque cresciam, apesar das doenças: morria lá mais gente do que nascia, e o número mantinha-se com quem chegava.
++ Beauvais, a catedral que quis demais :: Em 1284, parte da abóbada, a 48 metros, caiu. Reforçaram-na. No século XVI ergueram uma torre de cerca de 150 metros, que também caiu, em 1573. A nave nunca se fez. É o melhor exemplo do limite do gótico.
