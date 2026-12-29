@@ -3,6 +3,25 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.7 · 29-12-2026 · obras de arte, textos de filósofos e estudos com gráficos nos exercícios (Study 9.7.0, Freelancer 9.7.0)
+Pontos 49 a 52, 67 e 68 da lista das 200 coisas, e parte do 69. Os dados de quem já usa a app não mudaram: os ids dos exercícios e dos tópicos são os mesmos.
+- **História da Cultura e das Artes.** Dez temas, um por cultura, 308 exercícios (eram 80) e 22 aulas novas. 89 exercícios mostram uma obra ou um esquema (`comum/obras/`, com a origem em `ORIGEM.md`).
+- **Filosofia.** 51 excertos para interpretar.
+- **Psicologia.** 36 estudos publicados, 30 com gráfico ou tabela.
+- **Português e EMR.** 25 % das perguntas são do nível 3.
+- **Desenho da imagem e dos números:** `pronex_study/js/figura.js`. **Ensaio novo:** `figuras.mjs`.
+
+## site-v9.6.1 · 28-12-2026 · ligados ao servidor o tamanho do trabalho e a descrição da imagem (Study 9.6.1, Freelancer 9.6.1)
+Sai com as regras novas da base de dados, publicadas no mesmo dia com autorização do Kaizer. No site, os serviços deixam de falar de um limite de projetos por mês. Sem etiqueta própria: é o commit `01a18cf`.
+
+## site-v9.6 · 28-12-2026 · a lista das 200 coisas (Study 9.6.0, Freelancer 9.6.0)
+O estado de cada ponto está no documento «PRONEX: 200 coisas para melhorar». Sem etiqueta própria: é o commit `1785941`.
+- **Primeiro ecrã.** Estudar e Trabalhos mostram logo o que lá estava da última vez.
+- **Trabalhos com dois lados:** «Preciso de alguém» e «Quero fazer».
+- **A forma de ler** (tamanho da letra, contraste, letra mais fácil, poupança de dados) vale em toda a app.
+- **Primeira vez** com vídeos de menos de 30 segundos e uma volta de três passos.
+- **Inglês** com uma prova simulada.
+
 ## site-v9.5.1 · 27-12-2026 · o vídeo da primeira vez deixa de ficar bloqueado (Study 9.5.1, Freelancer 9.5.1)
 Visto no site verdadeiro logo a seguir à 9.5, e já existia na 9.3: a quem atualizava sem ter visto o vídeo de Estudar, a folha «O que há de novo» abria por baixo dele e deixava os botões do vídeo sem resposta, incluindo «Passar à frente». Agora as novidades esperam que não haja nada aberto, e um vídeo, a volta guiada e a pergunta das animações nunca ficam bloqueados por uma folha. O ensaio está em `toques.mjs`.
 
