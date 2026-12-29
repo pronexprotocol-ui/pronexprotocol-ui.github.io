@@ -17,6 +17,8 @@ function abrirMorada(h){const m=/^#disciplina\/([a-z0-9]{2,20})$/.exec(h||'');
   /* 7.0: #aula/<matéria>/<tópico> abre a explicação de um tópico */
   const a=/^#aula\/([a-z0-9]{2,20})\/([cxm]-[\w-]{1,60})$/.exec(h||'');
   if(a){const l=AULAS.aberta();if(view==='aprender'&&l&&l.d===a[1]&&l.id===a[2])return true;if((a[1]==='mat'||XD.DISC.some(d=>d.id===a[1])))AULAS.abrir(a[1],a[2],'');else go('aprender');return true;}
+  /* 9.8: #prova/<matéria> abre a prova simulada (vem da pesquisa) */
+  const p=/^#prova\/([a-z0-9]{2,20})$/.exec(h||'');if(p&&INSTR.PROVAS[p[1]]){XD.open(p[1]);INSTR.prova(p[1]);return true;}
   if(h==='#procurar'){go('study');X11.procurar(pxProcuraLer()||'');return true;}
   return false;}
 function pintarMenu(){pxMenu.pintar({v:menuV(),pontos:{},avisos:typeof X8!=='undefined'?X8.unread():0});}
@@ -458,7 +460,7 @@ dB.onclick=()=>{deg=true;dB.setAttribute('aria-pressed','true');rB.setAttribute(
 rB.onclick=()=>{deg=false;rB.setAttribute('aria-pressed','true');dB.setAttribute('aria-pressed','false');live();};
 
 /* ================= App instalável: instalação e atualizações ================= */
-const APP_VERSION='9.7.0';
+const APP_VERSION='9.8.0';
 let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];

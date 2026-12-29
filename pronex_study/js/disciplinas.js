@@ -67,7 +67,7 @@
   function due(j, st) { const now = Date.now(); return allOf(j).filter(i => !['desenho', 'tarefa3d'].includes(i.tipo) && isDue(st[i.id], now)); }
 
   /* ---------- registo da resposta (XP, sequência, ranking) ---------- */
-  function record(disc, it, ok, ans) {
+  function record(disc, it, ok, ans, calado) {
     try {
       const kk = 'd:' + disc + ':' + it.id; st.seen = st.seen || {}; st.seen[kk] = 1; save();
       // só é «repetido» (0 XP) se já acertaste antes; acertar depois de errar ainda dá XP
@@ -76,6 +76,7 @@
       const D = it._tema ? { n: it._tema } : DISC.find(x => x.id === disc) || { n: disc }; // «_tema»: os casos de Matemática contam no tema a que pertencem
       const x = { ts: Date.now(), t: -1, tn: D.n, tema: D.n, q: String(it.enunciado || '').slice(0, 280), esc: String(ansTxt(it, ans)).slice(0, 280), cert: String(certTxt(it)).slice(0, 280), ok: !!ok, mode: 'disc', k: kk };
       if (rt) x.rt = 1; day.items.push(x); persistDay(date); syncProfile();
+      if (calado) return rt;   // 9.8: a prova simulada entrega dez respostas de uma vez
       if (ok && !rt && !(S.sess && S.sess.exam)) { try { if (typeof haptic === 'function') haptic(10); if (typeof tone === 'function' && typeof SND !== 'undefined') tone(SND.ok); } catch (e) { } }
       // 1.26: a resposta errada também tem som e vibração (em exame, só uma vibração curta)
       else if (!ok && !rt) { try { if (S.sess && S.sess.exam) { if (typeof haptic === 'function') haptic(8); } else { if (typeof haptic === 'function') haptic([30, 40, 30]); if (typeof tone === 'function' && typeof SND !== 'undefined') tone(SND.bad); } } catch (e) { } }
@@ -218,7 +219,7 @@
     if (mp.extra) (mp.extra.temas || []).forEach((t, ti) => (t.conceitos || []).forEach(c => add('e', null, t, ti, c)));
     return out; }
   const ANOK = d => 'x25-ano-' + d;
-  function groups(j) { const g = (j.mapa.anos || []).map(a => ({ k: 'a' + a.ano, n: a.titulo || a.ano + '.º ano' })); if ((j.mapa.exames || []).length) g.push({ k: 'x', n: 'Exame' }); if (j.mapa.extra) g.push({ k: 'e', n: j.mapa.extra.aba || 'Extra' }); return g; }
+  function groups(j) { const g = (j.mapa.anos || []).map(a => ({ k: 'a' + a.ano, n: a.titulo || a.ano + '.º ano' })); if ((j.mapa.exames || []).length || INSTR.PROVAS[j.disc]) g.push({ k: 'x', n: 'Exame' }); if (j.mapa.extra) g.push({ k: 'e', n: j.mapa.extra.aba || 'Extra' }); return g; }
   function curAno(j, st0) { const saved = L.get(ANOK(j.disc), null), anos = (j.mapa.anos || []).map(a => a.ano); if (saved && (anos.includes(+saved) )) return +saved;
     try { const e0 = typeof estudoGet === 'function' && estudoGet(); if (e0 && anos.includes(+e0.ano)) return +e0.ano; } catch (e) { }
     const ns = trail(j), first = anos.find(a => ns.some(nd => nd.grp === 'a' + a && !nodeState(nd, st0).done)); return first || anos[0]; }
@@ -228,13 +229,14 @@
   function renderMapa(el, D, j) {
     const st0 = stat(D.id), ns = trail(j), gs = groups(j); let g = S.grp && gs.some(x => x.k === S.grp) ? S.grp : 'a' + curAno(j, st0); if (S.grp !== 'sobre') S.grp = g;
     const main = ns.filter(nd => nd.grp[0] === 'a'), mainDone = main.filter(nd => nodeState(nd, st0).done).length;
-    const pool = ns.filter(nd => nd.grp === g), nx = pool.find(nd => !nodeState(nd, st0).done), dv = due(j, st0), title = j.titulo_app || D.n;
+    const pool = ns.filter(nd => nd.grp === g), nx = (pool.length ? pool : ns.filter(nd => nd.grp === 'a' + curAno(j, st0))).find(nd => !nodeState(nd, st0).done), dv = due(j, st0), title = j.titulo_app || D.n;
     const emFoco = FOCO.id() === D.id;
     const sobre = S.grp === 'sobre';
     let h = '<div class="xdwrap xdmapa" style="--k:' + D.cor + '">' + pxPainel({ figura: D.id, nome: title, classe: 'baixo', cima: '<button type="button" class="pxvolta" data-xd="back">' + pxIco('voltar', 18) + (emFoco ? 'O meu estudo' : 'Matérias') + '</button>', meio: pxBarraDe(mainDone, main.length),
       acoes: (nx ? '<button type="button" class="pxb1 g" data-xd="cpt" data-n="' + E(nx.id) + '">' + (pool.some(nd => nodeState(nd, st0).done) ? 'Continuar' : 'Começar') + '</button>' : '<button type="button" class="pxb1 g" data-xd="teste">Fazer um teste</button>') + (emFoco ? '' : '<button type="button" class="pxvolta" data-foco6="' + D.id + '" data-som="subir">Pôr em Hoje</button>') });
     h += '<div class="pxs9" role="tablist" aria-label="Partes de ' + E(title) + '">' + gs.concat([{ k: 'sobre', n: 'Para que serve' }]).map(x => '<button type="button" role="tab" aria-selected="' + (sobre ? x.k === 'sobre' : x.k === g) + '" data-xd="grp" data-g="' + x.k + '">' + E(x.n.replace(' · Filosofia A', '')) + '</button>').join('') + '</div>';
     if (sobre) { h += FOCO.sobre(D.id, j.fonte) + '</div>'; el.innerHTML = h; bind(el, j); return; }
+    if (g === 'x' && INSTR.PROVAS[D.id]) { const pv = INSTR.PROVAS[D.id]; h += '<div class="pxks">' + pxCartao({ peca: 'teste', titulo: pv[1], texto: pv[2], attr: 'data-xd="prova" data-som="abrir"', selo: INSTR.provaSelo(D.id) }) + '</div>'; }
     if (g === 'e') h += '<p class="xdnote">' + E(j.mapa.extra.nota || 'Vai além do programa do secundário.') + '</p>';
     // cada tema abre e fecha: só fica aberto aquele em que se vai (ou os que a pessoa abriu)
     const temasG = [...new Set(pool.map(nd => nd.tema))], atual = nx ? nx.tema : temasG[0]; let z = 0;
@@ -284,6 +286,7 @@
       if (a === 'cpt') { conceptSheet(j, b.dataset.n); return; }
       if (a === 'grp') { S.grp = b.dataset.g; if (b.dataset.g[0] === 'a') L.set(ANOK(D), b.dataset.g.slice(1)); render(); return; }
       if (a === 'cards') { startFlash(j); return; }
+      if (a === 'prova') { INSTR.prova(D); return; }
       if (a === 'ouvir') { const pool = shuffle(allOf(j).filter(x => x._excerto && x.tipo === 'mc' && !FIG.tem(x) && x._excerto.length <= 900 && !/paragraph|line \d|lines? \d|gap|parágrafo/i.test(x.enunciado + ' ' + (x.opcoes || []).join(' ')))).slice(0, 6); if (!pool.length) { T('Não há textos para ouvir.'); return; } start(j, pool, 'Ouvir e responder', false, { listen: true }); return; }
       if (a === 'rev') start(j, shuffle(due(j, st0)).slice(0, 12), 'Revisão');
       if (a === 'mem') { memStart(j); return; }

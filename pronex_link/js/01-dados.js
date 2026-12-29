@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '9.7.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
+const APP_VERSION = '9.8.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -192,6 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '9.8.0', d: 'dezembro de 2026', itens: ['Em Estudar há uma prova simulada de História da Cultura e das Artes e mais perguntas difíceis. Os Trabalhos e a Comunidade continuam iguais.'] },
   { v: '9.7.0', d: 'dezembro de 2026', itens: ['Em Estudar há imagens de obras de arte, textos de filósofos e estudos verdadeiros com gráficos. Os Trabalhos e a Comunidade continuam iguais.'] },
   { v: '9.6.1', d: 'dezembro de 2026', itens: ['Ao fazer um pedido, dizes o tamanho do trabalho: pequeno, médio ou grande.', 'Ao publicar uma imagem, podes escrever o que se vê nela, para quem usa um leitor de ecrã.'] },
   { v: '9.6.0', d: 'dezembro de 2026', itens: ['Trabalhos tem dois lados: «Preciso de alguém» e «Quero fazer». Em cada um vês só o que te interessa.', 'Sem internet, continuas a ver o que já lá estava, com a hora da última vez.', 'Um pedido teu aberto há mais de um mês fecha-se ou mantém-se aberto com um toque.'] },

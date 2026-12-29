@@ -1,7 +1,7 @@
 /* PRONEX · Estudar · service worker
    Guarda a app no aparelho para funcionar sem internet. O modo de guardar está em comum/sw-apps.js, igual para as duas apps.
    Para publicar uma atualização corre-se `node fonte/_nao-publicar/versao.mjs X.Y.Z`, que muda o número em todos os sítios. */
-const NUMERO = '9.7.0';
+const NUMERO = '9.8.0';
 importScripts('../comum/sw-apps.js?v=' + NUMERO);
 // 8.4: este ficheiro está em /pronex/ (o endereço da app) e em /pronex_study/ (o antigo, para quem a instalou lá). Cada um tem a sua cópia.
 const ANTIGO = /\/pronex_study\/$/.test(new URL(self.registration.scope).pathname);
@@ -70,6 +70,8 @@ const RESTO = [
   './js/instr/consola.js',
   './js/instr/psicologia.js',
   './js/instr/artes.js',
+  './js/instr/prova.js',
+  './css/prova.css',
   '../site.webmanifest',
   '../comum/marca/icone-192.png',
   '../comum/marca/icone-180.png',
@@ -106,7 +108,7 @@ const RESTO = [
 const FIGURAS = [];
 // O conteúdo das matérias fica numa cópia com o número da versão, para o código novo nunca correr com conteúdo antigo.
 const DISC = ['filosofia', 'portugues', 'ingles', 'desenho', 'teologia', 'modelacao3d', 'python', 'psicologia', 'hca'];
-const CONTEUDO = ['disc/aulas_mat.json', 'disc/aulas_indice.json', 'disc/desafios_mat.json', '_aulas/videos.json', ...DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json', 'disc/aulas_' + d + '.json', 'disc/desafios_' + d + '.json'])];
+const CONTEUDO = ['disc/aulas_mat.json', 'disc/aulas_indice.json', 'disc/desafios_mat.json', '_aulas/videos.json', 'disc/prova_hca.json', ...DISC.flatMap((d) => ['disc/' + d + '.json', 'disc/ferr_' + d + '.json', 'disc/aulas_' + d + '.json', 'disc/desafios_' + d + '.json'])];
 async function guardarMaterias() {
   const c = await caches.open(DC);
   for (const f of CONTEUDO) if (!await c.match(f)) { const r = await fetch(f, { cache: 'no-cache' }).catch(() => null); if (r && r.ok) await c.put(f, r); }

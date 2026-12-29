@@ -243,9 +243,9 @@ const X17=(()=>{
   function sessGain(S){let s=0;S.list.forEach(([t,n])=>{s+=N(GAIN[K(t,n)]);});return s;}
 
   /* 4 · botão "voltar" do telemóvel: fecha o que estiver aberto ou volta ao ecrã anterior, sem sair da app */
-  function openOverlay(){return document.querySelector('.x11sh,.x8sheet,.result,#x13fi,.x10fc:not([hidden]),.x10lad,.sheet,.nsheet');}
+  function openOverlay(){return document.querySelector('.fg-dg[open]')/* 9.8: a imagem em grande, os jogos e a prova também se fecham com «voltar» */||document.querySelector('.jg,.pv,.x11sh,.x8sheet,.result,#x13fi,.x10fc:not([hidden]),.x10lad,.sheet,.nsheet');}
   function closeOverlay(o){if(o.id==='x13fi'&&X13.closeFicha){X13.closeFicha();return;}
-    const x=o.querySelector('.x11x,.x8x,#x16-lok,#r-close,.close,[aria-label="Fechar"]');if(x){x.click();return;}
+    const x=o.querySelector('.fg-bt [data-f],.jg-x,.pv-x,.x11x,.x8x,#x16-lok,#r-close,.close,[aria-label="Fechar"]');if(x){x.click();return;}
     document.querySelectorAll('.x8sheet-bg,.sheet-bg,.x11sh-bg').forEach(b=>b.click());if(document.body.contains(o))o.remove();}
   function initHistory(){try{history.replaceState({x17:1,v:view},'');history.pushState({x17:1,v:view},'');}catch(e){}
     addEventListener('popstate',e=>{const o=openOverlay();

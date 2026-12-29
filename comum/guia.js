@@ -81,7 +81,7 @@
   }
   /* o resto da volta: da primeira vez que a pessoa chega a um ecrã, uma frase curta por baixo do nome dele, no menu. Um toque ou deslizar fá-la sair */
   function chegou() {
-    if (aberta || fala || !sozinho() || document.querySelector('.pxt,.pxgu,.pxmov,.fe,.folha,.x11sh,.x8sheet,dialog[open]')) return; var id = document.getElementById('v-home') ? 'study' : document.getElementById('entrada') || window.Loja ? 'freelancer' : ''; if (!id || !visto('t', id)) return;
+    if (aberta || fala || !sozinho() || document.querySelector('.pxt,.pxgu,.pxmov,.fe,.jg,.pv,.folha,.x11sh,.x8sheet,dialog[open]')) return; var id = document.getElementById('v-home') ? 'study' : document.getElementById('entrada') || window.Loja ? 'freelancer' : ''; if (!id || !visto('t', id)) return;
     var e = ecra(), sel = SUB(e), p = VOLTAS[id].filter(function (x) { return x[0] === sel; })[0], a = p && aVista(sel); if (!a || visto('e', e) || CURTA[id].some(function (n) { return VOLTAS[id][n] === p; })) return; marcar('e', e);
     var b = document.createElement('div'), r = a.getBoundingClientRect(); b.className = 'pxfala baixo'; b.setAttribute('role', 'status'); b.textContent = p[2]; document.body.appendChild(b); var w = b.offsetWidth, m = r.left + r.width / 2, x = Math.max(10, Math.min(innerWidth - w - 10, m - w / 2)); b.style.left = x + 'px'; b.style.top = r.bottom + 14 + 'px'; b.style.setProperty('--b', Math.max(22, Math.min(w - 22, m - x)) + 'px'); fala = b; setTimeout(function () { if (fala === b) cala(); }, 7000);
   }

@@ -66,6 +66,16 @@ Os exercícios juntos na 9.7 estão em `exercicios/`, em texto simples. `compila
 (`BASE=<versão>` escolhe outra), baralha as opções sempre da mesma maneira e dá a cada um um id que não muda.
 Depois de a 9.7 estar publicada, uma correção pequena faz-se no `.json` **e** no `.txt`; não se volta a correr o `compila.py` por cima.
 
+## Perguntas difíceis da 9.8
+
+Estão nos ficheiros `98-<disciplina>.txt`. Compilam-se a partir da 9.7 publicada: `V=98 BASE=68a121d python3 compila.py python 98-python.txt`. Os ids levam `98` (`y98-001`, `b98-…`, `h98-…`, `d98-…`, `f98-…`).
+Um exercício de código escreve-se com `K nível enunciado`, `i|` (ponto de partida), `s|` (solução), `o|` (saída), `t| teste || mensagem` e `d` (dica). `confere98.py` corre cada solução com os testes e mostra a saída dos programas das perguntas; `confere98_3d.py` confirma no Blender as contagens de Modelação 3D.
+As emendas a textos que já estavam publicados ficam em `98-corrige.json`.
+
+## Prova simulada (9.8)
+
+`exercicios/prova_hca.py` escreve `disc/prova_hca.json`. A estrutura é a do exame 724 de 2026 (IAVE); as perguntas são originais, os textos antigos são de domínio público e foram traduzidos para a PRONEX. Uma prova nova de outra matéria faz-se com um ficheiro igual, uma linha em `PROVAS` (`js/instrumentos.js`) e o ficheiro em `CONTEUDO` (`sw.js`).
+
 ```
 python3 compila.py hca hca1.txt hca2.txt hca3.txt
 ```

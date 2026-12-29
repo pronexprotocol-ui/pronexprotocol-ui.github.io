@@ -9,12 +9,28 @@ const err = (f, m) => erros.push(f + ': ' + m);
 let total = 0;
 const obras = new Set();
 
+// 9.8: prova simulada (disc/prova_*.json): itens, pontos, figuras e respostas certas
+function prova(f, j) {
+  const L = j.grupos.flatMap((g) => g.blocos.flatMap((b) => { if (!b.docs.length) err(f, 'um bloco do Grupo ' + g.n + ' não tem documentos'); b.docs.forEach((d) => { if (d.t === 'img') { obras.add(d.f); if (!existsSync(path.join(DIR, '../../comum/obras', d.f))) err(f, 'falta a imagem ' + d.f); if (!d.alt || d.alt.length < 30 || !d.leg || !(d.w > 0 && d.h > 0)) err(f, d.n + ' sem descrição, legenda ou medidas'); } else if (!d.corpo || !d.fonte) err(f, d.n + ' sem texto ou sem fonte'); }); return b.itens; }));
+  total += L.length; if (new Set(L.map((i) => i.id)).size !== L.length) err(f, 'há ids repetidos');
+  const ob = L.filter((i) => !i.opc).reduce((s, i) => s + i.pts, 0), op = L.filter((i) => i.opc).map((i) => i.pts); if (ob + op.sort((a, b) => b - a).slice(0, j.contam).reduce((s, x) => s + x, 0) !== j.pontos) err(f, 'os pontos não somam ' + j.pontos);
+  for (const i of L) {
+    if (!i.q || !i.pts) err(f, i.id + ' sem pergunta ou sem pontos');
+    if (i.tipo === 'mc') { if (i.op.length !== 4 || i.porque.length !== 4 || !(i.certa in i.op)) err(f, i.id + ': opções ou porquês em falta'); const c = i.op[i.certa].length, o = Math.max(...i.op.filter((_, k) => k !== i.certa).map((x) => x.length)); if (c >= 45 && c >= o * 1.5) err(f, i.id + ': a certa é muito mais comprida'); }
+    else if (i.tipo === 'sel') { if (i.op.length !== 5 || i.porque.length !== 5 || i.certa.length !== 2) err(f, i.id + ': são cinco afirmações e duas verdadeiras'); }
+    else if (i.tipo === 'lac') { if (['a', 'b', 'c', 'd'].some((x, k) => !i.texto.includes('[' + x + ']') || i.op[k].length !== 3 || !(i.certa[k] in i.op[k]))) err(f, i.id + ': lacunas mal feitas'); }
+    else if (i.tipo === 'esc') { const C = i.partes.filter((p) => !p.voc).reduce((s, p) => s + p.vale * p.max, 0), v = i.partes.filter((p) => p.voc).reduce((s, p) => s + p.vale, 0); if ((i.teto || C) + v !== i.pts) err(f, i.id + ': as partes não somam ' + i.pts); if (!i.modelo) err(f, i.id + ': falta a resposta completa'); }
+    else err(f, i.id + ': tipo desconhecido');
+  }
+}
+
 for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
   const p = path.join(DIR, f);
   if (statSync(p).size > 900 * 1024) err(f, 'ficheiro com mais de 900 KB');
   let j;
   try { j = JSON.parse(readFileSync(p, 'utf8')); } catch (e) { err(f, 'JSON inválido: ' + e.message); continue; }
   if (f.startsWith('ferr_')) continue;
+  if (f.startsWith('prova_')) { prova(f, j); continue; }   // 9.8: a prova simulada tem uma forma própria
   const ids = new Map();
   // 1.36: pistas involuntárias que um aluno «esperto» usa sem saber a matéria
   const pista = { mc: 0, longa: 0, maior: 0, vfV: 0, vfF: 0 };
