@@ -3,7 +3,7 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
-## site-v9.9 · POR-PUBLICAR · perguntas em que se toca na zona certa da figura (Study 9.9.0, Freelancer 9.9.0)
+## site-v9.9 · 29-12-2026 · perguntas em que se toca na zona certa da figura (Study 9.9.0, Freelancer 9.9.0)
 Pontos 53 e 54 da lista das 200 coisas. Os dados de quem já usa a app não mudaram: nenhuma chave nova, os ids são os mesmos e um tópico já concluído continua concluído.
 - **Tocar na zona certa.** A pessoa toca na zona ou no número dela, pode mudar e só depois responde. Os nomes das zonas só aparecem no fim. Funciona com o dedo, o rato, o teclado (1 a 9 e Enter) e o leitor de ecrã; sem internet, responde-se pela descrição de cada zona (`pronex_study/js/figura.js`). **Ensaio novo:** `zonas.mjs`.
 - **Psicologia.** 31 perguntas com o cérebro (quatro vistas), o neurónio e a sinapse, e três tópicos novos com aula. O cérebro é feito a partir do modelo BodyParts3D (CC BY 4.0).

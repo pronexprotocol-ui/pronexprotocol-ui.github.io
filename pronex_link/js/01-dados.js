@@ -192,7 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
-  { v: '9.9.0', d: 'janeiro de 2027', itens: ['Em Estudar respondes a tocar na zona certa do cérebro, do neurónio ou de um desenho. Os Trabalhos e a Comunidade continuam iguais.'] },
+  { v: '9.9.0', d: 'dezembro de 2026', itens: ['Em Estudar respondes a tocar na zona certa do cérebro, do neurónio ou de um desenho. Os Trabalhos e a Comunidade continuam iguais.'] },
   { v: '9.8.0', d: 'dezembro de 2026', itens: ['Em Estudar há uma prova simulada de História da Cultura e das Artes e mais perguntas difíceis. Os Trabalhos e a Comunidade continuam iguais.'] },
   { v: '9.7.0', d: 'dezembro de 2026', itens: ['Em Estudar há imagens de obras de arte, textos de filósofos e estudos verdadeiros com gráficos. Os Trabalhos e a Comunidade continuam iguais.'] },
   { v: '9.6.1', d: 'dezembro de 2026', itens: ['Ao fazer um pedido, dizes o tamanho do trabalho: pequeno, médio ou grande.', 'Ao publicar uma imagem, podes escrever o que se vê nela, para quem usa um leitor de ecrã.'] },
