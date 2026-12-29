@@ -152,3 +152,18 @@ E 3 pergunta               resposta escrita; m é o modelo, c cada ideia a encon
 ```
 
 Os textos de filósofos e de escritores são de autores em domínio público; os de Filosofia foram traduzidos de propósito para a PRONEX.
+
+## Folhas para os professores (9.10)
+
+`folhas.py` faz uma folha de cálculo por matéria, com todas as perguntas e casos, para um professor rever e corrigir sem abrir código.
+
+```
+python3 pronex_study/_aulas/folhas.py faz PASTA                    # «PRONEX Psicologia.xlsx», «PRONEX Filosofia.xlsx»…
+python3 pronex_study/_aulas/folhas.py le "PRONEX Psicologia.xlsx"            # mostra o que mudou, sem tocar em nada
+python3 pronex_study/_aulas/folhas.py le "PRONEX Psicologia.xlsx" --aplica   # passa as mudanças para disc/psicologia.json
+```
+
+- O nome do ficheiro tem de começar por «PRONEX» e pelo nome da matéria. A folha tem de sair da versão atual: uma folha antiga desfazia o que se corrigiu depois.
+- Lê-se sempre primeiro sem `--aplica`. As notas e as dúvidas aparecem na lista, para uma pessoa decidir; os casos corrigem-se em `casos/<disciplina>.txt`.
+- Depois de aplicar: `validar-conteudo.mjs`, `espelho.mjs` e os ensaios. Em Modelação 3D, a correção também entra em `exercicios/910-corrige.json`, senão perde-se ao compilar outra vez.
+- Precisa do `openpyxl` (`pip install openpyxl`). Os exercícios de Matemática são gerados pela app, por isso a folha dela só tem os casos.

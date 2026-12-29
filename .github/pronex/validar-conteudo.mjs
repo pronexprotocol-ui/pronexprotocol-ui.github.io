@@ -128,9 +128,10 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
 import { execFileSync } from 'node:child_process';
 try { execFileSync('node', [new URL('../../pronex_study/_aulas/casos.mjs', import.meta.url).pathname, '--ver'], { stdio: ['ignore', 'ignore', 'pipe'] }); } catch (e) { erros.push(...String(e.stderr || e.message).trim().split('\n').map((x) => 'casos: ' + x)); }
 // 8.0: as perguntas dizem tudo o que é preciso; o aluno não tem o manual de onde vieram.
+// 9.10: apanha também «Exercise 1.11», «(chave, p. 288)», «Figura 9.2» e «Prova simulada 1, item 3».
 // 8.3: vale também para as explicações, as pistas, as opções, os resumos, as fichas e as aulas; e não se remete para secções, páginas ou exercícios de um livro.
 {
-  const MANUAL = /(segundo|\b[Oo]|\b[Dd]o|\b[Nn]o|\b[Pp]elo|\b[Aa]o|\bneste|\beste) manual\b(?! (sobre um ficheiro|e recupera-se|a várias cores|de (instruções|psicologia|diagnóstico)|em linha))/, SECAO = /\((?:cf\.? |secção |tabela de |quadro de )?\d{1,2}\.\d{1,2}\.\d{1,2}\)|\b[Vv]er \d{1,2}\.\d|\((?:Exercício \d+\.\d+|[Uu]nidade \d+|pp?\. \d[^)]*)\)|\bsecção \d+\.\d|\b(?:exercício|exemplo) \d+\.\d/;
+  const MANUAL = /(segundo|\b[Oo]|\b[Dd]o|\b[Nn]o|\b[Pp]elo|\b[Aa]o|\bneste|\beste) manual\b(?! (sobre um ficheiro|e recupera-se|a várias cores|de (instruções|psicologia|diagnóstico)|em linha))/, SECAO = /\((?:cf\.? |secção |tabela de |quadro de )?\d{1,2}\.\d{1,2}\.\d{1,2}\)|\b[Vv]er \d{1,2}\.\d|\((?:Exercício \d+\.\d+|[Uu]nidade \d+|pp?\. \d[^)]*)\)|\bsecção \d+\.\d|\b(?:exercício|exemplo) \d+\.\d|\bExercise \d+\.\d|\(chave(?:: \d|, (?:p|Exerc))|\b(?:modelo|ordem|notas) da chave\b|\b[Cc]have do Exerc|\bsoluções,? pp?\. ?\d|\bpp?\. ?\d{2,3}\b|\b(?:Figura|Tabela) \d+\.\d|[Pp]rova simulada \d, item|\bTreino T\.\d|\b[Ss]olução (?:do item|I+V?\.\d)|\bitem I+V?\.\d|[Pp]roposta de resposta d/;
   const fora = new Set(['id', 'fonte', 'chaves', 'titulo', 'refs', 'nota']);
   for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json') && !/indice/.test(x))) {
     const vai = (o, onde) => {
