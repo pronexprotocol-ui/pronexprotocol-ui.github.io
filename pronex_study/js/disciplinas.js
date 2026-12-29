@@ -364,7 +364,7 @@
     const en = String(it.enunciado || ''), cut = en.indexOf('\n');
     h += (it._excerto || D.id === 'python' ? '' : EXE.botaoOuvir('p', 'Ouvir a pergunta')) + '<h2 class="xdq"' + (D.id === 'ingles' && !/[ãõçáéíóúâêô]/i.test(en) ? ' lang="en" data-lingua="en"' : '') + '>' + E(cut > 0 ? en.slice(0, cut) : en) + '</h2>' + (cut > 0 ? (S.disc === 'python' || /[=#{}()\[\]]|^\s{2,}/m.test(en.slice(cut)) ? '<pre class="xdpre">' + E(en.slice(cut + 1)) + '</pre>' : '<p class="xdsubq">' + E(en.slice(cut + 1)).replace(/\n/g, '<br>') + '</p>') : '') + body(it, r) + (!r && !s.duel && ['mc', 'vf'].includes(it.tipo) ? '<label class="exe-cz"><input type="checkbox" id="xd-cz"' + (s.cz ? ' checked' : '') + '><span>Tenho a certeza</span></label>' : '') + '</div>';
     if (comAjuda && nPista) h += AJUDA.painel(AJUDA.pistas(it, conceitoDe(CACHE[it._d || S.disc] || s.j, it)), nPista);
-    if (r && !s.exam) h += feedback(it, r);
+    if (r && !s.exam) h += feedback(it, r) + (it.zonas ? FIG.nomes(it, r) : '');
     else if (r && s.exam) h += '<p class="xdhint" role="status">Resposta guardada. Vês as correções no fim.</p>';
     h += '<div class="xdnav' + (r ? ' xdfix' : '') + '">' + navBtns(it, r) + '</div></div>';
     el.innerHTML = h; bindSess(el, it);
@@ -445,7 +445,7 @@
       if (it.tipo === 'mc' && !it.zonas && (it.opcoes || []).length > 1) { const ord = shuffle(it.opcoes.map((_, k) => k)); if (ord.every((v, k) => v === k)) ord.push(ord.shift()); c.opcoes = ord.map(k => it.opcoes[k]); if (Array.isArray(it.porque)) c.porque = ord.map(k => it.porque[k]); c.certa = ord.indexOf(it.certa); }
       s.list.push(c); }
     render();
-    setTimeout(() => { const f = document.querySelector('.xdfb,.xdplay [role=status],#xd-next'); if (f) { /* 8.3: só desce o que faltar para ler a resposta; uma explicação comprida começa a dois quintos do ecrã, e a pergunta fica à vista por cima */ const n = document.querySelector('.xdnav.xdfix'), t = document.querySelector('.xdtop'), r = f.getBoundingClientRect(), falta = Math.min(r.bottom + 16 - innerHeight + (n ? n.offsetHeight + 12 : 0), r.top - Math.max(innerHeight * .4, t ? t.offsetHeight + 24 : 0)); if (falta > 0) scrollBy({ top: falta, behavior: 'smooth' }); try { f.focus({ preventScroll: true }); } catch (e) { } } }, 60);
+    setTimeout(() => { const f = document.querySelector('.xdfb,.xdplay [role=status],#xd-next'); if (f) { /* 8.3: só desce o que faltar para ler a resposta; uma explicação comprida começa a dois quintos do ecrã, e a pergunta fica à vista por cima */ const n = document.querySelector('.xdnav.xdfix'), t = document.querySelector('.xdtop'), r = f.getBoundingClientRect(), falta = Math.min(r.bottom + 16 - innerHeight + (n ? n.offsetHeight + 12 : 0), r.top - Math.max(innerHeight * .4, t ? t.offsetHeight + 24 : 0)), z = it.zonas && document.querySelector('.xdplay .zn'), desce = z ? Math.min(Math.max(falta, 0), z.getBoundingClientRect().top - 112) : falta; /* 9.9: a figura marcada fica sempre à vista, por cima da correção */ if (desce > 0 || (z && desce < 0)) scrollBy({ top: desce, behavior: 'smooth' }); try { f.focus({ preventScroll: true }); } catch (e) { } } }, 60);
   }
   function bindSess(el, it) {
     const s = S.sess, q = sel => el.querySelector(sel);
