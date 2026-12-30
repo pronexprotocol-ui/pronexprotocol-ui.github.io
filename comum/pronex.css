@@ -962,7 +962,7 @@ html body .mlista .conv>.av{flex:none;width:52px;height:52px;font-size:1.05rem}
 html body .mlista .conv b{font:700 1.02rem/1.3 var(--corpo);color:var(--txt)}
 html body .mlista .conv div>span{font:500 .875rem/1.35 var(--corpo);color:var(--txt2)}
 html body .mlista .conv .ult{font-size:.92rem;color:var(--txt2)}html body .mlista .conv.novo .ult{font-weight:700;color:var(--txt)}
-html body .mlista .conv .conv-m{align-self:stretch;justify-content:center;gap:7px}html body .mlista .conv .conv-m .sm{font:500 .82rem/1 var(--corpo);color:var(--txt2)}
+html body .mlista .conv .conv-m{align-self:stretch;justify-content:center;gap:7px}html body .mlista .conv .conv-m .sm{font:500 .82rem/1.3 var(--corpo);color:var(--txt2)}
 html body .mlista .conv .dot{min-width:24px;height:24px;padding:0 7px;box-sizing:border-box;border-radius:99px;background:var(--marca);color:var(--tinta);font:700 .8rem/24px var(--corpo);text-align:center}
 html body .mlista .conv .dot:empty{min-width:12px;width:12px;height:12px;padding:0}
 /* a conversa aberta: balões; as minhas à direita, a azul */
@@ -975,7 +975,7 @@ html body .mpainel .chat{gap:0;padding:8px 0 14px;min-height:0;border:0;border-r
 html body .chat .msg.dia{align-self:center;display:inline-flex;margin:16px 0 0;padding:7px 13px;border-radius:99px;background:var(--sup2);color:var(--txt2);font:700 .82rem/1 var(--corpo)}html body .chat .msg.dia::before,html body .chat .msg.dia::after{content:none}
 html body .chat .msg.sis{align-self:center;margin-top:14px;color:var(--txt2);font-size:.9rem}
 html body .chat .mrow{display:grid;grid-template-columns:40px fit-content(calc(100% - 80px)) 30px;column-gap:8px;row-gap:0;align-items:end;justify-content:start;align-self:stretch;max-width:none;margin-top:16px;padding:0;border-radius:0;background:none}
-html body .chat .mrow.seg{margin-top:4px}
+html body .chat .mrow.seg{margin-top:4px;margin-bottom:0}
 html body .chat .mrow .pu{align-self:end;width:40px;height:40px;margin:0;padding:0}
 html body .chat .mrow .mhora{visibility:hidden;width:40px;overflow:hidden}
 html body .chat .mrow .mcorpo{display:grid;gap:4px;justify-items:start;min-width:0}
