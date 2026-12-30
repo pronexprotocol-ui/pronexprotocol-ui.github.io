@@ -72,3 +72,170 @@ Salário líquido | o que cai na conta
 1040 × 12 | o que ganhas num ano
 ÷ (52 × 40) | as horas que trabalhas num ano
 = 6 € | o que vale cada hora
+
+@m-ret fluxo A retenção, passo a passo
+Procura a linha | a primeira em que o «Até» chega ao teu salário
+Multiplica | 1400 × 0,241 = 337,40 €
+Tira a parcela a abater | − 160 = 177,40 €
+Tira os dependentes | − 21,43 = 155,97 €
+
+@m-efet lados Duas taxas para o mesmo salário
+Marginal | Efetiva
+A da linha da tabela | A que pagas mesmo
+24,1 % | 11,1 %
+= A efetiva nunca passa da marginal.
+
+@m-irs soma O rendimento parte-se em dois
+12 000 × 0,15 | até ao limite, com a taxa média: 1800 €
+3000 × 0,22 | daí para a frente, com a tua taxa marginal: 660 €
+= 2460 € | a coleta
+
+@m-acerto lados Receber ou completar
+Reembolso | Falta pagar
+Retenções acima da coleta líquida | Retenções abaixo da coleta líquida
+Adiantaste a mais: volta | Adiantaste a menos: completas
+
+@m-js frase A fórmula, peça a peça
+2000 | o capital inicial
+× (1 + | o próprio capital, que não se perde
+0,03 | a taxa, em número decimal
+× 1,5) | o tempo, em anos
+= 2090 € | o que tens no fim
+
+@m-jsn fluxo Do juro ao tempo
+Quanto rende num ano | 2500 × 0,02 = 50 €
+Quantas vezes cabe | 150 ÷ 50 = 3 anos
+Confirma | 2500 × 0,02 × 3 = 150 €
+
+@m-jc fluxo 1000 € a 5 %, ano a ano
+Ano 1 | 1000 × 1,05 = 1050 €
+Ano 2 | 1050 × 1,05 = 1102,50 €
+Ano 3 | 1102,50 × 1,05 = 1157,63 €
+= De uma vez: 1000 × 1,05³.
+
+@m-jck arvore Quantas vezes por ano se junta o juro
+Capitalização
+- Anual | k = 1
+- Semestral | k = 2
+- Trimestral | k = 4
+- Mensal | k = 12
+
+@m-esf frase A conta, peça a peça
+(200 + 340) | todas as prestações, incluindo a nova
+÷ 1800 | o rendimento
+× 100 | para dar em percentagem
+= 30 % | a taxa de esforço
+
+@m-max lados Dois pedidos parecidos
+Encargos máximos | Prestação ainda disponível
+O teto | O teto menos o que já se paga
+1800 × 0,3 = 540 € | 540 − 200 = 340 €
+
+@m-mtic soma O que sai do teu bolso
+Valor pedido | 5000 €
+Custo total do crédito | juros, comissões, seguros e impostos: 800 €
+= MTIC | 5800 €
+
+@m-liq2 fluxo Do bruto ao líquido
+Bruto | 1200 + 126 = 1326 €
+Descontos | 132 + 120 + 18 = 270 €, todos calculados sobre a base
+Líquido | 1326 − 270 = 1056 €
+
+@m-orc lados O que o saldo diz
+Positivo | Negativo
+Entra mais do que sai | Sai mais do que entra
+Poupança | Dívida ou reservas
+
+@m-cred fluxo Do prazo ao custo
+Meses | 5 × 12 = 60
+Total pago | 100 × 60 = 6000 €
+Custo | 6000 − 5000 = 1000 €
+
+@m-taeg lados Duas taxas, duas perguntas
+TAN | TAEG
+Só juros | Juros, comissões, seguros e impostos
+Manda na prestação | Mede o custo todo
+= Para comparar propostas, usa-se a TAEG.
+
+@m-stvar arvore Conta-se, mede-se ou é um nome?
+Variável
+- Qualitativa | categorias: cor, curso, clube
+- Quantitativa | números com que faz sentido fazer contas
+-- Discreta | conta-se: irmãos, faltas
+-- Contínua | mede-se: altura, tempo, massa
+
+@m-stpop dentro Quem está dentro de quem
+População | os 900 alunos da escola
+Amostra | os 120 que responderam
+
+@m-stfr frase Que parte do total
+12 | quantos vão de autocarro
+÷ 30 | todos os alunos da turma
+= 0,40 | a frequência relativa: 40 %
+
+@m-stfa lados O 2 entra ou não entra?
+Com o 2 | Sem o 2
+No máximo 2: ≤ 2 | Menos de 2: < 2
+Pelo menos 2: ≥ 2 | Mais de 2: > 2
+
+@m-stmoda fluxo Do número ao valor
+Procura a maior frequência | 11
+Vê a que valor pertence | 1 irmão
+Responde com o valor | a moda é 1, e não 11
+
+@m-stmedia fluxo A média com frequências
+Multiplica | cada valor pela sua frequência
+Soma os produtos | 0 + 11 + 10 + 9 = 30
+Divide pelo total de pessoas | 30 ÷ 25 = 1,2
+Confirma | está entre o menor e o maior valor
+
+@m-stmed lados Um ao meio, ou dois
+n ímpar | n par
+Há um valor ao meio | Há dois valores ao meio
+Posição (n + 1) ÷ 2 | Média dos dois
+3, 4, 5, 7, 9: mediana 5 | 3, 4, 5, 7, 9, 12: mediana 6
+= Ordena sempre primeiro.
+
+@m-stagr fluxo Com classes, usa-se o meio
+Ponto médio | (5 + 10) ÷ 2 = 7,5
+Produto | 7,5 × 4 = 30
+Soma dos produtos | 30 + 125 + 105 = 260
+Divide pelas pessoas | 260 ÷ 20 = 13
+
+@m-stquart linha Três cortes nos dados ordenados
+25 % | Q1 | a mediana da metade de baixo
+50 % | Mediana | o meio de todos os dados
+75 % | Q3 | a mediana da metade de cima
+
+@m-stdp fluxo Notas 10, 12 e 14
+Média | 12
+Diferenças | −2, 0 e 2
+Quadrados | 4, 0 e 4
+Soma e divide por n − 1 | 8 ÷ 2 = 4
+Raiz | s = 2
+
+@m-sthist arvore O que se lê num histograma
+Histograma
+- Barras encostadas | a variável é contínua
+- Classe [a, b[ | inclui a e não inclui b
+- Barra mais alta | a classe modal, que é um intervalo
+
+@m-stbox linha Cinco números, quatro pedaços
+4 | Mínimo | daqui a Q1, 25 % dos dados, espalhados
+9 | Q1 | daqui à mediana, 25 %
+12 | Mediana | daqui a Q3, 25 %, muito juntos
+14 | Q3 | daqui ao máximo, 25 %
+19 | Máximo | o maior dos dados
+
+@m-stcorr escala O que o r diz
+Uma sobe, a outra desce | Sobem juntas
+−0,95 | muito forte, quase uma reta a descer
+−0,5 | desce, com os pontos afastados
+0 | não há relação em linha reta
+0,95 | muito forte, quase uma reta a subir
+
+@m-streg frase Ler a equação
+ŷ | a nota prevista
+= 1,5 | o declive: o que a nota sobe por cada hora
+× x | as horas de estudo
++ 6 | a ordenada: a nota prevista sem estudar

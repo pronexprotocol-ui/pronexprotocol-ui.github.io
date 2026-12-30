@@ -944,3 +944,5 @@ html body .pxselos,html body .badges~p.muted{margin-bottom:28px}.card .pxselos{m
 /* 9.6: o que já tinha sido visto, enquanto não há ligação */
 .visto-a:not([hidden]){position:sticky;top:calc(env(safe-area-inset-top,0px) + 92px);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:760px;margin:0 auto 18px;padding:16px 20px;border-radius:var(--r3);background:#FFCC33;color:#0A0F2C}.visto-a p{margin:0;flex:1 1 240px;font:600 1rem/1.4 var(--corpo)}
 html body #entrada:is([data-pre],[data-k=visto]):not([hidden]){padding:0;background:none;color:var(--txt)}#entrada[data-pre] .view,.ja-visto :is(h1,h2){animation:none!important}.visto-a:not([hidden]){position:fixed;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);left:16px;right:16px;margin:0 auto}@media (min-width:1000px){.visto-a:not([hidden]){bottom:24px}}
+/* 9.11: quem abre uma aula ou uma prova pelo endereço não vê passar o ecrã de entrada (comum/depois.js) */
+html.px-rota :is(#conteudo>section,#vista,#entrada){visibility:hidden}

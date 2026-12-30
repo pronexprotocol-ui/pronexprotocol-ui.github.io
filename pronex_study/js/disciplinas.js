@@ -172,9 +172,8 @@
     const el = host(); const D = DISC.find(x => x.id === S.disc); if (!D) { go('study'); return; }
     if (S.sess) { renderSess(el); return; }
     el.innerHTML = '<div class="xdload"><span class="xdspin"></span>A abrir ' + E(D.n) + '…</div>';
-    // um endereço de matéria abre-se logo ao arrancar: espera-se que os scripts todos da página (o último é foco.js) já tenham corrido
-    const pronta = document.readyState !== 'complete' ? new Promise(r => addEventListener('DOMContentLoaded', r, { once: true })) : null;
-    Promise.all([load(D.id), pronta]).then(([j]) => { if (view !== 'disc' || S.disc !== D.id || S.sess) return; renderMapa(el, D, j); })
+    // um endereço de matéria abre-se logo ao arrancar: espera-se que o código todo tenha chegado (comum/depois.js)
+    Promise.all([load(D.id), pxDepois.pronto]).then(([j]) => { if (view !== 'disc' || S.disc !== D.id || S.sess) return; renderMapa(el, D, j); })
       .catch(() => { el.innerHTML = '<div class="xdwrap"><button type="button" class="xdback" data-xd="back">← Disciplinas</button><div class="card"><h2>' + E(D.n) + '</h2><p class="muted">Ainda não foi possível abrir os conteúdos desta disciplina. Liga-te à internet e tenta outra vez (depois fica disponível sem rede).</p></div></div>'; bind(el); });
   }
   /* ---------- trilho: um passo por tópico ---------- */

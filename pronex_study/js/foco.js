@@ -233,3 +233,5 @@ renderHome = FOCO.hoje; renderStudy = FOCO.materias; function renderPratica() { 
 [['renderHome', f => renderHome = f, renderHome], ['renderStudy', f => renderStudy = f, renderStudy], ['renderModule', f => renderModule = f, renderModule], ['renderComm', f => renderComm = f, renderComm], ['renderProfile', f => renderProfile = f, renderProfile], ['renderPlay', f => renderPlay = f, renderPlay], ['renderChrome', f => renderChrome = f, renderChrome]].forEach(([nome, por, antes]) => { const nova = function () { const a = arguments, eu = this; if (window.pxSossego && pxSossego(nome, () => nova.apply(eu, a))) return; return antes.apply(eu, a); }; por(nova); });
 /* este é o último script: o primeiro ecrã já foi pedido antes de estas funções existirem, por isso desenha-se agora, sem esperar pela rede */
 try { if (hasProfile && /^(home|aprender|pratica|study|module|profile)$/.test(view)) refresh(); } catch (e) { }
+/* 9.11: as aulas e o Nex chegam a seguir ao primeiro ecrã; se for um deles que está aberto, desenha-se quando chegam */
+pxDepois.pronto.then(() => { try { if (hasProfile && (view === 'aprender' || view === 'comm')) refresh(); } catch (e) { } });

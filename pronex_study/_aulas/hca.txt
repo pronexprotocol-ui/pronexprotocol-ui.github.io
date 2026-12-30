@@ -622,7 +622,7 @@ Toulouse-Lautrec faz litografias para os cabarés. Poucas cores, silhuetas, letr
 @c-hc-cine
 ? Porque é que, num filme, um corte pode assustar mais do que um grito?
 # O começo
-Os irmãos Lumière mostram as suas imagens em Paris, em dezembro de 1895: gente a sair da fábrica, um comboio a chegar. Georges Méliès, mágico, inventa truques e viaja à Lua (1902). Em Portugal, Aurélio Paz dos Reis filma no Porto em 1896.
+Os irmãos Lumière mostram as suas imagens em Paris, em dezembro de 1895, a começar por gente a sair da fábrica. O comboio a chegar é das semanas seguintes. Georges Méliès, mágico, inventa truques e viaja à Lua (1902). Em Portugal, Aurélio Paz dos Reis filma no Porto em 1896.
 # Os planos
 | Plano | Mostra | Serve para
 | Geral | O lugar todo | Situar

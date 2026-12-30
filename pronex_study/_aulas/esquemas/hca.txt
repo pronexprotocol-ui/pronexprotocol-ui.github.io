@@ -78,3 +78,194 @@ A partir do século XII | As cidades crescem | comércio, feiras e dinheiro
 1284 | Beauvais | cai parte da abóbada, com 48 metros
 1290 | Estudo Geral | D. Dinis funda a universidade portuguesa
 1347-1348 | Peste Negra | morre cerca de um terço dos europeus
+
+@c-hc-gotarq fluxo Por onde desce o peso
+Abóbada de ogivas | as nervuras levam o peso para quatro pontos
+Pilares | recebem-no
+Arcobotantes | conduzem o empurrão para fora
+Contrafortes | aguentam-no
+Parede livre | já não segura nada: pode abrir-se em vitrais
+
+@c-hc-gotarte lados Do fundo dourado às pessoas
+Arte bizantina | Giotto
+Fundo dourado | Espaço com casas e rochas
+Figuras planas | Volume, dado pela luz e pela sombra
+Rostos iguais | Rostos que choram
+
+@c-hc-renasc arvore Três mestres
+Renascimento
+- Leonardo | sfumato: passa da luz à sombra sem contorno
+- Miguel Ângelo | corpos poderosos
+- Rafael | equilíbrio
+
+@c-hc-manuel arvore Ler a janela de Tomar
+Janela do Convento de Cristo
+- Cordas grossas e boias | o mar
+- Raízes e algas | a natureza
+- Esfera armilar | a divisa do rei D. Manuel I
+- Cruz de Cristo | a ordem que apoiou as viagens
+
+@c-hc-barroco arvore O Barroco em três artes
+Comover e impressionar
+- Arquitetura | curvas, contracurvas e praças que abraçam
+- Escultura | o momento mais intenso, com luz escondida
+- Pintura | fundo escuro e luz forte vinda de um lado
+
+@c-hc-barpt arvore As três marcas do Barroco português
+Barroco em Portugal
+- Talha dourada | madeira esculpida, coberta de folha de ouro
+- Azulejo azul e branco | grandes painéis com histórias
+- Arquitetura de aparato | Mafra e a Biblioteca Joanina
+
+@c-hc-rococo lados Impressionar ou agradar
+Barroco | Rococó
+Grandioso | Íntimo
+Cor escura e contrastada | Cor clara
+Quer impressionar e converter | Quer agradar
+Êxtase e poder | Festa e amor
+
+@c-hc-neoclass fluxo Lisboa depois de 1755
+A Baixa fica destruída | terramoto, maremoto e fogo
+Ruas novas | direitas e largas
+Prédios iguais | peças repetidas: rápido e barato
+Gaiola | madeira em cruz dentro das paredes: balança sem ruir
+
+@c-hc-romreal lados Dois quadros, duas maneiras de falar de política
+A Liberdade guiando o povo | Os Britadores de Pedra
+Romantismo | Realismo
+Uma figura alegórica entre pessoas reais | Dois trabalhadores, de caras escondidas
+Diagonal, fumo e bandeira | Sem drama
+Entusiasma | Constata
+
+@c-hc-impress fluxo O que a fotografia mudou na pintura
+A máquina regista a aparência | melhor do que o pintor
+A pintura fica livre | pode procurar a sensação
+Aprende com a fotografia | figuras cortadas na margem, um instante fixo
+
+@c-hc-vang1 arvore Três caminhos
+Primeiras vanguardas
+- Fauvismo | cor pura, sem respeitar a real
+- Expressionismo | deforma para mostrar angústia
+- Cubismo | parte o objeto em planos, visto de vários lados
+-- Analítico | quase sem cor, muitos planos
+-- Sintético | formas maiores, cor e colagens
+
+@c-hc-vang2 arvore Quatro movimentos
+Vanguardas
+- Futurismo | velocidade e máquina
+- Abstração | cor e linhas, sem imitar as coisas
+- Dadaísmo | acaso e provocação, contra a razão que levou à guerra
+- Surrealismo | o sonho e o inconsciente
+
+@c-hc-pop lados O gesto e a máquina
+Pollock | Warhol
+Gesto único | Imagem repetida
+Mão do artista | Processo mecânico
+Interior e emoção | Consumo e celebridade
+
+@c-hc-contemp arvore Formas novas de fazer arte
+Arte contemporânea
+- Conceptual | o que conta é a ideia
+- Performance | o corpo e a ação
+- Instalação | um espaço que se atravessa
+- Land art | intervir na paisagem
+- Vídeo e arte digital | a obra reage a quem a vê
+
+@c-hc-gotpt lados Dois mosteiros, duas ideias
+Alcobaça | Batalha
+Começa em 1178 | Começa no fim do século XIV
+Ordem de Cister | D. João I
+Fixar monges e cultivar a terra | Promessa por Aljubarrota
+Paredes lisas, sem escultura | Pináculos, rendilhado e vitrais
+
+@c-hc-renpint arvore Outros modos de dar espaço
+Além do ponto de fuga
+- Perspetiva aérea | o fundo fica azulado e sem contorno
+- Sfumato | a luz passa a sombra sem linha
+- Escorço | encurta um corpo que vem na nossa direção
+- Trompe-l'œil | finge um espaço que não existe
+
+@c-hc-renarq lados Gótico ou Renascimento?
+Igreja gótica | Igreja renascentista
+Arcos em bico | Arcos redondos
+Linhas para cima | Linhas na horizontal
+= No Renascimento, as medidas repetem-se: é o módulo.
+
+@c-hc-maneir lados O que deixou de bater certo
+Renascimento | Maneirismo
+Proporções certas | Figuras alongadas
+Pose equilibrada | Pose torcida, em serpentina
+Espaço claro | Espaço ambíguo
+Cores naturais | Cores ácidas
+
+@c-hc-barpint arvore Quem encomenda decide o que se pinta
+Pintura barroca
+- Itália | a Igreja: cenas sagradas com gente da rua
+- Flandres | corte e Igreja: corpos em movimento
+- Holanda | burgueses protestantes: retratos de grupo e interiores
+- Espanha | o rei e a Igreja: a corte, santos, naturezas-mortas
+
+@c-hc-barcen lados Dois palcos
+Na corte | Na igreja
+O ator é o rei | O ator é o santo no altar
+O público é a corte | O público são os fiéis
+= Os efeitos são os mesmos: luz, música, cenário e materiais ricos.
+
+@c-hc-luzes arvore Quem disse o quê
+As Luzes
+- Montesquieu | separar os poderes
+- Voltaire | tolerância religiosa e liberdade de expressão
+- Rousseau | o poder vem do povo, pelo contrato social
+- Diderot e d'Alembert | juntar o saber na Enciclopédia
+
+@c-hc-neopint arvore O Juramento dos Horácios, peça a peça
+O quadro de David
+- Composição | três arcos, três grupos
+- Linhas | retas nos homens, curvas nas mulheres
+- Ideia | o dever para com a pátria acima da família
+- Época | cinco anos antes da Revolução Francesa
+
+@c-hc-ferro linha Três obras de ferro
+1851 | Palácio de Cristal | Londres: pré-fabricado, só ferro e vidro
+1877 | Ponte D. Maria Pia | Porto: arco de ferro da casa Eiffel
+1889 | Torre Eiffel | Paris: a estrutura fica à vista
+
+@c-hc-pos arvore O que cada um procura
+Depois do Impressionismo
+- Seurat | ordem e ciência: pontos de cor pura
+- Cézanne | o que é sólido: volumes simples
+- Van Gogh | a emoção: pincelada espessa e curva
+- Gauguin | o símbolo: manchas lisas, contorno escuro
+
+@c-hc-cine escala Do lugar à cara
+Longe | Perto
+Plano geral | o lugar todo: situa
+Plano médio | da cintura para cima: gestos e conversa
+Grande plano | a cara ou um pormenor: emoção
+
+@c-hc-modern estratos Uma casa de Le Corbusier, de cima para baixo
+Terraço-jardim | devolve o verde no topo
+Janela em fita | luz igual em toda a divisão
+Fachada livre | já não segura a casa
+Planta livre | as paredes ficam onde se quiser
+Pilotis | levantam a casa e libertam o chão
+
+@c-hc-modpt linha O Modernismo português
+1915 | Orpheu | dois números e um escândalo
+1917 | Portugal Futurista | revista apreendida pela polícia
+1918 | Morrem Amadeo e Santa-Rita | acaba o primeiro Modernismo
+1927 | Presença | Coimbra: o segundo Modernismo
+
+@c-hc-consumo arvore Como responde a arte
+Sociedade de consumo
+- Pop Art | repete as imagens do consumo
+- Op Art | joga com a maneira como vemos
+- Minimalismo | formas simples, feitas em fábrica
+- Arte Povera | materiais pobres, contra o brilho da mercadoria
+
+@c-hc-arqcont arvore Contra a caixa de vidro
+Arquitetura contemporânea
+- Pós-modernismo | cita o passado com cor e ironia
+- High-tech | mostra a estrutura e os tubos
+- Desconstrutivismo | volumes partidos e inclinados
+- Siza | parte do lugar, quase não se dá por ele

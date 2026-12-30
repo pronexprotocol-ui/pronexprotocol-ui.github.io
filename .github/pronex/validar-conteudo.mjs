@@ -143,6 +143,10 @@ try { execFileSync('node', [new URL('../../pronex_study/_aulas/casos.mjs', impor
   }
 }
 
+// 9.11: a lista dos tipos de Matemática (00-matematica-tipos.js) tem de ser igual, e pela mesma ordem, à dos exercícios (01-matematica-geradores.js): o progresso guarda-se pela posição
+{ const { runInNewContext } = await import('node:vm'), js = f => readFileSync(path.join(DIR, '../js', f), 'utf8'), L = runInNewContext(js('00-matematica-tipos.js') + '\n' + js('01-matematica-geradores.js') + '\n;[TYPES, GMAT].map(X => X.map(t => [t.t, t.n, t.h, t.pri || 0].join(" | ")))', {});
+  for (let i = 0; i < Math.max(L[0].length, L[1].length); i++) if (L[0][i] !== L[1][i]) erros.push(`Matemática, tipo ${i}: «${L[0][i]}» na lista e «${L[1][i]}» nos exercícios`); }
+
 if (erros.length) {
   console.log(erros.slice(0, 80).join('\n'));
   console.log(`\nConteúdo: ${erros.length} erro(s) em ${total} itens.`);

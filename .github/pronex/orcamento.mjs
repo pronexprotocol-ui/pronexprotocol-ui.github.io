@@ -10,7 +10,7 @@ import path from 'node:path';
 const APP = path.join(path.dirname(new URL(import.meta.url).pathname), '../../pronex');   // 9.6: mede-se o que as pessoas descarregam mesmo (pronex/, com o código compactado)
 const KB = 1024;
 const LIMITE = {
-  arranque: 420 * KB, // tudo o que abre a app, comprimido (8.3: 412 KB; 9.0: 416 KB, com as respostas do Nex sobre a app e a pesquisa única; descarrega tudo ao mesmo tempo, por isso abre quatro vezes mais depressa do que a 8.2)
+  arranque: 320 * KB, // tudo o que é preciso para o primeiro ecrã, comprimido (9.11: 297 KB; até à 9.10 eram mais de 480 KB, com os estilos). O resto pede-se a seguir (data-js e data-depois; comum/depois.js)
   ficheiro: 60 * KB, // cada script ou folha de estilos do arranque, comprimido (o maior: js/disciplinas.js, cerca de 43 KB)
   guardado: 2400 * KB, // ficheiros que o service worker guarda na instalação, sem compressão (cerca de 1990 KB)
   disciplina: 300 * KB, // cada disc/*.json, comprimido, descarrega só quando se abre a disciplina (a maior: inglês, cerca de 198 KB)
@@ -24,7 +24,7 @@ const html = readFileSync(path.join(APP, 'index.html'), 'utf8');
 const arranque = [
   'index.html',
   ...[...html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]),
-  ...new Set([...html.matchAll(/<link[^>]*href="([^"]+\.css)"/g)].map((m) => m[1])),
+  ...new Set([...html.matchAll(/<link(?![^>]*data-depois)[^>]*href="([^"]+\.css(?:\?v=[^"]*)?)"/g)].map((m) => m[1])),
 ].filter((f) => !/^https?:/.test(f)).map((f) => f.replace(/^\.\//, '').replace(/\?v=.*$/, ''));
 
 let total = 0;
@@ -46,7 +46,8 @@ for (const app of ['pronex_study', 'pronex_link']) {
     if (!existsSync(path.join(raiz, f))) { falhas.push(`${app}/sw.js: guarda ${f}, que não existe`); continue; }
     if (app === 'pronex_study') guardado += statSync(path.join(raiz, f)).size;
   }
-  for (const m of pagina.matchAll(/(?:src|href)="((?!https?:)[^"?]+\.(?:js|css))\?v=/g)) if (!files.includes(m[1].replace(/^\.\//, ''))) falhas.push(`${app}/sw.js: falta ${m[1]} em FILES`);
+  const daPagina = [...pagina.matchAll(/(?:src|href)="((?!https?:)[^"?]+\.(?:js|css))\?v=/g)].map((m) => m[1]).concat((/data-js="([^"]+)"/.exec(pagina) || ['', ''])[1].split(' ').filter(Boolean));
+  for (const f of daPagina) if (!files.includes(f.replace(/^\.\//, ''))) falhas.push(`${app}/sw.js: falta ${f} em FILES`);
 }
 if (guardado > LIMITE.guardado) falhas.push(`service worker: guarda ${k(guardado)} na instalação (limite ${k(LIMITE.guardado)})`);
 

@@ -195,7 +195,7 @@ Procura a primeira linha cujo «Até» chega ao teu salário. Dela tiras a taxa 
 @m-efet
 ? A tabela diz 24,1%. Pagas mesmo 24,1%?
 # Marginal e efetiva
-Marginal: a da linha. Efetiva: a que realmente pagas, depois das parcelas. A efetiva é sempre mais baixa.
+Marginal: a da linha. Efetiva: a que realmente pagas, depois das parcelas. A efetiva nunca passa da marginal: sem parcela a abater são iguais, e com ela é mais baixa.
 = Retenção de 155,97 € em 1400 €
 1. 155,97 ÷ 1400 = 0,1114.
 2. × 100 = 11,1%.

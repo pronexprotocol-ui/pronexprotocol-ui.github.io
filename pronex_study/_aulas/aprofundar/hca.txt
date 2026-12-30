@@ -49,3 +49,119 @@
 @c-hc-cidade
 + O ar da cidade liberta :: Em muitas terras da Europa, um servo que vivesse um ano e um dia numa cidade ficava livre do senhor. Dizia-se que o ar da cidade liberta. Ajuda a explicar porque cresciam, apesar das doenças: morria lá mais gente do que nascia, e o número mantinha-se com quem chegava.
 + Beauvais, a catedral que quis demais :: Em 1284, parte da abóbada, a 48 metros, caiu. Reforçaram-na. No século XVI ergueram uma torre de cerca de 150 metros, que também caiu, em 1573. A nave nunca se fez. É o melhor exemplo do limite do gótico.
+
+@c-hc-gotarq
++ Quando a altura não aguentou :: Em Beauvais, em França, quiseram a abóbada mais alta de todas, com cerca de 48 metros. Em 1284, doze anos depois de acabada, parte dela caiu, e a catedral nunca se completou. Os mestres trabalhavam por experiência, sem o cálculo de forças que hoje se faz.
++ O nome era um insulto :: Quem construía estas igrejas não lhes chamava góticas: dizia «obra francesa». Foi no Renascimento, com autores como Vasari, que se usou o nome dos Godos, para dizer que era arte de bárbaros. O nome ficou e perdeu a maldade.
+
+@c-hc-gotarte
++ O azul custava uma fortuna :: O melhor azul vinha do lápis-lazúli, uma pedra trazida do atual Afeganistão. Os contratos diziam quanto se podia gastar nele, e guardava-se muitas vezes para o manto de Nossa Senhora. A cor dizia quem era importante e quanto valia a encomenda.
++ Uma capela para pedir perdão? :: Enrico Scrovegni mandou fazer a capela de Pádua. O pai dele tinha fama de emprestar dinheiro com juros, o que a Igreja condenava, e Dante põe-no no Inferno. Muitos veem na capela um pedido de perdão. No Juízo Final, Giotto pintou Enrico a oferecê-la.
+
+@c-hc-renasc
++ Ver o corpo por dentro :: Leonardo dissecou cadáveres e encheu cadernos com desenhos de músculos, ossos e do coração. Quase nada foi publicado enquanto viveu, e por isso a medicina do tempo não aproveitou. Para ele, desenhar era uma maneira de investigar.
++ Quem ficava de fora :: As mulheres não podiam estudar o nu nem entrar em muitas oficinas. Sofonisba Anguissola, de Cremona, fez do retrato a sua força e chegou à corte de Espanha. Quando leres «o homem no centro», repara em quem não estava lá.
+
+@c-hc-manuel
++ O nome veio trezentos anos depois :: Ninguém no tempo de D. Manuel dizia «manuelino». A palavra é de 1842, de Francisco Adolfo de Varnhagen, num texto sobre os Jerónimos. O século XIX procurava um estilo só português, e isso ajudou a ver mares e viagens em cada nó de pedra.
++ De onde vinha o dinheiro :: Os Jerónimos foram pagos, em grande parte, com a «vintena da pimenta»: cerca de 5 % do que rendia o comércio com África e com o Oriente. A decoração fala do mar porque foi o mar que pagou a obra.
+
+@c-hc-barroco
++ Os braços da praça :: Bernini comparou a colunata de São Pedro aos braços da Igreja, que recebem os fiéis. São 284 colunas em quatro filas. No chão da praça há dois pontos marcados: vistas daí, as filas escondem-se umas atrás das outras e parecem uma só.
++ Uma pérola torta :: A palavra deve vir de «barroco», nome português de uma pérola irregular. No século XVIII servia para troçar: queria dizer esquisito, exagerado. Só no fim do século XIX, com historiadores como Wölfflin, passou a ser o nome de um estilo.
+
+@c-hc-barpt
++ O caminho do ouro :: Ao longo do século XVIII chegaram do Brasil centenas de toneladas de ouro, sobretudo de Minas Gerais. A coroa ficava com uma quinta parte, o «quinto». Pagou igrejas e palácios, mas muito desse ouro seguiu para Inglaterra, em troca de mercadorias.
++ Morcegos na biblioteca :: Na Biblioteca Joanina vivem morcegos que comem os insetos que estragariam os livros. À noite cobrem-se as mesas com mantas de couro, para as proteger. As paredes, com mais de dois metros de espessura, ajudam a manter a temperatura.
+
+@c-hc-rococo
++ O segredo d'O Baloiço :: Um homem mais velho empurra o baloiço, na sombra, e não vê o rapaz escondido entre as flores. A estátua do Cupido leva o dedo aos lábios e pede silêncio. O Rococó gosta destes namoros às escondidas, contados com cores de festa.
++ Queluz, a versão portuguesa :: O Palácio de Queluz começou em 1747, para casa de verão do futuro D. Pedro III. Tem lagos, estátuas e um canal forrado de azulejos onde a família passeava de barco. Compara-o com Mafra: um quer impressionar, o outro quer agradar.
+
+@c-hc-neoclass
++ Soldados a fazer de terramoto :: Conta-se que se construiu um modelo da gaiola e que se mandou marchar soldados à volta dele, a bater os pés, para imitar um sismo. Não há certeza de que tenha sido assim. Mas a gaiola é das primeiras estruturas pensadas para resistir a terramotos.
++ O que dizem os nomes das ruas :: A Baixa guarda os ofícios que lá se arrumaram: Rua do Ouro, da Prata, dos Sapateiros, dos Correeiros. O antigo Terreiro do Paço, onde ficava o palácio do rei, passou a Praça do Comércio. O nome diz a quem se dava valor na cidade nova.
+
+@c-hc-romreal
++ Não é a Revolução de 1789 :: A Liberdade guiando o povo mostra as três jornadas de julho de 1830, que derrubaram o rei Carlos X. O Estado comprou o quadro e pouco depois tirou-o da vista, com medo de que desse ideias a quem o visse.
++ Um pavilhão só dele :: Em 1855, a Exposição Universal de Paris recusou quadros grandes de Courbet. Ele ergueu um pavilhão ali perto, à sua custa, e chamou-lhe «O Realismo». Foi das primeiras vezes que um artista vivo mostrou sozinho a sua obra.
+
+@c-hc-impress
++ A tinta em tubo :: Em 1841, o americano John Goffe Rand inventou o tubo de metal para a tinta. Até aí, as cores preparavam-se na oficina e guardavam-se em bexigas de porco. Com tubos e comboio, um pintor saía de manhã, pintava no campo e voltava à noite.
++ As pintoras do grupo :: Berthe Morisot participou em sete das oito exposições impressionistas. Mary Cassatt, americana, entrou a convite de Degas. Não ficava bem irem sozinhas aos cafés, e por isso pintaram o que tinham à mão: casas, jardins, crianças, camarotes de teatro.
+
+@c-hc-vang1
++ As feras :: No Salão de Outono de 1905, o crítico Louis Vauxcelles viu uma escultura de gosto clássico no meio de telas de cores violentas e escreveu que era Donatello entre as feras, «fauves» em francês. O nome pegou. Também foi ele a falar de cubos a propósito de Braque.
++ Há mais do que um Grito :: Munch fez quatro versões a cores, entre 1893 e 1910, e uma litografia. Escreveu que, num passeio ao pôr do sol, sentiu um grito a atravessar a natureza. Por isso, muitos leem a figura como alguém que tapa os ouvidos, e não como quem grita.
+
+@c-hc-vang2
++ Um manifesto no jornal :: Em fevereiro de 1909, Marinetti publicou o Manifesto do Futurismo na primeira página de um jornal de Paris, o Le Figaro. Defendia que um automóvel a correr é mais belo do que uma estátua grega famosa. As vanguardas perceberam cedo a força da provocação.
++ A obra sem original :: A Fonte de 1917 desapareceu pouco depois de ser recusada. Conhecemo-la por uma fotografia de Alfred Stieglitz. As que estão nos museus são réplicas autorizadas por Duchamp, muitas de 1964. A obra que pôs em causa a ideia de original já não tem original.
+
+@c-hc-pop
++ Uma fábrica de quadros :: Warhol passava fotografias para uma rede de seda e empurrava a tinta através dela. Quando a cor ficava fora do sítio, deixava-a estar. Chamou «Factory», fábrica, ao atelier e tinha ajudantes. Se os outros e a máquina fazem a obra, onde está o autor?
++ A pintura na Guerra Fria :: Nos anos 50, exposições de Expressionismo Abstrato correram a Europa com apoio americano, parte dele pago às escondidas pela CIA. A ideia era mostrar um país onde se pinta livremente, ao contrário da arte oficial soviética. A maioria dos pintores não sabia.
+
+@c-hc-contemp
++ Uma obra que o lago tapou :: A Spiral Jetty (1970) é uma espiral de pedras no Grande Lago Salgado, nos Estados Unidos. A água subiu e escondeu-a durante quase trinta anos. Voltou a ver-se por volta de 2002, coberta de sal. Smithson contava com isso: a natureza continua a obra.
++ Três meses em silêncio :: Em 2010, no MoMA de Nova Iorque, Marina Abramović esteve sentada em silêncio mais de 700 horas, à frente de quem se quisesse sentar. Não havia objeto para vender nem para levar. Ficaram fotografias, filmes e a memória de quem lá esteve.
+
+@c-hc-gotpt
++ Pés virados um para o outro :: Os túmulos de Pedro e Inês estão frente a frente. Diz a tradição que é para se verem mal se levantem no Juízo Final. O dele tem uma roda esculpida com cenas da vida; o dela assenta em figuras meio homem, meio animal, que o povo diz serem os assassinos.
++ Três dias debaixo da abóbada :: Conta-se que o mestre Afonso Domingues, velho e cego, ficou três dias sentado debaixo da abóbada da Sala do Capítulo, para provar que não caía. A história é de Alexandre Herculano, em «A Abóbada». Os historiadores atribuem a obra a Huguet.
+
+@c-hc-renpint
++ O quadro com um buraco :: Brunelleschi pintou o Batistério de Florença numa tábua furada. Quem espreitava por trás via a pintura num espelho; tirando o espelho, via o edifício verdadeiro no mesmo sítio. Eram iguais, e a regra ficava provada. A tábua perdeu-se: sabemos isto pelo biógrafo Manetti.
++ Ovo ou óleo :: Na têmpera, a cor mistura-se com gema de ovo e seca em minutos: as passagens fazem-se com tracinhos. O óleo demora dias, e dá tempo para fundir a luz com a sombra. Sem óleo, o sfumato da Mona Lisa quase não era possível.
+
+@c-hc-renarq
++ Tijolos em espinha :: Na cúpula de Florença, alguns tijolos ao alto prendem os que estão deitados, para não escorregarem enquanto a argamassa seca. Assim, cada anel segurava-se sozinho. Brunelleschi não deixou uma explicação escrita, e ainda hoje se estuda como o fez.
++ Dois mundos no mesmo convento :: Em Tomar, a poucos passos da janela manuelina, está o Claustro de D. João III, da década de 1550, de Diogo de Torralva: colunas clássicas, arcos redondos, medidas que se repetem. Em cerca de quarenta anos, mudou a ideia do que é belo.
+
+@c-hc-maneir
++ O pintor das calças :: Os corpos nus d'O Juízo Final escandalizaram. Em 1565, já depois do Concílio de Trento, Daniele da Volterra pintou panos sobre alguns. Ganhou a alcunha de «Braghettone», o das calças. Uma obra pode mudar de sentido sem mudar de sítio.
++ E em Portugal? :: Aqui o gosto foi outro: fachadas lisas, linhas direitas, quase sem escultura. O historiador George Kubler chamou-lhe arquitetura chã. A Igreja de São Roque, em Lisboa, é um bom caso: muito simples por fora, muito rica por dentro.
+
+@c-hc-barpint
++ Josefa de Óbidos :: Nasceu em Sevilha e viveu em Óbidos, no século XVII. Pintou cestos de cerejas, doces, flores e Meninos Jesus com rendas. Assinava os quadros e geria os seus bens, o que era raro para uma mulher. É o nome português que podes juntar aos quatro caminhos.
++ Artemisia Gentileschi :: Aprendeu com o pai e levou o tenebrismo mais longe. Na sua Judite, as mulheres fazem força a sério: veem-se os braços a trabalhar. Em 1616 foi a primeira mulher admitida na Academia de Desenho de Florença.
+
+@c-hc-barcen
++ 357 espelhos :: É quantos tem a Galeria dos Espelhos de Versalhes. O vidro grande era um segredo de Veneza, e França foi lá buscar artesãos para o aprender. Cada espelho dizia aos embaixadores que o rei já não precisava de o comprar fora.
++ Coches que são palcos :: Em 1716, a embaixada de D. João V ao papa atravessou Roma com coches dourados, cheios de esculturas. Três deles estão no Museu Nacional dos Coches, em Lisboa. Eram palcos com rodas: a cidade inteira via o poder do rei a passar.
+
+@c-hc-luzes
++ Luzes com censura :: O marquês de Pombal reformou a Universidade de Coimbra em 1772, com laboratórios, observatório e jardim botânico. Mas criou também a Real Mesa Censória, que proibia livros de Voltaire e de Rousseau. Chama-se despotismo esclarecido: reformas de cima, sem as discutir.
++ Livres e iguais, menos alguns :: Em 1789, a França tinha pessoas escravizadas nas colónias. Em São Domingos, revoltaram-se em 1791. A escravatura foi abolida em 1794 e Napoleão repô-la em 1802. Dois anos depois, a colónia tornou-se independente: é o Haiti.
+
+@c-hc-neopint
++ Marat, pintado como um santo :: David era amigo de Marat e deu-lhe a pose dos mártires: corpo caído, luz de cima, silêncio. O braço lembra o de Cristo na Pietà de Miguel Ângelo. A carta na mão é de Charlotte Corday, que o matou. É propaganda, feita com as regras da pintura sagrada.
++ O branco custou a largar :: No século XIX, os arqueólogos encontraram restos de tinta em estátuas e templos gregos. Muita gente não quis acreditar, porque o branco já era sinal de bom gosto. Hoje há museus que mostram cópias pintadas ao lado das peças nuas.
+
+@c-hc-ferro
++ Era para desmontar :: A Torre Eiffel tinha licença para vinte anos. Antes de ela subir, escritores e pintores protestaram num jornal contra uma torre inútil e monstruosa. Salvou-se, em parte, porque servia de antena para a rádio. Hoje é a imagem de Paris.
++ A outra ponte do Porto :: A Ponte Luís I abriu em 1886 e é de Théophile Seyrig, que tinha trabalhado com Eiffel na D. Maria Pia. Tem dois tabuleiros, um para a cidade alta e outro para a ribeira. As duas pontes confundem-se muito: a de Eiffel só tinha comboio.
+
+@c-hc-pos
++ Vendeu só um quadro? :: É o que se conta de Van Gogh. Deve ter vendido mais alguns, mas poucos. A fama veio depois da morte, muito por trabalho da cunhada, Johanna van Gogh-Bonger: guardou os quadros, publicou as cartas e organizou exposições.
++ Seurat e o teu ecrã :: Seurat leu o químico Chevreul, que estudou como uma cor muda conforme a que tem ao lado. Pôs pontos de cor pura para o olho os juntar ao longe. Um ecrã faz parecido: com uma lupa, vês pontos vermelhos, verdes e azuis.
+
+@c-hc-cine
++ O comboio que assustou a sala :: Conta-se que o público fugiu ao ver o comboio dos Lumière vir na sua direção. Os historiadores acham que é lenda: não há notícias da época a confirmá-lo. É um bom exemplo de como um meio novo cria logo as suas histórias.
++ A mesma cara, três emoções :: Por volta de 1920, o russo Lev Kulechov juntou a cara de um ator, sempre igual, a um prato de sopa, a um caixão e a outra pessoa. O público viu fome, tristeza e desejo. A emoção estava no corte, e não na cara.
+
+@c-hc-modern
++ Ornamento e crime :: Por volta de 1910, o austríaco Adolf Loos defendeu, numa conferência com este nome, que enfeitar objetos de uso era desperdiçar trabalho e material. Exagerava de propósito. Mas a ideia de que a beleza está na forma, e não no enfeite, passou à geração seguinte.
++ A casa onde chovia :: A família Savoye queixou-se por carta de que entrava água pelo terraço e pelas janelas. A casa mais famosa do Movimento Moderno esteve quase a ser demolida. Desde 2016 é Património Mundial. Uma boa ideia pode ter problemas de obra.
+
+@c-hc-modpt
++ Trinta anos e uma gripe :: Amadeo morreu em outubro de 1918, aos 30 anos, com a gripe pneumónica. A família guardou as obras e, durante décadas, pouca gente as viu. Em 2016, o Grand Palais, em Paris, fez-lhe uma grande exposição, na cidade onde tinha trabalhado.
++ Contra o Dantas :: Em 1916, Almada publicou o Manifesto Anti-Dantas, a troçar de Júlio Dantas, um dos escritores mais aplaudidos do tempo. O alvo era um; o ataque era a uma cultura acomodada. Lê-lo em voz alta ajuda: foi escrito para isso, com gritos e tudo.
+
+@c-hc-consumo
++ Feito para durar pouco :: Em 1924, grandes fabricantes de lâmpadas combinaram que elas não passariam das mil horas. Chama-se obsolescência programada: fazer durar menos para vender outra vez. É uma boa pergunta para qualquer objeto de design: foi pensado para durar?
++ A Vénus dos trapos :: Em 1967, Michelangelo Pistoletto encostou uma Vénus clássica a um monte de roupa usada. De um lado, a beleza que se guarda nos museus; do outro, o que se deita fora. A Arte Povera diz muito com quase nada.
+
+@c-hc-arqcont
++ As cores do Pompidou :: Os tubos estão por fora e têm um código: azul para o ar, verde para a água, amarelo para a eletricidade e vermelho para as pessoas, nas escadas e elevadores. Com tudo na fachada, o interior fica livre para mudar as paredes a cada exposição.
++ Não foi só o museu :: O Guggenheim de Bilbau abriu em 1997, numa cidade que tinha perdido estaleiros e fábricas. Houve também metro novo, limpeza do rio e pontes. Quem copiou apenas o edifício vistoso ficou muitas vezes com a conta e sem visitantes.

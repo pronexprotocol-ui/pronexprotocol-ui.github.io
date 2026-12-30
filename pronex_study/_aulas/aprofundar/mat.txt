@@ -49,3 +49,119 @@
 @m-hora
 + Trabalho suplementar :: As horas a mais pagam-se com um acréscimo sobre o valor da hora. No Código do Trabalho, até 100 horas por ano, é de 25 % na primeira hora de um dia útil e de 37,5 % nas seguintes. Com 6 € por hora, dá 7,50 € e 8,25 €.
 + Quanto custa uma coisa em horas :: Divide o preço pelo que ganhas por hora, já sem descontos. Uns ténis de 90 €, a 5 € líquidos por hora, são 18 horas de trabalho. Não te diz se deves comprar. Diz-te o que estás a trocar.
+
+@m-ret
++ Porque existe a parcela a abater :: Sem ela, passar de uma linha de 10 % para outra de 20 % fazia-te perder dinheiro: 10 % de 1000 € são 100 €, e 20 % de 1001 € já eram 200,20 €. Com uma parcela de 100 €, a conta dá 100,20 €. Ganhas mais um euro e retêm-te mais 20 cêntimos.
++ Quando a conta dá negativo :: Com um salário baixo e vários dependentes, as parcelas podem ser maiores do que a multiplicação. Nesse caso, retém-se 0 €: a retenção nunca devolve dinheiro no recibo. O acerto faz-se na declaração do ano seguinte.
+
+@m-efet
++ Um aumento de 100 € :: Com 1500 €, na mesma linha e com os mesmos dados, retinhas 180,07 €. A taxa efetiva passava de 11,1 % para 12,0 %, e a marginal ficava igual. Quanto maior é o salário, menos pesa a parcela, que é fixa.
++ Que taxa responde a quê :: Se te oferecem um aumento, interessa a marginal: diz que parte do dinheiro a mais vai para o IRS. Se queres saber que parte do salário todo vai, interessa a efetiva. Num teste, procura a palavra que o enunciado usa.
+
+@m-irs
++ «Se subir de escalão, fico a perder» :: Não ficas. Com 12 000 € de coletável pagas 1800 €. Com 12 100 €, pagas 1800 + 100 × 0,22 = 1822 €. Ganhaste mais 100 € e pagaste mais 22 €. Só a parte que passa do limite leva a taxa nova.
++ Imposto progressivo :: A Constituição portuguesa manda que o imposto sobre o rendimento seja progressivo: quem ganha mais paga uma percentagem maior. No IVA, a taxa é igual para todos e pesa mais em quem gasta tudo o que ganha. São duas maneiras de repartir um imposto.
+
+@m-acerto
++ É bom receber muito? :: Um reembolso de 600 € parece sorte, mas são 50 € por mês que estiveram adiantados ao Estado sem render juros. Quem retém menos tem mais dinheiro todos os meses e um reembolso menor. No fim do ano, o imposto é o mesmo.
++ O que faz baixar a coleta :: Despesas de saúde, de educação, renda da casa e compras com fatura dão deduções. Tiram-se à coleta, e não ao rendimento: uma dedução de 100 € baixa o imposto em 100 €, se houver coleta para isso. Por isso se dá o número de contribuinte.
+
+@m-js
++ Quando o prazo vem em dias :: Com 90 dias, n = 90 ÷ 365 ≈ 0,247. Alguns contratos usam o ano comercial, de 360 dias, e então n = 0,25. A diferença é pequena, mas existe. Se o enunciado não disser nada, usa 365 e escreve-o na resposta.
++ Onde se encontra :: Num depósito que te paga o juro à parte, sem o juntar ao capital, recebes o mesmo todos os anos: é juro simples. O que se paga a mais por um atraso também costuma contar-se assim, dia a dia, sempre sobre a dívida inicial.
+
+@m-jsn
++ Quanto demora a dobrar :: No juro simples, dobrar é ter juro igual ao capital: r × n = 1. A 2 %, são 1 ÷ 0,02 = 50 anos; a 5 %, 20 anos. Não depende de quanto puseste. Serve para desconfiar de quem promete dobrar o dinheiro em dois anos.
++ Virar para a taxa :: A mesma fórmula dá r. 2500 € renderam 150 € em 3 anos: num ano, 50 €; e 50 ÷ 2500 = 0,02, ou seja, 2 %. Divide primeiro pelos anos, depois pelo capital, e confirma no fim com a conta direta.
+
+@m-jc
++ A regra dos 72 :: Para saber em quantos anos o dinheiro dobra, divide 72 pela taxa. A 6 %, são cerca de 12 anos: 1,06 elevado a 12 dá 2,01. A 3 %, cerca de 24. É uma aproximação, mas chega para apanhar um erro grande na calculadora.
++ O tempo conta mais do que a taxa :: 1000 € a 5 % durante 40 anos dão cerca de 7040 €. A 7 %, durante 20 anos, dão cerca de 3870 €: mais taxa, metade do tempo, e muito menos dinheiro. Nas dívidas acontece o mesmo, mas contra ti.
+
+@m-jck
++ E se fosse a toda a hora? :: 1 € a 100 % ao ano dá 2 €. Capitalizado todos os meses dá 2,61 €; todos os dias, 2,71 €. Por mais que partas o ano, nunca passa de 2,718…, o número e. Foi assim que Jacob Bernoulli deu com ele, em 1683.
++ Onde a diferença se nota :: No exemplo da aula, passar de anual para mensal deu só mais 3,56 € em dois anos. Com taxas altas é outra coisa: 15 % com capitalização mensal custa, na verdade, 16,1 % ao ano, porque 1,0125 elevado a 12 dá 1,161.
+
+@m-esf
++ De onde vem o limite :: O Banco de Portugal recomenda aos bancos um limite para a taxa de esforço, e já o mudou mais do que uma vez. Nos exercícios aparecem muitas vezes 30 % ou 35 %. Usa sempre o valor do enunciado, mesmo que conheças outro.
++ E se a prestação subir? :: Com taxa variável, a prestação muda quando os juros mudam. Com 1800 € de rendimento, passar de 540 € para 630 € leva a taxa de esforço de 30 % para 35 %. Por isso convém não ficar logo no limite: a folga é para isto.
+
+@m-max
++ Da prestação ao crédito :: Se ainda podes pagar 340 € por mês e o crédito dura 48 meses, pagas ao todo 340 × 48 = 16 320 €. Não é o que podes pedir: aí dentro já vão os juros. O valor pedido tem de ser mais baixo.
++ Quando dá negativo :: Rendimento de 1000 €, limite de 30 %, já paga 350 €. O máximo é 300 €, e 300 − 350 = −50. O sinal quer dizer que a família já passou o limite em 50 €. A resposta é: não pode assumir mais nenhuma prestação.
+
+@m-mtic
++ «Sem juros» e com custo :: Um telemóvel de 600 € em 12 prestações de 52 € dá um MTIC de 624 €: custa mais 24 €. O juro pode ser zero e o crédito não ser grátis, por causa das comissões. Multiplica sempre a prestação pelo número de meses.
++ Onde o encontras :: Antes de assinares, o banco tem de te dar uma ficha de informação normalizada, com a TAEG e o MTIC. A lei obriga, para poderes comparar propostas lado a lado. Podes levá-la para casa e decidir depois.
+
+@m-liq2
++ O que o recibo não mostra :: Além dos teus 11 %, a empresa entrega à Segurança Social 23,75 % sobre o salário. Numa base de 1200 €, são 285 €. Um trabalhador custa à empresa mais do que o bruto, e essa parte não está na coluna dos descontos.
++ Porque é que o subsídio fica de fora :: Até um certo valor por dia, fixado por lei, o subsídio de alimentação não paga IRS nem Segurança Social. Se passar desse valor, a parte a mais já desconta. Nos exercícios, o enunciado diz-te sobre o que se calcula.
+
+@m-orc
++ A regra 50-30-20 :: Há quem reparta o que entra em 50 % para o que é preciso, 30 % para o que se quer e 20 % para poupar. Com 1600 €, são 800, 480 e 320. É uma orientação: com as rendas altas, muita gente gasta mais de metade só na casa.
++ Despesas que não são todos os meses :: Um seguro de 360 € por ano pesa 30 € por mês. Se só o puseres no mês em que se paga, o orçamento parece folgado onze meses e falha no décimo segundo. Divide por 12 tudo o que é anual.
+
+@m-cred
++ A mesma dívida, mais tempo :: 5000 € em 60 prestações de 100 € custam 1000 €. Em 84 prestações de 78 €, pagas 6552 € e o custo sobe para 1552 €. A prestação desceu 22 €; o crédito ficou 552 € mais caro.
++ Pagar antes do fim :: A lei deixa-te pagar um crédito mais cedo, todo ou em parte, e poupas os juros que faltavam. Pode haver uma comissão, com um limite máximo. Faz as duas contas: os juros que não pagas e a comissão que pagas.
+
+@m-taeg
++ TAN de 0 % :: Um crédito pode anunciar TAN de 0 % e ter TAEG de 10 %, se cobrar comissões. Não é mentira: não há juros. Mas a TAEG conta tudo o que pagas a mais, venha de onde vier, e por isso tem de aparecer na publicidade.
++ E nos depósitos? :: Quando és tu a pôr o dinheiro no banco, as siglas mudam: TANB é a taxa antes do imposto e TANL depois. Com um imposto de 28 % sobre os juros, uma TANB de 2 % fica em 1,44 %.
+
+@m-stvar
++ Idade: discreta ou contínua? :: A idade é tempo, e o tempo mede-se: é contínua. Mas quase toda a gente a diz em anos completos, e assim parece discreta. Num teste, explica: é contínua, registada em anos. A justificação vale tanto como a palavra.
++ Para que serve saber o tipo :: É ele que decide o gráfico e as medidas. Barras separadas para qualitativas e discretas; histograma para contínuas agrupadas. Média, só com números que faça sentido somar: a média dos números das camisolas não quer dizer nada.
+
+@m-stpop
++ Mais de dois milhões de respostas erradas :: Em 1936, uma revista americana recebeu mais de dois milhões de respostas e previu que Roosevelt perdia. Ganhou por muito. Tinha perguntado sobretudo a quem tinha carro ou telefone, os mais ricos. Gallup acertou com uma amostra muito menor e mais bem escolhida.
++ Censo e sondagem :: Num censo pergunta-se a toda a gente: em Portugal, de dez em dez anos, o último em 2021. Uma sondagem pergunta a umas centenas ou a um milhar. É mais barata e mais rápida, mas traz uma margem de erro, que deve vir escrita.
+
+@m-stfr
++ Do círculo para as pessoas :: Num gráfico circular, 40 % sem o total não diz quantas pessoas são. Se foram 30, são 0,40 × 30 = 12. E a fatia tem 0,40 × 360 = 144 graus. Um gráfico que não diz o total esconde metade da informação.
++ Percentagens com poucas pessoas :: «50 % dos inquiridos» pode ser uma pessoa em duas. Com poucos dados, uma resposta muda tudo: em 4 pessoas vale 25 %; em 400, vale 0,25 %. Procura sempre o n, que costuma vir em letra pequena.
+
+@m-stfa
++ Contar pelo que falta :: «Pelo menos 1» faz-se mais depressa pelo contrário. Na tabela da aula, com pelo menos 1 irmão estão 25 − 6 = 19 pessoas, em vez de somares 11 + 5 + 3. Quando a frase junta muitas linhas, procura as poucas que ficam de fora.
++ Os percentis das crianças :: Estar no percentil 75 de altura quer dizer que 75 % das crianças da mesma idade medem o mesmo ou menos. É uma frequência acumulada. Não é uma nota: estar no 20 ou no 80 pode ser igualmente saudável.
+
+@m-stmoda
++ Quem precisa da moda :: Uma sapataria quer saber que número encomendar mais. A média, 39,7, não existe em caixa; a moda, 39, existe. Quando a resposta tem de ser um valor que se possa mesmo escolher, a moda é a medida mais útil.
++ Dois picos :: Se as alturas de um grupo têm dois valores muito frequentes e afastados, pode haver dois grupos misturados, como crianças e adultos. É um aviso: antes de calculares a média, vê se faz sentido juntar toda a gente.
+
+@m-stmedia
++ Os pesos de uma nota :: É a mesma conta. Testes com média 15, que valem 80 %, e participação com 18, que vale 20 %: 15 × 0,8 + 18 × 0,2 = 15,6. Os pesos fazem o papel da frequência, e por isso têm de somar 1.
++ De que nota preciso? :: Tens 12 e 14 em dois testes e queres média 14 nos três. A soma tem de ser 14 × 3 = 42, e já tens 26. Faltam 16. Pensa sempre na soma: a média é a soma repartida em partes iguais.
+
+@m-stmed
++ Salários: média ou mediana? :: Cinco pessoas ganham 900, 950, 1000, 1050 e 6100 €. A média é 2000 €, e quatro delas ganham cerca de metade disso. A mediana é 1000 €. Por isso, em salários e preços de casas, dá-se muitas vezes a mediana.
++ Com uma tabela :: Não é preciso escrever os dados todos. Com 25 pessoas, a posição é a 13.ª. Vai às acumuladas: 6, 17, 22, 25. A 13.ª pessoa já está dentro das 17, na linha do 1. A mediana é 1 irmão.
+
+@m-stagr
++ Porque é só aproximada :: Na classe [5, 10[ com 4 pessoas, faz-se de conta que todas têm 7,5. Se tivessem 5, 5, 6 e 6, a soma era 22, e não 30. Os erros de umas classes compensam os de outras, mas sem os dados não sabes o valor exato.
++ Quantas classes? :: Poucas classes escondem a forma dos dados; muitas deixam buracos. Uma regra simples é usar perto da raiz quadrada do número de dados: para 50, umas 7. Mudar a largura das classes pode mudar o que o gráfico parece dizer.
+
+@m-stquart
++ O Excel dá outro valor :: Há mais de uma regra para os quartis. No exemplo da aula, a função QUARTIL do Excel dá 5 e 11, em vez de 4,5 e 12. Nenhuma está errada. Nos testes, usa a regra das duas metades e mostra as contas.
++ Valores estranhos :: Uma regra comum diz que é atípico o que fica a mais de 1,5 × AIQ dos quartis. Na aula, 1,5 × 7,5 = 11,25, e 12 + 11,25 = 23,25. O 20 ainda cabe. Um 30 merecia ser confirmado: pode ser um erro ou uma história.
+
+@m-stdp
++ Porque se divide por n − 1 :: Numa amostra, as diferenças medem-se em relação à média dela própria, que fica sempre perto dos seus dados. O resultado saía pequeno demais, e dividir por n − 1 corrige isso. Com 3 dados nota-se muito; com 1000, quase nada.
++ Um e dois desvios :: Em dados com forma de sino, cerca de 68 % ficam a menos de um desvio-padrão da média e 95 % a menos de dois. Com média 12 e s = 2, quase todas as notas estão entre 8 e 16. Um 18 é raro.
+
+@m-sthist
++ Barras ou histograma? :: Num gráfico de barras há espaço entre elas e a ordem pode mudar: autocarro, carro, a pé. Num histograma encostam, porque uma classe acaba onde começa a outra, e a ordem é a dos números. Trocar os nomes custa pontos.
++ Classes de larguras diferentes :: Se uma classe for mais larga, a altura engana: o que conta é a área. Divide-se a frequência pela largura. 10 pessoas em [0, 10[ são 1 por unidade; 10 pessoas em [10, 15[ são 2. A segunda barra deve ser mais alta.
+
+@m-stbox
++ Comparar duas turmas :: Duas caixas na mesma escala, uma por cima da outra, mostram depressa qual tem a mediana mais alta e qual é mais irregular. A caixa mais curta é a da turma com notas mais parecidas. Quantos alunos tem cada uma, a caixa não diz.
++ O que fica escondido :: Dados muito diferentes podem dar a mesma caixa: um grupo espalhado por igual e outro com dois montes, por exemplo. A caixa mostra cinco números e cala o resto. Se puderes, olha também para o histograma.
+
+@m-stcorr
++ Quatro nuvens com o mesmo r :: Em 1973, Francis Anscombe fez quatro conjuntos de dados com as mesmas médias, o mesmo r (0,816) e a mesma reta. Desenhados, são muito diferentes: um é uma curva, e dois são estragados por um só ponto. Desenha antes de calcular.
++ Cegonhas e bebés :: Em 17 países da Europa, onde há mais cegonhas nascem mais bebés. Robert Matthews publicou-o em 2000, para mostrar o perigo. A explicação é o tamanho: um país maior tem mais de tudo. Procura sempre a terceira variável.
+
+@m-streg
++ O que a reta não acerta :: Um aluno estudou 4 horas e teve 14; a reta previa 12. A diferença, 2, chama-se resíduo. A melhor reta é a que torna mais pequena a soma dos quadrados dos resíduos. Daí o nome do método: mínimos quadrados.
++ Porque se chama regressão :: No século XIX, Francis Galton viu que pais muito altos têm filhos altos, mas em média menos altos do que eles. Chamou-lhe regressão. Também por isso, depois de um teste excecional, o seguinte costuma descer um pouco.

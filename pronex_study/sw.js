@@ -1,13 +1,14 @@
 /* PRONEX · Estudar · service worker
    Guarda a app no aparelho para funcionar sem internet. O modo de guardar está em comum/sw-apps.js, igual para as duas apps.
    Para publicar uma atualização corre-se `node fonte/_nao-publicar/versao.mjs X.Y.Z`, que muda o número em todos os sítios. */
-const NUMERO = '9.10.0';
+const NUMERO = '9.11.0';
 importScripts('../comum/sw-apps.js?v=' + NUMERO);
 // 8.4: este ficheiro está em /pronex/ (o endereço da app) e em /pronex_study/ (o antigo, para quem a instalou lá). Cada um tem a sua cópia.
 const ANTIGO = /\/pronex_study\/$/.test(new URL(self.registration.scope).pathname);
 const NOME = ANTIGO ? 'pronex-study-' : 'pronex-app-', MATERIAS = ANTIGO ? 'pronex-disc-' : 'pronex-materias-', DC = MATERIAS + NUMERO;
 // indispensável para abrir
 const FILES = [
+  './css/primeiro.css',
   './css/base.css',
   './css/app.css',
   '../comum/estilo.css',
@@ -19,6 +20,7 @@ const FILES = [
   './css/disciplinas.css',
   './js/guarda.js',
   '../comum/icones.js',
+  '../comum/depois.js',
   '../comum/movimento.js',
   '../comum/menu.js',
   '../comum/procurar.js',
@@ -30,6 +32,7 @@ const FILES = [
   '../comum/abertura.js',
   '../comum/sugestoes.js',
   './js/marca.js',
+  './js/00-matematica-tipos.js',
   './js/01-matematica-geradores.js',
   './js/02-matematica-formulas.js',
   './js/03-nucleo.js',

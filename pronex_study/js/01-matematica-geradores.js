@@ -1,23 +1,7 @@
 /* Pronex_Study · 01-matematica-geradores.js
-   Matemática: geradores de exercícios com números sempre novos (um por tipo de exercício).
+   Matemática: geradores de exercícios com números sempre novos (um por tipo de exercício). A lista dos tipos (TYPES) está em 00-matematica-tipos.js, pela mesma ordem.
    Os ficheiros js/01 a js/11 correm por esta ordem e partilham as mesmas variáveis globais (ver ESTRUTURA.md). */
 /*GEN-START*/
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function G(rng){return{
-  int:(a,b)=>a+Math.floor(rng()*(b-a+1)),
-  pick:a=>a[Math.floor(rng()*a.length)],
-  shuffle:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-};}
-const rnd=(x,d=2)=>{x=Number(x);if(!isFinite(x))return x;const s=Math.abs(x).toPrecision(12);return Math.sign(x)*Number(Math.round(Number(s+'e'+d))+'e-'+d);};
-const nf=(x,d=2)=>rnd(x,d).toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d});
-const ni=x=>Number(x).toLocaleString('pt-PT',{maximumFractionDigits:0});
-const eur=x=>nf(x)+' €';
-const pc=(x,d=1)=>nf(x,d)+'%';
-const r2=x=>rnd(x,2);
-const dec=x=>String(+x.toFixed(6)).replace('.',',');
-const fq=x=>Math.abs(x-Math.round(x))<1e-9?ni(Math.round(x)):nf(x,1);
-const T=(head,rows)=>'<div class="tbl" tabindex="0" role="region" aria-label="Tabela"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
-  rows.map(r=>'<tr>'+r.map((c,i)=>i===0?'<td class="l"><b>'+c+'</b></td>':'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 function opts(g,correct,dist,fb){
   const out=[correct];
   for(const d of dist){if(out.length>=4)break;if(d!=null&&!out.includes(d))out.push(d);}
@@ -127,7 +111,7 @@ function jcK(g,k){const J=jcGen(g),r=J.rr/100,Cf=r2(J.C*Math.pow(1+r/k,k*J.n));
     s:['k = '+k+' (capitalização '+KN[k]+')','Taxa por período = '+dec(r)+' ÷ '+k+(Number.isInteger(rnd(r/k*1e6,6))&&String(rnd(r/k,6)).length<9?' = ':' ≈ ')+dec(r/k),'Expoente = k × n = '+k+' × '+J.n+' = '+k*J.n,'Cf = '+eur(J.C)+' × (1 + '+dec(r)+' ÷ '+k+')^'+k*J.n+' ≈ '+eur(Cf)],
     trap:'Com capitalização '+KN[k]+' mudas DUAS coisas: a taxa (r ÷ '+k+') e o expoente ('+k+' × n). Mudar só uma dá um valor errado que também aparece nas opções.'};}
 
-const TYPES=[
+const GMAT=[
  {t:'Eleições',n:'Votos validamente expressos',h:'vve',g:g=>{const e=elec(g);const {o,a}=opts(g,ni(e.VVE),[ni(e.V),ni(e.V-e.b),ni(e.I-e.b-e.n),ni(e.V-e.n)],k=>ni(e.VVE+k*7));
    return{c:e.c,q:'Quantos votos foram validamente expressos?',o,a,s:['VVE = votantes − brancos − nulos',ni(e.V)+' − '+ni(e.b)+' − '+ni(e.n)+' = '+ni(e.VVE),'Confirmação: '+e.cand.map(x=>ni(x.v)).join(' + ')+' = '+ni(e.VVE)+' ✓'],trap:'Parte dos votantes (não dos inscritos) e tira brancos E nulos.'};}},
  {t:'Eleições',n:'Percentagem de abstenção',h:'abst',g:g=>{const e=elec(g),ab=(e.I-e.V)/e.I*100;const {o,a}=opts(g,pc(ab),[pc(e.V/e.I*100),pc((e.I-e.V)/e.V*100),pc((e.I-e.VVE)/e.I*100)],k=>pc(ab+k*1.3));
@@ -228,7 +212,7 @@ const TYPES=[
    return{c,q:'Qual é a proposta mais favorável?',o,a,s:['A TAEG inclui juros + comissões + seguros + impostos = custo total','Para comparar propostas usa-se a TAEG','Menor TAEG: Proposta '+lowTAEG],trap:'Não escolhas pela TAN: ela só mostra os juros. Quem decide é a TAEG.'};}}
 ];
 function P_ok(){return true;}
-TYPES.push(
+GMAT.push(
  {t:'Finanças',n:'Recibo com seguro de saúde',pri:1,h:'liq2',g:(g,n)=>{const B=g.int(90,190)*10+g.pick([0,0,5]),hasS=g.int(0,2)>0,d=g.int(50,75)/10,dias=g.int(19,22),ti=g.pick([6,7.5,8,9,10,11]),ts=g.pick([2,3,4]);
    const sub=hasS?r2(d*dias):0,bruto=r2(B+sub),ss=r2(B*0.11),irs=r2(B*ti/100),seg=r2(B*ts/100),desc=r2(ss+irs+seg),liq=r2(bruto-desc);
    const rows=[['Salário base',eur(B),'']];if(hasS)rows.push(['Subsídio de alimentação ('+eur(d)+' × '+dias+' dias)','?','']);
@@ -259,7 +243,7 @@ TYPES.push(
    const {o,a}=opts(g,ans,rates.filter(x=>x!==ans),()=>null);
    return{c:R.c,q:'Qual é a taxa marginal máxima a aplicar a este salário?',o,a,s:['Desce a coluna "Até" e para na 1.ª linha maior que '+eur(R.SB),'Linha "Até '+eur(R.row.hi)+'" → '+pc(R.row.tx,2)],trap:'Não escolhas a linha de baixo: o salário tem de caber ATÉ ao limite da linha.'};}}
 );
-TYPES.push(
+GMAT.push(
  {t:'Eleições',n:'Método de Condorcet',pri:1,h:'cond',g:g=>{
    const wantNone=g.int(0,4)===0;let cols,res,w;
    for(let tries=0;tries<60;tries++){cols=prefGen(g,3,g.int(3,4),3,40,i=>true,null).cols;
@@ -430,7 +414,7 @@ function st_bivR(g,B){const W=ST_RW[B.cat];let best=null,bd=1e9;
 const st_eq=(a,b)=>'ŷ = '+st_m(nf(a,2))+'x '+(b<0?'− ':'+ ')+nf(Math.abs(b),2);
 
 /* ======================= TIPOS DE EXERCÍCIO ======================= */
-TYPES.push(
+GMAT.push(
  {t:'Estatística',n:'Tipos de variáveis',h:'stvar',g:(g,n)=>{const ks=['qual','disc','cont'],K=ks[n%3],oth=ks.filter(k=>k!==K);
    const ok=g.pick(ST_VARS[K]),d=g.shuffle([g.pick(ST_VARS[oth[0]]),g.pick(ST_VARS[oth[1]]),...g.shuffle(ST_VARS[oth[g.int(0,1)]]).slice(0,2)]);
    const {o,a}=opts(g,ok,d,()=>null);const cls=x=>ks.find(k=>ST_VARS[k].includes(x));
@@ -600,5 +584,8 @@ function st_help(){return{
    vars:[[V('a',2),'declive: variação média de y por cada unidade de x'],[V('b',3),'ordenada na origem: ŷ quando x = 0'],[V('ŷ',1),'valor previsto']],
    steps:['Para prever: substitui x na equação.','Para interpretar o declive: «por cada unidade a mais de x, ŷ aumenta (ou diminui) |a|».','Só faz sentido prever dentro do intervalo dos dados.'],trap:'Trocar o declive com a ordenada na origem.',calc:'a×x+b'}
 };}
+
+/* se este ficheiro chegar depois das fórmulas (falhou e foi pedido outra vez), junta-lhes as de Estatística */
+if(typeof HELP!=='undefined')Object.assign(HELP,st_help());
 
 /*GEN-END*/

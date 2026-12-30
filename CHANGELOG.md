@@ -3,6 +3,17 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.11 · POR-PUBLICAR · abre mais depressa, e três matérias com esquema em todas as aulas (Study 9.11.0, Freelancer 9.11.0)
+Pontos 149, 150 e 151 da lista das 200 coisas, e mais uma parte do 56 e do 57. Os dados de quem já usa a app não mudaram: nenhuma chave nova, os ids são os mesmos, os tipos de Matemática têm a mesma ordem e um tópico já concluído continua concluído.
+- **O primeiro ecrã descarrega menos.** Estudar pedia 480 KB para abrir (comprimidos); pede 298, e Trabalhos passou de 318 para 253. Num telemóvel fraco com 4G lento (simulado, mediana de três aberturas), a primeira visita a Estudar responde aos 2,8 s em vez de 3,8, e a Trabalhos aos 2,4 em vez de 2,9; quem já lá esteve continua a abrir em cerca de meio segundo. O resto vem a seguir (`comum/depois.js`). Um toque dado antes disso fica guardado e faz-se quando chega; se um ficheiro falhar, pede-se outra vez, e se continuar a falhar a app diz porquê.
+- **Os exercícios de Matemática** só se descarregam depois do primeiro ecrã. A lista dos tipos ficou à parte (`00-matematica-tipos.js`); comparei 2820 exercícios com os da versão anterior e são iguais.
+- **Os estilos do primeiro ecrã** estão numa folha pequena (`css/primeiro.css`, 13 KB em vez de 76), que se faz com `primeiro-css.mjs`. O ensaio `depois.mjs` confirma, ponto a ponto da imagem, que nada muda quando as folhas inteiras chegam.
+- **Esquemas e «Aprofundar».** História da Cultura e das Artes e Matemática têm os dois em todas as aulas; Psicologia já tinha o segundo e passa a ter um esquema em todas. São 236 esquemas (eram 133) e 236 aulas com «Aprofundar» (eram 178).
+- Nos esquemas, um número já não se separa do «€» ou do «%», o remate tem espaço por cima e as árvores acabam sem um risco solto. Corrigido em Matemática: a taxa efetiva nunca passa da marginal (dizia-se que era sempre mais baixa, o que falha quando não há parcela a abater).
+- Corrigido: a aula de cinema dizia que o comboio dos Lumière passou na primeira sessão, em dezembro de 1895; foi mostrado umas semanas depois.
+- O tamanho total do código subiu 35 KB sem compressão em cada app, porque a folha pequena repete regras que também estão nas folhas inteiras. Por isso o limite do `link-demo.mjs` passou de 995 para 1035 KB; o que conta para abrir desceu, e o limite do `orcamento.mjs` mede isso (320 KB).
+- Para quem mexe no código: `medir.mjs` mede a abertura num telemóvel fraco simulado, com HTTP/2 e gzip, e compara versões.
+
 ## site-v9.10 · 29-12-2026 · um esquema nas aulas, imagens do Blender e 30 casos por matéria (Study 9.10.0, Freelancer 9.10.0)
 Pontos 55, 74 e 196 da lista das 200 coisas, e parte do 56 e do 57. Os dados de quem já usa a app não mudaram: nenhuma chave nova, os ids são os mesmos e um tópico já concluído continua concluído.
 - **Um esquema por aula, nos primeiros tópicos de cada matéria.** 133 esquemas, de doze formas, desenhados com texto a sério (`pronex_study/js/esquema.js`, textos em `_aulas/esquemas/`). «Tapar os nomes» esconde as palavras, para a pessoa as dizer de memória. **Ensaio novo:** `esquemas.mjs`.

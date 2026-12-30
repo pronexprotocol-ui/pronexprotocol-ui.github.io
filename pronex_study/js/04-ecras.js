@@ -32,7 +32,7 @@ function renderChrome(){
 // um ecrã que não existe nunca deixa a página vazia: volta-se a Hoje e o erro segue para o relatório
 function go(v){if(!document.querySelector('[data-view="'+v+'"]')){const e=new Error('ecrã desconhecido: '+v);setTimeout(()=>{throw e;});v='study';}view=v;document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);document.body.classList.toggle('playing',v==='play');if(v!=='play')closePanel();refresh();if(typeof appBar==='function')appBar();window.scrollTo(0,0);}
 pxMenu.abrir=v=>{if(v==='aprender')AULAS.doMenu();go(v);};
-addEventListener('hashchange',()=>{if(abrirMorada(location.hash))return;const v=ecraDaMorada(location.hash);if(v&&v!==menuV())go(v);});
+addEventListener('hashchange',()=>pxDepois.pronto.then(()=>{if(abrirMorada(location.hash))return;const v=ecraDaMorada(location.hash);if(v&&v!==menuV())go(v);}));
 function refresh(){renderChrome();({home:renderHome,aprender:()=>{if(typeof AULAS!=='undefined')AULAS.desenhar();},pratica:()=>{if(typeof renderPratica==='function')renderPratica();},study:renderStudy,module:renderModule,comm:renderComm,profile:renderProfile,play:renderPlay})[view]();}
 function avatar(nick,cor,size,foto){const ini=String(nick||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()||'?';const f=typeof safeImg==='function'?safeImg(foto):'';return'<span class="avatar '+(size||'')+' g'+((cor|0)%12)+(f?' ph':'')+'">'+(f?'<img src="'+f+'" alt="">':esc(ini))+'</span>';}
 
@@ -460,7 +460,7 @@ dB.onclick=()=>{deg=true;dB.setAttribute('aria-pressed','true');rB.setAttribute(
 rB.onclick=()=>{deg=false;rB.setAttribute('aria-pressed','true');dB.setAttribute('aria-pressed','false');live();};
 
 /* ================= App instalável: instalação e atualizações ================= */
-const APP_VERSION='9.10.0';
+const APP_VERSION='9.11.0';
 let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];

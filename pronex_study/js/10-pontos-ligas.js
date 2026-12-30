@@ -252,7 +252,7 @@ const X17=(()=>{
       if(!e.state&&location.hash){if(o)closeOverlay(o);return;}/* 6.0: é um endereço novo (#ranking…), não o botão «voltar»: quem o abre é o hashchange */
       if(o){closeOverlay(o);}
       else if(view==='disc'&&window.XD&&XD.back&&XD.back()){}
-      else if(view==='aprender'&&AULAS.voltar()){}
+      else if(view==='aprender'&&typeof AULAS!=='undefined'&&AULAS.voltar()){}
       else if(view==='play'){go(st.sess&&st.sess.from?st.sess.from:'home');}
       else if(view!=='home'){go(view==='module'?'study':'home');}
       else{/* no Início: deixa sair à segunda */return;}

@@ -69,5 +69,5 @@
     };
   }
   /* 5.0: quem chega por um endereço direto (#disciplina/psicologia, #procurar) abre logo nesse sítio, se já tem perfil */
-  try { if (hasProfile) abrirMorada(location.hash); } catch (e) { }
+  pxDepois.pronto.then(() => { try { if (hasProfile) abrirMorada(location.hash); } catch (e) { } });   // 9.11: uma aula ou uma prova precisam do código que chega a seguir
 })();

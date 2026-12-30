@@ -1,14 +1,16 @@
 /* PRONEX · Trabalhos · service worker: guarda a app para abrir sem internet. O modo de guardar está em comum/sw-apps.js, igual para as duas apps.
    Para publicar uma versão nova: `node fonte/_nao-publicar/versao.mjs X.Y.Z`. */
-const NUMERO = '9.10.0';
+const NUMERO = '9.11.0';
 importScripts('../comum/sw-apps.js?v=' + NUMERO);
 const FILES = [
+  'css/primeiro.css',
   'css/app.css',
   '../comum/estilo.css',
   'css/marca.css',
   '../comum/pronex.css',
   'js/guarda.js',
   '../comum/icones.js',
+  '../comum/depois.js',
   '../comum/movimento.js',
   '../comum/menu.js',
   '../comum/procurar.js',

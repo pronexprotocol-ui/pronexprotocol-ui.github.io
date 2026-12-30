@@ -94,3 +94,281 @@ Como responde o cuidador
 - Segura | repara nos sinais e responde bem
 - Evitante | rejeita ou ignora o pedido de conforto
 - Ambivalente | umas vezes responde, outras não
+
+@c-ps-dev-piaget linha Os quatro estádios, sempre por esta ordem
+0 a 2 anos | Sensório-motor | conhece pela ação; permanência do objeto
+2 a 7 anos | Pré-operatório | símbolos e linguagem; egocêntrico, sem conservação
+7 a 11 anos | Operações concretas | lógica sobre situações reais
+A partir dos 11 ou 12 | Operações formais | hipóteses e ideias abstratas
+
+@c-ps-dev-erikson cruz Os quatro estatutos de Marcia
+Explorou | Não explorou
+Comprometeu-se | Não se comprometeu
+Identidade adquirida | explorou e escolheu
+Adoção | escolheu sem explorar
+Moratória | está a explorar
+Difusão | nem explora nem se compromete
+
+@c-ps-per-freud arvore Defesas mais pedidas
+Mecanismos de defesa | todos inconscientes
+- Recalcamento | afastar da consciência o que perturba
+- Racionalização | dar uma razão aceitável ao que magoa
+- Projeção | atribuir a outros o que não aceitamos em nós
+- Sublimação | canalizar um impulso para algo valorizado
+- Negação | recusar reconhecer a realidade
+- Deslocamento | descarregar noutro alvo
+
+@c-ps-dev-bronf estratos Cinco sistemas, do mais largo ao mais próximo
+Cronossistema | o tempo e as mudanças da vida
+Macrossistema | a cultura, as leis e os valores
+Exossistema | contextos em que não participa, mas que a afetam
+Mesossistema | ligações entre microssistemas
+Microssistema | família, escola, amigos: onde participa
+
+@c-ps-social lados Duas socializações
+Primária | Secundária
+Sobretudo na família | Escola, amigos, trabalho, meios de comunicação
+Aprender a falar e a agradecer | Aprender as regras de um hospital ou de um país novo
+
+@c-ps-cultura lados Dois olhares para o mesmo costume
+Etnocentrismo | Relativismo cultural
+Julga pela sua própria cultura | Pergunta que sentido tem para quem o vive
+«Que falta de educação» | «Que regras tem este modo de comer?»
+
+@c-ps-impress fluxo Uma expectativa que se cumpre
+Expectativa | dizem aos professores que certos alunos vão progredir
+Tratamento diferente | mais atenção e mais oportunidades
+Resultado | vários progridem mais
+= Os alunos tinham sido escolhidos ao acaso.
+
+@c-ps-atitude arvore Três palavras que se confundem
+Perante um grupo
+- Estereótipo | uma crença: o que penso deles
+- Preconceito | uma atitude, com emoção: o que sinto por eles
+- Discriminação | um comportamento: o que lhes faço
+
+@c-ps-confor lados Dois estudos
+Sherif | Asch
+Um ponto de luz que parece mexer-se | Comparar o comprimento de linhas
+Situação ambígua | Situação clara
+Influência informativa | Influência normativa
+O grupo cria uma norma | Muitos seguem a maioria errada
+
+@c-ps-obed lados Ordem ou exemplo?
+Obediência | Conformismo
+Segue uma ordem | Segue um grupo
+De alguém com autoridade | De pessoas iguais, que não mandam
+É explícita | Quase nunca se reconhece
+
+@c-ps-ajuda fluxo Pedir ajuda no meio da multidão
+Escolhe uma pessoa | «o senhor de casaco azul»
+Diz o que é preciso | «ligue para o 112»
+A responsabilidade passa a ter dono | e a situação deixa de ser ambígua
+
+@c-ps-confl fluxo Robbers Cave, em três fases
+Dois grupos | cada um cria a sua identidade
+Competição | prémios só para um: insultos e hostilidade
+Objetivo comum | problemas que só os dois juntos resolvem: a hostilidade desce
+
+@c-ps-his-escolas arvore O que cada escola quis estudar
+Escolas de psicologia
+- Estruturalismo | as sensações, por introspeção
+- Funcionalismo | para que serve a consciência
+- Behaviorismo | só o comportamento que se observa
+- Gestalt | o todo, que não se reduz às partes
+- Humanismo | a pessoa livre, que tende a crescer
+- Cognitivismo | o que se processa entre o estímulo e a resposta
+
+@c-ps-met-experimental fluxo Uma experiência, passo a passo
+Ao acaso | distribuem-se as pessoas por dois grupos
+Variável independente | só um grupo recebe o método novo
+Tudo o resto igual | professor, tempo e matéria
+Variável dependente | compara-se a nota no teste final
+
+@c-ps-met-correl escala O que o coeficiente diz
+Uma sobe, a outra desce | Sobem juntas
+−0,80 | relação forte, em sentidos opostos
+0 | não há relação linear
++0,50 | relação mais fraca do que −0,80, no mesmo sentido
+
+@c-ps-est-descritiva arvore Três maneiras de dizer o centro
+Medidas centrais
+- Média | usa todos os valores; os extremos puxam-na
+- Mediana | o valor do meio, depois de ordenar
+- Moda | o valor mais frequente
+
+@c-ps-neu-exec arvore Três tipos de atenção
+Atenção
+- Seletiva | escolher um estímulo e ignorar os outros
+- Sustentada | mantê-la durante muito tempo
+- Dividida | repartir por duas tarefas, com perda nas duas
+
+@c-ps-per-humanista lados A distância entre o que sou e o que queria ser
+Congruência | Incongruência
+Self real e self ideal próximos | Self real e self ideal afastados
+A experiência bate certo com a imagem de si | Ansiedade e baixa autoestima
+
+@c-ps-per-tracos arvore Os cinco grandes fatores
+Personalidade | cada pessoa tem um grau em todos
+- Abertura à experiência | ideias e coisas novas
+- Conscienciosidade | organização e persistência
+- Extroversão | virada para os outros
+- Amabilidade | cooperar e confiar
+- Neuroticismo | tendência para emoções negativas
+
+@c-ps-ava-inteligencia escala Ler um QI nas escalas de Wechsler
+Abaixo da média | Acima da média
+85 | um desvio-padrão abaixo
+100 | a média
+115 | um desvio-padrão acima: entre 85 e 115 estão cerca de 68 %
+130 | dois desvios-padrão acima: só cerca de 2 % passam daqui
+
+@c-ps-pat-semiologia lados Quatro palavras, duas a duas
+Há um estímulo? | A pessoa duvida?
+Ilusão: há, mas é mal interpretado | Obsessão: reconhece que é exagerada
+Alucinação: não há nenhum | Delírio: nenhuma prova a demove
+
+@c-ps-cli-normal arvore Quatro critérios, usados em conjunto
+Comportamento anormal
+- Estatístico | é raro; mas um génio também é
+- Normas sociais | foge às regras; mas elas mudam
+- Sofrimento | a pessoa sofre; mas nem sempre
+- Prejuízo | atrapalha a vida, os estudos ou as relações
+
+@c-ps-cli-ansdep ciclo Porque o medo não passa
+Tenho medo | de falar em público
+Evito | falto à apresentação
+Sinto alívio | é reforço negativo
+Não descubro que correria bem | e o medo fica igual ou maior
+
+@c-ps-cli-trauma arvore Quatro grupos de sintomas, há mais de um mês
+Stress pós-traumático
+- Reviver | pesadelos, flashbacks
+- Evitar | lugares, conversas, recordações
+- Pensamento e humor | culpa, afastamento, falta de interesse
+- Hiperativação | sobressalto, irritabilidade, insónia
+
+@c-ps-cli-psicose lados A mais e a menos
+Sintomas positivos | Sintomas negativos
+Experiências a mais | Capacidades que faltam
+Alucinações e delírios | Pouca expressão emocional
+Discurso desorganizado | Pouca iniciativa e isolamento
+
+@c-ps-cli-terap arvore Onde cada abordagem procura
+Psicoterapias
+- Psicodinâmica | conflitos inconscientes e o passado
+- Cognitivo-comportamental | pensamentos e comportamentos de agora
+- Centrada no cliente | empatia, autenticidade e aceitação
+- Sistémica | o funcionamento da família
+
+@c-ps-tcc-modelo fluxo O modelo ABC de Ellis
+A: acontecimento | 7 no teste
+B: crença | «sou incapaz» ou «preparei-me mal»
+C: consequência | desânimo, ou mudar de método
+= É B, e não A, que explica C.
+
+@c-ps-tcc-distor arvore As distorções mais pedidas
+Distorções cognitivas
+- Tudo-ou-nada | só há extremos
+- Generalização | de um caso conclui-se sempre ou nunca
+- Leitura da mente | adivinhar o que pensam de nós
+- Filtro mental | ver só o lado mau
+- Catastrofização | contar com o pior
+- Personalização | achar que é por nossa causa
+
+@c-ps-tcc-tecnicas fluxo Uma escada de exposição
+Em frente ao elevador | o degrau menos temido
+Entrar com a porta aberta | só se sobe quando a ansiedade desce
+Subir um andar acompanhado | sem fugir a meio
+Subir sozinho | o degrau mais temido
+
+@c-ps-cli-stress fluxo Selye: três fases
+Alarme | o corpo prepara-se para lutar ou fugir
+Resistência | adapta-se e aguenta
+Exaustão | os recursos acabam e a saúde ressente-se
+
+@c-ps-neu-lesoes lados Duas afasias
+Afasia de Broca | Afasia de Wernicke
+Percebe bem | Compreende mal
+Fala com esforço, em frases curtas | Fala com fluência, mas com pouco sentido
+
+@c-ps-ver-lesoes fluxo Do sintoma à lesão
+O que se perdeu | não mexe o braço direito
+O que ficou igual | sente o braço e fala bem
+Que zona explica as duas coisas | a faixa do movimento
+De que lado | o contrário ao do sintoma: hemisfério esquerdo
+
+@c-ps-edu-estudo linha Dez dias até ao teste
+Dias 1 a 4 | Um tema por dia | ler, fechar o caderno e escrever o que se lembra
+Dias 5 a 8 | Perguntas misturadas | insistir no que falhou
+Dia 9 | Teste completo | com tempo
+Dia 10 | Rever só os erros | e dormir bem
+
+@c-ps-edu-motiv lados Duas explicações para a mesma nota
+«Sou burro» | «O método não serviu»
+Causa interna | Causa interna
+Estável | Instável: pode mudar
+Não depende de mim | Depende de mim
+Desiste | Muda o método
+
+@c-ps-org-motiv lados Os dois fatores de Herzberg
+Higiénicos | Motivadores
+Salário, condições, chefia | Realização, reconhecimento, responsabilidade
+Se faltam, há insatisfação | Criam satisfação
+Se existem, só a evitam | Vêm do próprio trabalho
+
+@c-ps-org-lider arvore Os três estilos de Lewin
+Liderança
+- Autoritário | produz com o líder presente; cai quando ele sai
+- Democrático | bom rendimento, e continua sem o líder
+- Permissivo | pouco rendimento e desorganização
+
+@c-ps-for-testemunho fluxo Três momentos em que a memória falha
+Aquisição | luz, distância, stress, foco na arma
+Retenção | o tempo e o que se ouve depois
+Recuperação | a forma da pergunta
+
+@c-ps-for-entrevista fluxo Do mais livre ao mais fechado
+Relato livre | sem interromper
+Perguntas abertas | «o que aconteceu depois?»
+Perguntas fechadas | só no fim, se for preciso
+= As sugestivas evitam-se sempre: trazem a resposta dentro.
+
+@c-ps-for-avaliacao lados Dois papéis que não se misturam
+Clínico | Perito
+Trabalha para o bem-estar do cliente | Responde a perguntas do tribunal
+Sigilo | O que apura vai para o relatório
+Relação de confiança | Imparcial, e avisa disso o avaliado
+
+@c-ps-for-mentira fluxo Dificultar para perceber
+Mentir dá mais trabalho | inventar, manter a história, controlar a expressão
+Aumenta-se a dificuldade | contar do fim para o princípio
+Olha-se para o conteúdo | menos pormenores e mais erros, e não os gestos
+
+@c-ps-for-risco lados O que não muda e o que pode mudar
+Fatores estáticos | Fatores dinâmicos
+Idade do primeiro crime, antecedentes | Drogas, desemprego, companhias, impulsividade
+Ajudam a prever | Dizem onde intervir
+
+@c-ps-jus-imput soma Só com os dois elementos
+Biopsicológico | existe uma anomalia psíquica
+Normativo | por causa dela, não avalia o ato ou não se controla
+= Inimputável | medida de segurança, e não pena
+
+@c-ps-jus-jovens linha Três idades, três respostas
+Menos de 12 anos | Proteção | comissão de proteção de crianças e jovens
+Dos 12 aos 16 | Lei Tutelar Educativa | medidas para educar para o direito
+A partir dos 16 | Responsabilidade penal | responde perante a lei penal
+
+@c-ps-jus-vitima arvore O que prende quem é vítima
+Porque não denuncia nem sai
+- Medo | de represálias
+- Dependência | económica, e os filhos
+- Isolamento | e vergonha
+- Esperança | de que mude
+
+@c-ps-eti-codigo fluxo Quebrar o sigilo, passo a passo
+Há perigo sério e iminente? | só nesse caso
+Há outra forma de o evitar? | tenta-se primeiro com o cliente
+Transmite-se só o necessário | a quem pode impedir o dano
+Informa-se o cliente | sempre que possível

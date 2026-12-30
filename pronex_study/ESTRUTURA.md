@@ -27,6 +27,7 @@ Por isso a ordem conta, e um ficheiro pode usar o que os anteriores definiram.
 
 | Ficheiro | Para que serve |
 |---|---|
+| `primeiro.css` | 9.11: as regras que o primeiro ecrã usa, tiradas das folhas todas por `fonte/_nao-publicar/primeiro-css.mjs`. Nunca se edita à mão; volta a fazer-se sempre que se mexe num `.css` |
 | `base.css` | Tipos de letra e a primeira camada de estilos |
 | `nova.css` | Sistema visual atual (1.31+): cores, botões, superfícies, Início, disciplina, exercício, ranking, Nex, painel |
 | `disciplinas.css` | Trilho, sessão de exercícios e correção das disciplinas (até à 7.0 estes estilos eram postos na página por `js/disciplinas.js`) |
@@ -40,7 +41,9 @@ Os ícones vêm todos de `../comum/icones.js` (`pxIco`, ou `IC.<nome>` em `03-nu
 
 | Ficheiro | Área |
 |---|---|
-| `01-matematica-geradores.js` | Matemática: geradores dos exercícios com números novos (`TYPES`) |
+| `../comum/depois.js` | 9.11: pede, depois do primeiro ecrã, os ficheiros escritos na etiqueta dele (`data-js`, no `index.html`) e as folhas com `data-depois`. `pxDepois.pronto` cumpre-se quando está tudo cá; um toque dado antes fica guardado |
+| `00-matematica-tipos.js` | Matemática: contas de números e a lista dos tipos de exercício (`TYPES`), que o primeiro ecrã usa |
+| `01-matematica-geradores.js` | Matemática: quem faz os exercícios com números novos (`GMAT`, pela mesma ordem de `TYPES`). Descarrega-se depois |
 | `02-matematica-formulas.js` | Matemática: cartões de fórmula e ajudas passo a passo (`HELP`, `helpCard`) |
 | `03-nucleo.js` | Estado da app, histórico, ligação ao Firebase, conquistas, histórico de versões (`CHANGELOG`), conversa guardada do Nex e mensagens de crise |
 | `04-ecras.js` | Navegação e ecrãs base: Início, treino de Matemática, Turma, Perfil. **`APP_VERSION` está aqui** |

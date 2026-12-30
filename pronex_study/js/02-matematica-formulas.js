@@ -50,7 +50,7 @@ const HELP={
    steps:['Escolhe a linha: a 1.ª cujo "Até" é maior que o salário.','Multiplica o salário pela taxa dessa linha.','Tira a parcela a abater.','Tira 21,43 € por cada dependente.'],trap:'Fazer só a multiplicação, ou contar mal os dependentes.'},
  efet:{n:'Taxa efetiva de retenção',t:'Finanças',f:ln('taxa efetiva','=',F(V('r',1),V('SB',2)),'× 100'),
    vars:[[V('r',1),'valor retido (já com as parcelas)'],[V('SB',2),'salário bruto']],
-   steps:['Calcula r com a tabela (multiplicação e duas subtrações).','Divide r pelo salário e multiplica por 100.'],trap:'Responder com a taxa marginal da tabela. A efetiva é sempre mais baixa.'},
+   steps:['Calcula r com a tabela (multiplicação e duas subtrações).','Divide r pelo salário e multiplica por 100.'],trap:'Responder com a taxa marginal da tabela. A efetiva nunca passa dela.'},
  irs:{n:'IRS anual: coleta líquida',t:'Finanças',f:lb('1. Rendimento coletável')+ln(V('bruto anual',1),'− 4587,09')+lb('2. Coleta')+ln(V('limite anterior',2),'×',V('taxa MÉDIA anterior',3),'+','(coletável −',V('limite anterior',2)+')','×',V('taxa MARGINAL tua',4))+lb('3. Coleta líquida')+ln('Coleta − deduções')+
    '<div class="tbl" tabindex="0" role="region" aria-label="Tabela" style="margin:0"><table class="mini"><thead><tr><th>Escalão</th><th>Até</th><th>Marginal</th><th>Média</th></tr></thead><tbody><tr><td class="l"><b>Anterior</b></td><td class="hl1">limite anterior</td><td>—</td><td class="hl1">usa esta</td></tr><tr><td class="l"><b>O teu</b></td><td>—</td><td class="hl2">usa esta</td><td>—</td></tr></tbody></table></div>',
    vars:[[V('limite anterior',2),'fim do escalão de cima'],[V('taxa MÉDIA anterior',3),'coluna Média, linha de cima'],[V('taxa MARGINAL tua',4),'coluna Marginal, a tua linha']],
@@ -96,7 +96,7 @@ const HELP={
    vars:[[V('TAN',1),'taxa anual nominal'],[V('TAEG',4),'taxa anual de encargos efetiva global']],
    steps:['Lê a pergunta: prestação mais baixa ou proposta mais favorável?','Prestação → menor TAN.','Mais favorável / mais barata no total → menor TAEG (ou menor MTIC).'],trap:'Escolher a mais favorável pela TAN.'}
 };
-Object.assign(HELP,st_help());
+if(typeof st_help==='function')Object.assign(HELP,st_help());
 function helpCard(id){const h=HELP[id];if(!h)return'';
   return '<div class="help"><div class="h-top"><span class="h-title">'+h.n+'</span><span class="h-theme">'+h.t+'</span></div><div class="h-body">'+
    '<div class="h-formula">'+h.f+'</div>'+

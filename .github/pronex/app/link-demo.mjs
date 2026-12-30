@@ -102,7 +102,8 @@ await p.goto(ENDERECO);
   // 9.4: 920 → 940 KB. Entraram as legendas próprias, o Nex numa linha de trabalho só dele, o que mexe ao deslizar e a espera pelo dedo (cerca de 5 KB comprimidos).
   // 9.5: 940 → 955 KB. Entraram as animações que se podem ligar em cada aparelho, as capas que tentam outra vez e o vídeo da Comunidade (cerca de 3 KB comprimidos).
   // 9.6: 955 → 995 KB. Entraram o primeiro ecrã que aparece logo, os ecrãs que se veem sem servidor, a forma de ler igual em toda a app e os filtros de Trabalhos (cerca de 10 KB comprimidos).
-  ok(r.js + r.css < 995, 'JS e CSS juntos abaixo de 995 KB (' + (r.js + r.css) + ' KB)');
+  // 9.11: 995 → 1035 KB. Entrou css/primeiro.css (34 KB), que repete de propósito as regras do primeiro ecrã para ele não esperar pelas folhas inteiras: conta aqui duas vezes. O que se descarrega para abrir desceu de 318 para 253 KB comprimidos.
+  ok(r.js + r.css < 1035, 'JS e CSS juntos abaixo de 1035 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');

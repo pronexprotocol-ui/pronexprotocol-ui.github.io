@@ -729,18 +729,10 @@
     last.t = r.text; if (r.sugestoes && r.sugestoes.length) last.s = r.sugestoes; if (r.acoes && r.acoes.length) last.a = r.acoes; if (r.fx) last.fx = r.fx; if (r.fonte) last.f = r.fonte;
     tutorBusy = false; saveTutor(); falou = last; renderComm(); falou = null;
   };
-  // liga os botões de ação das respostas (ecrã do Nex)
-  if (typeof renderComm === 'function') {
-    const _rc = renderComm;
-    renderComm = function () {
-      const r = _rc.apply(this, arguments);
-      try {
-        if (commTab === 'ai') {
-          document.querySelectorAll('#v-comm [data-nxa]').forEach(bt => bt.onclick = () => { const [i, k] = bt.dataset.nxa.split(':').map(Number), m = TUTOR[i]; if (m && m.a && m.a[k]) TNEX.agir(m.a[k]); });
-          const bi = document.querySelector('#v-comm #nex-inst'); if (bi) bi.onclick = () => { bi.disabled = true; TNEX.agir({ a: 'inst' }); };
-        }
-      } catch (e) { }
-      return r;
-    };
-  }
+  // os botões de ação das respostas (ecrã do Nex)
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#v-comm [data-nxa],#v-comm #nex-inst'); if (!b || b.disabled) return;
+    if (b.id === 'nex-inst') { b.disabled = true; TNEX.agir({ a: 'inst' }); return; }
+    const [i, k] = b.dataset.nxa.split(':').map(Number), m = TUTOR[i]; if (m && m.a && m.a[k]) TNEX.agir(m.a[k]);
+  });
 })();

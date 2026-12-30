@@ -7,7 +7,7 @@ try{frzTick();}catch(e){}
 go(ecraDaMorada(location.hash)||'home');
 connect();
 handleLaunchParams();
-splash(()=>setTimeout(()=>{onboarding();},350));
+splash(()=>setTimeout(()=>{pxDepois.pronto.then(onboarding);},350));/* 9.11: a entrada, as novidades e os vídeos esperam que a app esteja toda cá */
 
 /* 1.49: guarda dos dados (js/guarda.js). Diz a versão, para ficar uma cópia do aparelho antes de cada versão nova, e o que está guardado. */
 try{if(window.pxGuarda){window.pxGuarda.versao(APP_VERSION);window.pxGuarda.contar=()=>[{nome:'exercícios feitos',n:allItems().filter(i=>i.ts).length}];}}catch(e){}
