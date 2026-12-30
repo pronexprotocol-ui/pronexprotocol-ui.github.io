@@ -192,7 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
-  { v: '9.12.0', d: 'janeiro de 2027', itens: ['Em Estudar, todas as aulas têm agora um esquema e uma parte para aprofundar.'] },
+  { v: '9.12.0', d: 'dezembro de 2026', itens: ['Em Estudar, todas as aulas têm agora um esquema e uma parte para aprofundar.'] },
   { v: '9.11.0', d: 'dezembro de 2026', itens: ['A primeira abertura demora menos com rede fraca. Em Estudar, três matérias têm um esquema em todas as aulas.'] },
   { v: '9.10.0', d: 'dezembro de 2026', itens: ['Em Estudar, as aulas têm esquemas e há 30 casos reais em cada matéria. Os Trabalhos e a Comunidade continuam iguais.'] },
   { v: '9.9.0', d: 'dezembro de 2026', itens: ['Em Estudar respondes a tocar na zona certa do cérebro, do neurónio ou de um desenho. Os Trabalhos e a Comunidade continuam iguais.'] },

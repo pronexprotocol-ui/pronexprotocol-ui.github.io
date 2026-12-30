@@ -3,7 +3,7 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
-## site-v9.12 · POR-PUBLICAR · todas as aulas com esquema e «Aprofundar» (Study 9.12.0, Freelancer 9.12.0)
+## site-v9.12 · 30-12-2026 · todas as aulas com esquema e «Aprofundar» (Study 9.12.0, Freelancer 9.12.0)
 Pontos 56 e 57 da lista das 200 coisas, que ficam completos. Os dados de quem já usa a app não mudaram: nenhuma chave nova, os ids são os mesmos e um tópico já concluído continua concluído.
 - **Um esquema em cada aula.** As 773 aulas das dez matérias têm um (eram 236): mais 105 em Português, 125 em Inglês, 64 em Filosofia, 39 em Desenho A, 66 em Modelação 3D, 65 em Python e 73 em Teologia e EMR. São texto a sério, só dizem o que a aula diz, e «Tapar os nomes» continua a servir para treinar de memória.
 - **«Aprofundar» em cada aula.** Mais 537: um segundo exemplo e o que foge à regra. Abre-se só quando a pessoa quer. O que o programa escreve, em Python, foi confirmado a correr o código.
