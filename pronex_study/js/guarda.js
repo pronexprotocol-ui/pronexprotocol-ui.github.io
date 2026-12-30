@@ -41,10 +41,12 @@
     d.innerHTML = '<b style="font-size:26px;line-height:1.2">A PRONEX não conseguiu abrir</b><span>' + (navigator.onLine === false ? 'Estás sem internet. Liga-te e tenta outra vez.' : 'Pode ser da ligação. O que já fizeste está guardado.') + '</span><button type="button" style="justify-self:center;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:#fff;color:#0A0F2C;font:inherit;font-weight:700">Abrir outra vez</button>';
     d.querySelector('button').onclick = function () { try { sessionStorage.removeItem(K); } catch (e) { /* segue */ } location.reload(); };
     document.body.appendChild(d);
+    var v = setInterval(function () { if (!vazio()) { clearInterval(v); abriu = true; d.remove(); } }, 500);   // 9.11: num telemóvel lento a app ainda pode abrir por baixo; nesse caso o aviso sai
   }
   var abriu = false; // depois de a app ter mostrado alguma coisa, nunca mais se recarrega sozinha: a pessoa pode estar a escrever
   addEventListener('error', function (e) {
     var t = e.target; if (abriu || !t || (t.tagName !== 'SCRIPT' && !(t.tagName === 'LINK' && t.rel === 'stylesheet'))) return;
+    if (t.hasAttribute('data-px') || t.hasAttribute('data-depois')) return;   // 9.11: o que vem a seguir ao primeiro ecrã pede-se outra vez sozinho (comum/depois.js); recarregar a página só atrasava
     var u = t.src || t.href || ''; if (u.indexOf(location.origin) === 0) arranjar();
   }, true);
   addEventListener('load', function () { var n = 0, r = setInterval(function () { if (!vazio()) { abriu = true; clearInterval(r); return; } if (++n >= 10) { clearInterval(r); arranjar(); } }, 500); });
