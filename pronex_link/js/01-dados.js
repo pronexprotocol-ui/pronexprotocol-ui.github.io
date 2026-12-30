@@ -192,7 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
-  { v: '9.13.0', d: 'janeiro de 2027', itens: ['As mensagens estão todas num só sítio: pessoas, trabalhos, grupos e as conversas abertas a toda a gente.', 'Em Publicações há um só botão para publicar, e o que estava no Mural aparece lá, com as respostas e as reações.', 'Cria um grupo de estudo em «Nova» e convida os colegas com o código. «Estudar juntos» põe o mesmo relógio a contar para todos.', 'O que já tinhas escrito continua cá.'] },
+  { v: '9.13.0', d: 'dezembro de 2026', itens: ['As mensagens estão todas num só sítio: pessoas, trabalhos, grupos e as conversas abertas a toda a gente.', 'Em Publicações há um só botão para publicar, e o que estava no Mural aparece lá, com as respostas e as reações.', 'Cria um grupo de estudo em «Nova» e convida os colegas com o código. «Estudar juntos» põe o mesmo relógio a contar para todos.', 'O que já tinhas escrito continua cá.'] },
   { v: '9.12.0', d: 'dezembro de 2026', itens: ['Em Estudar, todas as aulas têm agora um esquema e uma parte para aprofundar.'] },
   { v: '9.11.0', d: 'dezembro de 2026', itens: ['A primeira abertura demora menos com rede fraca. Em Estudar, três matérias têm um esquema em todas as aulas.'] },
   { v: '9.10.0', d: 'dezembro de 2026', itens: ['Em Estudar, as aulas têm esquemas e há 30 casos reais em cada matéria. Os Trabalhos e a Comunidade continuam iguais.'] },

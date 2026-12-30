@@ -3,7 +3,7 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
-## site-v9.13 · POR-PUBLICAR · uma só caixa de mensagens e um só sítio para publicar (Study 9.13.0, Freelancer 9.13.0)
+## site-v9.13 · 30-12-2026 · uma só caixa de mensagens e um só sítio para publicar (Study 9.13.0, Freelancer 9.13.0)
 Pontos 96 e 97 da lista das 200 coisas, com o desenho que o Kaizer aprovou a 30-12-2026. **Os dados não mudaram de sítio:** cada mensagem, grupo e publicação continua na coleção onde estava (`canais`, `grupos`, `salas`, `posts`, `link_*`); a app é que os mostra juntos. Nenhuma regra do servidor muda, nenhuma chave nova, e quem tiver a versão anterior continua a ler e a escrever nas mesmas conversas.
 - **Mensagens.** Uma só lista com pessoas, trabalhos, grupos e as conversas abertas a toda a gente (Conversa geral, Matemática, Testes e Sugestões), com filtros. «Nova» leva a falar com uma pessoa, criar um grupo de estudo ou entrar num com o código. Em cada grupo de estudo há «Estudar juntos», com o mesmo relógio para todos, e o convite.
 - **Publicações.** O Mural deixou de ser um sítio à parte: o que lá está aparece em Publicações, com as respostas, a melhor resposta e as reações. Um só botão, «Publicar», pergunta o quê: uma publicação, uma pergunta, um pedido de trabalho ou uma sessão de estudo. Uma pergunta aparece em Publicações e em Dúvidas, com a matéria.
