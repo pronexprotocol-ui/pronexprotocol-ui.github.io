@@ -10,7 +10,7 @@ nasceram separadas. Quem usa a app não as vê; quem mexe no código tem de sabe
 | | Dúvidas | `pronex_link/` | `/pronex_link/#estudo` |
 | **Trabalhos** | Os meus trabalhos · Pedidos abertos | `pronex_link/` | `/pronex_link/#trabalhos` `#pedidos` |
 | **Comunidade** | Publicações · Pessoas · Mensagens | `pronex_link/` | `/pronex_link/#inicio` `#freelancers` `#conversas` |
-| | Conversa geral | `pronex_study/` | `/pronex/#conversa` |
+| | uma conversa, um grupo de estudo, uma publicação do antigo Mural | `pronex_link/` | `#sala/ca~geral` `#sala/ge~<grupo>` `#mural/<id>` (`/pronex/#conversa` leva à Conversa geral) |
 | **Perfil** | O meu progresso · Ranking da semana | `pronex_study/` | `/pronex/#perfil` `#ranking` |
 | | O meu portefólio | `pronex_link/` | `/pronex_link/#perfil` |
 
@@ -62,11 +62,12 @@ O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, a
 - **Abrir depressa:** uns segundos depois de abrir uma parte, o service worker da outra é instalado.
 
 ## O que ainda são duas coisas (próximas etapas)
-- Dois perfis na base de dados (`perfis` e `link_pessoas`), dois tipos de publicações e de grupos, e duas caixas de conversas.
+- Na base de dados: dois perfis (`perfis` e `link_pessoas`), dois tipos de publicações (`posts` e `link_posts`), de grupos e de conversas. Desde a 9.13 a app mostra-os juntos, em Comunidade: cada registo ficou onde estava (`pronex_link/js/02d-estudar.js` e a secção «est» de `12-nuvem.js`).
   Juntá-los mexe em dados das pessoas: faz-se por etapas, a acrescentar, com cópia e com as regras do Firestore autorizadas pelo Kaizer.
 - Mudar de Estudar para Trabalhos é mudar de página (com transição). Uma só página é a última etapa.
 
 ## Ensaios que guardam isto (`.github/pronex/app/`)
+- `comunidade.mjs`: uma só caixa de mensagens e um só sítio para publicar; o que vinha do Mural e da Conversa continua lá e os endereços antigos abrem.
 - `menu.mjs`: o menu é o mesmo nas três partes, chega-se a todos os ecrãs por ele e as passagens funcionam, no telemóvel, no tablet e no computador.
 - `treino.mjs`: no telemóvel, em escuro e em claro, faz um treino, um teste, os cartões, os casos e as contas até ao resultado, abre todos os ecrãs das duas apps e uma aula, e confirma que se lê tudo, que nenhum botão está gigante, por cima de outro ou da cor do fundo.
 - `defeitos.mjs`: em todos os ecrãs e em seis larguras, nenhuma palavra partida, nada fora do sítio, nenhuma imagem em falta.

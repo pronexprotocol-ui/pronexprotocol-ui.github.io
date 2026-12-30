@@ -158,8 +158,10 @@ X11.applyA11y();
 {const _rc4=renderChrome;renderChrome=function(){const r=_rc4.apply(this,arguments);X11.checkLevel();return r;};}
 {const _rp3=renderProfile;renderProfile=function(){const r=_rp3.apply(this,arguments);try{const el=document.getElementById('v-profile');X11.medals(el);if(profTab==='defs'&&!el.querySelector('.x11a11y')){const cards=el.querySelectorAll('.x8card');const after=cards[cards.length-1];if(after){after.insertAdjacentHTML('afterend',X11.a11yHTML());X11.bindA11y(el);}}}catch(e){}return r;};}
 {const _go=go;go=function(v){const changed=v!==view;const r=_go.apply(this,arguments);try{if(changed){const sec=document.querySelector('[data-view="'+v+'"]');if(sec){sec.classList.remove('x11enter');void sec.offsetWidth;sec.classList.add('x11enter');}}}catch(e){}return r;};}
-/* 1.25: vistas «rank», «social» e «nex» abrem a Comunidade no separador certo */
-{const _goP=go;go=function(v){if(v==='rank'){commTab='rank';v='comm';}else if(v==='nex'){commTab='ai';v='comm';}else if(v==='social'){commTab=lastSocial||'chat';v='comm';}
+/* 1.25: as vistas «rank» e «nex» abrem este ecrã no separador certo. 9.13: a conversa, os grupos de estudo e o Mural passaram para a Comunidade (pronex_link/):
+   o endereço antigo (#conversa) leva lá, sem ficar no «voltar». */
+function irComunidade(h){location.replace('../pronex_link/'+(h||'#sala/ca~geral'));}
+{const _goP=go;go=function(v){if(v==='rank'){commTab='rank';v='comm';}else if(v==='nex'){commTab='ai';v='comm';}else if(v==='social'){irComunidade();return;}
   const r=_goP.call(this,v);try{renderChrome();}catch(e){}return r;};}
 {const _rcS=renderComm;renderComm=function(){if(commTab==='mural'||commTab==='chat')lastSocial=commTab;const r=_rcS.apply(this,arguments);try{
   const el=document.getElementById('v-comm'),ph=el.querySelector('.pagehead'),seg=el.querySelector('.sect > .seg');el.classList.toggle('x25chatmode',commTab==='chat');el.classList.toggle('nxmode',commTab==='ai');

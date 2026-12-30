@@ -10,8 +10,8 @@ const quandoSessao = s => dataLonga(s.quando) + ', ' + hora(s.quando) + '–' + 
 
 /* ---------- peças ---------- */
 function cartaoDuvida(d) {
-  const n = Loja.respostasDe(d.id).length, pe = pecaArea(d.area);
-  return '<div class="ped"><button type="button" class="pedb" data-a="ver-duvida" data-id="' + esc(d.id) + '"><span class="ped-f" style="--k:' + corArea(d.area) + '">' + pxFigura(pe, 96) + '</span><span class="ped-t"><strong>' + esc(d.titulo) + '</strong><span>' + esc(AREA(d.area).nome) + ', ' + (n ? nRespostas(n) : 'ainda sem resposta') + '</span><span class="chips">' + (d.resolvida ? '<span class="chip ok">Resolvida</span>' : '') + (d.exame ? '<span class="chip">Exame ' + esc(d.exame) + '</span>' : '') + (d.oculto ? '<span class="chip bad">Ocultada</span>' : '') + '</span>' + quemPediu(d.uid, d.em) + '</span></button></div>';
+  const n = Loja.respostasDe(d.id).length, mt = materiaDe(d);
+  return '<div class="ped"><button type="button" class="pedb" data-a="ver-duvida" data-id="' + esc(d.id) + '"><span class="ped-f" style="--k:' + corArea2(mt) + '">' + pxFigura(mt.fig, 96) + '</span><span class="ped-t"><strong>' + esc(d.titulo) + '</strong><span>' + esc(mt.nome) + ', ' + (n ? nRespostas(n) : 'ainda sem resposta') + '</span><span class="chips">' + (d.resolvida ? '<span class="chip ok">Resolvida</span>' : '') + (d.exame ? '<span class="chip">Exame ' + esc(d.exame) + '</span>' : '') + (d.oculto ? '<span class="chip bad">Ocultada</span>' : '') + '</span>' + quemPediu(d.uid, d.em) + '</span></button></div>';
 }
 function cartaoSessao(s) {
   const q = Loja.pessoa(s.uid), l = Loja.livres(s), eu = Loja.inscrito(s.id), minha = s.uid === DB.eu, dt = new Date(s.quando);
@@ -50,18 +50,18 @@ function ecraEstudo() {
     + '<div class="lista" id="duv-lista">' + (l.length ? l.slice(0, 80).map(cartaoDuvida).join('') : vazio(F.estQ || F.estExame || F.estArea || F.estEstado !== 'todas' ? 'Nenhuma dúvida com estes filtros' : 'Ainda não há dúvidas', 'Pergunta o que não percebeste numa aula ou num exame. Alunos e professores respondem.', '', 'comunidade')) + '</div>';
 }
 // 5.0: da dúvida para a matéria. Se a área tem disciplina no Study, há um cartão que abre o trilho dela.
-const ponteMateria = area => { const d = (PXA[area] || [])[1]; return d ? pxPonte({ peca: PXD[d][0], titulo: 'Estudar ' + PXD[d][1], texto: 'Abre o trilho de conceitos e pratica', href: pxDisciplina(d) }) : ''; };
+const ponteMateria = (area, m) => { const d = m && PXD[m.id] ? m.id : (PXA[area] || [])[1]; return d ? pxPonte({ peca: PXD[d][0], titulo: 'Estudar ' + PXD[d][1], texto: 'Abre o trilho de conceitos e pratica', href: pxDisciplina(d) }) : ''; };
 function ecraDuvida(id) {
   const d = Loja.duvida(id);
   if (!d || !Loja.podeVerDuvida(d)) return btnVoltar() + vazio('Dúvida indisponível', 'Pode ter sido apagada ou ocultada.');
   const q = Loja.pessoa(d.uid), minha = d.uid === DB.eu, rs = Loja.respostasDe(id), mod = Loja.eAdmin(), aMinha = Loja.resposta(id + '_' + DB.eu);
   let h = '<div class="narrow col meio">' + btnVoltar() + '<article class="card duv">' + '<div class="autor">' + quemBtn(q, (Loja.eProfessor(d.uid) ? 'Professor · ' : '') + 'Perguntou ' + quando(d.em) + (d.editadoEm ? ' · editado' : '')) + '<button type="button" class="mais" data-a="duvida-menu" data-id="' + esc(id) + '" aria-label="Mais opções da dúvida">' + ico('mais3') + '</button></div>'
-    + '<h1>' + esc(d.titulo) + '</h1><span class="chips">' + chipArea(d.area) + chipExame(d.exame) + (d.resolvida ? '<span class="chip ok">' + ico('certo') + 'Resolvida</span>' : '') + (d.oculto ? '<span class="chip bad">Ocultada pela moderação</span>' : '') + '</span>'
-    + (d.texto ? '<p class="txt">' + ligacoes(esc(d.texto)) + '</p>' : '') + (imgSegura(d.img) ? '<img loading="lazy" decoding="async" class="zoom post-img" tabindex="0" src="' + imgSegura(d.img) + '" alt="Imagem da dúvida">' : '')
+    + '<h1>' + esc(d.titulo) + '</h1><span class="chips">' + (materiaDe(d).solta ? chipArea(d.area) : chipMateria(materiaDe(d))) + chipExame(d.exame) + (d.resolvida ? '<span class="chip ok">' + ico('certo') + 'Resolvida</span>' : '') + (d.oculto ? '<span class="chip bad">Ocultada pela moderação</span>' : '') + '</span>'
+    + (textoDuvida(d) ? '<p class="txt">' + ligacoes(esc(textoDuvida(d))) + '</p>' : '') + (imgSegura(d.img) ? '<img loading="lazy" decoding="async" class="zoom post-img" tabindex="0" src="' + imgSegura(d.img) + '" alt="Imagem da dúvida">' : '')
     + (!minha && !d.oculto ? '<div class="acoes"><button type="button" class="btn pri" data-a="responder-duvida" data-id="' + esc(id) + '">' + (aMinha ? ico('editar') + 'Mudar a minha resposta' : ico('conversas') + 'Responder') + '</button></div>' : '')
     + (minha && !rs.length ? '<div class="aviso">Quando alguém responder, recebes um aviso. Se resolveres sozinho, junta a explicação ao texto: ajuda quem tiver a mesma dúvida.</div>' : '')
     + (minha && rs.length && !d.resolvida ? '<div class="aviso">Alguma resposta resolveu a tua dúvida? Carrega em «Resolveu a minha dúvida» para a marcar.</div>' : '') + '</article>';
-  h += ponteMateria(d.area) + '<h2 class="h2">' + nRespostas(rs.length) + '</h2>';
+  h += ponteMateria(d.area, materiaDe(d)) + '<h2 class="h2">' + nRespostas(rs.length) + '</h2>';
   h += rs.length ? rs.map(r => {
     const a = Loja.pessoa(r.uid), prof = Loja.eProfessor(r.uid), esc1 = d.resolvida === r.id, v = Loja.votosDe(r.id), votei = Loja.votei(r.id);
     return '<article class="card dresp' + (esc1 ? ' escolhida' : '') + (prof ? ' prof' : '') + '" aria-label="Resposta de ' + esc(nomeCurto(a)) + '">'
@@ -93,14 +93,17 @@ function ecraSessao(id) {
 }
 /* ---------- ações ---------- */
 let PERG = null;   // 5.0: pergunta que vem do Study (disciplina e texto), por preencher no formulário
+const MATERIAS_LOGO = 7;   // quantas se veem antes de «Ver todas»
 function formDuvida(d) {
-  const pg = d ? null : PERG;
-  return '<form class="form" novalidate>' + campo('dv-t', 'A tua dúvida numa frase', '<input id="dv-t" maxlength="140" placeholder="Ex.: Como calculo a derivada de uma função composta?" value="' + esc(d ? d.titulo : pg ? pg.titulo : '') + '">')
-    + campo('dv-x', 'Explica melhor (opcional)', '<textarea id="dv-x" rows="5" maxlength="1500" placeholder="O que já tentaste, em que exercício, onde ficaste parado.">' + esc(d ? d.texto : pg ? pg.texto : '') + '</textarea>', 'Não escrevas o teu nome completo, o telefone ou o email.')
-    + (d ? '' : '<div class="linhaf">' + campo('dv-a', 'Disciplina ou área', '<select id="dv-a">' + AREAS.map(a => '<option value="' + a.id + '"' + (((pg && pg.area) || F.estArea || 'mat') === a.id ? ' selected' : '') + '>' + esc(a.nome) + '</option>').join('') + '</select>')
-      + campo('dv-e', 'Exame nacional (opcional)', '<select id="dv-e"><option value="">Nenhum</option>' + EXAMES.map(e => '<option value="' + e[0] + '"' + (F.estExame === e[0] ? ' selected' : '') + '>' + e[0] + ' · ' + esc(e[1]) + '</option>').join('') + '</select>') + '</div>'
-      + htmlImagem('dv-i', 'Imagem do exercício (opcional)', ''))
-    + ERRO + '<button type="submit" class="btn pri w">' + (d ? 'Guardar' : 'Publicar a dúvida') + '</button></form>';
+  const pg = d ? null : PERG, sel = d ? '' : (pg && (pg.disc || (MATERIAS.find(m => m.area === pg.area) || {}).id)) || '';
+  const tab = m => '<button type="button" role="radio" aria-checked="' + (m.id === sel) + '" data-mt="' + m.id + '" style="--k:' + corArea2(m) + '">' + esc(m.nome) + '</button>', logo = MATERIAS.slice(0, MATERIAS_LOGO), resto = MATERIAS.slice(MATERIAS_LOGO);
+  return '<form class="form" novalidate>'
+    + (d ? '' : '<div class="campo"><span class="lb" id="dv-ml">Matéria</span><div class="mts" id="dv-m" role="radiogroup" aria-labelledby="dv-ml">' + logo.map(tab).join('') + '<button type="button" class="mts-v" data-todas' + (resto.some(m => m.id === sel) ? ' hidden' : '') + '>Ver todas</button><span class="mts-r"' + (resto.some(m => m.id === sel) ? '' : ' hidden') + '>' + resto.map(tab).join('') + '</span></div></div>')
+    + campo('dv-t', 'A tua pergunta', '<textarea id="dv-t" rows="2" maxlength="140" placeholder="Ex.: Como calculo a derivada de uma função composta?">' + esc(d ? d.titulo : pg ? pg.titulo : '') + '</textarea>')
+    + campo('dv-x', 'Explica melhor (opcional)', '<textarea id="dv-x" rows="4" maxlength="1450" placeholder="O que já tentaste, em que exercício, onde ficaste parado.">' + esc(d ? textoDuvida(d) : pg ? pg.texto : '') + '</textarea>', 'Não escrevas o teu nome completo, o telefone ou o email.')
+    + (d ? '' : htmlImagem('dv-i', 'Imagem do exercício (opcional)', '') + campo('dv-e', 'É de um exame nacional? (opcional)', '<select id="dv-e"><option value="">Não</option>' + EXAMES.map(e => '<option value="' + e[0] + '"' + (F.estExame === e[0] ? ' selected' : '') + '>' + e[0] + ' · ' + esc(e[1]) + '</option>').join('') + '</select>')
+      + '<p class="muted sm">Fica em Publicações e em Dúvidas, dentro de Estudar. Marcas a melhor resposta quando a tiveres.</p>')
+    + ERRO + '<button type="submit" class="btn pri w">' + (d ? 'Guardar' : 'Publicar a pergunta') + '</button></form>';
 }
 // Ficheiro de calendário (.ics) para a sessão: abre no calendário do telemóvel ou do computador.
 function icsSessao(s) {
@@ -117,8 +120,9 @@ Object.assign(ACOES, {
   'ver-sala': d => abrirNoMensageiro({ t: 'sala', id: d.id }),
   'nova-duvida': () => folha('Fazer uma pergunta', formDuvida(null), f => {
     PERG = null;
-    const img = campoImagem(f, 'dv-i', '', 900);
-    $('form', f).addEventListener('submit', e => { e.preventDefault(); const t = $('#dv-t', f).value, x = $('#dv-x', f).value; verificarAntes([t, x], () => { const r = Loja.perguntarDuvida({ titulo: t, texto: x, area: $('#dv-a', f).value, exame: $('#dv-e', f).value, img: img() }); if (resultado(r, $('.erro', f), 'Dúvida publicada')) abrir({ t: 'duvida', id: r.id }, 'estudo'); }); });
+    const img = campoImagem(f, 'dv-i', '', 900), g = $('#dv-m', f); radios(g);
+    g.addEventListener('click', e => { if (!e.target.closest('[data-todas]')) return; e.target.hidden = true; const r = $('.mts-r', g); r.hidden = false; r.firstElementChild.focus(); });
+    $('form', f).addEventListener('submit', e => { e.preventDefault(); const t = $('#dv-t', f).value.replace(/\s*\n\s*/g, ' '), x = $('#dv-x', f).value, s = $('[aria-checked=true]', g), m = s && MATERIAS.find(k => k.id === s.dataset.mt); if (!m) { const er = $('.erro', f); er.textContent = 'Escolhe a matéria da pergunta.'; er.hidden = false; $('[role=radio]', g).focus(); return; } verificarAntes([t, x], () => { const r = Loja.perguntarDuvida({ titulo: t, texto: comMateria(x, m), area: m.area, exame: $('#dv-e', f).value, img: img() }); if (resultado(r, $('.erro', f), 'Pergunta publicada')) abrir({ t: 'duvida', id: r.id }, 'estudo'); }); });
   }),
   'duvida-menu': d => {
     const x = Loja.duvida(d.id); if (!x) return; const minha = x.uid === DB.eu;
@@ -126,7 +130,7 @@ Object.assign(ACOES, {
       + (minha ? '<button type="button" class="conv" id="dm-edit"><div><b>Mudar o texto</b></div></button><button type="button" class="conv" id="dm-ap"><div><b>Apagar a dúvida</b><span>Saem também as respostas.</span></div></button>' : '<button type="button" class="conv" id="dm-den"><div><b>Denunciar a dúvida</b></div></button>') + '</div>', f => {
       $('#dm-ligar', f).addEventListener('click', () => { fecharFolha(); copiar(location.origin + location.pathname + '#duvida/' + x.id, 'Ligação copiada'); });
       const ed = $('#dm-edit', f), ap = $('#dm-ap', f), dn = $('#dm-den', f);
-      if (ed) ed.addEventListener('click', () => { fecharFolha(); folha('Mudar a dúvida', formDuvida(x), g => { $('form', g).addEventListener('submit', e => { e.preventDefault(); const t = $('#dv-t', g).value, tx = $('#dv-x', g).value; verificarAntes([t, tx], () => resultado(Loja.editarDuvida(x.id, { titulo: t, texto: tx }), $('.erro', g), 'Dúvida guardada')); }); }); });
+      if (ed) ed.addEventListener('click', () => { fecharFolha(); folha('Mudar a dúvida', formDuvida(x), g => { $('form', g).addEventListener('submit', e => { e.preventDefault(); const t = $('#dv-t', g).value.replace(/\s*\n\s*/g, ' '), tx = $('#dv-x', g).value; verificarAntes([t, tx], () => resultado(Loja.editarDuvida(x.id, { titulo: t, texto: comMateria(tx, materiaDe(x)) }), $('.erro', g), 'Dúvida guardada')); }); }); });
       if (ap) ap.addEventListener('click', () => { fecharFolha(); confirmar('Apagar a dúvida?', 'Saem também as respostas. Não dá para voltar atrás.', 'Apagar', () => { if (resultado(Loja.apagarDuvida(x.id), null, 'Dúvida apagada')) voltar(); }, true); });
       if (dn) dn.addEventListener('click', () => { fecharFolha(); ACOES.denunciar({ tipo: 'duvida', id: x.id }, { autor: x.uid, citacao: x.titulo }); });
     });
@@ -180,12 +184,12 @@ Object.assign(ACOES, {
   'ocultar-sessao': d => resultado(Loja.ocultarSessao(d.id, d.o === '1'), null, d.o === '1' ? 'Sessão ocultada' : 'Sessão visível'),
   'sessao-ics': d => { const s = Loja.sessao(d.id); if (!s) return; try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([icsSessao(s)], { type: 'text/calendar' })); a.download = 'sessao-' + s.id + '.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); } catch (e) { toast('Não foi possível criar o ficheiro.'); } },
   'salamsg-menu': d => {
-    const m = DB.salamsgs.find(x => x.id === d.m); if (!m) return; const meu = m.uid === DB.eu;
+    const m = Loja.msgsSala(d.s).find(x => x.id === d.m); if (!m) return; const meu = m.uid === DB.eu, cn = Loja.canalDe(d.s), g = cn && Loja.gestudo(cn), posso = meu || (cn && (Loja.admin() || (g && g.dono === DB.eu)));
     folha('Mensagem', '<p class="citacao">' + esc(m.texto || 'Imagem') + '</p><div class="lista">' + (m.texto ? '<button type="button" class="conv" id="sm-cp"><div><b>Copiar o texto</b></div></button>' : '')
-      + (meu ? '<button type="button" class="conv" id="sm-ap"><div><b>Apagar mensagem</b><span>Deixa de aparecer para todo o grupo.</span></div></button>' : '<button type="button" class="conv" id="sm-den"><div><b>Denunciar mensagem</b><span>A moderação vê o texto da mensagem.</span></div></button>') + '</div>', f => {
+      + (posso ? '<button type="button" class="conv" id="sm-ap"><div><b>Apagar mensagem</b><span>Deixa de aparecer a toda a gente.</span></div></button>' : '') + (!meu ? '<button type="button" class="conv" id="sm-den"><div><b>Denunciar mensagem</b><span>A moderação vê o texto da mensagem.</span></div></button>' : '') + '</div>', f => {
       const cp = $('#sm-cp', f), ap = $('#sm-ap', f), dn = $('#sm-den', f);
       if (cp) cp.addEventListener('click', () => { fecharFolha(); copiar(m.texto, 'Texto copiado'); });
-      if (ap) ap.addEventListener('click', () => { fecharFolha(); confirmar('Apagar esta mensagem?', 'Deixa de aparecer na conversa do grupo.', 'Apagar', () => resultado(Loja.apagarMsgSala(m.id), null, 'Mensagem apagada'), true); });
+      if (ap) ap.addEventListener('click', () => { fecharFolha(); confirmar('Apagar esta mensagem?', 'Deixa de aparecer na conversa.', 'Apagar', () => resultado(Loja.apagarMsgSala(m.id, d.s), null, 'Mensagem apagada'), true); });
       if (dn) dn.addEventListener('click', () => { fecharFolha(); ACOES.denunciar({ tipo: 'salamsg', id: d.s + '/' + m.id }, { autor: m.uid, citacao: m.texto || 'Imagem' }); });
     });
   }

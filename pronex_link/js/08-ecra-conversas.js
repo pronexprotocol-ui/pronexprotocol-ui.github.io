@@ -1,24 +1,33 @@
 /* Pronex_Link · 08-ecra-conversas.js
-   O mensageiro: a lista de todas as conversas (de trabalho, diretas e de grupo) e a conversa aberta.
+   O mensageiro: a lista de todas as conversas (com pessoas, equipas, grupos e abertas a toda a gente) e a conversa aberta.
    No computador as duas ficam lado a lado; no telemóvel vê-se uma de cada vez. A conversa ocupa a altura
    do ecrã: as mensagens deslizam dentro dela e a caixa de escrever fica sempre em baixo. */
 'use strict';
-// Uma linha da lista, igual para os três tipos de conversa.
+/* 9.13: uma só caixa. As pessoas, as equipas, os grupos (da rede e de estudo) e as conversas abertas a toda a gente estão na mesma lista;
+   os filtros separam-nas. Cada linha diz de que tipo é. */
+const CV_VER = [['', 'Todas'], ['pessoas', 'Pessoas'], ['grupos', 'Grupos'], ['abertas', 'Abertas']];
+const pessoasN = n => n + (n === 1 ? ' pessoa' : ' pessoas');
+const tipoSala = s => s.tipo === 'ca' ? s.sub : s.tipo === 'eq' ? 'Equipa de um trabalho, ' + pessoasN(s.membros.length) : s.sub + ', ' + pessoasN(s.membros.length);
+const figuraSala = (s, px) => { const n = s.figura || pecaArea(s.area || 'outra'); return '<span class="cv-f">' + pxFigura(n === 'matematica' ? 'mat' : n, px || 52) + '</span>'; };
+const quemDisse = u => (u.uid === DB.eu ? 'Tu: ' : Loja.quem(u.uid) ? Loja.quem(u.uid).nome.split(' ')[0] + ': ' : '') + (u.texto || 'Imagem');
 function itensConversas() {
   const cs = Loja.minhasConversas().map(c => { const o = Loja.pessoa(c.uids.find(u => u !== DB.eu)), p = Loja.pedido(c.pedidoId), u = c.msgs[c.msgs.length - 1];
-    return { t: 'conversa', id: c.id, nome: o ? o.nome : 'Conta apagada', sub: p ? p.titulo : !c.pedidoId ? 'Mensagem direta' : 'Pedido apagado', av: avatar(o), em: u ? u.em : 0, ult: u ? (u.uid === DB.eu ? 'Tu: ' : '') + (u.texto || 'Imagem') : '', n: Loja.naoLidas(c) }; });
-  const ss = Loja.salas().map(s => { const u = Loja.ultimaSala(s.id), q = u.uid && Loja.pessoa(u.uid);
-    return { t: 'sala', id: s.id, nome: s.nome, sub: s.sub + ' · ' + s.membros.length + ' pessoas', av: '<span class="grupo-i" style="--ac:' + esc(AREA(s.area || 'outra').cor) + '">' + ico(s.tipo === 'eq' ? 'pedidos' : 'pessoas') + '</span>', em: u.em || 0, ult: u.em ? (u.uid === DB.eu ? 'Tu: ' : q ? q.nome.split(' ')[0] + ': ' : '') + (u.texto || 'Imagem') : 'Ainda sem mensagens', n: Loja.porLerSala(s.id) ? 1 : 0, ponto: true }; });
+    return { t: 'conversa', g: 'pessoas', id: c.id, nome: o ? o.nome : 'Conta apagada', sub: p ? 'Trabalho: ' + p.titulo : !c.pedidoId ? 'Mensagem direta' : 'Pedido apagado', av: avatar(o), em: u ? u.em : 0, ult: u ? (u.uid === DB.eu ? 'Tu: ' : '') + (u.texto || 'Imagem') : '', n: Loja.naoLidas(c) }; });
+  const ss = Loja.salas().map(s => { const u = Loja.ultimaSala(s.id), n = Loja.nPorLerSala(s.id);
+    return { t: 'sala', g: s.tipo === 'ca' ? 'abertas' : 'grupos', id: s.id, nome: s.nome, sub: tipoSala(s), av: figuraSala(s), em: u.em || 0, ult: u.em ? quemDisse(u) : 'Ainda sem mensagens', n: n < 0 ? 1 : n, ponto: n < 0 }; });
   return cs.concat(ss).sort((a, b) => b.em - a.em);
 }
 function listaConversas(ativa) {
-  const todos = itensConversas(), q = norm(F.cvQ || ''), l = q ? todos.filter(x => norm(x.nome + ' ' + x.sub).includes(q)) : todos;
-  return '<aside class="mlista" aria-label="As tuas conversas"><div class="mlista-h"><h1>Mensagens</h1>' + (todos.length > 4 || q ? '<label class="sr" for="cv-q">Procurar uma conversa</label><input type="search" id="cv-q" placeholder="Procurar uma conversa" value="' + esc(F.cvQ || '') + '" autocomplete="off">' : '') + '</div>'
+  const todos = itensConversas(), q = norm(F.cvQ || ''), ver = CV_VER.some(x => x[0] === F.cvF) ? F.cvF : '', l = todos.filter(x => (!ver || x.g === ver) && (!q || norm(x.nome + ' ' + x.sub).includes(q)));
+  return '<aside class="mlista" aria-label="As tuas conversas"><div class="mlista-h"><div class="cv-t"><h1>Mensagens</h1><button type="button" class="pxb1 a p" data-a="nova-conversa">' + pxIco('mais', 18) + 'Nova</button></div>'
+    + '<div class="filtros cv-fil" role="group" aria-label="Que conversas mostrar">' + CV_VER.map(x => '<button type="button" data-a="cv-ver" data-v="' + x[0] + '" aria-pressed="' + (ver === x[0]) + '">' + x[1] + '</button>').join('') + '</div>'
+    + (todos.length > 9 || q ? '<label class="sr" for="cv-q">Procurar uma conversa</label><input type="search" id="cv-q" placeholder="Procurar uma conversa" value="' + esc(F.cvQ || '') + '" autocomplete="off">' : '') + '</div>'
     + '<div class="mlista-l" id="cv-lista">' + (l.length ? l.map(x => '<button type="button" class="conv' + (x.n ? ' novo' : '') + '" data-a="' + (x.t === 'sala' ? 'ver-sala' : 'ver-conversa') + '" data-id="' + esc(x.id) + '"' + (ativa === x.id ? ' aria-current="true"' : '') + '>' + x.av
       + '<div><b>' + esc(x.nome) + '</b><span>' + esc(x.sub) + '</span><span class="ult">' + esc(x.ult) + '</span></div>'
-      + '<span class="conv-m">' + (x.em ? '<span class="muted sm">' + quandoCurto(x.em) + '</span>' : '') + (x.n ? '<span class="dot"' + (x.ponto ? ' aria-label="Por ler"' : '') + '>' + (x.ponto ? '' : x.n) + '</span>' : '') + '</span></button>').join('')
+      + '<span class="conv-m">' + (x.em ? '<span class="muted sm">' + quandoCurto(x.em) + '</span>' : '') + (x.n ? '<span class="dot"' + (x.ponto ? ' role="img" aria-label="Por ler"' : ' aria-label="' + x.n + ' por ler"') + '>' + (x.ponto ? '' : x.n > 99 ? '99+' : x.n) + '</span>' : '') + '</span></button>').join('')
       : q ? '<p class="muted mvazio">Nenhuma conversa com esse nome.</p>'
-        : vazio('Ainda não tens mensagens', 'Liga-te a alguém para começares a falar.', '<button type="button" class="btn pri" data-a="ir" data-v="freelancers">Ver pessoas</button>', 'nex:procurar')) + '</div></aside>';
+        : ver === 'grupos' ? vazio('Ainda não estás em grupos', 'Cria um grupo de estudo ou entra num com o código que te deram.', '<button type="button" class="btn pri" data-a="nova-conversa">Começar</button>', 'comunidade')
+          : vazio('Ainda não falas com ninguém', 'Liga-te a alguém para trocarem mensagens.', '<button type="button" class="btn pri" data-a="ir" data-v="freelancers">Ver pessoas</button>', 'nex:procurar')) + '</div></aside>';
 }
 // Hora curta para a lista: a hora se foi hoje, «ontem», o dia da semana ou a data.
 function quandoCurto(ms) {
@@ -32,13 +41,13 @@ function linhasMsgs(msgs, o) {
     const d = new Date(m.em).toDateString();
     if (d !== dia) { dia = d; ant = null; h += '<div class="msg dia"><span>' + (d === new Date().toDateString() ? 'Hoje' : dataLonga(m.em)) + '</span></div>'; }
     if (!m.uid) { ant = null; h += '<div class="msg sis">' + esc(m.texto) + '</div>'; return; }
-    const q = Loja.pessoa(m.uid), meu = m.uid === DB.eu, seg = !!ant && ant.uid === m.uid && m.em - ant.em < 300000 && !m.resp;
+    const q = Loja.quem(m.uid), meu = m.uid === DB.eu, soImg = !!imgSegura(m.img) && (!m.texto || m.texto === 'Imagem'), seg = !!ant && ant.uid === m.uid && m.em - ant.em < 300000 && !m.resp;
     h += '<div class="mrow' + (meu ? ' eu' : '') + (seg ? ' seg' : '') + '">'
       + (seg ? '<span class="mhora" aria-hidden="true">' + hora(m.em) + '</span>' : '<button type="button" class="pu" data-a="ver-pessoa" data-uid="' + esc(m.uid) + '" aria-label="Ver o perfil de ' + esc(q ? q.nome : 'quem escreveu') + '">' + avatar(q, 'p') + '</button>')
       + '<div class="mcorpo">' + (seg ? '' : '<div class="who"><b>' + esc(meu ? 'Tu' : (q ? q.nome : 'Conta apagada')) + '</b>' + (q && q.tipo === 'professor' && !meu ? '<span class="chip prof">Professor</span>' : '') + '<span>' + hora(m.em) + '</span></div>')
-      + '<div class="msg' + (meu ? ' eu' : '') + '">' + (m.resp ? '<span class="cit"><b>' + esc(m.resp.uid === DB.eu ? 'Tu' : ((Loja.pessoa(m.resp.uid) || {}).nome || 'Mensagem')) + '</b>' + esc(m.resp.texto) + '</span>' : '')
+      + '<div class="msg' + (meu ? ' eu' : '') + '">' + (m.resp ? '<span class="cit"><b>' + esc(m.resp.uid === DB.eu ? 'Tu' : ((Loja.quem(m.resp.uid) || {}).nome || 'Mensagem')) + '</b>' + esc(m.resp.texto) + '</span>' : '')
       + (imgSegura(m.img) ? '<img loading="lazy" decoding="async" class="zoom" tabindex="0" src="' + imgSegura(m.img) + '" alt="Imagem enviada">' : '')
-      + (m.reuniao ? '<span class="reuniao">' + ico('calendario') + '<b>' + esc(dataLonga(m.reuniao.quando)) + ' às ' + hora(m.reuniao.quando) + '</b>' + (m.reuniao.onde ? '<span>' + esc(m.reuniao.onde) + '</span>' : '') + '</span>' : ligacoes(esc(m.texto)))
+      + (m.reuniao ? '<span class="reuniao">' + ico('calendario') + '<b>' + esc(dataLonga(m.reuniao.quando)) + ' às ' + hora(m.reuniao.quando) + '</b>' + (m.reuniao.onde ? '<span>' + esc(m.reuniao.onde) + '</span>' : '') + '</span>' : soImg ? '' : ligacoes(esc(m.texto)))
       + (o.fixada === m.id ? '<span class="chip">Fixada</span>' : '') + '</div>' + (o.visto && o.visto.id === m.id ? '<span class="visto">' + o.visto.txt + '</span>' : '') + '</div>'
       + '<button type="button" class="mais" ' + o.menu(m) + ' aria-label="Mais opções da mensagem">' + ico('mais3') + '</button></div>';
     ant = m;
@@ -46,7 +55,7 @@ function linhasMsgs(msgs, o) {
   return h;
 }
 const ESQUELETO = '<div class="skel"></div><div class="skel eu"></div><div class="skel"></div>';
-const caixaEscrever = (idForm, id, rotulo, dica) => '<form class="escrever" id="' + idForm + '" data-id="' + esc(id) + '"><label class="icobtn" aria-label="Enviar uma imagem">' + ico('imagem') + '<input type="file" id="msg-img" class="sr" accept="image/jpeg,image/png,image/webp"></label><label class="sr" for="msg-t">' + rotulo + '</label><textarea id="msg-t" rows="1" maxlength="1000" placeholder="' + esc(dica) + '"></textarea><button type="submit" class="btn pri enviar" aria-label="Enviar">' + ico('enviar') + '<span>Enviar</span></button></form>';
+const caixaEscrever = (idForm, id, rotulo, dica, o = {}) => '<form class="escrever' + (o.semImg ? ' sem' : '') + '" id="' + idForm + '" data-id="' + esc(id) + '">' + (o.semImg ? '' : '<label class="icobtn" aria-label="Enviar uma imagem">' + ico('imagem') + '<input type="file" id="msg-img" class="sr" accept="image/jpeg,image/png,image/webp"></label>') + '<label class="sr" for="msg-t">' + rotulo + '</label><textarea id="msg-t" rows="1" maxlength="' + (o.max || 1000) + '" placeholder="' + esc(dica) + '"></textarea><button type="submit" class="btn pri enviar" aria-label="Enviar">' + ico('enviar') + '<span>Enviar</span></button></form>';
 const topoPainel = (quem, botoes) => '<header class="mtopo"><button type="button" class="icobtn mvoltar" data-a="voltar" aria-label="Voltar às conversas">' + ico('voltar') + '</button>' + quem + '<div class="mtopo-a">' + botoes + '</div></header>';
 
 function painelConversa(id) {
@@ -68,20 +77,24 @@ function painelConversa(id) {
       + (RESPOSTA && RESPOSTA.c === c.id ? '<div class="respondendo"><span><b>A responder</b> ' + esc(RESPOSTA.texto) + '</span><button type="button" class="x" data-a="sem-resposta" aria-label="Não responder a esta mensagem">' + ico('fechar') + '</button></div>' : '')
       + caixaEscrever('escrever', c.id, 'Mensagem', 'Mensagem para ' + (o ? o.nome.split(' ')[0] : ''))) + '</div></section>';
 }
-// Conversa de grupo: a equipa de um pedido ou um grupo da rede.
+// Conversa com várias pessoas: a equipa de um pedido, um grupo da rede, um grupo de estudo ou uma conversa aberta a toda a gente.
 function painelSala(sid) {
   const s = Loja.sala(sid);
   if (!s) return '<section class="mpainel">' + topoPainel('<div class="mquem"><h1 class="mquem-t">Conversa</h1></div>', '') + vazio('Conversa indisponível', 'Só quem está no grupo ou na equipa a pode ver.') + '</section>';
   if (Nuvem.ativa()) Nuvem.verSala(sid);
-  const ms = Loja.msgsSala(sid);
+  const ms = Loja.msgsSala(sid), aberta = s.tipo === 'ca', estudo = s.tipo === 'ge';
+  const nota = aberta ? 'Quem tem conta na PRONEX lê esta conversa.' : estudo ? 'Só quem está no grupo lê esta conversa. As imagens saem ao fim de 30 dias.' : '';
   const msgs = !ms.length && Nuvem.ativa() && !Nuvem.salaLida(sid) ? ESQUELETO
-    : !ms.length ? '<div class="msg sis">Ainda sem mensagens. Escreve a primeira: todo o grupo a vê.</div>'
-      : linhasMsgs(ms, { menu: m => 'data-a="salamsg-menu" data-s="' + esc(sid) + '" data-m="' + esc(m.id) + '"' });
-  const nomes = s.membros.map(u => u === DB.eu ? 'tu' : nomeCurto(Loja.pessoa(u))).slice(0, 4).join(', ') + (s.membros.length > 4 ? ' e mais ' + (s.membros.length - 4) : '');
-  return '<section class="mpainel" aria-label="Conversa de grupo ' + esc(s.nome) + '"><h1 class="sr">Conversa de grupo ' + esc(s.nome) + '</h1>'
-    + topoPainel('<button type="button" class="mquem" data-a="' + (s.tipo === 'eq' ? 'ver-pedido' : 'ver-grupo') + '" data-id="' + esc(s.ref) + '"><span class="grupo-i" style="--ac:' + esc(AREA(s.area || 'outra').cor) + '">' + ico(s.tipo === 'eq' ? 'pedidos' : 'pessoas') + '</span><span><b>' + esc(s.nome) + '</b><span class="convh">' + esc(s.sub) + ' · ' + esc(nomes) + '</span></span></button>',
-      '<button type="button" class="btn mini" data-a="' + (s.tipo === 'eq' ? 'ver-pedido' : 'ver-grupo') + '" data-id="' + esc(s.ref) + '">' + (s.tipo === 'eq' ? 'Ver pedido' : 'Ver grupo') + '</button>')
-    + '<div class="chat" id="chat" role="log" aria-live="polite" tabindex="0" aria-label="Mensagens">' + msgs + '</div><div class="mfundo">' + caixaEscrever('escrever-sala', sid, 'Mensagem para o grupo', 'Mensagem para o grupo') + '</div></section>';
+    : (nota ? '<p class="cv-n">' + pxIco(aberta ? 'olho' : 'cadeado', 18) + '<span>' + nota + '</span></p>' : '') + (!ms.length ? '<div class="msg sis">Ainda sem mensagens. Escreve a primeira.</div>'
+      : linhasMsgs(ms, { menu: m => 'data-a="salamsg-menu" data-s="' + esc(sid) + '" data-m="' + esc(m.id) + '"' }));
+  const nomes = s.membros.map(u => u === DB.eu ? 'tu' : nomeCurto(Loja.quem(u))).slice(0, 4).join(', ') + (s.membros.length > 4 ? ' e mais ' + (s.membros.length - 4) : '');
+  const ver = s.tipo === 'eq' ? 'ver-pedido' : s.tipo === 'gr' ? 'ver-grupo' : 'sala-menu', dentro = figuraSala(s, 48) + '<span><b>' + esc(s.nome) + '</b><span class="convh">' + esc(aberta || estudo ? tipoSala(s) : s.sub + ', ' + nomes) + '</span></span>';
+  return '<section class="mpainel" aria-label="Conversa ' + esc(s.nome) + '"><h1 class="sr">' + esc(s.nome) + '</h1>'
+    + topoPainel(aberta ? '<div class="mquem">' + dentro + '</div>' : '<button type="button" class="mquem" data-a="' + ver + '" data-id="' + esc(estudo ? sid : s.ref) + '">' + dentro + '</button>',
+      aberta || estudo ? '<button type="button" class="icobtn" data-a="sala-menu" data-id="' + esc(sid) + '" aria-label="Mais opções da conversa">' + ico('mais3') + '</button>'
+        : '<button type="button" class="btn mini" data-a="' + ver + '" data-id="' + esc(s.ref) + '">' + (s.tipo === 'eq' ? 'Ver pedido' : 'Ver grupo') + '</button>')
+    + (estudo ? barraGrupo(s) : '')
+    + '<div class="chat" id="chat" role="log" aria-live="polite" tabindex="0" aria-label="Mensagens">' + msgs + '</div><div class="mfundo">' + caixaEscrever('escrever-sala', sid, aberta ? 'Mensagem para toda a gente' : 'Mensagem para o grupo', aberta ? 'Escreve a toda a gente' : 'Escreve ao grupo', { semImg: aberta, max: aberta || estudo ? 500 : 1000 }) + '</div></section>';
 }
 function ecraConversas() {
   const sub = NAV.sub, aberta = sub && (sub.t === 'conversa' || sub.t === 'sala') ? sub.id : '';

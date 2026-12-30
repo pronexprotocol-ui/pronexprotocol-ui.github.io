@@ -9,7 +9,7 @@ const CASA = 'trabalhos';   // o ecrã em que a secção abre e para onde o bot�
 // NAV.v = ecrã ativo; NAV.sub = o que está aberto por cima dele (um pedido, uma pessoa, uma conversa).
 let NAV = { v: CASA, sub: null };
 const PILHA = [];
-const FILTROS_INICIAIS = { perfTab: 'resumo', pnSep: 'res', pnQ: '', pedSeg: 'abertos', pedArea: '', pedQ: '', pedOrd: 'recentes', pedFmt: '', pesArea: '', pesQ: '', pesDisp: false, pesGuard: false, pesEscola: false, pedEscola: false, pesOrd: 'sugeridos', redeSeg: 'pessoas', vagaTipo: '', lado: '', estSeg: 'duvidas', estArea: '', estExame: '', estEstado: 'todas', estQ: '', cvQ: '' };
+const FILTROS_INICIAIS = { perfTab: 'resumo', pnSep: 'res', pnQ: '', pedSeg: 'abertos', pedArea: '', pedQ: '', pedOrd: 'recentes', pedFmt: '', pesArea: '', pesQ: '', pesDisp: false, pesGuard: false, pesEscola: false, pedEscola: false, pesOrd: 'sugeridos', redeSeg: 'pessoas', vagaTipo: '', lado: '', estSeg: 'duvidas', estArea: '', estExame: '', estEstado: 'todas', estQ: '', cvQ: '', cvF: '', pubVer: '', pubN: 0 };
 const F = Object.assign({}, FILTROS_INICIAIS);
 
 function ir(v) { PILHA.length = 0; NAV = { v, sub: null }; try { if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v); } catch (e) { /* sem histórico */ } desenhar(true); }
@@ -19,23 +19,23 @@ function abrirNoMensageiro(sub) { if (NAV.v === 'conversas' && NAV.sub && (NAV.s
 function voltar() { NAV = PILHA.pop() || { v: NAV.v, sub: null }; desenhar(true); }
 // Ligações diretas: #pedido/<id>, #pessoa/<uid>, #conversa/<id> (para partilhar um pedido, ou abrir a partir de um aviso).
 function hashDe(nav) { const s = nav.sub; return s ? (s.t === 'pessoa' ? '#pessoa/' + s.uid : '#' + s.t + '/' + s.id) : '#' + nav.v; }
-function lerLigacao(h) { const m = /^#?(pedido|pessoa|conversa|post|grupo|vaga|duvida|sessao|sala)\/([A-Za-z0-9_~-]{1,128})$/.exec(h || ''); return m ? { t: m[1], id: m[2], em: Date.now() } : null; }
+function lerLigacao(h) { const m = /^#?(pedido|pessoa|conversa|post|mural|grupo|vaga|duvida|sessao|sala)\/([A-Za-z0-9_~-]{1,128})$/.exec(h || ''); return m ? { t: m[1], id: m[2], em: Date.now() } : null; }
 let LIGACAO = lerLigacao(location.hash);
 // Abre a ligação pendente quando o que ela aponta já chegou (com conta, os dados chegam aos poucos).
 function abrirLigacao() {
   const l = LIGACAO; if (!l) return false;
-  const existe = l.t === 'pedido' ? Loja.pedido(l.id) : l.t === 'pessoa' ? Loja.pessoa(l.id) : l.t === 'post' ? Loja.post(l.id) : l.t === 'grupo' ? Loja.grupo(l.id) : l.t === 'vaga' ? Loja.vaga(l.id) : l.t === 'duvida' ? Loja.duvida(l.id) : l.t === 'sessao' ? Loja.sessao(l.id) : l.t === 'sala' ? Loja.sala(l.id) : Loja.conversa(l.id);
+  const existe = l.t === 'pedido' ? Loja.pedido(l.id) : l.t === 'pessoa' ? Loja.pessoa(l.id) : l.t === 'mural' ? Loja.muralPost(l.id) : l.t === 'post' ? Loja.post(l.id) : l.t === 'grupo' ? Loja.grupo(l.id) : l.t === 'vaga' ? Loja.vaga(l.id) : l.t === 'duvida' ? Loja.duvida(l.id) : l.t === 'sessao' ? Loja.sessao(l.id) : l.t === 'sala' ? Loja.sala(l.id) : Loja.conversa(l.id);
   if (!existe) { if (Date.now() - l.em > 20000 || !Nuvem.ativa()) { LIGACAO = null; if (Date.now() - l.em < 60000) toast('Não encontrei o que essa ligação mostra. Pode ter sido apagado.'); } return false; }
   LIGACAO = null; PILHA.length = 0;
   if (l.t === 'pessoa' && l.id === DB.eu) NAV = { v: 'perfil', sub: null };
-  else NAV = { v: { pedido: 'pedidos', vaga: 'pedidos', pessoa: 'freelancers', grupo: 'freelancers', post: 'inicio', duvida: 'estudo', sessao: 'estudo' }[l.t] || 'conversas', sub: l.t === 'pessoa' ? { t: 'pessoa', uid: l.id } : { t: l.t, id: l.id } };
+  else NAV = { v: { pedido: 'pedidos', vaga: 'pedidos', pessoa: 'freelancers', grupo: 'freelancers', post: 'inicio', mural: 'inicio', duvida: 'estudo', sessao: 'estudo' }[l.t] || 'conversas', sub: l.t === 'pessoa' ? { t: 'pessoa', uid: l.id } : { t: l.t, id: l.id } };
   return true;
 }
 // Abre aquilo de que um aviso fala.
 function irParaAlvo(alvo) { if (!alvo) return; if (alvo.t === 'post') abrir({ t: 'post', id: alvo.id }, 'inicio'); else if (alvo.t === 'vaga') abrir({ t: 'vaga', id: alvo.id }, 'pedidos'); else if (alvo.t === 'ligacao') { F.redeSeg = 'ligacoes'; ir('freelancers'); } else if (alvo.t === 'pedido') abrir({ t: 'pedido', id: alvo.id }, 'pedidos'); else if (alvo.t === 'duvida' || alvo.t === 'sessao') abrir({ t: alvo.t, id: alvo.id }, 'estudo'); else if (alvo.t === 'pessoa') { if (alvo.id === DB.eu) ir('perfil'); else abrir({ t: 'pessoa', uid: alvo.id }, 'freelancers'); } }
 
 // 9.0: a primeira vista de cada ecrã: uma cor, um título e no máximo um botão
-const PAGINAS = { 'Pedidos abertos': ['#FF9A52', 'trabalhos', 'Trabalhos que alguém precisa que façam. Escolhe um e manda a tua proposta.'], Pessoas: ['#FF8CC6', 'comunidade', 'Quem está cá, o que sabe fazer e se tem tempo agora.'], 'Publicações': ['#FF8CC6', 'aviao', 'Mostra um trabalho, faz uma pergunta ou deixa uma dica.'], 'Dúvidas': ['#35D6A4', 'pergunta', 'Pergunta o que não percebeste. A melhor resposta sobe para o topo.'], 'Sessões de estudo': ['#35D6A4', 'quadro', 'Marca uma hora para estudar com outras pessoas, na escola ou online.'], Vagas: ['#FF9A52', 'bandeira', 'Estágios, projetos e equipas à procura de alguém como tu.'] };
+const PAGINAS = { 'Pedidos abertos': ['#FF9A52', 'trabalhos', 'Trabalhos que alguém precisa que façam. Escolhe um e manda a tua proposta.'], Pessoas: ['#FF8CC6', 'comunidade', 'Quem está cá, o que sabe fazer e se tem tempo agora.'], 'Publicações': ['#FF8CC6', 'aviao', 'Mostra um trabalho, faz uma pergunta ou pede ajuda.'], 'Dúvidas': ['#35D6A4', 'pergunta', 'Pergunta o que não percebeste. A melhor resposta sobe para o topo.'], 'Sessões de estudo': ['#35D6A4', 'quadro', 'Marca uma hora para estudar com outras pessoas, na escola ou online.'], Vagas: ['#FF9A52', 'bandeira', 'Estágios, projetos e equipas à procura de alguém como tu.'] };
 const pagina = (titulo, extra, frase) => { const p = PAGINAS[titulo] || ['#5B7CFF', '']; return pxPainel({ cor: p[0], figura: p[1], nome: titulo, frase: frase || p[2] || '', acoes: extra || '', classe: 'baixo' }); };
 const btnVoltar = () => '<button type="button" class="back" data-a="voltar">' + ico('voltar') + 'Voltar</button>';
 // peca: uma peça 3D; com «nex:» e o nome de um gesto (comum/kz.js), aparece ele a fazê-lo

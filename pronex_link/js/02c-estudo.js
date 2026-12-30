@@ -163,10 +163,13 @@ Object.assign(Loja, (function () {
 
   /* ---------- conversas de grupo ---------- */
   // Sala de uma equipa ('eq~<pedido>': quem pediu, quem coordena e a equipa) ou de um grupo da rede ('gr~<grupo>': os membros).
+  // 9.13: e as que nasceram em Estudar: um grupo de estudo ('ge~g_…') e as conversas abertas a toda a gente ('ca~geral'…). As mensagens dessas estão em 02d-estudar.js.
   function membrosSala(sid) {
     const [t, ref] = String(sid).split('~');
     if (t === 'eq') { const p = Loja.pedido(ref); if (!p || p.estado === 'cancelado' || !Object.keys(p.equipa || {}).length) return []; return [...new Set([p.uid, p.freelancerUid, ...Object.keys(p.equipa || {})])].filter(u => u && pessoa(u)); }
     if (t === 'gr') return Loja.grupo(ref) ? Loja.membrosDe(ref).map(m => m.uid) : [];
+    if (t === 'ge') { const g = Loja.gestudo(ref); return g ? Object.keys(g.membros || {}) : []; }
+    if (t === 'ca') return CANAIS_ABERTOS.some(c => c[0] === ref) ? [DB.eu] : [];
     return [];
   }
   const naSala = sid => membrosSala(sid).includes(DB.eu);
@@ -174,28 +177,36 @@ Object.assign(Loja, (function () {
     const [t, ref] = String(sid).split('~'), ms = membrosSala(sid);
     if (!ms.includes(DB.eu)) return null;
     if (t === 'eq') { const p = Loja.pedido(ref); return { id: sid, tipo: 'eq', ref, nome: p.titulo, sub: 'Equipa do pedido', membros: ms, area: p.area }; }
+    if (t === 'ca') { const c = CANAIS_ABERTOS.find(x => x[0] === ref); return { id: sid, tipo: 'ca', ref, canal: ref, nome: c[1], sub: 'Aberta a toda a gente', figura: c[2], membros: ms }; }
+    if (t === 'ge') { const g = Loja.gestudo(ref); return { id: sid, tipo: 'ge', ref, canal: ref, nome: g.nome, sub: 'Grupo de estudo', figura: Loja.figuraGrupo(g.nome), membros: ms, dono: g.dono }; }
     const g = Loja.grupo(ref); return { id: sid, tipo: 'gr', ref, nome: g.nome, sub: 'Grupo', membros: ms, area: g.area };
   }
   function salas() {
     const ids = DB.pedidos.filter(p => p.estado !== 'cancelado' && Object.keys(p.equipa || {}).length && (p.uid === DB.eu || I.naEquipa(p, DB.eu))).map(p => 'eq~' + p.id)
-      .concat(DB.membros.filter(m => m.uid === DB.eu && Loja.grupo(m.grupoId)).map(m => 'gr~' + m.grupoId));
+      .concat(DB.membros.filter(m => m.uid === DB.eu && Loja.grupo(m.grupoId)).map(m => 'gr~' + m.grupoId), Loja.gruposEstudo().map(g => 'ge~' + g.id), CANAIS_ABERTOS.map(c => 'ca~' + c[0]));
     return ids.map(sala).filter(Boolean).sort((a, b) => (ultimaSala(b.id).em || 0) - (ultimaSala(a.id).em || 0));
   }
-  const msgsSala = sid => DB.salamsgs.filter(m => m.sala === sid && !bloq(m.uid)).sort((a, b) => a.em - b.em);
+  const msgsSala = sid => Loja.canalDe(sid) ? Loja.msgsCanal(Loja.canalDe(sid)) : DB.salamsgs.filter(m => m.sala === sid && !bloq(m.uid)).sort((a, b) => a.em - b.em);
   // A última mensagem: na demonstração, das que estão aqui; com conta, a que o servidor deu na última leitura (ou uma mais nova que já chegou).
   function ultimaSala(sid) {
+    if (Loja.canalDe(sid)) return Loja.ultimaCanal(Loja.canalDe(sid));
     const l = DB.salamsgs.filter(m => m.sala === sid), u = l.reduce((a, m) => (!a || m.em > a.em ? m : a), null);
     const n = nuvem() && Nuvem.ultimaSala ? Nuvem.ultimaSala(sid) : null;
     return n && (!u || n.em > u.em) ? n : u || {};
   }
   const lidaSala = sid => ((DB.lidas[DB.eu] || {})[sid]) || 0;
-  const porLerSala = sid => { const u = ultimaSala(sid); return !!u.em && u.uid !== DB.eu && u.em > lidaSala(sid); };
-  const salasPorLer = () => salas().filter(s => porLerSala(s.id)).length;
+  // Numa conversa aberta onde nunca entraste, só conta como «por ler» o que é da última semana.
+  const desde = sid => lidaSala(sid) || (/^ca~/.test(sid) ? Date.now() - 7 * DIA : 0);
+  const porLerSala = sid => { const u = ultimaSala(sid); return !!u.em && u.uid !== DB.eu && u.em > desde(sid); };
+  // Quantas por ler: um número, quando as mensagens já aqui estão; -1 quando só se sabe que há.
+  function nPorLerSala(sid) { if (!porLerSala(sid)) return 0; const t = desde(sid), l = msgsSala(sid), n = l.filter(m => m.em > t && m.uid !== DB.eu).length; return n && l[0].em <= t || n && !nuvem() ? n : -1; }
+  const salasPorLer = () => salas().filter(s => s.tipo !== 'ca' && porLerSala(s.id)).length;   // as conversas abertas não contam para o número do menu: há sempre alguém a escrever lá
   function marcarLidaSala(sid) {
     const u = ultimaSala(sid); if (!u.em || lidaSala(sid) >= u.em) return;
     if (!DB.lidas[DB.eu]) DB.lidas[DB.eu] = {}; DB.lidas[DB.eu][sid] = u.em; gravar();
   }
   function enviarSala(sid, texto, img) {
+    if (Loja.canalDe(sid)) return Loja.enviarCanal(sid, texto, img);
     texto = limpa(texto, 1000); img = imgSegura(img) || '';
     if (!naSala(sid)) return { erro: 'Esta conversa é só para quem está no grupo ou na equipa.' };
     if (!texto && !img) return { erro: 'Escreve uma mensagem.' };
@@ -205,7 +216,8 @@ Object.assign(Loja, (function () {
     const r = comEspaco(() => DB.salamsgs.push(m)); if (r.ok) { marcar('msg'); marcarLidaSala(sid); }
     return r;
   }
-  function apagarMsgSala(id) {
+  function apagarMsgSala(id, sid) {
+    if (Loja.canalDe(sid)) return Loja.apagarMsgCanal(Loja.canalDe(sid), id);
     const m = DB.salamsgs.find(x => x.id === id); if (!m || (m.uid !== DB.eu && !moderador())) return { erro: 'Só quem escreveu a pode apagar.' };
     return comEspaco(() => { DB.salamsgs = DB.salamsgs.filter(x => x !== m); });
   }
@@ -226,6 +238,6 @@ Object.assign(Loja, (function () {
     duvida, duvidas, podeVerDuvida, resposta, respostasDe, votosDe, votei, perguntarDuvida, editarDuvida, apagarDuvida, ocultarDuvida,
     responderDuvida, apagarResposta, ocultarResposta, votar, escolherResposta, numerosDuvidas, eProfessor: professor,
     sessao, sessoes, inscritos, inscrito, livres, aDecorrer, fimSessao: fim, marcarSessao, editarSessao, cancelarSessao, ocultarSessao, inscrever, desinscrever, proximasSessoes,
-    sala, salas, membrosSala, naSala, msgsSala, ultimaSala, porLerSala, salasPorLer, marcarLidaSala, enviarSala, apagarMsgSala, limparEstudo
+    sala, salas, membrosSala, naSala, msgsSala, ultimaSala, porLerSala, nPorLerSala, salasPorLer, marcarLidaSala, enviarSala, apagarMsgSala, limparEstudo
   };
 })());

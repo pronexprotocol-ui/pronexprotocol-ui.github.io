@@ -49,6 +49,8 @@ function verNovidades() {
   const novos = [];
   DB.avisos.forEach(a => { if (a.para === DB.eu && !a.lido) { const k = 'a:' + a.id; if (!VISTOS.ids.has(k)) { VISTOS.ids.add(k); novos.push({ t: 'PRONEX', x: a.texto, tag: k, h: a.alvo && a.alvo.t === 'pedido' ? '#pedido/' + a.alvo.id : '' }); } } });
   Loja.minhasConversas().forEach(c => (c.msgs || []).forEach(m => { if (m.uid && m.uid !== DB.eu) { const k = 'm:' + m.id; if (!VISTOS.ids.has(k)) { VISTOS.ids.add(k); const q = Loja.pessoa(m.uid); novos.push({ t: q ? q.nome : 'Mensagem nova', x: m.texto || 'Enviou uma imagem.', tag: 'c:' + c.id, h: '#conversa/' + c.id }); } } }));
+  // 9.13: os grupos avisam pela última mensagem (as conversas abertas a toda a gente não avisam)
+  Loja.salas().filter(s => s.tipo !== 'ca').forEach(s => { const u = Loja.ultimaSala(s.id); if (!u.em || u.uid === DB.eu) return; const k = 'g:' + s.id + ':' + u.em; if (VISTOS.ids.has(k)) return; VISTOS.ids.add(k); novos.push({ t: s.nome, x: quemDisse(u), tag: 'c:' + s.id, h: '#sala/' + s.id }); });
   const al = alertasArea();
   DB.pedidos.forEach(p => { const k = 'p:' + p.id; if (VISTOS.ids.has(k)) return; VISTOS.ids.add(k);
     if (p.estado === 'aberto' && p.uid !== DB.eu && al.includes(p.area) && Loja.visivel(p)) novos.push({ t: 'Pedido novo: ' + AREA(p.area).nome, x: p.titulo, tag: k, h: '#pedido/' + p.id, area: true }); });

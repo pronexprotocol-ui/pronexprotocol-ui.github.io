@@ -20,12 +20,12 @@
 <link rel="apple-touch-icon" href="../comum/marca/icone-180.png">
 <script>/* tema aplicado antes da primeira pintura */try{if(sessionStorage.getItem('pronex-splash')==='1')document.documentElement.classList.add('visto');if(!localStorage.length)localStorage.setItem('pronex-tema-comum','auto');var _c=localStorage.getItem('pronex-tema-comum');if(_c==='claro'||(_c==='auto'&&matchMedia('(prefers-color-scheme: light)').matches)||(!_c&&JSON.parse(localStorage.getItem('pronex-link-v1')||'{}').tema==='claro'))document.documentElement.classList.add('claro');}catch(e){}</script>
 <!-- 9.11: css/primeiro.css tem as regras do primeiro ecrã; as folhas inteiras entram a seguir, todas ao mesmo tempo (comum/depois.js). Depois de mexer num .css: node fonte/_nao-publicar/primeiro-css.mjs -->
-<link rel="stylesheet" href="css/primeiro.css?v=9.12.0">
-<link rel="stylesheet" href="css/app.css?v=9.12.0" media="print" disabled data-depois>
+<link rel="stylesheet" href="css/primeiro.css?v=9.13.0">
+<link rel="stylesheet" href="css/app.css?v=9.13.0" media="print" disabled data-depois>
 <!-- 0.16: o que é igual em toda a app PRONEX (topo, menu e ecrã de arranque). Igual em pronex_study/css/marca.css. -->
-<link rel="stylesheet" href="../comum/estilo.css?v=9.12.0" media="print" disabled data-depois>
-<link rel="stylesheet" href="css/marca.css?v=9.12.0" media="print" disabled data-depois>
-<link rel="stylesheet" href="../comum/pronex.css?v=9.12.0" media="print" disabled data-depois>
+<link rel="stylesheet" href="../comum/estilo.css?v=9.13.0" media="print" disabled data-depois>
+<link rel="stylesheet" href="css/marca.css?v=9.13.0" media="print" disabled data-depois>
+<link rel="stylesheet" href="../comum/pronex.css?v=9.13.0" media="print" disabled data-depois>
 </head>
 <body>
 <!-- a abertura: está no HTML para se ver logo; comum/abertura.js acaba-a -->
@@ -46,38 +46,40 @@
 
 <!-- Configuração do Firebase (a mesma da Pronex_Study) e código da app. A ordem conta: ver ESTRUTURA.md.
      8.3: todos com «defer»: descarregam ao mesmo tempo e correm por esta ordem. -->
-<script defer src="js/guarda.js?v=9.12.0"></script>
-<script defer src="../comum/depois.js?v=9.12.0" data-js="../comum/kz.js"></script>
-<script defer src="../comum/movimento.js?v=9.12.0"></script>
+<script defer src="js/guarda.js?v=9.13.0"></script>
+<script defer src="../comum/depois.js?v=9.13.0" data-js="../comum/kz.js"></script>
+<script defer src="../comum/movimento.js?v=9.13.0"></script>
 <!-- 5.0: o que é um só nas duas partes: ícones, peças 3D, perfil, pontes e pesquisa cruzada (pasta comum/) -->
-<script defer src="../comum/icones.js?v=9.12.0"></script>
-<script defer src="../comum/menu.js?v=9.12.0"></script>
-<script defer src="../comum/procurar.js?v=9.12.0"></script>
-<script defer src="../comum/pronex.js?v=9.12.0"></script>
-<script defer src="../comum/leitor.js?v=9.12.0"></script>
-<script defer src="../comum/guia.js?v=9.12.0"></script>
-<script defer src="../comum/fila.js?v=9.12.0"></script>
-<script defer src="../comum/comunidade.js?v=9.12.0"></script>
-<script defer src="../comum/abertura.js?v=9.12.0"></script>
-<script defer src="js/marca.js?v=9.12.0"></script>
-<script defer src="config.js?v=9.12.0"></script>
-<script defer src="js/01-dados.js?v=9.12.0"></script>
-<script defer src="js/02-loja.js?v=9.12.0"></script>
-<script defer src="js/02b-rede.js?v=9.12.0"></script>
-<script defer src="js/02c-estudo.js?v=9.12.0"></script>
-<script defer src="js/03-ui.js?v=9.12.0"></script>
-  <script defer src="js/03b-sistema.js?v=9.12.0"></script>
-<script defer src="js/04-pecas.js?v=9.12.0"></script>
-<script defer src="js/05-ecra-inicio.js?v=9.12.0"></script>
-<script defer src="js/06-ecra-pedidos.js?v=9.12.0"></script>
-<script defer src="js/07-ecra-pessoas.js?v=9.12.0"></script>
-<script defer src="js/08-ecra-conversas.js?v=9.12.0"></script>
-<script defer src="js/09-ecra-mais.js?v=9.12.0"></script>
-<script defer src="js/10-acoes-pedidos.js?v=9.12.0"></script>
-<script defer src="js/11-acoes-perfil.js?v=9.12.0"></script>
-<script defer src="js/12-nuvem.js?v=9.12.0"></script>
-<script defer src="js/14-ecra-rede.js?v=9.12.0"></script>
-<script defer src="js/15-ecra-estudo.js?v=9.12.0"></script>
-<script defer src="js/13-arranque.js?v=9.12.0"></script>
+<script defer src="../comum/icones.js?v=9.13.0"></script>
+<script defer src="../comum/menu.js?v=9.13.0"></script>
+<script defer src="../comum/procurar.js?v=9.13.0"></script>
+<script defer src="../comum/pronex.js?v=9.13.0"></script>
+<script defer src="../comum/leitor.js?v=9.13.0"></script>
+<script defer src="../comum/guia.js?v=9.13.0"></script>
+<script defer src="../comum/fila.js?v=9.13.0"></script>
+<script defer src="../comum/comunidade.js?v=9.13.0"></script>
+<script defer src="../comum/abertura.js?v=9.13.0"></script>
+<script defer src="js/marca.js?v=9.13.0"></script>
+<script defer src="config.js?v=9.13.0"></script>
+<script defer src="js/01-dados.js?v=9.13.0"></script>
+<script defer src="js/02-loja.js?v=9.13.0"></script>
+<script defer src="js/02b-rede.js?v=9.13.0"></script>
+<script defer src="js/02c-estudo.js?v=9.13.0"></script>
+<script defer src="js/02d-estudar.js?v=9.13.0"></script>
+<script defer src="js/03-ui.js?v=9.13.0"></script>
+  <script defer src="js/03b-sistema.js?v=9.13.0"></script>
+<script defer src="js/04-pecas.js?v=9.13.0"></script>
+<script defer src="js/05-ecra-inicio.js?v=9.13.0"></script>
+<script defer src="js/06-ecra-pedidos.js?v=9.13.0"></script>
+<script defer src="js/07-ecra-pessoas.js?v=9.13.0"></script>
+<script defer src="js/08-ecra-conversas.js?v=9.13.0"></script>
+<script defer src="js/09-ecra-mais.js?v=9.13.0"></script>
+<script defer src="js/10-acoes-pedidos.js?v=9.13.0"></script>
+<script defer src="js/11-acoes-perfil.js?v=9.13.0"></script>
+<script defer src="js/12-nuvem.js?v=9.13.0"></script>
+<script defer src="js/14-ecra-rede.js?v=9.13.0"></script>
+<script defer src="js/15-ecra-estudo.js?v=9.13.0"></script>
+<script defer src="js/16-ecra-estudar.js?v=9.13.0"></script>
+<script defer src="js/13-arranque.js?v=9.13.0"></script>
 </body>
 </html>

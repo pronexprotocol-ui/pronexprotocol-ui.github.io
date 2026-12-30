@@ -132,6 +132,13 @@ const frase = '<h1>Pede ajuda. Mostra o que sabes.</h1><p>Um lugar para trabalho
 function chaveEntrada() { return Nuvem.disponivel() && !Nuvem.modoDemo() ? 'n-' + (ERRO_NUVEM ? 'erro' : Nuvem.estado()) : 'demo'; }
 // o topo da entrada: a marca e a peça dos Trabalhos
 const topoEntrada = () => '<div class="entr-t">' + pxPeca('trabalhos', 200) + '</div>';
+// O que falta para ter perfil em Trabalhos. 9.13: também se pede numa folha, a quem só tem conta em Estudar e quer publicar (pedirPerfil, 16-ecra-estudar.js)
+const formPerfil = reg => '<form class="form" id="f-perfil" novalidate>' + (reg ? '<input type="hidden" id="en-nome" value="' + esc(reg.nome) + '">' : '<div class="campo"><label for="en-nome">Como te chamas?</label><input type="text" id="en-nome" maxlength="40" autocomplete="name" required></div>')
+    + '<div class="campo"><span class="lb" id="en-tl">És aluno ou professor?</span><div class="opc" role="radiogroup" aria-labelledby="en-tl"><button type="button" role="radio" aria-checked="true" data-tipo="aluno"><b>Aluno</b></button><button type="button" role="radio" aria-checked="false" data-tipo="professor"><b>Professor</b></button></div><small id="en-prof" hidden>' + (Nuvem.professor() ? 'O teu email está confirmado como professor.' : 'Só entra como professor quem o administrador confirmou. Se não for o teu caso, entra como aluno.') + '</small></div>'
+    + '<div class="campo"><label for="en-curso" id="en-cl">Ano e curso</label><input type="text" id="en-curso" maxlength="60" placeholder="11.º, Multimédia" value="' + esc(reg ? reg.curso : '') + '"></div>'
+    + '<label class="chk"' + (reg && reg.aceitou ? ' hidden' : '') + '><input type="checkbox" id="en-idade"' + (reg && reg.aceitou ? ' checked' : '') + '>Tenho 13 anos ou mais.</label>'
+    + '<label class="chk"><input type="checkbox" id="en-regras"><span>Li e aceito as regras dos trabalhos. <button type="button" class="ligacao" data-a="regras">Ler as regras</button></span></label>'
+    + '<p class="erro" id="en-erro" role="alert" hidden></p><button type="submit" class="btn pri w">' + (reg ? 'Continuar' : 'Criar perfil') + '</button><button type="button" class="ligacao" data-a="sair">Sair desta conta</button></form>';
 function ecraEntrada() {
   if (!Nuvem.disponivel() || Nuvem.modoDemo()) return ecraEntradaDemo();
   const demo = ''; // 0.20: sem demonstração no site publicado; entra-se só com a conta PRONEX
@@ -143,12 +150,7 @@ function ecraEntrada() {
   // 0.26: um só registo. Quem já tem conta no Study não repete o nome, a foto nem a idade: confirma o ano e curso e aceita as regras dos trabalhos.
   const reg = e === 'dentro' ? Nuvem.doRegisto() : null;
   if (e === 'dentro') return '<div class="entrada">' + topoEntrada() + (reg ? '<h1>Só falta confirmar</h1><p>A conta é a mesma em toda a PRONEX. Isto só se faz uma vez.</p><div class="quem">' + avatar(reg) + '<div><b>' + esc(reg.nome) + '</b><span>' + esc(Nuvem.email()) + '</span></div></div>' : '<h1>Cria o teu perfil</h1><p>Entraste como <b>' + esc(Nuvem.email()) + '</b>. Falta só o teu perfil.</p>')
-    + '<form class="form" id="f-perfil" novalidate>' + (reg ? '<input type="hidden" id="en-nome" value="' + esc(reg.nome) + '">' : '<div class="campo"><label for="en-nome">Como te chamas?</label><input type="text" id="en-nome" maxlength="40" autocomplete="name" required></div>')
-    + '<div class="campo"><span class="lb" id="en-tl">És aluno ou professor?</span><div class="opc" role="radiogroup" aria-labelledby="en-tl"><button type="button" role="radio" aria-checked="true" data-tipo="aluno"><b>Aluno</b></button><button type="button" role="radio" aria-checked="false" data-tipo="professor"><b>Professor</b></button></div><small id="en-prof" hidden>' + (Nuvem.professor() ? 'O teu email está confirmado como professor.' : 'Só entra como professor quem o administrador confirmou. Se não for o teu caso, entra como aluno.') + '</small></div>'
-    + '<div class="campo"><label for="en-curso" id="en-cl">Ano e curso</label><input type="text" id="en-curso" maxlength="60" placeholder="11.º, Multimédia" value="' + esc(reg ? reg.curso : '') + '"></div>'
-    + '<label class="chk"' + (reg && reg.aceitou ? ' hidden' : '') + '><input type="checkbox" id="en-idade"' + (reg && reg.aceitou ? ' checked' : '') + '>Tenho 13 anos ou mais.</label>'
-    + '<label class="chk"><input type="checkbox" id="en-regras"><span>Li e aceito as regras dos trabalhos. <button type="button" class="ligacao" data-a="regras">Ler as regras</button></span></label>'
-    + '<p class="erro" id="en-erro" role="alert" hidden></p><button type="submit" class="btn pri w">' + (reg ? 'Continuar' : 'Criar perfil') + '</button><button type="button" class="ligacao" data-a="sair">Sair desta conta</button></form></div>';
+    + formPerfil(reg) + '</div>';
   // fora: entrar
   return '<div class="entrada">' + topoEntrada() + frase
     + '<button type="button" class="btn branco w" data-a="entrar-google">Entrar com Google</button>'

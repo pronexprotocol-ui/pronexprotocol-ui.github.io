@@ -142,7 +142,7 @@ const ACOES = {
     else copiar(txt + '\n' + url, 'Ligação do pedido copiada. Cola-a onde quiseres.');
   },
   'ver-pedido': d => { fecharFolha(); abrir({ t: 'pedido', id: d.id }, 'pedidos'); },
-  'ver-pessoa': d => { if (!d.uid) return; fecharFolha(); if (d.uid === DB.eu) ir('perfil'); else abrir({ t: 'pessoa', uid: d.uid }, 'freelancers'); },
+  'ver-pessoa': d => { if (!d.uid) return; if (d.uid !== DB.eu && !Loja.pessoa(d.uid)) return folhaEstudante(d.uid); fecharFolha(); if (d.uid === DB.eu) ir('perfil'); else abrir({ t: 'pessoa', uid: d.uid }, 'freelancers'); },
   'ver-conversa': d => { fecharFolha(); Loja.marcarLida(d.id); abrirNoMensageiro({ t: 'conversa', id: d.id }); },
   'ped-seg': d => { F.pedSeg = d.s; desenhar(); },
   'ped-seg-ir': d => { F.pedSeg = d.s; ir('pedidos'); },
@@ -228,5 +228,7 @@ const ACOES = {
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
-  const a = ACOES[b.dataset.a]; if (a) { e.preventDefault(); a(Object.assign({}, b.dataset), b); }
+  const a = ACOES[b.dataset.a]; if (!a) return; e.preventDefault(); const d = Object.assign({}, b.dataset);
+  if (soEstudo() && !SEM_PERFIL.has(b.dataset.a)) return pedirPerfil(() => a(d, b));   // 9.13: quem só tem conta em Estudar confirma o perfil quando ele é preciso
+  a(d, b);
 });

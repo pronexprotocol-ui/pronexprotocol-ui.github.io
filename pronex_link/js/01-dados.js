@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '9.12.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
+const APP_VERSION = '9.13.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -74,7 +74,7 @@ const FILTRO_INSULTOS = /(^|[^a-zà-ÿ])(caralho|foda-se|fodasse|filh[oa] da put
 let PALAVRAS_EXTRA = [];
 // Interruptores (link_config/flags): o admin desliga uma funcionalidade nova sem publicar código. Por omissão tudo ligado.
 let FLAGS = {};
-const FLAGS_NOMES = { mural: 'Mural da comunidade', desafio: 'Desafio do mês', reunioes: 'Marcar reuniões', mentor: 'Professor mentor', acordo: 'Acordo do trabalho' };
+const FLAGS_NOMES = { mural: 'Trabalhos acabados', desafio: 'Desafio do mês', reunioes: 'Marcar reuniões', mentor: 'Professor mentor', acordo: 'Acordo do trabalho' };
 const ligado = n => FLAGS[n] !== false;
 const filtroPublicacao = t => { const s = String(t || ''); if (FILTRO_INSULTOS.test(s)) return 'Reformula sem insultos: a comunidade é para todos.';
   const n = ' ' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ') + ' ';
@@ -89,7 +89,7 @@ const PRIVACIDADE = [
   ['O que não guardamos', 'Moradas, telefones, datas de nascimento, localização, contactos do telemóvel ou dados de pagamento. A app não usa publicidade nem serviços de estatística de terceiros.'],
   ['Para quê', 'Para pedires e fazeres trabalhos, falares com quem trabalha contigo, construíres o portefólio e mantermos a comunidade segura (limites de ritmo, denúncias e moderação).'],
   ['Onde ficam', 'Nos servidores do Firebase (Google), com ligação cifrada (HTTPS). As regras do servidor decidem quem pode ler cada coisa.'],
-  ['Quem vê', 'O perfil e os pedidos são vistos por quem tem conta. O ano e o curso podem ficar só para quem trabalha contigo. As conversas são só das duas pessoas do trabalho; a moderação pode lê-las quando trata uma denúncia. Propostas: só quem a fez e quem pediu. As publicações e as ligações aceites são vistas por quem tem conta. Recomendações escritas só aparecem se as aceitares. Quem viu o teu perfil só tu vês; com o modo privado ligado, as tuas visitas não ficam registadas. Candidaturas: só tu e quem publicou a vaga.'],
+  ['Quem vê', 'O perfil e os pedidos são vistos por quem tem conta. O ano e o curso podem ficar só para quem trabalha contigo. As conversas entre duas pessoas são só delas; a moderação pode lê-las quando trata uma denúncia. A conversa de um grupo só a lê quem lá está. As conversas abertas (Conversa geral, Matemática, Testes e Sugestões) são lidas por quem tem conta em Estudar. Propostas: só quem a fez e quem pediu. As publicações e as ligações aceites são vistas por quem tem conta. Recomendações escritas só aparecem se as aceitares. Quem viu o teu perfil só tu vês; com o modo privado ligado, as tuas visitas não ficam registadas. Candidaturas: só tu e quem publicou a vaga.'],
   ['Durante quanto tempo', 'Enquanto tiveres conta. Avisos lidos e visitas ao perfil apagam-se ao fim de 90 dias; conversas de pedidos cancelados ao fim de 180 dias; contagens diárias de propostas ao fim de alguns dias. As cópias de segurança diárias guardam-se pouco tempo e servem só para recuperar a app.'],
   ['Números da comunidade', 'Os números do painel e da escola são contagens sem nomes (quantos pedidos, quantos concluídos, a média do questionário).'],
   ['Os teus direitos', 'Podes ver e corrigir o perfil, descarregar todos os teus dados (Perfil › Conta › Descarregar os meus dados) e apagar a conta, de imediato ou daqui a 7 dias. Ao apagar, sai tudo o que era só teu; os trabalhos feitos com outra pessoa ficam sem o teu nome.'],
@@ -192,6 +192,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '9.13.0', d: 'janeiro de 2027', itens: ['As mensagens estão todas num só sítio: pessoas, trabalhos, grupos e as conversas abertas a toda a gente.', 'Em Publicações há um só botão para publicar, e o que estava no Mural aparece lá, com as respostas e as reações.', 'Cria um grupo de estudo em «Nova» e convida os colegas com o código. «Estudar juntos» põe o mesmo relógio a contar para todos.', 'O que já tinhas escrito continua cá.'] },
   { v: '9.12.0', d: 'dezembro de 2026', itens: ['Em Estudar, todas as aulas têm agora um esquema e uma parte para aprofundar.'] },
   { v: '9.11.0', d: 'dezembro de 2026', itens: ['A primeira abertura demora menos com rede fraca. Em Estudar, três matérias têm um esquema em todas as aulas.'] },
   { v: '9.10.0', d: 'dezembro de 2026', itens: ['Em Estudar, as aulas têm esquemas e há 30 casos reais em cada matéria. Os Trabalhos e a Comunidade continuam iguais.'] },
@@ -366,7 +367,25 @@ function dadosExemplo(agora) {
     { id: 'sm1', sala: 'gr~gr1', uid: 'ex_helena', texto: 'Bem-vindos à conversa do clube. Aqui combinamos as sessões de quarta-feira.', img: '', em: t(6) },
     { id: 'sm2', sala: 'gr~gr1', uid: 'ex_ines', texto: 'Posso levar os exercícios de funções do exame de 2024?', img: '', em: t(5.9) }
   ];
-  return { pessoas, pedidos, propostas, conversas, perguntas, recs, pecas, study, posts, comentarios, reacoes, ligacoes, validacoes, testemunhos, visitas: [], grupos, membros, vagas, candidaturas, duvidas, respostas, votos, sessoes, inscricoes, salamsgs };
+  // 9.13: o que nasceu em Estudar: as conversas abertas, um grupo de estudo com uma sala a contar e duas publicações do antigo Mural.
+  const me = (id, uid, texto, dias) => ({ id, uid, texto, img: '', em: t(dias), oculto: false }), hoje = m => m / 1440;
+  const est = {
+    grupos: [{ id: 'g_exemploFilosofia1', nome: 'Filosofia para o teste', dono: 'ex_tiago', membros: { ex_tiago: true, ex_rita: true, ex_ines: true }, expulsos: {}, ts: t(9) }],
+    salas: [{ id: 's_exemplo1', nome: 'Filosofia para o teste', dono: 'ex_tiago', membros: { ex_tiago: t(0), ex_ines: t(0) }, fim: agora + 18 * 60000, min: 25, ts: t(0), grupo: 'g_exemploFilosofia1' }],
+    msgs: {
+      geral: [me('eg1', 'ex_rita', 'Alguém já fez a ficha dos mandatos?', hoje(70)), me('eg2', 'ex_tiago', 'A última é com o método de Hondt.', hoje(62)), me('eg3', 'ex_tiago', 'Está na aula do Hondt, com um exemplo feito.', hoje(61)), me('eg4', 'ex_ines', 'Obrigada! Já percebi onde me enganei.', hoje(60))],
+      matematica: [me('em1', 'ex_ines', 'A derivada de uma soma é a soma das derivadas?', 2.1), me('em2', 'ex_helena', 'É. O que não podes fazer é o mesmo com um produto.', 2)],
+      testes: [me('et1', 'ex_tiago', 'O teste de Inglês é dia 14.', 1.2)], sugestoes: [],
+      g_exemploFilosofia1: [me('ef1', 'ex_tiago', 'Dividimos os autores?', hoje(150)), me('ef2', 'ex_rita', 'Então eu trato das falácias.', hoje(140)), me('ef3', 'ex_ines', 'Eu fico com o Kant.', hoje(135))]
+    },
+    ult: {}, perfis: {}, bloq: [],
+    mural: [
+      { id: 'mu1', uid: 'ex_rita', texto: 'Num argumento válido, a conclusão pode ser falsa?', img: '', em: t(0.1), likes: {}, reac: { ex_tiago: 'gosto', ex_ines: 'uau' }, tipo: 'pergunta', pin: false, melhor: 'mc1', oculto: false },
+      { id: 'mu2', uid: 'ex_tiago', texto: 'O cartaz para o teatro ficou pronto. Obrigado a quem deu ideias na semana passada, @Rita.', img: '', em: t(1.1), likes: { ex_ines: true }, reac: { ex_rita: 'gosto' }, tipo: 'post', pin: false, melhor: '', oculto: false }
+    ],
+    coms: { mu1: [me('mc0', 'ex_ines', 'Acho que não, se for válido.', 0.09), me('mc1', 'ex_tiago', 'Pode, se uma das premissas for falsa. Ser válido só quer dizer que a conclusão se segue das premissas.', 0.08)], mu2: [me('mc2', 'ex_rita', 'Ficou mesmo bom.', 1)] }
+  };
+  return { est, pessoas, pedidos, propostas, conversas, perguntas, recs, pecas, study, posts, comentarios, reacoes, ligacoes, validacoes, testemunhos, visitas: [], grupos, membros, vagas, candidaturas, duvidas, respostas, votos, sessoes, inscricoes, salamsgs };
 }
 
 /* ---------- Datas e dias (comuns à loja e aos ecrãs) ---------- */

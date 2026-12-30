@@ -67,6 +67,7 @@ const Loja = (function () {
     DB.propostas.forEach(x => { if (!x.dono) x.dono = (pedido(x.pedidoId) || {}).uid || ''; });
     DB.perguntas.forEach(x => { if (!x.dono) x.dono = (pedido(x.pedidoId) || {}).uid || ''; });
     ['lidas', 'guardados', 'bloqueios', 'rascunhos', 'guia', 'bans'].forEach(k => { if (!DB[k] || typeof DB[k] !== 'object') DB[k] = {}; });
+    { const e = DB.est && typeof DB.est === 'object' ? DB.est : dadosExemplo(Date.now()).est; [['grupos', []], ['salas', []], ['msgs', {}], ['ult', {}], ['mural', []], ['coms', {}], ['perfis', {}], ['bloq', []]].forEach(([k, v]) => { if (!e[k]) e[k] = v; }); DB.est = e; }   // 9.13: as conversas abertas, os grupos de estudo e o Mural
     if (!DB.study || typeof DB.study !== 'object') DB.study = (dadosExemplo(Date.now()).study) || {};
     Object.values(DB.pessoas).forEach(p => { if (!(p.cor >= 0 && p.cor < CORES)) p.cor = corInicial(p.uid); });
     Object.values(DB.pessoas).forEach(p => { p.foto = p.foto || ''; p.ferramentas = p.ferramentas || []; p.niveis = p.niveis || {}; p.horas = p.horas || ''; p.experiencias = p.experiencias || []; p.areas = p.areas || []; });
@@ -603,7 +604,8 @@ const Loja = (function () {
       pedidos: DB.pedidos.filter(p => p.uid === u || p.freelancerUid === u), propostas: DB.propostas.filter(p => p.uid === u),
       conversas: DB.conversas.filter(c => c.uids.includes(u)), perguntas: DB.perguntas.filter(q => q.uid === u),
       recomendacoes: DB.recs.filter(r => r.de === u || r.para === u), guardados: DB.guardados[u] || {}, bloqueios: DB.bloqueios[u] || [],
-      rede: { publicacoes: DB.posts.filter(p => p.uid === u), comentarios: DB.comentarios.filter(c => c.uid === u), reacoes: DB.reacoes.filter(r => r.uid === u), ligacoes: DB.ligacoes.filter(l => l.uids.includes(u)), validacoes: DB.validacoes.filter(v => v.uid === u || v.alvo === u), recomendacoesEscritas: DB.testemunhos.filter(t => t.uid === u || t.alvo === u), visitas: DB.visitas.filter(v => v.uid === u || v.alvo === u), grupos: DB.membros.filter(m => m.uid === u), vagas: DB.vagas.filter(v => v.uid === u), candidaturas: DB.candidaturas.filter(c => c.uid === u) } }, null, 1);
+      rede: { publicacoes: DB.posts.filter(p => p.uid === u), comentarios: DB.comentarios.filter(c => c.uid === u), reacoes: DB.reacoes.filter(r => r.uid === u), ligacoes: DB.ligacoes.filter(l => l.uids.includes(u)), validacoes: DB.validacoes.filter(v => v.uid === u || v.alvo === u), recomendacoesEscritas: DB.testemunhos.filter(t => t.uid === u || t.alvo === u), visitas: DB.visitas.filter(v => v.uid === u || v.alvo === u), grupos: DB.membros.filter(m => m.uid === u), vagas: DB.vagas.filter(v => v.uid === u), candidaturas: DB.candidaturas.filter(c => c.uid === u) },
+      deEstudar: { gruposDeEstudo: DB.est.grupos.filter(g => (g.membros || {})[u]).map(g => ({ id: g.id, nome: g.nome, criei: g.dono === u })), publicacoesNoMural: DB.est.mural.filter(p => p.uid === u), mensagens: Object.keys(DB.est.msgs).flatMap(c => DB.est.msgs[c].filter(m => m.uid === u).map(m => ({ conversa: c, texto: m.texto, em: m.em }))) } }, null, 1);
   }
   // Apaga a conta: sai o perfil e tudo o que é só meu. Os trabalhos concluídos de outras pessoas ficam, sem o meu nome.
   function apagarConta() {

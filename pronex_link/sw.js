@@ -1,6 +1,6 @@
 /* PRONEX · Trabalhos · service worker: guarda a app para abrir sem internet. O modo de guardar está em comum/sw-apps.js, igual para as duas apps.
    Para publicar uma versão nova: `node fonte/_nao-publicar/versao.mjs X.Y.Z`. */
-const NUMERO = '9.12.0';
+const NUMERO = '9.13.0';
 importScripts('../comum/sw-apps.js?v=' + NUMERO);
 const FILES = [
   'css/primeiro.css',
@@ -27,6 +27,7 @@ const FILES = [
   'js/02-loja.js',
   'js/02b-rede.js',
   'js/02c-estudo.js',
+  'js/02d-estudar.js',
   'js/03-ui.js',
   'js/03b-sistema.js',
   'js/04-pecas.js',
@@ -40,6 +41,7 @@ const FILES = [
   'js/12-nuvem.js',
   'js/14-ecra-rede.js',
   'js/15-ecra-estudo.js',
+  'js/16-ecra-estudar.js',
   'js/13-arranque.js'
 ];
 const RESTO = [

@@ -54,6 +54,9 @@ async function escrever(p, campos) {
 }
 // Espera até a condição ser verdadeira (as escritas da app são assíncronas).
 async function ate(f, ms = 10000) { const fim = Date.now() + ms; while (Date.now() < fim) { if (await f()) return true; await new Promise(r => setTimeout(r, 300)); } return false; }
+// os documentos de uma coleção, já em valores simples
+const simples = f => Object.fromEntries(Object.entries(f || {}).map(([k, v]) => [k, 'mapValue' in v ? simples(v.mapValue.fields) : 'integerValue' in v ? Number(v.integerValue) : Object.values(v)[0]]));
+async function lista(p) { const r = await jr(docUrl(p) + '?pageSize=60').catch(() => ({})); return (r.documents || []).map(d => ({ id: d.name.split('/').pop(), ...simples(d.fields) })); }
 async function lerDoc(p) { try { return await jr(docUrl(p)); } catch (e) { if (/^404/.test(e.message)) return null; throw e; } }
 
 const erros = [];
@@ -131,6 +134,13 @@ async function principal() {
       await m.page.waitForSelector('#f-perfil', { timeout: 20000 });
       ok(await m.page.isVisible('.entrada .quem:has-text("Marta Dias")') && !(await m.page.isVisible('#en-nome')) && !(await m.page.isVisible('#en-idade')), 'quem já estuda na PRONEX não repete o nome nem a idade');
       ok(await m.page.inputValue('#en-curso') === '12.º, Multimédia', 'o ano e curso vêm preenchidos');
+      // 9.13: com a conta de Estudar, as Mensagens e as Publicações abrem-se sem preencher mais nada
+      await m.page.evaluate(() => { location.hash = '#sala/ca~geral'; });
+      ok(await ve(m.page, '#escrever-sala', 20000) && !(await m.page.isVisible('#f-perfil')), 'quem só tem conta em Estudar abre a Conversa geral sem preencher mais nada');
+      await m.page.fill('#msg-t', 'Olá a todos, sou a Marta.'); await m.page.press('#msg-t', 'Enter');
+      ok(await ate(async () => (await lista('canais/geral/msgs')).some(d => d.uid === uM && d.text === 'Olá a todos, sou a Marta.'), 20000), 'e escreve nela: a mensagem fica onde Estudar sempre a guardou');
+      ok(!(await lerDoc('link_pessoas/' + uM)), 'sem criar um perfil de Trabalhos às escondidas');
+      await m.page.evaluate(() => ir('trabalhos')); await m.page.waitForSelector('#f-perfil', { timeout: 20000 });
       await m.page.click('#f-perfil .btn.pri'); ok(await ve(m.page, '#en-erro'), 'sem aceitar as regras dos trabalhos não entra');
       await m.page.check('#en-regras'); await m.page.click('#f-perfil .btn.pri');
       await m.page.waitForSelector('.folha .passosg', { timeout: 20000 }); await m.page.click('.folha .btn.pri');
@@ -346,7 +356,7 @@ async function principal() {
     // ---------- rede (0.13): publicar, reagir, comentar, ligar e mensagem direta ----------
     const uAna = await ana.page.evaluate(() => DB.eu);
     await ana.page.waitForTimeout(11000); // o último pedido da Ana foi há pouco (ritmo de 10 s)
-    await nav(ana.page, 'Publicações'); await ana.page.click('.compor-b'); await ana.page.fill('#po-t', 'Acabámos o cartaz do desporto escolar. Obrigada à equipa!'); await ana.page.setInputFiles('#po-i', path.resolve(AQUI, '../../../pronex_study/icons/icon-192.png')); await ana.page.waitForTimeout(600); await ana.page.fill('#po-a', 'Cartaz azul com uma bola'); await ana.page.click('#f-post .btn.pri');
+    await nav(ana.page, 'Publicações'); await ana.page.click('#vista [data-a="publicar"]'); await ana.page.click('.folha .esc9:has-text("Uma publicação")'); await ana.page.fill('#po-t', 'Acabámos o cartaz do desporto escolar. Obrigada à equipa!'); await ana.page.setInputFiles('#po-i', path.resolve(AQUI, '../../../pronex_study/icons/icon-192.png')); await ana.page.waitForTimeout(600); await ana.page.fill('#po-a', 'Cartaz azul com uma bola'); await ana.page.click('#f-post .btn.pri');
     const achaPs = () => ana.page.evaluate(() => { const p = DB.posts.find(x => x.texto.startsWith('Acabámos o cartaz')); return p ? p.id : ''; });
     await ate(async () => !!(await achaPs()), 10000); const psId = await achaPs();
     ok(!!psId && await ate(async () => !!(await lerDoc('link_posts/' + psId)), 15000), 'a Ana publica no feed e fica no servidor');
@@ -375,7 +385,7 @@ async function principal() {
 
     // ---------- estudo (0.14): dúvida com resposta, e a conversa da equipa ----------
     await nav(ana.page, 'Estudo'); await ana.page.click('[data-a="nova-duvida"]');
-    await ana.page.fill('#dv-t', 'Como se calcula a média ponderada das notas?'); await ana.page.selectOption('#dv-a', 'mat'); await ana.page.click('.folha form .btn.pri');
+    await ana.page.fill('#dv-t', 'Como se calcula a média ponderada das notas?'); await ana.page.click('.folha [data-mt="mat"]'); await ana.page.click('.folha form .btn.pri');
     { const esp = /Espera (\d+)/.exec((await ana.page.locator('.folha .erro').textContent({ timeout: 1500 }).catch(() => '')) || ''); // ritmo de 10 s depois da última publicação
       if (esp) { await ana.page.waitForTimeout((Number(esp[1]) + 1) * 1000); await ana.page.click('.folha form .btn.pri'); }
       const er = await ana.page.locator('.folha .erro:visible').textContent({ timeout: 1000 }).catch(() => ''); if (er) console.log('  · erro ao perguntar:', er); }
@@ -405,6 +415,46 @@ async function principal() {
     ok(await ve(prof.page, '.conv[data-a="ver-sala"]:has-text("Equipa para o jornal")', 25000), 'a conversa da equipa aparece à professora');
     await prof.page.click('.conv[data-a="ver-sala"]:has-text("Equipa para o jornal")');
     ok(await ve(prof.page, '.mrow:has-text("Reunião da equipa")', 20000), 'a professora lê a mensagem do Rui em tempo real');
+
+    // ---------- 9.13: as conversas abertas, os grupos de estudo e o antigo Mural, na mesma Comunidade ----------
+    ok(await rui.page.evaluate(() => Loja.salas().some(s => s.id === 'ca~geral')), 'a Conversa geral está nas Mensagens de quem tem perfil de Trabalhos');
+    await rui.page.evaluate(() => { location.hash = '#sala/ca~geral'; });
+    ok(await ve(rui.page, '.mrow:has-text("sou a Marta")', 20000), 'o Rui lê o que a Marta escreveu, com o nome dela');
+    await ana.page.evaluate(() => { location.hash = '#sala/ca~geral'; }); await ve(ana.page, '#escrever-sala', 15000);
+    await rui.page.fill('#msg-t', 'Bem-vinda, Marta!'); await rui.page.press('#msg-t', 'Enter');
+    ok(await ve(ana.page, '.mrow:has-text("Bem-vinda, Marta!")', 25000), 'uma mensagem na Conversa geral chega a toda a gente em tempo real');
+    { const d = (await lista('canais/geral/msgs')).find(x => x.text === 'Bem-vinda, Marta!'); ok(!!d && Object.keys(d).sort().join() === 'id,text,ts,uid', 'guardada com os mesmos campos de sempre (as versões antigas leem-na)'); }
+    await ana.page.waitForTimeout(11000);
+    await ana.page.evaluate(() => ir('conversas')); await ana.page.click('[data-a="nova-conversa"]'); await ana.page.click('.folha .esc9:has-text("Criar um grupo")'); await ana.page.fill('.folha input', 'Filosofia para o teste'); await ana.page.click('.folha .btn.pri');
+    ok(await ve(ana.page, '.mquem:has-text("Filosofia para o teste")', 40000), 'a Ana cria um grupo de estudo');
+    const gId = await ana.page.evaluate(() => (Loja.gruposEstudo().find(g => g.nome === 'Filosofia para o teste') || {}).id || '');
+    ok(!!gId && !!(await lerDoc('grupos/' + gId)), 'o grupo fica no servidor, na coleção de sempre');
+    if (await ana.page.isVisible('.folha')) await ana.page.keyboard.press('Escape');
+    await rui.page.evaluate(() => ir('conversas')); await rui.page.click('[data-a="nova-conversa"]'); await rui.page.click('.folha .esc9:has-text("Entrar num grupo")'); await rui.page.fill('.folha input', gId.slice(2)); await rui.page.click('.folha .btn.pri');
+    ok(await ve(rui.page, '.mquem:has-text("Filosofia para o teste")', 30000), 'o Rui entra com o código');
+    await rui.page.fill('#msg-t', 'Eu fico com o Kant.'); await rui.page.press('#msg-t', 'Enter');
+    ok(await ve(ana.page, '.mrow:has-text("Eu fico com o Kant.")', 25000), 'a mensagem do grupo chega à Ana');
+    ok(await prof.page.evaluate(g => !Loja.sala('ge~' + g), gId), 'quem não é do grupo não o vê');
+    await ana.page.waitForTimeout(11000); await ana.page.click('[data-a="estudar-juntos"]'); if (await ve(ana.page, '.folha .btn.pri', 2000) && !(await ana.page.isVisible('.folha .sala-t'))) await ana.page.click('.folha .btn.pri');
+    ok(await ve(ana.page, '.folha .sala-t', 40000), '«Estudar juntos» começa a contar');
+    ok(await ve(rui.page, '[data-a="entrar-sala"]', 25000), 'o Rui vê que a Ana está a estudar'); await rui.page.click('[data-a="entrar-sala"]');
+    ok(await ve(rui.page, '.folha .sala-t', 20000) && await ate(async () => (await lista('salas')).some(s => s.grupo === gId && Object.keys(s.membros).length === 2), 15000), 'e entra na mesma sala, com o mesmo relógio');
+    await rui.page.click('.folha [data-a="sair-sala"]'); await ate(async () => (await lista('salas')).some(s => s.grupo === gId && Object.keys(s.membros).length === 1), 15000); await ana.page.click('.folha [data-a="sair-sala"]');
+    ok(await ate(async () => !(await lista('salas')).some(s => s.grupo === gId), 15000), 'quando sai a última pessoa, a sala fecha');
+    // uma pergunta que já estava no Mural (feita pelo Rui numa versão antiga)
+    { const t = { integerValue: String(Date.now() - 3600000) }, s = x => ({ stringValue: x }), mapa = { mapValue: { fields: {} } };
+      await jr(docUrl('posts/muralantigo1'), { method: 'PATCH', body: JSON.stringify({ fields: { uid: s(uRui), text: s('Num argumento válido, a conclusão pode ser falsa?'), img: s(''), ts: t, likes: mapa, tipo: s('pergunta') } }) }); }
+    await ana.page.evaluate(() => { Object.assign(NAV, { v: 'inicio', sub: null }); location.hash = '#inicio'; }); await ana.page.reload();
+    ok(await ve(ana.page, '#post-muralantigo1', 40000), 'uma pergunta do antigo Mural aparece em Publicações');
+    await ana.page.click('#post-muralantigo1 [data-a="reagir-mural"]');
+    ok(await ate(async () => { const d = (await lista('posts')).find(x => x.id === 'muralantigo1'); return !!(d && d.reac && d.reac[uAna] === 'gosto'); }, 15000), 'reagir a ela fica no sítio de sempre');
+    await ana.page.click('#post-muralantigo1 [data-a="abrir-coms-mural"]'); await ana.page.fill('#com-muralantigo1', 'Pode, se uma premissa for falsa.'); await ana.page.press('#com-muralantigo1', 'Enter');
+    ok(await ate(async () => (await lista('posts/muralantigo1/coments')).some(c => c.uid === uAna), 25000), 'e responder também');
+    const cAna = ((await lista('posts/muralantigo1/coments')).find(c => c.uid === uAna) || {}).id;
+    await rui.page.goto(rui.page.url().replace(/#.*/, '') + '#mural/muralantigo1'); await rui.page.reload();
+    ok(await ve(rui.page, '#post-muralantigo1 [data-a="melhor-mural"]', 40000), 'o endereço da publicação abre-a, e quem perguntou pode escolher a melhor resposta'); await rui.page.click('#post-muralantigo1 [data-a="melhor-mural"]');
+    ok(await ate(async () => (await lista('posts')).some(x => x.id === 'muralantigo1' && x.melhor === cAna), 15000), 'a melhor resposta fica marcada');
+    await nav(rui.page, 'Conversas', true);
 
     // ---------- 0.24: o que se faz sem internet não se perde, mesmo fechando a app ----------
     await rui.page.waitForTimeout(11000);   // ritmo do servidor entre publicações

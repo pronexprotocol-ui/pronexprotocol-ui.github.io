@@ -160,6 +160,15 @@ function verificarAntes(textos, fazer) {
   passo2();
 }
 
+// Nos grupos de estudo, o servidor só aceita JPEG até 160 000 caracteres: reduz-se até caber.
+async function lerImagemPequena(file) {
+  const base = await lerImagem(file, 900), im = new Image(); await new Promise((ok, falha) => { im.onload = ok; im.onerror = () => falha(new Error('Não foi possível abrir esta imagem.')); im.src = base; });
+  for (let lado = 900, q = .76; lado > 200; q > .5 ? q -= .12 : (lado = Math.round(lado * .78), q = .7)) {
+    const k = Math.min(1, lado / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); const s = c.toDataURL('image/jpeg', q); if (s.length <= 158000) return s;
+  }
+  throw new Error('Esta imagem ficou grande de mais. Experimenta outra.');
+}
 /* Lê uma imagem escolhida pela pessoa e devolve-a reduzida (JPEG, lado maior até 900 px). */
 function lerImagem(file, max) {
   const nuvem = typeof Nuvem !== 'undefined' && Nuvem.ativa();

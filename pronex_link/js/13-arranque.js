@@ -54,7 +54,7 @@ function guardarResumo(eu, pontos, avisos) {
 let ultimoEcraRede = '';
 function talvezCarregarRede() {
   if (!Nuvem.ativa() || Nuvem.estado() !== 'dentro' || !NAV) return;
-  const sub = NAV.sub || {}, rede = ['trabalhos', 'inicio', 'freelancers', 'perfil', 'estudo', 'conversas'].includes(NAV.v) || ['post', 'grupo', 'vaga', 'pessoa', 'duvida', 'sessao', 'sala'].includes(sub.t) || (NAV.v === 'pedidos' && F.pedSeg === 'vagas');
+  const sub = NAV.sub || {}, rede = ['trabalhos', 'inicio', 'freelancers', 'perfil', 'estudo', 'conversas'].includes(NAV.v) || ['post', 'mural', 'grupo', 'vaga', 'pessoa', 'duvida', 'sessao', 'sala'].includes(sub.t) || (NAV.v === 'pedidos' && F.pedSeg === 'vagas');
   const k = NAV.v + '/' + (sub.t || '') + '/' + (sub.id || sub.uid || '') + '/' + F.pedSeg + '/' + F.redeSeg + '/' + F.estSeg;
   if (rede && k !== ultimoEcraRede) Nuvem.carregarRede(); ultimoEcraRede = k;
 }
@@ -81,7 +81,7 @@ function desenhar(topo) {
   if (!topo && window.pxSossego && pxSossego('desenhar', () => desenhar())) return;   // dados que chegam da rede não trocam o botão debaixo do dedo
   talvezCarregarRede();
   const eu = DB && (!Nuvem.ativa() || Nuvem.estado() === 'dentro') ? Loja.eu() : null, app = $('#app'), ent = $('#entrada');
-  if (!eu) {
+  if (!eu || faltaPerfil()) {   // 9.13: com a conta de Estudar abrem-se as conversas e as publicações; os outros ecrãs pedem o perfil de Trabalhos
     app.hidden = true; ent.hidden = false;
     $('#tabbar').hidden = false; window.pxMenu.pintar({ v: NAV.v });   // 0.26: na entrada também há menu, para voltar ao Início ou ir estudar
     const k = chaveEntrada(); if (vistoAntes(ent, k)) return;
@@ -156,17 +156,21 @@ function ligarEntrada() {
   });
   // conta: criar o perfil na primeira entrada
   const fp = $('#f-perfil');
-  if (fp) {
-    const g = tipoRadios(fp);
-    fp.addEventListener('submit', async e => {
-      e.preventDefault(); const b = $('.btn.pri', fp); b.disabled = true; erro('');
-      try {
-        const r = await Nuvem.criarPerfil({ nome: $('#en-nome').value, tipo: $('[aria-checked=true]', g).dataset.tipo, curso: $('#en-curso').value, idade: $('#en-idade').checked, regras: $('#en-regras').checked });
-        if (r.erro) { faltaEm(r.erro); erro(r.erro); } else { ir(CASA); if (!Loja.guiaVisto()) { Loja.verGuia(); ACOES.guia(); } }
-      } catch (x) { erro('Não foi possível criar o perfil (' + ((x && x.code) || 'erro') + ').'); }
-      b.disabled = false;
-    });
-  }
+  if (fp) ligarPerfil(fp, () => { ir(CASA); if (!Loja.guiaVisto()) { Loja.verGuia(); ACOES.guia(); } });
+}
+// O formulário do perfil (ecrã de entrada e folha de quem só tem conta em Estudar): `feito` corre depois de o perfil existir
+function ligarPerfil(fp, feito) {
+  const er = $('.erro', fp), erro = t => { er.textContent = t; er.hidden = !t; }, g = $('[role=radiogroup]', fp); radios(g);
+  g.addEventListener('mudou', e => { const prof = e.detail.dataset.tipo === 'professor'; $('#en-cl', fp).textContent = prof ? 'Disciplina ou área' : 'Ano e curso'; $('#en-curso', fp).placeholder = prof ? 'Matemática' : '11.º, Multimédia'; const pr = $('#en-prof', fp); if (pr) pr.hidden = !prof; });
+  const faltaEm = t => { const e = /nome/i.test(t) ? $('#en-nome', fp) : /13|idade/i.test(t) ? $('#en-idade', fp) : /regras|caixas/i.test(t) ? $('#en-regras', fp) : null; if (e && e.type !== 'hidden') e.focus(); };
+  fp.addEventListener('submit', async e => {
+    e.preventDefault(); const b = $('.btn.pri', fp); b.disabled = true; erro('');
+    try {
+      const r = await Nuvem.criarPerfil({ nome: $('#en-nome', fp).value, tipo: $('[aria-checked=true]', g).dataset.tipo, curso: $('#en-curso', fp).value, idade: $('#en-idade', fp).checked, regras: $('#en-regras', fp).checked });
+      if (r.erro) { faltaEm(r.erro); erro(r.erro); } else feito();
+    } catch (x) { erro('Não foi possível criar o perfil (' + ((x && x.code) || 'erro') + ').'); }
+    b.disabled = false;
+  });
 }
 // campos que filtram listas
 document.addEventListener('input', e => {
@@ -193,7 +197,7 @@ document.addEventListener('change', async e => {
   else if (t.dataset.flag) { const f = Object.assign({}, FLAGS, { [t.dataset.flag]: t.checked }); (Nuvem.ativa() ? Nuvem.guardarFlags(f) : Promise.resolve((DB.flags = f, Loja.gravarJa()))).then(() => { FLAGS = f; registar('link_flag', t.dataset.flag + '=' + t.checked, ''); toast((t.checked ? 'Ligado: ' : 'Desligado: ') + FLAGS_NOMES[t.dataset.flag]); desenhar(); }, () => { t.checked = !t.checked; toast('Não foi possível mudar.'); }); }
   else if (t.dataset.tarefa) { const r = Loja.marcarTarefa(t.dataset.pd, t.dataset.tarefa); if (r.erro) toast(r.erro); desenhar(); }
   else if (t.id === 'msg-img' && t.files[0]) { // imagem enviada na conversa
-    try { const img = await lerImagem(t.files[0]), r = t.form.id === 'escrever-sala' ? Loja.enviarSala(t.form.dataset.id, '', img) : Loja.enviarMensagem(t.form.dataset.id, '', img); if (r.erro) toast(r.erro); } catch (er) { toast(er.message); }
+    try { const est = !!Loja.canalDe(t.form.dataset.id), img = est ? await lerImagemPequena(t.files[0]) : await lerImagem(t.files[0]), r = t.form.id === 'escrever-sala' ? Loja.enviarSala(t.form.dataset.id, '', img) : Loja.enviarMensagem(t.form.dataset.id, '', img); if (r.erro) toast(r.erro); } catch (er) { toast(er.message); }
     desenhar();
   }
 });
@@ -211,10 +215,12 @@ function enviarMsg(form) {
 }
 document.addEventListener('submit', e => {
   const f = e.target;
+  if (soEstudo() && !['escrever-sala', 'f-comm', 'f-perfil'].includes(f.id) && !f.closest('.folha')) { e.preventDefault(); return pedirPerfil(); }
   if (f.id === 'escrever' || f.id === 'escrever-sala') { e.preventDefault(); enviarMsg(f); }
   else if (f.id === 'f-tarefa') { e.preventDefault(); const t = $('#tarefa-t', f), dt = $('#tarefa-d', f), r = Loja.juntarTarefa(f.dataset.pd, t.value, dt ? dt.value : ''); if (r.erro) return toast(r.erro); t.value = ''; if (dt) dt.value = ''; desenhar(); const n = $('#tarefa-t'); if (n) n.focus({ preventScroll: true }); }
   else if (f.id === 'f-pergunta') { e.preventDefault(); const t = $('#pergunta-t', f), v = t.value; verificarAntes([v], () => { const r = Loja.perguntar(f.dataset.pd, v); if (r.erro) return toast(r.erro); const n = $('#pergunta-t'); if (n) n.value = ''; toast('Pergunta publicada'); desenhar(); }); }
   else if (f.id === 'f-com') { e.preventDefault(); const i = f.querySelector('input'), t = i.value; verificarAntes([t], () => { const r = Loja.comentar(f.dataset.id, t, i.dataset.resp || ''); if (r.erro) toast(r.erro); else { i.value = ''; delete i.dataset.resp; desenhar(); } }); }
+  else if (f.id === 'f-comm') { e.preventDefault(); const i = f.querySelector('input'), t = i.value; verificarAntes([t], () => { const r = Loja.comentarMural(f.dataset.id, t); if (r.erro) toast(r.erro); else { const n = document.getElementById(i.id); if (n) n.value = ''; i.value = ''; desenhar(); } }); }
   else if (f.id === 'f-mentor') { e.preventDefault(); const t = $('#mentor-t', f); verificarAntes([t.value], () => { if (resultado(Loja.notaMentor(f.dataset.pd, t.value), null, 'Nota juntada')) { t.value = ''; desenhar(); } }); }
   else if (f.id === 'f-desafio') {
     e.preventDefault(); const t = $('#ds-t', f).value.trim(), x = $('#ds-x', f).value.trim(), a = $('#ds-a', f).value, ate = $('#ds-d', f).value;
@@ -249,7 +255,7 @@ document.addEventListener('keydown', e => {
   const t = e.target, escrever = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
   if (escrever || document.querySelector('.folha')) return;
   if (e.key === '/') { e.preventDefault(); ACOES.procurar(); }
-  else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); ACOES['novo-pedido'](); }
+  else if (e.key === 'n' || e.key === 'N') { e.preventDefault(); if (soEstudo()) pedirPerfil(() => ACOES['novo-pedido']()); else ACOES['novo-pedido'](); }
 });
 // Telemóvel: deslizar a partir da borda esquerda volta atrás (como nas apps nativas).
 (function gestoVoltar() {

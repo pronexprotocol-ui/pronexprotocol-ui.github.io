@@ -100,7 +100,9 @@
     trabalhos: ['Precisas de alguma coisa? Publica um pedido: são poucas perguntas.', 'Um trabalho acabado entra sozinho no teu portefólio.'],
     pedidos: ['Escolhe a tua área em cima, e vês só o que te interessa.', 'Numa proposta, diz o que vais fazer e em quantos dias.'],
     estudo: ['Explicar a um colega é das melhores maneiras de aprender.', 'Junta uma fotografia do exercício: ajuda quem responde.'],
-    freelancers: ['Mostra o que estás a fazer, mesmo que ainda não esteja acabado.', 'Segue as pessoas de quem gostas do trabalho.'],
+    inicio: ['Mostra o que estás a fazer, mesmo que ainda não esteja acabado.', 'Uma pergunta aparece aqui e também em Dúvidas. Assim, mais gente a vê.'],
+    conversas: ['Está tudo aqui: pessoas, grupos e as conversas abertas a toda a gente.', 'Vais ter um teste? Em «Nova», cria um grupo de estudo e convida os colegas.'],
+    freelancers: ['Segue as pessoas de quem gostas do trabalho.', 'Procura por área para encontrares quem faz o que precisas.'],
     perfil: ['Dois ou três trabalhos bem escolhidos valem mais do que dez.', 'Escreve uma frase sobre o que sabes fazer. É a primeira coisa que se lê.'],
     site: ['Em «Calcular o preço» são só quatro perguntas.', 'Toca nas figuras desta página. Mexem-se todas.', 'Os sites que mostramos existem mesmo. Abre-os e experimenta.'],
     en: ['“Get a price” takes four questions.', 'Tap the objects on this page. They all move.', 'The sites we show are real. Open them and try them.']

@@ -57,11 +57,11 @@ const Nuvem = (function () {
       existe(['link_moderadores', email]), prepararConta()]);
     if (user !== quem) return;   // entretanto a pessoa saiu ou mudou de conta
     professor = prof; admin = adm; moderador = !adm && mod;
-    DB = { v: 2, eu: user.uid, minha: user.uid, tema: lerLocal('tema') || 'escuro', texto: lerLocal('texto') || 'normal', pessoas: {}, pedidos: [], propostas: [], conversas: [], denuncias: [], avisos: [], perguntas: [], recs: [], pecas: [], posts: [], comentarios: [], reacoes: [], ligacoes: [], validacoes: [], testemunhos: [], visitas: [], grupos: [], membros: [], vagas: [], candidaturas: [], duvidas: [], respostas: [], votos: [], sessoes: [], inscricoes: [], salamsgs: [], lidas: {}, guardados: {}, bloqueios: {}, rascunhos: {}, guia: {} };
+    DB = { v: 2, eu: user.uid, minha: user.uid, tema: lerLocal('tema') || 'escuro', texto: lerLocal('texto') || 'normal', pessoas: {}, pedidos: [], propostas: [], conversas: [], denuncias: [], avisos: [], perguntas: [], recs: [], pecas: [], posts: [], comentarios: [], reacoes: [], ligacoes: [], validacoes: [], testemunhos: [], visitas: [], grupos: [], membros: [], vagas: [], candidaturas: [], duvidas: [], respostas: [], votos: [], sessoes: [], inscricoes: [], salamsgs: [], est: EST_VAZIO(), lidas: {}, guardados: {}, bloqueios: {}, rascunhos: {}, guia: {} };
     const r = lerLocal('rascunho'); if (r) DB.rascunhos[user.uid] = r;
     if (lerLocal('guia')) DB.guia[user.uid] = true;
     ativa = true; estado = 'carregar'; base = new Map(); dados = {}; primeira = {};
-    ouvir(); ouvirStudy();
+    ouvir(); ouvirStudy(); estOuvir();
     setTimeout(filaRepetir, 6000);   // 0.24: o que ficou por enviar noutra sessão deste aparelho
   }
   // Registo na Pronex_Study (utilizadores/{uid}): as regras usam-no para o ritmo entre mensagens e publicações.
@@ -82,7 +82,7 @@ const Nuvem = (function () {
   }
   // Traz o nome, a foto, a cor e os números da Pronex_Study para o perfil daqui (uma só identidade).
   function sincronizarIdentidade() {
-    const p = DB.pessoas[user.uid], s = perfilStudy; if (!p || !s) return;
+    const p = DB.pessoas[user.uid], s = perfilStudy; if (!p || !s || p.soEstudo) return;
     const nome = String(s.nick || '').trim().slice(0, 40), foto = typeof s.foto === 'string' && s.foto.length <= 60000 ? s.foto : '', cor = Number.isInteger(s.cor) && s.cor >= 0 && s.cor < 12 ? s.cor : p.cor;
     const st = { nivel: Math.max(1, parseInt(s.nivel, 10) || 1), streak: Math.max(0, parseInt(s.streak, 10) || 0), xp: Math.max(0, parseInt(s.xp, 10) || 0) };
     const novo = Object.assign({}, p, nome ? { nome } : {}, { foto, cor, study: st });
@@ -236,7 +236,7 @@ const Nuvem = (function () {
       const m = new Map(); Object.keys(dados).forEach(k => { if (k.startsWith(col + '#')) dados[k].forEach((v, id) => m.set(id, v)); });
       [...base.keys()].forEach(k => { if (k.startsWith(COLS[col] + '/') && k.split('/').length === 2 && !m.has(k.split('/')[1])) base.delete(k); });
       m.forEach((v, id) => base.set(COLS[col] + '/' + id, estavel(v)));
-      if (col === 'pessoas') { DB.pessoas = {}; m.forEach((v, id) => { DB.pessoas[id] = v; }); reporCursoPrivado(); }
+      if (col === 'pessoas') { DB.pessoas = {}; m.forEach((v, id) => { DB.pessoas[id] = v; }); soComEstudo(); reporCursoPrivado(); }
       else if (col === 'conversas') {
         const ant = {}; DB.conversas.forEach(c => { ant[c.id] = c.msgs; });
         [...base.keys()].forEach(k => { const p = k.split('/'); if (p[0] === 'link_conversas' && p.length === 4 && !m.has(p[1])) base.delete(k); }); DB.conversas = [...m.values()].map(c => Object.assign({}, c, { msgs: ant[c.id] || [] })); }
@@ -290,17 +290,17 @@ const Nuvem = (function () {
     if (!forcar && (redeACarregar || Date.now() - redeEm < 5000)) { if (!redeDepois) redeDepois = setTimeout(() => { redeDepois = 0; if (document.visibilityState === 'visible') carregarRede(); }, Math.max(1500, 5050 - (Date.now() - redeEm))); return; }
     clearTimeout(redeDepois); redeDepois = 0;
     redeACarregar = true; redeEm = Date.now();
-    const fs2 = fontesRede(), cols = new Set();
+    const fs2 = fontesRede(), cols = new Set(), estPrimeiro = !!NAV && ['conversas', 'inicio'].includes(NAV.v);   // 9.13: em Mensagens e em Publicações, o que se vê logo lê-se primeiro
     // uma leitura de cada vez: com muitas ao mesmo tempo, o emulador deixava de entregar as leituras em tempo real
-    fs2.reduce((ant, [col, q], i) => ant.then(() => Fs.getDocs(q).then(sn => { const m = new Map(); sn.forEach(d => m.set(d.id, d.data())); dados[col + '#r' + i] = m; cols.add(col); ultimas[col + '#r' + i] = [Date.now(), m.size, sn.metadata.fromCache, false]; }, e => { ultimas[col + '#r' + i] = ['erro', e && e.code]; console.warn('Pronex_Link: leitura de', col, e && e.code); })), Promise.resolve())
-      .then(() => { cols.forEach(montar); return ultimasSalas(); })
+    (estPrimeiro ? Promise.resolve(estCarregar()) : Promise.resolve()).then(() => fs2.reduce((ant, [col, q], i) => ant.then(() => Fs.getDocs(q).then(sn => { const m = new Map(); sn.forEach(d => m.set(d.id, d.data())); dados[col + '#r' + i] = m; cols.add(col); ultimas[col + '#r' + i] = [Date.now(), m.size, sn.metadata.fromCache, false]; }, e => { ultimas[col + '#r' + i] = ['erro', e && e.code]; console.warn('Pronex_Link: leitura de', col, e && e.code); })), Promise.resolve()))
+      .then(() => { cols.forEach(montar); return ultimasSalas(); }).then(() => (estPrimeiro ? null : estCarregar()))
       .then(() => { redeACarregar = false; if (redeOutraVez) { redeOutraVez = false; setTimeout(() => carregarRede(true), 50); } if (cols.size) { clearTimeout(tempoDesenho); tempoDesenho = setTimeout(() => desenhar(), 60); } });
     if (!redeRelogio) { redeRelogio = setInterval(() => { if (document.visibilityState === 'visible') carregarRede(); }, 90000); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') carregarRede(); }); }
   }
   // Conversas de grupo: a última mensagem de cada sala (para a lista e o «por ler»), uma leitura de cada vez.
   const ultSala = {};
   function ultimasSalas() {
-    return Loja.salas().reduce((ant, s) => ant.then(() => Fs.getDocs(Fs.query(Fs.collection(fs, 'link_salas', s.id, 'msgs'), Fs.orderBy('em'), Fs.limitToLast(1)))
+    return Loja.salas().filter(s => !s.canal).reduce((ant, s) => ant.then(() => Fs.getDocs(Fs.query(Fs.collection(fs, 'link_salas', s.id, 'msgs'), Fs.orderBy('em'), Fs.limitToLast(1)))
       .then(sn => { sn.forEach(d => { const v = d.data(); ultSala[s.id] = { em: v.em, uid: v.uid, texto: v.texto || (v.img ? 'Imagem' : '') }; }); }, e => console.warn('Pronex_Link: sala', e && e.code))), Promise.resolve());
   }
   // A sala aberta lê-se em tempo real (uma de cada vez, como as perguntas de um pedido).
@@ -308,6 +308,7 @@ const Nuvem = (function () {
   function verSala(sid) {
     if (!ativa || sid === salaAberta) return;
     if (salaParar) salaParar(); salaAberta = sid; dados.salamsgs = new Map(); primeira.salamsgs = true;
+    if (canalDe(sid)) { salaParar = estVerCanal(sid); return; }
     salaParar = Fs.onSnapshot(Fs.query(Fs.collection(fs, 'link_salas', sid, 'msgs'), Fs.orderBy('em'), Fs.limitToLast(poupanca() ? 60 : 200)), s => {
       const m = new Map(); s.forEach(d => m.set(d.id, d.data())); dados.salamsgs = m; salaLida[sid] = true;
       const l = [...m.values()].sort((a, b) => b.em - a.em)[0]; if (l) ultSala[sid] = { em: l.em, uid: l.uid, texto: l.texto || (l.img ? 'Imagem' : '') };
@@ -315,8 +316,89 @@ const Nuvem = (function () {
     }, e => { console.warn('Pronex_Link: sala', e && e.code); salaLida[sid] = true; desenhar(); });
   }
   const salaLida = {};
+  /* ---------- 9.13 · o que nasceu em Estudar ----------
+     As conversas abertas e as dos grupos de estudo (canais/…/msgs), os grupos (grupos/g_…), «Estudar juntos» (salas/…) e as publicações do Mural (posts/…)
+     continuam guardadas onde sempre estiveram e com o mesmo formato: aqui só se leem e se escrevem como Estudar já fazia. Quem tiver uma versão antiga da app
+     continua a vê-las e a responder. Ficam em DB.est, que `mudancas()` nunca compara nem grava. */
+  const EST_VAZIO = () => ({ grupos: [], salas: [], msgs: {}, ult: {}, mural: [], coms: {}, perfis: {}, bloq: [] });
+  const canalDe = sid => { const m = /^(ca|ge)~([A-Za-z0-9_]{1,40})$/.exec(String(sid || '')); return m ? m[2] : ''; };
+  const horaDe = t => (t && t.toMillis ? t.toMillis() : Number(t) || 0);
+  const redesenhar = () => { clearTimeout(tempoDesenho); tempoDesenho = setTimeout(() => desenhar(), 60); };
+  // Quem tem conta em Estudar e ainda não abriu os Trabalhos entra nas conversas com o nome e a fotografia de lá. Este perfil só existe neste ecrã: não se grava.
+  function soComEstudo() {
+    if (!DB || DB.pessoas[user.uid] || !aceitou) return; const r = doRegisto(); if (!r) return;
+    DB.pessoas[user.uid] = { uid: user.uid, nome: r.nome, tipo: 'aluno', curso: r.curso, bio: '', oferece: '', areas: [], niveis: {}, ferramentas: [], horas: '', foto: r.foto.length <= 60000 ? r.foto : '', cor: r.cor, disponivel: false, experiencias: [], criadoEm: 0, soEstudo: true };
+  }
+  function estOuvir() {
+    const me = user.uid, q = Fs.query(Fs.collection(fs, 'grupos'), Fs.where('membros.' + me, '==', true), Fs.limit(60));
+    ouvintes.push(Fs.onSnapshot(q, s => { if (!DB) return; DB.est.grupos = s.docs.map(d => Object.assign({ expulsos: {} }, d.data(), { id: d.id, ts: horaDe(d.data().ts) })).filter(g => !g.apagado); estPessoas(DB.est.grupos.flatMap(g => Object.keys(g.membros || {}))); redesenhar(); }, e => console.warn('Pronex_Link: grupos de estudo', e && e.code)));
+    // quem bloqueei em Estudar também não aparece aqui
+    Fs.getDoc(Fs.doc(fs, 'data', 'users', me, 'bloqueios')).then(d => { if (DB && d.exists()) { DB.est.bloq = (d.data().ids || []).slice(0, 200); redesenhar(); } }, () => { /* sem lista */ });
+  }
+  // O nome e a fotografia de quem só tem conta em Estudar vêm do perfil de lá, uma vez por sessão.
+  const estPedidos = new Set();
+  function estPessoas(uids) {
+    const l = [...new Set(uids)].filter(u => u && DB && !DB.pessoas[u] && !DB.est.perfis[u] && !estPedidos.has(u)).slice(0, 60); if (!l.length) return;
+    l.forEach(u => estPedidos.add(u));
+    Promise.all(l.map(u => Fs.getDoc(Fs.doc(fs, 'perfis', u)).then(d => { if (!DB) return; const v = d.exists() ? d.data() : {}, n = k => Math.max(0, parseInt(v[k], 10) || 0);
+      DB.est.perfis[u] = { nome: String(v.nick || '').trim().slice(0, 40), foto: typeof v.foto === 'string' ? v.foto : '', cor: Number.isInteger(v.cor) ? v.cor : 5, curso: String(v.curso || '').slice(0, 60), escola: String(v.escola || '').slice(0, 80), bio: String(v.bio || '').slice(0, 300), nivel: n('nivel') || 1, streak: n('streak'), xp: n('xp'), total: n('total') }; }, () => { estPedidos.delete(u); }))).then(() => { if (DB) redesenhar(); });
+  }
+  const msgEst = d => { const v = d.data(); return { id: d.id, uid: String(v.uid || ''), texto: String(v.text || ''), img: typeof v.img === 'string' ? v.img : '', em: horaDe(v.ts), oculto: v.oculto === true }; };
+  const ultEst = (c, m) => { if (m) DB.est.ult[c] = { em: m.em, uid: m.uid, texto: m.texto || (m.img ? 'Imagem' : '') }; };
+  // A conversa aberta lê-se em tempo real; num grupo de estudo, também a sala de «Estudar juntos».
+  function estVerCanal(sid) {
+    const c = canalDe(sid), max = poupanca() ? 40 : 120;
+    const p1 = Fs.onSnapshot(Fs.query(Fs.collection(fs, 'canais', c, 'msgs'), Fs.orderBy('ts', 'desc'), Fs.limit(max)), s => {
+      if (!DB) return; const l = s.docs.map(msgEst).reverse(); DB.est.msgs[c] = l; salaLida[sid] = true; ultEst(c, l[l.length - 1]); if (!l.length) delete DB.est.ult[c]; estPessoas(l.map(m => m.uid)); redesenhar();
+    }, e => { console.warn('Pronex_Link: conversa', e && e.code); salaLida[sid] = true; redesenhar(); });
+    const p2 = /^g_/.test(c) ? Fs.onSnapshot(Fs.query(Fs.collection(fs, 'salas'), Fs.where('grupo', '==', c), Fs.limit(10)), s => {
+      if (!DB) return; DB.est.salas = DB.est.salas.filter(x => x.grupo !== c).concat(s.docs.map(d => Object.assign({}, d.data(), { id: d.id, ts: horaDe(d.data().ts) }))); estPessoas(DB.est.salas.flatMap(x => Object.keys(x.membros || {}))); redesenhar();
+    }, () => { /* sem salas abertas */ }) : null;
+    return () => { p1(); if (p2) p2(); };
+  }
+  // O Mural e a última mensagem de cada conversa: com a mesma cadência do resto da rede, uma leitura de cada vez.
+  let estMuralN = 40, estPrimeira = true; const estComs = new Set();
+  function estCarregar() {
+    if (!ativa || !DB) return; const quem = user, naLista = estPrimeira || (NAV && NAV.v === 'conversas'), noFeed = estPrimeira || (NAV && ['inicio', 'perfil', 'freelancers'].includes(NAV.v)); estPrimeira = false;
+    const canais = Loja.salas().filter(s => s.canal && (s.tipo === 'ge' || naLista)).map(s => s.canal), sim = () => ativa && DB && user === quem;
+    return canais.reduce((ant, c) => ant.then(() => sim() && Fs.getDocs(Fs.query(Fs.collection(fs, 'canais', c, 'msgs'), Fs.orderBy('ts', 'desc'), Fs.limit(1))).then(sn => { if (sim()) sn.docs.map(msgEst).forEach(m => { ultEst(c, m); estPessoas([m.uid]); }); }, e => console.warn('Pronex_Link: conversa', e && e.code))), Promise.resolve())
+      .then(() => sim() && noFeed ? estLerMural() : null);
+  }
+  function estLerMural(mais) {
+    if (mais) estMuralN += 40; const quem = user, sim = () => ativa && DB && user === quem;
+    return Fs.getDocs(Fs.query(Fs.collection(fs, 'posts'), Fs.orderBy('ts', 'desc'), Fs.limit(estMuralN))).then(sn => {
+      if (!sim()) return; DB.est.mural = sn.docs.map(d => { const v = d.data(); return { id: d.id, uid: String(v.uid || ''), texto: String(v.text || ''), img: typeof v.img === 'string' ? v.img : '', em: horaDe(v.ts), likes: v.likes || {}, reac: v.reac || {}, tipo: v.tipo === 'pergunta' ? 'pergunta' : 'post', pin: v.pin === true, melhor: String(v.melhor || ''), oculto: v.oculto === true }; });
+      DB.est.muralTodo = sn.docs.length < estMuralN; estPessoas(DB.est.mural.map(p => p.uid));
+      return DB.est.mural.filter(p => !estComs.has(p.id)).reduce((ant, p) => ant.then(() => sim() && estLerComs(p.id)), Promise.resolve());
+    }, e => console.warn('Pronex_Link: mural', e && e.code)).then(() => { if (sim()) redesenhar(); });
+  }
+  function estLerComs(id) {
+    estComs.add(id);
+    return Fs.getDocs(Fs.query(Fs.collection(fs, 'posts', id, 'coments'), Fs.orderBy('ts', 'asc'), Fs.limit(60))).then(sn => { if (!DB) return; DB.est.coms[id] = sn.docs.map(msgEst); estPessoas(DB.est.coms[id].map(c => c.uid)); }, () => { estComs.delete(id); });
+  }
+  /* Escritas. `estNovo` cria um documento com o carimbo de ritmo (como o addRitmo de Estudar) e passa pela fila do aparelho: se a app fechar antes de o servidor confirmar, segue
+     quando voltar a abrir. Com `hora`, o campo `ts` leva a hora do servidor (as regras dos grupos e das salas exigem-na) e não vai para a fila: a pessoa espera pela resposta. */
+  let estVez = Promise.resolve(); const dorme = ms => new Promise(r => setTimeout(r, ms));
+  function naVez(campo) { const p = estVez.then(async () => { const falta = ritmoEm[campo] + RITMO_S[campo] * 1000 + 600 - Date.now(); if (falta > 0) { if (falta > 1500) toast('Vai ser enviado daqui a ' + Math.ceil(falta / 1000) + ' s: o servidor aceita um envio de cada vez.'); await dorme(falta); } ritmoEm[campo] = Date.now(); }); estVez = p.catch(() => {}); return p; }
+  const estId = caminho => Fs.doc(Fs.collection(fs, caminho)).id;
+  async function estNovo(k, v, campo, hora) {
+    const quem = user, fid = hora ? '' : filaPor([{ k, v }], { [campo]: true }, 0); pendentes++; pintarGravacao(pendentes);
+    const enviar1 = () => { const b = Fs.writeBatch(fs); b.set(Fs.doc(fs, k), hora ? Object.assign({}, v, { ts: Fs.serverTimestamp() }) : v); b.set(Fs.doc(fs, 'utilizadores', quem.uid), { [campo]: Fs.serverTimestamp() }, { merge: true }); return b.commit(); };
+    try {
+      await naVez(campo); if (!ativa || user !== quem) return;   // saiu da conta: fica na fila do aparelho
+      try { await enviar1(); } catch (e) { if (!(e && e.code === 'permission-denied') || susp) throw e; await dorme(11000); if (!ativa || user !== quem) return; await enviar1(); }   // uma recusa por ritmo resolve-se com uma segunda tentativa
+      if (fid) filaTirar(fid);
+    } catch (e) { if (fid && e && e.code === 'permission-denied') filaMarcar(fid, 'recusado'); throw e; }
+    finally { pendentes = Math.max(0, pendentes - 1); pintarGravacao(pendentes); }
+  }
+  // `undefined` num campo quer dizer apagá-lo
+  const estMudar = (k, o) => Fs.updateDoc(Fs.doc(fs, k), Object.fromEntries(Object.entries(o).map(([c, v]) => [c, v === undefined ? Fs.deleteField() : v])));
+  const estApagar = k => Fs.deleteDoc(Fs.doc(fs, k));
+  const estLer = k => Fs.getDoc(Fs.doc(fs, k)).then(d => (d.exists() ? d.data() : null));
+  const estPorque = e => { const c = (e && e.code) || ''; return susp ? 'A tua conta está suspensa.' : c.includes('unavailable') || navigator.onLine === false ? 'Sem ligação à internet. Tenta outra vez quando a tiveres.' : c.includes('permission') ? 'O servidor não aceitou. Espera uns segundos e tenta outra vez.' : 'Não foi possível. Tenta outra vez.'; };
+  const estBloquear = ids => Fs.setDoc(Fs.doc(fs, 'data', 'users', user.uid, 'bloqueios'), { ids: ids.slice(0, 200), upd: Fs.serverTimestamp() });
   function erroLeitura(e, col) { console.warn('Pronex_Link: leitura de', col, e && e.code); if (e && e.code === 'permission-denied' && col !== 'denuncias') toast('A tua conta não tem acesso a esta parte da app. Confirma o email e aceita os termos no Study.'); }
-  function parar() { clearInterval(redeRelogio); redeRelogio = null; clearTimeout(redeDepois); redeDepois = 0; avisosVistos.clear(); redeEm = 0; if (pergParar) { pergParar(); pergParar = null; pergPedido = ''; } if (salaParar) { salaParar(); salaParar = null; salaAberta = ''; } vistos = {}; ouvintes.forEach(f => f()); ouvintes = []; Object.values(ouvMsgs).forEach(f => f()); ouvMsgs = {}; tentativas = {}; porConfirmar = new Set(); }
+  function parar() { clearInterval(redeRelogio); redeRelogio = null; clearTimeout(redeDepois); redeDepois = 0; avisosVistos.clear(); redeEm = 0; if (pergParar) { pergParar(); pergParar = null; pergPedido = ''; } if (salaParar) { salaParar(); salaParar = null; salaAberta = ''; } estPedidos.clear(); estComs.clear(); estPrimeira = true; estMuralN = 40; vistos = {}; ouvintes.forEach(f => f()); ouvintes = []; Object.values(ouvMsgs).forEach(f => f()); ouvMsgs = {}; tentativas = {}; porConfirmar = new Set(); }
 
   /* ---------- escrever ---------- */
   function privado() { const me = user.uid, a = (DB.apagarEm || {})[me]; return Object.assign({ guardados: DB.guardados[me] || { pedidos: [], pessoas: [] }, bloqueios: DB.bloqueios[me] || [], lidas: DB.lidas[me] || {}, seguidos: (DB.seguidos || {})[me] || [] }, a ? { apagarEm: a } : {}, cursoPrivadoDe(me) ? { curso: cursoPrivadoDe(me) } : {}); }
@@ -327,7 +409,7 @@ const Nuvem = (function () {
   function mudancas() {
     const atual = new Map(), out = [];
     // 0.21: o curso privado não vai para o perfil público; fica em link_privado (só a própria pessoa o lê)
-    Object.values(DB.pessoas).forEach(p => atual.set('link_pessoas/' + p.uid, p.uid === user.uid && p.cursoPrivado ? Object.assign({}, p, { curso: '' }) : p));
+    Object.values(DB.pessoas).filter(p => !p.soEstudo).forEach(p => atual.set('link_pessoas/' + p.uid, p.uid === user.uid && p.cursoPrivado ? Object.assign({}, p, { curso: '' }) : p));
     ['pedidos', 'propostas', 'perguntas', 'recs', 'avisos', 'denuncias', 'pecas', ...REDE_COLS].forEach(col => DB[col].forEach(x => atual.set(COLS[col] + '/' + x.id, x)));
     (DB.salamsgs || []).forEach(m => atual.set('link_salas/' + m.sala + '/msgs/' + m.id, m));
     DB.conversas.forEach(c => { atual.set('link_conversas/' + c.id, semMsgs(c)); (c.msgs || []).forEach(m => atual.set('link_conversas/' + c.id + '/msgs/' + m.id, m)); });
@@ -562,7 +644,7 @@ const Nuvem = (function () {
   /* 9.6: os campos novos (o tamanho de um pedido, a descrição de uma imagem) só se enviam com as regras novas no servidor. Foram publicadas a 28-12-2026, com a
      autorização do Kaizer. Se alguma vez se voltar às regras antigas, isto volta a false: elas recusam o pedido inteiro. */
   const REGRAS_96 = true, aceita96 = () => REGRAS_96 || !ativa;
-  return { aceita96, notifsStudy: () => (notifsStudy.todos || []).concat(notifsStudy.eu || []), disponivel, modoDemo, escolherDemo, iniciar, ativa: () => ativa, estado: () => estado, uid: () => (user ? user.uid : ''), email: () => (user ? user.email : ''), admin: () => admin, professor: () => professor, suspensao: () => susp, identidadeStudy: () => !!perfilStudy, msgsLidas: id => !!dados['msgs#' + id],
+  return { est: { novo: estNovo, mudar: estMudar, apagar: estApagar, ler: estLer, id: estId, porque: estPorque, bloquear: estBloquear, lerMural: estLerMural, lerComs: estLerComs }, aceita96, notifsStudy: () => (notifsStudy.todos || []).concat(notifsStudy.eu || []), disponivel, modoDemo, escolherDemo, iniciar, ativa: () => ativa, estado: () => estado, uid: () => (user ? user.uid : ''), email: () => (user ? user.email : ''), admin: () => admin, professor: () => professor, suspensao: () => susp, identidadeStudy: () => !!perfilStudy, msgsLidas: id => !!dados['msgs#' + id],
     verPerguntas, marcarVisto, vistoEm: cid => vistos[cid] || 0, anuncio: () => anuncioAtual, moderador: () => moderador, cotaHoje: () => (cota.dia === diaUTC() ? cota.n : 0), stats: () => statsGeral,
     moderadores: async () => (await Fs.getDocs(Fs.collection(fs, 'link_moderadores'))).docs.map(d => d.id).sort(),
     juntarModerador: email => Fs.setDoc(Fs.doc(fs, 'link_moderadores', String(email).trim().toLowerCase()), { por: user.uid, em: Date.now() }),

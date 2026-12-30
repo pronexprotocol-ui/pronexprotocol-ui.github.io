@@ -1,7 +1,7 @@
 /* Pronex_Link · 05-ecra-inicio.js
    Dois ecrãs que até à 0.25 estavam juntos no «Início» do Freelancer (o Início passou a ser um só, o da PRONEX):
      · ecraTrabalhos (Trabalhos > Resumo): o que tenho para fazer, convites, prazos, reuniões e pedidos para mim;
-     · ecraInicio (Comunidade > Publicações): o que os outros publicam, sugestões de pessoas e o mural.
+     · ecraInicio (Comunidade > Publicações): tudo o que se publica (as listas estão em 16-ecra-estudar.js), sugestões de pessoas e trabalhos acabados.
    O endereço das publicações continua a ser #inicio, para as ligações antigas funcionarem. */
 'use strict';
 // Anúncio da administração (nos dois ecrãs, até a pessoa o fechar)
@@ -65,16 +65,17 @@ function daPronex() {
 }
 function ecraInicio() {
   if (NAV.sub && NAV.sub.t === 'post') return ecraPost(NAV.sub.id);
+  if (NAV.sub && NAV.sub.t === 'mural') return ecraMural(NAV.sub.id);
   const dest = Loja.destaques();
-  let dir = blocoConvites();
+  let dir = cartaoPublicar() + blocoConvites();
   // 9.6: no computador, ao lado das publicações: os grupos e quem tem tempo para ajudar
   { const g = Loja.grupos().slice().sort((a, b) => (Loja.membro(b.id) ? 1 : 0) - (Loja.membro(a.id) ? 1 : 0)).slice(0, 3); if (g.length) dir += '<div class="col"><h2 class="h2">Grupos<button type="button" data-a="rede-seg" data-s="grupos">Ver todos</button></h2><div class="lista">' + g.map(x => { const n = Loja.membrosDe(x.id).length; return '<button type="button" class="pxp" data-a="ver-grupo" data-id="' + esc(x.id) + '">' + pxFigura(pecaArea(x.area || 'outra'), 56) + '<span><b>' + esc(x.nome) + '</b><small>' + n + (n === 1 ? ' membro' : ' membros') + (Loja.membro(x.id) ? ', estás lá' : '') + '</small></span></button>'; }).join('') + '</div></div>'; }
   { const liv = Loja.pessoasVisiveis ? Loja.pessoasVisiveis().filter(p => p.disponivel && p.uid !== DB.eu).slice(0, 3) : []; if (liv.length) dir += '<div class="col"><h2 class="h2">Com tempo para ajudar<button type="button" data-a="rede-seg" data-s="pessoas">Ver mais</button></h2><div class="lista">' + liv.map(p => '<div class="prop fila">' + quemBtn(p, p.areas.slice(0, 2).map(a => AREA(a).nome).join(', ') || rotuloTipo(p)) + '</div>').join('') + '</div></div>'; }
   { const sug = Loja.talvezConhecas(3); if (sug.length) dir += '<div class="col"><h2 class="h2">Pessoas que talvez conheças<button type="button" data-a="rede-seg" data-s="ligacoes">Ver mais</button></h2><div class="lista">' + sug.map(x => '<div class="prop fila">' + quemBtn(x.p, x.razao) + botaoLigacao(x.p.uid) + '</div>').join('') + '</div></div>'; }
   const mural = Loja.mural();
-  if (mural.length) dir += '<div class="col"><h2 class="h2">Mural da comunidade</h2><div class="mural">' + mural.map(p => '<button type="button" class="mural-i" data-a="ver-pedido" data-id="' + esc(p.id) + '"><img loading="lazy" decoding="async" src="' + imgSegura(p.entrega.img) + '" alt=""><span>' + esc(p.titulo) + '</span></button>').join('') + '</div></div>';
+  if (mural.length) dir += '<div class="col"><h2 class="h2">Trabalhos acabados</h2><div class="mural">' + mural.map(p => '<button type="button" class="mural-i" data-a="ver-pedido" data-id="' + esc(p.id) + '"><img loading="lazy" decoding="async" src="' + imgSegura(p.entrega.img) + '" alt=""><span>' + esc(p.titulo) + '</span></button>').join('') + '</div></div>';
   if (dest.length) dir += '<div class="card"><h2>Quem mais ajudou este mês</h2>' + dest.map((d, i) => '<div class="exp"><span class="lugar">' + (i + 1) + '</span>' + quemBtn(d.p, d.n === 1 ? '1 trabalho concluído' : d.n + ' trabalhos concluídos') + '</div>').join('') + '</div>';
   // o vídeo da Comunidade: em cima para quem ainda não o viu nem publicou nada
-  const ver = '<section class="fc-ver"><div><h2>Para que serve a Comunidade</h2><p>Tiras dúvidas, mostras o que fazes e conheces quem estuda o mesmo que tu.</p></div>' + pxFilme('comunidade', 'Para que serve a Comunidade') + '</section>', nova = !Loja.feed().some(x => x.uid === DB.eu) && !(window.pxGuia && pxGuia.visto('v', 'comunidade'));   // depois de visto, o vídeo fica em Ajuda, nas Definições
-  return pagina('Publicações') + (nova ? ver : '') + '<div class="two"><div class="col g22">' + blocoAnuncio() + blocoFeed() + '</div><div class="col g22 lado">' + dir + '</div></div>';
+  const ver = '<section class="fc-ver"><div><h2>Para que serve a Comunidade</h2><p>Tiras dúvidas, mostras o que fazes e conheces quem estuda o mesmo que tu.</p></div>' + pxFilme('comunidade', 'Para que serve a Comunidade') + '</section>', nova = !Loja.feedTudo('').some(x => x.uid === DB.eu) && !(window.pxGuia && pxGuia.visto('v', 'comunidade'));   // depois de visto, o vídeo fica em Ajuda, nas Definições
+  return pagina('Publicações', '<button type="button" class="pxb1" data-a="publicar">Publicar</button>') + (nova ? ver : '') + '<div class="two"><div class="col g22">' + blocoAnuncio() + blocoTudo() + '</div><div class="col g22 lado">' + dir + '</div></div>';
 }

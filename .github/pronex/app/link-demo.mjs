@@ -53,6 +53,8 @@ const tab = async nome => {
 };
 const usarComo = async nome => { await p.keyboard.press('Escape'); await p.evaluate(() => ir('trabalhos')); await p.click('#demo button'); await p.click(`.folha .conv:has-text("${nome}")`); await p.waitForTimeout(120); };
 const overflow = async onde => { const o = await p.evaluate(() => { const d = document.documentElement.scrollWidth - window.innerWidth; return d <= 0 ? '' : '+' + d + ' px: ' + [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); if (r.width < 1 || r.right <= innerWidth + 1) return false; for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) if (getComputedStyle(x).overflowX !== 'visible') return false; return true; }).slice(0, 4).map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + '.' + String(e.className.baseVal ?? e.className).slice(0, 40)).join(', '); }); ok(!o, 'sem deslize horizontal em ' + onde + (o ? ' (' + o + ')' : '')); };
+// 9.13: um só botão para publicar. No computador, as quatro escolhas estão sempre à vista, ao lado das publicações.
+const publicar = async o => { const b = p.locator('#vista [data-a="publicar"]:visible').first(); if (await b.count()) { await b.click(); await p.click(`.folha .esc9:has-text("${o}")`); } else await p.click(`#vista .esc9-c .esc9:has-text("${o}")`); };
 const erroFolha = async () => { try { return (await p.textContent('.folha .erro', { timeout: 5000 })) || ''; } catch (e) { return 'SEM FOLHA'; } };
 const enviar = () => p.click('.folha form .btn.pri');
 // 9.0: o pedido é uma pergunta de cada vez. Aqui mostram-se todas juntas, para ensaiar as regras; os passos ensaiam-se à parte.
@@ -103,7 +105,8 @@ await p.goto(ENDERECO);
   // 9.5: 940 → 955 KB. Entraram as animações que se podem ligar em cada aparelho, as capas que tentam outra vez e o vídeo da Comunidade (cerca de 3 KB comprimidos).
   // 9.6: 955 → 995 KB. Entraram o primeiro ecrã que aparece logo, os ecrãs que se veem sem servidor, a forma de ler igual em toda a app e os filtros de Trabalhos (cerca de 10 KB comprimidos).
   // 9.11: 995 → 1035 KB. Entrou css/primeiro.css (34 KB), que repete de propósito as regras do primeiro ecrã para ele não esperar pelas folhas inteiras: conta aqui duas vezes. O que se descarrega para abrir desceu de 318 para 253 KB comprimidos.
-  ok(r.js + r.css < 1035, 'JS e CSS juntos abaixo de 1035 KB (' + (r.js + r.css) + ' KB)');
+  // 9.13: 1035 → 1130 KB. Entraram 02d-estudar.js e 16-ecra-estudar.js (53 KB): as conversas abertas, os grupos de estudo e o antigo Mural passaram a viver aqui. Chegam depois do primeiro ecrã, que continua nos 298 KB comprimidos.
+  ok(r.js + r.css < 1130, 'JS e CSS juntos abaixo de 1130 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');
@@ -565,9 +568,9 @@ ok(await p.evaluate(() => Loja.uso().some(x => x.id.endsWith('_publicar')) && Lo
 
 // ---------- 0.13: a rede (publicações, ligações, perfil, grupos, vagas, mensagens diretas) ----------
 await tab('Publicações');
-ok(await p.isVisible('.feed .compor'), 'Comunidade > Publicações tem a caixa para publicar');
+ok(await p.locator('#vista [data-a="publicar"]:visible, #vista .esc9-c .esc9:visible').count() > 0, 'Comunidade > Publicações tem um botão para publicar');
 ok(await p.locator('.feed .post').count() >= 2, 'o feed mostra as publicações de exemplo (tutorial)');
-await p.click('.compor-b'); await p.fill('#po-t', 'Hoje aprendi a exportar SVG no Illustrator. Alguém tem dicas?'); await p.click('#f-post .btn.pri');
+await publicar('Uma publicação'); await p.fill('#po-t', 'Hoje aprendi a exportar SVG no Illustrator. Alguém tem dicas?'); await p.click('#f-post .btn.pri');
 ok(await p.isVisible('.feed .post:has-text("exportar SVG")'), 'publicar aparece no feed');
 ok(await p.evaluate(() => Loja.publicarPost({ texto: 'Vídeo', video: 'https://site-estranho.com/x' }).erro), 'vídeo só de YouTube, Vimeo ou Drive');
 { const prim = p.locator('.feed .post:has-text("Padaria do Largo")').first();
@@ -634,7 +637,7 @@ await p.evaluate(() => { F.pedSeg = 'abertos'; F.redeSeg = 'pessoas'; desenhar()
 // ---------- 0.14: estudo (dúvidas, sessões de estudo, conversas de grupo) ----------
 await tab('Estudo');
 ok(await p.locator('[data-a="ver-duvida"]').count() >= 3, 'o Estudo mostra as dúvidas de exemplo (tutorial)'); await overflow('Estudo'); await acess('estudo');
-await p.click('[data-a="nova-duvida"]'); await p.fill('#dv-t', 'Como se calcula a energia cinética de um corpo?'); await p.selectOption('#dv-a', 'fq'); await p.selectOption('#dv-e', '715'); await p.click('.folha .btn.pri');
+await p.click('[data-a="nova-duvida"]'); await p.fill('#dv-t', 'Como se calcula a energia cinética de um corpo?'); await p.click('.folha [data-todas]'); await p.click('.folha [data-mt="a-fq"]'); await p.selectOption('#dv-e', '715'); await p.click('.folha .btn.pri');
 ok(await p.isVisible('h1:has-text("energia cinética")') && await p.isVisible('.chip.exame:has-text("715")'), 'fazer uma pergunta com disciplina e exame');
 ok(!(await p.isVisible('[data-a="responder-duvida"]')) && await p.evaluate(() => !!Loja.responderDuvida(Loja.duvidas({ estado: 'minhas' })[0].id, 'Uma resposta qualquer aqui.').erro), 'não se responde à própria dúvida');
 ok(await p.evaluate(() => !!Loja.perguntarDuvida({ titulo: 'Curta', area: 'mat' }).erro), 'dúvida com menos de 10 letras é recusada');

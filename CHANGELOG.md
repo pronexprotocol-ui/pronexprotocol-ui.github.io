@@ -3,6 +3,17 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.13 · POR-PUBLICAR · uma só caixa de mensagens e um só sítio para publicar (Study 9.13.0, Freelancer 9.13.0)
+Pontos 96 e 97 da lista das 200 coisas, com o desenho que o Kaizer aprovou a 30-12-2026. **Os dados não mudaram de sítio:** cada mensagem, grupo e publicação continua na coleção onde estava (`canais`, `grupos`, `salas`, `posts`, `link_*`); a app é que os mostra juntos. Nenhuma regra do servidor muda, nenhuma chave nova, e quem tiver a versão anterior continua a ler e a escrever nas mesmas conversas.
+- **Mensagens.** Uma só lista com pessoas, trabalhos, grupos e as conversas abertas a toda a gente (Conversa geral, Matemática, Testes e Sugestões), com filtros. «Nova» leva a falar com uma pessoa, criar um grupo de estudo ou entrar num com o código. Em cada grupo de estudo há «Estudar juntos», com o mesmo relógio para todos, e o convite.
+- **Publicações.** O Mural deixou de ser um sítio à parte: o que lá está aparece em Publicações, com as respostas, a melhor resposta e as reações. Um só botão, «Publicar», pergunta o quê: uma publicação, uma pergunta, um pedido de trabalho ou uma sessão de estudo. Uma pergunta aparece em Publicações e em Dúvidas, com a matéria.
+- **Comunidade com três ecrãs:** Publicações, Pessoas e Mensagens. Cabem os três no telemóvel, sem seta.
+- **Quem só tem conta em Estudar** lê e escreve nas conversas e nos grupos sem preencher mais nada. O perfil de Trabalhos só se pede quando é preciso, uma vez, e depois faz-se o que a pessoa tinha pedido.
+- **Endereços antigos:** `/pronex/#conversa` e `/pronex/#turma` abrem a Conversa geral. **Ensaio novo:** `comunidade.mjs`.
+- Corrigido: uma reação diferente de «Gosto» escrevia no cartão o código da cor em vez do ícone, e a folha «Reagir» não mostrava os ícones.
+- Corrigido: com o telemóvel deitado, sobrava pouco espaço para ler as mensagens.
+- Uma pergunta feita em Dúvidas não tem «Gosto»: as regras do servidor só aceitam reações em publicações. As perguntas do antigo Mural mantêm as que já tinham.
+
 ## site-v9.12 · 30-12-2026 · todas as aulas com esquema e «Aprofundar» (Study 9.12.0, Freelancer 9.12.0)
 Pontos 56 e 57 da lista das 200 coisas, que ficam completos. Os dados de quem já usa a app não mudaram: nenhuma chave nova, os ids são os mesmos e um tópico já concluído continua concluído.
 - **Um esquema em cada aula.** As 773 aulas das dez matérias têm um (eram 236): mais 105 em Português, 125 em Inglês, 64 em Filosofia, 39 em Desenho A, 66 em Modelação 3D, 65 em Python e 73 em Teologia e EMR. São texto a sério, só dizem o que a aula diz, e «Tapar os nomes» continua a servir para treinar de memória.

@@ -106,7 +106,7 @@
     var msg = (r.pontos && r.pontos.conversas) || 0, conv = (r.pontos && r.pontos.trabalhos) || 0;
     if (conv) return pxPonte({ peca: 'trabalhos', titulo: conv === 1 ? 'Tens 1 convite para um trabalho' : 'Tens ' + conv + ' convites para trabalhos', texto: 'Aceita ou recusa em Trabalhos', href: LINK + '#trabalhos' });
     if (r.aTratar) return pxPonte({ peca: 'trabalhos', titulo: r.aTratar === 1 ? '1 trabalho à tua espera' : r.aTratar + ' trabalhos à tua espera', texto: 'Vê o passo seguinte em Trabalhos', href: LINK + '#trabalhos' });
-    if (msg) return pxPonte({ peca: 'comunidade', titulo: msg === 1 ? '1 conversa por ler' : msg + ' conversas por ler', texto: 'Abre as Conversas', href: LINK + '#conversas' });
+    if (msg) return pxPonte({ peca: 'comunidade', titulo: msg === 1 ? '1 conversa por ler' : msg + ' conversas por ler', texto: 'Abre as Mensagens', href: LINK + '#conversas' });
     return '';
   };
   window.pxPonteEstudo = function () {
@@ -135,7 +135,7 @@
   var passar = function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* abre na mesma, sem o texto */ } };
   var tirar = function (k) { try { var v = JSON.parse(sessionStorage.getItem(k)); sessionStorage.removeItem(k); return v; } catch (e) { return null; } };
   // abre «Fazer uma pergunta» nas Dúvidas, já com a disciplina e o texto
-  window.pxPerguntar = function (disc, titulo, texto) { passar('pronex-pergunta', { area: (PXD[disc] || [])[2] || '', titulo: String(titulo || '').slice(0, 140), texto: String(texto || '').slice(0, 1200) }); location.href = LINK + '#perguntar'; };
+  window.pxPerguntar = function (disc, titulo, texto) { passar('pronex-pergunta', { area: (PXD[disc] || [])[2] || '', disc: PXD[disc] ? disc : '', titulo: String(titulo || '').slice(0, 140), texto: String(texto || '').slice(0, 1200) }); location.href = LINK + '#perguntar'; };
   window.pxPerguntaLer = function () { return tirar('pronex-pergunta'); };
   window.pxProcuraLer = function () { return tirar('pronex-procura'); };
   document.addEventListener('click', function (e) {
