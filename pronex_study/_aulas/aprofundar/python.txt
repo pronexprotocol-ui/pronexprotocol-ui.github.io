@@ -49,3 +49,263 @@
 @c-metodos-str
 + Encadear métodos :: `"  Ana SILVA ".strip().lower().title()` dá "Ana Silva". Cada método trabalha sobre o que o anterior devolveu, da esquerda para a direita. Se passar de três, separa em linhas.
 + Comparar sem tropeçar em maiúsculas :: `"Sim" == "sim"` é False. Põe os dois em minúsculas antes de comparar: `resposta.strip().lower() == "sim"`. E, para aceitar várias formas, `resposta in ("s", "sim", "yes")`.
+
+@c-if
++ O preço do parque :: Até 1 hora, 2 €; até 3 horas, 5 €; mais, 9 €. Escreves `if h <= 1`, `elif h <= 3`, `else`. No segundo teste não precisas de escrever que h é maior do que 1: se lá chegou, é porque o primeiro falhou. Cada elif herda o «não» dos anteriores.
++ Testar as fronteiras :: Quase todos os erros moram em cima do limite. Com `h < 1` em vez de `h <= 1`, só falha quem fica exatamente uma hora. Testa sempre o valor do limite, um abaixo e um acima. São três testes e apanham o erro mais comum.
+
+@c-logicos
++ Curto-circuito :: Em `if lista and lista[0] > 5`, o Python só olha para a segunda parte se a primeira for verdadeira. Com a lista vazia, nem lá chega e não há erro. Trocar a ordem dava IndexError. A ordem das condições também protege.
++ and antes de or :: `True or False and False` dá True, porque o and liga primeiro, tal como a multiplicação antes da soma. Podes decorar a regra ou pôr parênteses. Com parênteses, quem lê não precisa de a saber, e tu também não.
+
+@c-match
++ Desmontar uma lista de comandos :: Com `match "mover 3 5".split():` e `case ["mover", x, y]:`, ficas logo com x e y. Atenção: são texto, "3" e "5". O match vê a forma do que chega e dá nomes às partes, tudo na mesma linha.
++ Quando um dicionário chega :: Se cada caso só troca um valor por outro, `tipos = {"jpg": "imagem", "mp4": "vídeo"}` e `tipos.get(ext, "outro")` é mais curto. Guarda o match para quando os casos têm formas diferentes ou fazem coisas diferentes.
+
+@c-for
++ Duas listas ao mesmo tempo :: `for nome, nota in zip(nomes, notas)` anda nas duas em paralelo. Se uma for mais comprida, o zip para na mais curta, sem avisar. Com `zip(nomes, notas, strict=True)`, a partir do Python 3.10, dá erro. Assim descobres que falta uma nota.
++ O nome que fica :: Depois de `for i in range(3)`, a variável i continua a existir e vale 2. Noutras linguagens desaparecia. Pode dar jeito e pode enganar: se usares i mais abaixo por engano, o programa não se queixa.
+
+@c-while
++ Pedir até acertar :: `while True:` com um break lá dentro é a forma habitual de validar o que a pessoa escreve: lê, testa, e sai se estiver bem. Não é um ciclo infinito por engano, porque há uma porta. Só tens de garantir que alguém consegue chegar a ela.
++ for ou while? :: Se sabes quantas vezes, ou tens uma lista, usa for. Se só sabes quando parar, usa while: até a pessoa dizer «sair», até o saldo acabar. Um while com um contador que soma 1 é quase sempre um for disfarçado.
+
+@c-rastreio
++ O print que faz a tabela por ti :: Põe `print(i, j, c)` na última linha do ciclo de dentro. O que sai é a tua tabela de rastreio. Compara com a que fizeste no papel: a primeira linha diferente mostra onde o teu raciocínio se separou do programa.
++ Contar sem correr :: Dois ciclos de 0 a n − 1, um dentro do outro, dão n² voltas. Se o de dentro só vai até i, dá n(n − 1) ÷ 2. Com n = 4, são 16 e 6. Numa prova, a fórmula confirma a tabela em segundos.
+
+@c-listas
++ append ou extend? :: Com f = [1, 2], `f.append([3, 4])` dá [1, 2, [3, 4]]: uma lista dentro da outra. `f.extend([3, 4])` dá [1, 2, 3, 4]. Se, mais tarde, um ciclo te mostrar uma lista onde esperavas um número, foi append em vez de extend.
++ Apagar enquanto se percorre :: Com v = [1, 2, 2, 3] e `for x in v: if x == 2: v.remove(x)`, sobra um 2. Ao apagar o primeiro, o segundo passa para o lugar dele e o ciclo já seguiu. `[x for x in v if x != 2]` cria outra lista e não falha.
+
+@c-tuplos
++ Trocar sem variável extra :: `a, b = b, a` funciona porque o lado direito é um tuplo completo, criado antes de se mudar qualquer nome. Em muitas linguagens precisas de uma terceira variável para não perder um dos valores.
++ Uma vírgula que não querias :: `preco = 10,` guarda um tuplo, e não o número 10. O erro só aparece mais à frente, quando tentas somar: «can only concatenate tuple». Se vires a palavra tuple sem estares à espera, procura uma vírgula no fim de uma linha.
+
+@c-copias
++ Cópia por fora, partilha por dentro :: Com a = [[1], [2]] e c = a[:], as listas de fora são diferentes. Mas c[0] e a[0] são a mesma lista pequena. Se fizeres `c[0].append(9)`, a também muda. É aqui que faz falta `copy.deepcopy(a)`.
++ Uma função que estraga os dados :: Se uma função ordena com `lista.sort()`, a lista de quem a chamou fica ordenada. Às vezes é o que queres; muitas vezes é uma surpresa. Usa `sorted(lista)` lá dentro e devolve o resultado. Quem chama decide o que faz.
+
+@c-def
++ Devolver duas respostas :: `return media, maximo` devolve um tuplo, e quem chama escreve `m, mx = analisar(notas)`. Se só quiseres uma, `m, _ = analisar(notas)`: o sublinhado é um nome normal que se usa para dizer «não me interessa».
++ Uma função, um verbo :: Se para dizer o que faz precisas de um «e», talvez sejam duas. «Lê o ficheiro e calcula a média»: separa. Depois, podes testar a média com uma lista inventada, sem ficheiro nenhum. É a separação que torna o teste fácil.
+
+@c-parametros
++ A lista à saída da função :: `print(*[1, 2, 3])` escreve 1 2 3, e não [1, 2, 3]. O asterisco, ao chamar, abre a lista em argumentos soltos. Ao definir, `*args` faz o contrário: junta os soltos num tuplo. O mesmo símbolo, em dois sentidos.
++ Obrigar a dizer o nome :: Em `def apagar(pasta, *, confirmar=False)`, tudo o que vem depois do asterisco só se passa pelo nome. `apagar("fotos", True)` dá TypeError. Quem lê `apagar("fotos", confirmar=True)` percebe o que está a acontecer.
+
+@c-ambito
++ Onde é que o Python procura? :: Primeiro na função, depois na função que a contém, depois no ficheiro, e por fim nos nomes da linguagem, como print e len. Por isso, se chamares `list` a uma variável, deixas de poder usar `list()` nesse sítio: o teu nome aparece primeiro.
++ Um contador sem global :: Em vez de uma função que muda um total global, escreve `def somar(total, x): return total + x` e, fora, `total = somar(total, 5)`. Vê-se de onde vem e para onde vai. E podes ter dois totais ao mesmo tempo.
+
+@c-dict
++ A ordem existe :: Desde o Python 3.7, um dicionário guarda a ordem por que as chaves entraram. Mas dois dicionários com as mesmas chaves noutra ordem são iguais: `{"a": 1, "b": 2} == {"b": 2, "a": 1}` é True. A ordem serve para mostrar, e não para comparar.
++ Inverter :: `{v: k for k, v in d.items()}` troca chaves e valores. Se dois valores forem iguais, só fica o último. Com {"ana": 10, "rui": 10} ficas só com o Rui. Antes de inverter, pergunta se os valores se repetem.
+
+@c-contagens
++ Dois textos com as mesmas letras :: «amor» e «roma» têm as mesmas letras nas mesmas quantidades: `Counter("amor") == Counter("roma")` é True. É a maneira mais simples de descobrir anagramas. Com sorted também dá, mas a contagem diz melhor o que se quer.
++ Contar por grupos :: Quantas fotografias por mês? A chave é o mês: `c[data[5:7]] = c.get(data[5:7], 0) + 1`, com a data em «2026-12-30». Contar é sempre o mesmo padrão; o que muda é a chave que escolhes.
+
+@c-conjuntos
++ Quem faltou? :: `inscritos - presentes` dá os que faltaram numa linha. Com listas, terias um ciclo com um teste lá dentro. Quando a pergunta é «quais destes não estão naqueles», pensa logo em conjuntos.
++ O preço de tirar repetidos :: `list(set(nomes))` tira os repetidos e baralha a ordem. Com textos, a ordem pode até mudar de uma execução para a outra. Se a ordem interessa, usa `list(dict.fromkeys(nomes))`, que fica com a primeira aparição de cada um.
+
+@c-ficheiros
++ O que faz o with? :: Fecha o ficheiro, mesmo que haja um erro a meio. Sem fechar, parte do texto pode ficar só na memória e não chegar ao disco. É por isso que às vezes abres um ficheiro acabado de escrever e está vazio.
++ Caminhos que funcionam em todo o lado :: `Path("fotos") / "2026" / "a.jpg"` junta as partes com a barra certa em cada sistema. Escrever as barras à mão dá problemas quando o programa passa do Windows para outro computador. E `caminho.exists()` diz se está lá.
+
+@c-regex
++ O ponto quer dizer tudo :: `a.jpg` como padrão também aceita «axjpg», porque o ponto é «qualquer carácter». Para um ponto a sério, escreve `\.`. Se um padrão apanha coisas a mais, procura primeiro um ponto sem barra.
++ Ganancioso ou contido :: Em "<b>um</b> <b>dois</b>", o padrão `<b>.*</b>` apanha tudo, do primeiro ao último. `<b>.*?</b>` para no primeiro fecho. O ponto de interrogação pede o mínimo possível. Para ler HTML a sério, usa antes uma biblioteca própria.
+
+@c-json-formato
++ Datas não existem em JSON :: `json.dumps(date.today())` dá TypeError. A solução habitual é guardar texto no formato «2026-12-30» com `.isoformat()` e converter ao ler. Este formato tem outra vantagem: por ordem alfabética, as datas ficam por ordem do tempo.
++ É JSON ou parece? :: `{'nome': 'Ana'}` é um dicionário de Python e não é JSON: faltam as aspas duplas. Uma vírgula depois do último elemento também o estraga. Quando um ficheiro não abre, vê estas duas coisas primeiro.
+
+@c-json-ficheiros
++ Não perder o ficheiro antigo :: Se o programa falhar a meio da escrita, ficas com meio ficheiro. Escreve primeiro em «p.json.tmp» e, no fim, usa `os.replace` para trocar o nome. Ou fica o antigo inteiro, ou o novo inteiro. Muitos programas gravam assim.
++ Guardar a versão :: Junta `"versao": 1` aos dados. Quando mudares o formato, o programa lê o número e sabe converter os ficheiros antigos. Sem isso, daqui a um ano tens de adivinhar pela forma. Custa uma linha e poupa uma tarde.
+
+@c-try
++ Perguntar antes ou tentar? :: `if "x" in d: usa d["x"]` pergunta primeiro. `try: d["x"] except KeyError` tenta e trata. Com ficheiros, tentar é mais seguro: entre perguntares se existe e o abrires, alguém pode tê-lo apagado.
++ O else que ninguém usa :: Se puseres no try três linhas, não sabes qual falhou. Põe lá só a que pode falhar e o resto no else. Assim, um erro teu no resto não é apanhado por engano como se fosse o erro que esperavas.
+
+@c-erros-dados
++ Contar o que ficou de fora :: Um programa lê 200 linhas e ignora 40 em silêncio. O total sai errado e ninguém sabe. Guarda as linhas más e diz no fim: «200 lidas, 40 recusadas, ver erros.txt». Tratar um erro inclui avisar que ele existiu.
++ Dois tipos na mesma linha :: `except (ValueError, KeyError) as e:` trata os dois da mesma maneira. O tuplo precisa de parênteses quando usas o «as». Se cada um pedir uma resposta diferente, escreve dois except. Junta só o que se resolve igual.
+
+@c-raise
++ Uma mensagem para quem vai ler :: Compara «valor inválido» com «a largura tem de ser positiva e recebi −5». A segunda diz a regra e o que chegou. Quem a lê às três da manhã, talvez tu, resolve sem abrir o código. Inclui sempre o valor que causou o problema.
++ Voltar a lançar :: Dentro de um except, `raise` sozinho lança outra vez o mesmo erro. Serve para registar e deixar seguir: `except OSError: registar("falhou"); raise`. Assim, tomas nota sem fingir que resolveste.
+
+@c-biblioteca
++ Arredondar para o par :: `round(2.5)` dá 2 e `round(3.5)` dá 4. Em empate, vai para o par mais próximo. Numa soma com muitas parcelas, assim os arredondamentos não puxam todos para cima. Para dinheiro, usa o módulo decimal e escolhe a regra.
++ Já está feito :: Antes de escreveres uma função para a mediana, vê `statistics.median`. Para todas as combinações de dois, `itertools.combinations`. A biblioteca já foi testada por muita gente. Procurar cinco minutos poupa muitas vezes uma hora.
+
+@c-modulos
++ Duas importações às voltas :: O ficheiro a importa o b e o b importa o a. Um deles ainda está a meio quando o outro o pede e falta-lhe um nome. Quase sempre quer dizer que há uma terceira coisa, usada pelos dois, a pedir o seu próprio ficheiro.
++ De onde veio este módulo? :: `print(random.__file__)` mostra o ficheiro que foi mesmo importado. Se apontar para a tua pasta, encontraste o culpado. É o teste mais rápido quando um módulo conhecido «não tem» uma função que devia ter.
+
+@c-venv
++ Dois projetos, duas versões :: O projeto da escola precisa da versão 1 de uma biblioteca e o teu da versão 2. Instaladas no mesmo sítio, uma apaga a outra. Com um ambiente em cada pasta, vivem as duas no mesmo computador sem se verem.
++ Estou no ambiente certo? :: `python -c "import sys; print(sys.prefix)"` mostra a pasta em uso. Se não for a do .venv, esqueceste-te de ativar. É a causa mais frequente de «instalei e diz que não existe»: instalaste noutro Python.
+
+@c-classe
++ Quando não precisas de uma classe :: Se a classe só tem __init__ e um método, talvez uma função chegue. Uma classe faz sentido quando há dados que andam juntos e várias ações sobre eles. Começa com funções e muda quando sentires que passas sempre as mesmas três variáveis.
++ O atributo que nasceu de um engano :: `f.segundo = 200` não dá erro: cria um atributo novo, sem o «s». O f.segundos continua com 180. O Python confia em ti. Um linter avisa e um teste apanha. É um bom motivo para usar os dois.
+
+@c-propriedades
++ Começar simples :: Noutras linguagens, escreve-se get e set para tudo, por precaução. Em Python, começa com um atributo normal. Se um dia precisares de validar, transforma-o numa propriedade: quem usa `t.c` não tem de mudar nada.
++ Um valor que se calcula :: `area` não precisa de ser guardada: `@property def area(self): return self.largura * self.altura`. Se a guardares, tens de a atualizar sempre que mudares um lado, e um dia esqueces-te. O que se pode calcular não se guarda duas vezes.
+
+@c-especiais
++ Ordenar os teus objetos :: `sorted(faixas)` falha se a classe não souber o que é «menor». Define `__lt__`, ou diz o critério na hora: `sorted(faixas, key=lambda f: f.segundos)`. A segunda forma é melhor quando há mais do que uma ordem possível.
++ __repr__ é para ti :: Quando imprimes uma lista de objetos sem ele, vês `<__main__.Vetor object at 0x7f...>`. Com `Vetor(4, 6)` percebes logo. Escreve-o de forma a que, colado no Python, recrie o objeto. É das linhas que mais ajudam a depurar.
+
+@c-dataclass
++ Ordem de borla :: `@dataclass(order=True)` compara os campos pela ordem em que estão escritos, como num tuplo. Numa Versao com maior e menor, 1.9 fica antes de 1.10, porque compara números e não texto. Põe primeiro o campo que manda na ordem.
++ Porque não texto em vez de Enum? :: Com texto, `estado = "revisao"` e `estado = "revisão"` são dois estados e ninguém avisa. Com `Estado.REVISAO`, um engano no nome dá logo AttributeError. Quando os valores possíveis são poucos e conhecidos, o Enum fecha a porta aos outros.
+
+@c-heranca
++ isinstance vê a família :: `isinstance(gestor, Funcionario)` é True: um gestor é um funcionário. `type(gestor) == Funcionario` é False, porque pergunta pela classe exata. Quase sempre queres a primeira. A segunda deixa de funcionar assim que alguém criar uma subclasse.
++ Três níveis já são muitos :: Animal, Mamífero, Cão, CãoDeGuarda: para saber o que faz um método, abres quatro classes. Se a única razão para herdar é reaproveitar código, uma função partilhada ou um objeto lá dentro costuma ficar mais fácil de ler.
+
+@c-polimorfismo
++ Adeus, fila de if :: `if tipo == "csv": ... elif tipo == "json": ...` aparece em três sítios. Quando juntares um formato, tens de mexer nos três. Com uma classe por formato e o mesmo método, juntas uma classe e não tocas no resto.
++ Se anda como um pato :: `len()` funciona com texto, listas, dicionários e com a tua classe, se tiver `__len__`. O Python não pergunta o que é: pergunta se sabe responder. Chama-se duck typing. É por isso que um ficheiro falso serve num teste.
+
+@c-testes
++ Um teste por cada erro encontrado :: Alguém descobre que `media([5])` falha. Antes de corrigir, escreve o teste e vê-o falhar. Depois corrige. Ficas com a prova de que o erro existia e a garantia de que não volta sem dares por isso.
++ Números decimais :: `assert 0.1 + 0.2 == 0.3` falha e não é defeito do teu código: os decimais guardam-se de forma aproximada. Usa `math.isclose(0.1 + 0.2, 0.3)`. Se um teste com decimais falha por uma migalha, a comparação é que está errada.
+
+@c-unittest
++ Cada teste começa do zero :: O método `setUp` corre antes de cada teste e prepara dados novos. Se dois testes partilharem a mesma lista, o resultado depende da ordem. Um teste que só passa quando corre depois de outro está a esconder um problema.
++ Testar o que não devia acontecer :: `with self.assertRaises(ValueError): converter("abc")` passa só se o erro aparecer. Sem este teste, alguém pode «arranjar» a função para devolver 0 e tudo continua verde. O comportamento com dados maus também faz parte do que prometeste.
+
+@c-traceback
++ A linha pode estar certa :: O erro aparece na linha 40 e a asneira está na 12, onde a lista ficou com menos um elemento. O traceback mostra onde rebentou, e não onde nasceu. Pergunta de onde veio cada valor da linha 40 e anda para trás.
++ Erro de sintaxe na linha errada :: Às vezes o Python aponta para uma linha perfeita. Falta fechar um parêntese na de cima, e ele só percebe quando chega à seguinte. As versões recentes já dizem «'(' was never closed». Se a linha está bem, olha para a anterior.
+
+@c-depurar
++ O pato de borracha :: Explica o código, linha a linha, em voz alta, a alguém que não sabe programar, ou a um pato de borracha. A meio de uma frase dizes «e aqui a lista já tem…» e reparas que não tem. Funciona porque te obriga a dizer o que supunhas.
++ Procurar na história :: Na semana passada funcionava. O `git bisect` vai a meio das versões, perguntas se funciona, e ele corta metade de cada vez. Com 100 versões, bastam cerca de 7 perguntas. É a pesquisa binária aplicada aos teus erros.
+
+@c-compreensoes
++ Filtrar ou escolher :: O if no fim filtra: `[x for x in v if x > 0]` pode dar menos elementos. O if no princípio escolhe: `[x if x > 0 else 0 for x in v]` dá sempre o mesmo número. Trocar os dois é o erro de escrita mais frequente.
++ Sem parênteses retos :: `sum(x * x for x in v)` não cria a lista: soma à medida que calcula. Com dez elementos é igual. Com dez milhões, poupa muita memória. Quando a compreensão vai logo para dentro de sum, max ou any, tira-lhe os parênteses retos.
+
+@c-ordem-superior
++ Ordenar por dois critérios :: `sorted(alunos, key=lambda a: (-a.nota, a.nome))` põe a melhor nota primeiro e, em empate, segue o alfabeto. A chave é um tuplo e o Python compara-o elemento a elemento. O sinal menos só serve para números.
++ lambda com nome? :: `dobro = lambda x: x * 2` funciona, mas se vai ter nome, escreve `def dobro(x): return x * 2`. No traceback aparece «dobro» em vez de «<lambda>». Guarda a lambda para quando a usas uma só vez, como argumento.
+
+@c-pep8
++ Nomes que respondem :: `lista2`, `aux` e `x1` obrigam a ler o resto. `alunos_inscritos` não. Um valor verdadeiro ou falso lê-se bem com um verbo: `tem_som`, `esta_vazio`. Então `if tem_som:` parece uma frase, e quase não precisa de comentário.
++ Deixar a máquina arrumar :: Discutir espaços numa equipa é tempo perdido. Um formatador automático arruma o ficheiro ao gravar e ficam todos iguais. Nas revisões, passa a falar-se do que o programa faz. Escolham um no primeiro dia.
+
+@c-docstrings
++ Um comentário que envelheceu :: `# desconto de 10%` por cima de `preco * 0.85`. Quem tem razão? O código corre, por isso manda. Mas ninguém sabe se o erro está no comentário ou na conta. Um comentário que repete um número há de ficar errado um dia.
++ Comentar uma estranheza :: `time.sleep(1)  # a impressora perde a primeira linha sem esta pausa`. Sem a nota, alguém apaga a linha para acelerar e o defeito volta. Os comentários mais valiosos explicam o que parece não fazer sentido.
+
+@c-anotacoes
++ Um editor que ajuda :: Com `def tocar(f: Faixa)`, ao escreveres `f.` o editor mostra titulo e segundos. Sem a anotação, não sabe o que é f. Mesmo sem correres um verificador, já ganhas: menos nomes escritos de cor e menos enganos.
++ Onde vale a pena :: Não precisas de anotar tudo. Começa pelas funções que outros vão chamar: o que recebem e o que devolvem. Em `total = 0` o tipo vê-se. Numa função de três linhas usada ao lado, também. Anota as fronteiras.
+
+@c-recursao
++ Recursão ou ciclo? :: Somar uma lista faz-se melhor com um ciclo: não há limite de chamadas e lê-se num instante. A recursão ganha quando o problema tem a forma de uma árvore, como pastas dentro de pastas. Escolhe pela forma do problema.
++ Um caso base que não se alcança :: `def f(n): return 1 if n == 0 else n * f(n - 1)` funciona com 5 e nunca acaba com −1 ou 2.5: passa ao lado do zero. O caso base tem de apanhar todos os caminhos. Aqui, `if n <= 0` ou um erro para valores inválidos.
+
+@c-recursao-av
++ O que a memória poupa :: Sem cache, fib(30) faz mais de dois milhões de chamadas. Com `@functools.lru_cache`, calcula 31 valores, de fib(0) a fib(30), e o resto são consultas. O código é o mesmo, com uma linha por cima. Só serve se a função der sempre o mesmo resultado para os mesmos argumentos.
++ A lenda dos 64 discos :: Conta-se que monges movem 64 discos e que o mundo acaba quando terminarem. São 2⁶⁴ − 1 movimentos. A um por segundo, dava mais de 580 mil milhões de anos. É a melhor maneira de sentir o que é crescer de forma exponencial.
+
+@c-pesquisa
++ Adivinhar de 1 a 100 :: Se respondes «maior» ou «menor», quem parte ao meio acerta em 7 tentativas no máximo, porque 2⁷ = 128. Quem vai de um em um pode precisar de 100. Já usaste pesquisa binária sem lhe dares esse nome.
++ Vale a pena ordenar? :: Para procurar uma vez, não: ordenar custa mais do que percorrer. Para procurar mil vezes na mesma lista, sim. E, se só queres saber se está lá, um conjunto resolve sem ordenar. O módulo bisect já traz a pesquisa feita.
+
+@c-estruturas
++ Um segundo ou uma hora :: Tens 100 000 nomes e queres saber quais estão noutra lista igual. Com listas, podes chegar a 10 mil milhões de comparações. Com um conjunto, são 100 000 perguntas quase imediatas. Mudaste uma palavra no código: set.
++ A fila do bar :: Quem chega primeiro é atendido primeiro: `deque`, com `append` e `popleft`. A pilha de pratos é ao contrário: o último a entrar sai primeiro, e aí uma lista com `append` e `pop` é perfeita. Pergunta quem sai primeiro e tens a estrutura.
+
+@c-iteradores
++ O zip gasto :: `pares = zip(a, b)`; depois `len(list(pares))` para contar e, a seguir, `for x, y in pares`. O ciclo não corre nenhuma vez: o list já gastou tudo. Se vais usar duas vezes, guarda `pares = list(zip(a, b))`.
++ Ler o cabeçalho à parte :: `linhas = iter(f)`, `cabecalho = next(linhas)` e depois `for l in linhas:` começa na segunda. O iterador lembra-se de onde ficou. O mesmo truque serve para comparar cada elemento com o anterior, sem mexer em índices.
+
+@c-geradores
++ Um ficheiro maior do que a memória :: `f.read()` num ficheiro de 20 GB tenta trazer tudo. `for linha in f` traz uma de cada vez. Um gerador faz o mesmo com os teus dados: quem pede decide o ritmo. O programa gasta quase a mesma memória com 100 linhas ou 100 milhões.
++ Porque não apareceu o erro? :: Chamas `ler_faixas("nao_existe.csv")`, que é um gerador, e nada acontece. O erro só aparece no primeiro next, talvez noutro ficheiro. O corpo de um gerador só começa a correr quando se pede o primeiro valor. É bom lembrares-te disso ao depurar.
+
+@c-decoradores
++ Medir quanto demora :: Um decorador que guarda `time.perf_counter()` antes e depois mede qualquer função sem lhe tocares por dentro. Quando já não precisas, apagas uma linha. É o uso que melhor mostra a ideia: juntar um comportamento à volta, e não lá dentro.
++ Já os usaste :: `@property`, `@staticmethod`, `@dataclass` e `@functools.lru_cache` são todos decoradores. Não têm nada de especial na linguagem: recebem uma função ou uma classe e devolvem outra coisa. Podias ter escrito alguns deles.
+
+@c-decoradores-arg
++ Repetir três vezes :: `@repetir(3)` chama primeiro `repetir(3)`, que devolve o decorador. Só esse recebe a função. Escreve em papel `f = repetir(3)(f)`: os dois pares de parênteses são as duas primeiras camadas. A terceira é o que fica com o nome f.
++ Um catálogo automático :: Com `@comando("ajuda")` por cima de cada função, o dicionário COMANDOS enche-se sozinho quando o ficheiro é lido. Para juntar um comando, escreves só a função. Bibliotecas para sites, como o Flask, ligam endereços a funções desta maneira.
+
+@c-with
++ Mais do que ficheiros :: Tudo o que tem de ser desfeito cabe num with: fechar uma ligação, largar um trinco, voltar à pasta onde estavas, apagar uma pasta temporária com `tempfile.TemporaryDirectory()`. Pergunta: há aqui alguma coisa que não me posso esquecer de fazer no fim?
++ Dois de uma vez :: `with open("a.txt") as entra, open("b.txt", "w") as sai:` abre os dois e fecha-os pela ordem inversa. Se o segundo falhar ao abrir, o primeiro fecha-se na mesma. Fazer isto à mão, com try e finally, dava dois níveis.
+
+@c-contextlib
++ Porque é preciso o try :: Se o bloco do with lançar um erro, ele aparece na linha do yield. Sem try e finally à volta, o gerador morre ali e a parte do fecho não corre. É o defeito mais comum: funciona sempre, até ao dia em que há um erro.
++ suppress com cuidado :: `with suppress(FileNotFoundError): os.remove("tmp.txt")` lê-se bem: se não existe, tudo bem. Mas ao primeiro erro o bloco acaba ali, e as linhas seguintes de dentro não correm. Põe só uma linha lá dentro.
+
+@c-sql
++ Contar por grupos :: `SELECT genero, COUNT(*) FROM faixa GROUP BY genero` dá uma linha por género. Fazer isto em Python obriga a trazer tudo e a contar num dicionário. Deixa a base de dados fazer o que faz bem: filtrar, juntar e contar.
++ Vazio não é zero :: NULL quer dizer «não se sabe». `WHERE segundos = NULL` nunca devolve nada; escreve-se `WHERE segundos IS NULL`. E a média ignora os vazios. Se usares 0 para «não sei», a média desce sem razão.
+
+@c-injecao
++ A regra é uma só :: O texto que vem de fora nunca se cola num comando. Vale para SQL, para comandos do sistema e para páginas web, onde o mesmo erro se chama XSS. Muda a linguagem e muda a defesa, mas o descuido é sempre igual: tratar dados como código.
++ Porque não basta verificar? :: Podias proibir as plicas. Depois chega a Sra. D'Almeida e não se consegue registar. Com o ?, o nome dela entra tal como é e não há ataque. A boa defesa não obriga as pessoas a mudar de nome.
+
+@c-transacoes
++ O multibanco :: O dinheiro sai da tua conta e a luz falha antes de a máquina dar as notas. Uma transação garante que o débito só fica se tudo acabar. Procura no teu programa os passos que não podem ficar a meio: são esses que vão juntos.
++ Mil gravações, uma só :: Gravar mil linhas, cada uma com o seu commit, obriga a escrever no disco mil vezes. Dentro de um só `with bd:`, escreve uma vez no fim. Fica muito mais rápido e, se a linha 700 falhar, não ficas com 699 perdidas pelo meio.
+
+@c-ia
++ O teste que já se conhecia :: Um aluno que recebe o exame de véspera tem 20 e não sabe nada. Com um modelo é igual: se exemplos do teste entraram no treino, a nota não vale. Antes de acreditar num resultado muito bom, pergunta como separaram os dados.
++ Correlação aprendida ao contrário :: Num estudo de 2016, treinou-se de propósito um modelo que distinguia lobos de huskies pela neve do fundo. Acertava muitas vezes, pela razão errada. Um bom resultado não diz o que foi aprendido. Experimenta um cão na neve e vê o que responde.
+
+@c-classificador
++ Um vizinho ou cinco? :: Com um só vizinho, uma fotografia mal etiquetada estraga a resposta. Com cinco, votam, e um erro perde. Com demasiados, votam exemplos que já não se parecem. Usa um número ímpar quando há duas classes, para não haver empate.
++ Onde pôr o limiar :: Num alarme de incêndio, preferes falsos alarmes a deixar passar um fogo. Num filtro de spam, preferes ver algum lixo a perder uma mensagem. O mesmo programa, com limiares diferentes. A escolha não é técnica: depende do que custa cada erro.
+
+@c-etica
++ Anónimo, ou nem por isso :: Tirar o nome não chega. A data de nascimento, o código postal e o sexo, juntos, identificam muita gente. Antes de partilhares uma folha de dados da escola, pergunta se alguém reconheceria uma pessoa por uma linha só.
++ Uma licença escolhe-se :: Publicas código sem licença e julgas que ofereceste. Por lei, ninguém o pode usar com segurança. Se queres que usem, junta um ficheiro LICENSE. A MIT cabe numa página e diz, no fundo, «usa, mantém o meu nome e não me culpes».
+
+@c-git
++ Desfazer sem medo :: `git restore ficheiro.py` deita fora as mudanças ainda não guardadas. `git revert` cria um commit que anula outro e deixa a história à vista. O primeiro perde trabalho; o segundo não. Se já enviaste para o servidor, usa o segundo.
++ O commit que se consegue ler :: «Corrige a contagem quando a extensão vem em maiúsculas» diz o que mudou e quando acontecia. Daqui a seis meses, `git blame` leva-te da linha até esta frase. «Alterações» não te leva a lado nenhum.
+
+@c-cli
++ Uma opção que é sim ou não :: `p.add_argument("--simular", action="store_true")` não recebe valor: se escreves --simular, fica True. É um bom hábito em programas que apagam ou mudam nomes: mostra o que faria, sem o fazer. Corre primeiro assim.
++ Programas em fila :: `python listar.py fotos > lista.txt` guarda a saída num ficheiro. Se as mensagens de aviso forem para o mesmo sítio, a lista fica suja. É por isso que os erros vão para sys.stderr: aparecem no ecrã e não entram no ficheiro.
+
+@c-mediateca
++ O teste da outra interface :: Imagina que amanhã queres uma janela em vez da linha de comandos. Quantos ficheiros mudas? Se a resposta for «só o cli», as camadas estão certas. Se tens print espalhados pelo núcleo, vais mexer em tudo.
++ Porquê tamanho antes de hash :: Dois ficheiros de tamanhos diferentes não podem ser iguais, e saber o tamanho não obriga a abri-los. Calcular o hash obriga a ler tudo. Em 10 000 fotografias, muitas ficam logo de fora. Faz primeiro o teste mais barato.
+
+@c-prova-pratica
++ Uma alínea que não sai :: Se a alínea 2 falha e a 5 depende dela, escreve uma versão a fingir que devolve um resultado certo escrito à mão. A 5 pode ser feita e testada. Diz num comentário o que falta. Mostras que sabes a 5 e não perdes tudo por causa da 2.
++ Ler o exemplo antes do texto :: O enunciado traz quase sempre um exemplo de entrada e de saída. Copia-o para um assert antes de programares. Um espaço a mais, uma vírgula em vez de ponto, uma maiúscula: é nestes pormenores que se perdem pontos, com o raciocínio certo.
+
+@c-threads
++ Dez cafés numa cozinha :: Uma pessoa pode pôr dez cafeteiras ao lume e esperar por todas: o tempo quase não aumenta. Mas não descasca dez laranjas ao mesmo tempo. Esperar partilha-se; trabalhar com as mãos, não. As threads em Python são esta pessoa.
++ Dois trincos, ninguém avança :: A thread A tem o trinco 1 e espera pelo 2. A B tem o 2 e espera pelo 1. Param as duas para sempre: chama-se deadlock. Evita-se pedindo os trincos sempre pela mesma ordem, em todo o programa.
+
+@c-processos-async
++ O que custa um processo :: Cada processo é um Python inteiro, com a sua memória, e os dados têm de ser copiados para lá e para cá. Para somar cem números, a cópia demora mais do que a conta. Só compensa quando cada tarefa dá mesmo trabalho.
++ Um limite de cortesia :: Com asyncio, consegues pedir mil páginas ao mesmo tempo, e o site pode bloquear-te por isso. `asyncio.Semaphore(5)` deixa passar cinco de cada vez. Fazer depressa não quer dizer fazer tudo ao mesmo tempo.
+
+@c-genericos
++ O que o T promete :: `def primeiro(itens: list[object]) -> object` também funciona, mas perde informação: de uma lista de textos recebes «um objeto qualquer». Com T, o verificador sabe que entrou texto e sai texto. Um genérico liga o que entra ao que sai.
++ Um protocolo pequeno :: Quanto menos métodos pedir, mais classes servem. Se a função só chama `.write()`, pede só isso: passa a aceitar ficheiros, a saída do ecrã e um `io.StringIO` nos testes. Pede o que usas, e não o que o objeto tem.
+
+@x-pcep
++ Divisão com negativos :: `-7 // 2` dá −4 e `-7 % 2` dá 1. A divisão inteira arredonda para baixo, e não para zero. A conta bate certo: −4 × 2 + 1 = −7. Nas perguntas de saída, os negativos aparecem precisamente por isto.
++ Comparações em cadeia :: `1 < 3 < 2` é False: lê-se 1 < 3 e 3 < 2. Já `(1 < 3) < 2` é True, porque True vale 1. Dois parênteses mudam a resposta. Se a pergunta tem parênteses que parecem a mais, é aí que está a armadilha.
+
+@x-pcap
++ Atributo de classe ou de objeto? :: Com `total = 0` na classe, `self.total += 1` lê o da classe e cria um só naquele objeto. A classe continua com 0. Para contar todos os objetos, escreve `Conta.total += 1`. É uma pergunta frequente e engana quem lê depressa.
++ Ordem de herança :: Em `class C(A, B)`, se A e B têm o método ola, `C().ola()` usa o de A: procura-se da esquerda para a direita. Troca para `class C(B, A)` e muda a resposta. Antes de escolheres, sublinha a ordem entre parênteses.

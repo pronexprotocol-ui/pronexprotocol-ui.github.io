@@ -3,6 +3,14 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.12 · POR-PUBLICAR · todas as aulas com esquema e «Aprofundar» (Study 9.12.0, Freelancer 9.12.0)
+Pontos 56 e 57 da lista das 200 coisas, que ficam completos. Os dados de quem já usa a app não mudaram: nenhuma chave nova, os ids são os mesmos e um tópico já concluído continua concluído.
+- **Um esquema em cada aula.** As 773 aulas das dez matérias têm um (eram 236): mais 105 em Português, 125 em Inglês, 64 em Filosofia, 39 em Desenho A, 66 em Modelação 3D, 65 em Python e 73 em Teologia e EMR. São texto a sério, só dizem o que a aula diz, e «Tapar os nomes» continua a servir para treinar de memória.
+- **«Aprofundar» em cada aula.** Mais 537: um segundo exemplo e o que foge à regra. Abre-se só quando a pessoa quer. O que o programa escreve, em Python, foi confirmado a correr o código.
+- **As peças dos esquemas veem-se melhor no modo claro.** Eram quase da cor do painel em Filosofia, Psicologia, Python e Desenho A. Agora são brancas e o painel tem mais cor da matéria. O modo escuro não mudou.
+- Nos esquemas, uma referência bíblica já não se parte em duas linhas («Jo 3.3»), nem um verbo com pronome de até nove letras («conquista-se»), e o código aparece com o mesmo peso dos outros nomes.
+- Os textos das aulas pesam mais: cada matéria descarrega-se só quando se abre, por isso o primeiro ecrã não mudou.
+
 ## site-v9.11 · 30-12-2026 · abre mais depressa, e três matérias com esquema em todas as aulas (Study 9.11.0, Freelancer 9.11.0)
 Pontos 149, 150 e 151 da lista das 200 coisas, e mais uma parte do 56 e do 57. Os dados de quem já usa a app não mudaram: nenhuma chave nova, os ids são os mesmos, os tipos de Matemática têm a mesma ordem e um tópico já concluído continua concluído.
 - **O primeiro ecrã descarrega menos.** Estudar pedia 480 KB para abrir (comprimidos); pede 298, e Trabalhos passou de 318 para 253. Num telemóvel fraco com 4G lento (simulado, mediana de três aberturas), a primeira visita a Estudar responde aos 2,8 s em vez de 3,8, e a Trabalhos aos 2,4 em vez de 2,9; quem já lá esteve continua a abrir em cerca de meio segundo. O resto vem a seguir (`comum/depois.js`). Um toque dado antes disso fica guardado e faz-se quando chega; se um ficheiro falhar, pede-se outra vez, e se continuar a falhar a app diz porquê.

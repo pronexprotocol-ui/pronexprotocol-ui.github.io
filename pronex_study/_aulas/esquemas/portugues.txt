@@ -99,3 +99,695 @@ Rejeita Pêro Marques | rico, mas simples
 Casa com o Escudeiro | promete muito e fecha-a em casa
 Fica viúva | ele morre em África, a fugir
 Casa com Pêro Marques | e é ele que a leva às costas
+
+@c-pt-medida-velha lados Duas maneiras de medir o verso
+Medida velha | Medida nova
+Redondilha: 5 ou 7 sílabas | Decassílabo: 10 sílabas
+Mote e voltas, como no vilancete | Soneto e canção
+Tradição peninsular | Vem de Itália, com Sá de Miranda
+
+@c-pt-sonetos estratos Como anda um soneto
+Primeiro quarteto | expõe
+Segundo quarteto | continua a expor
+Primeiro terceto | vira, muitas vezes com «Mas» ou «Porém»
+Segundo terceto | fecha com uma ideia forte: a chave de ouro
+
+@c-pt-lusiadas-estrutura arvore Quatro planos n'Os Lusíadas
+Os Lusíadas
+- Viagem | a ação central, já no Índico
+- História de Portugal | contada por Vasco da Gama e Paulo da Gama
+- Mitologia | Vénus ajuda, Baco opõe-se
+- Reflexões do Poeta | no fim de alguns cantos
+
+@c-pt-reflexoes linha O que o Poeta pensa, canto a canto
+Canto I | Fragilidade humana | perigos no mar e em terra
+Canto V | Desprezo pelas letras | sem poetas, os feitos esquecem-se
+Canto VII | Queixas | do próprio Poeta
+Canto VIII | Poder do ouro
+Canto IX | Caminho para a imortalidade
+Canto X | Desalento e exortação | a D. Sebastião
+
+@c-pt-htm lados O mesmo mar, visto de dois lados
+Os Lusíadas | História Trágico-Marítima
+Epopeia em verso | Relatos em prosa
+Tom glorioso | Tom trágico
+O herói vence os medos | O homem é frágil e o mar vence-o
+
+@c-pt-classes lados Acompanha ou está sozinho?
+Determinante | Pronome
+Vem antes de um nome | Está no lugar do nome
+«Este livro» | «Quero este»
+
+@c-pt-que-como arvore Três testes para o «que»
+Que
+- Relativo | troca-se por «o qual»: a carta que recebi
+- Completivo | a oração troca-se por «isso»: disse que vinha
+- Consecutivo | há «tão», «tanto» ou «tal» antes: tão cansado que adormeceu
+
+@c-pt-complementos arvore Troca e descobre a função
+O que o verbo pede
+- Complemento direto | o, a, os, as: entregou-os
+- Complemento indireto | lhe, lhes: entregou-lhes
+- Complemento oblíquo | nem um nem outro, mas faz falta: confia nos amigos
+- Agente da passiva | «por» e quem faz a ação
+
+@c-pt-predicativos lados Dois predicativos
+Do sujeito | Do complemento direto
+Com ser, estar, parecer, ficar | Com achar, considerar, eleger, nomear
+Ela parece cansada | Elegeram o Mestre Regedor
+Diz como é ou está o sujeito | Diz como é ou o que passou a ser o complemento direto
+
+@c-pt-modificadores lados O que duas vírgulas mudam
+Sem vírgulas | Entre vírgulas
+Os alunos que estudaram passaram | Os alunos, que estudaram, passaram
+Só alguns | Todos
+Restritivo | Apositivo
+
+@c-pt-derivacao arvore Maneiras de fazer uma palavra nova
+Formação regular
+- Derivação
+-- Prefixação | re + ler
+-- Sufixação | belo > beleza
+-- Parassíntese | entristecer: os dois entram juntos
+-- Conversão | andar > o andar
+-- Não afixal | combater > combate
+- Composição
+-- Morfológica | radicais: agricultura
+-- Morfossintática | palavras inteiras: couve-flor
+
+@c-pt-formacao-irregular arvore Encurtar, juntar, pedir emprestado
+Processos irregulares
+- Encurtar
+-- Sigla | lê-se letra a letra: PSP
+-- Acrónimo | lê-se como palavra: NATO
+-- Truncação | corta-se uma palavra: foto
+- Juntar pedaços
+-- Amálgama | motel, de motor e hotel
+- Aproveitar
+-- Empréstimo | vem de outra língua: software
+-- Extensão semântica | palavra antiga, sentido novo: rato
+- Imitar
+-- Onomatopeia | tiquetaque
+
+@c-pt-sintese-cortar lados O que sai e o que fica
+Sai | Fica
+Exemplos e pormenores | O tema
+Repetições e citações | A ideia principal de cada parágrafo
+A tua opinião | A ligação entre as ideias
+
+@c-pt-sintese-redigir fluxo De um parágrafo a uma frase
+Ler o original | os rios têm resíduos de fábricas, esgotos e pouca água
+Agrupar as ideias | poluição industrial e doméstica; falta de água
+Escrever de novo | outra construção e palavras tuas, pela mesma ordem
+
+@c-pt-exposicao fluxo As três partes de uma exposição
+Introdução | tema e perspetiva
+Desenvolvimento | dois ou três tópicos, cada um com exemplo ou citação breve
+Conclusão | retoma, sem nada novo
+
+@c-pt-exposicao-oral linha Três minutos bem divididos
+20 segundos | Abertura | tema, porque interessa e o que vou dizer
+2 minutos | Dois tópicos | um exemplo em cada
+40 segundos | Fecho | ideia final e pergunta
+
+@c-pt-compreender-oral fluxo Ouvir três vezes, para coisas diferentes
+Primeira vez | o sentido geral
+Segunda vez | notas sobre pontos precisos
+Terceira vez | confirmar
+
+@c-pt-cartoon fluxo Ler um cartoon em cinco passos
+Descrever | o que se vê
+Identificar o alvo | quem ou o que se critica
+Explicar o humor | exagero, ironia, contraste entre imagem e texto
+Inferir a opinião | o que pensa o autor
+Avaliar | funciona ou não, e porquê
+
+@c-pt-relato-viagem soma O que faz um relato de viagem
+Quem lá esteve | primeira pessoa, verbos no passado
+Onde e quando | lugares e datas
+O que viu e pensou | descrição com os sentidos e comentários
+= Relato de viagem | testemunho, com o olhar de quem viajou
+
+@c-pt-sermao-barroco arvore O que quer um sermão
+O sermão
+- Docere | ensinar
+- Delectare | agradar
+- Movere | levar a agir
+
+@c-pt-peixes lados Peixes louvados, peixes repreendidos
+Louvores | Repreensões em particular
+Peixe de Tobias: cura a cegueira | Roncadores: muita voz, pouca força
+Rémora: pequena, trava uma nau | Pegadores: vivem à custa dos grandes
+Torpedo: faz tremer o braço de quem pesca | Voadores: querem ser mais do que são
+Quatro-olhos: veem para cima e para baixo | Polvo: parece manso e trai
+
+@c-pt-frei-luis linha Antes e durante a peça
+1578 | Alcácer Quibir | D. João de Portugal desaparece
+Sete anos | A espera | Madalena procura-o e depois casa com Manuel de Sousa
+1599 | O regresso | D. João volta como Romeiro
+No fim | A catástrofe | os pais entram no convento e Maria morre
+
+@c-pt-amor-perdicao lados Duas mulheres que amam Simão
+Teresa | Mariana
+Nobre | Do povo, filha do ferrador João da Cruz
+Amor correspondido | Amor silencioso
+Vivido por cartas | Vivido em gestos
+Morre à distância | Morre junto dele
+
+@c-pt-maias lados Duas educações, o mesmo desencanto
+Pedro da Maia | Carlos da Maia
+À portuguesa | À inglesa
+Cartilha, latim e medos | Ginástica e ciência
+Fica fraco e suicida-se | Cai na ociosidade em Lisboa
+
+@c-pt-antero fluxo «O Palácio da Ventura», passo a passo
+O sonho | um cavaleiro andante procura a felicidade
+A procura | caminho longo e cansaço
+A chegada | abrem-se as portas de ouro
+O vazio | dentro, só silêncio e escuridão
+
+@c-pt-cesario lados Cidade e campo em Cesário
+Cidade | Campo
+Fechada, doente e desigual | Saúde, trabalho e liberdade
+Mas atrai quem a observa | Coisas concretas, e não um paraíso
+
+@c-pt-deixis arvore Palavras que dependem da situação
+Deíticos
+- Pessoal | eu, tu, nós; «vos», «peço»
+- Temporal | hoje, agora, há dois anos
+- Espacial | aqui, aí, ali; este, esse, aquele; vir e ir
+- Textual | como disse acima
+
+@c-pt-deixis-relato lados As palavras que mudam no relato
+Quem fala agora | Quem conta depois
+hoje | nesse dia
+ontem | na véspera
+amanhã | no dia seguinte
+aqui | ali ou lá
+este | aquele
+
+@c-pt-coesao-ref arvore Falar da mesma coisa sem a repetir
+Coesão referencial
+- Lexical
+-- Repetição | a mesma palavra
+-- Sinónimo ou hiperónimo | outra palavra
+-- Expressão equivalente | o autor de Os Maias
+- Gramatical
+-- Pronomes e determinantes
+-- Advérbios
+-- Elipse | omite-se
+
+@c-pt-conectores lados Conector e valor
+Conector | Valor
+além disso | adição
+mas, contudo | oposição
+embora, apesar de | concessão
+porque, visto que | causa
+por isso, portanto | consequência ou conclusão
+ou seja, isto é | reformulação
+
+@c-pt-atos arvore O que se faz ao falar
+Atos ilocutórios
+- Assertivo | afirma: a reunião é às dez
+- Diretivo | quer que o outro faça: fecha a porta
+- Compromissivo | obriga quem fala: prometo ser pontual
+- Expressivo | mostra um estado: parabéns!
+- Declarativo | muda a realidade: declaro aberta a sessão
+
+@c-pt-atos-indiretos lados Dizer e querer dizer
+Direto | Indireto
+A forma diz a intenção | A forma é uma, a intenção é outra
+Passa-me o sal | Podes passar-me o sal?
+Fecha a janela | Está frio aqui
+
+@c-pt-apreciacao lados Primeiro o que é, depois o que vale
+Descrição | Apreciação
+Qualquer pessoa pode confirmar | É um juízo, com razões
+Fundo azul, um livro aberto ao centro | A composição é clara: o livro capta logo o olhar
+
+@c-pt-comentario-critico fluxo Um comentário em três partes
+Abertura | o que é, quem fez, juízo geral
+Corpo | três aspetos, um por parágrafo, cada um com prova
+Fecho | juízo global
+
+@c-pt-tese-argumentos arvore Uma tese e o que a segura
+Os telemóveis devem estar guardados nas aulas | tese
+- Reduzem a atenção | argumento
+-- Uma notificação corta o raciocínio | exemplo
+- Prejudicam a conversa entre colegas | argumento
+
+@c-pt-contra-argumentar fluxo Responder a uma objeção
+Objeção | «Poderá objetar-se que o telemóvel ajuda a pesquisar.»
+Concessão | «É verdade que há tarefas em que é útil.»
+Refutação | «No entanto, no resto da aula, distrai.»
+Ligação à tese | «Guardá-lo deve ser a regra.»
+
+@c-pt-discurso-politico arvore Como se fala a um público
+O orador
+- Chama | vocativo: Portuguesas e portugueses
+- Junta-se | «nós» inclusivo
+- Faz pensar | perguntas retóricas
+- Dá ritmo | anáfora e enumeração em três
+- Opõe | antítese: não se herda, conquista-se
+- Apela a valores | como a liberdade
+
+@c-pt-artigo-opiniao fluxo Ler um artigo por partes
+Questão | que problema trata?
+Tese | que resposta dá? Pode vir só no fim
+Argumentos e exemplos | porquê?
+Objeções | que críticas antecipa?
+Fecho | como termina?
+
+@c-pt-debate arvore Fórmulas para um debate
+O que queres fazer?
+- Discordar | «Compreendo o seu ponto, mas…»
+- Reformular | «Se bem percebi, defende que…»
+- Pedir prova | «Em que se baseia?»
+- Concordar em parte | «Nesse aspeto tem razão; no entanto…»
+
+@c-pt-ortonimo fluxo Três dores num poema
+A dor vivida | a que o poeta sentiu
+A dor fingida | pensada e transformada em poema
+A dor lida | a que o leitor sente, e que não é nenhuma das duas
+
+@c-pt-caeiro-reis lados Caeiro e Reis lado a lado
+Alberto Caeiro | Ricardo Reis
+Vive no campo, quase sem estudos | Médico, educado pelos jesuítas
+Vê e não interpreta | Aceita o destino e goza com moderação
+Verso livre, linguagem simples | Odes, latinismos, imperativo
+Afirma o que vê | Aconselha como viver
+
+@c-pt-alvaro-campos fluxo As três fases de Campos
+Decadentista | «Opiário»: tédio e procura de sensações
+Futurista e sensacionista | «Ode Triunfal»: a máquina, sentir tudo
+Intimista | «Tabacaria»: cansaço, fracasso, solidão
+
+@c-pt-desassossego fluxo Para onde vai um fragmento
+Algo banal | a chuva numa rua
+Sensação | o que a observação desperta
+Pensamento | sobre a vida
+O interior | o exterior acaba por falar de quem vê
+
+@c-pt-mensagem linha As três partes de Mensagem
+Primeira | Brasão | os fundadores e heróis que deram forma ao país
+Segunda | Mar Português | os Descobrimentos, com glória e dor
+Terceira | O Encoberto | o império desfez-se; espera-se o Quinto Império
+
+@c-pt-conto-poesia lados Conto e romance
+Conto | Romance
+Poucas personagens | Muitas personagens
+Uma ação principal | Várias ações
+
+@c-pt-saramago lados Dois romances de Saramago
+Memorial do Convento | O Ano da Morte de Ricardo Reis
+Mafra, no reinado de D. João V | Lisboa, de 1935 para 1936
+Baltasar, Blimunda e a passarola | Reis, o fantasma de Pessoa, Lídia e Marcenda
+Dá nome ao povo e critica o poder | Quem só queria ver tem de olhar para a ditadura
+
+@c-pt-modal arvore Três atitudes de quem fala
+Modalidade
+- Epistémica | o que sei ou suponho: talvez, deve estar
+- Deôntica | o que se tem de fazer ou se pode fazer: tens de, podes sair
+- Apreciativa | o que acho disso: felizmente, é pena que
+
+@c-pt-aspetual arvore Como a ação se vê
+Valor aspetual
+- Perfetivo | terminou: ele leu o jornal
+- Imperfetivo | estava a decorrer
+- Habitual | costume, sem contar: lê o jornal todas as manhãs
+- Iterativo | repetiu-se num tempo limitado: leu-o três vezes
+- Genérico | sempre verdade
+
+@c-pt-coordenacao arvore Cinco maneiras de coordenar
+Orações ao mesmo nível
+- Copulativa | e, nem
+- Adversativa | mas, porém
+- Disjuntiva | ou
+- Conclusiva | logo, portanto
+- Explicativa | pois, que, porque
+
+@c-pt-substantivas lados Duas orações que valem por um nome
+Completiva | Relativa sem antecedente
+Pedida por verbo, nome ou adjetivo | Começa por «quem», «onde», «o que»
+Troca-se por «isso» | Não há nome antes
+Disse que vinha | Quem espera desespera
+
+@c-pt-adverbiais lados A pergunta dá a classificação
+Pergunta | Oração
+Quando? | Temporal
+Porquê? | Causal
+Para quê? | Final
+Com que condição? | Condicional
+Apesar de quê? | Concessiva
+Com que resultado? | Consecutiva
+
+@c-pt-indireto lados O que muda no discurso indireto
+Direto | Indireto
+eu | ele, ela
+presente | imperfeito
+perfeito | mais-que-perfeito
+futuro | condicional
+imperativo | imperfeito do conjuntivo
+
+@c-pt-indireto-livre soma Duas vozes numa só
+Do indireto | 3.ª pessoa e tempos recuados
+Do direto | exclamações, interrogações e palavras da personagem
+Sem «disse que» | nada anuncia a fala
+= Discurso indireto livre | Já não aguentava mais!
+
+@c-pt-resposta-restrita fluxo A receita de cada tópico
+Afirmação | responde logo ao que se pede
+Citação | curta, entre aspas
+Explicação | diz o que a citação mostra
+
+@c-pt-grupo3-criterios soma De onde vêm os 44 pontos
+Género e formato | 10
+Tema e pertinência | 10
+Organização e coesão | 10
+Correção linguística | 14
+= 44 pontos | do Grupo III
+
+@c-pt-rever-pontuar linha Três fases, com relógio
+5 a 7 minutos | Planificar | tese, argumentos e exemplos, em tópicos
+20 a 25 minutos | Escrever
+5 a 8 minutos | Rever | conteúdo, organização e, por fim, ortografia e pontuação
+
+@c-gr-nome arvore Que nome é este?
+Nome
+- Próprio | único, com maiúscula
+- Comum
+-- Contável | dois livros
+-- Não contável | areia
+-- Coletivo | arquipélago: um conjunto de ilhas
+
+@c-gr-adjetivo arvore O teste do grau
+Adjetivo
+- Qualificativo | aceita «muito»: muito bonita
+- Relacional | não aceita e vem depois do nome: crise económica
+- Numeral | indica ordem: segundo lugar
+
+@c-gr-verbo lados O que cada verbo pede
+Verbo | Pede
+Intransitivo | nada: dormiu
+Transitivo direto | o, a: li-o
+Transitivo indireto | preposição: gosto de; telefonei-lhe
+Direto e indireto | os dois: ofereci-lho
+Transitivo-predicativo | complemento direto e predicativo: elegeram-na delegada
+Copulativo | predicativo do sujeito: parece cansado
+
+@c-gr-auxiliar arvore Verbos que ajudam outros
+Auxiliar
+- Temporal | tenho lido; vou sair
+- Da passiva | foi pintado
+- Aspetual | começar a, estar a, acabar de
+- Modal | dever, poder, ter de
+
+@c-gr-adverbio arvore O que o advérbio modifica
+Advérbio
+- Um verbo | corre depressa
+- Um adjetivo | muito cansado
+- Outro advérbio | muito bem
+- A frase toda | felizmente
+
+@c-gr-determinante arvore Palavras que vêm antes do nome
+Determinante
+- Artigo | o, um
+- Demonstrativo | este
+- Possessivo | meu
+- Interrogativo | que livro?
+- Relativo | cujo
+- Indefinido | certo, outro
+
+@c-gr-pronome arvore Palavras que estão no lugar do nome
+Pronome
+- Pessoal | eu, me, o, lhe
+- Demonstrativo | isto, aquilo
+- Indefinido | alguém, tudo
+- Interrogativo | quem chegou?
+- Relativo | o filme que vi
+- Possessivo | o meu é azul
+
+@c-gr-quantificador arvore De quantos se fala
+Quantificador
+- Universal | todos os elementos: todo, ambos, cada
+- Existencial | alguns ou nenhuns: algum, vários, muitos
+- Numeral | um número: dois, vinte, dobro
+- Interrogativo | quantos irmãos tens?
+
+@c-gr-conectores arvore Quem liga o quê
+Palavras invariáveis
+- Preposição | liga palavras; pede nome ou infinitivo: apesar de estar
+- Conjunção | liga orações; pede verbo conjugado: embora esteja
+- Advérbio conectivo | liga frases e muda de lugar: o plano, contudo, falhou
+- Interjeição | exprime emoção, sozinha: ai!
+
+@c-gr-tipos-frase arvore Tipos de frase
+Frase
+- Declarativa | afirma ou nega
+- Interrogativa
+-- Total | responde-se com sim ou não
+-- Parcial | quem, onde, quando
+- Exclamativa
+- Imperativa
+
+@c-gr-passiva lados Da ativa à passiva
+Ativa | Passiva
+Os alunos tinham lido o livro | O livro tinha sido lido pelos alunos
+O livro: complemento direto | O livro: sujeito
+Tinham lido | Tinha sido lido: «ser» no mesmo tempo e particípio
+Os alunos: sujeito | Pelos alunos: agente da passiva
+
+@c-gr-concordancia lados Singular ou plural?
+Fica no singular | Concorda
+Havia alunos | Existiam soluções
+Faz dois anos | A maioria dos alunos faltou
+Precisa-se de empregados | Vendem-se casas
+
+@c-gr-sujeito arvore Onde está o sujeito?
+Sujeito
+- Vê-se
+-- Simples | um núcleo: os alunos
+-- Composto | dois ou mais: o Rui e a Ana
+- Não se vê
+-- Subentendido | chegámos: nós
+-- Indeterminado | roubaram-me a carteira
+-- Expletivo | choveu; há gente
+
+@c-gr-predicado-vocativo frase Uma frase em três partes
+Meus senhores, | vocativo: chama o público
+a sessão | sujeito: ela vai começar
+vai começar | predicado
+
+@c-gr-mod-frase lados O mesmo advérbio, duas funções
+Modificador de frase | Modificador do grupo verbal
+Francamente, não percebo isso | Ele respondeu francamente
+Falo com franqueza | De que maneira respondeu?
+Refere-se à frase toda | Refere-se ao verbo
+
+@c-gr-cd fluxo Três provas de complemento direto
+Troca por «o», «a», «os» ou «as» | comi a sopa: comi-a
+Troca por «isso» | disse que vinha: disse isso
+Passa à passiva | o complemento direto passa a sujeito
+
+@c-gr-ci soma Juntar os dois pronomes
+Dei o livro | o livro = o
+ao Rui | ao Rui = lhe
+= Dei-lho | lhe + o = lho
+
+@c-gr-co lados Retira e vê o que acontece
+Complemento oblíquo | Modificador
+Moro em Coimbra | Estudei em Coimbra
+«Moro» fica incompleto | «Estudei» fica completo
+O verbo precisa dele | Só acrescenta
+
+@c-gr-agente lados Dois «por»
+Agente da passiva | Modificador de causa
+O quadro foi pintado por Picasso | O jogo foi adiado por causa da chuva
+Picasso pintou o quadro | A chuva não adiou nada
+
+@c-gr-pred-suj lados O mesmo verbo, copulativo ou não
+Copulativo | Transitivo
+O Rui continua doente | O Rui continua a obra
+Diz como está | Continua-a
+Predicativo do sujeito | Complemento direto
+
+@c-gr-pred-cd lados O adjetivo ficou de fora?
+Ficou de fora | Foi com o nome
+Achei o carro novo | Comprei um carro novo
+Achei-o novo | Comprei-o
+Predicativo do complemento direto | Modificador do nome
+
+@c-gr-mod-gv arvore O que se pode acrescentar
+Jantámos | a frase já está completa
+- No sábado | tempo
+- Em casa | lugar
+- Com os avós | companhia
+
+@c-gr-nome-funcoes arvore O que acompanha um nome
+Funções dentro do grupo nominal
+- Complemento do nome | é pedido: a construção da ponte
+- Modificador do nome | não é pedido
+-- Restritivo | sem vírgulas, escolhe: a casa de pedra
+-- Apositivo | entre vírgulas, acrescenta: Camões, o poeta, viajou
+
+@c-gr-comp-adj frase Certo de quê?
+Estou | verbo copulativo
+certo | adjetivo, predicativo do sujeito
+de que ganharemos | complemento do adjetivo
+
+@c-gr-coord lados Somar ou escolher
+Copulativa | Disjuntiva
+Soma | Dá a escolher
+e, nem, não só… mas também | ou, ora… ora, quer… quer
+Não come nem bebe | Vens ou ficas?
+
+@c-gr-advers-concl lados Contraria ou conclui?
+Adversativa | Conclusiva
+Contraria o que se esperava | Tira a consequência
+mas, porém, contudo, no entanto | logo, portanto, por isso
+Estudei muito, mas não passei | Penso, logo existo
+
+@c-gr-explicativa lados Causa do facto ou razão do que digo?
+Causal | Explicativa
+Subordinada | Coordenada
+O chão está molhado porque choveu | Deve ter chovido, porque o chão está molhado
+A chuva causou | Justifica a minha dedução
+
+@c-gr-completivas arvore A oração no lugar de «isso»
+Isso
+- Sujeito | convém que saias
+- Complemento direto | disse que vinha
+- Complemento oblíquo | lembrei-me de que tinha teste
+- Predicativo do sujeito | o problema é que não há tempo
+- Complemento do nome | a ideia de que…
+- Complemento do adjetivo | certo de que…
+
+@c-gr-infinitivas lados Troca por «isso» e vê a função
+Frase | Função da oração
+É urgente resolvermos isto | sujeito: isso é urgente
+Quero sair | complemento direto: quero isso
+Preciso de descansar | complemento oblíquo: preciso disso
+
+@c-gr-rel-sem-ant lados «Quem» e a sua função
+Frase | Função da oração
+Quem tudo quer tudo perde | sujeito: ele tudo perde
+Dei o prémio a quem chegou primeiro | complemento indireto: dei-lhe
+Convidei quem quis | complemento direto: convidei-o
+
+@c-gr-relativas lados A vírgula decide
+Restritiva | Explicativa
+Sem vírgulas | Entre vírgulas
+Escolhe só alguns | Fala de todos
+Modificador restritivo do nome | Modificador apositivo do nome
+
+@c-gr-relativos fluxo Descobrir a função do «que»
+O filme que vi | a oração relativa é «que vi»
+Vi o filme | troca «que» pelo nome a que se refere
+Vi-o | «que» é complemento direto
+
+@c-gr-causal-final lados Porquê ou para quê?
+Causal | Final
+A razão já existia | O objetivo ainda está à frente
+Porque, como, visto que, já que | Para que, a fim de que
+Como estava frio, vesti o casaco | Fala baixo para que o bebé não acorde
+
+@c-gr-temporal linha Antes, durante, depois
+Antes | antes que, até que
+Ao mesmo tempo | enquanto, quando
+Depois | depois que, assim que, logo que, mal
+
+@c-gr-concess-cond lados Vou ou depende?
+Concessiva | Condicional
+Embora chova, vou | Se não chover, vou
+Acontece na mesma | Só acontece se
+Embora, ainda que, mesmo que | Se, caso, desde que, a menos que
+
+@c-gr-consec-compar lados Resultado ou comparação?
+Consecutiva | Comparativa
+Dá o resultado | Põe duas coisas lado a lado
+Tão, tanto ou tal, e depois «que» | Mais do que, menos do que, tão como
+Corri tanto que transpirei | É mais alto do que o irmão
+
+@c-gr-tempos escala Três hipóteses, da possível à impossível
+Ainda pode acontecer | Já não pode
+Se tiver tempo, vou | futuro do conjuntivo
+Se tivesse tempo, ia | imperfeito do conjuntivo
+Se tivesse tido tempo, tinha ido | mais-que-perfeito do conjuntivo
+
+@c-gr-valor-temporal lados O presente que não é presente
+Frase | Valor
+Agora estou a estudar | simultâneo
+Amanhã vou ao Porto | posterior
+Em 1498 chega à Índia | anterior: presente histórico
+
+@c-gr-aspeto lados Pistas para cada valor
+Frase | Valor
+Acabei o trabalho | perfetivo
+Estava a ler quando cheguei | imperfetivo
+Os gatos são mamíferos | genérico
+Todos os dias corro | habitual
+Tem telefonado muito | iterativo
+
+@c-gr-modal cruz «Dever» e «poder», dois valores cada
+Suponho | Obrigo ou autorizo
+Dever | Poder
+Deves estar cansado | epistémico: probabilidade
+Deves pedir desculpa | deôntico: obrigação
+Ele pode chegar atrasado | epistémico: possibilidade
+Podes entrar | deôntico: permissão
+
+@c-gr-colocacao arvore Onde fica o pronome
+O pronome átono
+- Depois do verbo | sem nada que o atraia: vi-o
+- Antes do verbo | não o vi: com não, já, todos, quem, que
+- No meio do verbo | futuro e condicional: dar-te-ei
+
+@c-gr-formas-pron lados O fim do verbo muda o pronome
+O verbo acaba em | O pronome fica
+r, s ou z: a consoante cai | lo, la: fazê-lo, di-la
+som nasal | no, na: compraram-no, põe-no
+outros casos | o, a: vi-o
+
+@c-gr-virgula lados Onde nunca e onde sempre
+Nunca | Sempre
+Entre sujeito e predicado | A separar o vocativo
+Entre o verbo e o complemento | Dos dois lados de um aposto
+Antes do «e» final de uma enumeração simples | Antes de «mas»
+
+@c-gr-homofonas lados Troca e decide
+Escreve-se | Se der para trocar por
+há | existe ou faz
+à | ao, com uma palavra masculina
+mas | porém
+acerca de | sobre
+senão | caso contrário
+
+@c-gr-formas-verbais fluxo Conjugar um verbo composto
+Intervir | descobre o verbo de base: vir
+Ele veio | conjuga o verbo de base
+Ele interveio | junta o prefixo
+
+@c-gr-discurso fluxo Uma frase a passar a relato
+«Vou amanhã», disse a Ana | discurso direto
+Vou passa a «ia» | o presente recua
+Amanhã passa a «no dia seguinte» | a referência também
+A Ana disse que ia no dia seguinte | discurso indireto
+
+@c-gr-analise fluxo A ordem que não falha
+Verbos | falei, esgotou
+Orações | duas, uma por cada verbo principal
+Sujeito, complementos, predicativo, modificadores | em cada oração
+Função das subordinadas | só no fim
+
+@x-639-grupos arvore O que pede cada parte da prova
+A prova
+- Grupo I, A e B | ler textos literários e responder com citações curtas
+- Grupo I, C | breve exposição sobre uma obra, com exemplos
+- Grupo II | leitura e gramática
+- Grupo III | texto de opinião
+
+@x-639-simulada fluxo Planear o texto de opinião
+Tese | sim, porque as artes formam o olhar crítico
+Argumento 1 | desenvolvem a sensibilidade; uma visita a um museu
+Argumento 2 | dão a todos o que só alguns teriam em casa; a banda da escola
+Conclusão | retoma a tese com outras palavras

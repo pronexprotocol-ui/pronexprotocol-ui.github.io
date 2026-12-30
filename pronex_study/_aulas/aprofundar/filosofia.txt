@@ -53,3 +53,259 @@
 @c-fil-la-problema
 + A experiência de Libet :: Nos anos 80, Benjamin Libet mediu a atividade do cérebro de pessoas que mexiam a mão quando queriam. A atividade começava uns décimos de segundo antes de elas dizerem que tinham decidido. Uns viram aqui uma prova contra o livre-arbítrio; outros respondem que mexer um dedo sem razão não é o mesmo que tomar uma decisão.
 + O acaso não ajuda :: A física moderna aceita acontecimentos sem causa determinada. Isso salva a liberdade? Não parece. Se a tua escolha dependesse de um sorteio dentro do cérebro, também não era tua. O problema não é só «determinado ou não»: é o que faz uma ação ser nossa.
+
+@c-fil-la-posicoes
++ Livre com arma apontada? :: Quem entrega a carteira a um ladrão também escolhe: prefere a vida ao dinheiro. O moderado responde que essa escolha não nasce dos desejos da pessoa, mas de uma ameaça. A fronteira nem sempre é nítida. Pensa em quem aceita um emprego mau para poder comer.
++ «Podia ter feito outra coisa» :: Para o moderado, a frase quer dizer: teria feito outra coisa, se tivesse querido. Para o radical, falta perguntar se podia ter querido. É aqui que as duas posições se separam. Quando comparares as teorias, vê o que cada uma entende por «podia».
+
+@c-fil-la-objecoes
++ O botão que não foi preciso :: Harry Frankfurt imaginou alguém com um aparelho no cérebro que o obrigaria a votar em A se fosse votar em B. A pessoa vota em A por si, e o aparelho não atua. Não podia ter feito outra coisa. Mesmo assim, parece responsável.
++ Castigar sem culpa? :: Um determinista radical não tem de abrir as prisões. Pode defender que se prende para proteger os outros ou para recuperar quem errou, e não porque a pessoa merece. O que desaparece é o merecimento, e não toda a justificação.
+
+@c-fil-facto-valor
++ Palavras que fazem as duas coisas :: «Cruel» descreve o que alguém faz e, ao mesmo tempo, condena-o. «Corajoso» descreve e elogia. Os filósofos chamam-lhes conceitos morais densos. Mostram que, na linguagem de todos os dias, facto e valor aparecem muitas vezes misturados.
++ O que é natural é bom? :: «Os humanos sempre comeram carne; logo, é correto comê-la.» Do que sempre se fez não se segue o que se deve fazer: também houve sempre guerras. Procura a premissa escondida («o que sempre se fez é correto») e vê se a aceitas.
+
+@c-fil-subj-rel
++ Diferença de factos ou de valores? :: Dois povos discordam sobre deixar morrer os velhos. Talvez um viva onde a comida não chega para todos. Os dois podem dar valor à vida e viver em condições diferentes. Antes de concluir que os valores mudam, vê se não mudam só os factos.
++ De que sociedade és? :: O relativismo manda seguir o código da sociedade. Mas cada pessoa pertence a várias: o país, a religião, a família, os amigos. E se os códigos discordam? A teoria não diz qual conta, e por isso deixa de responder justamente quando é precisa.
+
+@c-fil-objetivismo
++ Discordar não prova que não há verdade :: Durante séculos discutiu-se se a Terra se movia, e a resposta existia. O desacordo mostra que é difícil saber, e não que não há nada para saber. O objetivista usa esta comparação. O crítico responde que, na moral, falta uma maneira de verificar.
++ Objetivo sem ser um objeto :: «7 é primo» é objetivo e ninguém encontra o 7 na rua. Alguns objetivistas pensam a moral assim: não há coisas morais no mundo, mas há boas e más razões, e não somos nós que as inventamos conforme nos apetece.
+
+@c-fil-kant-dever
++ Ajudar com prazer tem valor? :: Lê-se muitas vezes que, para Kant, quem gosta de ajudar não tem mérito. Ele diz outra coisa: se o prazer for a razão, a ação não mostra respeito pelo dever. Pode gostar-se de ajudar e ajudar porque é o que se deve.
++ Como sei o meu motivo? :: Kant admite que nunca temos a certeza: por baixo do dever pode estar a vaidade. A lei moral não perde força por isso. Diz-nos como devíamos agir, mesmo que ninguém consiga provar que já agiu assim.
+
+@c-fil-kant-ic
++ O assassino à porta :: Um amigo escondeu-se em tua casa, e quem o quer matar pergunta-te por ele. Kant defendeu que nem aí se deve mentir. Muitos veem neste caso a prova de que regras sem exceção podem dar maus resultados. Uma saída é não responder.
++ Uma máxima mal escrita :: «Mentir para salvar um inocente» talvez se pudesse universalizar; «mentir quando me convém» não. O resultado do teste depende de como se escreve a máxima. É uma das críticas mais fortes a Kant, e um bom argumento para um ensaio.
+
+@c-fil-mill-utilidade
++ A máquina de experiências :: Robert Nozick propõe ligares-te a uma máquina que te dá só experiências felizes, sem saberes que são falsas. Entravas? Se recusas, há algo que valorizas além de te sentires bem: fazer mesmo as coisas, e não apenas julgar que as fazes.
++ Que consequências contam? :: As que aconteceram ou as que se podiam prever? Quem salva uma criança que mais tarde se torna criminosa agiu mal? Muitos utilitaristas respondem que se deve escolher pelo que é razoável esperar. O resultado final não está nas nossas mãos.
+
+@c-fil-mill-prazeres
++ Sócrates insatisfeito :: Mill escreveu que é melhor ser Sócrates insatisfeito do que um tolo satisfeito. Mas se a insatisfação pode valer mais do que a satisfação, será que ainda conta só o prazer? Há quem ache que Mill, ao melhorar o hedonismo, acabou por sair dele.
++ Gosto ou educação? :: Os juízes de Mill conhecem os dois prazeres. Mas quem aprendeu a gostar de ópera teve tempo e dinheiro para isso. Pode ser que a preferência mostre a educação que se teve. A objeção não destrói a ideia, mas obriga a escolher bem os juízes.
+
+@c-fil-mill-objecoes
++ Uma promessa ao morto :: Prometes a um amigo, antes de ele morrer, que dás o dinheiro dele a um clube. Ninguém sabe. Um hospital faria melhor uso dele. O utilitarista de atos parece mandar quebrar a promessa. Kant não deixa. Diz qual te convence e porquê.
++ O que é visível e o que é desejável :: «Visível» quer dizer que se pode ver. «Desejável» quer dizer que merece ser desejado. Mill trata as duas palavras como se fossem iguais, dizem os críticos. Quem o defende responde que ele só dava um indício, e não uma prova rigorosa.
+
+@c-fil-posicao-original
++ Arriscar também pode ser racional :: O economista John Harsanyi pensou numa situação parecida e concluiu o contrário: sem saber quem vamos ser, o racional é escolher a maior média. Rawls responde que não se joga com a única vida que se tem. O debate é sobre quanto risco é razoável.
++ Cortar o bolo :: Quem corta o bolo é o último a escolher. Vai cortar fatias iguais, porque pode ficar com a pior. É uma maneira simples de explicar o véu: a regra é justa porque quem a faz não sabe que lado lhe vai calhar.
+
+@c-fil-principios-justica
++ Uma lotaria que ninguém escolheu :: Nascer com talento para a matemática ou numa família com livros não é mérito de ninguém. Para Rawls, ninguém merece essa sorte. Não propõe tirar o talento a quem o tem: propõe que as vantagens que ele traz sirvam também a quem não o teve.
++ Trocar liberdade por riqueza :: Um governo promete duplicar os salários se deixar de haver eleições. Para Rawls, a resposta é não, por muito pobre que seja a maioria, desde que a sociedade já tenha condições mínimas. As liberdades vêm primeiro. Pergunta-te se concordas.
+
+@c-fil-criticos-rawls
++ E se o princípio foi um roubo? :: A teoria de Nozick depende de uma história limpa. Mas muitas fortunas e terras vêm de conquistas e de escravatura. Nesse caso, manda retificar, e ele próprio reconhece que é difícil dizer como. A teoria mais liberal pode acabar por exigir grandes mudanças.
++ O que Rawls podia responder a Sandel :: O véu não diz que somos pessoas sem família nem religião. É só um exercício para escolher regras comuns. Depois de o tirar, cada um volta à vida que tem. A crítica continua a valer se achares que a justiça depende dessa vida.
+
+@c-fil-ensaio
++ A tese que diz demasiado :: «A tecnologia é má» obriga-te a defender que todas o são. «Os telemóveis não deviam entrar nas salas do 1.º ciclo» já se consegue provar. Uma tese mais estreita é mais fácil de defender e mais interessante de ler.
++ Como escolher a objeção :: Escreve a tua tese e pergunta a alguém que discorda porquê. A primeira resposta costuma ser fraca; a segunda, melhor. A objeção que te obriga a mudar uma frase da tese é a que deve entrar no ensaio.
+
+@c-fil-animais
++ O caso dos casos-limite :: Há seres humanos que não falam nem assumem deveres, como os bebés. Se só tem direitos quem pode ter deveres, que lhes acontece? O argumento é usado contra os contratualistas: ou mudam o critério, ou explicam porque é que os bebés contam.
++ Singer e Regan não dizem o mesmo :: Para Singer, uma experiência com animais podia justificar-se se evitasse muito mais sofrimento. Para Regan, não: os direitos não se trocam por resultados. Os dois defendem os animais, mas um faz contas e o outro põe limites.
+
+@c-fil-pobreza
++ Os sapatos novos :: Se passas por uma criança a afogar-se num lago baixo, entras, mesmo que estragues os sapatos. Singer pergunta qual é a diferença entre os sapatos e o donativo que salva alguém longe. É um caso para testar as tuas razões, e não para te envergonhar.
++ Ajudar bem é uma questão de facto :: O argumento diz que devemos ajudar se conseguirmos evitar o mal. Saber que ajuda funciona é outra pergunta, que se responde com dados. Quem diz «o dinheiro não chega lá» ataca essa premissa, e não o princípio.
+
+@c-fil-cvj
++ Um caso à maneira de Gettier :: Olhas para um relógio que diz três horas. São mesmo três horas. Mas o relógio parou ontem, exatamente a essa hora. Acreditavas, era verdade e tinhas uma razão. Sabias? Quase toda a gente diz que não: acertaste por sorte.
++ Três maneiras de saber :: Sei que Paris é em França: saber proposicional. Sei andar de bicicleta: saber-fazer. Conheço a Rita: conhecimento por contacto. A definição de crença verdadeira justificada fala só do primeiro. Não a uses para explicar os outros dois.
+
+@c-fil-cetico
++ A criança que pergunta porquê :: «Porque chove?» «Porque há nuvens.» «Porque há nuvens?» Ao fim de cinco porquês, ou inventas, ou repetes, ou dizes «porque sim». São as três saídas do cético. O problema não é infantil: mostra que toda a justificação acaba nalgum lado.
++ O que a rede não garante :: O coerentista confia em crenças que se apoiam umas nas outras. Mas uma teoria da conspiração também pode encaixar toda. Encaixar não chega: é preciso que a rede toque na experiência nalgum ponto. É a objeção mais usada.
+
+@c-fil-pirronismo
++ Viver sem afirmar nada :: Os críticos perguntavam como é que Pirro atravessava a rua sem acreditar em carroças. Os pirrónicos respondiam que seguiam as aparências: se parece que vem uma carroça, desviam-se. Só não afirmam que as coisas são, no fundo, como parecem.
++ Suspender ou desistir? :: Quem suspende o juízo continua a investigar. «Cético» vem de uma palavra grega que quer dizer examinar. É diferente de quem encolhe os ombros e diz que tudo vale o mesmo. O pirrónico tem trabalho: precisa de conhecer os argumentos dos dois lados.
+
+@c-fil-duvida
++ O génio de hoje :: E se fosses um cérebro num recipiente, ligado a um computador que cria tudo o que vês? É a versão moderna do génio maligno. Não é preciso que seja provável. Basta não conseguires excluí-la para a pergunta de Descartes voltar inteira.
++ Duvidar não é viver assim :: Descartes avisa que esta dúvida serve para procurar a verdade, e não para decidir a vida. Enquanto duvida, segue regras provisórias: obedece às leis do país e age com firmeza. Ninguém pode esperar por certezas absolutas para jantar.
+
+@c-fil-cogito
++ Outros verbos também servem? :: «Passeio, logo existo» falha: posso sonhar que passeio. «Parece-me que passeio, logo existo» resulta, porque parecer já é pensar. Para Descartes, pensar inclui duvidar, querer, imaginar e sentir que se sente.
++ O que o cogito não prova :: Prova que existo enquanto penso. Não prova que tenho corpo, que ontem existi, nem que há outras pessoas. Alguns críticos acham que nem o «eu» fica provado: só que há pensamento. Daí a pressa de Descartes em chegar a Deus.
+
+@c-fil-impressoes
++ Fazer a pergunta de Hume :: Pega numa palavra grande, como «destino», e pergunta: de que impressão vem? Se não encontrares nenhuma, Hume desconfia de que a palavra não quer dizer nada de claro. É uma ferramenta simples para limpar uma discussão.
++ O eu também não passa no teste :: Hume procurou em si a impressão de um «eu» e só encontrou calor, frio, amor, dor. Concluiu que somos um feixe de perceções. É o contrário de Descartes, que fez do eu a primeira certeza. Bom ponto para os comparar.
+
+@c-fil-forquilha
++ Onde fica a própria forquilha? :: «Todo o conhecimento é relação de ideias ou questão de facto.» E esta frase, em qual entra? A negação não parece contraditória, e também não se descobriu por experiência. Há quem use isto contra Hume. É uma boa objeção para um texto argumentativo.
++ Certo não é a priori :: Tens quase a certeza de que tens dois pés, e isso é uma questão de facto. «O número 1009 é primo» pode custar-te a decidir, e é uma relação de ideias. A forquilha não mede a tua confiança: separa maneiras de justificar.
+
+@c-fil-inducao-hume
++ O peru que fazia indução :: Bertrand Russell contou a história de uma ave que todos os dias recebia comida à mesma hora e concluiu que seria sempre assim. Um dia, em vez da comida, veio o corte do pescoço. Cem dias iguais não garantem o seguinte.
++ Então porque voamos de avião? :: Hume também embarcaria. Diz que a natureza nos faz confiar no que se repete, e ainda bem, porque sem isso ninguém sobrevivia. O que ele nega é que essa confiança tenha uma prova. Viver bem e ter justificação são duas coisas.
+
+@c-fil-descartes-hume
++ A mesma pergunta, dois pontos de partida :: Descartes desconfia dos sentidos e procura dentro da mente. Hume procura dentro da mente e só encontra o que os sentidos lá deixaram. Se comparares os dois, começa por aqui: o que cada um aceita sem pedir mais provas.
++ Deus explica ou é explicado? :: Em Descartes, a ideia de Deus prova que Deus existe. Em Hume, a mesma ideia explica-se: juntámos qualidades humanas e aumentámo-las. Um parte da ideia para a coisa; o outro, da ideia para as impressões. É a diferença toda num só exemplo.
+
+@c-fil-demarcacao
++ A astrologia já foi testada :: Em 1985, a revista Nature publicou um teste em que astrólogos tentaram ligar mapas astrais a perfis de personalidade. Acertaram tanto como quem escolhe ao acaso. O que faz dela uma pseudociência não é o resultado: é continuar igual depois dele.
++ Uma fronteira com zonas cinzentas :: Uma ideia nova pode parecer estranha e ainda não ter testes. Quando Wegener propôs que os continentes se moviam, em 1912, poucos acreditaram. Tinha indícios e aceitava discuti-los. A atitude perante a crítica pesa mais do que a estranheza da ideia.
+
+@c-fil-verificacao
++ Ver é já escolher :: Popper pedia aos alunos: «Observem!» E eles perguntavam: «Observar o quê?» Sem um problema, não se sabe para onde olhar. É a resposta mais curta ao indutivista, que julga poder começar por juntar factos sem ideia nenhuma.
++ Um critério que se morde :: «Só tem sentido o que se pode verificar.» Como se verifica esta frase? Não se verifica. Pelo próprio critério, não teria sentido. Foi uma das razões que levou os defensores a enfraquecê-lo e, depois, a largá-lo.
+
+@c-fil-falsificabilidade
++ Um eclipse para testar Einstein :: Em 1919, duas expedições fotografaram estrelas perto do Sol durante um eclipse. A teoria da relatividade previa um certo desvio da luz. Se não aparecesse, a teoria ficava em maus lençóis. Era este risco que Popper admirava.
++ E «existem unicórnios»? :: Por mais que se procure sem encontrar, pode sempre haver um escondido. As frases que dizem só que algo existe algures verificam-se com um caso, mas não se falsificam. É uma dificuldade para quem faz da falsificabilidade o único critério.
+
+@c-fil-conjeturas
++ O planeta que não estava lá :: Le Verrier explicou o desvio de Úrano com um planeta novo, e apareceu Neptuno, em 1846. Depois fez o mesmo com Mercúrio e propôs Vulcano. Ninguém o encontrou. A resposta veio com Einstein: ali era a teoria de Newton que falhava.
++ Corroborada não é provável :: Popper insiste nisto: uma teoria que resistiu a mil testes não ficou mais provável. Ficou apenas a melhor que temos. Muitos acham pouco: se não é mais provável, porque confiar nela para fazer uma ponte? A pergunta traz Hume de volta.
+
+@c-fil-kuhn
++ O pato que também é coelho :: Há um desenho em que uns veem um pato e outros um coelho. As linhas são as mesmas. Kuhn usa esta imagem para explicar a mudança de paradigma: os dados não mudaram, mas passou a ver-se outra coisa neles.
++ Quem convence quem? :: Kuhn cita o físico Max Planck: uma teoria nova triunfa, muitas vezes, porque os adversários morrem e os mais novos já crescem com ela. Se fosse só isto, a ciência seria uma questão de gerações. É aqui que começam as acusações de irracionalismo.
+
+@c-fil-objetividade
++ Simples para quem? :: Copérnico defendia que o seu sistema era mais simples. Mas, para acertar as contas, também precisou de epiciclos. Dois astrónomos podiam concordar que a simplicidade conta e discordar sobre qual dos sistemas era mais simples. É o que Kuhn quer mostrar.
++ Objetivo porque muitos olham :: Um cientista sozinho pode enganar-se ou enganar. A repetição por outras equipas, com outros interesses, apanha muitos erros. A objetividade, nesta ideia, não é uma virtude de uma pessoa: é o resultado de uma comunidade onde é permitido criticar.
+
+@c-fil-essencialistas
++ Contraexemplos que funcionam :: Contra «arte é o que é belo»: há obras feias de propósito, como as Pinturas Negras de Goya. Contra «arte é o que se faz com técnica»: consertar um motor exige técnica. Escolhe casos que ninguém discuta. Um contraexemplo duvidoso não derruba nada.
++ Necessária ou suficiente? :: Se toda a arte exprime algo, a expressão é condição necessária. Se tudo o que exprime é arte, é suficiente. Um abraço exprime e não é arte: falha a segunda. Diz sempre qual das duas o teu exemplo ataca.
+
+@c-fil-nao-essencialistas
++ Uma obra que foi recusada :: Duchamp enviou a «Fonte» para uma exposição em Nova Iorque, em 1917, assinada «R. Mutt». A organização não a mostrou. Para Dickie, a recusa não estraga o caso: alguém do mundo da arte já a tinha proposto à apreciação.
++ E a arte de quem não conhece museus? :: Uma pessoa isolada que nunca viu uma obra pode criar arte? Para Dickie é difícil, porque falta a instituição. Para Levinson, também, porque falta a história. É uma boa pergunta para testar as duas teorias com um só exemplo.
+
+@c-fil-teismo
++ Ateu e agnóstico ao mesmo tempo? :: O agnóstico diz que não sabe. O ateu diz que não existe, ou que não acredita. Há quem diga: não sei se existe e, por isso, não acredito. Depende de definires ateísmo como negar ou como não crer. Num texto, escolhe e avisa.
++ Pode Deus mentir? :: Se é omnipotente, devia poder. Se é sumamente bom, não o faz. Uma saída é dizer que poder não obriga a fazer. Outra é dizer que mentir seria uma fraqueza, e não um poder. Os atributos têm de caber todos na mesma ideia.
+
+@c-fil-cosmo-teleo
++ Hume respondeu antes do relógio :: O livro de Paley é de 1802, mas a crítica de Hume à analogia saiu em 1779. Hume perguntava porque há de o mundo parecer-se com uma máquina, e não com uma planta, que nasce de uma semente. Paley escreveu sabendo que a dúvida existia.
++ E as leis da natureza? :: A seleção natural explica os olhos, mas não explica porque há leis que permitem haver vida. Alguns teístas mudaram o argumento para aí. Os críticos respondem que, se as leis fossem outras, não estaríamos cá para perguntar.
+
+@c-fil-ontologico
++ Porque falha a ilha, segundo Anselmo :: Gaunilo provou, pelo mesmo caminho, uma ilha perfeita. Anselmo podia responder que uma ilha pode sempre ter mais uma palmeira: não há um máximo. Só Deus seria aquilo maior do que o qual nada se pensa. Avalia se a resposta chega.
++ Existir é uma qualidade? :: Descreve um tigre: riscas, garras, quatro patas. Acrescentar «e existe» não o descreve melhor: diz que há pelo menos um. É a ideia de Kant. Por isso, «Deus existe» não é mais uma linha na lista das perfeições.
+
+@c-fil-pascal
++ Quem sou eu para me convencer? :: Ninguém passa a acreditar só porque lhe convém. Pascal sabia-o e aconselhava a viver como quem crê: ir à missa, rezar, até a fé chegar com o hábito. A resposta é prática. Há quem a ache sensata e quem a ache uma maneira de se enganar.
++ Contas com infinitos :: Se o prémio é infinito, qualquer probabilidade maior do que zero dá um ganho infinito. O problema é que o mesmo vale para qualquer religião que prometa o infinito. A matriz só tem duas linhas porque Pascal já decidiu qual o Deus que conta.
+
+@c-fil-mal
++ Lisboa, 1755 :: O terramoto matou milhares de pessoas no Dia de Todos os Santos, muitas dentro de igrejas. Voltaire escreveu um poema e, depois, «Cândido», onde goza com a ideia do melhor dos mundos possíveis. Foi um acontecimento que mudou a discussão na Europa.
++ Lógico ou indiciário? :: Uma versão diz que Deus e o mal não podem existir juntos. Basta mostrar que não há contradição para lhe responder. Outra diz só que tanto sofrimento torna Deus improvável. Essa é mais difícil de afastar. Vê qual das duas está no texto.
+
+@c-fil-ia-conceitos
++ Um caso conhecido :: Em 2018 soube-se que a Amazon tinha abandonado um programa de seleção de currículos. Tinha aprendido com candidaturas antigas, quase todas de homens, e baixava a nota a currículos com a palavra «women's». Ninguém o tinha programado para isso.
++ Quem responde? :: Um carro sem condutor atropela alguém. O dono não conduzia, a marca não previa, o programador seguiu as regras. Cada um tem uma parte do controlo e nenhum o tem todo. Dizer «foi o algoritmo» não resolve: um algoritmo não paga nem pede desculpa.
+
+@c-fil-ia-teorias
++ Três teorias, a mesma conclusão :: Um sistema de crédito recusa pedidos sem explicar. Mill pode condená-lo porque gera mais dano do que ganho. Kant, porque trata as pessoas como números. Rawls, porque prejudica quem já tem menos. Concordam no fim, e só as razões mostram o que sabes.
++ Mill pode mudar de lado :: Se um estudo mostrar que o sistema erra menos do que os juízes humanos e que todos ficam melhor, o utilitarista tem de o aceitar. Kant continua a exigir uma explicação. É quando os resultados são bons que as duas teorias mais se separam.
+
+@c-fil-ia-objecoes
++ O que a lei europeia proíbe :: O regulamento de 2024 proíbe, por exemplo, sistemas que dão pontuação social às pessoas e as tratam pior por isso. Um filtro de correio não desejado fica quase livre. Num ensaio, cita-a para mostrar um critério, e não como se a lei provasse a tese.
++ Transparência para quem? :: Mostrar o código de um sistema não ajuda quem viu um pedido recusado. Uma explicação útil diz o que pesou na decisão e o que a pessoa podia mudar. Defender explicações obriga a dizer que tipo de explicação.
+
+@c-fil-teorias-verdade
++ Verdade ou prova? :: «Há vida noutro planeta» é verdadeiro ou falso já hoje, embora ninguém saiba. Para a correspondência, a verdade não espera por nós. Para um pragmatista, o que não se pode testar fica em aberto. O exemplo separa bem as duas teorias.
++ Uma frase que se nega a si mesma :: «Esta frase é falsa.» Se é verdadeira, é falsa; se é falsa, é verdadeira. É o paradoxo do mentiroso e incomoda todas as teorias. Não precisas de o resolver. Serve para mostrar que «verdadeiro» é menos simples do que parece.
+
+@c-fil-pos-verdade
++ Tanto me faz :: O filósofo Harry Frankfurt distingue o mentiroso de quem fala sem querer saber se o que diz é verdade. O primeiro conhece a verdade e foge dela. O segundo nem olha. Frankfurt acha o segundo mais perigoso, porque desgasta a própria ideia de verdade.
++ Antes de partilhar :: Quem é o autor? Que data tem? Há outra fonte independente? A imagem é daquele dia? Partilhar sem confirmar é má informação, mesmo com boa intenção. Duas pesquisas de trinta segundos evitam quase tudo.
+
+@c-fil-absurdo
++ Imaginar Sísifo feliz :: Sísifo empurra a pedra, ela cai e ele desce para recomeçar. Camus interessa-se por essa descida: é aí que ele sabe o que o espera e, mesmo assim, volta. O destino é dele. Pensa em que tarefas tuas se parecem com esta pedra.
++ Escolher sem desculpas :: Um aluno de Sartre hesitava entre ir para a guerra e ficar com a mãe. Nenhuma regra decidia por ele. Sartre não lhe deu a resposta: disse-lhe que era livre e que escolhesse. Quem diz «não tive escolha» está quase sempre a fugir dela.
+
+@c-fil-teorias-sentido
++ Uma vida importante e triste :: Van Gogh vendeu muito pouco e sofreu muito. A obra que deixou vale para milhões de pessoas. A vida dele teve sentido? Se dizes que sim, separaste sentido de felicidade. Se dizes que só depois o ganhou, o sentido depende dos outros.
++ Quem decide o que vale a pena? :: Wolf pede paixão e valor. Mas quem diz que ensinar vale mais do que contar tijolos? Ela não dá uma lista e aceita que nos podemos enganar. É a parte mais discutida da teoria, e a que tens de enfrentar se a defenderes.
+
+@c-fil-realismo
++ Átomos, de ferramenta a coisa :: No fim do século XIX, muitos cientistas usavam os átomos só como uma maneira prática de fazer contas. Hoje há microscópios que os mostram. O realista usa este caso a seu favor. O instrumentalista lembra os muitos que não acabaram assim.
++ Dois mapas para a mesma cidade :: Um mapa do metro deforma as distâncias e serve muito bem. Será que as teorias são assim: úteis sem serem fiéis? O realista responde que o mapa funciona porque há algo que ele representa bem: a ordem das estações.
+
+@c-fil-raciocinio-cient
++ Sherlock Holmes não deduz :: Holmes vê um bronzeado e um braço ferido e conclui que o homem veio da guerra. Chama-lhe dedução, mas é abdução: escolhe a melhor explicação. Podia estar enganado. O homem podia ter vindo de umas férias com azar.
++ Um sonho com uma cobra :: O químico Kekulé contou que chegou à forma de anel do benzeno depois de sonhar com uma cobra a morder a cauda. Mesmo que a história esteja enfeitada, não interessa para a prova. O que conta é que os testes feitos depois confirmaram a ideia.
+
+@c-fil-ciencia-valores
++ Quem escolhe o que se estuda :: Há doenças que matam muita gente em países pobres e recebem pouca investigação. A ciência feita é boa; a escolha dos temas é que mostra valores. Dizer isto não ataca os resultados: pergunta porque é que estes existem e outros não.
++ Quanto erro aceitas? :: Um medicamento novo pode ser retido por excesso de cuidado ou aprovado cedo demais. Nos dois casos há quem sofra. Escolher o limite é escolher que erro se prefere. É este o ponto de Rudner, e nenhum gráfico o decide sozinho.
+
+@c-fil-tecnologia
++ Uma escada também decide :: Um edifício público só com escadas deixa de fora quem anda em cadeira de rodas. Ninguém o quis, talvez, mas foi decidido no desenho. É um exemplo simples contra a neutralidade: antes de qualquer uso, o objeto já escolheu quem entra.
++ Precaução com medida :: Se a falta de certeza bastasse para parar, nunca se teria usado uma vacina. O princípio fala de risco grave e pede medidas proporcionais. Também não agir pode ser arriscado. Compara sempre os dois riscos, e não só o da novidade.
+
+@c-fil-razoes-etica
++ O anel nos dias de hoje :: Uma conta anónima é um pequeno anel de Giges: ninguém sabe quem és. Há quem lá escreva o que nunca diria na cara. A pergunta de Gláucon fica mais próxima: o que fazes quando não há consequências para ti?
++ Interesse ou razão moral? :: Se devolves a carteira só para teres boa fama, agiste bem por interesse. Alguns filósofos dizem que a pergunta «porquê ser moral?» já pede uma razão do tipo errado. Quem precisa de lucro para ser justo ainda não percebeu o que é ser justo.
+
+@c-fil-eticas-contemp
++ Dois deveres ao mesmo tempo :: Prometeste jantar com um amigo e vês um acidente. Para Ross, a promessa continua a contar, mas ajudar pesa mais. Depois deves-lhe uma explicação. É esta sobra que o distingue: o dever vencido não desaparece.
++ Rejeitar com razoabilidade :: Para Scanlon, não chega dizer «não me apetece». Uma regra que obriga todos a parar no vermelho atrasa-me, mas não a posso rejeitar com razões que os outros aceitem. A dificuldade está na palavra «razoável»: já parece trazer moral lá dentro.
+
+@c-fil-virtudes-cuidado
++ O meio não é a média :: Entre dois quilos de comida e dez, o meio-termo não é seis para toda a gente, diz Aristóteles. Um atleta precisa de mais. O meio-termo é relativo a cada pessoa e à situação. E há atos, como o roubo, que não têm meio certo.
++ Cuidar também é pensar :: Uma enfermeira que percebe que o doente tem vergonha e fecha a cortina não aplicou uma regra: prestou atenção. A ética do cuidado diz que isto é competência moral. Os críticos perguntam o que fazemos com quem está longe e não vemos.
+
+@c-fil-epicuro-estoicos
++ Um escravo e um imperador :: Entre os estoicos mais lidos estão Epicteto, que foi escravo, e Marco Aurélio, que foi imperador de Roma. Viveram em condições opostas e defenderam o mesmo: a serenidade vem do juízo, e não da posição. A coincidência é um argumento a favor deles.
++ Aceitar demais? :: Se só devo mexer no que depende de mim, para quê lutar contra uma injustiça? Os estoicos responderiam que agir bem depende de nós, e que só o resultado é que não. A objeção obriga-os a separar aceitar de não fazer nada.
+
+@c-fil-aristoteles-felic
++ Feliz só no fim? :: Aristóteles diz que uma vida se avalia inteira. Então ninguém pode dizer que é feliz enquanto vive? Ele discute o problema e responde que a atividade virtuosa é o que há de mais estável. A sorte abana uma vida, mas não a decide sozinha.
++ E quem não teve sorte? :: Se são precisos saúde, amigos e algum dinheiro, há quem nunca possa ser feliz por razões que não escolheu. Os estoicos rejeitam isto: basta a virtude. É uma boa comparação: Aristóteles parece mais realista; os estoicos, mais justos.
+
+@c-fil-autoridade-estado
++ Quando é que assinei? :: Ninguém assinou o contrato social. Locke responde com o consentimento tácito: quem usa as estradas e a proteção do Estado aceita-o. Hume objeta: é como dizer que um marinheiro levado a dormir para o barco aceita o capitão, porque não salta ao mar.
++ Desobedecer às claras :: Martin Luther King desobedecia a leis injustas em público, sem violência, e aceitava ser preso. Assim mostrava respeito pela lei em geral. É desobediência civil. É diferente de fugir às escondidas e diferente do anarquismo de Wolff.
+
+@c-fil-liberdade-democ
++ Duas portas abertas :: A porta da universidade está aberta: ninguém te impede. Tens liberdade negativa. Mas se não podes pagar as propinas nem o quarto, de que te serve? Quem defende a positiva diz que ser livre é conseguir passar pela porta.
++ O dano e a ofensa :: Mill deixa limitar o que causa dano, e não o que só incomoda. Uma roupa que choca os vizinhos não faz dano. E um insulto repetido todos os dias? A fronteira discute-se ainda hoje, sobretudo nas redes sociais.
+
+@c-fil-trabalho
++ O que se aprendeu na Finlândia :: Entre 2017 e 2018, duas mil pessoas desempregadas receberam 560 euros por mês sem condições. O efeito no emprego foi pequeno; o bem-estar melhorou. São dados sobre um grupo, durante dois anos. Ajudam a pergunta empírica e não respondem à normativa.
++ Locke e a maçã de todos :: Quem apanha uma maçã silvestre torna-a sua, porque juntou o seu trabalho. Mas Locke põe uma condição: que fique bastante e tão bom para os outros. Num mundo onde já tudo tem dono, a condição torna-se muito difícil de cumprir.
+
+@c-fil-juizo-gosto
++ A chave no fundo do barril :: Hume conta que dois provadores acharam no vinho um gosto a ferro e um gosto a couro. Riram-se deles. No fundo do barril estava uma chave com uma tira de couro. A delicadeza de gosto existe, e às vezes prova-se.
++ «Gosto» e «é bom» :: Podes gostar de um filme que sabes que é fraco e respeitar um livro que te aborreceu. Se as duas frases quisessem dizer o mesmo, isto não fazia sentido. É um argumento curto contra quem diz que gostos não se discutem.
+
+@c-fil-arte-moral
++ Obra e autor não são o mesmo :: Um pintor pode ter sido uma má pessoa e a pintura ser excelente. A pergunta desta aula é sobre a moral da obra: o que ela pede a quem a vê. Não troques as duas discussões. São muitas vezes confundidas nas notícias.
++ Quando a crueldade não estraga :: Há romances contados por criminosos que nos obrigam a perceber como alguém se desculpa. A obra não pede que o admiremos. Por isso o moralista moderado não a condena. O defeito só conta quando a obra precisa da nossa aprovação e não a merece.
+
+@c-fil-presciencia
++ Um diário escrito amanhã :: Imagina que encontras hoje um diário com tudo o que vais fazer amanhã, sem erros. O diário não te obriga. Mas podias fazer outra coisa e deixá-lo errado? É esta a força do problema, mesmo sem falar de Deus.
++ Um passado que ainda não fechou :: «A Ana nasceu dez anos antes de se casar» é um facto sobre o nascimento dela, mas depende do casamento. Factos assim são os «brandos» de Ockham. A dúvida é se uma crença de Deus é mesmo desse género.
+
+@c-fil-pluralidade
++ Os cegos e o elefante :: Um cego toca na perna e diz que é uma árvore; outro toca na tromba e diz que é uma cobra. A história indiana é usada a favor do pluralismo. Mas repara: quem a conta vê o elefante inteiro. O pluralista diz que ninguém o vê.
++ Discordar e viver em paz :: O exclusivista acha que os outros estão enganados e pode, mesmo assim, defender a liberdade deles. Tolerar não é achar que todos têm razão. É aceitar que vivam de acordo com o que creem. São duas perguntas diferentes: verdade e convivência.
+
+@c-fil-meios-persuasao
++ Os três num só anúncio :: Um dentista de bata branca (ethos) mostra uma criança a sorrir (pathos) e um gráfico com percentagens (logos). Pergunta o que cada um prova. Muitas vezes o gráfico não diz de onde vem e a bata é de um ator.
++ Auditórios diferentes :: Para falar de reciclagem a crianças de seis anos e a uma câmara municipal, as premissas mudam. Perelman chama auditório a quem se quer convencer. Adaptar não é mentir: é partir do que aquelas pessoas já aceitam e levá-las mais longe.
+
+@c-fil-manipulacao
++ Um empurrão é manipulação? :: Pôr a fruta à altura dos olhos numa cantina faz comer mais fruta. Ninguém mentiu nem proibiu os doces. Uns veem um empurrão legítimo; outros, uma influência que ninguém autorizou. Usa o teste: ainda funcionava se estivesse um cartaz a explicá-lo?
++ Repetir até parecer verdade :: A psicologia mostrou que uma frase ouvida várias vezes nos parece mais verdadeira, mesmo que seja falsa. Chama-se efeito de verdade ilusória. É por isso que desmentir repetindo a mentira ajuda pouco. Começa pelo facto, e só depois diz o erro.
+
+@x-714
++ Resposta curta ou comprida? :: O enunciado diz o que quer: «identifique» pede uma frase; «explique» pede como e porquê; «compare» pede as duas partes. Antes de escrever, sublinha o verbo e o número de coisas pedidas. No fim, conta se respondeste a todas.
++ Um exemplo teu :: Numa pergunta sobre a máxima de Kant, um exemplo teu mostra que percebeste. Escolhe um simples: copiar num trabalho, prometer guardar um segredo. Aplica-lhe a teoria passo a passo. Um exemplo sem a ligação à teoria não prova nada.

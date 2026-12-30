@@ -53,3 +53,423 @@
 @c-pt-farsa
 + Inês ganhou ou perdeu? :: No fim, vai às costas do marido ter com um ermitão que a namorou em tempos. Uns veem uma mulher livre e esperta; outros, uma crítica a quem engana. Gil Vicente não explica. Numa resposta, escolhe uma leitura e prova-a com a última cena.
 + O riso tem camadas :: Rimo-nos da linguagem (Pêro Marques não sabe usar uma cadeira), da situação (o Escudeiro treina as mentiras com o moço) e do carácter (Inês repete o erro que criticava). Dizer de que rimos vale mais do que dizer que é cómico.
+
+@c-pt-medida-velha
++ Camões escreveu nas duas :: A medida nova não acabou com a velha. Camões tem sonetos e tem redondilhas, e «Sôbolos rios que vão», um dos seus poemas mais sérios, está em versos de sete sílabas. A medida curta não quer dizer assunto leve.
++ Contar um verso curto :: «Descalça vai para a fonte»: Des-cal-ça-vai-pa-ra a-fon-te. Conta-se até à última sílaba tónica, «fon», e o «a» de «para» junta-se ao «a» seguinte. Dá sete: redondilha maior. Se só tiver cinco, é menor.
+
+@c-pt-sonetos
++ Nem sempre a viragem está no terceto :: Procura a palavra que muda o rumo, e não o número do verso. «Amor é fogo que arde sem se ver» soma definições durante onze versos e só vira no último terceto, com um «Mas» e uma pergunta.
++ Quais são mesmo de Camões? :: Os sonetos só foram reunidos em livro em 1595, já depois da morte dele. As edições seguintes foram juntando outros, e alguns eram de poetas diferentes. Por isso ainda hoje se discute a autoria de vários.
+
+@c-pt-lusiadas-estrutura
++ Um episódio, dois planos :: O Adamastor aparece durante a viagem, mas é um gigante da mitologia e anuncia naufrágios da História. Quando um episódio toca em mais do que um plano, diz qual domina e mostra onde entra o outro.
++ Quem está a contar? :: O Poeta conta a viagem. A partir do canto III, é Vasco da Gama quem conta a História ao rei de Melinde, e no canto VIII é Paulo da Gama, a partir das figuras das bandeiras. Antes de comentar um «eu», descobre de quem é.
+
+@c-pt-reflexoes
++ Como se reconhece uma reflexão :: A ação pára e o verbo passa ao presente. Aparecem exclamações, perguntas e palavras como «ó» e «vós». O Poeta já não conta: julga. Quase sempre é no fim do canto, logo a seguir ao episódio que lhe deu o assunto.
++ Elogio e crítica no mesmo livro :: Os Lusíadas celebram um povo e, ao mesmo tempo, acusam-no de cobiça e de desprezo pelas artes. Não é contradição: o elogio mostra o que os portugueses fizeram, e a crítica mostra o que lhes falta para o merecerem.
+
+@c-pt-htm
++ O mesmo naufrágio nos dois livros :: O galeão São João perdeu-se em 1552, na costa sudeste de África. Camões também fala desse caso: no canto V, o Adamastor anuncia a morte de Manuel de Sousa de Sepúlveda, da mulher e dos filhos. É um bom ponto para comparar.
++ Folhetos antes do livro :: Muitos destes relatos começaram por se vender em folhetos baratos, pouco depois dos naufrágios. Só dois séculos mais tarde foram juntos num livro. Isso ajuda a explicar o tom direto e os pormenores que prendem quem lê.
+
+@c-pt-classes
++ A mesma palavra, três classes :: «Ele fala baixo»: advérbio. «O muro é baixo»: adjetivo. «Eu baixo o volume»: verbo. Muda o plural e o género e vê o que acontece: o adjetivo concorda («muros baixos»), o advérbio não («eles falam baixo»).
++ Quando o adjetivo passa a nome :: «Os velhos do bairro» e «o difícil é começar»: um adjetivo com artigo à frente e sem nome atrás faz de nome. Chama-se conversão. Volta a ser adjetivo se puseres o nome: «os homens velhos».
+
+@c-pt-que-como
++ Um «que» que se pode tirar :: «Que lindo que está o mar!»: aqui o segundo «que» só dá ênfase e pode sair. Em «é que», o mesmo: «Onde é que moras?» diz o mesmo que «Onde moras?». Se ao tirar nada muda, não introduz oração nenhuma.
++ «Como» também pode ser completivo :: Em «Viste como ele jogou?», «como» introduz a oração que completa «viste»: viste isso. É uma interrogativa indireta. Em «Fiz como disseste», indica conformidade. O teste da troca vale mais do que a palavra.
+
+@c-pt-complementos
++ Um «lhe» que não recebe nada :: «Doem-lhe as costas» e «roubaram-lhe a carteira»: «lhe» indica de quem são as costas ou quem ficou sem a carteira. Continua a ser complemento indireto na forma, mas o sentido é de posse ou de prejuízo. Não procures sempre quem recebe.
++ O lugar também pode ser pedido :: «Ela pôs o livro na mesa» não vive sem «na mesa». Experimenta: «ela pôs o livro». Falta qualquer coisa. O verbo pede dois complementos: um direto («o livro») e um oblíquo («na mesa»).
+
+@c-pt-predicativos
++ Duas leituras da mesma frase :: «Encontrei a Rita cansada.» Se troco, «encontrei-a cansada»: predicativo do complemento direto. «O João chegou cansado» parece igual, mas «chegar» não é copulativo: aqui «cansado» diz como estava o João ao chegar, e a frase vive sem ele.
++ «Ser» e «estar» não dizem o mesmo :: «A maçã é verde» fala da espécie; «a maçã está verde», do momento: ainda não amadureceu. Os dois verbos pedem predicativo do sujeito. O que muda é se a qualidade é permanente ou passageira.
+
+@c-pt-modificadores
++ Uma vírgula com consequências :: «Os deputados que faltaram perdem o subsídio»: só esses. «Os deputados, que faltaram, perdem o subsídio»: faltaram todos. Numa lei ou numa notícia, estas duas vírgulas mudam quem é castigado. Lê em voz alta: a pausa ouve-se.
++ Omitir nem sempre deixa o mesmo sentido :: Se tirares «ontem» a «ele chegou ontem», a frase fica completa: é modificador. Mas perdeste informação importante. Modificador não quer dizer inútil. Quer dizer que o verbo não o exige.
+
+@c-pt-derivacao
++ «Desalmado» e «desleal» :: «Desleal»: existe «leal», logo é prefixação. «Desalmado»: não há «desalma» nem se usa «almado». Entraram os dois ao mesmo tempo: parassíntese. O teste é sempre o mesmo, tirar um de cada vez e ver se a palavra existe.
++ Quando o nome vem do verbo :: «Combate» vem de «combater», mas «martelar» vem de «martelo». Como saber? Os nomes de ação costumam vir do verbo: abraço, troca, corte. Os nomes de objetos costumam dar o verbo: âncora > ancorar, pente > pentear.
+
+@c-pt-formacao-irregular
++ Siglas que se tornam palavras :: «Ovni» nasceu de «objeto voador não identificado» e hoje escreve-se em minúsculas, com plural: ovnis. «Radar» e «laser» eram acrónimos em inglês. Com o uso, esquecemo-nos das letras e fica só a palavra.
++ Empréstimos que mudam de roupa :: «Futebol», «bife» e «líder» vieram do inglês e adaptaram-se à nossa escrita. Outros mantêm a forma de origem e escrevem-se em itálico, como «software». Quanto mais tempo passam cá, mais portugueses ficam.
+
+@c-pt-sintese-cortar
++ Um exemplo pode ser a ideia :: Regra geral, os exemplos saem. Mas se o texto inteiro for sobre um caso, como a recuperação do lince-ibérico, esse caso é o tema e fica. Pergunta: se eu tirar isto, o leitor ainda percebe de que fala o texto?
++ Contar sem perder tempo :: Conta as palavras de três linhas tuas e divide por três. Se a média for nove, precisas de umas seis linhas para 54 palavras. Assim sabes quando parar antes de contar tudo no fim.
+
+@c-pt-sintese-redigir
++ Falar do texto ou do assunto? :: «O autor afirma que…» só faz falta quando há uma opinião assinada. Num texto que informa, fala logo do assunto. Usar «o autor diz», «o autor acrescenta» e «o autor conclui» gasta uma dúzia de palavras sem dizer nada.
++ Trocar três frases por um nome :: «Os preços subiram. As pessoas compram menos. Muitas lojas fecharam.» Com nomes: «A subida dos preços reduziu as compras e levou ao fecho de lojas.» Transformar verbos em nomes junta causa e consequência numa só frase.
+
+@c-pt-exposicao
++ Citar sem partir a frase :: Mal: «Reis aceita tudo. "Segue o teu destino."» Bem: «Reis aconselha o leitor a seguir "o teu destino" e a aceitar o que vem.» A citação deve encaixar na tua frase, como se fizesse parte dela.
++ Expor não é resumir o enredo :: Contar a história de Simão e Teresa não responde a nada. Cada facto da obra entra para provar uma ideia. Se um parágrafo só tem acontecimentos e nenhum «o que mostra que…», ainda é resumo.
+
+@c-pt-exposicao-oral
++ O que fazer quando falta uma palavra :: Pára, respira e olha para a ficha. Uma pausa de dois segundos parece longa a quem fala, mas quem ouve quase não repara. Pior é encher com «hum» e «tipo». Se perderes o fio, resume o que já disseste e continua.
++ Diapositivos que ajudam :: Uma imagem ou três palavras, e tu explicas o resto. Se o texto todo está projetado, as pessoas leem e deixam de te ouvir. Nunca leias o ecrã de costas para quem está a ver.
+
+@c-pt-compreender-oral
++ O som também argumenta :: A mesma imagem de uma cidade parece alegre com uma guitarra e ameaçadora com um som grave. Quando analisas um vídeo, tira a música em pensamento e vê o que fica. O que se perdeu era o efeito, e não a informação.
++ Notas que se percebem depois :: Escreve nomes, números e ligações, com setas e abreviaturas tuas. Não tentes copiar frases: enquanto escreves uma, perdes a seguinte. Logo que acaba, tens um minuto para completar o que ainda está fresco.
+
+@c-pt-cartoon
++ Quando não há texto nenhum :: Alguns cartoons vivem só da imagem. Procura o que está fora do lugar: uma coisa grande demais, uma pessoa que não reage, um objeto trocado por outro. É aí que está a crítica. Descreve primeiro essa parte.
++ Caricatura e símbolo :: Na caricatura, exagera-se um traço para se reconhecer uma pessoa. No símbolo, uma figura vale por uma ideia: a balança pela justiça, a pomba pela paz. O mesmo desenho pode ter as duas coisas, e convém dizer qual é qual.
+
+@c-pt-relato-viagem
++ Uma carta que ficou escondida :: Pero Vaz de Caminha datou a carta de 1 de maio de 1500 e dirigiu-a a D. Manuel I. Ficou num arquivo e só foi impressa em 1817. Era um relatório para o rei, e não um livro para o público.
++ Viajar e julgar :: Quem conta escolhe o que lhe parece estranho, e isso diz tanto dele como do lugar. Se alguém escreve «não têm vergonha», mostra a sua ideia de vergonha. Ao analisar, separa o que se viu do que se achou.
+
+@c-pt-sermao-barroco
++ Um sermão antes de partir :: Vieira pregou-o três dias antes de embarcar, às escondidas, para Lisboa. Ia pedir ao rei leis que protegessem os indígenas. O público sabia de quem ele falava. Lê as repreensões aos peixes com isto em mente.
++ A pergunta que já traz a resposta :: Vieira pergunta muitas vezes e responde logo a seguir. Parece que pensa com quem o ouve, mas é ele quem conduz. Repara nos «porque», nos «pois» e nos «logo»: o sermão avança como uma demonstração.
+
+@c-pt-peixes
++ O louvor já é crítica :: Quando Vieira elogia os peixes por ouvirem calados, acusa os homens que não quiseram ouvir. Cada louvor tem um avesso. Numa resposta, diz as duas metades: a virtude do peixe e o defeito do homem que ela mostra.
++ O argumento dos grandes e dos pequenos :: Vieira nota que um grande come muitos pequenos, e que cem pequenos não chegam para um grande. A conta serve para falar dos colonos e dos indígenas. É uma imagem simples, tirada do mar, para uma injustiça que todos conheciam.
+
+@c-pt-frei-luis
++ Uma história com pessoas verdadeiras :: Manuel de Sousa Coutinho existiu, entrou mesmo no convento e ficou conhecido como escritor com o nome de Frei Luís de Sousa. Garrett partiu dessa vida e inventou o resto. O regresso de D. João é lenda, e a peça é um drama, não uma biografia.
++ O Romeiro e uma só palavra :: Quando lhe perguntam quem é, o Romeiro aponta para o retrato e responde «Ninguém». É o reconhecimento: Frei Jorge e o público percebem no mesmo instante. Quem perdeu a casa, a mulher e o nome já não é ninguém.
+
+@c-pt-amor-perdicao
++ Escrito na prisão :: Camilo diz que escreveu a novela em quinze dias, em 1861, na Cadeia da Relação do Porto. Estava preso por causa do amor por Ana Plácido, que era casada. A semelhança com Simão não é acaso, mas o narrador não é Camilo.
++ As cartas fazem andar a história :: Simão e Teresa quase nunca se encontram. O amor deles é feito de cartas, e Mariana chega a levá-las ao convento. Assim, a rival ajuda o amor que a exclui. Repara no que ela não diz quando as entrega.
+
+@c-pt-maias
++ Uma casa que envelhece com a família :: O Ramalhete abre o romance e volta no fim. Primeiro é renovado e cheio de vida; no capítulo final está vazio e frio, com os móveis tapados. Quando Carlos o visita, o estado da casa diz o que aconteceu à família sem ser preciso explicar.
++ Tragédia dentro da crónica :: O amor de Carlos e Maria Eduarda tem o destino, os presságios e o reconhecimento de uma tragédia. As corridas e os jantares têm a ironia da crónica. Eça junta as duas: a cidade diverte-se enquanto a família cai.
+
+@c-pt-antero
++ Uma vida em sonetos :: Os Sonetos Completos saíram em 1886 e estão arrumados por épocas. Lidos por ordem, vão da esperança à dúvida e desta a uma espécie de paz. Um soneto sozinho pode parecer mais desesperado do que o livro inteiro.
++ O mesmo género, outro uso :: Camões usa o soneto para pensar o amor. Antero usa-o para discutir ideias, como quem escreve um pequeno ensaio. Mantém os catorze versos e o fecho forte. Se comparares os dois, começa pelo que a forma tem de igual.
+
+@c-pt-cesario
++ Uma homenagem pouco festiva :: «O Sentimento dum Ocidental» saiu em 1880, no tricentenário da morte de Camões. Todos celebravam o passado. Cesário mostra uma Lisboa com gás, hospitais e operários cansados. A data ajuda a perceber porque é que Camões entra no poema.
++ Uma hipálage, passo a passo :: Em «um cheiro salutar e honesto a pão no forno», honesto é quem trabalha, e não o cheiro. A qualidade passou do padeiro para o cheiro. Para provar uma hipálage, diz a quem pertencia a palavra e para onde foi.
+
+@c-pt-deixis
++ Um papel na porta :: «Volto já», escrito num papel sem data. Quando é «já»? Só quem viu o papel ser posto sabe. É a melhor prova de que os deíticos precisam da situação: a frase está certa e, mesmo assim, não informa.
++ Um passado que olha para agora :: «Há dois anos» conta a partir do momento em que falo: é deítico. «Dois anos antes» conta a partir de outra data do texto: não é. O mesmo se passa com «daqui a pouco» e «pouco depois».
+
+@c-pt-deixis-relato
++ Às vezes nada muda :: Se a Ana diz «amanhã volto aqui» e tu contas isso no mesmo dia e no mesmo lugar, podes dizer «a Ana disse que volta aqui amanhã». Só trocas os deíticos que deixaram de apontar para a coisa certa.
++ «Vir» e «ir» também trocam :: «Vens à minha festa?», perguntou ele. No relato: «Ele perguntou-me se eu ia à festa dele.» O verbo «vir» aponta para o lugar de quem fala. Quando esse lugar muda, passa muitas vezes a «ir».
+
+@c-pt-coesao-ref
++ Uma cadeia em quatro elos :: «Saramago nasceu na Azinhaga. O escritor começou por ser serralheiro. Ele leu muito em bibliotecas públicas. Ganhou o Nobel em 1998.» Nome, hiperónimo, pronome, elipse: quatro maneiras de falar da mesma pessoa, e o leitor nunca se perde.
++ Quando repetir é melhor :: Se há dois rapazes no parágrafo, «ele» pode ser qualquer um. Repete o nome. O mesmo vale para termos técnicos: numa exposição sobre deíticos, trocar a palavra por um sinónimo só para variar confunde.
+
+@c-pt-conectores
++ Vários conectores, um só valor :: «Mas», «porém» e «contudo» dizem oposição. A diferença está no lugar: «mas» abre a oração; os outros podem ir para o meio, entre vírgulas: «O plano, contudo, falhou.» Se te pedirem para substituir, acerta também a pontuação.
++ Ligar sem conector :: «Não saí. Chovia.» Ninguém escreveu «porque», e a causa percebe-se. Um texto com um conector em cada frase cansa. Usa-os onde a relação não é evidente ou onde queres que o leitor repare nela.
+
+@c-pt-atos
++ O verbo que faz o que diz :: «Prometo», «peço», «agradeço» e «declaro», na primeira pessoa do presente, fazem o ato ao serem ditos. Se disseres «ele prometeu», já não prometes nada: contas. Passa a ser assertivo.
++ Ameaça e promessa :: «Se voltares a fazer isso, conto à mãe.» Obriga quem fala a um ato futuro: é compromissivo, como a promessa. Só que o outro não o deseja. E ainda tem uma segunda intenção, diretiva: não voltes a fazer.
+
+@c-pt-atos-indiretos
++ O mesmo pedido, cinco vezes :: «Fecha a janela.» «Fechas a janela?» «Podias fechar a janela?» «Não achas que está frio?» «Que gelo.» A intenção é a mesma. Quanto mais indireta a forma, mais liberdade se dá ao outro, e maior o risco de ele não perceber.
++ Responder à forma, por graça :: «Tens horas?» «Tenho.» Quem responde assim percebeu a intenção e fingiu que não. Muitas anedotas vivem disto. Prova que há dois níveis: o que a frase diz e o que quem fala pretende.
+
+@c-pt-apreciacao
++ A descrição que já traz juízo :: «Um belo cartaz azul»: «belo» já é opinião. Para descrever sem julgar, usa o que se mede ou se vê: cores, tamanho, posição, número de palavras. Guarda os adjetivos de valor para a frase seguinte, onde os vais justificar.
++ Dizer mal com utilidade :: «Está mal feito» não ajuda ninguém. «O título perde-se porque tem a mesma cor do fundo» diz o defeito e aponta a solução. Uma reserva bem feita podia ser entregue ao autor para ele melhorar o trabalho.
+
+@c-pt-comentario-critico
++ Escolher três aspetos diferentes :: Num filme: a história, a imagem, o som. Num cartaz: a composição, a cor, o texto. Se os teus três parágrafos falam de como «prende a atenção», tens um aspeto repetido. Escreve os três numa palavra cada antes de começar.
++ Quem são os leitores? :: Um comentário para o jornal da escola explica o que é a obra. Um comentário para quem a viu pode ir direto ao que interessa. Em ambos evita contar o final: a crítica convida a ver, não substitui a obra.
+
+@c-pt-tese-argumentos
++ Uma tese que ninguém contesta :: «A poluição é má» não precisa de defesa: ninguém diz o contrário. «As cidades deviam fechar o centro aos carros» já se discute. Se não consegues imaginar alguém a discordar, ainda não tens uma tese.
++ O exemplo que não prova :: «O meu avô fumou e viveu até aos noventa» é um caso, e não uma regra. Um exemplo mostra que algo acontece, mas não que acontece sempre. Junta-lhe uma razão ou um dado que valha para mais pessoas.
+
+@c-pt-contra-argumentar
++ Não inventes um adversário fraco :: É fácil responder a uma objeção absurda que ninguém fez. Chama-se falácia do espantalho. Escolhe a melhor razão do outro lado e responde a essa. O leitor confia mais em quem enfrenta o argumento difícil.
++ Onde pôr a objeção :: Costuma ficar bem depois dos teus argumentos e antes da conclusão. No início, dás primeiro a palavra ao outro lado. No fim, a última ideia que fica é a dele. Um parágrafo chega: objeção, concessão e resposta.
+
+@c-pt-discurso-politico
++ Os três «nós» :: «Nós, os portugueses» inclui quem ouve. «Nós, neste governo» deixa-o de fora. «Temos de poupar» pode querer dizer «têm de poupar». Quando encontrares «nós» num discurso, pergunta quem está lá dentro.
++ Repetir para ficar na memória :: Martin Luther King começou várias frases seguidas com as mesmas palavras, «I have a dream», no discurso de Washington, em 1963. É uma anáfora. Cada repetição junta uma imagem nova, e o público espera pela seguinte.
+
+@c-pt-artigo-opiniao
++ Facto ou opinião? :: «O preço subiu 4 %» confirma-se. «O preço subiu demasiado» depende de quem julga. Os artigos misturam as duas coisas na mesma frase. Sublinha com cores diferentes e vê quanto fica se tirares só as opiniões.
++ A ironia precisa de pistas :: Quem usa ironia deixa sinais: um exagero, um elogio fora do lugar, aspas, uma palavra demasiado solene para o assunto. Se o autor escreve «mais uma ideia genial» sobre um erro evidente, o contexto diz-te como ler.
+
+@c-pt-debate
++ Atacar a ideia, e não a pessoa :: «Tu nem carta tens, que sabes de estradas?» não responde ao argumento: tenta calar quem o deu. É um ataque à pessoa. Se te fizerem isso, volta à questão: «Vamos ao argumento. Porque é que está errado?»
++ Preparar o lado contrário :: Treina a defender a posição que não é tua. Descobres os pontos fortes do outro grupo e os buracos do teu. Quem só preparou as próprias razões fica sem resposta à primeira pergunta.
+
+@c-pt-ortonimo
++ O gato que não sabe que é feliz :: Em «Gato que brincas na rua», o sujeito inveja um animal que vive sem pensar em si. O problema repete-se: só quem pensa pode invejar, e quem pensa já não pode ser como o gato. A inveja prova que o desejo falha.
++ Uma infância inventada :: Em «Ó sino da minha aldeia», o toque do sino traz um passado. Mas Pessoa nasceu em Lisboa: explicou numa carta que a «aldeia» era o Largo de São Carlos, e o sino, o da igreja ali perto. A saudade é verdadeira no poema, mesmo que a aldeia não o seja.
+
+@c-pt-caeiro-reis
++ Um mestre e os seus discípulos :: Na ficção que Pessoa criou, Caeiro é o mestre de Reis, de Campos e do próprio ortónimo. Cada um aprendeu uma parte: Reis ficou com a calma perante as coisas, Campos com as sensações. É uma boa maneira de os comparar.
++ Fazem de conta que se conhecem :: Pessoa deu-lhes datas de nascimento, horóscopos e discussões uns com os outros. Numa carta de 1935 conta que surgiram quase todos num só dia, em 1914. Os manuscritos mostram que foi mais demorado: até a origem é, em parte, ficção.
+
+@c-pt-alvaro-campos
++ A máquina também magoa :: A «Ode Triunfal» celebra fábricas e motores, mas começa com um homem com febre, à luz dolorosa das lâmpadas. E fala de corrupção e de miséria. O entusiasmo é tão forte que se parece com dor. Repara nisso antes de lhe chamares só otimista.
++ Como provar a fase :: Não chega a data nem o título. Procura no poema: exclamações e nomes de máquinas apontam para o futurismo; negativas, reticências e um quarto fechado, para a fase intimista. Duas palavras do texto valem mais do que o rótulo.
+
+@c-pt-desassossego
++ Um livro sem ordem certa :: Pessoa deixou centenas de fragmentos numa arca, alguns sem data. Cada organizador decidiu por onde começar. Por isso, dois leitores podem ter edições muito diferentes. Quando citares, diz a edição ou o início do fragmento, e não só a página.
++ Semi-heterónimo, porquê? :: Soares pensa e escreve quase como Pessoa. Pessoa dizia que era ele próprio, menos o raciocínio e a afetividade. Não tem uma maneira de ver o mundo tão diferente como Caeiro ou Reis. É por isso que fica a meio caminho.
+
+@c-pt-mensagem
++ Um livro com prémio e sem dinheiro :: Saiu em 1934, um ano antes da morte do poeta. Concorreu a um prémio do Secretariado da Propaganda Nacional e ficou na segunda categoria. O título começou por ser Portugal. São 44 poemas, e muitos já estavam escritos há anos.
++ O império sem terras :: O Quinto Império de Pessoa não se conquista com navios nem com exércitos. É um império da língua e da cultura. Confundi-lo com as colónias é o erro mais comum. A palavra-chave é «espiritual», e convém prová-la com um verso.
+
+@c-pt-conto-poesia
++ A telefonia que junta e que separa :: Em «Sempre é uma companhia», o rádio traz notícias da guerra e música, e junta à noite uma aldeia que quase não falava. O objeto muda as pessoas. No conto, um só acontecimento pequeno chega para mostrar uma vida inteira.
++ O título lido no fim :: Num poema desconhecido, o título pode enganar. Lê tudo primeiro e só depois pergunta o que ele acrescenta. Às vezes dá o assunto que os versos nunca dizem; outras vezes contraria-os. Nos dois casos, tens matéria para a resposta.
+
+@c-pt-saramago
++ Um narrador que mete conversa :: O narrador de Saramago não se esconde: comenta, usa provérbios, compara o passado com o presente e às vezes faz troça. Sabe mais do que as personagens. Em vez de «o narrador é omnisciente», diz o que ele faz e com que efeito.
++ História e invenção :: D. João V, o convento e o padre Bartolomeu existiram. Baltasar e Blimunda são inventados. É com os inventados que o romance mostra quem a História deixou de fora: os que carregaram as pedras e não ficaram nos livros.
+
+@c-pt-modal
++ Certeza também é modalidade :: «Está a chover» parece neutra, mas mostra que quem fala tem a certeza. «Deve estar a chover» baixa um grau, e «talvez esteja» baixa outro. É uma escala. Muda uma palavra e vê quanto muda a confiança.
++ Um aviso com dois valores :: «É proibido fumar» é deôntico: impõe. «É uma pena que ainda se fume aqui» é apreciativo: avalia. «Aqui já ninguém fuma» é epistémico: afirma com certeza. O assunto é o mesmo e a atitude muda.
+
+@c-pt-aspetual
++ O verbo não decide sozinho :: «Correu» acabou. «Correu durante anos» também acabou, mas repetiu-se. «Corria todos os dias» é um hábito. O valor vem do conjunto: tempo do verbo, auxiliares e expressões de tempo. Sublinha tudo antes de responder.
++ Começar, continuar, acabar :: «Começou a ler», «continua a ler» e «acabou de ler» mostram três momentos da mesma ação: o início, o meio e o fim. Quem trata disso são os auxiliares aspetuais. A ação é sempre ler.
+
+@c-pt-coordenacao
++ Duas orações sem conjunção :: «Cheguei, vi, venci.» Não há «e», mas as orações estão ao mesmo nível: são coordenadas assindéticas. Podes juntar a conjunção que falta para perceber a relação: cheguei, vi e venci.
++ «E» que quer dizer «mas» :: «Estudou tanto, e chumbou.» A conjunção é copulativa, mas o sentido é de contraste. Na classificação, conta a conjunção usada. Na interpretação, podes dizer que o «e» torna a surpresa mais seca do que um «mas».
+
+@c-pt-substantivas
++ A oração como sujeito :: «Que ele tenha mentido surpreendeu-me.» O que me surpreendeu? Isso. Quando a oração vem à frente, parece estranha, mas o teste é o mesmo. A ordem mais habitual seria: «Surpreendeu-me que ele tenha mentido.»
++ «Onde» sem lugar antes :: «Fica onde quiseres»: não há nome antes de «onde», e a oração indica o sítio. «A casa onde nasci»: há nome, «casa», e a oração é adjetiva. Uma palavra só, dois tipos de oração. Procura primeiro o antecedente.
+
+@c-pt-adverbiais
++ O mesmo gerúndio, várias relações :: «Estudando, passas»: condição. «Estando doente, faltou»: causa. «Entrando em casa, viu a luz»: tempo. O gerúndio não diz qual é; é o sentido que decide. Desdobra-o com uma conjunção: se estudares, como estava, quando entrou.
++ Trocar de lugar muda o destaque :: «Embora chovesse, saí» prepara o leitor para uma surpresa. «Saí, embora chovesse» dá primeiro o facto. As duas estão certas. Num texto teu, põe no fim da frase aquilo que queres que fique na memória.
+
+@c-pt-indireto
++ Quando o tempo não recua :: «A professora disse que a Terra gira à volta do Sol.» O presente fica, porque continua a ser verdade. Recuar também é possível: «disse que girava». Nos exercícios, segue a regra; na escrita, pensa no que ainda é válido.
++ O verbo que apresenta a fala :: «Disse» serve para tudo e diz pouco. «Confessou», «insistiu», «sugeriu» e «gritou» mostram como a pessoa falou. Quando passas um diálogo para o indireto, é este verbo que guarda o tom que se perdeu.
+
+@c-pt-indireto-livre
++ Como o encontrar num romance :: Procura uma frase em 3.ª pessoa que o narrador nunca diria: uma praga, um «meu Deus», uma pergunta aflita. Se a passares para «eu» no presente e soar a fala da personagem, encontraste-o. Eça usa-o muito.
++ Para que serve :: O leitor fica dentro da cabeça da personagem sem o narrador sair de cena. Também permite ironia: o narrador repete as ideias da personagem com ar sério e deixa-nos ver como são tolas. É esse efeito que a resposta deve explicar.
+
+@c-pt-resposta-restrita
++ Quantas linhas para cada aspeto :: Se pedem dois aspetos, divide o espaço ao meio. Um primeiro com seis linhas e um segundo com uma parece esquecido. Escreve no rascunho duas palavras para cada um antes de começar: evita que o primeiro coma o segundo.
++ Citar pouco e bem :: Três ou quatro palavras costumam chegar. Copiar uma estrofe inteira não prova nada, porque não mostra que parte te interessa. Escolhe o verbo ou o adjetivo que faz o trabalho e diz o que ele acrescenta.
+
+@c-pt-grupo3-criterios
++ Onde se ganha mais depressa :: A correção linguística vale 14 pontos em 44. Cinco minutos a reler podem valer mais do que um terceiro argumento. Lê uma vez só para as vírgulas entre sujeito e verbo, e outra só para acentos. Procurar tudo ao mesmo tempo falha.
++ Contar palavras com método :: Conta as de cinco linhas e faz a média. Com nove por linha, 200 palavras são cerca de 22 linhas e 350 são perto de 39. Faz a conta com a tua letra em casa, para no dia só teres de contar linhas.
+
+@c-pt-rever-pontuar
++ Reler de trás para a frente :: Para apanhar erros de ortografia, começa pela última frase e vai recuando. Sem o fio da história, vês as palavras uma a uma. Para a organização, faz o contrário: lê só a primeira frase de cada parágrafo.
++ Riscar sem estragar :: Um traço por cima e a palavra certa a seguir. Não vale a pena apagar uma linha inteira nem escrever por cima. Quem corrige precisa de ler à primeira. O que está riscado não conta, e um texto com três riscos limpos lê-se bem.
+
+@c-gr-nome
++ Coletivos que se veem ao espelho :: «Turma», «rebanho» e «cardume» estão no singular e nomeiam muitos. Por isso o verbo fica no singular: «o cardume fugiu». Também podem ir para o plural, e aí são vários conjuntos: «os cardumes fugiram».
++ Um nome próprio que passa a comum :: «Comprei um Picasso» fala de um quadro. «Ele é um D. Juan» fala de um tipo de pessoa. O nome próprio ganhou artigo e deixou de designar alguém único. É um uso que aparece muito em textos de opinião.
+
+@c-gr-adjetivo
++ Mudar de lugar, mudar de sentido :: «Um grande homem» é admirável; «um homem grande» é alto. «Um pobre rapaz» dá pena; «um rapaz pobre» não tem dinheiro. Antes do nome, o adjetivo costuma dar a opinião de quem fala. Depois, descreve.
++ Relacional ou qualificativo, conforme :: «Produtos caseiros»: feitos em casa, relacional. «Um ambiente muito caseiro»: aconchegado, aceita «muito», qualificativo. O mesmo adjetivo pode estar dos dois lados. Faz o teste com aquela frase, e não com a palavra solta.
+
+@c-gr-verbo
++ O verbo que muda com o complemento :: «Assisti ao jogo»: vi-o. «O médico assistiu o doente»: tratou-o. A preposição muda o sentido e a subclasse. Um dicionário indica-o com exemplos. Quando tiveres dúvidas, procura lá a construção, e não só o significado.
++ Verbos que não querem sujeito :: «Choveu», «anoiteceu», «há gente». São impessoais: só existem na 3.ª pessoa do singular. Se lhes puseres um sujeito, ficam com sentido figurado: «choveram críticas». Aí o verbo já concorda, porque são as críticas que chovem.
+
+@c-gr-auxiliar
++ Dois auxiliares seguidos :: «O livro tinha sido lido»: «tinha» marca o tempo, «sido» marca a passiva e «lido» é o principal. Há três formas verbais e uma só oração. O principal é sempre o último da fila.
++ «Andar» e «ficar» também ajudam :: «Ando a ler esse livro»: ação que se repete ou dura, auxiliar aspetual. «Ando a pé»: principal. O teste é ver se a seguir vem outro verbo e se é esse que diz o que se faz.
+
+@c-gr-adverbio
++ «Só» muda de alvo quando muda de lugar :: «Só a Ana leu o livro»: mais ninguém o leu. «A Ana só leu o livro»: não fez mais nada com ele. «A Ana leu só o livro»: não leu os apontamentos. O advérbio de exclusão recai no que vem logo a seguir.
++ Dois advérbios em -mente :: «Falou clara e calmamente.» Quando há dois seguidos, só o último leva a terminação, e o primeiro fica na forma do adjetivo no feminino. «Clara» continua a ser advérbio nesta frase, embora pareça um adjetivo.
+
+@c-gr-determinante
++ «Certo» antes e depois do nome :: «Certo dia» não diz que dia foi: é determinante indefinido. «O dia certo» diz que era o indicado: é adjetivo. A posição muda a classe e o sentido. O mesmo acontece com «vários livros» e «livros vários».
++ Artigo com nomes de pessoas :: «O Pedro chegou» é o normal em Portugal, na fala e entre conhecidos. Num texto formal, ou com figuras históricas, tira-se: «Camões escreveu», e não «o Camões escreveu». A gramática aceita os dois; o registo é que escolhe.
+
+@c-gr-pronome
++ «Se» com quatro vidas :: «Ele feriu-se» (a si próprio), «eles cumprimentaram-se» (um ao outro), «vendem-se casas» (são vendidas), «vive-se bem aqui» (as pessoas em geral). O pronome é o mesmo. Para o perceber, tenta acrescentar «a si próprio» ou «um ao outro».
++ «Todo» e «tudo» :: «Todo» muda de género e número e acompanha um nome: «toda a gente». «Tudo» nunca muda e está sozinho: «tudo passou». Por isso, «todo» é quantificador e «tudo» é pronome. A invariável é sempre a que não precisa de companhia.
+
+@c-gr-quantificador
++ «Um» pode ser duas coisas :: «Comprei um livro» (qualquer): artigo indefinido. «Comprei um livro, não dois»: quantificador numeral. Se puderes acrescentar «só» e o número interessar, é numeral. Se o importante é não dizer qual, é artigo.
++ «Cada» não gosta de estar sozinho :: «Dez euros cada» ouve-se muito, mas na escrita cuidada diz-se «dez euros cada um». «Cada» é um quantificador e pede um nome ou «um» a seguir. É um erro frequente em cartazes e anúncios.
+
+@c-gr-conectores
++ Locuções que valem por uma palavra :: «Por causa de», «em cima de» e «apesar de» são locuções prepositivas: acabam em preposição. «Logo que», «ainda que» e «para que» são locuções conjuncionais: acabam em «que». A última palavra diz-te quase sempre a classe.
++ «Até» conforme a frase :: «Vou até ao Porto»: preposição, indica o limite. «Até o Zé percebeu»: advérbio de inclusão, quer dizer «mesmo o Zé». Se o puderes trocar por «inclusive», é advérbio. Se indicar um ponto no espaço ou no tempo, é preposição.
+
+@c-gr-tipos-frase
++ Perguntas que não querem resposta :: «Quem não gosta de férias?» tem forma interrogativa, mas afirma que toda a gente gosta. É uma pergunta retórica. O tipo de frase é interrogativo; o que ela faz é outra coisa. Não mistures tipo de frase com ato de fala.
++ Uma frase sem verbo :: «Fogo!» «Que calor!» «Silêncio, por favor.» São frases, porque fazem sentido sozinhas, mas não têm oração: falta-lhes o verbo. Chamam-se frases não verbais. Se te pedirem para contar orações, aqui a conta dá zero.
+
+@c-gr-passiva
++ Dois particípios para o mesmo verbo :: Com «ter» usa-se a forma regular: «tinha aceitado», «tinha imprimido». Com «ser», muitas vezes a irregular: «foi aceite», «foi impresso». Quando passas à passiva, confirma o particípio, porque é aí que a frase costuma falhar.
++ A passiva com «se» :: «Vendem-se casas» diz o mesmo que «casas são vendidas», sem dizer por quem. Chama-se passiva pronominal e usa-se muito em anúncios e receitas. O verbo concorda com «casas», porque é esse o sujeito.
+
+@c-gr-concordancia
++ «Fui eu que fiz» e «fui eu quem fez» :: Com «que», o verbo concorda com a pessoa de antes: «fui eu que fiz», «fomos nós que fizemos». Com «quem», fica na 3.ª pessoa: «fui eu quem fez». As duas estão certas. O que não se mistura é «fui eu que fez».
++ Percentagens e frações :: «Vinte por cento dos alunos faltaram» e «um por cento da população votou»: o verbo costuma acompanhar o número ou o nome que vem a seguir. Se os dois forem plural, não há dúvida. Se forem diferentes, evita a armadilha e reescreve.
+
+@c-gr-sujeito
++ O sujeito que se esconde atrás do verbo :: «Faltam dois dias.» «Chegou uma carta.» «Aconteceram coisas estranhas.» Com verbos como faltar, chegar e acontecer, o sujeito costuma vir depois. Por isso há quem erre a concordância. Troca por «eles»: eles faltam.
++ «A gente» e «nós» :: «A gente vai» e «nós vamos» falam das mesmas pessoas, mas o verbo segue a forma da palavra: «a gente» é singular. «A gente vamos» junta as duas construções. Num texto formal, usa «nós».
+
+@c-gr-predicado-vocativo
++ Uma vírgula que salva vidas :: «Vamos comer, avó» é um convite. «Vamos comer avó» é um susto. No primeiro caso, «avó» é vocativo; no segundo, complemento direto. O vocativo precisa sempre de vírgula, mesmo em mensagens rápidas.
++ O predicado pode vir à frente :: «Morreu ontem o velho carteiro.» O sujeito é «o velho carteiro» e tudo o resto é predicado. Numa notícia ou num poema, esta ordem põe o peso no que aconteceu. A função não depende do lugar na frase.
+
+@c-gr-mod-frase
++ Mais do que advérbios em -mente :: «Na minha opinião», «para ser sincero» e «por sorte» também se referem à frase toda. São grupos com preposição e fazem de modificador de frase. Reconhece-os da mesma maneira: comentam o que se diz, e não a ação.
++ Mostram quem fala :: «Felizmente, o réu foi absolvido» e «infelizmente, o réu foi absolvido» contam o mesmo facto. O advérbio revela de que lado está quem escreve. Num texto de opinião, estas palavras pequenas são uma prova de subjetividade fácil de citar.
+
+@c-gr-cd
++ Complemento direto com preposição :: «Amar a Deus» e «a todos convenceu»: há um «a», mas trocas por «o»: amá-lo, convenceu-os. É complemento direto. São casos raros, usados com pessoas ou para evitar confusão. O pronome ganha à preposição.
++ O brasileiro diz «vi ele» :: No português do Brasil, a fala corrente usa «vi ele». Na norma europeia, «ele» é forma de sujeito e o complemento direto é «o»: «vi-o». Não é um erro de quem fala assim: é outra variedade, com outra norma.
+
+@c-gr-ci
++ Quando o «lhe» esconde um «para» :: «Comprei um presente para a Ana» pode passar a «comprei-lhe um presente». Mas «comprei bilhetes para o concerto» não: o concerto não recebe nada. O complemento indireto costuma ser uma pessoa ou um animal.
++ «Dei-lhe» a quem? :: «Lhe» serve para ele, ela e você. Num texto com várias pessoas, pode ficar ambíguo. Junta a pessoa quando for preciso: «dei-lhe a ela». Repetir assim é correto e serve para desfazer a dúvida ou dar força.
+
+@c-gr-co
++ Um verbo, dois complementos :: «Falei da Ana ao Rui.» De quem falei? «Da Ana»: oblíquo. A quem? «Ao Rui»: falei-lhe, indireto. Os dois são pedidos pelo verbo. Quando há mais de um grupo com preposição, testa um de cada vez.
++ A preposição vem com o verbo :: «Gosto de», «penso em», «acredito em», «dependo de». Aprende-se o verbo já com a preposição, como nas línguas estrangeiras. Isso ajuda também nas relativas: «a pessoa em quem acredito», e não «a pessoa que acredito».
+
+@c-gr-agente
++ Esconder quem fez :: «Foram cometidos erros.» Por quem? A frase não diz. Tirar o agente da passiva é uma maneira de não apontar culpados. Quando leres um comunicado ou um discurso, pergunta sempre quem ficou de fora da frase.
++ «De» em vez de «por» :: «Era estimado de todos» e «cercado de inimigos»: em textos antigos ou com alguns verbos, o agente aparece com «de». Hoje usa-se quase sempre «por». Passa à ativa para confirmar: todos o estimavam.
+
+@c-gr-pred-suj
++ Um predicativo com verbo que não é copulativo :: «O João saiu contente.» «Sair» tem sentido próprio e não pede «contente». Mas a palavra continua a descrever o João, e concorda com ele: «a Ana saiu contente», «eles saíram contentes». Não a confundas com o advérbio «contentemente».
++ «O» que vale por uma qualidade :: «És corajosa?» «Sou-o.» O pronome «o» substitui «corajosa» e não muda para «a». É a prova de que ali está um predicativo do sujeito. Com um complemento direto, o pronome mudava: «viste a Ana? Vi-a.»
+
+@c-gr-pred-cd
++ Uma frase com duas leituras :: «Achei a chave partida.» Se acho que a chave está partida: «achei-a partida», predicativo. Se encontrei a chave que estava partida: «achei-a», modificador do nome. O verbo «achar» tem dois sentidos, e a função muda com ele.
++ Com «por» e com «como» :: «Tomaram-no por ladrão» e «trataram-na como rainha»: o predicativo do complemento direto também pode vir com preposição ou com «como». O teste do pronome é igual: «ladrão» e «rainha» ficam de fora.
+
+@c-gr-mod-gv
++ Modificador ou complemento? Depende do verbo :: «Vivo no Porto»: tira «no Porto» e a frase muda de sentido. É pedido. «Trabalho no Porto»: tira e continua completa. É modificador. O lugar é o mesmo. Quem decide é sempre o verbo.
++ Ordem e clareza :: «Vi um homem com binóculos.» Quem tinha os binóculos? Se pertencem à ação, põe-nos à frente: «Com binóculos, vi um homem.» O modificador pode mudar de lugar, e isso serve para desfazer frases com dois sentidos.
+
+@c-gr-nome-funcoes
++ Um «de» que faz duas coisas :: «A crítica do jornal» pode ser a crítica que o jornal faz ou a que alguém faz ao jornal. Nos dois casos, «do jornal» é complemento do nome, porque «crítica» vem de «criticar». Só o contexto diz quem critica quem.
++ «De» de matéria e «de» de relação :: «Uma mesa de madeira»: escolhe um tipo de mesa, modificador. «O irmão da Rita»: ninguém é irmão sozinho, complemento. Pergunta se o nome, dito a uma pessoa que não sabe do assunto, faz logo perguntar «de quem?» ou «de quê?».
+
+@c-gr-comp-adj
++ A preposição também se aprende :: «Contente com», «ansioso por», «responsável por», «semelhante a», «compatível com». Trocar a preposição é um erro que se ouve muito. Quando escreveres um adjetivo destes, confirma-a no dicionário, que costuma trazer um exemplo.
++ Nome, adjetivo e verbo da mesma família :: «Confio em ti»: complemento oblíquo. «A confiança em ti»: complemento do nome. «Confiante em ti»: complemento do adjetivo. O grupo «em ti» é igual. O nome da função vem da palavra que o pede.
+
+@c-gr-coord
++ «Nem» que soma e nega :: «Não come nem bebe» junta duas negações: é copulativa. Antes de «nem» não faz falta o «e». Só se escreve «e nem» quando «nem» quer dizer «nem sequer»: «Saiu e nem se despediu.»
++ «Ou» que inclui e «ou» que exclui :: «Chá ou café?» pede só um. «Quem tiver frio ou sono pode sair» aceita os dois. A conjunção é a mesma e chama-se sempre disjuntiva. A diferença é de sentido, e em Filosofia tem até nome próprio.
+
+@c-gr-advers-concl
++ Cuidado com a consequência inventada :: «É do Porto; logo, gosta de francesinhas.» O conector está certo e a conclusão não se segue. Uma conclusiva só convence se a primeira oração chegar para provar a segunda. Testa com «será sempre assim?».
++ «Pois» conforme o lugar :: No início da oração, explica: «Fica, pois chove.» Depois do verbo e entre vírgulas, conclui: «Está a chover; fica, pois, em casa.» É das poucas conjunções em que o lugar muda a classificação.
+
+@c-gr-explicativa
++ Porque é que a causal pode mudar de sítio :: A causal faz parte da frase, como um complemento de tempo, e anda com ela: «Porque choveu, o chão está molhado.» A explicativa é um comentário que se junta no fim. Só faz sentido depois de ouvirmos o que ela justifica.
++ Uma vírgula que ajuda :: Antes da explicativa há quase sempre vírgula: «Não grites, que o bebé dorme.» Antes da causal, em regra, não há: «Não foi porque estava doente.» Se escreveres a vírgula na causal, o leitor pode ler outra coisa.
+
+@c-gr-completivas
++ Indicativo ou conjuntivo? :: «Sei que vens»: tenho a certeza, indicativo. «Quero que venhas»: ainda é um desejo, conjuntivo. «Duvido que venha»: não acredito, conjuntivo. É o verbo da subordinante que escolhe o modo da completiva.
++ «De que» quando não há «de» :: «Penso de que» está errado: pensa-se uma coisa. «Tenho a certeza de que» está certo: tem-se a certeza de uma coisa. Substitui por «isso»: penso isso, tenho a certeza disso. Se aparecer «disso», o «de» fica.
+
+@c-gr-infinitivas
++ Um infinitivo que tem pessoa :: «É urgente resolvermos isto.» O português conjuga o infinitivo: resolver eu, resolveres tu, resolvermos nós. Poucas línguas fazem isto. Serve para dizer quem é o sujeito sem precisar de «que» nem de conjuntivo.
++ Conjugar ou não? :: «Queremos sair» e não «queremos sairmos»: o sujeito é o mesmo nos dois verbos. «É melhor saírem já»: o sujeito é outro e convém mostrá-lo. Regra prática: só se conjuga quando faz falta saber quem.
+
+@c-gr-rel-sem-ant
++ Os provérbios gostam delas :: «Quem não arrisca não petisca.» «Quem cala consente.» A oração com «quem» é o sujeito da outra. Não se põe vírgula entre as duas, porque se separava o sujeito do predicado. É um erro muito visto.
++ «Quem» com nome antes :: «A pessoa a quem escrevi» tem antecedente, «a pessoa»: é adjetiva relativa. «Escrevi a quem me escreveu» não tem: é substantiva relativa. A palavra «quem» não decide. O que decide é haver ou não um nome a que ela se refira.
+
+@c-gr-relativas
++ O mesmo texto, menos gente :: «Os sócios que não pagaram foram avisados»: uma parte. «Os sócios, que não pagaram, foram avisados»: ninguém pagou. Quando reescreveres uma relativa, pergunta de quantas pessoas se fala. A resposta manda na pontuação.
++ Trocar por um adjetivo :: «Um aluno que estuda» é «um aluno estudioso»; «a água que se bebe» é «a água potável». Muitas relativas restritivas trocam-se por um adjetivo. É a prova de que fazem o mesmo trabalho, e ajuda a encurtar uma síntese.
+
+@c-gr-relativos
++ A preposição que desaparece :: Ouve-se «o filme que te falei», mas falo de um filme: «o filme de que te falei». «A rapariga que saí com ela» passa a «a rapariga com quem saí». Refaz a frase simples e vê que preposição lá estava.
++ «O qual» para tirar dúvidas :: «A irmã do Rui, que mora em Braga»: quem mora em Braga? «A irmã do Rui, a qual mora em Braga»: ela. «O qual» muda de género e número, e por isso mostra a quem se refere.
+
+@c-gr-causal-final
++ «Por» e «para» com infinitivo :: «Calou-se por medo» e «calou-se por ter medo» dão a causa. «Calou-se para não ofender» dá o objetivo. A causa vem de trás e empurra; o fim está à frente e puxa. Pergunta-te em que direção vai a seta.
++ Causa sem conjunção :: «Cansados da viagem, foram dormir.» «Estando a chover, ficámos.» O particípio e o gerúndio também podem exprimir causa. Para confirmar, desdobra com «como»: como estavam cansados, como estava a chover.
+
+@c-gr-temporal
++ «Enquanto» com dois sentidos :: «Enquanto cozinhava, ouvia rádio»: ao mesmo tempo, temporal. «Ele é calmo, enquanto a irmã é impulsiva»: contrasta. Neste segundo caso, troca-se por «ao passo que». O conector é igual e a relação mudou.
++ «Quando» e o futuro do conjuntivo :: «Quando chegares, liga-me.» Ainda não aconteceu, por isso o verbo vai ao futuro do conjuntivo. «Quando chegaste, liguei-te»: já aconteceu, indicativo. O tempo do verbo diz se o momento é real ou só esperado.
+
+@c-gr-concess-cond
++ «Mesmo que» ou «mesmo se»? :: «Mesmo que chova, vou» diz que a chuva não muda nada: concessiva. Junta uma condição e a sua recusa. Por isso parece estar entre as duas. Pergunta: a chuva impede-me? Se não impede, é concessiva.
++ Trocar «mas» por «embora» :: «É caro, mas compro.» «Embora seja caro, compro.» O sentido é o mesmo, mas agora uma oração depende da outra e o verbo passou ao conjuntivo. É um exercício clássico: não te esqueças de tirar o «mas».
+
+@c-gr-consec-compar
++ «De tal maneira que» :: A consecutiva também aparece sem «tão» nem «tanto»: «Gritou de tal maneira que ficou sem voz.» O que não falha é a ideia: há uma intensidade e depois um resultado. Se só há comparação, não há resultado nenhum.
++ «Como» para comparar e para exemplificar :: «Corre como o vento» compara. «Fruta como maçãs e peras» dá exemplos, e aí não há oração nenhuma escondida. Para ser comparativa, tens de conseguir pôr o verbo: corre como o vento corre.
+
+@c-gr-tempos
++ «Se eu ver» não existe :: O futuro do conjuntivo de «ver» é «vir»: «se eu vir o Rui, digo-lhe». Parece errado e está certo. Tira-se de «viram»: viram > vir. O de «vir» tira-se de «vieram»: vieram > vier.
++ O imperfeito que é educado :: «Queria um café» não fala do passado. O imperfeito serve para pedir com delicadeza, como o condicional «quereria», que hoje soa solene. A forma é de um tempo e o valor é de outro.
+
+@c-gr-valor-temporal
++ Dois passados, um antes do outro :: «Quando cheguei, o comboio já tinha partido.» Os dois factos são passados. O mais-que-perfeito diz qual foi primeiro. O ponto de referência não é agora: é o momento em que cheguei.
++ O presente das notícias :: «Governo aprova nova lei.» A aprovação já aconteceu, mas o título usa o presente para parecer mais próximo. No corpo da notícia, o verbo volta ao passado: «aprovou ontem». É o mesmo efeito do presente histórico.
+
+@c-gr-aspeto
++ O mesmo tempo, dois aspetos :: «Dormia» e «dormiu» falam os dois do passado. «Dormia quando bateram à porta» mostra a ação a meio. «Dormiu oito horas» mostra-a inteira, com princípio e fim. O tempo é igual; o que muda é o modo de olhar.
++ Verdade geral ou hábito? :: «A água ferve a 100 graus, ao nível do mar» vale sempre: genérico. «A Rita bebe chá à noite» é costume de uma pessoa: habitual. Pergunta se a frase fala de toda a espécie ou só de alguém.
+
+@c-gr-modal
++ «Tem de» também pode ser suposição :: «Tens de estudar»: obrigação. «Ele tem de estar em casa, a luz está acesa»: concluo que está. O segundo não obriga ninguém. Troca por «de certeza que»: se der, é epistémico.
++ Escolher o grau certo :: Num texto de opinião, «é óbvio que» fecha a conversa e irrita quem discorda. «É provável que» ou «os dados sugerem que» deixam a porta aberta. A modalidade mostra a certeza que tens, e também o respeito por quem lê.
+
+@c-gr-colocacao
++ Em Portugal e no Brasil :: «Me empresta um livro» é normal na fala brasileira. Em Portugal diz-se «empresta-me um livro». Os livros de cada país seguem a sua norma. Ao citar um autor brasileiro, não corrijas o pronome: a frase está certa lá.
++ Com dois verbos :: «Quero ver-te», «quero-te ver»: as duas servem. «Não te quero ver» e «não quero ver-te» também. O pronome pode ficar com o verbo que o pede ou subir para o primeiro. O que não muda é a força da negação, que o pode puxar.
+
+@c-gr-formas-pron
++ Porque é que a consoante cai :: As formas antigas do pronome eram «lo» e «la». Em «fazer-lo», o r e o l encontraram-se, e o r caiu: «fazê-lo». O l que hoje aparece não é novo. É o que sobrou do pronome antigo.
++ No meio do verbo também :: «Comprar» + «o» no futuro: «comprá-lo-ei». O verbo parte-se antes da terminação, o r cai e o pronome entra. Escreve primeiro sem pronome, «comprarei», e separa: comprar | ei. Assim não falhas nenhuma peça.
+
+@c-gr-virgula
++ Vírgula antes de «e» :: Em geral não se põe. Mas há exceções: «A Ana saiu, e o Rui ficou» tem sujeitos diferentes. «E gritou, e chorou, e fugiu» repete para dar força. O que está sempre errado é pô-la por hábito, sem razão.
++ A vírgula do verbo que falta :: «O Rui come peixe; a Ana, carne.» A vírgula depois de «Ana» está no lugar de «come». Aqui parece separar o sujeito do predicado, mas não separa: mostra que o verbo se omitiu para não se repetir.
+
+@c-gr-homofonas
++ «À» com horas e com moda :: «Às três horas», «bife à portuguesa», «às vezes». Em todas há «a» + «as» ou «a», mesmo quando falta uma palavra: à (moda) portuguesa. Antes de um verbo ou de um nome masculino, nunca: «a partir», «a pé».
++ «Demais» e «de mais» :: «Falou de mais» é o contrário de «falou de menos». «Os demais ficaram» são os outros. Na dúvida, faz a troca por «de menos»: se funciona, escreve separado. É um par que quase nunca se ensina e que aparece muito.
+
+@c-gr-formas-verbais
++ «Houve» e «ouve» :: «Houve um acidente» é de haver. «Ele ouve música» é de ouvir. Soam igual em muitas regiões. Troca por «existiu»: se servir, leva h. E «houveram problemas» está errado: haver, no sentido de existir, não tem plural.
++ «Tu fizestes» parece mais educado, e é erro :: Na segunda pessoa do passado não há s no fim: fizeste, viste, foste, disseste. O s aparece no plural antigo, «vós fizestes», e daí vem a confusão. Se o sujeito é «tu», a palavra acaba em -ste.
+
+@c-gr-discurso
++ Recuar passo a passo :: «Comprei este livro ontem.» Verbo: comprei passa a tinha comprado. Demonstrativo: este passa a aquele. Tempo: ontem passa a na véspera. «Ele disse que tinha comprado aquele livro na véspera.» Muda um elemento de cada vez e relê.
++ Do indireto para o direto :: «A Ana perguntou se eu queria sair.» No direto: «Queres sair?», perguntou a Ana. O imperfeito volta ao presente, «eu» volta a «tu» e o ponto de interrogação reaparece. Treinar nos dois sentidos ajuda a fixar as mudanças.
+
+@c-gr-analise
++ Quando ficam palavras sem dono :: No fim da análise, cada palavra tem de pertencer a uma função. Se sobrou uma, viste mal onde acaba um grupo. «O livro de capa azul»: «de capa azul» vai com «livro». Faz a troca por um pronome para ver os limites.
++ Uma frase, vários níveis :: Em «quero que venhas cedo», a oração inteira é complemento direto de «quero». Dentro dela, «cedo» é modificador de «venhas». A mesma palavra pertence a um grupo dentro de outro grupo. Diz sempre em relação a que verbo.
+
+@x-639-grupos
++ Por onde começar :: Não há obrigação de seguir a ordem da prova. Podes começar pelo grupo em que estás mais seguro, desde que identifiques bem cada resposta. Guarda pelo menos cinco minutos para confirmar que não ficou nenhum item por responder.
++ A citação certa em três palavras :: Num item de interpretação, uma citação curta prova que leste. Uma frase comprida tira-te tempo e não diz que parte interessa. Sublinha no texto, durante a primeira leitura, duas ou três expressões que mostrem o que o sujeito sente.
+
+@x-639-simulada
++ Treinar com relógio, por partes :: Não precisas de fazer sempre a prova inteira. Num dia, só um texto de opinião em 35 minutos. Noutro, só a gramática em 20. Quando cada parte couber no tempo, junta tudo. Assim sabes onde perdes minutos.
++ O que fazer com um texto que não conheces :: Lê duas vezes antes de responder. Na primeira, só para perceber quem fala e de quê. Na segunda, com as perguntas à vista. Um texto que nunca viste não é uma injustiça: tudo o que é preciso para responder está nele.

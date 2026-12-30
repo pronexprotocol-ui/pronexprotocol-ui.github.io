@@ -49,3 +49,267 @@
 @c-pilha
 + Um modificador não chega a todos :: Muitos têm um campo Vertex Group: o efeito só atua nos vértices desse grupo. Com ele, um Bevel arredonda a tampa e deixa a base viva. O grupo cria-se no separador Object Data.
 + Quanto custa cada um :: Cada modificador volta a calcular-se quando mexes na malha. Um Subdivision alto no meio da pilha obriga os seguintes a trabalhar com muito mais faces. Desliga-o na vista com o ícone do ecrã e deixa-o ligado só no render.
+
+@c-array
++ Uma escada em caracol :: Põe um Empty no centro, sobe-o a altura de um degrau e roda-o 20°. Usa-o como Object Offset. Cada degrau copia o anterior com a mesma subida e a mesma rotação. Com 18 cópias tens uma volta completa, porque 18 × 20 = 360.
++ Dois Array no mesmo objeto :: O primeiro faz uma fila de janelas; o segundo repete a fila para cima, andar a andar. Com 6 e 5 cópias tens 30 janelas a partir de uma. A ordem na pilha conta: o segundo recebe já a fila pronta.
+
+@c-subsurf
++ Uma face plana que incha :: Num cubo subdividido, os lados deixam de ser planos porque a média puxa todos os vértices. Dois loops de apoio junto a cada aresta prendem a forma. Se só um lado tiver apoio, essa quina fica viva e a outra redonda.
++ Quantos níveis chegam? :: Olha para a silhueta, e não para o meio da superfície. Se o contorno já não tem bicos à distância a que se vai ver, chega. Mais um nível multiplica as faces por quatro e ninguém repara. Num objeto ao fundo, um nível basta.
+
+@c-topologia
++ Um cubo que virou bola :: Um cubo subdividido e arredondado fica só com quads e com oito polos de 3 arestas, um em cada antigo canto. Uma esfera UV tem dois polos de 32. Oito desvios pequenos notam-se muito menos do que dois grandes.
++ Quando um triângulo é a melhor escolha :: Num objeto parado, num sítio plano, um triângulo não faz mal nenhum. Os motores de jogo transformam tudo em triângulos no fim. A regra dos quads existe para o que dobra, para o que se subdivide e para quem vai editar a seguir.
+
+@c-limpeza
++ Uma distância grande demais :: O By Distance junta tudo o que está mais perto do que o valor. Com 1 cm, um parafuso pequeno desaparece num ponto. Se o número de vértices removidos te surpreender, desfaz e baixa a distância. Lê sempre esse número.
++ Faces por dentro, defeitos por fora :: Uma face interior não se vê, mas estraga a suavização e a impressão: a luz e o fatiador deixam de saber onde é dentro. Aparecem muito quando se extrude uma face e se esquece a original. Procura-as antes do bevel.
+
+@c-referencias
++ Três vistas que têm de concordar :: Se usas frente, lado e topo, a altura tem de ser igual nas duas primeiras e a largura na primeira e na terceira. Antes de modelar, põe um cubo com as medidas totais e confirma nas três. Meia hora perdida aqui poupa um dia.
++ Quando só tens uma fotografia :: Procura uma coisa com tamanho conhecido: uma porta, um azulejo, uma folha A4. Mede quantas vezes cabe no objeto. Não fica exato, mas fica credível. Regista a medida que usaste, para o resto do projeto não se contradizer.
+
+@c-principled
++ Metal com ferrugem :: A ferrugem não é metal: é um óxido e difunde a luz. Num portão enferrujado, há zonas com Metallic 1 e zonas com 0. Uma máscara a preto e branco escolhe qual. Valores a meio só fazem sentido na fronteira entre as duas.
++ Nada é preto nem branco puro :: O carvão devolve alguma luz e a neve absorve alguma. Uma Base Color a zero engole a luz toda e uma a um devolve-a toda, e nenhum material faz isso. Fica entre cerca de 0,02 e 0,9. O material passa a responder às luzes da cena.
+
+@c-vidro
++ Um copo com água dentro :: Se a água tocar no vidro sem se cruzar com ele, fica uma folga de ar que se nota. Uma solução comum é fazer a água entrar um pouco na parede do copo. São dois materiais, com IOR diferente, e a luz desvia-se em cada passagem.
++ Vidro fosco :: Sobe a Roughness de um vidro para 0,3. A luz continua a passar, mas espalha-se: vê-se a claridade e não o que está atrás. É assim o vidro das casas de banho. A transparência e a nitidez são duas coisas diferentes.
+
+@c-uv
++ Um cilindro abre-se em três peças :: Uma costura em cada círculo e uma ao comprido: dois discos e um retângulo. A largura do retângulo é o perímetro. Num cilindro de 1 m de raio, são 6,28 m. Se o retângulo sair com outra proporção, a textura vai esticar.
++ Dois lados, um só espaço :: As duas solas de um par de sapatos podem ocupar o mesmo sítio no mapa: sobrepostas de propósito. Ganhas resolução e perdes a possibilidade de sujar só uma. Se vais fazer bake, afasta uma delas para fora do quadrado.
+
+@c-texturas
++ A mesma imagem, dois usos :: Uma fotografia de madeira pode ir para a cor em sRGB e, noutro nó, em Non-Color, para a rugosidade. São dois nós de imagem com definições diferentes. Se usares um só, um dos dois usos fica errado.
++ Esconder a repetição :: Uma textura repetida dez vezes mostra um padrão. Mistura duas escalas diferentes com uma máscara de ruído, ou varia a cor devagar por cima. O olho deixa de encontrar o ciclo. Um prego muito marcado na imagem denuncia tudo.
+
+@c-keyframes
++ Uma chave a mais estraga a curva :: Se há chaves nos fotogramas 1, 10 e 11 com valores quase iguais, o movimento treme. Menos chaves dão curvas mais limpas. Apaga as que não mudam nada e vê se o movimento fica igual. Quase sempre melhora.
++ Um segundo é muito tempo :: Um piscar de olhos dura uns 4 a 8 fotogramas a 24 por segundo. Um passo normal, perto de meio segundo. Cronometra o gesto com o telemóvel antes de pôr chaves. Quem anima a olho faz quase tudo devagar demais.
+
+@c-interpolacao
++ Uma porta que se fecha :: Começa depressa, abranda e, se tiver mola, passa um pouco e volta. Em Bézier, isso são três chaves: aberta, um pouco além de fechada, fechada. Em Linear, a porta parece puxada por um motor. A curva conta quem a empurrou.
++ Porque se bloqueia em Constant :: Sem passagem entre poses, vês só as poses. Se a história não se percebe assim, a animação também não se vai perceber. É mais fácil mudar seis poses do que duzentos fotogramas com curvas já afinadas.
+
+@c-graph
++ Ler o movimento sem o ver :: Uma curva em forma de monte: sobe e desce. Uma escada: anda e pára. Um dente de serra: volta ao princípio de repente. Treina a olhar para a curva e a dizer o que o objeto faz. Depois carrega em play.
++ O passo que se ouve :: Numa bola a saltar, a curva da altura tem de ter um bico no chão. Se for redonda, a bola parece pousar numa almofada. O bico faz-se com pegas Vector ou Free. É o pormenor que dá dureza ao chão.
+
+@c-luzes
++ Aproximar ou aumentar? :: Aproximar uma Area para metade da distância dá quatro vezes mais luz, e a sombra fica mais suave, porque ela parece maior. Subir a potência quatro vezes dá a mesma luz com a sombra igual à de antes. São escolhas diferentes.
++ Porque o Sun não perde força :: O Sol está a cerca de 150 milhões de quilómetros. Andar dez metros numa sala não muda nada nessa distância. Por isso o Blender trata a luz dele como igual em toda a cena, com raios paralelos.
+
+@c-tres-pontos
++ Tirar em vez de juntar :: Um retrato só com a luz principal fica dramático: metade da cara no escuro. Não é um erro, é uma escolha. O preenchimento decide quanto mistério fica. Experimenta com zero, um quarto e metade da força, e compara.
++ A luz conta a hora :: Uma principal quente e baixa lembra o fim da tarde. Fria e alta, uma manhã nublada. Mudar a cor do preenchimento para azul faz as sombras parecerem de exterior. O esquema é o mesmo; a hora mudou.
+
+@c-camara
++ O vertigo :: Afasta a câmara e, ao mesmo tempo, aumenta a focal. O objeto fica do mesmo tamanho e o fundo aproxima-se. Hitchcock usou o efeito em Vertigo, em 1958. Mostra bem que a perspetiva depende da distância, e não da lente.
++ Produto pequeno, câmara longe :: Uma caneca a 24 mm fica com a asa enorme. Com 100 mm e a câmara mais afastada, as proporções parecem as que conheces. Os catálogos usam focais longas por isso. Se o cliente disser que está torto, vê primeiro a focal.
+
+@c-motores
++ Fazer contas ao tempo :: 300 fotogramas a 2 segundos cada são 10 minutos. A 2 minutos cada, são 10 horas. A pergunta não é qual motor é melhor. É se a diferença se vai ver num telemóvel, durante três segundos. Muitas vezes não.
++ Ruído que não desaparece :: Se o ruído fica sempre no mesmo sítio, o problema é a luz. Uma lâmpada minúscula dentro de um vidro é difícil de encontrar pelos raios. Aumenta-a um pouco. É mais eficaz do que multiplicar as amostras.
+
+@c-saida
++ Testar barato :: A 50 %, o render custa um quarto. Um em cada dez fotogramas, um décimo. Os dois juntos: quarenta vezes mais rápido. Chega para apanhar luzes que piscam e objetos que se atravessam. Só depois vale a pena a noite inteira.
++ Desligar o que não se vê :: Um candeeiro atrás da câmara com muitos polígonos também pesa. Esconde-o do render, se não fizer falta nos reflexos. Antes de esperar horas, percorre a lista de objetos e pergunta a cada um o que faz ali.
+
+@c-publicar
++ O mesmo vídeo, três recortes :: Se sabes que vais publicar em 16:9 e em 9:16, enquadra a pensar nos dois. Guarda o assunto numa zona central que sirva ambos, ou faz duas câmaras. Cortar no fim deita fora dois terços da imagem.
++ Um GIF não é um vídeo :: O GIF tem 256 cores no máximo e ficheiros grandes. Os degradés ficam às riscas. Para uma rotação de produto numa página, um MP4 curto em ciclo pesa muito menos e vê-se melhor.
+
+@c-estudio-sala
++ Um rodapé esconde muita coisa :: A junção da parede com o chão é uma linha perfeita que não existe em casa nenhuma. Um rodapé de 8 cm com um bevel pequeno resolve isso e dá escala. São cinco minutos e a sala deixa de parecer uma caixa.
++ Medidas que as pessoas sentem :: Assento a 45 cm, mesa a 75, bancada a 90, interruptor a cerca de 1,10 m. Se uma destas estiver errada, quem vê não sabe dizer o quê, mas acha estranho. Mede a tua casa e faz uma lista.
+
+@c-estudio-render
++ O sol a horas certas :: Sol alto dá um retângulo de luz curto, perto da janela. Sol baixo dá um retângulo comprido, que atravessa a sala. Escolhe a hora pela história que queres contar, e só depois a potência. A direção faz mais do que a força.
++ Vazio também é composição :: Uma sala com tudo no sítio parece um catálogo. Uma chávena, um livro aberto, uma cadeira um pouco afastada dizem que vive ali alguém. Põe três objetos pequenos e para. Mais do que isso começa a parecer desarrumação.
+
+@c-planear-ambiente
++ Tapar para acreditar :: Desenha primeiro com caixas cinzentas. Se a imagem já funciona sem materiais, vai funcionar com eles. Se não funciona, nenhuma textura a salva. Mostra o bloqueio a alguém e pergunta para onde olhou em primeiro lugar.
++ Fazer a conta às texturas :: 2048 gasta 16 MiB sem compressão; 4096 gasta 64. Numa pedra ao fundo, 512 chega: 1 MiB. Decide o tamanho pela distância a que se vê, e não pela qualidade da imagem que descarregaste.
+
+@c-modular
++ Peças que faltam sempre :: Cantos de dentro, cantos de fora, remates de topo e a peça do fim. Quem faz um kit só com paredes direitas descobre-o a meio da montagem. Desenha a planta de uma sala com o kit antes de modelar, e conta que peças usaste.
++ Uma parede com duas caras :: Se a mesma peça serve para o interior e para o exterior, precisa de espessura e de duas texturas. Se só se vê de um lado, um plano chega. Decide no princípio: mudar a espessura depois desalinha tudo.
+
+@c-vegetacao
++ A natureza junta-se em grupos :: As plantas não ficam a distâncias iguais. Crescem mais junto à água e à sombra. Uma textura de ruído a controlar a densidade cria manchas cheias e clareiras. Fica melhor do que mil árvores espalhadas por igual.
++ Três variantes chegam :: Uma árvore copiada mil vezes nota-se. Três árvores diferentes, rodadas e com tamanhos variados, já não. Fazer dez dá muito trabalho e a diferença quase não se vê. Gasta esse tempo nas duas árvores que estão à frente.
+
+@c-camera-match
++ Fotografar já a pensar no 3D :: Fotografa com o telemóvel nivelado, anota a altura e deixa no chão um objeto de tamanho conhecido, como uma folha A4. Tira também uma fotografia da sombra de uma caneta ao alto: diz-te de onde vem a luz.
++ O horizonte diz a altura :: Tudo o que está à altura da câmara fica sobre a linha do horizonte. Se, na foto, o horizonte corta uma pessoa pelos olhos, a câmara estava à altura dos olhos dela. É uma régua escondida em todas as fotografias.
+
+@c-shadow-catcher
++ A sombra também tem cor :: Ao ar livre, com céu azul, a sombra é azulada, porque ainda recebe luz do céu. Uma sombra toda preta parece colada. Compara-a com outra sombra da fotografia e corrige a cor até ficarem da mesma família.
++ Onde o objeto toca no chão :: Há uma linha muito escura e estreita, a sombra de contacto. Sem ela, o objeto flutua, mesmo que o resto esteja certo. Confirma que ele toca mesmo no plano: um milímetro de folga chega para a perder.
+
+@c-compor-foto
++ Pisca os olhos :: Olha para a imagem com os olhos quase fechados. Se o objeto 3D salta, está claro ou escuro demais. Depois vê-a em pequeno e ao contrário. São três testes rápidos que mostram o que já não vês por estares a olhar há uma hora.
++ Estragar um pouco :: Uma fotografia tem pó, arestas gastas e reflexos sujos. Um objeto novo e perfeito parece falso ao lado. Junta um pouco de rugosidade irregular e um bevel. Não é piorar: é pô-lo no mesmo mundo.
+
+@c-12-principios
++ Volume que não muda :: Uma bola que se achata tem de alargar. Se a altura passa para metade, a largura cresce nas outras duas direções cerca de 1,41 vezes, a raiz de dois. Assim o volume fica igual. Sem isso, a bola parece murchar.
++ Uma tampa com personalidade :: A mesma caixa pode saltar com medo ou com alegria. Medo: antecipação longa, salto curto, tampa bem fechada. Alegria: antecipação rápida, salto alto, tampa a bater. Não mudaste o modelo. Mudaste o timing.
+
+@c-storyboard
++ Desenhos maus que servem :: Bonecos de pauzinhos chegam, desde que se perceba o enquadramento. Marca a direção do movimento com uma seta e a duração em segundos. Se um colega conseguir contar a história só com os teus quadrados, está pronto.
++ A linha que não se passa :: Duas personagens a falar: se a câmara fica sempre do mesmo lado da linha que as une, uma olha para a direita e a outra para a esquerda. Se passares para o outro lado, parecem trocar de lugar. Chama-se regra dos 180 graus.
+
+@c-shapekeys
++ Meia cara de cada vez :: Um sorriso guardado inteiro só dá um sorriso. Se separares o lado esquerdo do direito, consegues um meio sorriso, com ironia. Muitas expressões são combinações de poucas formas. Faz as básicas e mistura-as.
++ Um limite no driver :: Uma janela que abre com a posição de um botão não deve abrir mais do que 90°. Um driver obedece sempre, mesmo a valores absurdos. Põe um mínimo e um máximo. Se não o fizeres, alguém vai puxar o botão até ao fim.
+
+@c-gltf
++ Um só ficheiro para o telemóvel :: Um .glb abre-se em páginas web e em muitos visualizadores. O peso conta: com dados móveis, 5 MB já demoram. Quase sempre o que pesa são as texturas. Passar de 4096 para 1024 divide-as por dezasseis.
++ O que não viaja :: Luzes, fundo e efeitos do Compositor não fazem parte do objeto. Quem abrir o modelo vai vê-lo com outra luz. Por isso convém testar os materiais num fundo neutro e não depender de uma lâmpada muito especial.
+
+@c-fbx
++ Uma peça de teste :: Antes de exportar trinta modelos, exporta um cubo de um metro com uma seta a apontar para a frente. Abre-o no motor. Se o tamanho e a direção estão certos, o resto vai atrás. Se não, corriges um, e não trinta.
++ Porque se fala tanto do fator 100 :: O Blender conta em metros e o Unreal em centímetros. Um metro são cem unidades. O FBX leva essa informação consigo. Se escalares o modelo à mão para «corrigir», ficas com duas correções, e o erro aparece mais tarde nas animações.
+
+@c-verificar-export
++ Abrir no computador de outra pessoa :: As texturas aparecem no teu porque a pasta existe lá. Noutro computador ficam cor-de-rosa. Copia o ficheiro para uma pen e abre-o noutro sítio. É o teste mais simples e o que mais vezes falha.
++ Nomes que contam uma história :: «Cubo.017» não diz nada. «SM_Cadeira_Perna» diz o tipo, o objeto e a parte. Num projeto com cem peças, um nome bem feito poupa mais tempo do que qualquer atalho. Escolhe o sistema no primeiro dia.
+
+@c-pinceis
++ Esculpir com os olhos longe :: Afasta a vista até o modelo ter o tamanho de uma moeda. Se a forma já se lê, podes aproximar-te. Quem esculpe sempre de perto faz poros perfeitos numa cabeça torta. Roda também: um perfil bom pode ter uma frente má.
++ Pedra, pano e pele :: Cada matéria tem os seus vincos. A pedra parte em planos e arestas. O pano dobra em linhas que saem de um ponto preso. A pele faz rugas atravessadas ao movimento. Antes de escolher o pincel, olha para uma fotografia do material.
+
+@c-resolucao
++ Porque o Voxel Remesh funde tudo :: Imagina a forma cheia de cubinhos. Onde duas peças se cruzam, os cubos são os mesmos. O programa refaz só a pele de fora. Por isso desaparecem as faces interiores, e também qualquer pormenor mais pequeno do que o cubo.
++ Quando mudar de estratégia :: Se passas mais tempo a lutar com a malha do que com a forma, chegou a hora. Falta definição em todo o lado? Remesh mais fino. Só num sítio? Dyntopo. A forma já está decidida? Retopologia e Multires.
+
+@c-topo-personagem
++ Dobrar o teu próprio dedo :: Olha para o nó do dedo ao dobrar. Por fora a pele estica e por dentro amontoa-se. É por isso que se põem loops dos dois lados da dobra: uns para esticar, outros para juntar. Quem anima muito desenha-os mais juntos por dentro.
++ O teste antes dos pesos :: Seleciona a ponta do braço e roda-a 90° com edição proporcional. Vês logo se a malha aguenta a dobra ou se faz um vinco. É muito mais barato corrigir agora do que depois de pintar os pesos todos.
+
+@c-proporcoes
++ A silhueta em preto :: Pinta a personagem toda de preto e mostra-a a alguém. Percebe-se quem é? As personagens que ficam na memória têm uma forma simples: quadrada, triangular, redonda. Só depois vêm os olhos e a roupa.
++ Mãos e pés maiores :: Em personagens estilizadas, as mãos costumam ser um pouco maiores do que as reais. Veem-se melhor a gesticular. Ao natural, a mão aberta cobre quase toda a cara. Mede a tua e decide quanto queres exagerar, sempre de propósito.
+
+@c-armadura-ik
++ Uma mão na mesa :: Em FK, se mexeres o tronco, a mão sai da mesa e tens de a corrigir em cada fotograma. Em IK, a mão fica e o braço adapta-se. Quando algo tem de ficar no sítio, usa IK. Quando o gesto é livre, FK dá arcos mais naturais.
++ Nomes com lado :: Termina os ossos com .L e .R: «braço.L», «braço.R». O Blender usa isso para copiar poses para o lado contrário e para espelhar pesos. Se só um dos lados tiver nome certo, a colagem espelhada não funciona.
+
+@c-pesos
++ Porque o cotovelo perde volume :: O vértice fica a meio do caminho em linha reta entre as duas posições, e não no arco. Por isso aproxima-se do osso. É como dobrar uma palhinha: a parte de dentro fecha-se. Mais loops repartem o problema por vários sítios.
++ Uma fivela não dobra :: Num cinto, a fivela é de metal e tem de seguir um só osso, com peso 1. Se os pesos forem automáticos, dobra como borracha. O que é rígido pinta-se todo com a mesma cor. Faz uma lista do que na personagem não deve dobrar.
+
+@c-boneco
++ Rápido para ter ideias :: Em vinte minutos podes ter três bonecos com proporções diferentes. Não servem para o filme, mas servem para escolher. Depois de decidires a pose e o corpo, refazes a malha com calma. O Skin é um caderno de esboços.
++ Onde o Skin falha :: Quando três ou mais ramos se juntam no mesmo ponto, como numa mão, a malha pode torcer-se. Afasta um pouco os vértices ou muda a grossura. Dedos muito juntos fundem-se. Para mãos a sério, modela à parte.
+
+@c-animar-personagem
++ O peso está na anca :: Num passo, a bacia desce quando o pé recebe o peso e sobe na passagem. São poucos centímetros. Se a bacia andar em linha reta, a personagem parece deslizar sobre rodas. Anima primeiro a bacia, e só depois as pernas.
++ Cansado, contente, furtivo :: Muda três coisas: a inclinação do tronco, o tamanho do passo e o tempo no chão. Cansado: tronco à frente, passo curto, muito tempo no chão. Contente: tronco direito e subida alta. O ciclo é o mesmo.
+
+@c-rigidos
++ Uma maqueta que cai devagar :: Um dominó de 5 cm cai em décimos de segundo. Se o modelares com 5 m, demora segundos, porque a gravidade é a mesma e a distância é maior. Nos filmes antigos, filmavam-se maquetas em câmara lenta para as fazer parecer grandes.
++ Quando a colisão não precisa de ser igual :: Uma cadeira pode colidir como quatro caixas e uma tábua. Ninguém nota, e a simulação corre muito mais depressa. A forma que se vê e a que bate não têm de ser a mesma. É assim também nos jogos.
+
+@c-passo-bake
++ Uma fotografia por segundo :: Imagina um carro a atravessar uma rua, fotografado uma vez por segundo. Numa foto está antes do sinal, na seguinte está depois. Não viste passar. A simulação tem o mesmo problema: só sabe o que acontece em cada passo.
++ Guardar é também proteger :: Se mudares qualquer valor depois do bake, o que se vê pode já não corresponder às definições. Guarda o ficheiro com o nome da versão antes de repetir. Assim consegues voltar à simulação que estava boa.
+
+@c-tecido
++ Seda e ganga :: A seda faz muitas dobras pequenas; a ganga faz poucas e largas. No Blender, isso está na rigidez e na massa. Mas se a malha tiver poucos vértices, nenhuma das duas faz dobras pequenas: não há onde dobrar.
++ Parar no momento certo :: Uma toalha não precisa de ser animada. Deixa a simulação correr, escolhe o fotograma em que as dobras ficaram bem e aplica. Ficas com uma malha normal, que podes esculpir para corrigir uma dobra teimosa.
+
+@c-compositor
++ Contraste sem perder o preto :: Uma curva em S escurece o que é escuro e clareia o que é claro. Se a puxares demais, as sombras ficam todas iguais e perde-se o pormenor. Procura a zona mais escura da imagem e confirma que ainda se distingue alguma coisa.
++ Brilho só onde há luz :: O Bloom imita o que a luz forte faz numa lente. Só deve aparecer em lâmpadas, reflexos do sol e metais ao rubro. Se a parede branca também brilha, o limiar está baixo. A imagem parece desfocada, e não luminosa.
+
+@c-passes
++ Mudar a cor de um carro no fim :: O cliente quer vermelho em vez de azul, e o render demorou uma noite. Com Cryptomatte, selecionas só a pintura e mudas a cor em segundos. Sem ele, ou repetes tudo, ou recortas à mão, fotograma a fotograma.
++ Porque valores lineares :: No OpenEXR, uma lâmpada pode valer 50, e não só 1. Quando baixas a exposição, aparece pormenor onde antes havia branco. Num JPEG, o que ficou branco está perdido. Por isso se guarda em OpenEXR o que ainda se vai mexer.
+
+@c-sequencer
++ Cortar no movimento :: Um corte nota-se menos se for feito a meio de um gesto: a porta começa a abrir num plano e acaba noutro. O olho segue a ação e não repara na mudança. Um corte entre duas imagens paradas parece um salto.
++ O som chega primeiro :: Se o som do plano seguinte começar uns fotogramas antes da imagem, a passagem fica mais suave. Chama-se corte em J. No Sequencer, basta puxar a strip de som para a esquerda. É um truque pequeno que se ouve em quase todos os filmes.
+
+@c-unreal
++ Uma porta que roda pelo meio :: Se o pivô ficou no centro, a porta gira como numa farmácia. Põe a origem na dobradiça antes de exportar. No Unreal, o pivô é a origem do mundo do Blender, por isso a peça tem de estar lá, encostada.
++ Uma instância, muitas cores :: Um material mestre com parâmetros de cor e rugosidade dá dezenas de instâncias. Mudar uma instância é imediato, porque não obriga a compilar outra vez. Pensa no material como um molde e nas instâncias como peças pintadas.
+
+@c-colisoes
++ Portas que não deixam passar :: Se uma casa inteira tiver uma só colisão convexa, a porta fica tapada: a película estica por cima do buraco. Uma parede com porta precisa de três caixas: a da esquerda, a da direita e a de cima. O vão fica livre.
++ Simplificar também o que se pisa :: Uma escada com colisão degrau a degrau faz a personagem tremer. Muitos jogos usam uma rampa invisível. A pessoa vê degraus e sobe uma rampa. Quem joga não dá por isso, e o movimento fica suave.
+
+@c-lod
++ Quando se troca de um para outro :: Uma cadeira que ocupa metade do ecrã usa o LOD0. A dez metros, ocupa poucos píxeis e o LOD2 chega. Se vires a troca a acontecer, ou o modelo mudou demais de silhueta, ou está a trocar demasiado perto.
++ O que se corta primeiro :: Começa pelo que não se vê: a parte de baixo, o interior, os chanfros pequenos. Depois os cilindros: de 24 lados para 12. A silhueta fica para o fim. Quem corta por igual em todo o lado perde a forma antes do peso.
+
+@c-retopo-auto
++ Digitalizar uma pedra a sério :: Com muitas fotografias à volta de uma pedra, um programa de fotogrametria cria uma malha com milhões de triângulos. É pesada e desarrumada. A retopologia automática e o bake transformam-na numa peça leve com o mesmo aspeto.
++ Quantas faces pedir :: Pede o dobro do que achas que precisas, olha para a silhueta e corta para metade. Se não notares diferença, corta outra vez. É mais rápido do que adivinhar. O número certo é o último antes de o contorno se estragar.
+
+@c-retopo-manual
++ Um número que se possa dividir :: 12 e 16 são boas escolhas para um anel, porque se dividem ao meio duas vezes. Com 13 vértices, não consegues ligar o braço ao ombro sem um triângulo. Conta antes de começar o primeiro anel, e não no terceiro.
++ De 24 para 12 sem triângulos :: Para passar de muitos loops para poucos, há desenhos conhecidos: três quads passam a um, ou dois loops juntam-se num polo. Põe estas passagens em zonas que não dobram, como o meio do antebraço. Guarda uma imagem com as que usas mais.
+
+@c-bake
++ Porque a baixa precisa de quinas certas :: Numa quina viva, os raios de um lado e do outro saem em direções diferentes e deixam uma falha. Um chanfro ou uma costura UV nessa aresta resolve. Se vires uma linha estranha ao longo de uma quina, começa por aí.
++ Fazer o bake com o dobro :: Faz o bake a 4096 e reduz para 2048. Os degraus nas linhas inclinadas ficam mais suaves, porque cada píxel passa a ser a média de quatro. Demora mais, mas só se faz uma vez por peça.
+
+@c-mapas
++ Três mapas numa imagem :: A cor tem três canais: vermelho, verde e azul. Os jogos usam-nos para guardar três imagens a preto e branco: por exemplo, AO, rugosidade e metal. Chama-se ORM. Em vez de três ficheiros, carrega-se um. E é Non-Color, claro.
++ Pó nas covas, brilho nas arestas :: Um mapa de AO diz onde a luz quase não chega. Usado como máscara, põe pó nas covas. Um mapa de curvatura faz o contrário: marca as arestas, onde o uso limpa e gasta. Os dois juntos envelhecem um objeto em minutos.
+
+@c-cdadc
++ A ideia não tem dono :: A lei protege a forma concreta, e não a ideia. Podes fazer a tua cadeira de três pernas depois de veres uma. Não podes copiar o ficheiro nem reproduzir aquele desenho. A fronteira nem sempre é clara: guarda os teus esboços com data.
++ Trabalho feito na escola :: O regulamento da escola ou o contrato do estágio podem dizer alguma coisa sobre o uso dos trabalhos. Pergunta antes. Ser autor não acaba por teres feito a peça numa aula, mas quem a pode mostrar ou vender depende do que ficou escrito.
+
+@c-licencas
++ Livre não é grátis :: «Royalty-free» quer dizer que pagas uma vez e não por cada uso. Não quer dizer que não se paga, nem que podes fazer tudo. Lê se serve para impressão, para venda e para quantas cópias. O nome engana muita gente.
++ Uma lista desde o primeiro dia :: Faz uma folha com o nome do ficheiro, o autor, o endereço e a licença, e preenche-a quando descarregas. Seis meses depois, ninguém se lembra de onde veio uma textura. Se não souberes de onde veio, não a uses.
+
+@c-portefolio
++ A ordem das peças :: Põe a melhor em primeiro e a segunda melhor no fim. Quem vê decide nos primeiros segundos e lembra-se da última. No meio, varia: um objeto, um ambiente, uma personagem. Três peças iguais mostram só uma capacidade.
++ Dizer o que não foi teu :: Se usaste uma textura de outra pessoa ou se o trabalho foi em grupo, escreve-o. Quem contrata pergunta sempre. Ser claro sobre a tua parte vale mais do que parecer que fizeste tudo sozinho.
+
+@c-game-ready
++ Testar no escuro e à luz :: Um normal map pode parecer bem com uma luz e mal com outra. Roda uma luz forte à volta da rocha. Se um relevo parecer afundar quando devia subir, o canal verde está ao contrário. Demora dez segundos e evita uma entrega errada.
++ Variar sem fazer outra :: A mesma rocha rodada e deitada parece outra. Se a base for tão bem feita como o topo, tens três rochas pelo preço de uma. Por isso vale a pena esculpir todos os lados, mesmo os que hoje ficam no chão.
+
+@c-seguranca
++ A regra dos vinte :: A cada 20 minutos, olhar durante 20 segundos para algo a uns 6 metros. É fácil de lembrar e descansa o músculo que foca. Um cartaz na parede do fundo dá um bom alvo. Ninguém perde o fio ao trabalho em 20 segundos.
++ Atalhos poupam o braço :: Quem faz tudo com o rato percorre muitos metros por dia com o pulso. Aprende um atalho novo por semana, dos que usas mais. Além de ser mais rápido, reparte o esforço pelas duas mãos.
+
+@c-gn-campos
++ Uma pergunta que cada ponto responde :: «Qual é a tua altura?» feita a mil pontos dá mil respostas. Um campo é a pergunta, e não a lista. Só se responde quando um nó precisa. Por isso, se mudares a posição antes, as respostas também mudam.
++ Um valor que muda de sítio :: Um número guardado por face, lido nos pontos, tem de ser convertido: cada ponto fica com a média das faces à volta. Se vires valores esbatidos onde esperavas degraus, foi isto. Confirma o domínio com a Spreadsheet.
+
+@c-gn-instancias
++ Mil rochas, uma malha :: Uma rocha com 666 triângulos, mil vezes, são 666 mil no ecrã, mas na memória só está uma. É como um carimbo: guardas o carimbo, e não as marcas. Se realizares as instâncias, passas a guardar as marcas todas.
++ Seguir a inclinação :: Um candeeiro fica a direito mesmo numa encosta, mas uma pedra acompanha o terreno. O nó que distribui os pontos também dá a rotação da superfície. Usa-a nas pedras e ignora-a nos candeeiros. É essa diferença que torna a cena credível.
+
+@c-gn-grupos
++ Pensar em quem vai usar :: Uma cerca com vinte parâmetros assusta. Quais são os três que quase sempre se mudam? Comprimento, altura e distância entre postes. Os outros ficam escondidos lá dentro, com um valor bom. Um grupo bem feito parece simples por fora.
++ Mínimos e máximos :: Se o número de degraus aceitar −3, alguém vai pô-lo. Define um mínimo e um valor inicial em cada entrada. Assim, o objeto aparece logo com bom aspeto quando se junta o modificador, sem ser preciso ler instruções.
+
+@c-gn-zonas
++ Um floco em quatro voltas :: Começa com um triângulo e, em cada volta, põe um triângulo mais pequeno a meio de cada aresta. À quarta repetição já parece neve: 3 arestas passam a 12, 48, 192 e 768. A zona Repeat faz isto com um só conjunto de nós.
++ Quando não precisas de zona :: Se cada cópia só depende do seu número, uma conta chega: X = i × 0,28. A repetição faz falta quando cada passo precisa do resultado do anterior. Pergunta: consigo calcular o décimo sem fazer os nove primeiros?
+
+@c-imp-malha
++ A direção em que se parte :: Uma peça FDM é mais fraca entre camadas. Um gancho impresso de pé parte-se com facilidade; deitado, aguenta mais. Antes de imprimir, pensa de que lado vem a força e roda a peça. O modelo é igual e a resistência muda.
++ Os 45 graus :: Cada camada apoia-se na de baixo. Até cerca de 45°, metade do fio ainda tem onde pousar. Um «Y» imprime-se bem; um «T» precisa de suportes. Muitas vezes, um chanfro por baixo da saliência evita-os e poupa lixar.
+
+@c-imp-unidades
++ Uma peça do tamanho de um grão :: Se o fatiador mostrar um ponto minúsculo, o ficheiro saiu em metros e ele leu milímetros: está mil vezes mais pequeno. Se não couber na mesa, é o contrário. O tamanho do erro diz logo qual foi a causa.
++ Folga entre duas peças :: Um pino de 5 mm não entra num furo de 5 mm: o plástico alarga um pouco. Imprime uma régua de testes com furos de 5,1 a 5,5 mm e vê em qual entra. A folga depende da impressora, e por isso mede-se uma vez em cada uma.
+
+@c-prova-regras
++ Pontos fáceis primeiro :: Nomes certos, escala aplicada e pasta arrumada não dependem de talento e contam. Faz uma lista e confere-a no fim. Muita gente perde aqui o que ganhou numa hora de pormenor que ninguém pediu.
++ Gravar versões :: De meia em meia hora, grava com outro número: prova_01, prova_02. Se o programa fechar ou se estragares a malha, voltas atrás trinta minutos, e não quatro horas. Numa prova, este hábito vale mais do que qualquer modificador.
+
+@c-prova-itens
++ Confirmar por estimativa :: 1200 quads dão mais de 2000 triângulos: se te deu 1280, esqueceste-te de multiplicar por dois. 12 segundos a 25 fps são perto de 300. Antes de escrever a resposta, pergunta se o tamanho dela faz sentido.
++ Ler a unidade pedida :: Pediram segundos, minutos ou fotogramas? MiB ou bytes? Metade dos erros está aqui, com a conta certa. Sublinha a unidade no enunciado e escreve-a no fim da resposta. Se a unidade não bate, a conta também não.

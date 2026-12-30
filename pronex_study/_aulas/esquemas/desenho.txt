@@ -87,3 +87,250 @@ Uma esfera iluminada
 Candeeiro | Sol
 Os raios saem de um ponto | Os raios são paralelos
 As sombras abrem em leque | As sombras vão todas na mesma direção
+
+@c-lh estratos O que se vê acima, na linha e abaixo
+Acima da linha do horizonte | vê-se a face de baixo
+Na linha do horizonte | vê-se só uma linha
+Abaixo da linha do horizonte | vê-se a face de cima
+
+@c-1pf fluxo Um corredor à mão livre
+Linha do horizonte e ponto de fuga | à altura dos olhos
+Retângulo do fundo | pequeno
+Quatro linhas dos cantos | saem do ponto de fuga
+Portas | verticais, cada vez mais juntas
+
+@c-gestalt arvore Como o olho junta as coisas
+Agrupar
+- Proximidade | o que está perto parece do mesmo grupo
+- Semelhança | uma cor repetida liga objetos distantes
+- Continuidade | a linha segue o seu caminho
+- Fecho | completa-se o contorno que falta
+- Pregnância | ganha a forma mais simples
+
+@c-olho lados Dois recetores, dois trabalhos
+Cones | Bastonetes
+Na fóvea, ao centro | Na periferia
+Cor e pormenor | Movimento, sem cor
+Precisam de luz | Veem com pouca luz
+
+@c-cerebro fluxo Da luz ao que se vê
+Olho | cada um vê um pouco diferente
+Nervo ótico | leva sinais elétricos, e não fotografias
+Córtex visual | atrás da cabeça: constrói o que vês
+
+@c-dimensoes arvore Três perguntas sobre uma cor
+Uma cor
+- Cambiante | que família? azul
+- Luminosidade | clara ou escura?
+- Saturação | viva ou acinzentada?
+
+@c-misturas lados Misturar na folha ou no olho
+Mistura subtrativa | Mistura ótica
+As tintas juntam-se | Os pontos ficam lado a lado
+Cada uma absorve mais luz | O olho junta-os à distância
+Fica mais escuro e mais baço | Não escurece tanto
+
+@c-cor-meios lados Por onde se começa
+Meio | Ordem
+Lápis de cor | do claro para o escuro, em camadas leves
+Marcadores | claro primeiro
+Pastel de óleo | do escuro e médio para o claro
+Guache | opaco: corrige-se por cima
+
+@c-2pf fluxo Uma caixa à mão levantada
+Linha do horizonte e aresta próxima | é a mais alta e serve para medir
+Inclinação das arestas | duas de cima, duas de baixo
+Confirmar | prolongadas, encontram-se na linha do horizonte
+Verticais de trás | mais curtas
+
+@c-3pf lados Inclinar a cabeça muda as verticais
+Contrapicado | Picado
+Olhas para cima | Olhas para baixo
+As verticais juntam-se em cima | As verticais juntam-se em baixo
+
+@c-elipses escala Quanto mais longe dos olhos, mais aberta
+À altura dos olhos | Longe da linha do horizonte
+Uma linha | a boca mesmo à frente dos olhos
+Elipse estreita | a boca de um copo, um pouco abaixo
+Elipse mais aberta | a base do mesmo copo
+
+@c-solidos fluxo Uma garrafa, por ordem
+Eixo | vertical
+Alturas onde muda | base, ombro, gargalo, boca
+Larguras | iguais dos dois lados
+Elipses | mais abertas quanto mais longe da linha do horizonte
+Silhueta | tangente às elipses
+
+@c-atmosferica estratos Três planos e o céu
+Céu | mais escuro no alto, mais claro junto ao horizonte
+Fundo | tons claros e próximos, quase sem linha
+Plano intermédio | valores médios, algum pormenor
+Primeiro plano | escuros fortes, textura, linha grossa
+
+@c-ambientes escala Medidas que convém saber de cor
+Mais baixo | Mais alto
+Carro | 1,5 m
+Pessoa | 1,7 m
+Porta | 2 m
+Andar de um prédio | 3 m
+
+@c-canone estratos Oito cabeças, de cima para baixo
+Queixo | 1 cabeça
+Mamilos | 2
+Umbigo | 3
+Púbis | 4: o meio do corpo
+Meio da coxa | 5
+Por baixo do joelho | 6
+Meio da perna | 7
+Chão | 8
+
+@c-estrutura lados Onde cai a linha de gravidade
+Peso | A vertical da fossa jugular cai
+Numa perna | sobre esse pé
+Nas duas | entre os pés
+Fora dos pés | a figura está a cair ou a andar
+
+@c-gesto fluxo Trinta segundos por pose
+Uma curva | para o corpo todo
+Duas inclinações | ombros e ancas
+Uma linha | para cada braço e cada perna
+Parar | virar a folha, sem corrigir
+
+@c-contrastes arvore Os sete contrastes de cor
+Contraste
+- De luz
+-- Claro-escuro
+- De família
+-- Cor em si | cores puras juntas
+-- Quente e frio
+-- Complementares
+- Do olho
+-- Simultâneo | o olho inventa a complementar
+- De peso
+-- Qualidade | saturado contra baço
+-- Quantidade | áreas diferentes
+
+@c-harmonias lados Esquemas do círculo cromático
+Esquema | Que cores
+Monocromático | uma, com várias luminosidades
+Análogo | vizinhas
+Complementar | opostas
+Complementares divididas | uma e as duas vizinhas da oposta
+Tríade | três à mesma distância
+
+@c-aurea fluxo Dividir 21 cm pela secção áurea
+21 ÷ 1,618 | cerca de 13
+Parte maior | 13 cm
+Parte menor | 8 cm
+13 ÷ 8 = 1,625 | muito perto de 1,618
+
+@c-tracados fluxo Usar um traçado numa folha 48 × 32
+Seis quadrados | de 16 cm
+Diagonais | leves
+Elementos principais | nos cruzamentos
+Apagar a estrutura | não se vê no fim
+
+@c-dinamica linha As quatro fases de um lançamento
+1.ª | Preparar
+2.ª | Armar o braço | tensão máxima: é o momento a desenhar
+3.ª | Largar
+4.ª | Acompanhar | já parado, é o menos dinâmico
+
+@c-cabeca estratos A face em três terços iguais
+Do cabelo às sobrancelhas | primeiro terço
+Das sobrancelhas à base do nariz | segundo terço: é a altura das orelhas
+Da base do nariz ao queixo | terceiro terço
+
+@c-retrato lados Cabeça vista de cima e de baixo
+Vista de cima | Vista de baixo
+As linhas da cara curvam para baixo | As linhas da cara curvam para cima
+Vê-se mais crânio | Vê-se menos crânio
+As orelhas sobem em relação aos olhos | As orelhas descem em relação aos olhos
+
+@c-escorco fluxo Uma mão estendida para ti
+Medir | a mão mede tanto como o braço inteiro
+Elipses | punho, cotovelo e ombro
+Sobrepor | a mão tapa o punho, o punho tapa o braço
+Linha | mais forte à frente, mais leve atrás
+
+@c-transf lados Dar o nome à transformação
+O que se vê | Processo
+Maçã com três manchas | simplificação
+Chave do tamanho da folha | ampliação
+Nariz enorme numa figura | acentuação
+Seis tesouras em estrela | rotação com repetição
+
+@c-distorcao dentro Toda a anamorfose é distorção
+Distorção | deforma por uma regra
+Anamorfose | deforma para se ver certa de um só ponto ou num espelho
+
+@c-ilustracao arvore O que a imagem faz ao texto
+Imagem e texto
+- Redundância | mostra o mesmo
+- Complementaridade | acrescenta o que falta
+- Contraponto | diz o contrário
+
+@c-metodo fluxo Do pedido à arte final
+Compreender | briefing, recolha e análise do problema
+Ideias | muitas e pequenas
+Desenvolvimento
+Verificação | se falha, volta-se às ideias
+Arte final
+
+@c-comunicacao lados Corrigir um cartaz confuso
+Defeito | Correção
+Seis tipos de letra | um ou dois: coerência
+Tudo do mesmo tamanho | título muito maior: hierarquia
+Texto cinzento em fundo cinzento | mais escuro: contraste
+Cinco imagens | uma: economia
+
+@c-rgb lados Luz e tinta
+RGB, no ecrã | CMYK, no papel
+Soma luzes | As tintas tiram luz
+As três juntas dão branco | Juntas dão quase preto
+Vermelho e verde dão amarelo | Ciano e amarelo dão verde
+
+@c-pixel lados Píxeis ou contas
+Matricial | Vetorial
+Feita de píxeis | Feita de formas descritas por contas
+Ampliar estraga | Ampliar não estraga
+Fotografia e pintura | Logótipo, pictograma e letra
+
+@c-edicao lados Que formato escolher
+Formato | Serve para
+JPEG | fotografias: perde qualidade, sem transparência
+PNG | ecrã: não perde, com transparência
+TIFF ou PSD | trabalho e gráfica: não perde
+
+@c-signos arvore Três relações de um signo
+Signo
+- Ícone | parece-se: um retrato
+- Índice | ligação física ou consequência: fumo, pegada
+- Símbolo | é por acordo: palavras, bandeira
+
+@c-leitura fluxo Ler uma obra em quatro etapas
+Descrição | o que está lá, sem opinião
+Análise formal | linha, cor, luz, composição
+Interpretação | o que quer dizer, com provas
+Juízo | se resulta, com critérios
+
+@c-hist1 lados Duas maneiras de ver uma obra
+Sincrónica | Diacrónica
+No seu tempo | Comparada com outras épocas
+Quem, para quê, com que ideias | O que mudou e o que ficou
+
+@c-hist2 lados O mesmo cão a correr
+Movimento | Como o desenha
+Cubismo | focinho de perfil, olho de frente, corpo em planos
+Futurismo | dez patas em leque
+Surrealismo | rabiscos livres onde aparece o cão
+
+@x-706-regras soma Como se somam os 200 pontos
+Item obrigatório | 120, conta sempre
+Um dos outros dois | 80, conta só o melhor
+= 200 pontos
+
+@x-706-provas lados Dois itens, dois trabalhos
+Análise | Síntese
+Desenha-se o que se vê | Inventa-se a partir de uma forma dada
+Proporções, luz, valores | A forma de origem tem de se reconhecer

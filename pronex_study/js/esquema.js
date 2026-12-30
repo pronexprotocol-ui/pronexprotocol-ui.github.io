@@ -4,7 +4,7 @@
      g = { t: forma, h: título, m: 1 (letra de código), i: linhas, r: remate }      a forma de cada linha está em _aulas/LEIA-ME.md */
 window.ESQ = (() => {
   // um número não se separa da unidade nem do sinal que o antecede, e «mede-se» não se parte ao meio (9.11)
-  const junta = s => s.replace(/(\d) (?=[€%])/g, '$1\u00a0').replace(/([÷×=≤≥<>−+]|&lt;|&gt;) (?=[\d(])/g, '$1\u00a0').replace(/(?<![\p{L}-])\p{L}{2,8}-(?:se|me|te|nos|lhes?|[oa]s?|l[oa]s?|n[oa]s?)(?![\p{L}-])/gu, '<span class="es-j">$&</span>');
+  const junta = s => s.replace(/(\d) (?=[€%])/g, '$1\u00a0').replace(/(?<![\p{L}\d])([1-3]?\p{Lu}\p{Ll}{1,2}) (?=\d)/gu, '$1\u00a0').replace(/([÷×=≤≥<>−+]|&lt;|&gt;) (?=[\d(])/g, '$1\u00a0').replace(/(?<![\p{L}-])\p{L}{2,9}-(?:se|me|te|nos|lhes?|lh[oa]s?|[oa]s?|l[oa]s?|n[oa]s?)(?![\p{L}-])/gu, '<span class="es-j">$&</span>');
   const T = s => esc(s).split(/`([^`]+)`/).map((x, k) => k % 2 ? '<code>' + x + '</code>' : junta(x)).join(''), dp = '<i class="pxsr">: </i>';
   const nota = n => n ? '<span class="es-t">' + dp + T(n) + '</span>' : '';
   // o nome só se pode tapar quando fica outra pista à vista

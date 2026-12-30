@@ -80,3 +80,803 @@ have, get | a part-time job
 do | volunteer work
 reduce | screen time
 resist | peer pressure
+
+@c-10-4-2 escala Do conselho à proibição
+Só um conselho | É proibido
+You should rest. | conselho
+You don't have to go. | podes ir, mas não precisas
+You have to wear a uniform. | obrigação que vem de fora
+You must be quiet. | obrigação, dita por quem manda
+You mustn't smoke here. | proibido
+
+@c-10-4-3 lados Que futuro escolher
+Situação | Forma
+Decidi agora mesmo | I'll answer it.
+Já estava decidido | I'm going to study medicine.
+Vejo sinais | It's going to rain.
+Está marcado, com hora | I'm meeting Ana at six.
+
+@c-10-4-4 escala Quantos? Quantas vezes?
+Pouco | Tudo
+some, sometimes | alguns, às vezes
+many, often | muitos, muitas vezes
+most, usually | a maioria, quase sempre
+all, always | todos, sempre
+= Se a pergunta sobe um degrau que o texto não subiu, é falsa.
+
+@c-10-5-1 ciclo O que pode acontecer a uma amizade
+Make friends | começa
+Get on well | corre bem
+Fall out | zangam-se
+Make up | fazem as pazes
+
+@c-10-5-2 lados First conditional
+If you join the club | you'll meet people
+Present simple | will + verbo
+A condição | O resultado
+= Will nunca vai na parte do if.
+
+@c-10-5-3 lados A realidade e o que imaginas
+Realidade | Imaginação
+I don't have a dog. | If I had a dog…
+I don't walk every day. | …I would walk every day.
+Present simple | Past simple e would
+
+@c-10-5-4 arvore Que palavra liga?
+Relative pronouns
+- who, that | pessoas
+- which, that | coisas
+- where | lugares
+- whose | posse
+
+@c-10-6-1 lados O linker certo para cada ligação
+Queres | Usa
+Juntar | and, also, too
+Contrastar | but, however, although
+Dar a causa | because, because of
+Dizer a consequência | so
+
+@c-10-6-2 estratos Um e-mail a um amigo, de cima a baixo
+Hi Sam, | cumprimento
+Thanks for your e-mail. | abertura
+Dois parágrafos curtos | o assunto
+Do you like seafood? | uma pergunta ao amigo
+See you soon, | fecho e o teu nome
+
+@c-10-6-3 lados A mesma mensagem, dois registos
+Informal | Formal
+Hi Tom | Dear Mr Silva
+I want to know | I would like to know
+Can you…? | Could you please…?
+Thanks a lot | Thank you very much
+Bye, Love | Yours sincerely
+
+@c-10-6-4 estratos Uma opinião em cinco frases
+Opinião | In my opinion, …
+Razão 1 | Firstly, …
+Razão 2 | Also, …
+Exemplo | For example, …
+Fecho | That is why …
+
+@c-11-1-1 fluxo Causa, efeito, solução
+Cause | people cut down forests
+Effect | animals lose their habitat
+Solution | we should protect and replant
+
+@c-11-1-2 lados Third conditional: do que foi ao que podia ter sido
+O que aconteceu | O que não aconteceu
+The factory didn't clean the water. | If the factory had cleaned the water…
+The fish died. | …the fish wouldn't have died.
+
+@c-11-1-3 lados Dois tempos na mesma frase
+Condição | Resultado
+Passado: If I had taken the bus | agora: I would be there now
+Sempre: If I weren't afraid of heights | passado: I would have climbed the tower
+
+@c-11-1-4 fluxo Eliminar opções
+Diz mais do que o texto? | always onde o texto diz often: fora
+É de outro parágrafo? | fora
+É verdade, mas não está lá? | fora
+A que fica | confirma com a frase
+
+@c-11-2-1 fluxo Contar uma campanha
+Problem | too much food is thrown away
+Action | we launched a campaign
+Aim | to raise awareness
+Result | over 500 students signed
+
+@c-11-2-2 lados O be muda, o particípio não
+Tempo | Passiva
+Present continuous | is being built
+Present perfect | has been signed
+Past perfect | had been sold
+Future | will be announced
+Modal | should be banned
+
+@c-11-2-3 lados Quem pegou na tesoura?
+I cut my hair. | I had my hair cut.
+Fui eu | Foi o cabeleireiro
+Verbo + objeto | have + objeto + particípio
+
+@c-11-2-4 arvore Para que foi escrito?
+Purpose
+- To inform | datas, nomes, números
+- To persuade | should, sign now
+- To criticise | unfortunately, fails to
+- To entertain | faz rir ou sonhar
+
+@c-11-3-1 lados Palavras que se confundem
+Palavra | O que é
+receipt | talão de compra
+recipe | receita de cozinha
+prescription | receita do médico
+advert | um anúncio
+advertising | a atividade
+
+@c-11-3-2 frase popular + ity = popularity
+The | pede um nome
+popular | a palavra dada: adjetivo
+ity | faz o nome
+of online shops | confirma: nome antes de of
+
+@c-11-3-3 lados Dois pares das compras
+Expressão | Quer dizer
+It fits. | é o meu tamanho
+It suits you. | fica-te bem
+go shopping | passear pelas lojas
+do the shopping | as compras da casa
+
+@c-11-3-4 arvore Como convence um anúncio
+Techniques
+- Urgency | Only 3 left!
+- Numbers | 9 out of 10
+- Comparison | whiter than ever
+- Celebrities | alguém conhecido
+
+@c-11-4-1 fluxo De candidato a empregado
+Apply for a job | candidatar-se
+Have an interview | ir à entrevista
+Be hired | ser contratado
+Get promoted | ser promovido
+Retire | reformar-se
+
+@c-11-4-2 linha Três tempos na mesma linha
+Antes de outro passado | Past perfect | The interview had started when I arrived.
+Até agora | Present perfect continuous | I've been working here for two years.
+Até uma data futura | Future perfect | By June, I will have finished.
+
+@c-11-4-3 lados O mesmo sentido, mais formal
+Phrasal verb | Formal
+fill in | complete
+turn down | reject
+carry out | conduct
+set up | establish
+look for | seek
+give up | abandon
+
+@c-11-4-4 estratos Uma carta de candidatura
+Dear Ms Brown, | a quem
+I am writing to apply for … | objetivo
+Porque sou adequado | experiência e línguas
+I am available from … | disponibilidade
+I look forward to hearing from you. | fecho
+
+@c-11-5-1 fluxo Da ideia ao ato
+Stereotype | uma ideia feita
+Prejudice | uma atitude
+Discrimination | um ato
+
+@c-11-5-2 lados Um passo atrás no tempo
+Direct speech | Reported speech
+present | past
+past, present perfect | past perfect
+will | would
+can | could
+tomorrow | the next day
+
+@c-11-5-3 lados Relatar o que não é uma afirmação
+Alguém disse | Relatas
+Where do you live? | She asked me where I lived.
+Are you hungry? | He asked if I was hungry.
+Don't use your phone! | She told us not to use our phones.
+
+@c-11-5-4 fluxo A que se refere «this»?
+Volta à frase anterior | many immigrants open small shops
+Singular ou plural? | this é singular
+Uma palavra ou uma ideia? | shops é plural: não serve
+Resposta | a ideia toda: they open small shops
+
+@c-11-6-1 lados O que vem depois de cada linker
+Linker | A seguir
+although, even though | sujeito + verbo
+despite, in spite of | nome ou -ing
+however, nevertheless | frase nova, com vírgula
+whereas, while | sujeito + verbo, a comparar
+
+@c-11-6-2 estratos Uma reclamação curta
+Objetivo | I am writing to complain about …
+Situação | Unfortunately, they stopped working …
+Pedido | I would be grateful if …
+Fecho | I look forward to your reply.
+
+@c-11-6-3 estratos Um texto de opinião por partes
+Introduction | assunto e posição
+Body | uma ideia por parágrafo, com exemplo
+Counter-argument | Some people argue that… However, …
+Conclusion | retoma, sem novidades
+
+@c-11-6-4 linha Vinte e oito minutos para escrever
+3 minutos | Planear | posição, dois argumentos, exemplos
+20 minutos | Escrever
+5 minutos | Rever | com a tua lista de erros
+
+@c-11-7-1 fluxo Que palavra falta?
+She is interested ___ working | lê a frase toda
+Que tipo? | uma preposição
+Quem a pede? | interested
+in | e depois vem -ing: bate certo
+
+@c-11-7-2 fluxo Pôr três frases por ordem
+A small cinema closed last year. | apresenta
+Residents raised money to save it. | it é o cinema
+As a result, it reopened in May. | é a consequência
+
+@c-11-7-3 fluxo Do parágrafo ao título
+O parágrafo | rents have doubled and students share rooms
+Três palavras tuas | housing is expensive
+O título | The cost of a place to live
+= «Shared interests» repete share, mas fala de outra coisa.
+
+@c-11-7-4 lados Parecem português e não são
+Inglês | Quer dizer
+actually | na verdade
+eventually | por fim
+sensible | sensato
+pretend | fingir
+library | biblioteca
+
+@c-12-1-1 lados A mesma coisa, dois nomes
+British | American
+flat | apartment
+lift | elevator
+holiday | vacation
+pavement | sidewalk
+crisps | chips
+
+@c-12-1-2 lados A mesma palavra, duas ortografias
+British | American
+colour | color
+centre | center
+travelled | traveled
+defence | defense
+programme | program
+
+@c-12-1-3 lados O mesmo verbo, dois sentidos
+-ing | to + verbo
+stop smoking: deixar de fumar | stop to smoke: parar para fumar
+remember locking: lembro-me de ter trancado | remember to lock: não me esquecer
+try doing: experimentar | try to do: esforçar-se
+
+@c-12-1-4 lados Até onde se pode concluir
+O texto permite | Vai longe demais
+Falam das duas formas à vontade | Preferem o inglês padrão
+Basta juntar duas pistas | Precisa de algo que não está lá
+
+@c-12-2-1 lados Uma ideia, duas classes
+Nome | Adjetivo
+freedom | free
+equality | equal
+justice | just
+dignity | dignified
+
+@c-12-2-2 frase O artigo 1, por partes
+All human beings | sem exceções
+are born | não é um prémio
+free and equal | liberdade e igualdade juntas
+in dignity and rights | valor e proteção
+
+@c-12-2-3 escala Quanta certeza tens?
+De certeza que não | De certeza que sim
+He can't be at home. | impossível
+He might be at home. | talvez
+He must be at home. | não vejo outra explicação
+
+@c-12-2-4 lados O que entra num resumo
+Entra | Fica de fora
+A ideia de cada parágrafo | Exemplos e números menores
+Palavras tuas | Frases copiadas
+The writer argues… | I think…
+
+@c-12-3-1 fluxo O dia da eleição
+Campaign | she is running for mayor
+Polling station | onde se vota
+Ballot paper | o boletim
+Turnout | quantos foram votar
+Majority | quem ganhou, e por quanto
+
+@c-12-3-2 lados Que infinitivo depois de «is said»
+Quando | Forma
+Agora ou sempre | He is said to be ill.
+A decorrer | They are said to be working.
+Antes | She is said to have left.
+
+@c-12-3-3 lados Quem está a falar?
+Os outros | O autor
+critics say, according to | I believe, clearly, should
+supporters claim | sem «alguém diz»
+Muitas vezes antes de but | Muitas vezes depois de but e yet
+
+@c-12-3-4 fluxo Uma réplica completa
+Ouvir | That's true to some extent.
+Limitar | However, not everyone can afford it.
+Provar | In my town, for example…
+Devolver | Don't you think so?
+
+@c-12-4-1 arvore Palavras para uma crítica
+A review
+- Good | gripping, moving, original, witty
+- Bad | predictable, slow, overrated
+- Mixed | ambitious, uneven
+
+@c-12-4-2 lados Quem causa e quem sente
+-ing | -ed
+Causa | Sente
+The lesson is boring. | I'm bored.
+The plot is confusing. | I'm confused.
+
+@c-12-4-3 fluxo Descobrir o tom de uma frase
+brilliant opening | elogia o início
+never lives up to | não está à altura
+Sadly | lamenta
+Tom | disappointed
+
+@c-12-4-4 estratos Uma crítica em quatro parágrafos
+Título e o quê | género, realizador
+História | no presente, sem o fim
+O melhor e o pior | acting, plot, music
+A quem recomendo | I would recommend it to…
+
+@c-x1-1 lados «When the guests arrived…»
+Continuação | Quando se jantou
+we had dinner | depois de chegarem
+we were having dinner | já estávamos a meio
+we had had dinner | já tínhamos acabado
+
+@c-x1-2 lados A base decide a forma
+Base | Forma
+Previsão, opinião | will
+Sinais à vista, intenção | going to
+Combinação | present progressive
+Anúncio oficial | be to
+Já a seguir | be about to
+
+@c-x1-3 escala Quanta certeza sobre o passado
+De certeza que não | De certeza que sim
+can't have | impossível
+might have | talvez
+should have | era de esperar
+must have | a única explicação
+
+@c-x1-4 escala Da cautela à força
+Cauteloso | Forte
+may suggest | uma pista
+suggests | há algum apoio
+shows | há prova
+proves | quase nunca se pode dizer
+
+@c-x1-5 lados Maneiras de dizer «se»
+Forma | Uso
+But for the mistake | se não fosse isso
+Provided that | só com essa condição
+Had it not been for | formal, sobre o passado
+If they had invested, they would be rich now | passado com efeito agora
+
+@c-x1-6 lados Que tempo depois de wish
+Lamentas | I wish…
+Não saber, agora | I knew
+Não ter estudado | I had studied
+Que alguém não oiça | you would listen
+Não conseguires | I could
+
+@c-x2-1 lados Da ativa à passiva, sem perder nada
+Ativa | Passiva
+Nobody has accounted for the money. | The money has not been accounted for.
+They made us wait. | We were made to wait.
+They let us go. | We were allowed to go.
+
+@c-x2-2 lados Mandar, sofrer, convencer
+Frase | Sentido
+She had it repaired. | mandou arranjar
+He had it stolen. | aconteceu-lhe
+I got them to help. | convenci-os
+
+@c-x2-3 lados O verbo escolhe o que vem a seguir
+Verbo | Padrão
+suggest, admit, deny | -ing, ou that…
+refuse, offer, promise | to + verbo
+warn, remind, advise | alguém + to + verbo
+accuse of, blame for | -ing
+explain, mention | algo to alguém
+
+@c-x2-4 lados O verbo que relata também opina
+Verbo | O que mostra
+state, report | é neutro
+claim, allege | não garante
+admit, concede | custou a dizer
+refute | prova que é falso
+
+@c-x2-5 lados Com the e sem the
+Sem artigo | Com the
+She is in hospital: está doente | I went to the hospital: fui visitar
+Unemployment is rising | The unemployment of the 1930s
+Mount Everest, Lake Geneva | the Thames, the Azores
+
+@c-x2-6 lados De dois ou de muitos
+De dois | De três ou mais
+both | all
+either | any
+neither | none
+each | each, every
+
+@c-x3-1 fluxo Desfazer uma cadeia de nomes
+staff training programme evaluation report | o núcleo é o último
+a report | é um relatório
+on the evaluation | sobre a avaliação
+of the staff training programme | do programa de formação
+
+@c-x3-2 lados Duas vírgulas mudam quantos são
+Sem vírgulas | Com vírgulas
+Só alguns | Todos
+who, which ou that | who, which; nunca that
+O relativo às vezes cai | O relativo fica
+
+@c-x3-3 lados O verbo que vai com cada nome
+Verbo | Nome
+make | a decision
+do | research
+cause | damage
+draw | a conclusion
+raise | a question
+meet | a deadline
+
+@c-x3-4 frase Indistinguishable, em três peças
+in | não
+distinguish | distinguir
+able | que se pode
+
+@c-x3-5 escala Do informal ao pomposo
+À vontade | Em excesso
+get | conversa
+obtain | formal, com medida
+be in receipt of | pomposo: atrapalha
+
+@c-x3-6 lados Trocar o vago pelo preciso
+Vago | Preciso
+thing | factor, issue
+big | substantial, considerable
+get | obtain
+show | indicate, demonstrate
+make up | constitute, account for
+
+@c-x4-1 fluxo Escolha múltipla sem cair no distrator
+Ler a pergunta
+Encontrar o passo
+Responder por palavras tuas
+Só depois, as opções
+Confirmar | sublinha a prova
+
+@c-x4-2 arvore Esqueletos de um texto
+Text structures
+- Problem, solution
+- Claim, counter-claim, response
+- Then, now
+- General, particular
+
+@c-x4-3 fluxo Encontrar a frase-tópico
+Três pormenores | casas pequenas, solidão, contas de luz
+O que têm em comum? | custos escondidos
+A frase | Remote work has not benefited everyone equally.
+
+@c-x4-4 lados Duas maneiras de organizar a Part 1
+Texto a texto | Ponto a ponto
+Um parágrafo para cada texto | Um parágrafo para cada ideia
+Mais fácil | Mais coeso
+
+@c-x5-1 frase Uma inversão, peça a peça
+Never | a negativa vai para o início
+have | o auxiliar
+I | o sujeito
+seen | o verbo
+such a view. | o resto fica igual
+
+@c-x5-2 lados Pôr a força no princípio
+Ordem normal | Com destaque
+The demand was so great that… | So great was the demand that…
+The demand was so great that… | Such was the demand that…
+The old town lay beyond the river. | Beyond the river lay the old town.
+
+@c-x5-3 frase Uma it-cleft por dentro
+It was | sempre no singular
+Ana | o foco: ela, e não o gestor
+who | ou that
+found the mistake. | o que já se sabia
+
+@c-x5-4 frase Uma wh-cleft por dentro
+What the government needs to do | cria a expectativa
+is | a ponte
+reduce delays. | a novidade, no fim
+
+@c-x5-5 lados A palavra que evita repetir
+Em vez de repetir | Usa
+a red car: contável | the red one
+the climate of the south | that of the south
+the wages in the country | those in the country
+leave: ação deliberada | he did so
+that it rains | I hope so; I hope not
+
+@c-x5-6 lados Concordar com o auxiliar certo
+Alguém diz | Concordas
+I like it. | So do I.
+I've finished. | So have I.
+I can't swim. | Neither can I.
+I didn't go. | Nor did I.
+
+@c-x6-1 lados O verbo vira nome e pede preposição
+Verbo | Nome
+rise | a rise in
+demand | a demand for
+solve | a solution to
+affect | the effect on
+refuse | a refusal to
+
+@c-x6-2 lados Devolver a vida ao verbo
+Abafado | Direto
+conduct an investigation into | investigate
+make a decision | decide
+give consideration to | consider
+
+@c-x6-3 frase Um conjuntivo por dentro
+The report recommends | o verbo que o pede
+that the council | o sujeito
+close | sem -s, para todos
+the road.
+
+@c-x6-4 lados Expressões que não mudam
+Expressão | Quer dizer
+be that as it may | seja como for
+come what may | aconteça o que acontecer
+if need be | se for preciso
+to all intents and purposes | na prática
+
+@c-x6-5 lados Quem olhava pela janela?
+Errado | Certo
+Looking out of the window, the storm approached. | Looking out of the window, we saw the storm.
+A tempestade não olha | Quem olha é we
+
+@c-x6-6 lados Quatro maneiras de dizer «embora»
+Forma | Exemplo
+despite + -ing | Despite being tired, she finished.
+adjetivo + as | Tired as she was, she finished.
+much as | Much as I respect him, …
+however + adjetivo | However hard they worked, …
+
+@c-x7-1 lados Desmentir não é comparar
+On the contrary | In contrast
+O que se disse é falso | As duas coisas são verdade
+He isn't lazy; on the contrary, he works hard. | One is quiet; in contrast, the other is loud.
+
+@c-x7-2 fluxo Aliviar um parágrafo
+The plan is cheap. Moreover, it is quick. However, it is risky. | três frases, dois marcadores
+O que têm em comum? | é sempre the plan
+The plan is cheap and quick, but risky. | a mesma lógica, sem andaimes
+
+@c-x7-3 lados O que dizem e o que querem dizer
+Idiom | Sentido
+a red herring | uma pista falsa
+on the cards | provável
+in the red | com dívidas
+foot the bill | pagar a conta
+be in two minds | estar indeciso
+
+@c-x7-4 lados Dizer sem dizer
+Figura | Exemplo
+Litotes | not unsuccessful
+Metáfora escondida | attack a claim
+Eufemismo | pass away
+
+@c-x7-5 lados Onde vai o pronome
+Separa-se | Não se separa
+fill it in | look into it
+put it off | look for it
+in é partícula | into é preposição
+
+@c-x7-6 arvore Um verbo, quatro sentidos
+Pick up
+- Ir buscar | I'll pick you up at six.
+- Aprender sem estudar | She picked up some Greek.
+- Melhorar | Sales have picked up.
+- Apanhar uma doença | He picked up a cold.
+
+@c-x8-1 lados Vizinhas, e não iguais
+Palavra | O que acrescenta
+glance | rápido
+stare | fixo
+glare | com raiva
+peer | com esforço
+
+@c-x8-2 lados A mesma notícia, duas palavras
+A favor | Contra
+reform | cuts
+investment | spending
+gathered to defend | disrupted traffic
+activist | extremist
+
+@c-x8-3 lados O acento muda com a classe
+Nome | Verbo
+PROtest | proTEST
+REcord | reCORD
+INcrease | inCREASE
+
+@c-x8-4 lados Uma frase, quatro sentidos
+Acento em | Quer dizer
+I didn't say she stole it. | «I»: foi outra pessoa que disse
+«say» | dei a entender
+«she» | foi outro
+«stole» | talvez tenha pedido emprestado
+
+@c-x8-5 fluxo As três peças de um argumento
+Grounds | sales rose after the campaign
+Warrant | nothing else could have raised them
+Claim | the campaign worked
+= É no warrant, quase sempre escondido, que se ataca.
+
+@c-x8-6 fluxo Conceder sem perder a posição
+Conceder | It is true that…
+Limitar | This, however, applies only to…
+Voltar | The central point remains…
+
+@c-x9-1 arvore Três maneiras de parafrasear a sério
+Paraphrase
+- Mudar a classe | rose sharply: a sharp rise
+- Mudar a estrutura | duas frases numa só
+- Generalizar | floods, droughts, storms: extreme weather
+
+@c-x9-2 lados Lista ou síntese?
+Lista | Síntese
+The first text says… The second says… | While B questions the cost, A shows…
+Um texto de cada vez | As ideias, frente a frente
+
+@c-x9-3 arvore O que avaliam no teu texto
+Writing
+- Content | todos os pontos
+- Communicative Achievement | registo e efeito
+- Organisation | como se liga
+- Language | variedade e correção
+
+@c-x9-4 estratos As pontas de um ensaio
+Tema | tourism in small towns
+Tensão | income versus daily life
+Corpo | os pontos dos dois textos
+Pesar | the gains are real, but short-lived
+Decidir | limits, rather than bans
+
+@c-x9-5 lados Relatório ou crítica?
+Report | Review
+Secções com título | Um título com gancho
+Impessoal, com dados | Avaliação precisa
+It is recommended that… | For anyone who…
+
+@c-x9-6 lados Artigo ou carta formal?
+Article | Formal letter
+Título que intriga | Dear Sir or Madam
+Uma cena de abertura | O motivo, logo
+A tua voz | Duas razões com prova
+Um final que fica | Um pedido concreto
+
+@c-x10-1 lados Cortar sem perder
+Comprido | Conciso
+in spite of the fact that | although
+at this point in time | now
+due to the fact that | because
+there are many people who | many people
+
+@c-x10-2 lados Três maneiras de separar duas frases
+Forma | Exemplo
+Ponto | It was late. We left.
+Ponto e vírgula | It was late; we left.
+Conector | It was late, so we left.
+= Só com vírgula é um comma splice.
+
+@c-x10-3 lados Quem conta a história?
+Narrador | O que sabe
+First person | só o que viveu
+Third limited | o que passa numa cabeça
+Omniscient | tudo
+Unreliable | não se pode confiar
+
+@c-x10-4 linha As três partes do Speaking
+Part 1 | Perguntas | 2 minutos
+Part 2 | Imagens e decisão a dois | 4 minutos
+Part 3 | Dois minutos sozinho e discussão
+
+@c-x10-5 fluxo Fazer crescer um «yes»
+Yes. | resposta mínima
+mainly because it helps me switch off | razão
+I'm hopeless at desserts, though. | contraste
+
+@c-x11-1 lados A coisa que faz o mesmo papel
+Em Portugal | Em inglês
+propinas | tuition fees
+Câmara Municipal | town council
+Multibanco | cash machine, ATM
+Finanças | tax office
+
+@c-x11-2 fluxo Explicar a quem não sabe
+Quem vai ler? | alguém de 14 anos
+Precipitation deficits have intensified wildfire risk. | o original
+O que quer dizer? | choveu pouco e arde mais
+It has rained much less, so fires spread more easily. | a tua versão
+
+@c-x11-3 lados Lend ou borrow?
+lend | borrow
+Empresto a alguém | Peço emprestado
+Could you lend me your notes? | Can I borrow your notes?
+Quem dá faz a ação | Quem recebe faz a ação
+
+@c-x11-4 ciclo Corrigir três erros de cada vez
+Junta os textos corrigidos
+Escolhe três erros | os mais repetidos
+Procura só esses | antes de entregar
+Quando desaparecem | escolhe outros três
+
+@c-x12-1 escala A escala do exame C2 Proficiency
+180 | 230
+180 a 199 | certificado de nível C1
+200 a 230 | certificado C2: A, B ou C
+
+@c-x12-2 lados O que pede cada parte
+Parte | Pede
+Part 2 | uma só palavra
+Part 3 | classe, sentido, plural, negativa
+Part 4 | 3 a 8 palavras, com a palavra dada
+Part 6 | encaixar nos dois lados
+
+@c-x12-3 frase REASON passa a unreasonable
+un | sentido negativo
+reason | a palavra dada
+able | faz o adjetivo
+
+@c-x12-4 frase A palavra dada é MEANT
+She | o sujeito mantém-se
+can't have | certeza de que não, no passado
+meant | a palavra dada
+to offend you. | mean pede to
+
+@c-x13-1 frase PENETRATE passa a impenetrable
+im | não, antes de p
+penetr | a raiz
+able | que se pode
+
+@c-x13-2 frase A palavra dada é CAME
+His resignation | o verbo resigned virou nome
+came | a palavra dada
+as a surprise | um ponto
+to everyone. | outro ponto
+
+@c-x13-3 arvore A família de ACCESS
+Access
+- accessible | adjetivo
+- inaccessible | adjetivo, sentido negativo
+- accessibility | nome
+
+@c-x13-4 frase A palavra dada é COMMON
+The new manager has | o tempo mantém-se
+little | dá a ideia de muito diferente
+in common | a expressão pedida
+with the old one. | e a preposição dela
+
+@x-550-simulada lados O que pede cada parte da prova
+Parte | O que pede
+A | ouvir e escolher
+B | completar, ligar parágrafos, encontrar sinónimos
+C | um e-mail e um texto de opinião

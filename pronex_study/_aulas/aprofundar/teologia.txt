@@ -49,3 +49,295 @@
 @c-poeticos
 + Um poema de A a Z :: O Salmo 119 tem 22 partes, uma por letra do alfabeto hebraico, e em cada uma todos os versículos começam por essa letra. Perde-se na tradução. É como dizer: do princípio ao fim, não falta nada.
 + Um livro de amor :: O Cântico dos Cânticos é poesia de amor entre um homem e uma mulher, com corpo e desejo. Durante séculos leu-se sobretudo como imagem de Deus e do seu povo. Hoje, muitos aceitam as duas leituras: o amor humano é bom em si e pode apontar para mais longe.
+
+@c-profetas
++ Um profeta que não queria acertar :: Jonas anuncia que Nínive será destruída em quarenta dias. A cidade arrepende-se e não acontece nada. Falhou a profecia? Segundo o próprio livro, cumpriu o que queria: mudar as pessoas. Um aviso serve para que aquilo que anuncia não chegue a acontecer.
++ Antes de saltar para o fim dos tempos :: Pega num texto de Amós sobre balanças falsas e pobres vendidos por um par de sandálias. Pergunta primeiro quem estava a ouvir e o que devia mudar nessa semana. Quase todos os profetas falam mais de injustiça do que de futuro.
+
+@c-contexto-nt
++ Publicanos e zelotas à mesma mesa :: Entre os doze havia Mateus, que cobrava impostos para Roma, e Simão, a quem chamavam o Zelota. Um vivia do sistema e o outro tinha um nome ligado à resistência. Saber quem eram faz a refeição deles parecer muito mais estranha.
++ Porque se escreveu em grego? :: Em casa, na Galileia, falava-se sobretudo aramaico. Mas uma carta em grego koinē podia ser lida em Corinto, em Éfeso e em Roma sem tradução. Escolheu-se a língua que chegava a mais gente, como hoje se escolhe muitas vezes o inglês.
+
+@c-evangelhos
++ A mesma cena, dois pormenores :: O batismo de Jesus vem em Mateus, Marcos e Lucas. Só Lucas diz que ele estava a orar. Lucas repete essa nota noutros momentos importantes. Compara lado a lado e pergunta o que cada um acrescenta: é aí que se ouve a voz do autor.
++ João não conta tudo :: João não relata a instituição da Ceia, mas conta a lavagem dos pés, que os outros não têm. No fim, avisa que ficou muita coisa por escrever e diz para que escreveu: para que creiam (Jo 20.30-31). Cada Evangelho escolhe.
+
+@c-epistolas
++ Ouvir metade de um telefonema :: «Quanto ao que me escrevestes», diz Paulo em 1Co 7.1. A carta deles perdeu-se. Temos de reconstruir as perguntas a partir das respostas. Por isso, uma frase estranha pode ser uma citação do que os coríntios diziam, e não a opinião de Paulo.
++ Uma carta sobre uma só pessoa :: Filémon tem 25 versículos e trata de Onésimo, um escravo que fugiu ou se afastou do dono. Paulo pede que o receba «como irmão amado». É pequena, pessoal, e mostra como a fé mexe com uma relação concreta.
+
+@c-apocalipse
++ Sete candeeiros :: João vê sete candeeiros e o próprio texto explica: são sete igrejas (Ap 1.20). Quando há chave no livro, usa-se essa. Quando não há, procura-se primeiro no Antigo Testamento. As notícias de hoje vêm em último lugar, ou não vêm.
++ Ler em voz alta :: O livro começa com uma bênção para quem o lê e para quem o ouve (Ap 1.3). Foi feito para ser escutado de seguida, numa reunião. Experimenta ouvir os capítulos 4 e 5 sem parar: percebe-se o ambiente antes de se perceberem os pormenores.
+
+@c-etica
++ Quando as três não concordam :: Um amigo pede-te que digas à mãe dele que esteve contigo. O dever diz que não se mente. O resultado parece bom para ele. A virtude pergunta que tipo de amigo queres ser. O caso só é difícil porque as três perguntas puxam para lados diferentes.
++ A regra de ouro tem uma armadilha :: «Faz aos outros o que queres que te façam» falha se pensares só nos teus gostos. Tu adoras festas-surpresa; a tua amiga detesta. A regra pede que te ponhas no lugar dela, com o que ela sente, e não que lhe dês o que tu querias.
+
+@c-consciencia
++ Comer ou não comer :: Em Roma, uns comiam de tudo e outros só legumes. Paulo não diz quem tem razão antes de dizer outra coisa: quem come não despreze, quem não come não julgue (Rm 14.3). O problema maior não era a comida. Era o que faziam uns aos outros.
++ Objeção de consciência :: Um médico pode recusar-se a praticar um ato que considera errado, dentro do que a lei prevê. Não pode impedir que outro o faça nem deixar o doente sem resposta. A liberdade de um tem de caber ao lado dos direitos do outro.
+
+@c-amor
++ Trocar a palavra pelo nome :: Lê 1Co 13.4-7 e, em vez de «o amor», põe o teu nome: «a Rita é paciente, a Rita não se irrita». Onde custa a dizer, encontraste trabalho. O exercício é antigo e mostra que Paulo descreve atitudes, e não um sentimento.
++ Consentir não é ficar calado :: Quem não diz nada pode estar com medo ou sem saber como sair. Consentir é querer, saber o que se aceita e poder mudar de ideias. Perguntar não estraga o momento: mostra respeito. Se tens de insistir, a resposta já foi dada.
+
+@c-casamento
++ Uma pergunta com ratoeira :: Em Mateus 19, perguntam a Jesus se é lícito divorciar-se «por qualquer motivo». Havia escolas judaicas que discutiam isso. Em vez de escolher uma, ele volta ao princípio, ao Génesis. Conhecer a discussão da época ajuda a perceber a resposta.
++ Descrever não é aprovar :: A Bíblia conta que Jacob teve filhos de quatro mulheres e não esconde o sofrimento que isso trouxe à família. Contar uma coisa não é recomendá-la. Antes de usares uma história como regra, pergunta se o texto a apresenta como modelo.
+
+@c-atributos
++ Pode Deus fazer um quadrado redondo? :: A resposta clássica é que não, e que isso não o limita. «Quadrado redondo» não descreve coisa nenhuma: são palavras que se anulam. Omnipotência quer dizer poder fazer tudo o que é possível e conforme ao seu carácter.
++ Santidade não é só distância :: Em Isaías 6, a santidade de Deus assusta. Em Oseias 11.9, é a razão para não destruir: «sou Deus e não homem, o Santo no meio de ti». A mesma palavra serve para dizer que ele é diferente de nós até na maneira de perdoar.
+
+@c-trindade
++ Uma cena com os três :: No batismo de Jesus, o Filho está na água, o Espírito desce e o Pai fala do céu (Mt 3.16-17). Se fossem uma só pessoa com três papéis, seria difícil explicar a cena. É por isso que se cita tantas vezes contra o modalismo.
++ Um termo que não está na Bíblia :: «Trindade» foi usada por Tertuliano, por volta do ano 200, para juntar numa palavra o que os textos dizem. Uma palavra nova não é, por si, uma ideia nova. O que se discute é se resume bem os dados.
+
+@c-cristo
++ Cansado e a acalmar o mar :: Em Marcos 4, Jesus adormece no barco e, pouco depois, manda calar o vento. Quem adormece cansado é humano. Quem dá ordens ao mar faz o que o Antigo Testamento atribui a Deus. Marcos põe as duas coisas na mesma página, sem explicar.
++ Porque se escreveu pela negativa? :: Calcedónia diz «sem confusão, sem mudança, sem divisão, sem separação». São quatro avisos, como barreiras numa estrada. Não explicam como as duas naturezas se unem: dizem por onde não se deve ir. É um texto de limites.
+
+@c-cruz
++ Aslan e o resgate :: Em O Leão, a Feiticeira e o Guarda-Roupa, C. S. Lewis faz o leão morrer no lugar de um rapaz e depois vencer a morte. A história mistura resgate, substituição e vitória. Também no Novo Testamento as imagens aparecem juntas, muitas vezes no mesmo parágrafo.
++ O que falta a cada uma :: Se a cruz fosse só exemplo de amor, porque seria necessária? Se fosse só um castigo transferido, onde ficava o amor do Pai? Pergunta a cada teoria o que explica bem e o que deixa de fora. As críticas mais úteis nascem assim.
+
+@c-teologia
++ A mesma página, cinco perguntas :: Diante de Lucas 15, a exegética pergunta o que quer dizer «caindo em si». A bíblica, porque Lucas gosta tanto de perdidos. A histórica, como foi lida ao longo dos séculos. A sistemática, o que diz do arrependimento. A prática, como receber quem volta.
++ Estudar sem crer? :: Pode ensinar-se história das religiões sem ter nenhuma. A teologia, no sentido de Anselmo, parte da fé e procura percebê-la. Os dois estudos usam muitas das mesmas ferramentas. É honesto dizer de que lado se escreve.
+
+@c-credos
++ Porque aparece Pilatos? :: O Credo Apostólico fala de Jesus, de Maria e de Pôncio Pilatos. O governador está lá para prender a fé a uma data e a um lugar: isto aconteceu quando ele mandava na Judeia. É uma nota de história no meio de uma oração.
++ Quando se troca de nível :: Duas igrejas zangam-se por causa do estilo da música. É um assunto de terceira ordem tratado como se fosse de primeira. O contrário também acontece: dizer «são pormenores» sobre a ressurreição. A triagem serve para baixar a voz em alguns temas e não em todos.
+
+@c-salvacao
++ Um tribunal e uma família :: Justificação é uma palavra de juiz: a sentença foi dada. Adoção é uma palavra de casa: tens um lugar à mesa. A mesma pessoa pode ouvir as duas no mesmo dia. Paulo usa ambas em Romanos porque nenhuma chega sozinha.
++ Para boas obras, e não por boas obras :: Uma pessoa salva de um naufrágio não nadou para merecer o barco. Mas, já a bordo, ajuda a puxar os outros. Ef 2.8-10 diz as duas coisas em três versículos. Quem lê só os dois primeiros fica com meia frase.
+
+@c-santificacao
++ Uma palavra para coisas e pessoas :: No Antigo Testamento, uma taça era santa por ficar reservada para o templo. A taça não se portava melhor: tinha outro dono. É daí que vem a ideia de posição. A mudança de vida é o que se espera de quem já pertence.
++ Os santos de Corinto :: Paulo chama santos aos coríntios (1Co 1.2) e, logo a seguir, repreende-os por divisões, processos e escândalos. Não é ironia. Chama-lhes o que já são em Cristo e pede-lhes que vivam de acordo com isso.
+
+@c-igreja
++ Quem escolhe o pastor? :: Numa igreja episcopal, nomeia-o o bispo. Numa presbiteriana, a comunidade escolhe e o conselho de presbíteros confirma. Numa congregacional, vota a assembleia. Faz esta pergunta a três igrejas da tua zona e ficas a perceber o governo delas mais depressa do que pelos estatutos.
++ O olho e a mão :: Em 1Co 12, Paulo fala a dois grupos: quem se sente a mais («não sou mão, não pertenço») e quem se sente superior («não preciso de ti»). A imagem do corpo responde aos dois. Lê o texto e vê a quem ele dedica mais tempo.
+
+@c-ordenancas
++ Lutero e Zuínglio em Marburgo :: Em 1529, encontraram-se para unir as duas reformas. Concordaram em catorze pontos e pararam no último: a presença de Cristo na Ceia. Conta-se que Lutero escreveu na mesa «isto é o meu corpo». Separaram-se por causa de uma palavra: «é».
++ Duas perguntas sobre o batismo :: Quem batiza bebés sublinha que Deus age primeiro. Quem batiza crentes sublinha a resposta da pessoa. As duas tradições falam de graça e de fé. Antes de discutir, vale a pena perguntar o que cada uma quer proteger.
+
+@c-igreja-antiga
++ Discutia-se teologia no mercado :: Gregório de Nissa queixava-se de que, em Constantinopla, perguntava o preço do pão e lhe respondiam que o Filho é menor do que o Pai. As discussões dos concílios não eram só de bispos. Tocavam na maneira como as pessoas oravam e cantavam.
++ O que mudou de um dia para o outro? :: Em 303, Diocleciano mandava destruir livros cristãos. Dez anos depois, o culto era livre. Quem tinha cedido na perseguição e quem tinha resistido voltavam a sentar-se juntos. Muitas das divisões seguintes nasceram daí.
+
+@c-reforma
++ Porque se espalhou tão depressa? :: A imprensa de Gutenberg tinha pouco mais de meio século. As teses, escritas em latim, foram impressas e traduzidas para alemão em poucos meses. Sem impressoras, seriam uma discussão entre professores. Uma ideia precisa de um meio para viajar.
++ E em Portugal? :: A Inquisição foi criada em 1536 e a Reforma quase não entrou. A tradução da Bíblia para português ligada aos protestantes, a de João Ferreira de Almeida, foi feita na Ásia, no século XVII. As igrejas evangélicas apareceram sobretudo a partir do século XIX.
+
+@c-protestantismo
++ Ler uma placa :: «Igreja Evangélica Presbiteriana», «Igreja Metodista», «Assembleia de Deus»: o nome costuma dizer a família. Mas há igrejas que só se dizem cristãs ou evangélicas. Nesse caso, procura a declaração de fé na página delas, em vez de adivinhares.
++ Evangélico, protestante, pentecostal :: São palavras de tamanhos diferentes. Protestante lembra a origem na Reforma. Evangélico sublinha a conversão e a Bíblia. Pentecostal é uma parte dos evangélicos. Um pentecostal pode dizer as três de si próprio; um luterano, talvez só a primeira.
+
+@c-pentecostalismo
++ Uma casa velha em Los Angeles :: Na missão da rua Azusa, em 1906, oravam juntos negros, brancos e latinos, com um pastor negro, numa época de segregação. Jornais da cidade troçaram. Frank Bartleman, que lá esteve, escreveu que a linha da cor tinha sido lavada. Durou poucos anos.
++ Uma palavra vinda de uma festa :: Pentecostes era uma festa judaica, cinquenta dias depois da Páscoa. Em Atos 2, havia peregrinos de muitos lugares por causa dela. O nome do movimento vem daí: os seus membros leem aquele dia como um modelo para hoje.
+
+@c-ecumenismo
++ Unidade não é igualdade :: Em João 17, Jesus pede que os discípulos sejam um «para que o mundo creia». Uns leem ali uma igreja só, com uma só estrutura. Outros, uma unidade de amor e de missão entre igrejas diferentes. Muito do desacordo sobre ecumenismo está nesta leitura.
++ Um teste para saber se percebeste :: Explica a posição do outro e pergunta-lhe: «É isto?» Se ele responder «sim, dizes melhor do que eu», já podes discordar. Se fizer uma careta, ainda estás a discutir com uma versão que inventaste.
+
+@c-razoes
++ Provar e mostrar que é razoável :: Num tribunal, um juiz decide sem ter visto o crime. Junta indícios até não haver melhor explicação. Os argumentos históricos sobre a ressurreição funcionam assim. Não obrigam ninguém a crer, mas mostram que crer não é fechar os olhos.
++ A pergunta por trás da pergunta :: «Como podes acreditar, com tanto sofrimento?» pode ser um argumento. Também pode ser alguém que perdeu a avó na semana passada. Antes de responder, pergunta: «Porque é que isso te toca?» A resposta certa à pergunta errada não ajuda.
+
+@c-cosmovisao
++ Uns óculos que não se veem :: Toda a gente responde às quatro perguntas, mesmo sem reparar. Vê um filme e procura: o que está mal naquele mundo? Quem o salva? Como acaba? Numa história de super-heróis e num anúncio de carros há respostas muito diferentes.
++ Dentro de cada grupo há diferenças :: Há ateus otimistas e pessimistas, e cristãos que discordam sobre quase tudo menos o centro. Uma tabela com duas colunas ajuda a começar, mas ninguém cabe inteiro numa coluna. Usa-a para fazer perguntas à pessoa, e não para lhe pôr uma etiqueta.
+
+@c-mal
++ Os amigos de Jó :: Durante sete dias ficaram sentados ao lado dele, calados. Foi o melhor que fizeram. Depois começaram a explicar: algum pecado deve ter cometido. No fim do livro, Deus diz que não falaram bem dele (Jó 42.7). Explicar demais também pode magoar.
++ Lamentar é uma forma de orar :: Há mais salmos de queixa do que se imagina. O 88 acaba no escuro, sem resposta nenhuma, e está na Bíblia. Quem sofre pode dizer a Deus que não percebe. Para o texto bíblico, isso não é falta de fé.
+
+@c-ciencia
++ Porque ferve a água? :: Uma resposta: porque as moléculas ganharam energia. Outra: porque quero chá. As duas são verdadeiras e nenhuma substitui a outra. O físico John Polkinghorne, que também foi padre anglicano, usava este exemplo para falar de ciência e fé.
++ O que Galileu não provou :: Galileu tinha razão sobre o movimento da Terra, mas um dos argumentos em que mais confiava, o das marés, estava errado. Havia astrónomos do lado contrário. A história é mais interessante do que «ciência contra religião».
+
+@c-cultura
++ Traduzir «pão» :: Num sítio onde não se come pão, como se traduz «o pão nosso de cada dia»? Uns escolhem o alimento de todos os dias, como o arroz. Outros guardam «pão» e explicam. As duas soluções têm custos. Contextualizar é ter de escolher.
++ Uma árvore em dezembro :: Muitas famílias cristãs montam uma árvore de Natal, um costume do norte da Europa. Umas dão-lhe um sentido novo, outras rejeitam-na. Aplica os três passos de Hiebert: conhece a origem, compara com a Escritura, decide em conjunto.
+
+@c-vida-publica
++ Defender a liberdade de quem discorda :: Os batistas foram perseguidos em Inglaterra no século XVII. Thomas Helwys escreveu que o rei não devia castigar ninguém pela religião, fosse herege, turco ou judeu. Morreu na prisão. Pedir liberdade só para nós é outra coisa: é pedir um privilégio.
++ Dizer de duas maneiras :: «A Bíblia manda cuidar do estrangeiro» convence quem lê a Bíblia. «Ninguém devia dormir na rua por ter nascido noutro país» convence mais gente. Num debate público, um crente pode ter a primeira razão e usar também a segunda.
+
+@c-arte
++ As mãos do quadro :: No Regresso do Filho Pródigo, as duas mãos do pai são diferentes: uma parece mais larga e forte, a outra mais fina. Henri Nouwen viu nelas um pai e uma mãe. É uma interpretação, e não um dado. Vai ver a imagem e decide.
++ Escrever um ícone :: Na tradição ortodoxa diz-se muitas vezes que um ícone se escreve, e não que se pinta. Segue modelos antigos e o autor quase nunca assina. Não procura parecer uma fotografia. Quem o acha mal desenhado está a medi-lo pela régua errada.
+
+@c-fontes
++ Uma citação que anda à solta :: «Prega sempre; se necessário, usa palavras» atribui-se a São Francisco e não se encontra em nenhum escrito dele. Antes de pores aspas e um nome, procura a obra e a página. Se só encontras imagens nas redes, ainda não tens uma fonte.
++ Primária depende da pergunta :: Um manual escolar de 1960 é uma fonte terciária se queres saber história. Mas, se estudas como se ensinava religião em 1960, é primária. O tipo não está no papel: está no uso que lhe dás.
+
+@c-argumentar
++ O homem de palha :: «Os que batizam crianças acham que a água salva sozinha.» Quase nenhum defensor diria isso. É fácil vencer uma ideia que ninguém tem. Escreve a posição contrária de modo a que quem a defende assinasse por baixo, e só depois responde.
++ Uma pergunta que cabe em dez páginas :: «Quem é Deus?» não cabe. «Que nomes dá o Salmo 23 a Deus e o que faz cada um?» cabe. Para apertar uma pergunta, junta-lhe um texto, uma época ou um autor. Se consegues imaginar a resposta, está quase no tamanho certo.
+
+@c-projeto
++ Contar o tempo ao contrário :: Se a entrega é a 30 de maio, a revisão é na semana anterior, a redação em abril, a leitura em março. Quando se conta do fim para o princípio, vê-se que a pergunta tem de estar pronta em fevereiro. Quase todos contam ao contrário e ficam sem revisão.
++ Um diário de duas linhas :: No fim de cada sessão, escreve o que descobriste e o que vais fazer a seguir. Demora um minuto. Quando a introdução te perguntar pelo método, já está quase escrito. E, na defesa, sabes explicar porque mudaste de ideias.
+
+@x-formacao
++ Observar durante dez minutos :: Lê Marcos 1.35 e escreve só o que lá está: madrugada, ainda escuro, saiu, lugar deserto, orava. Cinco factos. A interpretação começa depois: porque saiu? A tentação é escrever «devo orar mais» ao fim de dez segundos.
++ Disciplina e treino :: Quem treina uma escala no piano não o faz para agradar ao piano. Fá-lo para um dia tocar sem pensar nela. As práticas espirituais são vistas assim por muitos autores: preparam. Se passam a servir para nos compararmos, deixaram de cumprir a função.
+
+@x-santidade
++ Quando a regra dura mais do que a razão :: Uma comunidade decide não ir ao cinema porque, naquele tempo, a sala tinha má fama. Cinquenta anos depois, ninguém se lembra porquê, mas a regra ficou. Pergunta a cada costume que problema resolvia. Se já não existe, é tradição, e não mandamento.
++ Sal que fica no saleiro :: Jesus diz «sois o sal da terra» (Mt 5.13). O sal só serve misturado, e só serve se continuar a ser sal. A imagem responde a dois medos: o de se perder no meio dos outros e o de se fechar longe deles.
+
+@x-pentecostal
++ Ler o nome e ler o texto :: Uma igreja pode chamar-se pentecostal, ser descrita num estudo como neopentecostal e dizer de si que é só cristã. Três nomes, três pontos de vista. Num trabalho, escreve sempre quem usa cada um: «segundo o sociólogo X», «segundo a própria igreja».
++ Prosperidade: o que se discute :: Quase todos os cristãos agradecem a saúde e o trabalho. O que se discute é outra coisa: ensinar que a fé garante riqueza e que a pobreza é falta de fé. Paulo aprendeu a ter muito e a ter pouco (Fp 4.12), e escreve-o preso.
+
+@x-ad-origens
++ O que é, afinal, uma «Assembleia de Deus»? :: Não é uma empresa com uma sede mundial. É um nome usado por igrejas de muitos países, com história comum e governo próprio. Por isso, dizer «as Assembleias de Deus ensinam» pede sempre outra palavra: quais, e em que documento?
++ Uma viagem ao contrário :: Dois suecos, Daniel Berg e Gunnar Vingren, chegaram a Belém do Pará em 1910, e ali nasceu a Assembleia de Deus no Brasil. Emigrantes portugueses conheceram-na lá e trouxeram-na para cá. A mensagem atravessou o Atlântico duas vezes.
+
+@x-tipologia
++ A serpente no deserto :: Em Nm 21, quem olhava para a serpente de bronze vivia. Em Jo 3.14, é Jesus quem faz a ligação: assim é preciso que o Filho do Homem seja levantado. Há um facto, uma ligação feita no próprio NT e algo maior no segundo caso. São os três sinais.
++ As cinco pedras de David :: Já se pregou que as cinco pedras são a fé, a oração, a Bíblia, o jejum e o louvor. O texto não o diz e só foi usada uma. A mensagem até pode ser boa, mas não vem dali. É esse o problema da alegoria sem controlo.
+
+@x-metodos
++ O género muda a leitura :: «Os rios batam palmas» (Sl 98.8) é poesia, e ninguém procura as mãos do rio. «Quirino era governador da Síria» (Lc 2.2) é uma nota histórica, e pode discutir-se. Usar para um texto a chave do outro dá disparate nos dois casos.
++ Usar a ferramenta sem comprar a loja :: Comparar Mateus com Marcos, linha a linha, é um método crítico e ajuda muito a ver o que Mateus sublinha. Não obriga a concluir que nada aconteceu. A ferramenta e o pressuposto de quem a inventou são duas coisas que se podem separar.
+
+@x-teol-biblica
++ Um rio e um mapa :: A teologia bíblica desce o rio de barco, da nascente à foz, e conta o que vê em cada curva. A sistemática sobe a um monte e desenha o mapa. Quem só tem o mapa não conhece a água. Quem só vai no barco pode perder-se.
++ O jardim volta no fim :: Há uma árvore da vida no Génesis e outra no Apocalipse. Há um rio nos dois sítios. Quem estuda temas procura estes ecos. Mas nem toda a repetição é importante: pergunta se o segundo texto usa mesmo as palavras do primeiro.
+
+@x-aliancas
++ Aliança não é contrato :: Num contrato, se um falha, o outro fica livre. Em Génesis 15, só um símbolo de Deus passa entre os animais partidos: Abraão está a dormir. Muitos comentadores veem ali Deus a comprometer-se sozinho. É uma maneira de dizer quem segura a promessa.
++ Onde pousa a diferença :: As promessas de terra feitas a Israel cumprem-se em Israel, em Cristo ou na nova criação? A resposta a esta pergunta separa quase todas as outras. Quando dois cristãos discutem profecia, vale a pena ir primeiro a este ponto.
+
+@x-exegese
++ Porque é uma espiral? :: Na primeira leitura do livro de Rute, pensas numa história de amor. Depois lês sobre a lei do resgate da terra e voltas ao princípio: passa a ser também uma história sobre pobreza e direitos. O texto é o mesmo. Tu é que lês mais.
++ Um provérbio não é uma promessa :: «Ensina a criança… e não se desviará» (Pv 22.6) descreve o que costuma acontecer. Lido como garantia, culpa pais que fizeram tudo o que podiam. O género diz quanto peso pôr numa frase. Um provérbio é sábio, e não automático.
+
+@x-batismo-esp
++ Três episódios, três ordens :: Em At 8, acreditam, são batizados e só depois recebem o Espírito. Em At 10, o Espírito vem antes da água. Em At 19, depois do batismo e das mãos. Quem procura um padrão tem de explicar as diferenças; quem o nega tem de explicar as semelhanças.
++ O mesmo nome para coisas diferentes :: Dois amigos discutem se é preciso «ser batizado no Espírito». Um fala da conversão, outro de uma experiência posterior. Podem concordar em quase tudo e parecer que não. Pede a cada um que defina o termo antes de contar versículos.
+
+@x-cadp6
++ Ler e deduzir :: Numa placa lê-se «proibido estacionar das 8 às 20». Deduzes que às 21 podes. Provavelmente tens razão, mas a placa não o diz. Com um documento de fé faz-se igual: escreve «o ponto 6 afirma» e «daí deduz-se», em frases separadas.
++ O que dizem os estudos? :: Linguistas gravaram e analisaram línguas em cultos. William Samarin, em 1972, concluiu que tinham sons da língua materna e não a estrutura de um idioma. Isso descreve a forma. Se há ali oração verdadeira é uma pergunta que a linguística não mede.
+
+@x-dons
++ As listas não são iguais :: Romanos 12, 1 Coríntios 12 e Efésios 4 têm listas diferentes. Numa há ensinar e contribuir; noutra, apóstolos e pastores. Se Paulo quisesse uma lista fechada, tê-la-ia repetido. São exemplos, e a ideia que se repete é servir os outros.
++ O dom de ajudar :: Em 1Co 12.28, entre milagres e línguas, aparece «socorros»: ajudar. Quase ninguém pede esse dom em voz alta. Quem arruma as cadeiras e leva os idosos a casa também está na lista. Paulo põe-no ao lado dos que se veem mais.
+
+@x-cura
++ Um espinho que ficou :: Paulo pediu três vezes para ser livre de um sofrimento e a resposta foi «a minha graça te basta» (2Co 12.9). Não se sabe o que era. Sabe-se que o homem que orou por doentes viveu com alguma coisa que não passou.
++ Orar e marcar consulta :: Depois de uma oração, alguém sente-se melhor da asma. Deve deixar a bomba? Não: confirma-se com o médico, que decide com exames. Se houve cura, o exame mostra-a. Quem tem confiança não tem medo de verificar.
+
+@x-lucas-atos
++ Contar «cheio» em Lucas :: Isabel fica cheia e fala. Zacarias fica cheio e profetiza. Os discípulos ficam cheios e falam. Pedro fica cheio e responde. Sublinha os casos e vê o padrão: em Lucas, ficar cheio acaba quase sempre em palavras.
++ Descrever e ensinar :: Lucas conta que os primeiros crentes vendiam bens e partilhavam. Temos de fazer igual? Conta também que tiraram à sorte um apóstolo. Quem usa Atos como regra tem de explicar porque segue um episódio e não outro. É uma boa pergunta para todos os lados do debate.
+
+@x-pneuma-comp
++ Três testemunhas de um acidente :: Uma viu os carros, outra ouviu a travagem, outra falou com o condutor. Não se contradizem: estavam em sítios diferentes. Quem escreve o relatório junta as três sem apagar nenhuma. Comparar Paulo, João e Lucas pede o mesmo cuidado.
++ O sopro de Jo 20.22 :: Jesus sopra e diz «recebei o Espírito Santo», antes do Pentecostes. Foi um símbolo do que vinha, uma primeira entrega, ou a mesma coisa contada de outra maneira? Há defensores das três leituras. É um dos textos onde João e Lucas são mais difíceis de juntar.
+
+@x-cadp-texto
++ Uma palavra pequena :: «Só aos crentes» fecha; «aos crentes» deixa a pergunta aberta. Três letras mudam o que se pode concluir. Quando há duas versões, cita-se a que se usou e diz-se em nota que existe a outra. Escolher em silêncio a que dá mais jeito não é sério.
++ Como usar [sic] :: Escreve-se logo a seguir ao erro, entre parênteses retos: «grande [sic] princípios». Quer dizer «está assim no original». Usa-o só quando o leitor podia pensar que o erro é teu. Espalhado por todo o lado, parece troça.
+
+@x-cadp-3a5
++ Um carro e a chave :: Uma prenda pode ser para sempre e exigir que não a deites fora. Quem defende que se pode perder a salvação diz isto: ela é eterna, e é preciso ficar. Quem discorda responde que o próprio Deus garante que ficamos. As duas leituras usam a palavra «eterna».
++ Porta de entrada para quê? :: O ponto 4 liga o batismo à membresia e à Ceia. É uma regra sobre a vida da igreja. Não diz que a água dá vida nova. Quem comentar o ponto e escrever «a CADP ensina a regeneração batismal» acrescentou uma ideia que não está lá.
+
+@x-cadp-8a14
++ Silêncio não é negação :: Uma receita que não fala de sal não proíbe o sal. Um documento de catorze pontos também não pode dizer tudo. Do silêncio não se tira um «sim» nem um «não». Tira-se só isto: é preciso procurar noutro lado.
++ Duas ocasiões :: O ponto 8 fala de ressurreição em duas ocasiões, com base em Ap 20.5. Outras tradições leem uma só ressurreição geral, com Jo 5.28-29. Ao expor o ponto, diz primeiro o que ele afirma e só depois o que outros leem. Misturar os dois confunde quem ouve.
+
+@x-espiritual
++ C. S. Lewis e os dois erros :: No prefácio de The Screwtape Letters, Lewis diz que há dois erros iguais e contrários sobre demónios: não acreditar que existem ou interessar-se demais por eles. O Novo Testamento fala deles e gasta muito mais páginas com a vida de todos os dias.
++ Quando alguém ouve vozes :: Pode ser uma doença com tratamento eficaz. O primeiro passo é um médico. Orar pela pessoa não o impede. Dizer-lhe que está possuída pode afastá-la de quem a pode ajudar e agravar o medo. Isto vale também quando a família insiste no contrário.
+
+@x-hebraico
++ Um texto sem vogais :: Se leres «cs» em português, tanto pode ser casa como caso ou coisa. O contexto resolve quase sempre. Os leitores antigos sabiam de cor como se lia. Os pontos dos massoretas guardam essa leitura, muitos séculos depois de o texto ter sido escrito.
++ A raiz como família :: De k-t-b vêm «escrever», «escrito» e «escritura». Quem conhece a raiz adivinha a família da palavra. Mas não adivinha tudo: o sentido vem do uso. É como «trabalho», que vem do nome latino de um instrumento de tortura e hoje não quer dizer isso.
+
+@x-aramaico
++ Palavras que ninguém traduziu :: Marcos escreve em grego e, de repente, guarda «talitha kum» e «Eloi, Eloi». Depois explica o que querem dizer. São frases que alguém ouviu e que se repetiram tal como soaram. É o mais perto que chegamos da voz de Jesus.
++ Porque muda Daniel de língua? :: O livro começa em hebraico, passa a aramaico em 2.4, quando os sábios respondem ao rei, e volta ao hebraico no capítulo 8. O aramaico era a língua dos impérios. Discute-se se a mudança separa partes dirigidas a leitores diferentes.
+
+@x-grego
++ A ordem engana :: Em português, «o cão mordeu o homem» muda se trocares os nomes. Em grego, não: quem morde está no nominativo, esteja onde estiver. A ordem fica livre para dar relevo. O que vem primeiro costuma ser o que o autor quer sublinhar.
++ Um perfeito que se vê :: «Está consumado», tetelestai (Jo 19.30), é um perfeito: foi feito e o resultado mantém-se. Aqui o tempo verbal ajuda mesmo. A diferença para o mito do aoristo é que se lê o verbo dentro da frase, e não uma regra decorada.
+
+@x-falacias
++ Dinamite :: «A palavra grega dynamis deu dinamite, logo o Evangelho explode.» A dinamite foi inventada em 1867. Paulo não podia pensar nela. É um anacronismo que se ouve muito e cai com uma pergunta: o autor conhecia essa coisa?
++ O teste em português :: Quem diz «que grande seca» não pensa em falta de chuva. Um estrangeiro com um dicionário podia inventar uma teoria. Nós fazemos o mesmo com o grego quando escolhemos o sentido mais bonito da lista. O sentido é o que cabe na frase.
+
+@x-concilios
++ Uma letra :: Homoousios e homoiousios diferem num iota, a letra mais pequena. Um historiador do século XVIII troçou de quem discutia por tão pouco. Mas uma letra também separa «sede» de «cede». O que estava em causa era se quem salva é Deus ou só parecido.
++ Falar de um só :: «A minha mão escreveu» e «eu escrevi» são a mesma ação. Atribuis à pessoa o que faz uma parte dela. A communicatio idiomatum usa essa lógica: o que se diz de cada natureza diz-se de Cristo, porque ele é um só.
+
+@x-erros
++ O espelho no poço :: George Tyrrell, em 1909, disse que quem procurava o Jesus da história olhava para o fundo de um poço e via a própria cara. Põe-te à prova: o Jesus que descreves discorda de ti em alguma coisa? Se concorda sempre, desconfia.
++ Um critério discutido :: Os investigadores usaram muito o critério do embaraço: ninguém inventaria uma coisa que dá má imagem. Por exemplo, que Pedro negou Jesus. É útil, mas não prova nada sozinho: o que nos embaraça a nós podia não embaraçar os primeiros leitores.
+
+@x-escatologia
++ Entre o dia D e a paz :: O teólogo Oscar Cullmann comparou o tempo da Igreja aos meses entre o desembarque na Normandia e o fim da guerra. A batalha decisiva estava ganha e ainda se combatia. A imagem ajuda a perceber como se pode já ter vencido e ainda sofrer.
++ Peixe assado :: Depois da ressurreição, Jesus come peixe à frente dos discípulos (Lc 24.42-43) e deixa que lhe toquem. Também aparece com as portas fechadas. O corpo é o mesmo e é diferente. É a melhor pista que o NT dá para perceber o que Paulo chama corpo espiritual.
+
+@x-milenio
++ A época pesa na leitura :: No século XIX, com missões e progresso, muitos cristãos eram pós-milenistas: o mundo parecia melhorar. Depois de duas guerras mundiais, a posição perdeu gente. Isso não prova que esteja errada. Mostra que também se lê com o jornal do dia na cabeça.
++ O que todos dizem :: Pré, a e pós discordam da ordem dos acontecimentos. Concordam em que Cristo volta, que há ressurreição, que há juízo e que o mal acaba. Quando a conversa aquece, começa por esta lista. Costuma ser maior do que se esperava.
+
+@x-obreiro
++ Um ano a ver :: Uma igreja quer escolher uma responsável pelos jovens. Fala muito bem. Antes de decidir, dá-lhe uma tarefa pequena durante um ano: vê-se se chega a horas, se reconhece um erro, se trata bem quem não lhe pode dar nada. O carácter não aparece numa entrevista.
++ Fazer tendas :: Paulo trabalhou com as mãos em Corinto para não ser pesado (At 18.3), e defendeu que quem anuncia possa viver disso (1Co 9.14). As duas coisas são dele. Uma igreja que paga e outra que não paga podem ter ambas razões boas. O que não pode faltar é clareza.
+
+@x-etica-pastoral
++ O que se promete no início :: «Fica entre nós, a não ser que tu ou outra pessoa estejam em perigo.» Uma frase destas, dita antes, evita uma traição depois. Quem promete segredo absoluto fica preso entre a palavra dada e a vida de alguém.
++ Dois sinais de alarme :: «Não contes a ninguém o que falámos» e «Deus disse-me que tens de fazer isto». Uma orientação sã pode ser discutida com os pais, com outro responsável, com um amigo. Quando te isolam ou te tiram a hipótese de dizer não, procura outra pessoa.
+
+@x-homiletica
++ O teste do almoço :: Pergunta a alguém, ao almoço de domingo, de que falou o sermão. Se responde com uma frase, havia uma ideia. Se responde com uma piada que o pregador contou, havia uma piada. Escreve a tua frase antes de escreveres o resto.
++ Cortar o que é bom :: Descobriste uma nota fascinante sobre as muralhas de Filipos e o texto é sobre ansiedade. Guarda-a para outro dia. Cada parte tem de empurrar a frase central. O que custa não é tirar o que é mau, é tirar o que é interessante e não serve.
+
+@x-sermao
++ Três textos fora do sítio :: Num sermão temático é fácil juntar versículos que só têm em comum uma palavra. Para o evitar, lê o capítulo inteiro de cada um e pergunta se o autor fala do mesmo assunto. Se tiveres de explicar muito para caber, não cabe.
++ Uma ilustração que rouba :: Contas uma história comovente e, no fim, toda a gente chora. O que lembram na segunda-feira? Se é a história, ela tomou o lugar do texto. Uma boa ilustração faz como uma janela: olha-se através dela, e não para ela.
+
+@x-aconselhamento
++ Cinco minutos sem conselho :: Alguém conta-te um problema. Durante cinco minutos, faz só perguntas e repete o que percebeste: «então sentiste-te posta de lado?» Muitas pessoas chegam sozinhas ao passo seguinte. O conselho dado depressa responde muitas vezes a outra pergunta.
++ Saber passar a outro :: Um conselheiro que ajuda num luto pode não saber lidar com uma depressão grave. Encaminhar não é desistir da pessoa: é dizer «vou contigo à consulta». Quem acompanha precisa também de alguém com quem falar, para não carregar tudo sozinho.
+
+@x-educacao
++ Perguntas que abrem :: «Perceberam?» recebe sempre um sim. «Dá-me um exemplo de graça que tenhas visto esta semana» mostra logo quem percebeu. Prepara duas perguntas dessas por aula. Se ninguém souber responder, já sabes por onde começar na semana seguinte.
++ Idades diferentes, a mesma história :: Com crianças de seis anos, o filho pródigo é sobre um pai que corre. Com adolescentes, é sobre sair de casa. Com adultos, muitas vezes é sobre o irmão mais velho. O texto não mudou. Mudou a porta por onde se entra.
+
+@x-ad-portugal
++ Dez páginas, uma fonte :: Encontras a mesma data em dez páginas da internet. Parece muito confirmado. Vais ver as notas e todas citam o mesmo livro. Continuas com uma fonte. Contam-se as origens, e não as repetições. É o erro mais comum em história local.
++ O que faria mudar a etiqueta? :: Uma carta de 1913, um registo de batismos, uma notícia de jornal da época. Qualquer uma, se for independente, faz passar de fonte única a confirmado. Escreve no teu trabalho que documento procuraste e onde. Não encontrar também é um resultado.
+
+@x-ad-fontes
++ Quando nasceu o teu clube? :: Houve uma conversa num café, um primeiro jogo, uma assinatura num notário. Três datas verdadeiras. Se alguém perguntar «quando foi fundado?», a resposta depende do que se conta como fundação. Com uma revista ou uma escola acontece o mesmo.
++ Escrever a dúvida :: «A revista começou em 1942 ou 1943, conforme se conte o ensaio ou o primeiro número.» É uma frase honesta e útil. Escolher uma data e calar a outra parece mais limpo, mas quem vier depois vai encontrar a contradição e deixar de confiar em ti.
+
+@x-investig
++ Uma falsificação famosa :: A Doação de Constantino dizia que o imperador tinha dado terras ao papa. Em 1440, Lorenzo Valla mostrou que o latim era de séculos depois. Bastou-lhe olhar para as palavras. É crítica externa: antes de perguntar se é verdade, pergunta-se se é daquele tempo.
++ Um interesse não é uma mentira :: O pastor que escreve a pedir apoio pode exagerar o número de presentes e acertar na data e no lugar. Não se deita fora a carta. Pergunta-se em que pontos tinha razões para enfeitar, e nesses procura-se outra prova.
+
+@x-investig2
++ A memória arruma a história :: Uma senhora de 85 anos conta o primeiro culto e diz que nevava. O registo do tempo diz que não. Não mentiu: a memória junta dias diferentes. O testemunho vale muito para saber como se sentia e menos para saber em que dia foi.
++ Perguntar sem empurrar :: «Foi difícil, não foi?» já traz a resposta. «Como foi esse dia?» deixa a pessoa escolher por onde começar. Leva poucas perguntas abertas e cala-te mais do que te apetece. O melhor costuma vir depois de um silêncio.
+
+@x-prova-a
++ Repartir o tempo pelos pontos :: Se a prova tem 200 pontos e 150 minutos, cada ponto vale 45 segundos. Um grupo de 40 merece meia hora; um de 30, cerca de 22 minutos. Se estás há uma hora num grupo de 30, estás a tirar tempo a outro que vale mais.
++ Uma frase que protege a resposta :: «O texto afirma… a tradição pentecostal lê… outros entendem…» Três começos de frase e já separaste texto, interpretação e confissão. Numa prova destas, quem os mistura perde pontos mesmo quando sabe a matéria.
+
+@x-prova-b
++ Começar pela pessoa :: Dois alunos resolvem o caso da quimioterapia. Um começa por explicar 1Co 14. O outro começa por escrever: «sentava-me ao lado dela». Ambos conhecem o texto. O segundo mostra que percebeu que ali há alguém com medo.
++ Escrever o que não sabes :: «Não sei em que fase está a doença, e por isso não digo nada sobre tratamentos.» Reconhecer o limite não enfraquece a resposta. Num caso destes, é sinal de que sabes qual é o teu lugar e quem deve ser chamado.

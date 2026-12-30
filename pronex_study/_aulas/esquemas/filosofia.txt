@@ -96,3 +96,400 @@ Negação do antecedente | se P, Q; não P; logo, não Q
 Determinismo | Fatalismo
 O futuro resulta do passado e das leis da natureza | O resultado acontece faças o que fizeres
 O que fazes conta: é parte da cadeia de causas | O que fazes não muda nada
+
+@c-fil-la-posicoes lados Três teses que não cabem juntas
+Posição | Rejeita
+Determinismo radical | que tenhamos livre-arbítrio
+Libertismo | que o determinismo seja verdadeiro
+Determinismo moderado | que as duas coisas sejam incompatíveis
+
+@c-fil-la-objecoes arvore A dificuldade de cada posição
+Livre-arbítrio: objeções
+- Ao determinismo radical | desaparecem o mérito, a culpa e o arrependimento
+- Ao libertismo | objeção da sorte: se nada decide, parece acaso
+- Ao determinismo moderado | argumento da consequência e casos de manipulação
+
+@c-fil-facto-valor fluxo A premissa que faltava
+Os animais sofrem | juízo de facto
+Comê-los causa sofrimento sem necessidade | juízo de facto
+É errado causar sofrimento sem necessidade | a premissa de valor que faltava
+Logo, é errado comê-los | conclusão de valor
+
+@c-fil-subj-rel lados O que quer dizer «é errado»?
+Teoria | «É errado» quer dizer
+Subjetivismo | eu desaprovo: descreve o que sinto
+Emotivismo | «buu!»: exprime, não é verdadeiro nem falso
+Relativismo | o código da minha sociedade desaprova
+
+@c-fil-objetivismo lados O que o objetivismo diz e não diz
+Diz | Não diz
+Há juízos morais verdadeiros | Que sabemos sempre quais são: dogmatismo
+Não dependem do que alguém pense | Que as regras não têm exceções: absolutismo
+
+@c-fil-kant-dever arvore Três vendedores que não enganam
+Não enganar o cliente
+- Porque perderia clientes | conforme ao dever, por interesse
+- Porque gosta das pessoas | conforme ao dever, por inclinação
+- Porque é errado | por dever: só esta tem valor moral
+
+@c-fil-kant-ic fluxo Testar uma máxima
+Máxima | prometo pagar, sabendo que não pago
+Universalizar | todos o fazem
+Consequência | ninguém acreditaria em promessas
+Conclusão | a máxima destrói-se a si mesma: é proibida
+
+@c-fil-mill-utilidade soma O princípio da utilidade por partes
+Consequencialismo | conta o resultado
+Hedonismo | o resultado que conta é a felicidade
+Imparcialidade | a felicidade de cada um pesa o mesmo
+= Ação correta | a que dá mais felicidade ao total dos afetados
+
+@c-fil-mill-prazeres fluxo Quem decide qual é o prazer superior
+Juízes que conhecem os dois prazeres
+Qual preferem? | mesmo custando mais insatisfação
+O preferido é superior | em qualidade, e não em quantidade
+
+@c-fil-mill-objecoes lados Kant e Mill lado a lado
+Kant | Mill
+Deontológico | Consequencialista
+Conta o dever e o motivo | Contam os resultados
+Regras sem exceção | Regras que cedem quando há conflito
+
+@c-fil-posicao-original lados O maximin olha para o pior lugar
+Sociedade | O pior lugar
+A: 2, 20, 90 | 2
+B: 10, 30, 50 | 10: é a escolhida
+C: 8, 40, 80 | 8
+
+@c-fil-principios-justica fluxo Três perguntas, por esta ordem
+Todos têm as mesmas liberdades básicas? | não se trocam por dinheiro
+Há igualdade de oportunidades? | o mesmo talento e esforço, as mesmas hipóteses
+A desigualdade melhora a vida dos mais desfavorecidos? | princípio da diferença
+Três vezes sim | a desigualdade é justa
+
+@c-fil-criticos-rawls lados Duas críticas diferentes a Rawls
+Nozick | Sandel
+Em nome da liberdade | Em nome da comunidade
+Interessa como se obteve cada coisa | Interessam os laços de que somos feitos
+Redistribuir obriga uns a trabalhar para outros | Ninguém decide sem família, religião ou história
+
+@c-fil-ensaio fluxo Do tema à tese
+Tema | inteligência artificial
+Problema | é justo que um algoritmo decida quem é contratado?
+Tese | não, se a pessoa não puder contestar as razões
+Objeção mais forte | os humanos também são injustos
+Resposta | mas podem ser interrogados
+
+@c-fil-animais lados Porque não maltratar um animal?
+Filósofo | Razão
+Kant | quem é cruel com animais torna-se cruel com pessoas
+Singer | sofre, e o sofrimento conta igual em qualquer espécie
+Regan | é sujeito de uma vida, e isso dá-lhe direitos
+Contratualistas | só tem direitos quem pode assumir deveres
+
+@c-fil-pobreza fluxo O argumento de Singer
+Morrer à fome é mau
+Devemos impedir um mal | se não sacrificarmos nada de importância comparável
+Podemos impedir parte desse mal | doando
+Logo, devemos doar | é um dever, e não caridade
+
+@c-fil-cvj soma O que é preciso para saber
+Crença | não sei algo em que não acredito
+Verdade | não se sabe o que é falso
+Justificação | acertar por palpite não é saber
+= Conhecimento | na definição tradicional
+
+@c-fil-cetico arvore Para onde vai a cadeia de razões
+Cada razão precisa de outra
+- Para numa crença básica | fundacionalismo
+- Volta ao princípio, como uma rede | coerentismo
+- Não tem fim | infinitismo
+- Nenhuma justifica | ceticismo
+
+@c-fil-pirronismo fluxo O caminho do pirrónico
+Argumentos com a mesma força | dos dois lados
+Suspende o juízo | epoché
+Ganha tranquilidade | ataraxia
+Segue as aparências | no dia a dia, sem afirmar nada sobre as coisas
+
+@c-fil-duvida fluxo Três ondas de dúvida
+Os sentidos enganam | já não confio neles por completo
+Posso estar a sonhar | mas 2 + 3 = 5, mesmo a dormir
+Génio maligno | até as contas ficam em dúvida
+
+@c-fil-cogito fluxo A ordem das razões de Descartes
+Dúvida
+Cogito | penso, logo existo
+Clareza e distinção | a regra tirada do cogito
+Deus existe e não engana
+Conhecimento do mundo
+
+@c-fil-impressoes arvore Tudo o que há na mente, segundo Hume
+Perceções
+- Impressões | fortes e vivas: sentir a queimadura
+- Ideias | cópias mais fracas: recordá-la
+-- Simples | copiam uma impressão simples
+-- Complexas | combinam ideias: montanha de ouro
+
+@c-fil-forquilha lados O teste do contrário
+Relações de ideias | Questões de facto
+A negação contradiz-se | A negação concebe-se
+A priori e certas | Só a experiência as confirma
+O triângulo tem três lados | O sol nascerá amanhã
+
+@c-fil-inducao-hume arvore Porque não há justificação
+A natureza é uniforme: como o provar?
+- A priori | conceber que muda não é contraditório: falha
+- Pela experiência | usa aquilo que quer provar: falha
+= Resta o hábito, que explica a crença e não a justifica.
+
+@c-fil-descartes-hume lados Descartes e Hume lado a lado
+Descartes | Hume
+Há ideias inatas | Todas as ideias vêm de impressões
+Fundamento: a razão e o cogito | Fundamento: a experiência
+Vence o cético | Fica com um ceticismo mitigado
+
+@c-fil-demarcacao arvore Ciência, não ciência e pseudociência
+Áreas do saber
+- Ciência | aceita ser testada e corrigida
+- Não ciência | matemática, filosofia, arte: não dizem ser ciência empírica
+- Pseudociência | diz que é ciência e não aceita as exigências
+
+@c-fil-verificacao lados Confirmar e refutar não valem o mesmo
+Confirmar | Refutar
+Se H, então P | Se H, então P
+P | Não P
+Logo, H: inválido | Logo, não H: válido
+
+@c-fil-falsificabilidade escala Quanto mais proíbe, mais diz
+Arrisca pouco | Arrisca muito
+Amanhã chove ou não chove | nada a pode desmentir
+Amanhã pode chover | quase nada a desmente
+Amanhã chove em Lisboa às 15 h | muitas observações a desmentiam
+
+@c-fil-conjeturas ciclo O método de Popper
+Problema
+Conjetura ousada
+Consequências | o que devia acontecer?
+Tentativa séria de refutar | se falha, muda-se; se resiste, fica corroborada
+
+@c-fil-kuhn ciclo O ciclo da ciência em Kuhn
+Ciência normal | resolvem-se enigmas dentro do paradigma
+Anomalias | resistem e acumulam-se
+Crise | perde-se a confiança
+Revolução | troca-se de paradigma
+
+@c-fil-objetividade lados Popper e Kuhn perante o progresso
+Popper | Kuhn
+As teorias aproximam-se da verdade | Resolvem mais enigmas
+Uma anomalia põe a teoria em causa | A comunidade protege-a durante muito tempo
+Diz como deve ser | Descreve como tem sido
+
+@c-fil-essencialistas lados Três definições de arte
+Arte é | Contraexemplo ou objeção
+Representação | um mapa representa e não é arte
+Expressão | há obras que não emocionam ninguém
+Forma significante | define-se pela emoção, e a emoção por ela
+
+@c-fil-nao-essencialistas arvore Porque é arte um urinol?
+A «Fonte» de Duchamp
+- Weitz | não há essência: só semelhanças em rede
+- Dickie | alguém do mundo da arte propô-lo à apreciação
+- Levinson | quer-se que seja visto como se viram as obras do passado
+
+@c-fil-teismo arvore Cinco posições sobre Deus
+Existe Deus?
+- Teísmo | sim, é pessoal e intervém
+- Deísmo | sim, criou e não intervém
+- Panteísmo | Deus é a própria natureza
+- Ateísmo | não
+- Agnosticismo | não sabemos
+
+@c-fil-cosmo-teleo lados Dois caminhos a partir do mundo
+Cosmológico | Teleológico
+Há coisas causadas | O relógio teve um relojoeiro
+A série de causas não pode ser infinita | A natureza mostra ainda mais organização
+Há uma primeira causa | Há um autor inteligente
+Objeção: porque não pode ser infinita? | Objeção: a seleção natural
+
+@c-fil-ontologico fluxo Uma redução ao absurdo
+Deus é aquilo maior do que o qual nada pode ser pensado
+Suponhamos que só existe no pensamento
+Existir na realidade é maior
+Então podia pensar-se algo maior | contradição
+Logo, existe na realidade
+
+@c-fil-pascal cruz A matriz da aposta
+Deus existe | Deus não existe
+Aposto | Não aposto
+Ganho infinito | aposto e existe
+Perda finita | aposto e não existe
+Perco tudo | não aposto e existe
+Ganho finito | não aposto e não existe
+
+@c-fil-mal fluxo O argumento lógico do mal
+Se Deus existe | pode, sabe e quer impedir todo o mal
+Então não haveria mal
+Há mal
+Logo, Deus não existe | modus tollens
+
+@c-fil-ia-conceitos fluxo Como o enviesamento entra no sistema
+Dados antigos | contratavam-se sobretudo homens
+O sistema aprende | «bom candidato» parece-se com esses
+O sistema decide | rejeita mulheres
+Ninguém escreveu essa regra | e por isso custa a ver
+
+@c-fil-ia-teorias lados A mesma máquina, três perguntas
+Teoria | Pergunta
+Mill | decide melhor, contando os efeitos em todos?
+Kant | a pessoa pode saber as razões e contestá-las?
+Rawls | dá as mesmas oportunidades a quem tem os mesmos talentos?
+
+@c-fil-ia-objecoes fluxo Responder bem a uma objeção
+Reconhecer | o que ela tem de verdade
+Distinguir | a diferença que ela ignora
+Voltar à tese | o que muda, ou não
+
+@c-fil-teorias-verdade lados «Há um autocarro às 8 h»
+Teoria | O teste
+Correspondência | existe mesmo esse autocarro?
+Coerência | bate com o horário e com o resto que sei?
+Pragmatismo | se agir como se fosse verdade, corre bem?
+
+@c-fil-pos-verdade lados Quatro maneiras de falhar à verdade
+Nome | O que acontece
+Mentira | conhece a verdade e esconde-a
+Pós-verdade | tanto faz; importa o que se sente
+Desinformação | falsa e com intenção de enganar
+Má informação | falsa, partilhada por engano
+
+@c-fil-absurdo lados Sartre: o objeto e a pessoa
+Um corta-papel | Um ser humano
+É pensado antes de ser feito | Existe primeiro
+A essência precede a existência | A existência precede a essência
+Serve para o que o fizeram | Define-se pelo que escolhe
+
+@c-fil-teorias-sentido cruz Sentido, segundo Susan Wolf
+Vale a pena | Não vale a pena
+Há paixão | Não há paixão
+Vida com sentido | a professora que adora ensinar e ajuda alunos
+Falta valor | quem ama contar tijolos
+Falta paixão | a médica que salva vidas, mas está vazia
+Faltam as duas
+
+@c-fil-realismo lados O que é uma teoria que funciona?
+Realista | Instrumentalista
+Descreve, aproximadamente, o que há | É uma ferramenta que prevê bem
+Se fosse falsa, o êxito era um milagre | O éter também tinha êxito, e não existia
+
+@c-fil-raciocinio-cient fluxo A abdução, com Neptuno
+Facto surpreendente | Úrano desvia-se do previsto
+Hipótese | há um planeta desconhecido a atraí-lo
+Se fosse verdade | o desvio seria de esperar
+Aceitação provisória | provavelmente há; depois, testa-se
+
+@c-fil-ciencia-valores arvore Que valores entram na ciência
+Valores
+- Epistémicos | servem para conhecer melhor: precisão, coerência
+- Contextuais | morais, políticos, económicos
+-- Papel indireto | quanta prova é precisa: legítimo
+-- Papel direto | aceitar o que nos convém: não é legítimo
+
+@c-fil-tecnologia fluxo O preço de uma aplicação grátis
+Recolhe | o que fazes
+Prevê | o teu comportamento
+Vende | essas previsões a quem te quer influenciar
+= A matéria-prima és tu.
+
+@c-fil-razoes-etica lados Porquê ser justo se ninguém vê?
+Resposta | Razão
+Mandamentos divinos | Deus manda
+Hobbes | todos ganham em cumprir o contrato
+Mill | a dor de consciência
+Platão | a injustiça desordena a alma
+
+@c-fil-eticas-contemp arvore Três teorias depois de Kant e Mill
+O que torna um ato errado?
+- Ross | falhar ao dever que pesa mais naquele caso
+- Scanlon | ser proibido por princípios que ninguém pode razoavelmente rejeitar
+- Consequencialismo de regras | quebrar as regras que dariam melhores resultados
+
+@c-fil-virtudes-cuidado escala A coragem fica no meio
+Defeito | Excesso
+Cobardia | foge sempre
+Coragem | enfrenta o que deve, quando deve e como deve
+Temeridade | atira-se sem pensar
+
+@c-fil-epicuro-estoicos arvore Os desejos, segundo Epicuro
+Desejos
+- Naturais e necessários | comer, amigos, abrigo: satisfazer
+- Naturais e não necessários | comida requintada: com medida
+- Vãos | fama, riqueza sem limite: largar
+
+@c-fil-aristoteles-felic fluxo O argumento da função
+Bom flautista | o que toca bem: cumpre a sua função
+O ser humano | terá também uma função própria
+O que o distingue | a atividade racional
+O bem humano | exercer a razão com excelência, isto é, com virtude
+
+@c-fil-autoridade-estado lados O contrato em Hobbes e em Locke
+Hobbes | Locke
+Sem Estado: guerra de todos contra todos | Sem Estado: liberdade, mas sem juiz imparcial
+Entrega-se quase tudo ao soberano | Entrega-se só o necessário
+Em troca de segurança | Para proteger a vida, a liberdade e os bens
+
+@c-fil-liberdade-democ lados Duas liberdades
+Negativa | Positiva
+Até onde posso agir sem que me impeçam? | Quem manda em mim, sou eu?
+Ausência de obstáculos | Governar-se a si próprio
+Crítica: sem saúde nem educação, não chega | Risco: alguém decide por mim o que é ser livre
+
+@c-fil-trabalho arvore As quatro alienações
+Quem trabalha separa-se
+- Do produto | o que faço não é meu
+- Da atividade | não decido como trabalho
+- Da própria humanidade | criar deixa de ser expressão de mim
+- Dos outros | tornam-se concorrentes
+
+@c-fil-juizo-gosto lados Falar de mim ou do quadro
+Relato o meu prazer | Digo algo da obra
+Gosto de chocolate | Este quadro é equilibrado
+Não preciso de razões | Posso apontar porquê
+
+@c-fil-arte-moral escala A moral conta para o valor da arte?
+Não conta | Decide tudo
+Autonomismo radical | não faz sentido julgar moralmente uma obra
+Autonomismo moderado | julga-se, mas não muda o valor artístico
+Moralismo moderado | às vezes, um defeito moral é também artístico
+Moralismo radical | a arte vale pelo efeito moral
+
+@c-fil-presciencia lados Se Deus já sabe, sou livre?
+Filósofo | Resposta
+Agostinho | saber não é causar
+Boécio | Deus está fora do tempo: não prevê, vê
+Ockham | há factos do passado que ainda dependem do futuro
+
+@c-fil-pluralidade arvore Três respostas a muitas religiões
+Muitas religiões
+- Exclusivismo | só uma é verdadeira e salva
+- Inclusivismo | uma é a mais completa; as outras participam
+- Pluralismo | modos diferentes de conceber a mesma Realidade última
+
+@c-fil-meios-persuasao lados Três meios e os seus abusos
+Meio | Abuso
+Ethos: mostrar-se credível | exibir títulos sem relação com o assunto
+Pathos: despertar emoções | assustar para não deixar pensar
+Logos: dar razões | falácias bem embrulhadas
+
+@c-fil-manipulacao lados A linha que separa
+Persuadir | Manipular
+Dá razões que o outro pode recusar | Contorna a capacidade de decidir
+Mostra dados e fontes | Esconde informação e apressa
+Funciona mesmo que se conheça a técnica | Deixa de funcionar se for descoberta
+
+@x-714 fluxo Tomar posição num exame
+Problema | o que se discute
+Posição | dita de forma inequívoca
+Razão | com os conceitos da teoria
+Objeção séria
+Resposta à objeção

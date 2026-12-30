@@ -110,6 +110,9 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import
     const d = f.slice(0, -4), txt = fs.readFileSync(path.join(AQUI, f), 'utf8'), aulas = ler(txt, f, d === 'mat' ? Object.fromEntries(topicos('mat').map(t => [t, 'x '.repeat(80)])) /* o cartão da fórmula */ : Object.fromEntries(conceitos(d).map(c => [c.id, ((c.ficha || {}).texto || '') + ' ' + ((c.ficha || {}).exemplo || '')]))), T = topicos(d);
     const fe = path.join(AQUI, 'esquemas', f); if (fs.existsSync(fe)) { const G = lerEsquemas(fs.readFileSync(fe, 'utf8'), 'esquemas/' + f); for (const [k, g] of Object.entries(G)) if (aulas[k]) { aulas[k].g = g; desenhos++; } else erros.push('esquemas/' + f + ': não há aula ' + k); }
     const fa = path.join(AQUI, 'aprofundar', f); if (fs.existsSync(fa)) for (const [k, m] of Object.entries(lerAprofundar(fs.readFileSync(fa, 'utf8'), 'aprofundar/' + f))) if (aulas[k]) { aulas[k].m = m; fundo++; } else erros.push('aprofundar/' + f + ': não há aula ' + k);
+    // 9.12: todas as aulas têm esquema e «Aprofundar»; em Psicologia, a segunda camada pode vir do cartão (ficha.mais)
+    const comMais = d === 'mat' ? new Set() : new Set(conceitos(d).filter(c => ((c.ficha || {}).mais || []).length).map(c => c.id));
+    for (const k of Object.keys(aulas)) { if (!aulas[k].g) erros.push(d + ': a aula ' + k + ' não tem esquema (_aulas/esquemas/' + f + ')'); if (!aulas[k].m && !comMais.has(k)) erros.push(d + ': a aula ' + k + ' não tem «Aprofundar» (_aulas/aprofundar/' + f + ')'); }
     T.filter(t => !aulas[t]).forEach(t => erros.push(d + ': o tópico ' + t + ' tem exercícios e não tem aula'));
     Object.keys(aulas).filter(t => !T.includes(t)).forEach(t => erros.push(d + ': a aula ' + t + ' não pertence a nenhum tópico'));
     const novo = JSON.stringify({ disc: d, v: 1, aulas }); grava('aulas_' + d + '.json', novo);

@@ -49,3 +49,159 @@
 @c-sombra
 + Sol e candeeiro :: O sol está tão longe que os raios chegam paralelos: as sombras de vários postes seguem todas a mesma direção no chão. Um candeeiro está perto: as sombras abrem em leque a partir dele. Se desenhares uma rua com sombras em leque, puseste lá um candeeiro.
 + A sombra que cola ao chão :: Se a sombra toca na base do objeto, ele está pousado. Se fica separada, está no ar. Com um pequeno espaço, uma bola salta. É o truque mais barato para dar altura.
+
+@c-lh
++ Encontrar a linha numa fotografia :: Procura duas linhas que, na realidade, sejam horizontais e paralelas, como a base e o topo de uma montra. Prolonga-as com uma régua. O ponto onde se cruzam está na linha do horizonte. Com esse ponto sabes a que altura estava quem fotografou.
++ Uma criança e um adulto na mesma rua :: Se a linha passa pelos olhos do adulto, passa por cima da cabeça da criança, esteja ela perto ou longe. Mede a diferença uma vez, à frente, e mantém-na em proporção em todas as distâncias. Assim, ninguém parece gigante.
+
+@c-1pf
++ Azulejos que não ficam iguais :: Num chão de quadrados, as filas vão encolhendo. Desenha a primeira e traça a diagonal dela. Prolongada, a diagonal corta as linhas que fogem e diz onde acaba cada fila. Não é preciso adivinhar quanto encolhem.
++ Mudar o ponto de fuga de lado :: Com o ponto ao centro, o corredor parece calmo e simétrico. Se o puseres a um terço da folha, vê-se mais de uma parede e a cena ganha direção. O ponto continua na linha do horizonte: só muda para onde estás virado.
+
+@c-gestalt
++ Desenhar o que não está lá :: Pega numa cadeira e desenha só os espaços vazios entre as pernas e as travessas. No fim, a cadeira aparece sozinha e quase sempre bem proporcionada. Resulta porque ninguém tem uma ideia feita da forma de um buraco.
++ Quando os princípios se contradizem :: Pontos próximos e de cores diferentes: o olho junta pela distância ou pela cor? Depende de qual é mais forte. Muda uma coisa de cada vez e vê quando a leitura vira. É assim que se controla o que se vê primeiro.
+
+@c-olho
++ Encontrar o ponto cego :: Desenha uma cruz e, a oito centímetros para a direita, uma bola. Tapa o olho esquerdo, olha para a cruz e aproxima a folha devagar. A certa distância, a bola desaparece. O cérebro preenche o buraco com o branco da folha.
++ Porque se semicerram os olhos :: Com os olhos quase fechados entra menos luz e perde-se pormenor. Ficam as grandes manchas de claro e escuro. É uma maneira rápida de decidir os valores antes de começar, e de confirmar no fim se o desenho aguenta ao longe.
+
+@c-cerebro
++ Duas mesas iguais que parecem diferentes :: Na ilusão de Shepard, dois tampos de mesa têm exatamente a mesma forma na folha, mas um parece comprido e o outro largo. O cérebro lê-os em perspetiva. Medir com o lápis dá a resposta que o olho não dá.
++ Desenhar de cabeça para baixo :: Vira uma fotografia ao contrário e copia-a assim. Como já não reconheces «um nariz» ou «uma mão», copias linhas e distâncias. Muita gente desenha melhor desta maneira. Mostra quanto as ideias feitas atrapalham o olhar.
+
+@c-dimensoes
++ A mesma luminosidade, cores diferentes :: Fotografa um vermelho e um verde médios a preto e branco. Podem dar o mesmo cinzento. Lado a lado, a cor separa-os e o valor não. Se o desenho depende dessa diferença, muda também a luminosidade de um deles.
++ O castanho não está no arco-íris :: Castanho é laranja escuro e pouco saturado. Se o rodeares de branco, vê-se castanho; se o puseres sobre preto, começa a parecer laranja. A cor que vemos depende também do que está à volta.
+
+@c-misturas
++ A televisão vista ao perto :: Com uma lupa, um ecrã branco é feito de riscas vermelhas, verdes e azuis. À distância, o olho soma-as. É uma mistura ótica com luz, e por isso fica mais clara. Com pontos de tinta, a soma dá uma média, e não um branco.
++ Escurecer sem preto :: Para escurecer um amarelo, o preto dá um verde sujo. Um pouco de violeta, a complementar, dá um ocre. Experimenta numa folha à parte com três quantidades. Fica com uma amostra que podes voltar a usar.
+
+@c-cor-meios
++ O papel também pinta :: Na aguarela não há branco: o branco é o papel que se deixou por pintar. Tens de decidir as luzes antes de começar. No guache, o branco é uma tinta e pode vir no fim. São duas maneiras opostas de pensar a mesma imagem.
++ Uma folha de amostras :: Antes da prova, faz uma folha com cada material: leve, forte, sobreposto e misturado com outro. Escreve ao lado o que é. Quando o enunciado pedir um efeito, já sabes qual dos teus materiais o dá.
+
+@c-2pf
++ Pontos de fuga fora da folha :: Quase sempre os dois pontos ficam longe demais para caberem. Cola uma folha de cada lado para os encontrares uma vez. Depois treina a olho: as arestas mais afastadas da linha do horizonte são as mais inclinadas, e a que está sobre ela é horizontal.
++ Uma caixa aberta :: As abas também têm direções. Uma aba meio levantada não foge para a linha do horizonte, porque é um plano inclinado. Desenha primeiro a caixa fechada e só depois roda as abas à volta da aresta onde estão presas.
+
+@c-3pf
++ Uma escada que sobe para longe :: Os degraus são horizontais e fogem para a linha do horizonte. A linha que une os bicos dos degraus é inclinada e foge para um ponto acima dela. Desenha primeiro essa linha: dá-te logo o tamanho de todos os degraus.
++ O efeito de olhar de baixo :: Um prédio com as verticais a fechar em cima parece enorme, e quem o vê sente-se pequeno. A banda desenhada e o cinema usam-no para dar poder a uma personagem. É uma escolha de expressão, e não só de geometria.
+
+@c-elipses
++ A elipse não tem bicos :: O erro mais comum é desenhar duas curvas que se encontram em ponta, como um olho. Nos extremos, a elipse é redonda e muito curta. Faz os extremos primeiro, pequenos e redondos, e só depois liga por cima e por baixo.
++ Um prato e um copo na mesma mesa :: Dois objetos à mesma altura e à mesma distância têm elipses com a mesma abertura, embora de tamanhos diferentes. Se o prato está muito aberto e o copo quase fechado, um deles está errado. Compara sempre as elipses entre si.
+
+@c-solidos
++ Uma garrafa deitada :: O eixo deixa de ser vertical e passa a fugir, como uma aresta. As elipses ficam perpendiculares a ele. Desenha o eixo primeiro, com a inclinação certa, e põe uma elipse em cada extremo. O corpo é o que as liga.
++ O líquido fica sempre na horizontal :: Inclinas o copo e a água não se inclina com ele. A superfície continua paralela ao chão, por isso a elipse do líquido segue a linha do horizonte, e não o eixo do copo. É um pormenor que torna um desenho credível.
+
+@c-atmosferica
++ Nevoeiro em três lápis :: Usa um lápis duro para o fundo, um médio para o meio e um macio para a frente. Não troques. A própria dureza do lápis impede-te de escurecer demais o que está longe. É um exercício simples e o efeito é imediato.
++ Nem tudo o que está longe é claro :: Ao pôr do sol, os montes ao fundo podem ser mais escuros do que o céu. A regra é o contraste diminuir, e não tudo ficar branco. Compara o monte com o céu ao lado dele antes de decidir o valor.
+
+@c-ambientes
++ Uma pessoa dá a escala :: Uma rua vazia tanto pode ter cinco metros como quinze. Põe uma figura simples junto a uma porta e a dúvida acaba. Nem precisa de pormenor: basta que os olhos fiquem à altura certa em relação à linha do horizonte.
++ Reflexo de um poste inclinado :: Numa poça, o reflexo desce tanto quanto o objeto sobe, e inclina-se para o mesmo lado. O que está afastado da margem só reflete a parte de cima, porque o chão tapa o resto. Observa uma poça antes de inventar.
+
+@c-canone
++ Porque há vários cânones :: Os egípcios usavam uma grelha com medidas fixas. Policleto e, mais tarde, Lisipo propuseram proporções diferentes, e a figura foi ficando mais alta e esguia. Um cânone mostra o que cada época achava belo, e não só como somos.
++ Heróis e crianças :: Na banda desenhada, um super-herói pode ter oito cabeças e meia ou nove, com a cabeça pequena e o peito largo. Uma personagem querida tem três ou quatro. Mudar a relação entre a cabeça e o corpo muda o carácter antes de haver cara.
+
+@c-estrutura
++ Caixas antes de músculos :: Desenha o tórax e a bacia como duas caixas e roda uma em relação à outra. A torção do corpo nasce aí. Se as duas caixas estiverem paralelas, por mais músculos que ponhas, a figura parece um boneco de pé.
++ Quem leva um peso :: Uma pessoa com um balde na mão direita inclina o tronco para a esquerda. O corpo e o balde juntos têm de cair sobre os pés. Se desenhares o tronco direito, o balde parece vazio.
+
+@c-gesto
++ Exagerar um pouco :: Um gesto copiado à risca costuma parecer mais parado do que o modelo. Aumenta ligeiramente a curva e a inclinação dos ombros. No desenho final, quase ninguém repara no exagero, mas sente-se a energia.
++ Animais também têm linha de ação :: Num gato a espreguiçar-se, a curva vai do focinho à ponta da cauda. Começa por ela e só depois põe o tórax, a bacia e as patas. O método é o mesmo da figura humana, porque a pergunta é a mesma: para onde vai a força?
+
+@c-contrastes
++ O cinzento que muda de cor :: Põe um quadrado cinzento sobre um fundo vermelho e outro igual sobre um fundo verde. O primeiro parece esverdeado; o segundo, rosado. É o contraste simultâneo. Antes de culpares a mistura, tapa o fundo e olha outra vez.
++ Um só contraste a mandar :: Se usares os sete ao mesmo tempo, nenhum se nota. Escolhe um para o centro de interesse e baixa os outros. Numa cena quase toda baça, um ponto saturado chega para prender o olhar.
+
+@c-harmonias
++ Harmonias que já existem :: Fotografa uma fruta, uma parede velha ou uma ave e retira cinco cores. Põe-nas no círculo cromático e vê que esquema formam. Quase sempre encontras uma base análoga e um pequeno contraste. É uma boa maneira de não partir do zero.
++ A regra dos três tamanhos :: Uma cor grande, uma média e uma pequena: por exemplo, seis partes, três partes e uma. Com áreas iguais, as cores lutam. A proporção é uma ajuda para começar, e não uma lei. Muda-a se a ideia pedir conflito.
+
+@c-aurea
++ Fibonacci aproxima-se dela :: 1, 1, 2, 3, 5, 8, 13, 21: cada número é a soma dos dois anteriores. Se dividires um pelo que vem antes, ficas cada vez mais perto de 1,618. É por isso que 13 e 8 servem tão bem para dividir uma folha.
++ Terços ou secção áurea? :: Os terços ficam a 33 % e 67 % da largura. A secção áurea, a 38 % e 62 %. A diferença, numa folha de 30 cm, é de centímetro e meio. O importante é tirar o assunto do centro por uma razão, e não acertar no milímetro.
+
+@c-tracados
++ Porque a folha A4 é √2 :: Se dobrares uma folha A4 ao meio, ficas com uma A5 com a mesma forma. Só a razão √2 permite isto. Por isso se pode ampliar de A4 para A3 sem cortar nem deixar margens. É geometria que usas todos os dias.
++ Encontrar o traçado dos outros :: Põe papel vegetal sobre a reprodução de um quadro e traça as diagonais. Vê o que cai nos cruzamentos: um rosto, uma mão, nada? Se não cair nada, diz isso. O exercício serve para ver, e não para obrigar a obra a obedecer.
+
+@c-dinamica
++ A diagonal que acelera :: Uma linha horizontal descansa e uma vertical fica de pé. Uma diagonal parece estar a cair ou a subir. Inclina o mesmo carro dez graus e ele começa a andar. Usa-as com conta: uma folha só com diagonais cansa.
++ Movimento com uma só figura :: Repete a mesma silhueta quatro vezes, um pouco mais à frente e um pouco mais forte. As primeiras quase desaparecem. O olho lê passado e presente. É o que as fotografias de Marey mostravam e os futuristas aproveitaram.
+
+@c-cabeca
++ A cabeça de lado :: De perfil, a cabeça é quase tão funda como alta: cabe num quadrado. O erro mais comum é cortar a parte de trás. A orelha fica um pouco atrás do meio. Mede da testa à nuca antes de pôr a cara.
++ Porque os olhos ficam a meio :: Quase toda a gente os desenha altos demais, porque a testa parece vazia e pouco importante. Mede com o lápis do queixo aos olhos e dos olhos ao cimo da cabeça. São quase iguais. O cabelo faz parte da conta.
+
+@c-retrato
++ Parecença sem pormenor :: Reconheces um amigo ao longe, sem lhe veres os olhos. A parecença está na forma da cabeça, no cabelo e na distância entre as partes. Se o retrato não se parece, não acrescentes pestanas: volta a medir.
++ Duas expressões numa cara :: Tapa a metade de baixo de uma fotografia e diz o que a pessoa sente. Depois tapa a de cima. Num sorriso forçado, a boca sorri e os olhos não. Para desenhar uma emoção verdadeira, as duas metades têm de concordar.
+
+@c-escorco
++ Sola do sapato primeiro :: Numa figura sentada com os pés para ti, as solas podem ser maiores do que a cabeça. Começa por elas e vai recuando. Se começares pela cabeça, quando chegares aos pés vais encolhê-los para caberem, e o efeito perde-se.
++ Um pequeno teste :: Estende o braço e aponta para o espelho. Tapa um olho. O dedo parece um botão e o braço quase desapareceu. Desenha o que vês em dois minutos. É feio e está certo: é assim que se treina a acreditar na medida.
+
+@c-transf
++ Transformar sem perder a origem :: Faz uma chave cada vez mais simples em cinco passos. No quinto, mostra-a a alguém. Se já não a reconhece, volta um passo atrás. O limite certo está mesmo antes de deixar de se perceber.
++ Padrões que não param :: Escher recortava um lado de um quadrado e colava a peça no lado oposto. A área fica igual e a forma encaixa em si mesma. Experimenta com cartolina: com um só corte já tens um módulo que cobre a folha.
+
+@c-distorcao
++ Letras na estrada :: As palavras pintadas no chão são muito compridas quando as vês de cima. Do carro, parecem normais. É uma anamorfose útil: foi deformada para um só ponto de vista, o do condutor. O mesmo acontece com alguns anúncios nos relvados.
++ Metamorfose por passos :: Escolhe duas formas, um peixe e uma folha, e desenha quatro intermédias. Decide primeiro o que cada parte vai ser: a barbatana passa a ser a ponta da folha. Sem essa decisão, os passos do meio ficam uma mancha.
+
+@c-ilustracao
++ O que o texto não diz :: Se o texto diz «entrou na sala», não precisas de desenhar a porta. Podes mostrar que a sala estava cheia de caixas. A imagem ganha quando responde a uma pergunta que o leitor ainda não fez.
++ Três miniaturas muito diferentes :: Numa, o rosto ao perto. Noutra, a cena vista de cima. Na terceira, só um objeto. Se as três forem quase iguais, ainda não pensaste: repetiste. Mudar o ponto de vista é a maneira mais rápida de ter ideias.
+
+@c-metodo
++ Um pedido mal feito :: «Quero uma coisa moderna» não é um briefing. Pergunta: para quem é, onde se vai ver, o que a pessoa deve fazer depois, até quando. Dez minutos de perguntas poupam três versões. Escreve as respostas e mostra-as a quem pediu.
++ Porque se fazem muitas ideias más :: As primeiras três são as que toda a gente tem. Só depois de as pôr no papel é que aparecem as outras. Por isso se fazem dez miniaturas em dez minutos, sem julgar. Escolher vem a seguir, com o pedido à frente.
+
+@c-comunicacao
++ O teste dos cinco segundos :: Mostra o cartaz a alguém durante cinco segundos e tapa-o. Pergunta o que é, quando é e onde é. O que a pessoa não souber está pequeno, escondido ou a mais. É melhor saber isto antes de imprimir.
++ Contraste para toda a gente :: Cerca de um em cada doze homens confunde vermelhos e verdes. Se o aviso só se distingue pela cor, não chega a todos. Junta uma forma, uma palavra ou uma diferença de claro e escuro. Passa a preto e branco para confirmar.
+
+@c-rgb
++ Porque existe tinta preta :: Ciano, magenta e amarelo juntos dão um castanho muito escuro, e não preto. Além disso, três tintas molham muito o papel. Por isso as gráficas juntam uma quarta, o preto. É o K de CMYK, e é ele que faz o texto nítido.
++ Ler um código de cor :: #808080 tem valores iguais: é cinzento médio. #FF8000 tem o vermelho no máximo, metade de verde e nenhum azul: laranja. Os dois primeiros algarismos são vermelho, os do meio verde e os últimos azul. Se são iguais, não há cor.
+
+@c-pixel
++ Uma fotografia para um cartaz :: Uma fotografia de 3000 × 2000 píxeis, a 300 por polegada, dá cerca de 25 × 17 cm. Num cartaz visto a três metros, 100 por polegada costuma chegar, e já dá 76 × 51 cm. A distância de quem vê também entra na conta.
++ Passar de um para o outro :: Transformar píxeis em vetores funciona bem com um logótipo de duas cores. Com uma fotografia, dá milhares de formas e um ficheiro pesado. O caminho contrário é sempre possível: basta exportar o vetor ao tamanho de que precisas.
+
+@c-edicao
++ Uma camada por decisão :: Texto numa, sombra noutra, cor noutra. Dá-lhes nomes. Quando alguém pedir «a mesma coisa, mas sem a sombra», desligas uma e está feito. Quem junta tudo cedo demais tem de recomeçar.
++ O pincel cinzento :: Numa máscara, o cinzento mostra em parte. Um degradé de branco para preto faz uma imagem desaparecer aos poucos. É assim que se juntam duas fotografias sem se ver o corte. O original continua inteiro por baixo.
+
+@c-signos
++ O mesmo sinal noutro país :: Um polegar para cima quer dizer «bem» em muitos sítios e é ofensivo noutros. Os símbolos dependem de um acordo, e o acordo muda. Um ícone de um garfo percebe-se em quase todo o lado. Para um público internacional, a escolha conta.
++ Um índice que se finge :: Uma mancha de tinta impressa de propósito num cartaz parece um acidente. Tem ar de índice, mas foi desenhada. A publicidade usa muito este truque para parecer feita à mão. Descreve o que se vê e o efeito que se procura.
+
+@c-leitura
++ Descrever contra a pressa :: Fica dois minutos a olhar antes de escrever. Lista dez coisas que estão na imagem, sem adjetivos de opinião. As últimas três costumam ser as mais úteis, porque só aparecem quando se julga já ter visto tudo.
++ Duas interpretações, a mesma obra :: Uma janela aberta pode ser liberdade ou solidão. As duas servem se apontares para o desenho: a luz, a figura de costas, o espaço vazio. O que não serve é uma ideia que não toca em nada do que está na folha.
+
+@c-hist1
++ Desenhos salvos da água :: As gravuras do Côa estiveram para ficar debaixo de uma barragem, nos anos 90. Houve uma grande campanha, com muitos alunos do secundário, e a obra parou. Em 1998, a UNESCO classificou-as como Património Mundial.
++ Um desenho para pensar :: Os estudos de Leonardo têm desenhos sobrepostos, notas ao lado e tentativas abandonadas. Não eram para expor: serviam para perceber como uma asa se dobra. O teu diário gráfico pode ser isto, e não uma coleção de páginas bonitas.
+
+@c-hist2
++ Cubismo não é falta de jeito :: Aos catorze anos, Picasso já desenhava como um académico. Partir a figura em planos foi uma decisão: mostrar o que se sabe do objeto, e não só o que se vê de um lado. Primeiro soube a regra, e depois deixou-a.
++ Um Orpheu com escândalo :: A revista Orpheu teve só dois números, em 1915, e fez rir e irritar os jornais. Juntou poetas, como Pessoa e Sá-Carneiro, e artistas, como Almada e Santa-Rita Pintor. A arte moderna entrou em Portugal a provocar.
+
+@x-706-regras
++ Uma lista para a véspera :: Lápis afiados de várias durezas, borracha, afia, lápis de cor, os outros meios da lista oficial que já dominas, fita-cola de papel e um pano. Confirma a lista do ano da tua prova. Materiais novos, no próprio dia, dão surpresas.
++ A justificação escreve-se a desenhar :: Vai apontando numa margem de rascunho as decisões que tomas: «luz da esquerda», «azul para afastar». Quando chegar a hora do texto, já tens as razões. Quem deixa para o fim inventa explicações que não batem com o desenho.
+
+@x-706-provas
++ Medir um terço sem contas :: Dobra a folha de rascunho em três partes iguais. Uma delas é um terço da área. Compara com o espaço que o teu registo ocupa. É mais rápido do que calcular percentagens e evita um dos erros mais frequentes.
++ Fusão ou colagem? :: Pôr o jarro ao lado da romã não é fundi-los. Numa fusão, uma parte pertence às duas formas ao mesmo tempo: a boca do jarro é a coroa da romã. Pergunta-te onde acaba uma e começa a outra. Se a resposta for fácil, ainda é colagem.

@@ -86,3 +86,400 @@ Sem guardar | A guardar
 `s.upper()` | `s = s.upper()`
 Cria um texto novo, que se perde | Cria um texto novo e chama-lhe s
 s fica igual | s fica em maiúsculas
+
+@c-if fluxo Com nota = 18, o que corre?
+`if nota >= 10` | é verdade: entra aqui
+Escreve «Suficiente»
+`elif nota >= 18` | já não se pergunta
+= A ordem certa vai do mais exigente para o menos.
+
+@c-logicos lados Negar uma condição
+Negação | É o mesmo que
+`not (a or b)` | `not a and not b`
+`not (a and b)` | `not a or not b`
+`not (x < 0 or x > 10)` | `0 <= x <= 10`
+
+@c-match lados O que apanha cada padrão
+Padrão | Apanha
+`case "mp4"` | esse texto
+`case [a, b]` | uma lista de dois
+`case n if n < 0` | só com a condição
+`case _` | tudo o resto: vai no fim
+
+@c-for lados Inclui o início, exclui o fim
+range | Valores
+`range(4)` | 0, 1, 2, 3
+`range(1, 5)` | 1, 2, 3, 4
+`range(10, 0, -3)` | 10, 7, 4, 1
+
+@c-while ciclo O i a triplicar
+Testa `i < 20`
+Se for verdade | `i = i * 3`: 1, 3, 9, 27
+Volta ao teste | com 27, para
+
+@c-rastreio lados Uma linha por volta
+i e j | c no fim da volta
+i = 0 | 0: o de dentro não corre
+i = 1, j = 0 | 1
+i = 2, j = 0 | 2
+i = 2, j = 1 | 3
+
+@c-listas lados O que muda e o que se recebe
+Operação | Devolve
+`f.append(5)` | None, e muda f
+`f.sort()` | None, e muda f
+`f.pop()` | o elemento retirado, e muda f
+`sorted(f)` | uma lista nova: f fica igual
+
+@c-tuplos lados Tuplo ou lista?
+Tuplo | Lista
+Não muda | Cresce e encolhe
+Registo fixo: nome e duração | Coleção de coisas do mesmo tipo
+Serve de chave num dicionário | Não serve
+
+@c-copias lados Dois nomes ou duas listas?
+`b = a` | `c = a[:]`
+A mesma lista | Uma lista nova
+`a.append(4)` vê-se em b | c não muda
+`b is a`: True | `c is a`: False
+
+@c-def lados Mostrar não é entregar
+print | return
+Escreve no ecrã | Entrega o valor a quem chamou
+A função devolve None | A função devolve o valor
+Não dá para fazer contas | `dobro(3) + 1` dá 7
+
+@c-parametros frase mono Quem recebe o quê
+exportar( | a função
+"filme", | nome, pela posição
+qualidade=80 | pelo nome
+) | formato fica com "mp4", por omissão
+
+@c-ambito lados Trocar a etiqueta ou mudar a lista
+`n += 1` | `lista.append(n)`
+O n passa a ser outro número | A lista é a mesma
+Fora da função, nada muda | Fora da função, vê-se a mudança
+
+@c-dict lados Três maneiras de usar uma chave
+Escreves | Acontece
+`d["cabos"]` | lê; KeyError se não existe
+`d.get("cabos", 0)` | lê; 0 se não existe
+`d["cabos"] = 5` | cria ou muda
+
+@c-contagens fluxo Contar letras com get
+`c.get("b", 0)` | ainda não existe: 0
+Soma 1 | 0 + 1
+Guarda | `c["b"] = 1`
+Letra seguinte | da segunda vez, o get já encontra o valor
+
+@c-conjuntos lados A = {1, 2, 3, 4} e B = {3, 4, 5}
+Operação | Resultado
+União: em algum | {1, 2, 3, 4, 5}
+`A & B`: nos dois | {3, 4}
+`A - B`: só em A | {1, 2}
+`A ^ B`: num só | {1, 2, 5}
+
+@c-ficheiros lados Que modo escolher
+Modo | O que faz
+"r" | lê: tem de existir
+"w" | apaga tudo e escreve
+"a" | acrescenta no fim
+"x" | cria: falha se já existir
+
+@c-regex frase mono Um código postal, peça a peça
+\d | um algarismo
+{4} | quatro vezes
+- | um hífen
+\d | um algarismo
+{3} | três vezes
+
+@c-json-formato lados De Python para JSON
+Python | JSON
+dict | { }
+list e tuple | [ ]
+True, False | true, false
+None | null
+
+@c-json-ficheiros cruz Quatro funções, duas perguntas
+Texto | Ficheiro aberto
+Escrever | Ler
+dumps | dos dados para um texto
+dump | dos dados para o ficheiro
+loads | de um texto para os dados
+load | do ficheiro para os dados
+
+@c-try arvore Quando corre cada parte
+try: tenta
+- except | se falhar desta maneira
+- else | se não falhou
+- finally | sempre
+
+@c-erros-dados fluxo Um texto que não é número
+Tenta converter | `int("abc")`
+Falha | ValueError
+Apanha só esse erro
+Regista | "abc" vai para os maus
+Continua | com o texto seguinte
+
+@c-raise dentro Exceções dentro de exceções
+Exception | apanha tudo o que é erro de programa
+ErroExportacao | a tua classe base
+FormatoInvalido | um erro concreto
+
+@c-biblioteca lados Quatro contas com −3,5
+Conta | Resultado
+`floor(-3.5)` | −4: para baixo
+`ceil(-3.5)` | −3: para cima
+`int(-3.5)` | −3: corta
+`round(-3.5)` | −4: no empate, vai para o par
+
+@c-modulos lados O mesmo ficheiro, dois nomes
+Aberto diretamente | Importado
+`__name__` é "__main__" | `__name__` é o nome do ficheiro
+O bloco do if corre | O bloco do if não corre
+
+@c-venv fluxo O projeto chega a outro computador
+Cria o ambiente | `python -m venv .venv`
+Ativa
+Instala | `python -m pip install -r requirements.txt`
+Fica com as mesmas versões
+
+@c-classe fluxo Do molde ao objeto
+`Faixa("Tema", 180)` | pede um objeto
+`__init__` | guarda título e segundos no self
+`f` | é o objeto pronto
+`f.minutos()` | o self é o f: dá 3.0
+
+@c-propriedades fluxo O que acontece em t.c = 20
+`t.c = 20` | parece um atributo
+Setter | é chamado
+Verifica | não pode ser menos de −273,15
+Guarda | em `self._c`
+
+@c-especiais lados O que o Python chama por ti
+Escreves | O Python chama
+`print(x)` | `__str__` ou `__repr__`
+`a == b` | `__eq__`
+`a + b` | `__add__`
+`x in p` | `__contains__`
+`len(p)` | `__len__`
+
+@c-dataclass lados O que a dataclass escreve por ti
+Escreves | Ganhas
+`cliente: str` | um parâmetro no `__init__`
+`@dataclass` | `__repr__` e `__eq__`
+`frozen=True` | não se altera e pode ser chave
+
+@c-heranca fluxo O anual de um gestor
+`Gestor.anual()` | é chamado
+`super().anual()` | vai ao Funcionario: 1000 × 14
+Soma o bónus | 14 000 + 500
+14 500
+
+@c-polimorfismo arvore A mesma pergunta, respostas diferentes
+`x.exportar(dados)`
+- Texto | junta com vírgulas
+- Outra classe com exportar | responde à maneira dela
+- Subclasse sem exportar | o Python não deixa criar o objeto
+
+@c-testes ciclo TDD em três passos
+Vermelho | um teste que falha
+Verde | o mínimo para passar
+Refatorar | melhorar, com os testes a proteger
+
+@c-unittest lados Três ferramentas de teste
+Ferramenta | Como se escreve
+unittest | em classes; já vem com o Python
+pytest | com assert; instala-se
+doctest | exemplos na documentação
+
+@c-traceback estratos Ler um traceback de baixo para cima
+Quem chamou | as linhas de cima
+A última linha do teu código | onde foi
+A última linha | o quê: KeyError: 'duracao'
+
+@c-depurar fluxo Encontrar um erro com método
+Reproduzir | com o caso mais pequeno
+Prever | o que esperavas?
+Dividir ao meio | até aqui está certo?
+Mudar uma coisa de cada vez
+Escrever um teste | para não voltar
+
+@c-compreensoes frase mono Ler uma compreensão por partes
+[x * x | o que quero
+for x in v | de onde vem
+if x > 0] | com que condição
+
+@c-ordem-superior fluxo Uma função que se lembra
+`criar_desconto(20)` | recebe p = 20
+Devolve a função aplicar | que guarda o p
+`aplicar(50)` | 50 × 80 ÷ 100
+40.0
+
+@c-pep8 lados Um estilo para cada coisa
+Coisa | Escreve-se
+Função e variável | `total_cenas`
+Classe | `CenaExterior`
+Constante | `LIMITE_MB`
+
+@c-docstrings lados Dois ajudantes diferentes
+Formatador | Linter
+Espaços, aspas, quebras | Variável não usada, except vazio
+Muda o aspeto | Aponta problemas
+
+@c-anotacoes lados Dizer o tipo
+Anotação | Quer dizer
+`list[float]` | lista de decimais
+`tuple[int, int]` | exatamente dois inteiros
+`tuple[str, ...]` | qualquer número de textos
+`dict[str, int]` | de texto para inteiro
+
+@c-recursao fluxo Somar os algarismos de 472
+`soma(472)` | 2 + soma(47)
+`soma(47)` | 7 + soma(4)
+`soma(4)` | caso base: 4
+Volta | 7 + 4 = 11
+Volta | 2 + 11 = 13
+
+@c-recursao-av soma Hanói com n discos
+Mover n − 1 discos | para o pino auxiliar
+Mover o maior | 1 movimento
+Mover n − 1 discos | para cima dele
+= 2ⁿ − 1 movimentos | com 3 discos, 7
+
+@c-pesquisa lados Até quantas comparações em 1000?
+Linear | Binária
+Um a um | Corta ao meio
+Até 1000 | Até 10
+Qualquer lista | Só com a lista ordenada
+
+@c-estruturas lados O custo de procurar
+Lista | Conjunto ou dicionário
+`x in lista` percorre tudo | `x in conjunto` é quase imediato
+Guarda a posição | Guarda a chave
+Boa para percorrer por ordem | Bom para perguntar «está cá?»
+
+@c-iteradores lados Quem cria e quem anda
+Iterável | Iterador
+Sabe criar iteradores | Lembra-se de onde vai
+Lista, texto | O que `iter()` devolve
+Dá para repetir | Esgota-se: StopIteration
+
+@c-geradores fluxo Um valor de cada vez
+`pares(6)` | ainda não corre nada
+Pede-se o primeiro | corre até ao yield: 0
+Fica à espera | com tudo guardado
+Pede-se outro | continua daí: 2
+
+@c-decoradores dentro Quem está dentro de quem
+`a` | o de cima: é o primeiro a entrar
+`b` | o mais próximo da função
+`f` | a função que escreveste
+
+@c-decoradores-arg camadas Três funções, três recados
+validar | recebe os argumentos: 0 e 20
+decorador | recebe a função registar
+envolver | recebe a chamada: 15
+
+@c-with fluxo O que faz um with
+`__enter__` | corre no início
+as | guarda o que ele devolveu
+O teu bloco
+`__exit__` | corre sempre à saída, com ou sem erro
+
+@c-contextlib fluxo Um gerador com um só yield
+Antes do yield | faz de `__enter__`
+yield | corre o bloco do with
+Depois do yield | faz de `__exit__`
+
+@c-sql lados Quatro frases, quatro ações
+Frase | Faz
+CREATE TABLE | cria a tabela
+INSERT INTO | acrescenta linhas
+SELECT | lê
+UPDATE | muda: com WHERE
+
+@c-injecao lados O texto vai como código ou como dado?
+f-string | Com ?
+O valor mistura-se com o SQL | O valor vai à parte
+`' OR '1'='1` passa a fazer parte da pergunta | `' OR '1'='1` é só um texto estranho
+Devolve tudo | Não encontra nada
+
+@c-transacoes arvore Tudo ou nada
+`with bd:`
+- Sem erro | commit: ficam as duas
+- Com exceção | rollback: não fica nenhuma
+
+@c-ia lados Treinar e testar
+Treino | Teste
+Exemplos com a resposta | Exemplos que nunca viu
+O modelo ajusta-se | Vê-se se aprendeu
+= Bem no treino e mal no teste: decorou.
+
+@c-classificador cruz Um programa que diz sempre «dia»
+Era dia | Era noite
+Diz «dia» | Diz «noite»
+Certo | 90 imagens
+Errado | 10 imagens
+Nenhuma | nunca diz «noite»
+Zero em dez | todas as de noite falham
+= 90 % de exatidão, e falha todas as de noite.
+
+@c-etica fluxo Uma chave publicada por engano
+Revogar | já, no serviço
+Criar outra | fora do código
+.gitignore | juntar o ficheiro
+Não confiar no apagar | alguém pode já a ter copiado
+
+@c-git frase mono Um conflito, linha a linha
+<<<<<<< | começa a tua versão
+======= | acaba a tua e começa a outra
+>>>>>>> | acaba a outra
+
+@c-cli frase mono Uma linha de comandos por partes
+mediateca | o programa
+fotos | o argumento pasta
+--limite 5 | uma opção com valor
+
+@c-mediateca arvore Quem conhece quem
+cli: argumentos e mensagens
+- nucleo | regras; não faz print nem input
+- armazenamento | base de dados
+- exportar | CSV e JSON
+
+@c-prova-pratica fluxo Como atacar a prova
+Ler tudo | e marcar o que depende do quê
+Ferramentas primeiro | as alíneas que as outras usam
+Deixar código que corre | sempre
+Testar | vazio, um elemento, valor inválido
+Conferir os nomes | exatamente os pedidos
+
+@c-threads linha Como se perde uma soma
+1.º | A lê 5
+2.º | B lê 5
+3.º | A escreve 6
+4.º | B escreve 6 | devia ser 7
+
+@c-processos-async lados Que ferramenta para que trabalho
+Trabalho | Ferramenta
+Contas pesadas | processos
+Muitas esperas | asyncio ou threads
+Uma coisa simples | nada disto
+
+@c-genericos lados Obrigar ou aceitar
+ABC | Protocol
+É preciso herdar | Basta ter o método
+Partilha código | Aceita classes que não são tuas
+
+@x-pcep lados Saídas que enganam
+Código | Resultado
+`-2 ** 2` | −4
+`"5" * 2` | '55'
+`bool("0")` | True
+`0.1 + 0.2 == 0.3` | False
+`"Python"[1:3]` | 'yt'
+
+@x-pcap fluxo Por que ordem sai «ft»?
+return | prepara o valor "t"
+finally | corre antes de sair: escreve f
+print de fora | só agora escreve t

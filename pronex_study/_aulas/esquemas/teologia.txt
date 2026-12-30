@@ -74,3 +74,466 @@ Paralelismo
 - Sinonímico | repete a ideia da primeira
 - Antitético | diz o contrário
 - Sintético | completa-a
+
+@c-profetas arvore Três modos de uma profecia se cumprir
+Cumprimento
+- Predição direta | anuncia o que vem: Mq 5.2, Belém
+- Tipológico | um padrão completa-se: Os 11.1 em Mt 2.15
+- Condicional | depende da resposta: Nínive, em Jonas
+
+@c-contexto-nt lados Os grupos judaicos do tempo de Jesus
+Grupo | O que o marca
+Fariseus | lei e tradição oral; creem na ressurreição
+Saduceus | ligados ao templo; negam a ressurreição
+Essénios | afastam-se da sociedade
+Zelotas | resistência armada
+
+@c-evangelhos lados Quatro retratos de Jesus
+Evangelho | Retrato
+Mateus | o Messias que cumpre as Escrituras
+Marcos | o Filho de Deus que serve
+Lucas | o Salvador de todos
+João | o Verbo feito carne
+
+@c-epistolas fluxo As partes de uma carta de Paulo
+Prescrito | de quem, para quem, graça e paz
+Ação de graças | Gálatas salta-a
+Corpo | o assunto
+Exortação | como viver
+Conclusão
+
+@c-apocalipse lados Quatro escolas de leitura
+Escola | Lê o livro sobre
+Preterista | o século I
+Historicista | toda a história da Igreja
+Futurista | sobretudo o fim
+Idealista | a luta permanente entre o bem e o mal
+
+@c-etica arvore Três perguntas sobre a mesma carteira
+Encontrei uma carteira
+- Deontológica | o que devo fazer? Devolver: não é minha
+- Consequencialista | o que resulta melhor? O dono ganha, eu perco pouco
+- Das virtudes | que pessoa quero ser? Honesta, mesmo sem ninguém ver
+
+@c-consciencia arvore Uma consciência pode errar
+Consciência
+- Fraca | vê mal onde não há
+- Errada | não vê o mal onde há
+- Cauterizada | já não sente
+
+@c-amor arvore Quatro critérios para uma relação
+Namoro
+- Dignidade | ninguém é usado nem pressionado
+- Consentimento | livre, dos dois
+- Verdade | fidelidade ao que se promete
+- Consequências | pensar nos efeitos para o outro
+
+@c-casamento lados Duas leituras de Efésios 5
+Complementarista | Igualitária
+Papéis diferentes | Submissão mútua (5.21)
+O marido lidera em serviço | Os dois decidem
+Exclui domínio e abuso | Exclui domínio e abuso
+
+@c-atributos lados Só de Deus ou também em nós
+Incomunicáveis | Comunicáveis
+Só Deus os tem | Refletem-se nas pessoas
+Eternidade, imutabilidade | Amor, santidade
+Omnipresença, omnipotência | Justiça, fidelidade
+
+@c-trindade lados Três dados e o erro de quem larga um
+Dado | Quem o larga
+Há um só Deus | triteísmo: três deuses
+O Filho e o Espírito são Deus | arianismo: o Filho é criatura
+São distintos entre si | modalismo: uma pessoa com três máscaras
+
+@c-cristo lados O que Calcedónia quis evitar
+Erro | O que diz de Cristo
+Docetismo | só parecia homem
+Apolinarismo | não tinha mente humana
+Nestorianismo | duas pessoas
+Eutiquianismo | uma natureza misturada
+= Calcedónia: uma pessoa, duas naturezas.
+
+@c-cruz lados Seis maneiras de explicar a cruz
+Teoria | Ideia
+Resgate | libertação de cativos
+Satisfação | honra devida a Deus
+Influência moral | amor que transforma
+Substituição penal | Cristo no nosso lugar
+Governamental | justiça do governo de Deus
+Christus Victor | vitória sobre o mal
+
+@c-teologia arvore Os ramos da teologia
+Teologia
+- Exegética | o texto
+- Bíblica | cada autor e a sequência da história
+- Histórica | como a Igreja formulou
+- Sistemática | por temas
+- Prática | a vida e o ministério
+
+@c-credos camadas Em que nível está a discussão?
+Primeira ordem | a Trindade, a ressurreição
+Segunda ordem | o batismo, o governo da igreja
+Terceira ordem | pormenores do fim dos tempos
+
+@c-salvacao arvore Três palavras para a mesma salvação
+Salvação
+- Regeneração | vida nova dada pelo Espírito (Jo 3.3-8)
+- Justificação | declarado justo: linguagem de tribunal (Rm 5.1)
+- Adoção | recebido como filho (Rm 8.15)
+
+@c-santificacao linha Santificação em três tempos
+Já aconteceu | Posicional | já pertence a Deus (1Co 1.2)
+Está a acontecer | Progressiva | vai mudando (2Co 3.18)
+Na vinda de Cristo | Final | completa (1Jo 3.2)
+
+@c-igreja arvore Quem governa a igreja
+Governo
+- Episcopal | bispos
+- Presbiteriano | conselhos de presbíteros
+- Congregacional | a assembleia decide
+
+@c-ordenancas lados O que acontece na Ceia
+Tradição | Presença de Cristo
+Católica | transubstanciação
+Luterana | real: em, com e sob
+Reformada | espiritual
+Zuingliana e batista | memorial
+
+@c-igreja-antiga linha Quatro concílios, quatro respostas
+325 | Niceia | o Filho é consubstancial ao Pai
+381 | Constantinopla | o Espírito é divino
+431 | Éfeso | Cristo é uma só pessoa
+451 | Calcedónia | duas naturezas
+
+@c-reforma linha Lutero em quatro datas
+1517 | 95 teses | contra as indulgências
+1521 | Worms | recusa retratar-se
+1522 | Novo Testamento | traduzido para alemão
+1530 | Confissão de Augsburgo
+
+@c-protestantismo lados O traço de cada família
+Família | Traço
+Luteranos | justificação pela fé
+Reformados | soberania de Deus, presbíteros
+Anglicanos | Livro de Oração
+Batistas | batismo de crentes
+Metodistas | santidade, classes
+Pentecostais | dons do Espírito
+
+@c-pentecostalismo lados Três ou duas experiências
+Tradição de santidade | Obra consumada
+Conversão | Conversão
+Santificação | A santificação cresce desde aí
+Batismo no Espírito | Batismo no Espírito
+
+@c-ecumenismo lados Dois encontros diferentes
+Ecumenismo | Diálogo inter-religioso
+Entre cristãos | Entre religiões
+Procura a unidade | Procura conhecer e cooperar
+
+@c-razoes lados Quatro métodos da apologética
+Método | Por onde começa
+Clássico | argumentos para Deus
+Evidencialista | factos históricos
+Pressuposicional | sem Deus, nada se explica
+Epistemologia reformada | crer pode ser crença básica
+
+@c-cosmovisao lados Quatro perguntas, duas respostas
+Fé cristã | Humanismo ateu
+Origem: Deus | Origem: processos naturais
+Problema: pecado | Problema: ignorância e injustiça
+Solução: Cristo | Solução: educação e ciência
+Destino: nova criação | Destino: o que construirmos
+
+@c-mal lados Dois desafios, duas respostas
+Desafio | Resposta
+Lógico (Mackie): Deus e o mal são incompatíveis | Plantinga: não, se a liberdade exige poder escolher
+Probatório (Rowe): há males que parecem sem sentido | não vermos a razão não prova que não exista
+
+@c-ciencia escala Ciência e fé: quatro modelos
+Afastadas | Juntas
+Conflito | só uma tem razão
+Independência | perguntas diferentes
+Diálogo | conversam nas fronteiras
+Integração | uma visão comum
+
+@c-cultura fluxo Paulo no Areópago (At 17)
+Ponto de contacto | o altar ao deus desconhecido
+Citação | poetas gregos
+Correção | Deus não habita em templos
+Centro | juízo e ressurreição
+
+@c-vida-publica fluxo Avaliar uma intervenção pública
+Defende todos? | ou só os seus
+Usa razões que outros entendem?
+Respeita quem discorda?
+Está disposta a servir? | e não só a falar
+
+@c-arte lados Imagens e culto
+Tradição | Imagens
+Ortodoxos | ícones, defendidos em Niceia II (787)
+Católicos | ajuda à oração
+Reformados | retiraram muitas dos templos
+
+@c-fontes arvore Três tipos de fonte
+Fonte
+- Primária | do tempo ou do autor: carta, ata
+- Secundária | estuda as primárias: livro, artigo
+- Terciária | resume: enciclopédia, manual
+
+@c-argumentar fluxo Do tema à pergunta
+O Espírito Santo | tema enorme
+O Espírito em Atos | mais estreito
+At 8.12-17: porquê depois do batismo? | já é uma pergunta
+Texto e três comentários | de tradições diferentes
+
+@c-projeto fluxo Do tema à defesa
+Tema e pergunta | com a proposta
+Pesquisa | e revisão da literatura
+Análise
+Redação
+Revisão
+Defesa
+
+@x-formacao fluxo Ler a Bíblia pelo método indutivo
+Observação | o que diz?
+Interpretação | o que quer dizer?
+Aplicação | o que muda em mim?
+
+@x-santidade lados Dois desvios da santidade
+Legalismo | Licenciosidade
+Regras humanas como lei de Deus | Liberdade como desculpa
+Mc 7.6-8 | Gl 5.13
+= A pergunta que corrige os dois: isto torna-me mais parecido com Cristo?
+
+@x-pentecostal linha Três movimentos
+Início do século XX | Pentecostalismo clássico | denominações próprias
+Desde 1960 | Renovação carismática | dentro das igrejas históricas
+Fim do século XX | Neopentecostalismo | prosperidade e batalha espiritual
+
+@x-ad-origens linha As origens em datas
+1901 | Topeka
+1906 | Azusa | com William Seymour
+1914 | Assemblies of God | Hot Springs, Arkansas
+1916 | Statement of Fundamental Truths | contra o unicismo
+
+@x-tipologia lados Tipologia não é alegoria
+Tipologia | Alegoria
+Assenta em factos da história | Dá sentido secreto a pormenores
+O próprio NT faz a ligação | Não tem apoio no texto
+O cordeiro pascal e Cristo | Não funda doutrina
+
+@x-metodos lados Dois conjuntos de métodos
+Histórico-gramatical | Histórico-críticos
+Língua, contexto e género | Fontes, formas, redação
+É a base | Úteis, com reservas quanto aos pressupostos
+
+@x-teol-biblica linha O tema «templo», do princípio ao fim
+Éden | Deus com o ser humano
+Israel | Tabernáculo e templo
+Evangelhos | Jesus, o templo | Jo 2.21
+Epístolas | A Igreja | 1Co 3.16
+Apocalipse | Nova criação, sem templo | Ap 21.22
+
+@x-aliancas lados O sinal de cada aliança
+Aliança | Sinal
+Noé: não haver outro dilúvio | arco-íris
+Abraão: descendência, terra, bênção | circuncisão
+Israel, com Moisés | sábado
+Nova: lei no coração e perdão | Ceia
+
+@x-exegese fluxo De uma lei antiga até hoje
+Dt 22.8 | faz um parapeito no telhado
+No seu tempo | usavam-se os telhados
+Princípio | és responsável pela segurança dos outros
+Hoje | a vedação da piscina
+
+@x-batismo-esp lados Duas leituras do batismo no Espírito
+Pentecostal clássica | Stott e Dunn
+Depois da fé: At 2, 8 e 19 | É a própria conversão-iniciação
+Com línguas: At 2, 10 e 19 | As línguas não são sinal obrigatório
+Para testemunhar: At 1.8 | Para pertencer a Cristo
+
+@x-cadp6 lados Duas palavras para as línguas
+Xenolalia | Glossolalia
+Língua humana | Fala inspirada
+Que não se aprendeu | Que não se identifica com um idioma
+
+@x-dons arvore Os nove dons, por grupos
+Dons de 1Co 12
+- Revelação
+-- Palavra de sabedoria
+-- Palavra de conhecimento
+-- Discernimento de espíritos
+- Poder
+-- Fé
+-- Curas
+-- Milagres
+- Inspiração
+-- Profecia
+-- Línguas
+-- Interpretação
+= Os grupos são didáticos: Paulo não os faz.
+
+@x-cura arvore O que se diz e o que não se diz da cura
+Cura divina, no ponto 7
+- É atual | fruto da obra de Cristo
+- Depende da soberania de Deus
+- Doença não é sempre culpa | nem todas vêm de demónios ou de pecados
+
+@x-lucas-atos lados Ficar cheio e ser cheio
+Pimplēmi pneumatos | Plērēs pneumatos
+Ficar cheio | Ser cheio
+Um acontecimento | Um estado
+At 2.4; 4.8 | At 6.3; 7.55
+
+@x-pneuma-comp arvore Três vozes sobre o Espírito
+O Espírito
+- Paulo | dá vida nova, une ao corpo, santifica
+- João | Paráclito que ensina
+- Lucas | poder para testemunhar
+
+@x-cadp-texto lados A mesma declaração, duas versões
+CADP | MEIBAD
+Ponto 2: «grande princípios» | «grandes princípios»
+Ponto 5: «só aos crentes» | sem «só»
+= Citar é manter a grafia da fonte.
+
+@x-cadp-3a5 fluxo Como se resolve a tensão
+Ponto 3 | «salvação eterna e perfeita»
+Ponto 12 | pode perder-se
+Distinção | eterna na natureza, com a condição de permanecer
+Outra leitura | os reformados leem garantia de perseverança
+
+@x-cadp-8a14 fluxo Um tema de que a declaração não trata
+O silêncio | o estado depois da morte
+Não é proibido | nem indiferente
+Vai-se à Escritura | Lc 23.43; Fp 1.23
+Não se escreve | «a CADP ensina que…»
+
+@x-espiritual fluxo Avaliar uma manifestação
+Há quedas na Bíblia | At 9.4; Ap 1.17: espontâneas
+Nenhuma é prática ou sinal
+Critérios | edificação, ordem, exame
+Dizer a fonte | a CADP não trata do assunto
+
+@x-hebraico lados Três formas do verbo hebraico
+Forma | Aspeto
+Qatal | visto como completo
+Yiqtol | incompleto, futuro, habitual
+Wayyiqtol | sequência da narrativa
+
+@x-aramaico lados A mesma palavra em duas línguas
+Hebraico | Aramaico
+hammelek: o rei | malkāʾ: o rei
+bēn: filho | bar: filho
+ʾăšer: que | dî: que
+= O artigo vem antes em hebraico e no fim em aramaico.
+
+@x-grego lados Para que serve cada caso
+Caso | Função
+Nominativo | sujeito
+Acusativo | complemento direto
+Genitivo | posse, origem
+Dativo | a quem, com quê, onde
+
+@x-falacias lados Três erros com palavras antigas
+Falácia | O que faz
+Etimológica | tira o sentido da raiz
+Anacronismo | lê a palavra moderna na antiga
+Transferência da totalidade | mete todos os sentidos numa ocorrência
+
+@x-concilios escala Quatro palavras sobre o Filho e o Pai
+Igual | Diferente
+Homoousios | da mesma substância: Niceia
+Homoiousios | de substância semelhante
+Homoios | semelhante
+Anomoios | dissemelhante
+
+@x-erros linha As três buscas do Jesus histórico
+Séculos XVIII e XIX | Primeira busca | Schweitzer criticou-a em 1906
+Anos 1950 | Segunda busca
+Depois | Terceira busca | Jesus no judaísmo do seu tempo
+
+@x-escatologia lados O que já temos e o que esperamos
+Já | Ainda não
+Cristo ressuscitou | A redenção do corpo
+O Espírito foi dado | A nova criação
+Vida eterna: Jo 5.24 | Rm 8.23; Ap 21
+
+@x-milenio lados Três posições sobre o milénio
+Posição | Quando vem Cristo
+Pré-milenismo | antes do milénio
+Amilenismo | o milénio é o tempo da Igreja, simbólico
+Pós-milenismo | depois de o Evangelho transformar o mundo
+
+@x-obreiro soma Como se confirma um chamamento
+Convicção interior | a pessoa sente-se chamada
+Dons e fruto | veem-se
+Reconhecimento | a igreja confirma
+= Chamamento confirmado
+
+@x-etica-pastoral fluxo Perante a suspeita de abuso de um menor
+Acreditar e proteger | a criança primeiro
+Comunicar logo | polícia, Ministério Público, comissão de proteção
+Afastar o suspeito | de qualquer contacto com menores
+Não investigar sozinho | nem pedir silêncio
+
+@x-homiletica soma A grande ideia de um sermão
+Assunto | o que fazer com a ansiedade?
+Complemento | levá-la a Deus em oração, com gratidão
+= Uma frase só | quem a entrega recebe uma paz que o guarda
+
+@x-sermao lados De onde vem a estrutura do sermão
+Tipo | Parte de
+Expositivo | uma passagem, que dá a estrutura
+Textual | um ou dois versículos
+Temático | vários textos sobre um assunto
+
+@x-aconselhamento lados Perdoar não é reconciliar
+Perdoar | Reconciliar
+Largar a vingança | Refazer a relação
+Depende de mim | Depende também do outro
+Pode fazer-se sozinho | Exige arrependimento e segurança
+
+@x-educacao lados Um objetivo que se pode verificar
+Não se verifica | Verifica-se
+Perceber a graça | Explicar com um exemplo o que é a graça
+Fica na cabeça de quem ensina | Vê-se e ouve-se no aluno
+
+@x-ad-portugal arvore Três etiquetas para uma informação
+Que prova há?
+- Confirmado | duas fontes independentes
+- Fonte única | só uma, ou outras que a copiam
+- Divergente | versões diferentes
+
+@x-ad-fontes fluxo Quando as datas não batem certo
+Apresentar as versões | e quem as dá
+Perguntar | o que mede cada data?
+Procurar | que documento resolveria?
+Não escolher à sorte
+
+@x-investig lados As duas críticas de uma fonte
+Crítica externa | Crítica interna
+Quem, quando e onde? | Sabia do que falava?
+Original ou cópia? | Tinha interesse?
+Papel, letra, carimbo | É coerente?
+
+@x-investig2 fluxo Datar uma fundação
+Definir | primeiro culto, batismos, templo ou registo?
+Provar | um documento para cada um
+Ordenar | uma cronologia com todos
+Não reduzir | a uma só data duvidosa
+
+@x-prova-a soma Os 200 pontos da prova
+Grupo 1 | 40
+Grupos 2 e 3 | 50 cada um
+Grupos 4 e 5 | 30 cada um
+= 200 pontos
+
+@x-prova-b fluxo Responder a um caso
+Situação | o que aconteceu
+Fundamento | que textos ajudam
+Limites | o que não sei, o que não me cabe
+Plano | o que fazer, em concreto

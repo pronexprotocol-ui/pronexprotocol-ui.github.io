@@ -75,3 +75,412 @@ Boolean | corta ou junta
 Bevel | corta as quinas
 Subdivision | suaviza
 Weighted Normal | acerta o sombreado
+
+@c-array arvore Quanto se afasta cada cópia
+Deslocamento
+- Relative | em tamanhos do objeto: 1 encosta as cópias
+- Constant | em metros
+- Object Offset | copia posição, rotação e escala de outro objeto
+
+@c-subsurf fluxo As faces de um cubo, nível a nível
+Cubo | 6 faces
+Nível 1 | 24
+Nível 2 | 96
+Nível 3 | 384: 64 vezes mais do que no início
+
+@c-topologia lados Um vértice normal e um polo
+Vértice normal | Polo
+4 arestas | 3, 5 ou mais
+Os loops passam a direito | Os loops desviam-se
+Pode ficar em qualquer sítio | Longe de dobras e brilhos
+
+@c-limpeza fluxo Limpar uma malha por ordem segura
+M › By Distance | junta vértices no mesmo sítio
+Delete Loose | pontos e arestas soltos
+Interior Faces | apagar as que ficaram dentro
+Non Manifold | fechar buracos
+Shift N | normais para fora
+
+@c-referencias fluxo Pôr uma imagem à escala certa
+Imagem de referência | vista de frente, sem perspetiva
+Uma medida conhecida | o assento a 45 cm
+Um cubo com essa altura
+Escalar a imagem | até coincidir com o cubo
+
+@c-principled lados Dois tipos de matéria
+Dielétrico: plástico, madeira | Metal: ouro, cobre, aço
+Metallic 0 | Metallic 1
+A cor vem da difusão | A cor vem do reflexo
+Reflexo fraco e branco | Reflexo forte e colorido
+
+@c-vidro escala Quanto a luz se desvia: o IOR
+Desvia pouco | Desvia muito
+Água | 1,33
+Vidro | 1,5
+Diamante | 2,42
+
+@c-uv fluxo Do cubo à folha
+Escolher as costuras | em baixo, atrás ou em quinas
+Mark Seam | como cortar uma caixa de cartão
+Unwrap | a malha abre-se
+Grelha UV | quadrados iguais e sem esticar
+
+@c-texturas lados Cor para ver ou números para calcular
+sRGB | Non-Color
+Base Color | Roughness e Metallic
+Emissão | Normal e máscaras
+
+@c-keyframes fluxo Quanto dura uma animação
+144 fotogramas | a 24 por segundo
+Dividir pelos fps | 144 ÷ 24
+6 segundos | a 30 fps, os mesmos 144 dão 4,8 s
+
+@c-interpolacao arvore Três maneiras de ir de A a B
+Interpolação
+- Constant | salta de um valor para o outro
+- Linear | velocidade igual
+- Bézier | acelera e abranda, com pegas
+
+@c-graph lados Dois editores para a mesma animação
+Dope Sheet | Graph Editor
+Quando | Como
+Arrastar chaves | Mudar a forma da curva
+Encurtar ou alongar | Inclinada: rápido; plana: parado
+
+@c-luzes escala A luz perde-se com a distância
+Perto | Longe
+1 metro | a luz toda
+2 metros | um quarto
+3 metros | um nono
+
+@c-tres-pontos arvore O papel de cada luz
+Três luzes
+- Principal | dá a forma, a 45°
+- Preenchimento | suaviza as sombras, mais fraca
+- Recorte | por trás, separa do fundo
+
+@c-camara escala Da grande angular à teleobjetiva
+Vê muito | Vê pouco e comprime
+24 mm | interiores; exagera a perspetiva
+50 mm | natural
+85 a 135 mm | produtos e retratos
+
+@c-motores lados EEVEE e Cycles
+EEVEE | Cycles
+Rasterização | Path tracing
+Muito rápido | Lento
+Luz indireta aproximada | Luz indireta fiel
+Falham reflexos | Aparece ruído
+
+@c-saida fluxo Quanto tempo demora um render
+10 s × 25 fps | 250 fotogramas
+250 × 45 s | 11 250 segundos
+÷ 3600 | cerca de 3 horas e 8 minutos
+
+@c-publicar lados Que ficheiro entregar
+Destino | Formato
+Web e redes | MPEG-4, H.264
+Com transparência | PNG RGBA ou ProRes 4444
+Composição noutro programa | OpenEXR
+Fotografia final | PNG ou TIFF
+
+@c-estudio-sala soma A largura por fora de uma sala
+Interior | 4 m
+Parede de um lado | 0,15 m
+Parede do outro | 0,15 m
+= 4,30 m | medida exterior
+
+@c-estudio-render arvore Três luzes para uma sala
+A luz da sala
+- Sun, pela janela | faz o desenho no chão
+- Area, na janela | faz de céu
+- Point, no candeeiro | luz quente
+
+@c-planear-ambiente lados Trazer peças de outro ficheiro
+Link | Append
+Por referência | Cópia independente
+O original muda, muda aqui | O original muda, aqui não
+
+@c-modular lados O que encaixa num módulo de 2 m
+Encaixa | Não encaixa
+2, 4 e 6 m | 1,5 m: deixa um buraco
+Origem num canto, no chão | Origem num sítio diferente em cada peça
+
+@c-vegetacao escala Onde nasce uma planta
+Terreno plano | Parede
+Z = 1 | chão: planta
+Z = 0,85 | cerca de 32°: é o limite
+Z = 0,71 | encosta de 45°: rocha
+Z = 0 | parede
+
+@c-camera-match fluxo Copiar a câmara da fotografia
+Focal e sensor | dos dados da fotografia
+Altura real | 1,60 m, se fotografaste de pé
+Plano com grelha | roda até seguir as linhas do chão
+Caixa de teste | do tamanho de algo conhecido
+
+@c-shadow-catcher soma Só a sombra, sem o chão
+Shadow Catcher | no plano debaixo do objeto
+Film › Transparent | tira o fundo
+PNG RGBA | guarda a transparência
+= Objeto e sombra | prontos a pôr sobre a fotografia
+
+@c-compor-foto fluxo Integrar um objeto numa fotografia
+Direção | para onde vão as sombras?
+Dureza | céu limpo ou nublado
+Cor | comparar brancos e pretos
+Desfoque e grão | iguais aos da fotografia
+
+@c-12-principios arvore Os doze, por grupos
+Doze princípios
+- Peso
+-- Esticar e comprimir
+-- Antecipação
+-- Sobreposição e continuação
+- Clareza
+-- Encenação
+-- Pose a pose ou direto
+-- Ação secundária
+- Ritmo
+-- Acelerar e abrandar
+-- Arcos
+-- Timing
+- Encanto
+-- Exagero
+-- Desenho sólido
+-- Apelo
+
+@c-storyboard fluxo Do papel ao tempo
+Guião | o que acontece
+Storyboard | cada plano desenhado, com ação e duração
+Animatic | os desenhos no tempo, com som
+Animação | só depois de o ritmo funcionar
+
+@c-shapekeys lados Quem manda em quê
+Driver | Constraint
+Liga uma propriedade a outra | Liga um objeto a outro
+A rotação da roda sai da posição do carro | O copo segue a mão
+
+@c-gltf lados .glb ou .gltf
+.glb | .gltf
+Tudo num ficheiro | Texto e imagens à parte
+Fácil de enviar | Fácil de abrir e editar
+
+@c-fbx fluxo Exportar para um motor
+Aplicar rotação e escala | Ctrl A
+Selecionar só o que interessa | Selected Objects
+Forward −Z, Up Y | valores por defeito
+Ossos | sem Leaf Bones, só os que deformam
+
+@c-verificar-export ciclo Exportar e confirmar
+Exportar
+Abrir um ficheiro vazio
+Importar o que exportaste
+Comparar | dimensões, orientação, materiais e animação
+
+@c-pinceis lados Que pincel usar
+Para | Pincel
+Levantar | Draw
+Construir volume | Clay Strips
+Puxar massas | Grab
+Alisar | Smooth
+Fazer vincos | Crease
+Planos de pedra | Scrape
+
+@c-resolucao fluxo Três estratégias, três momentos
+Voxel Remesh | no início: funde formas
+Dyntopo | ideias livres: cria triângulos onde esculpes
+Multires | no fim: guarda níveis para o bake
+
+@c-topo-personagem arvore Onde pôr os loops e os polos
+Malha de uma personagem
+- Olhos e boca | anéis à volta
+- Articulações | três loops: um na dobra e um de cada lado
+- Bochecha e testa | sítio dos polos
+
+@c-proporcoes escala Quantas cabeças tem a personagem
+Fofo | Heroico
+2 a 3 | muito fofo
+4 a 5 | estilizado
+7,5 | adulto realista
+8 | herói
+
+@c-armadura-ik lados Duas maneiras de mexer um braço
+FK | IK
+Rodas do ombro para a mão | Moves a mão e o resto calcula-se
+Boa para gestos livres | Boa para mãos e pés que tocam em algo
+
+@c-pesos escala A cor diz quanto o osso manda
+Não manda | Manda tudo
+Azul | 0
+Verde | 0,5
+Vermelho | 1
+
+@c-boneco fluxo Do esqueleto ao corpo
+Vértices e arestas em árvore | 18 vértices, 17 arestas
+Skin | dá volume
+Create Armature | um osso por aresta, mais a raiz
+Subdivision Surface | depois da armadura: dobra suave
+
+@c-animar-personagem ciclo Um passo em quatro poses
+Contacto | o calcanhar toca
+Descida | o peso cai
+Passagem | a perna de trás cruza
+Subida | empurra
+
+@c-rigidos lados Quem cai e quem fica
+Active | Passive
+Cai e é empurrado | Fica, mas batem nele
+As garrafas | A caixa
+
+@c-passo-bake lados O projétil a 30 m/s contra um tijolo de 0,2 m
+Subpassos | Avança de cada vez
+nenhum | 1,25 m: atravessa
+10 | 0,125 m: pode falhar
+20 | 0,0625 m: colide
+
+@c-tecido fluxo O tecido atravessa a mesa
+A mesa tem Collision? | sem isso, nada a para
+Quality Steps | de 5 para 10
+Collisions › Quality | de 2 para 5
+Distância | mais pequena, conforme a escala
+
+@c-compositor fluxo A ordem da correção
+Exposição e brancos
+Contraste
+Cor
+Brilho, vinheta e grão | no fim
+
+@c-passes arvore Informação escondida num render
+Passes
+- Depth e Mist | distância
+- Normal | orientação
+- Cryptomatte | máscara de cada objeto ou material
+- Light Groups | cada grupo de luzes à parte
+
+@c-sequencer lados Duas teclas que se confundem
+X | Backspace
+Apaga a strip | Tira o intervalo vazio
+Fica um buraco | As outras encostam
+
+@c-unreal lados Onde fica o pivô
+Peça | Pivô
+Candeeiro de teto | em cima, onde prende
+Cadeira | ao centro, no chão
+Porta | na dobradiça
+Parede modular | num canto
+
+@c-colisoes frase mono O nome de uma colisão
+UCX_ | convexa
+SM_Arca_A | o nome exato da malha
+_00 | o número da peça
+
+@c-lod fluxo A mesma cadeira, cada vez mais leve
+LOD0 | 2000 triângulos: a original
+LOD1 | 1000: metade
+LOD2 | 500: um quarto
+
+@c-retopo-auto lados Quando deixar o programa fazer
+Serve | Não serve
+Objetos parados | Personagens animadas
+Rochas, estátuas, adereços | Os loops não seguem as articulações
+
+@c-retopo-manual lados Colar a malha nova à escultura
+Face Project | Face Nearest
+Projeta segundo a vista | Cola ao ponto mais próximo
+
+@c-bake fluxo Do detalhe à imagem
+Alta resolução | selecionada primeiro
+Baixa resolução | com UV, fica ativa
+Raios | saem da baixa e encontram a alta
+Normal map | uma imagem em Non-Color
+
+@c-mapas arvore O que guarda cada mapa
+Mapas
+- Base Color | só cor, sem luz
+- Roughness e Metallic | números: Non-Color
+- Normal | orientação: Non-Color, 16 bits
+- AO | sombras de contacto
+
+@c-cdadc lados Dois tipos de direitos
+Patrimoniais | Morais
+Explorar, vender, autorizar | Ser reconhecido como autor
+Podem passar para outra pessoa | Não se vendem
+
+@c-licencas escala Da licença mais livre à mais fechada
+Mais livre | Mais condições
+CC0 | tudo, sem condições
+CC BY | atribuir
+CC BY-SA | atribuir e partilhar com a mesma licença
+CC BY-NC | atribuir, sem fins comerciais
+CC BY-ND | atribuir, sem alterar
+
+@c-portefolio arvore O que mostrar de cada peça
+Uma peça
+- Render final
+- Barro | sem materiais, mostra a forma
+- Wireframe | mostra a topologia
+- Mapa UV
+- Turntable | a peça a rodar
+- Ficha | triângulos, tempo, o que fizeste tu
+
+@c-game-ready fluxo O percurso de uma rocha
+Alta | esculpida, milhares de faces
+Baixa | 666 triângulos, com UV
+Bake do normal | o detalhe passa a imagem
+LOD e colisão | 40 triângulos para bater
+Exportar e reimportar
+
+@c-seguranca arvore Um posto que não cansa
+O posto
+- Ecrã | topo à altura dos olhos, a um braço
+- Janela | de lado
+- Corpo | costas e antebraços apoiados, pés no chão
+- Pausas | olhar para longe e levantar-se
+
+@c-gn-campos lados A forma da saída diz o que é
+Losango | Redondo
+Campo: um valor para cada ponto | Um valor único
+Só se calcula quando um nó o usa | Está sempre calculado
+
+@c-gn-instancias fluxo Espalhar rochas num terreno
+Distribute Points on Faces | Poisson Disk: sem sobreposição
+Instance on Points | uma rocha em cada ponto
+Random Value | rotação em Z e escala
+Join Geometry | juntar ao terreno
+
+@c-gn-grupos arvore Deixar escolher quem usa o grupo
+Que escolha?
+- Sim ou não | Switch
+- Por número | Index Switch
+- Numa lista com nomes | Menu Switch
+
+@c-gn-zonas arvore Três zonas, três repetições
+Zonas
+- Repeat | faz N vezes e passa ao seguinte
+- For Each Element | trata cada elemento à parte
+- Simulation | passa de um fotograma ao outro
+
+@c-imp-malha soma Uma malha que se pode imprimir
+Estanque | sem buracos, cada aresta com duas faces
+Normais para fora
+Espessura real | sem peças cruzadas
+= Volume verdadeiro | o fatiador sabe o que é dentro
+
+@c-imp-unidades fluxo Um cubo de 25 mm numa cena em metros
+No Blender | mede 0,025
+Scale 1000 | na exportação
+No ficheiro | 25, sem unidade
+No fatiador | lê 25 mm
+
+@c-prova-regras linha Quatro horas de prova
+0:00 | Ler tudo e planear | 15 minutos
+0:15 | A base de todas as tarefas | antes do pormenor
+3:30 | Render final e exportações | não se modela mais
+3:50 | Conferir | nomes e pastas
+
+@c-prova-itens fluxo Uma tarefa prática até ao fim
+Ler o critério | medidas, limpeza, nomes, exportação
+Preparar | escala aplicada e origem certa
+Verificar | Non Manifold
+Exportar e reimportar

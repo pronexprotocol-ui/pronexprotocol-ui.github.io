@@ -163,6 +163,18 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node treino.mjs
+  # O que está dentro das aulas e dos exercícios: imagens, prova, zonas, esquemas (9.12: à parte, para as duas metades correrem ao mesmo tempo).
+  conteudo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+      - name: Instalar as ferramentas dos ensaios
+        working-directory: .github/pronex/app
+        run: npm ci --ignore-scripts --no-audit --no-fund --silent
       - name: As imagens das obras e os números dos estudos dentro dos exercícios
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
