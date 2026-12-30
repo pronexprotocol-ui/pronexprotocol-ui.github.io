@@ -357,19 +357,26 @@ const Nuvem = (function () {
     return () => { p1(); if (p2) p2(); };
   }
   // O Mural e a última mensagem de cada conversa: com a mesma cadência do resto da rede, uma leitura de cada vez.
-  let estMuralN = 40, estPrimeira = true; const estComs = new Set();
+  const MURAL_N = () => (poupanca() ? 15 : 40);
+  let estMuralN = 0, estMuralEm = 0, estPrimeira = true; const estComs = new Set();
   function estCarregar() {
     if (!ativa || !DB) return; const quem = user, naLista = estPrimeira || (NAV && NAV.v === 'conversas'), noFeed = estPrimeira || (NAV && ['inicio', 'perfil', 'freelancers'].includes(NAV.v)); estPrimeira = false;
     const canais = Loja.salas().filter(s => s.canal && (s.tipo === 'ge' || naLista)).map(s => s.canal), sim = () => ativa && DB && user === quem;
     return canais.reduce((ant, c) => ant.then(() => sim() && Fs.getDocs(Fs.query(Fs.collection(fs, 'canais', c, 'msgs'), Fs.orderBy('ts', 'desc'), Fs.limit(1))).then(sn => { if (sim()) sn.docs.map(msgEst).forEach(m => { ultEst(c, m); estPessoas([m.uid]); }); }, e => console.warn('Pronex_Link: conversa', e && e.code))), Promise.resolve())
       .then(() => sim() && noFeed ? estLerMural() : null);
   }
+  const postEst = d => { const v = d.data(); return { id: d.id, uid: String(v.uid || ''), texto: String(v.text || ''), img: typeof v.img === 'string' ? v.img : '', em: horaDe(v.ts), likes: v.likes || {}, reac: v.reac || {}, tipo: v.tipo === 'pergunta' ? 'pergunta' : 'post', pin: v.pin === true, melhor: String(v.melhor || ''), oculto: v.oculto === true }; };
+  // Estas publicações podem trazer imagens grandes: lê-se a lista toda de dez em dez minutos e, pelo meio, só as mais recentes.
   function estLerMural(mais) {
-    if (mais) estMuralN += 40; const quem = user, sim = () => ativa && DB && user === quem;
-    return Fs.getDocs(Fs.query(Fs.collection(fs, 'posts'), Fs.orderBy('ts', 'desc'), Fs.limit(estMuralN))).then(sn => {
-      if (!sim()) return; DB.est.mural = sn.docs.map(d => { const v = d.data(); return { id: d.id, uid: String(v.uid || ''), texto: String(v.text || ''), img: typeof v.img === 'string' ? v.img : '', em: horaDe(v.ts), likes: v.likes || {}, reac: v.reac || {}, tipo: v.tipo === 'pergunta' ? 'pergunta' : 'post', pin: v.pin === true, melhor: String(v.melhor || ''), oculto: v.oculto === true }; });
-      DB.est.muralTodo = sn.docs.length < estMuralN; estPessoas(DB.est.mural.map(p => p.uid));
-      return DB.est.mural.filter(p => !estComs.has(p.id)).reduce((ant, p) => ant.then(() => sim() && estLerComs(p.id)), Promise.resolve());
+    if (!estMuralN || mais) estMuralN += MURAL_N(); const quem = user, sim = () => ativa && DB && user === quem, so = !mais && DB.est.mural.length > 10 && Date.now() - estMuralEm < 600000 ? 10 : 0;
+    return Fs.getDocs(Fs.query(Fs.collection(fs, 'posts'), Fs.orderBy('ts', 'desc'), Fs.limit(so || estMuralN))).then(sn => {
+      if (!sim()) return; const novos = sn.docs.map(postEst);
+      if (so) { const fim = novos.length ? novos[novos.length - 1].em : 0; DB.est.mural = novos.concat(DB.est.mural.filter(p => p.em < fim)); }
+      else { DB.est.mural = novos; estMuralEm = Date.now(); DB.est.muralTodo = sn.docs.length < estMuralN; }
+      estPessoas(DB.est.mural.map(p => p.uid));
+      // uma ligação para uma publicação mais antiga do que as que se leem
+      const lig = LIGACAO && LIGACAO.t === 'mural' && !DB.est.mural.some(p => p.id === LIGACAO.id) ? LIGACAO.id : '';
+      return (lig ? Fs.getDoc(Fs.doc(fs, 'posts', lig)).then(d => { if (sim() && d.exists()) { DB.est.mural.push(postEst(d)); estPessoas([d.data().uid]); } }, () => { /* foi apagada */ }) : Promise.resolve()).then(() => sim() && DB.est.mural.filter(p => !estComs.has(p.id)).reduce((ant, p) => ant.then(() => sim() && estLerComs(p.id)), Promise.resolve()));
     }, e => console.warn('Pronex_Link: mural', e && e.code)).then(() => { if (sim()) redesenhar(); });
   }
   function estLerComs(id) {
@@ -398,7 +405,7 @@ const Nuvem = (function () {
   const estPorque = e => { const c = (e && e.code) || ''; return susp ? 'A tua conta está suspensa.' : c.includes('unavailable') || navigator.onLine === false ? 'Sem ligação à internet. Tenta outra vez quando a tiveres.' : c.includes('permission') ? 'O servidor não aceitou. Espera uns segundos e tenta outra vez.' : 'Não foi possível. Tenta outra vez.'; };
   const estBloquear = ids => Fs.setDoc(Fs.doc(fs, 'data', 'users', user.uid, 'bloqueios'), { ids: ids.slice(0, 200), upd: Fs.serverTimestamp() });
   function erroLeitura(e, col) { console.warn('Pronex_Link: leitura de', col, e && e.code); if (e && e.code === 'permission-denied' && col !== 'denuncias') toast('A tua conta não tem acesso a esta parte da app. Confirma o email e aceita os termos no Study.'); }
-  function parar() { clearInterval(redeRelogio); redeRelogio = null; clearTimeout(redeDepois); redeDepois = 0; avisosVistos.clear(); redeEm = 0; if (pergParar) { pergParar(); pergParar = null; pergPedido = ''; } if (salaParar) { salaParar(); salaParar = null; salaAberta = ''; } estPedidos.clear(); estComs.clear(); estPrimeira = true; estMuralN = 40; vistos = {}; ouvintes.forEach(f => f()); ouvintes = []; Object.values(ouvMsgs).forEach(f => f()); ouvMsgs = {}; tentativas = {}; porConfirmar = new Set(); }
+  function parar() { clearInterval(redeRelogio); redeRelogio = null; clearTimeout(redeDepois); redeDepois = 0; avisosVistos.clear(); redeEm = 0; if (pergParar) { pergParar(); pergParar = null; pergPedido = ''; } if (salaParar) { salaParar(); salaParar = null; salaAberta = ''; } estPedidos.clear(); estComs.clear(); estPrimeira = true; estMuralN = 0; estMuralEm = 0; vistos = {}; ouvintes.forEach(f => f()); ouvintes = []; Object.values(ouvMsgs).forEach(f => f()); ouvMsgs = {}; tentativas = {}; porConfirmar = new Set(); }
 
   /* ---------- escrever ---------- */
   function privado() { const me = user.uid, a = (DB.apagarEm || {})[me]; return Object.assign({ guardados: DB.guardados[me] || { pedidos: [], pessoas: [] }, bloqueios: DB.bloqueios[me] || [], lidas: DB.lidas[me] || {}, seguidos: (DB.seguidos || {})[me] || [] }, a ? { apagarEm: a } : {}, cursoPrivadoDe(me) ? { curso: cursoPrivadoDe(me) } : {}); }

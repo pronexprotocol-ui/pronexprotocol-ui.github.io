@@ -421,6 +421,7 @@ async function principal() {
     await rui.page.evaluate(() => { location.hash = '#sala/ca~geral'; });
     ok(await ve(rui.page, '.mrow:has-text("sou a Marta")', 20000), 'o Rui lê o que a Marta escreveu, com o nome dela');
     await ana.page.evaluate(() => { location.hash = '#sala/ca~geral'; }); await ve(ana.page, '#escrever-sala', 15000);
+    await rui.page.waitForTimeout(3500);   // o Rui acabou de escrever à equipa: entre duas mensagens passam 3 segundos
     await rui.page.fill('#msg-t', 'Bem-vinda, Marta!'); await rui.page.press('#msg-t', 'Enter');
     ok(await ve(ana.page, '.mrow:has-text("Bem-vinda, Marta!")', 25000), 'uma mensagem na Conversa geral chega a toda a gente em tempo real');
     { const d = (await lista('canais/geral/msgs')).find(x => x.text === 'Bem-vinda, Marta!'); ok(!!d && Object.keys(d).sort().join() === 'id,text,ts,uid', 'guardada com os mesmos campos de sempre (as versões antigas leem-na)'); }
