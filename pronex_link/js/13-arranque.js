@@ -81,6 +81,7 @@ function desenhar(topo) {
   if (!topo && window.pxSossego && pxSossego('desenhar', () => desenhar())) return;   // dados que chegam da rede não trocam o botão debaixo do dedo
   talvezCarregarRede();
   const eu = DB && (!Nuvem.ativa() || Nuvem.estado() === 'dentro') ? Loja.eu() : null, app = $('#app'), ent = $('#entrada');
+  if (eu && ligacaoSemPerfil()) topo = true;
   if (!eu || faltaPerfil()) {   // 9.13: com a conta de Estudar abrem-se as conversas e as publicações; os outros ecrãs pedem o perfil de Trabalhos
     app.hidden = true; ent.hidden = false;
     $('#tabbar').hidden = false; window.pxMenu.pintar({ v: NAV.v });   // 0.26: na entrada também há menu, para voltar ao Início ou ir estudar

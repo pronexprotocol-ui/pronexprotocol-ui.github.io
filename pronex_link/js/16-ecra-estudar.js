@@ -108,13 +108,20 @@ async function comEspera(botao, erroEl, fazer) {
 /* ---------- quem só tem conta em Estudar ----------
    As conversas e as publicações abrem-se com a conta de Estudar, sem preencher mais nada. O que precisa do perfil de Trabalhos (publicar, pedir, ligar-se a alguém)
    pede-o nessa altura, uma vez, e depois faz o que a pessoa tinha pedido. */
-const LEVES = ['conversas', 'inicio'];
+const ABERTOS = ['conversas', 'inicio'], LER = ['duvida', 'pessoa', 'post', 'mural', 'sala', 'conversa'];
 const SEM_PERFIL = new Set(['ir', 'voltar', 'fechar-folha', 'recarregar', 'sair', 'regras', 'privacidade', 'avisos', 'procurar', 'instalar', 'novidades', 'ler-avisos', 'ver-anuncio', 'fechar-anuncio', 'post-mais', 'ver-post', 'ver-mural', 'ver-video', 'ver-pessoa', 'ver-sala', 'ver-duvida', 'enviar-post', 'enviar-duvida', 'pub-ver', 'pub-mais', 'cv-ver', 'abrir-comentarios', 'ver-reacoes',
   'publicar', 'nova-conversa', 'criar-grupo-estudo', 'entrar-grupo-estudo', 'convidar-grupo', 'copiar-codigo', 'sala-menu', 'membros-grupo', 'tirar-do-grupo', 'deixar-voltar', 'sair-grupo-estudo', 'apagar-grupo-estudo', 'estudar-juntos', 'entrar-sala', 'abrir-sala', 'sair-sala', 'outro-ciclo', 'tirar-da-sala', 'salamsg-menu',
   'mural-menu', 'reagir-mural', 'escolher-reacao-mural', 'ver-reacoes-mural', 'abrir-coms-mural', 'partilhar-mural', 'melhor-mural', 'apagar-com-mural', 'bloquear-est', 'denunciar', 'pedir-perfil', 'rede-seg', 'esconder-passos']);
 const soEstudo = () => !!(DB && Loja.eu() && Loja.eu().soEstudo);
 // ler abre-se sempre: uma pergunta, uma publicação, uma conversa ou o perfil de alguém
-const faltaPerfil = () => { if (!soEstudo()) return false; const t = NAV.sub && NAV.sub.t; return t ? !['duvida', 'pessoa', 'post', 'mural', 'sala', 'conversa'].includes(t) : !LEVES.includes(NAV.v); };
+const faltaPerfil = () => { if (!soEstudo()) return false; const t = NAV.sub && NAV.sub.t; return t ? !LER.includes(t) : !ABERTOS.includes(NAV.v); };
+// quem chega por uma ligação (por exemplo, o endereço antigo da Conversa) não para no pedido do perfil: abre-se logo o ecrã onde ela vai aparecer
+function ligacaoSemPerfil() {
+  if (!LIGACAO || !LER.includes(LIGACAO.t) || !soEstudo()) return false;
+  const t = LIGACAO.t; if (abrirLigacao()) return true;
+  if (LIGACAO && NAV.v === 'trabalhos' && !NAV.sub) NAV = { v: t === 'sala' || t === 'conversa' ? 'conversas' : 'inicio', sub: null };
+  return false;
+}
 function pedirPerfil(depois) {
   folha('Só falta confirmar', '<p class="muted">Para publicares, pedires ajuda e te ligares a pessoas. Só se faz uma vez.</p>' + formPerfil(Nuvem.doRegisto()), f => {
     // as regras leem-se aqui mesmo, sem perder o que já se escreveu

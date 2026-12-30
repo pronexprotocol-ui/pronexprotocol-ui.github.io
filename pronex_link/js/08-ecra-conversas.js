@@ -19,7 +19,7 @@ function itensConversas() {
 }
 function listaConversas(ativa) {
   const todos = itensConversas(), q = norm(F.cvQ || ''), ver = CV_VER.some(x => x[0] === F.cvF) ? F.cvF : '', l = todos.filter(x => (!ver || x.g === ver) && (!q || norm(x.nome + ' ' + x.sub).includes(q)));
-  return '<aside class="mlista" aria-label="As tuas conversas"><div class="mlista-h"><div class="cv-t"><h1>Mensagens</h1><button type="button" class="pxb1 a p" data-a="nova-conversa">' + pxIco('mais', 18) + 'Nova</button></div>'
+  return '<aside class="mlista" aria-label="As tuas conversas"><div class="mlista-h"><div class="cv-t">' + (NAV.sub ? '<h2>Mensagens</h2>' : '<h1>Mensagens</h1>') + '<button type="button" class="pxb1 a p" data-a="nova-conversa">' + pxIco('mais', 18) + 'Nova</button></div>'
     + '<div class="filtros cv-fil" role="group" aria-label="Que conversas mostrar">' + CV_VER.map(x => '<button type="button" data-a="cv-ver" data-v="' + x[0] + '" aria-pressed="' + (ver === x[0]) + '">' + x[1] + '</button>').join('') + '</div>'
     + (todos.length > 9 || q ? '<label class="sr" for="cv-q">Procurar uma conversa</label><input type="search" id="cv-q" placeholder="Procurar uma conversa" value="' + esc(F.cvQ || '') + '" autocomplete="off">' : '') + '</div>'
     + '<div class="mlista-l" id="cv-lista">' + (l.length ? l.map(x => '<button type="button" class="conv' + (x.n ? ' novo' : '') + '" data-a="' + (x.t === 'sala' ? 'ver-sala' : 'ver-conversa') + '" data-id="' + esc(x.id) + '"' + (ativa === x.id ? ' aria-current="true"' : '') + '>' + x.av
@@ -66,7 +66,7 @@ function painelConversa(id) {
   const msgs = !c.msgs.length && Nuvem.ativa() && !Nuvem.msgsLidas(c.id) ? ESQUELETO
     : linhasMsgs(c.msgs, { fixada: c.fixada && c.fixada.id, menu: m => 'data-a="msg-menu" data-c="' + esc(c.id) + '" data-m="' + esc(m.id) + '"', visto: ult && vist >= ult.em ? { id: ult.id, txt: 'Visto ' + (new Date(vist).toDateString() === new Date().toDateString() ? 'às ' + hora(vist) : dataLonga(vist)) } : null });
   return '<section class="mpainel" aria-label="Conversa com ' + esc(o ? o.nome : 'conta apagada') + '"><h1 class="sr">Conversa com ' + esc(o ? o.nome : 'conta apagada') + '</h1>'
-    + topoPainel('<button type="button" class="mquem" data-a="ver-pessoa" data-uid="' + esc(ou) + '">' + avatar(o) + '<span><b>' + esc(o ? o.nome : 'Conta apagada') + tagExemplo(o) + '</b><span class="convh">' + esc(p ? p.titulo : !c.pedidoId ? 'Mensagem direta' : '') + '</span></span></button>',
+    + topoPainel('<button type="button" class="mquem" data-a="ver-pessoa" data-uid="' + esc(ou) + '">' + avatar(o) + '<span><b>' + esc(o ? o.nome : 'Conta apagada') + '</b><span class="convh">' + esc(p ? p.titulo : !c.pedidoId ? 'Mensagem direta' : '') + '</span></span></button>',
       (p ? '<button type="button" class="icobtn vp" data-a="ver-pedido" data-id="' + esc(p.id) + '" title="Ver pedido">' + ico('pedidos') + '<span>Ver pedido</span></button>' : '')
       + (!fechada && ligado('reunioes') ? '<button type="button" class="icobtn" data-a="marcar-reuniao" data-c="' + esc(c.id) + '" aria-label="Marcar uma reunião" title="Marcar uma reunião">' + ico('calendario') + '</button>' : '')
       + '<button type="button" class="icobtn" data-a="denunciar" data-tipo="conversa" data-id="' + esc(c.id) + '" aria-label="Denunciar esta conversa" title="Denunciar esta conversa">' + ico('bandeira') + '</button>')

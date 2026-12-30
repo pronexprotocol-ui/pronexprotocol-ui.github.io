@@ -950,7 +950,7 @@ html.px-rota :is(#conteudo>section,#vista,#entrada){visibility:hidden}
 /* ---------- 9.13 · uma só caixa de mensagens e um só sítio para publicar ---------- */
 html body .pxb1.a{background:var(--acao);color:var(--acao-t);box-shadow:0 3px 0 rgba(10,15,44,.22)}
 .cv-t{display:flex;align-items:center;justify-content:space-between;gap:12px}
-html body .mlista-h{gap:12px;padding:2px 0 12px}html body .mlista-h h1{margin:0;font:800 clamp(1.7rem,7.6vw,2.05rem)/1.05 var(--titulo);letter-spacing:-.03em;color:var(--txt)}
+html body .mlista-h{gap:12px;padding:2px 0 12px}html body .mlista-h :is(h1,h2){margin:0;font:800 clamp(1.7rem,7.6vw,2.05rem)/1.05 var(--titulo);letter-spacing:-.03em;color:var(--txt)}
 html body .cv-fil{display:flex;flex-wrap:nowrap;gap:6px;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}.cv-fil::-webkit-scrollbar{display:none}
 html body .cv-fil button{min-height:44px;padding:0 14px;font-size:.92rem}
 html body .mlista-l{flex:0 1 auto;margin:0 0 12px;padding:6px 0;gap:0;border-radius:var(--r3);background:var(--sup);scrollbar-width:thin}
@@ -1024,7 +1024,7 @@ html body .mts button[aria-checked="true"]{background:var(--k);color:var(--tinta
 @media (max-width:599px){.pxn-g:has(>a:nth-child(3)):not(:has(>a:nth-child(5))){justify-content:space-around}}
 @media (min-width:901px){
   html body .mensageiro{gap:18px;margin-top:12px;border:0;border-radius:0;background:none;overflow:visible}
-  html body .mlista{flex:0 0 384px;border:0;border-radius:var(--r3);background:var(--sup);overflow:hidden}html body .mlista-h{padding:20px 18px 12px 20px}html body .mlista-h h1{font-size:1.75rem}html body .cv-fil{margin:0 -4px}html body .cv-fil button:not([aria-pressed="true"]){background:var(--sup2)}
+  html body .mlista{flex:0 0 384px;border:0;border-radius:var(--r3);background:var(--sup);overflow:hidden}html body .mlista-h{padding:20px 18px 12px 20px}html body .mlista-h :is(h1,h2){font-size:1.75rem}html body .cv-fil{margin:0 -4px}html body .cv-fil button:not([aria-pressed="true"]){background:var(--sup2)}
   html body .mlista-l{flex:1;margin:0;padding:0 0 8px;border-radius:0}html body .mlista .conv{padding:10px 16px 10px 14px}
   html body .mpainel{--bolha:var(--sup2);border-radius:var(--r3);background:var(--sup);overflow:hidden}html body .mtopo{padding:14px 16px 12px 20px;border-bottom:1px solid var(--fio)}html body .mpainel .chat{padding:14px 20px 16px}html body .mfundo{padding:6px 16px 16px}.cv-gr{padding:12px 20px 0}html body .cv-gr .pxb1{flex:none;padding:0 20px}.cv-sala{margin:12px 20px 0}
 }

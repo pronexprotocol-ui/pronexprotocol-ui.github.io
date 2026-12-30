@@ -86,10 +86,11 @@ console.log('Quem só tem conta em Estudar');
 { const { p, vai, c } = await abre(390, 844);
   await vai('/pronex_link/#conversas');
   await p.evaluate(() => { const u = 'so_estudar'; DB.pessoas[u] = { uid: u, nome: 'Leonor Pinto', tipo: 'aluno', curso: '', escola: '', cor: 3, foto: '', areas: [], soEstudo: true, criado: 0 }; DB.eu = u; desenhar(); });
-  ok(await p.locator('.conv').count() >= 4 && !(await p.isVisible('#f-perfil')), 'abre as Mensagens sem preencher nada');
+  ok(await p.locator('.conv').count() >= 4 && !(await p.isVisible("#entrada form")), 'abre as Mensagens sem preencher nada');
   await p.click('.conv:has(b:text-is("Conversa geral"))'); await p.waitForTimeout(200); await p.fill('#msg-t', 'Olá!'); await p.press('#msg-t', 'Enter'); await p.waitForTimeout(250); ok(await p.isVisible('.mrow.eu:has-text("Olá!")'), 'e escreve na Conversa geral');
   await p.evaluate(() => ir('inicio')); await p.waitForTimeout(250); ok(await p.isVisible('#post-mu1') && !(await p.isVisible('#f-perfil')), 'abre as Publicações');
-  await p.evaluate(() => { location.hash = '#duvida/dv2'; }); await p.waitForTimeout(300); ok(await p.isVisible('#vista h1') && !(await p.isVisible('#f-perfil')), 'lê uma pergunta');
+  await p.evaluate(() => { location.hash = '#duvida/dv2'; }); await p.waitForTimeout(300); ok(await p.isVisible('#vista h1') && !(await p.isVisible('#entrada form')), 'lê uma pergunta');
+  await p.evaluate(() => ir('trabalhos')); await p.waitForTimeout(200); await p.evaluate(() => { location.hash = '#sala/ca~geral'; }); await p.waitForTimeout(350); ok(await p.isVisible('#escrever-sala') && !(await p.isVisible('#entrada form')), 'uma ligação direta abre a conversa, mesmo a partir de um ecrã que pede o perfil');
   await p.evaluate(() => ir('inicio')); await p.waitForTimeout(250); await p.click('#vista [data-a="publicar"]'); await p.click('.folha .esc9:has-text("Uma publicação")'); await p.waitForTimeout(250); ok(await p.isVisible('.folha #f-perfil'), 'ao publicar, a app pede o que falta do perfil, uma vez');
   await p.keyboard.press('Escape'); await p.evaluate(() => ir('trabalhos')); await p.waitForTimeout(250); ok(await p.isVisible('#entrada form'), 'em Trabalhos, o perfil pede-se à entrada'); await c.close(); }
 

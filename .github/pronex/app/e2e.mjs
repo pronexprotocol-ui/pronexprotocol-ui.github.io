@@ -269,6 +269,7 @@ async function principal() {
 
     console.log('Suspensão');
     await escrever('bans/' + uidB, { motivo: 'teste', por: 'teste', em: new Date(), ate: new Date(Date.now() + 864e5) });
+    await bob.page.evaluate(() => history.replaceState(null, '', location.pathname));   // 9.13: o endereço #conversa leva às Mensagens, na Comunidade (ensaio: comunidade.mjs)
     await bob.page.reload();
     await bob.page.waitForFunction(() => typeof uid !== 'undefined' && !!uid && typeof SUSPENSA !== 'undefined' && !!SUSPENSA, null, { timeout: 15000 });
     await irPara(bob.page, 'comm');
