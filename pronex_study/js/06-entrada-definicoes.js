@@ -379,14 +379,13 @@ return{ntStart,motivo,gate,settingsHTML,bindSettings,pinOpen,pinHTML,bindPin,adm
 
 /* ---------- escrita com carimbo de ritmo e perfil com limites (regras v2) ---------- */
 let MYP=undefined;
-/* Antes de publicar: nada de insultos fortes nem de dados de contacto (a comunidade tem menores). */
-const FILTRO_INSULTOS=/(^|[^a-zà-ÿ])(caralho|foda-se|fodasse|filh[oa] da puta|puta|cabr[ãa]o|paneleiro|panasca|atrasad[oa] mental|vai-te foder|vai te foder)($|[^a-zà-ÿ])/i;
+/* Antes de publicar: nada de insultos fortes nem de dados de contacto (a comunidade tem menores). A lista dos insultos é uma só: pxInsulto, em comum/pronex.js. */
 function pareceContacto(t){t=String(t||'');
   if(/[\w.+-]+\s*@\s*[\w-]+\s*\.\s*[a-z]{2,}/i.test(t)||/(instagram|insta|snap|snapchat|tiktok|whatsapp|telegram)\s*[:@]?\s*@?[\w.]{3,}/i.test(t))return true;
   if(/\b(votos?|eleitores|inscritos|habitantes|euros?|lugares)\b|€/i.test(t))return false;
   const s=t.replace(/(\d)[\s.\-](?=\d)/g,'$1');
   return /(^|[^\d,.])(00351|\+?351)?(9[1236]|2\d)\d{7}(?![\d]|,\d)/.test(s);}
-function filtroPublicacao(t){return FILTRO_INSULTOS.test(String(t||''))?'Reformula sem insultos: a comunidade é para todos.':'';}
+function filtroPublicacao(t){return pxInsulto(t)?'Reformula sem insultos: a comunidade é para todos.':'';}
 function confirmarContacto(){return new Promise(res=>{const bg=document.createElement('div');bg.className='x8sheet-bg';const sh=document.createElement('div');sh.className='x8sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-label','Confirmar publicação');sh.innerHTML='<span class="grab"></span><div class="x8sh"><h2>Isto parece um contacto</h2></div><p class="x8sub" style="font-size:15px">Um telefone, um email ou uma rede social ficam à vista de todos. Tens a certeza de que queres publicar?</p><div class="x8btns"><button type="button"class="x8p w sm" id="x17-cont-no">Voltar e rever</button><button type="button"class="x8p gh sm" id="x17-cont-sim">Publicar na mesma</button></div>';document.body.appendChild(bg);document.body.appendChild(sh);const fim=v=>{sh.remove();bg.remove();res(v);};bg.onclick=()=>fim(false);sh.querySelector('#x17-cont-no').onclick=()=>fim(false);sh.querySelector('#x17-cont-sim').onclick=()=>fim(true);sh.querySelector('#x17-cont-no').focus();});}
 /* 1.39: explica porque é que uma ação falhou, pela causa real (sem internet, email por confirmar, conta suspensa,
    servidor sem resposta), em vez de «espera uns segundos» para tudo. O que não tem explicação vai para os relatórios de erros. */

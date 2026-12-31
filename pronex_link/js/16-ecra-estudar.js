@@ -130,7 +130,7 @@ function pedirPerfil(depois) {
   });
 }
 function folhaEstudante(uid) {
-  const p = Loja.quem(uid); if (!p) return toast('O perfil desta pessoa ainda não chegou. Tenta daqui a pouco.'); const bl = DB.est.bloq.includes(uid), nums = [[p.nivel, 'nível'], [p.streak, p.streak === 1 ? 'dia seguido' : 'dias seguidos'], [p.xp, 'XP'], [p.total, p.total === 1 ? 'exercício' : 'exercícios']];
+  const p = Loja.quem(uid); if (!p) return toast('O perfil desta pessoa ainda não chegou. Tenta daqui a pouco.'); const bl = Loja.bloqueei(uid), nums = [[p.nivel, 'nível'], [p.streak, p.streak === 1 ? 'dia seguido' : 'dias seguidos'], [p.xp, 'XP'], [p.total, p.total === 1 ? 'exercício' : 'exercícios']];
   folha(p.nome, '<div class="quem grande">' + avatar(p, 'g') + '<div><b>' + esc(p.nome) + '</b><span>' + esc([p.curso, p.escola].filter(Boolean).join(', ') || 'Estuda na PRONEX') + '</span></div></div>' + (p.bio ? '<p>' + esc(p.bio) + '</p>' : '')
     + '<div class="nums n4">' + nums.map(n => '<div class="num"><b>' + pxNum(n[0] || 0) + '</b><span>' + n[1] + '</span></div>').join('') + '</div><p class="muted sm">Ainda não tem perfil em Trabalhos: por isso não recebe pedidos nem mensagens diretas.</p>'
     + '<div class="acoes"><button type="button" class="btn" data-a="bloquear-est" data-uid="' + esc(uid) + '">' + (bl ? 'Desbloquear' : 'Bloquear') + '</button><button type="button" class="btn" data-a="denunciar" data-tipo="perfilest" data-id="' + esc(uid) + '/nick">Denunciar</button></div>');
@@ -207,5 +207,5 @@ Object.assign(ACOES, {
   'sair-sala': d => { clearInterval(RELOGIO); if (resultado(Loja.sairSala(d.id), null, 'Saíste da sala')) desenhar(); },
   'outro-ciclo': d => { const r = Loja.outroCiclo(d.id); if (r.erro) toast(r.erro); else desenhar(); },
   'tirar-da-sala': d => { const r = Loja.tirarDaSala(d.id, d.uid); if (r.erro) toast(r.erro); else desenhar(); },
-  'bloquear-est': d => { const era = DB.est.bloq.includes(d.uid); if (resultado(Loja.bloquearEst(d.uid), null, era ? 'Pessoa desbloqueada' : 'Pessoa bloqueada: deixas de ver o que escreve')) desenhar(); }
+  'bloquear-est': d => { if (!Loja.bloqueei(d.uid)) { ACOES.bloquear(d); return; } if (resultado(Loja.bloquearEst(d.uid), null, 'Pessoa desbloqueada')) desenhar(); }
 });

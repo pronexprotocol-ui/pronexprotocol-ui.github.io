@@ -7,6 +7,7 @@
 //   npx firebase-tools@13.35.1 emulators:exec --only auth,firestore --project demo-pronex --config ../regras/firebase.json "node exploracao.mjs"
 //   MOTOR=webkit para o motor do Safari (precisa de «npx playwright-core install --with-deps webkit»).
 import { createServer } from 'node:http';
+import { ficheiro } from './ficheiro-emulador.mjs';
 import { readFile, mkdir, writeFile, appendFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -33,7 +34,7 @@ const servidor = createServer(async (req, res) => {
   if (p === '/config.js') { res.writeHead(200, { 'content-type': TIPOS['.js'] }); res.end(CONFIG); return; }
   const f = path.join(APP, p.startsWith('/comum/') ? '..' : '', p);   // comum/ (peças, ícones, estilo) fica ao lado das apps
   if (!f.startsWith(p.startsWith('/comum/') ? path.join(APP, '../comum') : APP) || !existsSync(f)) { res.writeHead(404); res.end('não existe'); return; }
-  try { res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); res.end(await readFile(f)); }
+  try { res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); res.end(await ficheiro(f)); }
   catch { res.writeHead(500); res.end(); }
 });
 

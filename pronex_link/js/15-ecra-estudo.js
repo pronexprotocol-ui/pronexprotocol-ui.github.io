@@ -6,17 +6,19 @@ const SEG_ESTUDO = [['duvidas', 'Dúvidas'], ['sessoes', 'Sessões de estudo']];
 const ESTADOS_DUVIDA = [['todas', 'Todas'], ['abertas', 'Por resolver'], ['resolvidas', 'Resolvidas'], ['minhas', 'As minhas'], ['respondi', 'Que respondi']];
 const chipExame = c => c ? '<span class="chip exame">Exame ' + esc(c) + ' · ' + esc(EXAME(c)) + '</span>' : '';
 const nRespostas = n => n + (n === 1 ? ' resposta' : ' respostas');
-const quandoSessao = s => dataLonga(s.quando) + ', ' + hora(s.quando) + '–' + hora(Loja.fimSessao(s));
+const quandoSessao = s => dataLonga(s.quando) + ', ' + hora(s.quando) + '\u2060–\u2060' + hora(Loja.fimSessao(s));   // a hora não se parte em duas linhas
 
 /* ---------- peças ---------- */
 function cartaoDuvida(d) {
   const n = Loja.respostasDe(d.id).length, mt = materiaDe(d);
   return '<div class="ped"><button type="button" class="pedb" data-a="ver-duvida" data-id="' + esc(d.id) + '"><span class="ped-f" style="--k:' + corArea2(mt) + '">' + pxFigura(mt.fig, 96) + '</span><span class="ped-t"><strong>' + esc(d.titulo) + '</strong><span>' + esc(mt.nome) + ', ' + (n ? nRespostas(n) : 'ainda sem resposta') + '</span><span class="chips">' + (d.resolvida ? '<span class="chip ok">Resolvida</span>' : '') + (d.exame ? '<span class="chip">Exame ' + esc(d.exame) + '</span>' : '') + (d.oculto ? '<span class="chip bad">Ocultada</span>' : '') + '</span>' + quemPediu(d.uid, d.em) + '</span></button></div>';
 }
+// O que se diz do sítio de uma sessão a quem está a ver (9.14: o sítio certo só o vê quem se inscreveu).
+const sitioSessao = s => (s.formato === 'online' ? 'Online' : (Loja.vejoSessao(s) && Loja.ondeSessao(s.id)) || 'Na escola');
 function cartaoSessao(s) {
   const q = Loja.pessoa(s.uid), l = Loja.livres(s), eu = Loja.inscrito(s.id), minha = s.uid === DB.eu, dt = new Date(s.quando);
   return '<button type="button" class="card ses-c" data-a="ver-sessao" data-id="' + esc(s.id) + '"><span class="ses-d" aria-hidden="true"><b>' + dt.getDate() + '</b>' + esc(dt.toLocaleDateString('pt-PT', { month: 'short' }).replace('.', '')) + '</span>'
-    + '<span class="duv-t"><b>' + esc(s.titulo) + '</b><span class="muted sm">' + esc(quandoSessao(s)) + ' · ' + esc(s.formato === 'online' ? 'Online' : s.onde || 'Na escola') + '</span>'
+    + '<span class="duv-t"><b>' + esc(s.titulo) + '</b><span class="muted sm">' + esc(quandoSessao(s)) + ' · ' + esc(sitioSessao(s)) + '</span>'
     + '<span class="chips">' + chipArea(s.area) + (s.cancelada ? '<span class="chip bad">Cancelada</span>' : Loja.aDecorrer(s) ? '<span class="chip ok">A decorrer</span>' : '') + (minha ? '<span class="chip">Marcaste</span>' : eu ? '<span class="chip ok">' + ico('certo') + 'Inscrito</span>' : '') + (!s.cancelada ? '<span class="chip">' + (l ? l + (l === 1 ? ' lugar livre' : ' lugares livres') : 'Sem lugares') + '</span>' : '') + '</span>'
     + '<span class="muted sm">' + (Loja.eProfessor(s.uid) ? 'Com ' : 'Marcada por ') + esc(nomeCurto(q)) + '</span></span></button>';
 }
@@ -77,9 +79,9 @@ function ecraDuvida(id) {
 function ecraSessao(id) {
   const s = Loja.sessao(id);
   if (!s || (s.oculto && s.uid !== DB.eu && !Loja.eAdmin())) return btnVoltar() + vazio('Sessão indisponível', 'Pode ter sido apagada ou ocultada.');
-  const q = Loja.pessoa(s.uid), minha = s.uid === DB.eu, ins = Loja.inscritos(id), eu = Loja.inscrito(id), l = Loja.livres(s), passou = Loja.fimSessao(s) <= Date.now();
+  const q = Loja.pessoa(s.uid), minha = s.uid === DB.eu, vejo = Loja.vejoSessao(s), onde = vejo ? Loja.ondeSessao(id) : '', ins = Loja.inscritos(id), n = Loja.ocupados(s), eu = Loja.inscrito(id), l = Loja.livres(s), passou = Loja.fimSessao(s) <= Date.now();
   let h = btnVoltar() + '<div class="narrow col"><div class="card ses">' + '<h1>' + esc(s.titulo) + '</h1><span class="chips">' + chipArea(s.area) + (s.cancelada ? '<span class="chip bad">Cancelada</span>' : passou ? '<span class="chip">Já aconteceu</span>' : Loja.aDecorrer(s) ? '<span class="chip ok">A decorrer</span>' : '') + (s.oculto ? '<span class="chip bad">Ocultada pela moderação</span>' : '') + '</span>'
-    + '<dl class="ficha"><dt>Quando</dt><dd>' + esc(quandoSessao(s)) + '</dd><dt>' + (s.formato === 'online' ? 'Online' : 'Onde') + '</dt><dd>' + (s.onde ? ligacoes(esc(s.onde)) : s.formato === 'online' ? 'A ligação chega pela conversa' : 'Na escola') + '</dd><dt>Lugares</dt><dd>' + ins.length + ' de ' + s.lugares + (l && !s.cancelada ? ' (' + l + (l === 1 ? ' livre' : ' livres') + ')' : '') + '</dd></dl>'
+    + '<dl class="ficha"><dt>Quando</dt><dd>' + esc(quandoSessao(s)) + '</dd><dt>' + (s.formato === 'online' ? 'Online' : 'Onde') + '</dt><dd>' + (onde ? ligacoes(esc(onde)) : s.formato === 'online' ? (vejo ? 'A ligação chega pela conversa' : 'A ligação vê-se depois de te inscreveres') : vejo ? 'Na escola' : 'Na escola. O sítio certo vê-se depois de te inscreveres.') + '</dd><dt>Lugares</dt><dd>' + n + ' de ' + s.lugares + (l && !s.cancelada ? ' (' + l + (l === 1 ? ' livre' : ' livres') + ')' : '') + '</dd></dl>'
     + (s.texto ? '<p class="txt">' + ligacoes(esc(s.texto)) + '</p>' : '')
     + '<div class="autor">' + quemBtn(q, (Loja.eProfessor(s.uid) ? 'Professor · ' : '') + 'Marcou ' + quando(s.em)) + '</div><div class="acoes">';
   if (minha) h += !s.cancelada && !passou ? '<button type="button" class="btn" data-a="editar-sessao" data-id="' + esc(id) + '">' + ico('editar') + 'Mudar o local ou a descrição</button><button type="button" class="btn perigo" data-a="cancelar-sessao" data-id="' + esc(id) + '">Cancelar a sessão</button>' : '';
@@ -88,7 +90,7 @@ function ecraSessao(id) {
   if (!minha) h += '<button type="button" class="btn" data-a="denunciar" data-tipo="sessao" data-id="' + esc(id) + '">' + ico('bandeira') + 'Denunciar</button>';
   if (!minha && Loja.eAdmin()) h += '<button type="button" class="btn" data-a="ocultar-sessao" data-id="' + esc(id) + '" data-o="' + (s.oculto ? '0' : '1') + '">' + (s.oculto ? 'Mostrar' : 'Ocultar (moderação)') + '</button>';
   h += '</div>' + (s.cancelada && eu ? '<div class="aviso warn">Esta sessão foi cancelada por quem a marcou.</div>' : '') + '</div>';
-  h += '<div class="card"><h2>Inscritos (' + ins.length + ')</h2>' + (ins.length ? '<div class="lista">' + ins.map(i => '<div class="prop fila">' + quemBtn(Loja.pessoa(i.uid), 'Inscreveu-se ' + quando(i.em)) + (minha && !passou ? '<button type="button" class="btn mini" data-a="tirar-inscrito" data-id="' + esc(id) + '" data-uid="' + esc(i.uid) + '">Tirar</button>' : '') + '</div>').join('') + '</div>' : '<p class="muted">Ainda ninguém se inscreveu.</p>') + '</div>';
+  h += '<div class="card"><h2>Inscritos (' + n + ')</h2>' + (!vejo && n ? '<p class="muted">' + (n === 1 ? 'Vai uma pessoa. O nome vê-se' : 'Vão ' + n + ' pessoas. Os nomes veem-se') + ' depois de te inscreveres.</p>' : ins.length ? '<div class="lista">' + ins.map(i => '<div class="prop fila">' + quemBtn(Loja.pessoa(i.uid), 'Inscreveu-se ' + quando(i.em)) + (minha && !passou ? '<button type="button" class="btn mini" data-a="tirar-inscrito" data-id="' + esc(id) + '" data-uid="' + esc(i.uid) + '">Tirar</button>' : '') + '</div>').join('') + '</div>' : '<p class="muted">Ainda ninguém se inscreveu.</p>') + '</div>';
   return h + '</div>';
 }
 /* ---------- ações ---------- */
@@ -109,7 +111,7 @@ function formDuvida(d) {
 function icsSessao(s) {
   const z = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const t = x => String(x || '').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pronex_Link//PT', 'BEGIN:VEVENT', 'UID:' + s.id + '@pronex-link', 'DTSTAMP:' + z(Date.now()), 'DTSTART:' + z(s.quando), 'DTEND:' + z(Loja.fimSessao(s)), 'SUMMARY:' + t(s.titulo), 'LOCATION:' + t(s.formato === 'online' ? 'Online' : s.onde), 'DESCRIPTION:' + t((s.texto ? s.texto + '\n' : '') + location.origin + location.pathname + '#sessao/' + s.id), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + t(s.titulo), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pronex_Link//PT', 'BEGIN:VEVENT', 'UID:' + s.id + '@pronex-link', 'DTSTAMP:' + z(Date.now()), 'DTSTART:' + z(s.quando), 'DTEND:' + z(Loja.fimSessao(s)), 'SUMMARY:' + t(s.titulo), 'LOCATION:' + t(s.formato === 'online' ? 'Online' : Loja.ondeSessao(s.id) || 'Na escola'), 'DESCRIPTION:' + t((s.texto ? s.texto + '\n' : '') + location.origin + location.pathname + '#sessao/' + s.id), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + t(s.titulo), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 Object.assign(ACOES, {
   'estudo-seg': d => { F.estSeg = d.s; desenhar(true); },
@@ -165,7 +167,7 @@ Object.assign(ACOES, {
       + campo('ss-a', 'Disciplina ou área', '<select id="ss-a">' + AREAS.map(a => '<option value="' + a.id + '"' + ((F.estArea || 'mat') === a.id ? ' selected' : '') + '>' + esc(a.nome) + '</option>').join('') + '</select>')
       + '<div class="linhaf">' + campo('ss-d', 'Dia', '<input type="date" id="ss-d" min="' + hojeISO() + '" value="' + isoDe(am) + '">') + campo('ss-h', 'Hora', '<input type="time" id="ss-h" value="16:00" step="300">') + campo('ss-du', 'Duração', '<select id="ss-du">' + [[30, '30 min'], [45, '45 min'], [60, '1 hora'], [90, '1 h 30'], [120, '2 horas'], [180, '3 horas']].map(x => '<option value="' + x[0] + '"' + (x[0] === 60 ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select>') + '</div>'
       + '<div class="linhaf">' + campo('ss-f', 'Formato', '<select id="ss-f">' + FORMATOS_SESSAO.map(x => '<option value="' + x[0] + '">' + x[1] + '</option>').join('') + '</select>') + campo('ss-l', 'Lugares', '<input type="number" id="ss-l" min="2" max="30" value="8" inputmode="numeric">') + '</div>'
-      + campo('ss-o', 'Onde', '<input id="ss-o" maxlength="120" placeholder="Ex.: Biblioteca, sala 12">', 'Online: diz onde vai estar a ligação (por exemplo, «na conversa do grupo»). Não ponhas a ligação aqui se a sessão for só para alguns.')
+      + campo('ss-o', 'Onde', '<input id="ss-o" maxlength="120" placeholder="Ex.: Biblioteca, sala 12">', Loja.sitioReservado() ? 'Só o vê quem se inscrever. Se for online, podes pôr aqui a ligação.' : 'Online: diz onde vai estar a ligação (por exemplo, «na conversa do grupo»). Não ponhas a ligação aqui se a sessão for só para alguns.')
       + campo('ss-x', 'O que vão fazer (opcional)', '<textarea id="ss-x" rows="3" maxlength="800" placeholder="Matéria, o que levar, para quem é."></textarea>') + ERRO + '<button type="submit" class="btn pri w">Marcar a sessão</button></form>', f => {
       $('form', f).addEventListener('submit', e => {
         e.preventDefault(); const dt = $('#ss-d', f).value, h = $('#ss-h', f).value, q = dt && h ? new Date(dt + 'T' + h).getTime() : 0, t = $('#ss-t', f).value, o = $('#ss-o', f).value, x = $('#ss-x', f).value;
@@ -174,7 +176,7 @@ Object.assign(ACOES, {
     });
   },
   'editar-sessao': d => { const s = Loja.sessao(d.id); if (!s) return;
-    folha('Mudar a sessão', '<form class="form" novalidate>' + campo('se-o', 'Onde', '<input id="se-o" maxlength="120" value="' + esc(s.onde) + '">') + campo('se-x', 'O que vão fazer', '<textarea id="se-x" rows="4" maxlength="800">' + esc(s.texto) + '</textarea>') + '<p class="muted sm">Para mudar o dia ou a hora, cancela e marca outra: quem se inscreveu pode já não poder.</p>' + ERRO + '<button type="submit" class="btn pri w">Guardar</button></form>', f => {
+    folha('Mudar a sessão', '<form class="form" novalidate>' + campo('se-o', 'Onde', '<input id="se-o" maxlength="120" value="' + esc(Loja.ondeSessao(d.id)) + '">') + campo('se-x', 'O que vão fazer', '<textarea id="se-x" rows="4" maxlength="800">' + esc(s.texto) + '</textarea>') + '<p class="muted sm">Para mudar o dia ou a hora, cancela e marca outra: quem se inscreveu pode já não poder.</p>' + ERRO + '<button type="submit" class="btn pri w">Guardar</button></form>', f => {
       $('form', f).addEventListener('submit', e => { e.preventDefault(); const o = $('#se-o', f).value, x = $('#se-x', f).value; verificarAntes([o, x], () => resultado(Loja.editarSessao(d.id, { onde: o, texto: x }), $('.erro', f), 'Sessão guardada')); });
     }); },
   'cancelar-sessao': d => confirmar('Cancelar a sessão?', 'Quem se inscreveu vê «Cancelada» em Trabalhos. Não dá para voltar atrás.', 'Cancelar a sessão', () => resultado(Loja.cancelarSessao(d.id), null, 'Sessão cancelada'), true),

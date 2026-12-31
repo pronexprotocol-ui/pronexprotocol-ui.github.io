@@ -4,6 +4,7 @@
 // Correr em .github/pronex/app:
 //   npm ci && npx firebase-tools@13.35.1 emulators:exec --only auth,firestore --project demo-pronex --config ../regras/firebase.json "node link-e2e.mjs"
 import { createServer } from 'node:http';
+import { ficheiro } from './ficheiro-emulador.mjs';
 import { readFile, mkdir } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -32,7 +33,7 @@ const servidor = createServer(async (req, res) => {
   if (p === '/config.js') { res.writeHead(200, { 'content-type': TIPOS['.js'] }); res.end(CONFIG); return; }
   const f = path.join(APP, p.startsWith('/comum/') ? '..' : '', p);   // comum/ (peças, ícones, estilo) fica ao lado das apps
   if (!f.startsWith(p.startsWith('/comum/') ? path.join(APP, '../comum') : APP) || !existsSync(f)) { res.writeHead(404); res.end('não existe'); return; }
-  res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); res.end(await readFile(f));
+  res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); res.end(await ficheiro(f));
 });
 
 async function jr(url, op = {}) {
@@ -457,6 +458,40 @@ async function principal() {
     ok(await ate(async () => (await lista('posts')).some(x => x.id === 'muralantigo1' && x.melhor === cAna), 15000), 'a melhor resposta fica marcada');
     await nav(rui.page, 'Conversas', true);
 
+    // ---------- 9.14: sessões com o sítio reservado, ligações, bloqueios e o que a moderação esconde ----------
+    ok(await ana.page.evaluate(() => Nuvem.regras14()), '9.14: a app reconhece as regras novas do servidor');
+    const ses = await prof.page.evaluate(() => Loja.marcarSessao({ titulo: 'Revisões para o teste', area: 'mat', quando: Date.now() + 3 * 864e5, duracao: 60, formato: 'escola', onde: 'Biblioteca, mesa 3', lugares: 6, texto: '' }));
+    ok(ses.ok && await ate(async () => { const d = await lerDoc('link_sessoes/' + ses.id); return !!d && d.fields.onde.stringValue === ''; }, 30000) && ((await lerDoc('link_sessoesonde/' + ses.id)) || { fields: { onde: {} } }).fields.onde.stringValue === 'Biblioteca, mesa 3', '9.14: a sessão fica no servidor sem o sítio, e o sítio à parte');
+    const vejoSes = pg => ate(() => pg.evaluate(id => { if (!Loja.sessao(id)) { Nuvem.carregarRede(true); return false; } return true; }, ses.id), 60000);
+    await vejoSes(ana.page); await vejoSes(rui.page);
+    ok(await ana.page.evaluate(id => Loja.ondeSessao(id) === '' && !Loja.vejoSessao(Loja.sessao(id)), ses.id), '9.14: a Ana vê a sessão, mas não o sítio');
+    await ana.page.evaluate(id => Loja.inscrever(id), ses.id);
+    ok(await ate(() => ana.page.evaluate(id => Loja.ondeSessao(id) === 'Biblioteca, mesa 3', ses.id), 40000), '9.14: depois de se inscrever, a Ana vê o sítio');
+    await rui.page.evaluate(() => Nuvem.carregarRede(true));
+    ok(await ate(() => rui.page.evaluate(id => Loja.livres(Loja.sessao(id)) === 5, ses.id), 40000) && await rui.page.evaluate(id => !DB.inscricoes.some(i => i.sessaoId === id) && Loja.ondeSessao(id) === '', ses.id), '9.14: o Rui vê que sobram 5 lugares, sem saber quem se inscreveu nem onde é');
+    ok(await ate(() => prof.page.evaluate(id => { Nuvem.carregarRede(true); return Loja.inscritos(id).length === 1; }, ses.id), 40000), '9.14: a professora vê quem se inscreveu na sessão que marcou');
+    ok(await prof.page.evaluate(l => !DB.ligacoes.some(x => x.id === l), lid) && await rui.page.evaluate(l => DB.ligacoes.some(x => x.id === l), lid), '9.14: uma ligação só chega às duas pessoas');
+    // o que a moderação escondeu (como a tarefa automática o deixa): quem escreveu e a moderação veem-no; as outras pessoas não
+    { const s = x => ({ stringValue: x }), n = { integerValue: String(Date.now() - 60000) }, mapa = { mapValue: { fields: {} } }, em = { timestampValue: new Date().toISOString() };
+      await jr(docUrl('posts/esc1'), { method: 'PATCH', body: JSON.stringify({ fields: { uid: s(uRui), text: s(''), img: s(''), ts: n, likes: mapa, oculto: { booleanValue: true } } }) });
+      await jr(docUrl('ocultos/posts~esc1'), { method: 'PATCH', body: JSON.stringify({ fields: { uid: s(uRui), text: s('O texto que estava escondido'), img: s(''), em } }) });
+      await jr(docUrl('denuncias/de1'), { method: 'PATCH', body: JSON.stringify({ fields: { by: s(uAna), tipo: s('post'), post: s('esc1'), autor: s(uRui), text: s('O texto que estava escondido'), ts: n, motivo: s('spam') } }) }); }
+    ok(await ate(() => rui.page.evaluate(() => { Nuvem.est.lerMural(); return DB.est.mural.some(p => p.id === 'esc1' && p.texto === 'O texto que estava escondido'); }), 40000), '9.14: quem escreveu continua a ver o que a moderação escondeu');
+    ok(await ate(() => ana.page.evaluate(() => { Nuvem.est.lerMural(); return DB.est.mural.some(p => p.id === 'esc1'); }), 40000) && await ana.page.evaluate(() => !Loja.muralVisivel().some(p => p.id === 'esc1') && !DB.est.mural.some(p => p.texto === 'O texto que estava escondido')), '9.14: as outras pessoas não o recebem');
+    ok(await ate(() => adm.page.evaluate(async () => { await Nuvem.est.lerDenuncias(); return (Loja.denunciasEst() || []).some(g => g.k === 'posts/esc1' && g.texto === 'O texto que estava escondido' && g.oculto); }), 40000), '9.14: a denúncia de Estudar aparece na moderação, com o texto');
+    ok(await adm.page.evaluate(async () => (await Loja.moderarEst('posts/esc1', 'manter')).ok) && await ate(async () => { const p = (await lista('posts')).find(x => x.id === 'esc1'); return !!p && p.oculto === false && p.text === 'O texto que estava escondido'; }, 15000) && !(await lista('denuncias')).some(d => d.id === 'de1'), '9.14: voltar a mostrar repõe o texto e resolve a denúncia');
+    // bloquear com um trabalho a decorrer: conta logo, nos dois lados, e o trabalho continua a poder andar
+    await rui.page.waitForTimeout(11000); await rui.page.evaluate(u => Loja.bloquear(u), uAna);
+    const temBloq = async (c, campo) => { const d = await lerDoc(c); return !!d && JSON.stringify((d.fields || {})[campo] || {}).includes(uAna); };
+    ok(await ate(() => temBloq('link_privado/' + uRui, 'bloqueios'), 20000) && await ate(() => temBloq('data/users/' + uRui + '/bloqueios', 'ids'), 20000), '9.14: o bloqueio fica escrito nos Trabalhos e em Estudar');
+    ok(await ate(async () => (await lista('link_denuncias')).some(d => d.uid === uRui && d.alvo === pid && d.tipo === 'pedido'), 40000), '9.14: a moderação fica a saber que há um trabalho entre as duas pessoas');
+    await ana.page.waitForTimeout(3000); await ana.page.evaluate(id => Loja.cancelarPedido(id, 'Já não vamos fazer o jornal.'), pid);
+    ok(await ate(async () => { const d = await lerDoc('link_pedidos/' + pid); return !!d && d.fields.estado.stringValue === 'cancelado'; }, 60000), '9.14: quem foi bloqueado continua a poder cancelar o trabalho');
+    await rui.page.evaluate(u => Loja.desbloquear(u), uAna);
+    ok(await ate(async () => !(await temBloq('link_privado/' + uRui, 'bloqueios')) && !(await temBloq('data/users/' + uRui + '/bloqueios', 'ids')), 20000), '9.14: desbloquear tira dos dois lados');
+    // apagar a conta: as mensagens da outra pessoa ficam
+    { const antes = (await lista('link_conversas/' + cdm + '/msgs')).length; await rui.page.waitForTimeout(3500); await rui.page.evaluate(c => Loja.enviarMensagem(c, 'Esta mensagem é do Rui.'), cdm); await ate(async () => (await lista('link_conversas/' + cdm + '/msgs')).length > antes, 20000); }
+
     // ---------- 0.24: o que se faz sem internet não se perde, mesmo fechando a app ----------
     await rui.page.waitForTimeout(11000);   // ritmo do servidor entre publicações
     await rui.ctx.setOffline(true);
@@ -478,6 +513,12 @@ async function principal() {
     await ana.page.fill('#en-email', ANA); await ana.page.fill('#en-pass', PASS); await ana.page.click('#f-email .btn.pri');
     ok(await ve(ana.page, '#vista .pxpn', 20000), 'voltar a entrar abre a app com o perfil guardado');
     await foto(ana.page, '04-inicio');
+    // 9.14: apagar a conta leva só as mensagens de quem a apaga, e fica escrito o dia
+    await ana.page.waitForTimeout(6000);
+    const apagou = await ana.page.evaluate(() => { DB.pedidos.filter(p => ['em_curso', 'entregue'].includes(p.estado)).forEach(p => { if (p.uid === DB.eu) Loja.cancelarPedido(p.id, 'Vou sair da app.'); else Loja.desistir(p.id, 'Vou sair da app.'); }); return new Promise(r => setTimeout(() => r(Loja.apagarConta()), 9000)); });
+    ok(apagou && apagou.ok && await ate(async () => !(await lerDoc('link_pessoas/' + uAna)), 60000), 'a Ana apaga os dados dos Trabalhos' + (apagou && apagou.erro ? ': ' + apagou.erro : ''));
+    ok(await ate(async () => { const m = await lista('link_conversas/' + cdm + '/msgs'); return m.length > 0 && m.every(x => x.uid === uRui); }, 30000), '9.14: na conversa ficam as mensagens do Rui e saem as da Ana');
+    ok(await ate(async () => !!(await lerDoc('contasapagadas/' + uAna)), 15000), '9.14: fica só o dia em que apagou');
   } finally { await browser.close(); servidor.close(); }
   console.log(erros.length ? '\nPROBLEMAS:\n' + erros.join('\n') : '\nPronex_Link: ensaio sem erros.');
   if (erros.length && process.env.GITHUB_ACTIONS) console.log('::error title=Freelancer com contas::' + erros.join('%0A').replace(/\r?\n/g, '%0A').slice(0, 1500));

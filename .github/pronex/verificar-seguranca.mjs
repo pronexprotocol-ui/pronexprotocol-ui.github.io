@@ -20,8 +20,9 @@ for (const [nome, o] of PAGINAS) {
   if (/'unsafe-inline'|'unsafe-eval'/.test(script)) falhas.push(nome + ": CSP: script-src não pode ter 'unsafe-inline' nem 'unsafe-eval'");
   if (!/object-src 'none'/.test(csp)) falhas.push(nome + ": CSP: falta object-src 'none'");
   if (!/base-uri 'self'/.test(csp)) falhas.push(nome + ": CSP: falta base-uri 'self'");
-  // Trabalhos e o site só mostram imagens da própria PRONEX, e só falam com endereços escritos na política
-  if (o.sofora) for (const d of ['img-src', 'connect-src']) if (new RegExp(d + "[^;]*\\shttps:(?=[\\s;]|$)").test(csp)) falhas.push(nome + ': CSP: ' + d + ' está aberto a qualquer endereço');
+  // Tudo o que é da PRONEX só mostra imagens da própria PRONEX, e só fala com endereços escritos na política (9.14: Estudar também)
+  for (const d of ['img-src', 'connect-src']) if (new RegExp(d + "[^;]*\\shttps:(?=[\\s;]|$)").test(csp)) falhas.push(nome + ': CSP: ' + d + ' está aberto a qualquer endereço');
+  if (/localhost|127\.0\.0\.1/.test(csp)) falhas.push(nome + ': CSP: o endereço deste computador só serve aos ensaios (ficheiro-emulador.mjs); a página publicada não o autoriza');
   if (html.indexOf(meta[0]) > html.indexOf('<script') && html.includes('<script')) falhas.push(nome + ': a CSP tem de vir antes do primeiro <script>');
   for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     const h = "'sha256-" + createHash('sha256').update(m[1], 'utf8').digest('base64') + "'";
@@ -50,6 +51,9 @@ for (const f of [...ficheiros, ...readdirSync(APP).filter((x) => x.endsWith('.js
     if (!/[@/]v?\d+\.\d+\.\d+/.test(m[0])) falhas.push(f + ': script de fora sem versão fixa: ' + m[0]);
   }
 }
+// 5b. 9.14: as tarefas do GitHub só usam peças de fora presas a uma versão exata (o código de 40 algarismos), porque algumas têm acesso aos segredos.
+const TAREFAS = path.join(RAIZ, '.github/workflows');
+for (const f of readdirSync(TAREFAS).filter((x) => /\.ya?ml$/.test(x))) for (const m of readFileSync(path.join(TAREFAS, f), 'utf8').matchAll(/^\s*-?\s*uses:\s*([^\s#]+)/gm)) if (!m[1].startsWith('./') && !/@[0-9a-f]{40}$/.test(m[1])) falhas.push(f + ': ' + m[1] + ' sem versão exata');
 // 6. Proteção contra a app ser posta dentro de outra página.
 if (!guarda) falhas.push('js: falta a proteção contra a app abrir dentro de outra página (data-emoldurada)');
 if (falhas.length) { console.log(falhas.join('\n')); console.log(`\nSegurança da página: ${falhas.length} problema(s).`); process.exit(1); }

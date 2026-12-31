@@ -67,32 +67,31 @@ const MOTIVOS_DENUNCIA = [['nota', 'É um trabalho para nota'], ['ofensivo', 'Li
 const MOTIVO = k => (MOTIVOS_DENUNCIA.find(m => m[0] === k) || [k, k])[1];
 const AJUDA_DENUNCIA = 'Se alguém te está a incomodar, fala com o teu diretor de turma ou com alguém de confiança. Também podes ligar, de graça: Linha Internet Segura 800 21 90 90 · SOS Criança 116 111.';
 
-/* Segurança igual à da Pronex_Study (js/06-entrada-definicoes.js e js/03-nucleo.js): mesmo filtro, mesma deteção
-   de contactos e mesmas mensagens de crise. Se lá mudarem, mudar aqui também. */
-const FILTRO_INSULTOS = /(^|[^a-zà-ÿ])(caralho|foda-se|fodasse|filh[oa] da puta|puta|cabr[ãa]o|paneleiro|panasca|atrasad[oa] mental|vai-te foder|vai te foder)($|[^a-zà-ÿ])/i;
+/* Segurança igual à da Pronex_Study: o mesmo filtro de insultos (pxInsulto, em comum/pronex.js), a mesma deteção
+   de contactos e as mesmas mensagens de crise (js/06-entrada-definicoes.js e js/03-nucleo.js). Se lá mudarem, mudar aqui também. */
 // Palavras extra proibidas pelo administrador (link_config/filtro), além da lista fixa.
 let PALAVRAS_EXTRA = [];
 // Interruptores (link_config/flags): o admin desliga uma funcionalidade nova sem publicar código. Por omissão tudo ligado.
 let FLAGS = {};
 const FLAGS_NOMES = { mural: 'Trabalhos acabados', desafio: 'Desafio do mês', reunioes: 'Marcar reuniões', mentor: 'Professor mentor', acordo: 'Acordo do trabalho' };
 const ligado = n => FLAGS[n] !== false;
-const filtroPublicacao = t => { const s = String(t || ''); if (FILTRO_INSULTOS.test(s)) return 'Reformula sem insultos: a comunidade é para todos.';
+const filtroPublicacao = t => { const s = String(t || ''); if (pxInsulto(s)) return 'Reformula sem insultos: a comunidade é para todos.';
   const n = ' ' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ') + ' ';
   return PALAVRAS_EXTRA.some(p => p && n.includes(' ' + p + ' ')) ? 'Reformula o texto: tem uma palavra que não é permitida na comunidade.' : ''; };
 const normPalavra = p => String(p || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').trim().replace(/\s+/g, ' ');
 const LIMITE_PROPOSTAS_DIA = 10;
 // Política de privacidade (mapa de dados): o que se guarda, porquê, onde, quanto tempo, quem vê e como apagar.
-const PRIVACIDADE_DATA = '22 de novembro de 2026';
+const PRIVACIDADE_DATA = '31 de dezembro de 2026';
 const PRIVACIDADE = [
   ['Quem trata os dados', 'A PRONEX, projeto de alunos, para a comunidade da escola. A conta é a mesma do Study.'],
   ['O que guardamos', 'O teu perfil (nome, aluno ou professor, ano e curso, escola, apresentação, frase de destaque, capa, formação, áreas e níveis, programas, horário, foto, experiências e ligações externas), os pedidos, propostas, perguntas e avaliações que fazes, as publicações, comentários e reações, as tuas ligações, grupos e candidaturas, as validações e recomendações que dás e recebes, quem viu o teu perfil, as conversas, os avisos, as denúncias que fazes, e o que guardaste, bloqueaste ou segues.'],
   ['O que não guardamos', 'Moradas, telefones, datas de nascimento, localização, contactos do telemóvel ou dados de pagamento. A app não usa publicidade nem serviços de estatística de terceiros.'],
   ['Para quê', 'Para pedires e fazeres trabalhos, falares com quem trabalha contigo, construíres o portefólio e mantermos a comunidade segura (limites de ritmo, denúncias e moderação).'],
   ['Onde ficam', 'Nos servidores do Firebase (Google), com ligação cifrada (HTTPS). As regras do servidor decidem quem pode ler cada coisa.'],
-  ['Quem vê', 'O perfil e os pedidos são vistos por quem tem conta. O ano e o curso podem ficar só para quem trabalha contigo. As conversas entre duas pessoas são só delas; a moderação pode lê-las quando trata uma denúncia. A conversa de um grupo só a lê quem lá está. As conversas abertas (Conversa geral, Matemática, Testes e Sugestões) são lidas por quem tem conta em Estudar. Propostas: só quem a fez e quem pediu. As publicações e as ligações aceites são vistas por quem tem conta. Recomendações escritas só aparecem se as aceitares. Quem viu o teu perfil só tu vês; com o modo privado ligado, as tuas visitas não ficam registadas. Candidaturas: só tu e quem publicou a vaga.'],
-  ['Durante quanto tempo', 'Enquanto tiveres conta. Avisos lidos e visitas ao perfil apagam-se ao fim de 90 dias; conversas de pedidos cancelados ao fim de 180 dias; contagens diárias de propostas ao fim de alguns dias. As cópias de segurança diárias guardam-se pouco tempo e servem só para recuperar a app.'],
+  ['Quem vê', 'O perfil e os pedidos são vistos por quem tem conta. O ano e o curso podem ficar só para quem trabalha contigo. As conversas entre duas pessoas são só delas; a moderação pode lê-las quando trata uma denúncia. Quando alguém denuncia uma conversa, as últimas 20 mensagens ficam guardadas para a moderação, mesmo que depois sejam apagadas. A conversa de um grupo só a lê quem lá está. As conversas abertas (Conversa geral, Matemática, Testes e Sugestões) são lidas por quem tem conta em Estudar. Propostas: só quem a fez e quem pediu. As publicações são vistas por quem tem conta. Das tuas ligações, os outros veem só quantas são. O sítio de uma sessão de estudo e quem lá vai só os vê quem se inscreveu. O que a moderação esconde fica guardado e só o veem quem o escreveu e a moderação. Recomendações escritas só aparecem se as aceitares. Quem viu o teu perfil só tu vês; com o modo privado ligado, as tuas visitas não ficam registadas. Candidaturas: só tu e quem publicou a vaga.'],
+  ['Durante quanto tempo', 'Enquanto tiveres conta. Avisos lidos e visitas ao perfil apagam-se ao fim de 90 dias; conversas de pedidos cancelados ao fim de 180 dias; o que ficou guardado de uma denúncia, 90 dias depois de ela estar tratada; contagens diárias de propostas ao fim de alguns dias. As cópias de segurança diárias guardam-se pouco tempo e servem só para recuperar a app.'],
   ['Números da comunidade', 'Os números do painel e da escola são contagens sem nomes (quantos pedidos, quantos concluídos, a média do questionário).'],
-  ['Os teus direitos', 'Podes ver e corrigir o perfil, descarregar todos os teus dados (Perfil › Conta › Descarregar os meus dados) e apagar a conta, de imediato ou daqui a 7 dias. Ao apagar, sai tudo o que era só teu; os trabalhos feitos com outra pessoa ficam sem o teu nome.'],
+  ['Os teus direitos', 'Podes ver e corrigir o perfil, descarregar todos os teus dados (Perfil › Conta › Descarregar os meus dados) e apagar a conta, de imediato ou daqui a 7 dias. Ao apagar, sai tudo o que era só teu; os trabalhos feitos com outra pessoa ficam sem o teu nome, e das conversas saem as tuas mensagens (as da outra pessoa são dela e ficam). Guardamos só o dia em que apagaste a conta, para uma cópia de segurança antiga não a trazer de volta.'],
   ['Menores', 'A app é para quem tem 13 anos ou mais (é pedido ao criar a conta). Não peças nem partilhes dados pessoais nas conversas: a moderação apaga-os.']
 ];
 // Níveis pelo número de trabalhos concluídos (feitos para outros).
@@ -122,7 +121,7 @@ const RITMO = { msg: 3, post: 10 };
 // [id guardado, nome, cor]; o desenho é o ícone com o mesmo nome (comum/icones.js)
 const REACOES = [['gosto', 'Gosto', '#3B82F6'], ['bravo', 'Bravo', '#16A36F'], ['apoio', 'Apoio', '#7C5CFF'], ['ideia', 'Boa ideia', '#D98A00'], ['curioso', 'Curioso', '#C2489B']];
 const selaReacao = r => '<span class="rc" style="--rc:' + r[2] + '" aria-hidden="true">' + pxIco(r[0], 0, 1) + '</span>';
-const REDE_COLS = ['posts', 'comentarios', 'reacoes', 'ligacoes', 'validacoes', 'testemunhos', 'visitas', 'grupos', 'membros', 'vagas', 'candidaturas', 'duvidas', 'respostas', 'votos', 'sessoes', 'inscricoes'];
+const REDE_COLS = ['posts', 'comentarios', 'reacoes', 'ligacoes', 'validacoes', 'testemunhos', 'visitas', 'grupos', 'membros', 'vagas', 'candidaturas', 'duvidas', 'respostas', 'votos', 'sessoes', 'inscricoes', 'sessoesonde', 'lugares'];
 /* ---------- Estudo (0.14): dúvidas, sessões de estudo e conversas de grupo ---------- */
 // Exames nacionais do secundário (código do IAVE e nome), para marcar uma dúvida.
 const EXAMES = [['639', 'Português'], ['635', 'Matemática A'], ['735', 'Matemática B'], ['835', 'MACS'], ['715', 'Física e Química A'], ['702', 'Biologia e Geologia'], ['623', 'História A'], ['719', 'Geografia A'], ['712', 'Economia A'], ['714', 'Filosofia'], ['706', 'Desenho A'], ['708', 'Geometria Descritiva A'], ['724', 'História da Cultura e das Artes'], ['550', 'Inglês']];
@@ -192,6 +191,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '9.14.0', d: 'janeiro de 2027', itens: ['Podes bloquear uma pessoa mesmo com um trabalho a decorrer. Vale em toda a PRONEX, e a moderação ajuda a resolver o trabalho.', 'O sítio de uma sessão de estudo e os nomes de quem vai só os vê quem se inscreveu.', 'Das tuas ligações, os outros veem quantas são, e não com quem.'] },
   { v: '9.13.1', d: 'dezembro de 2026', itens: ['Corrigido: com o telemóvel lento, a ligação para uma publicação antiga podia dizer que não a encontrava.', 'Corrigido: o botão Praticar, em Estudar, abre sempre.'] },
   { v: '9.13.0', d: 'dezembro de 2026', itens: ['As mensagens estão todas num só sítio: pessoas, trabalhos, grupos e as conversas abertas a toda a gente.', 'Em Publicações há um só botão para publicar, e o que estava no Mural aparece lá, com as respostas e as reações.', 'Cria um grupo de estudo em «Nova» e convida os colegas com o código. «Estudar juntos» põe o mesmo relógio a contar para todos.', 'O que já tinhas escrito continua cá.'] },
   { v: '9.12.0', d: 'dezembro de 2026', itens: ['Em Estudar, todas as aulas têm agora um esquema e uma parte para aprofundar.'] },
@@ -360,10 +360,12 @@ function dadosExemplo(agora) {
     { id: 'dv2_ex_rita_ex_ines', respostaId: 'dv2_ex_rita', duvidaId: 'dv2', autor: 'ex_rita', uid: 'ex_ines', em: t(0.5) }
   ];
   const sessoes = [
-    { id: 'se1', uid: 'ex_helena', titulo: 'Funções para o exame de Matemática A', texto: 'Resolvemos juntos o grupo de funções dos exames de 2023 e 2024. Tragam calculadora.', area: 'mat', quando: new Date(agora + 2 * dia).setHours(16, 0, 0, 0), duracao: 90, formato: 'escola', onde: 'Sala 12', lugares: 12, em: t(2), cancelada: false, oculto: false },
-    { id: 'se2', uid: 'ex_tiago', titulo: 'Primeiros passos em HTML e CSS', texto: 'Para quem nunca fez um site: montamos uma página do zero.', area: 'sites', quando: new Date(agora + 5 * dia).setHours(18, 30, 0, 0), duracao: 60, formato: 'online', onde: 'Ligação enviada na conversa do grupo', lugares: 6, em: t(1), cancelada: false, oculto: false }
+    { id: 'se1', uid: 'ex_helena', titulo: 'Funções para o exame de Matemática A', texto: 'Resolvemos juntos o grupo de funções dos exames de 2023 e 2024. Tragam calculadora.', area: 'mat', quando: new Date(agora + 2 * dia).setHours(16, 0, 0, 0), duracao: 90, formato: 'escola', onde: '', lugares: 12, em: t(2), cancelada: false, oculto: false },
+    { id: 'se2', uid: 'ex_tiago', titulo: 'Primeiros passos em HTML e CSS', texto: 'Para quem nunca fez um site: montamos uma página do zero.', area: 'sites', quando: new Date(agora + 5 * dia).setHours(18, 30, 0, 0), duracao: 60, formato: 'online', onde: '', lugares: 6, em: t(1), cancelada: false, oculto: false }
   ];
-  const inscricoes = [{ id: 'se1_ex_ines', sessaoId: 'se1', dono: 'ex_helena', uid: 'ex_ines', em: t(1) }, { id: 'se1_ex_tiago', sessaoId: 'se1', dono: 'ex_helena', uid: 'ex_tiago', em: t(0.8) }];
+  const inscricoes = [{ id: 'se1_ex_ines', sessaoId: 'se1', dono: 'ex_helena', uid: 'ex_ines', em: t(1), lugar: 'lg_ex1' }, { id: 'se1_ex_tiago', sessaoId: 'se1', dono: 'ex_helena', uid: 'ex_tiago', em: t(0.8), lugar: 'lg_ex2' }];
+  // 9.14: o sítio de uma sessão e os lugares ocupados (sem nomes) têm listas próprias.
+  const sessoesonde = [{ id: 'se1', uid: 'ex_helena', onde: 'Sala 12' }, { id: 'se2', uid: 'ex_tiago', onde: 'Ligação enviada na conversa do grupo' }], lugares = [{ id: 'lg_ex1', sessaoId: 'se1' }, { id: 'lg_ex2', sessaoId: 'se1' }];
   const salamsgs = [
     { id: 'sm1', sala: 'gr~gr1', uid: 'ex_helena', texto: 'Bem-vindos à conversa do clube. Aqui combinamos as sessões de quarta-feira.', img: '', em: t(6) },
     { id: 'sm2', sala: 'gr~gr1', uid: 'ex_ines', texto: 'Posso levar os exercícios de funções do exame de 2024?', img: '', em: t(5.9) }
@@ -386,7 +388,7 @@ function dadosExemplo(agora) {
     ],
     coms: { mu1: [me('mc0', 'ex_ines', 'Acho que não, se for válido.', 0.09), me('mc1', 'ex_tiago', 'Pode, se uma das premissas for falsa. Ser válido só quer dizer que a conclusão se segue das premissas.', 0.08)], mu2: [me('mc2', 'ex_rita', 'Ficou mesmo bom.', 1)] }
   };
-  return { est, pessoas, pedidos, propostas, conversas, perguntas, recs, pecas, study, posts, comentarios, reacoes, ligacoes, validacoes, testemunhos, visitas: [], grupos, membros, vagas, candidaturas, duvidas, respostas, votos, sessoes, inscricoes, salamsgs };
+  return { est, pessoas, pedidos, propostas, conversas, perguntas, recs, pecas, study, posts, comentarios, reacoes, ligacoes, validacoes, testemunhos, visitas: [], grupos, membros, vagas, candidaturas, duvidas, respostas, votos, sessoes, inscricoes, sessoesonde, lugares, salamsgs };
 }
 
 /* ---------- Datas e dias (comuns à loja e aos ecrãs) ---------- */

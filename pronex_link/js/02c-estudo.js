@@ -103,7 +103,13 @@ Object.assign(Loja, (function () {
   const sessao = id => DB.sessoes.find(s => s.id === id) || null;
   const inscritos = sid => DB.inscricoes.filter(i => i.sessaoId === sid && pessoa(i.uid)).sort((a, b) => a.em - b.em);
   const inscrito = (sid, uid = DB.eu) => DB.inscricoes.some(i => i.id === sid + '_' + uid);
-  const livres = s => Math.max(0, s.lugares - inscritos(s.id).length);
+  /* 9.14: o sítio de uma sessão e os nomes de quem vai só os vê quem se inscreveu, quem a marcou e a moderação. O sítio está em `sessoesonde`, e cada lugar
+     ocupado tem um documento sem nome em `lugares`: é por aí que toda a gente sabe quantos sobram. Uma sessão antiga ainda pode ter o sítio nela própria. */
+  const novas = () => !nuvem() || Nuvem.regras14();   // com conta, só depois de o servidor ter as regras novas
+  const vejoSessao = s => !!s && (s.uid === DB.eu || inscrito(s.id) || (nuvem() && moderador()));   // na demonstração toda a gente é administradora: aí conta só a inscrição
+  const ondeSessao = id => { const s = sessao(id), o = DB.sessoesonde.find(x => x.id === id); return (o && o.onde) || (s && s.onde) || ''; };
+  const ocupados = s => Math.max(DB.lugares.filter(l => l.sessaoId === s.id).length, inscritos(s.id).length);
+  const livres = s => Math.max(0, s.lugares - ocupados(s));
   const fim = s => s.quando + s.duracao * MIN;
   const aDecorrer = s => !s.cancelada && Date.now() >= s.quando && Date.now() < fim(s);
   const podeVerSessao = s => !!s && (!s.oculto || s.uid === DB.eu || moderador()) && !bloq(s.uid);
@@ -124,7 +130,7 @@ Object.assign(Loja, (function () {
     if (DB.sessoes.filter(s => s.uid === DB.eu && !s.cancelada && fim(s) > Date.now()).length >= 5) return { erro: 'Já tens 5 sessões marcadas. Espera que alguma aconteça antes de marcares mais.' };
     const fl = filtro(v.titulo, v.texto, v.onde) || travao() || ritmo('post'); if (fl) return { erro: fl };
     const s = Object.assign({ id: novoId('se_'), uid: DB.eu, em: Date.now(), cancelada: false, oculto: false }, v);
-    const r = comEspaco(() => DB.sessoes.push(s)); if (r.ok) { marcar('post'); r.id = s.id; }
+    const onde = s.onde, r = comEspaco(() => { if (novas()) { s.onde = ''; if (onde) DB.sessoesonde.push({ id: s.id, uid: DB.eu, onde }); } DB.sessoes.push(s); }); if (r.ok) { marcar('post'); r.id = s.id; }
     return r;
   }
   function editarSessao(id, x) {
@@ -133,7 +139,10 @@ Object.assign(Loja, (function () {
     const onde = limpa(x.onde, 120), texto = limpa(x.texto, 800);
     if (s.formato === 'escola' && onde.length < 2) return { erro: 'Diz onde é.' };
     const fl = filtro(onde, texto) || travao(); if (fl) return { erro: fl };
-    return comEspaco(() => { s.onde = onde; s.texto = texto; });
+    return comEspaco(() => {
+      s.texto = texto; if (!novas()) { s.onde = onde; return; }
+      s.onde = ''; const o = DB.sessoesonde.find(k => k.id === id); if (o) o.onde = onde; else DB.sessoesonde.push({ id, uid: DB.eu, onde });
+    });
   }
   function cancelarSessao(id) {
     const s = sessao(id); if (!s || (s.uid !== DB.eu && !moderador())) return { erro: 'Só quem marcou a sessão a pode cancelar.' };
@@ -150,13 +159,16 @@ Object.assign(Loja, (function () {
     if (!livres(s)) return { erro: 'Já não há lugares. Fala com quem marcou: pode abrir outra sessão.' };
     if (bloq(s.uid) || Loja.bloqueei(s.uid)) return { erro: 'Não te podes inscrever nesta sessão.' };
     const fl = travao(); if (fl) return { erro: fl };
-    return comEspaco(() => { DB.inscricoes.push({ id: sid + '_' + DB.eu, sessaoId: sid, dono: s.uid, uid: DB.eu, em: Date.now() }); avisar(s.uid, eu().nome + ' inscreveu-se na sessão «' + s.titulo.slice(0, 50) + '».', { t: 'sessao', id: sid }); });
+    const lugar = novas() ? novoId('lg_') : '';
+    const r = comEspaco(() => { DB.inscricoes.push(Object.assign({ id: sid + '_' + DB.eu, sessaoId: sid, dono: s.uid, uid: DB.eu, em: Date.now() }, lugar ? { lugar } : {})); if (lugar) DB.lugares.push({ id: lugar, sessaoId: sid }); avisar(s.uid, eu().nome + ' inscreveu-se na sessão «' + s.titulo.slice(0, 50) + '».', { t: 'sessao', id: sid }); });
+    if (r.ok && lugar && nuvem()) Nuvem.sessaoDetalhe(sid);   // já inscrito: o servidor passa a dar o sítio e quem mais vai
+    return r;
   }
   function desinscrever(sid, uid = DB.eu) {
     const s = sessao(sid), i = DB.inscricoes.find(x => x.id === sid + '_' + uid);
     if (!i) return { ok: true };
     if (uid !== DB.eu && (!s || s.uid !== DB.eu)) return { erro: 'Só quem marcou a sessão pode tirar alguém.' };
-    return comEspaco(() => { DB.inscricoes = DB.inscricoes.filter(x => x !== i); });
+    return comEspaco(() => { DB.inscricoes = DB.inscricoes.filter(x => x !== i); if (i.lugar) DB.lugares = DB.lugares.filter(l => l.id !== i.lugar); });
   }
   // Lembrete em Trabalhos > Resumo: sessões minhas (marcadas ou inscritas) nas próximas 24 horas, a decorrer, ou canceladas e ainda por acontecer.
   const proximasSessoes = () => sessoes({ minhas: true }).filter(s => fim(s) > Date.now() && (s.cancelada ? s.uid !== DB.eu && s.quando > Date.now() : s.quando - Date.now() < DIA));
@@ -230,6 +242,9 @@ Object.assign(Loja, (function () {
     DB.votos = DB.votos.filter(v => v.uid !== u && resposta(v.respostaId));
     const ses = new Set(DB.sessoes.filter(s => s.uid === u).map(s => s.id));
     DB.sessoes = DB.sessoes.filter(s => s.uid !== u);
+    const lug = new Set(DB.inscricoes.filter(i => i.uid === u && i.lugar).map(i => i.lugar));
+    DB.lugares = DB.lugares.filter(l => !lug.has(l.id));   // os das sessões que marquei saem na limpeza diária, com elas
+    DB.sessoesonde = DB.sessoesonde.filter(o => o.uid !== u);
     DB.inscricoes = DB.inscricoes.filter(i => i.uid !== u && !ses.has(i.sessaoId));
     DB.salamsgs = DB.salamsgs.filter(m => m.uid !== u);
   }
@@ -237,7 +252,7 @@ Object.assign(Loja, (function () {
   return {
     duvida, duvidas, podeVerDuvida, resposta, respostasDe, votosDe, votei, perguntarDuvida, editarDuvida, apagarDuvida, ocultarDuvida,
     responderDuvida, apagarResposta, ocultarResposta, votar, escolherResposta, numerosDuvidas, eProfessor: professor,
-    sessao, sessoes, inscritos, inscrito, livres, aDecorrer, fimSessao: fim, marcarSessao, editarSessao, cancelarSessao, ocultarSessao, inscrever, desinscrever, proximasSessoes,
+    sessao, sessoes, inscritos, inscrito, livres, ocupados, vejoSessao, ondeSessao, sitioReservado: novas, aDecorrer, fimSessao: fim, marcarSessao, editarSessao, cancelarSessao, ocultarSessao, inscrever, desinscrever, proximasSessoes,
     sala, salas, membrosSala, naSala, msgsSala, ultimaSala, porLerSala, nPorLerSala, salasPorLer, marcarLidaSala, enviarSala, apagarMsgSala, limparEstudo
   };
 })());

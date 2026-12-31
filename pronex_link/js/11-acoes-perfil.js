@@ -125,7 +125,10 @@ Object.assign(ACOES, {
   // ----- comunidade -----
   recomendar: d => { const q = Loja.pessoa(d.uid), ex = Loja.recsDe(d.uid).find(r => r.de === DB.eu); folhaTexto('Recomendar ' + q.nome, 'O que destacas neste aluno?', 'Fica visível no perfil, com o teu nome.', 'Publicar recomendação', 400, t => Loja.recomendar(d.uid, t), 'Recomendação publicada', ex ? ex.texto : ''); },
   'tirar-rec': d => confirmar('Apagar esta recomendação?', 'Deixa de aparecer no perfil.', 'Apagar', () => { Loja.tirarRecomendacao(d.id); desenhar(); }, true),
-  bloquear: d => { const q = Loja.pessoa(d.uid); confirmar('Bloquear ' + q.nome + '?', 'Deixam de ver os pedidos um do outro e não podem trabalhar juntos. Podes desbloquear nas definições.', 'Bloquear', () => { if (resultado(Loja.bloquear(d.uid), null, q.nome + ' foi bloqueado')) ir('freelancers'); }, true); },
+  bloquear: d => { const q = Loja.quem(d.uid); if (!q) return; const tr = Loja.trabalhosCom(d.uid);
+    confirmar('Bloquear ' + q.nome + '?', 'Vale em toda a PRONEX: deixam de ver o que o outro publica e de trocar mensagens. Podes desbloquear nas Definições.'
+      + (tr.length ? ' Têm um trabalho a decorrer («' + tr[0].titulo + '»). As mensagens param já, mas o trabalho não acaba sozinho: cancela-o ou desiste dele. A moderação recebe um aviso para ajudar.' : ''), 'Bloquear', () => {
+      if (resultado(Loja.bloquear(d.uid), null, 'Pessoa bloqueada')) { if (NAV.sub && NAV.sub.t === 'pessoa' && Loja.pessoa(d.uid)) ir('freelancers'); else desenhar(); } }, true); },
   desbloquear: d => { Loja.desbloquear(d.uid); toast('Desbloqueado'); desenhar(); },
   // Denúncia com os motivos da Pronex_Study. Para uma mensagem, guarda o texto e o autor para o administrador ver.
   denunciar: (d, extra) => {
@@ -178,8 +181,11 @@ Object.assign(ACOES, {
   moderacao: () => { F.perfTab = 'painel'; F.pnSep = 'mod'; ir('perfil'); },
   'pes-tab': d => { F.pesSep = d.t; desenhar(); },
   'perf-tab': d => { F.perfTab = d.t; desenhar(); },
-  'pn-sep': d => { F.perfTab = 'painel'; F.pnSep = d.s; if (d.s === 'reg' && Nuvem.ativa()) Nuvem.carregarRegisto(); if (d.s === 'uti' && Nuvem.ativa()) Nuvem.carregarSuspensoes(); if (NAV.v !== 'perfil' || NAV.sub) ir('perfil'); else desenhar(); },
+  'pn-sep': d => { F.perfTab = 'painel'; F.pnSep = d.s; if (d.s === 'reg' && Nuvem.ativa()) Nuvem.carregarRegisto(); if (d.s === 'uti' && Nuvem.ativa()) Nuvem.carregarSuspensoes(); if (d.s === 'mod' && Nuvem.ativa()) Nuvem.est.lerDenuncias(); if (NAV.v !== 'perfil' || NAV.sub) ir('perfil'); else desenhar(); },
   'pn-mod': d => { const x = DB.denuncias.find(k => k.id === d.id); const r = Loja.moderar(d.id, d.o); if (r.erro) return toast(r.erro); registar(d.o === 'ocultar' ? 'link_ocultar_pedido' : 'link_arquivar_denuncia', x ? x.alvo : '', x ? MOTIVO(x.motivo) : ''); toast(d.o === 'ocultar' ? 'Feito' : 'Denúncia arquivada'); desenhar(); },
+  // 9.14: denúncias do que nasceu em Estudar
+  'pn-est-manter': async d => { const g = (Loja.denunciasEst() || []).find(x => x.k === d.k), r = await Loja.moderarEst(d.k, 'manter'); if (r.erro) return toast(r.erro); registar('link_estudar_manter', d.k, g ? Object.keys(g.motivos).map(MOTIVO).join(', ') : ''); toast(g && g.oculto ? 'Voltou a aparecer' : 'Denúncia arquivada'); desenhar(); },
+  'pn-est-apagar': d => confirmar('Apagar o que foi denunciado?', 'Deixa de aparecer a toda a gente e não se pode recuperar. As denúncias ficam resolvidas.', 'Apagar', async () => { const g = (Loja.denunciasEst() || []).find(x => x.k === d.k), r = await Loja.moderarEst(d.k, 'apagar'); if (r.erro) return toast(r.erro); registar('link_estudar_apagar', d.k, g ? Object.keys(g.motivos).map(MOTIVO).join(', ') : ''); toast('Apagado'); desenhar(); }, true),
   'pn-mostrar': d => { Loja.mostrarPedido(d.id); registar('link_mostrar_pedido', d.id, ''); toast('Pedido visível outra vez'); desenhar(); },
   'pn-apagar-msg': d => {
     const x = DB.denuncias.find(k => k.id === d.id); if (!x) return;
@@ -194,7 +200,7 @@ Object.assign(ACOES, {
   },
   // Suspender: o mesmo que no painel da Pronex_Study (vale nas duas apps).
   'pn-suspender': d => {
-    const q = Loja.pessoa(d.uid);
+    const q = Loja.quem(d.uid);
     folha('Suspender ' + (q ? q.nome : 'esta pessoa'), '<form class="form" novalidate><div class="campo"><span class="lb" id="sp-l">Durante quanto tempo?</span><div class="marcas" role="radiogroup" aria-labelledby="sp-l">' + [[1, '1 dia'], [7, '7 dias'], [30, '30 dias'], [0, 'Sem data de fim']].map((x, i) => '<button type="button" role="radio" aria-checked="' + (i === 1) + '" data-dias="' + x[0] + '">' + x[1] + '</button>').join('') + '</div></div>' + campo('sp-m', 'Motivo', '<input type="text" id="sp-m" maxlength="200">', 'Fica no registo. A pessoa vê que a conta está suspensa.') + '<div class="aviso warn">A suspensão vale no Freelancer e no Study: a pessoa pode ver, mas não pode publicar nem enviar mensagens.</div>' + ERRO + '<button type="submit" class="btn perigo w">Suspender</button></form>', f => {
       const g = $('[role=radiogroup]', f); radios(g);
       $('form', f).addEventListener('submit', async e => {
@@ -265,12 +271,15 @@ Object.assign(ACOES, {
       f.addEventListener('click', async e => { const b = e.target.closest('[data-tirar]'); if (!b) return; try { await Nuvem.tirarModerador(b.dataset.tirar); registar('link_tirar_moderador', b.dataset.tirar, ''); ACOES.moderadores(); } catch (x) { toast('Não foi possível tirar.'); } });
     });
   },
-  'pn-advertir': d => { const q = Loja.pessoa(d.uid); folhaTexto('Advertir ' + (q ? q.nome : 'esta pessoa'), 'Motivo da advertência', 'A pessoa recebe um aviso da moderação com este texto. Fica no registo.', 'Enviar advertência', 120, t => { const r = Loja.advertir(d.uid, t); if (r.ok) { registar('link_advertencia', q ? q.nome : d.uid, t); desenhar(); } return r; }, 'Advertência enviada'); },
+  'pn-advertir': d => { const q = Loja.quem(d.uid); folhaTexto('Advertir ' + (q ? q.nome : 'esta pessoa'), 'Motivo da advertência', 'A pessoa recebe um aviso da moderação com este texto. Fica no registo.', 'Enviar advertência', 120, t => { const r = Loja.advertir(d.uid, t); if (r.ok) { registar('link_advertencia', q ? q.nome : d.uid, t); desenhar(); } return r; }, 'Advertência enviada'); },
   'pn-contexto': async d => {
     const x = DB.denuncias.find(k => k.id === d.id); if (!x) return; const [cid, mid] = x.alvo.split('/');
-    let l = []; try { l = await Nuvem.ultimasMsgs(cid, mid); } catch (e) { return toast('Não foi possível ler a conversa.'); }
+    let l = [], guardado = false; try { l = await Nuvem.ultimasMsgs(cid, mid); } catch (e) { /* a conversa já não existe */ }
+    // 9.14: se a mensagem foi apagada entretanto, mostra-se o que ficou guardado quando foi denunciada
+    if (!l.length || (mid && !l.some(m => m.id === mid))) { const pr = await Nuvem.provas(x.id); if (pr.length) { l = pr; guardado = true; } }
+    if (!l.length) return toast('Já não há mensagens para mostrar.');
     registar('link_ver_contexto', x.alvo, '');
-    folha('Contexto da mensagem', '<p class="muted">As mensagens à volta da denunciada. Ver isto fica registado.</p><div class="chat">' + l.map(m => '<div class="msg' + (m.id === mid ? ' denunciada' : '') + (m.uid ? '' : ' sis') + '"><b>' + esc(m.uid ? ((Loja.pessoa(m.uid) || {}).nome || 'Conta apagada') : 'Aviso') + '</b> ' + esc(m.texto || (m.img ? 'Imagem' : '')) + '</div>').join('') + '</div>');
+    folha(mid ? 'Contexto da mensagem' : 'Últimas mensagens', '<p class="muted">' + (guardado ? 'Entretanto foram apagadas mensagens. Isto é o que ficou guardado quando a denúncia foi feita.' : mid ? 'As mensagens à volta da denunciada.' : 'O que se disse por último nesta conversa.') + ' Ver isto fica registado.</p><div class="chat">' + l.map(m => '<div class="msg' + (m.id === mid ? ' denunciada' : '') + (m.uid ? '' : ' sis') + '"><b>' + esc(m.uid ? ((Loja.pessoa(m.uid) || {}).nome || 'Conta apagada') : 'Aviso') + '</b> ' + esc(m.texto || (m.img ? 'Imagem' : '')) + '</div>').join('') + '</div>');
   },
   'apagar-conta-ja': () => confirmar(Nuvem.ativa() ? 'Apagar os teus dados da ' + APP_NOME + '?' : 'Apagar a tua conta?', 'Apaga o teu perfil, o portefólio, os pedidos por concluir, as conversas e as recomendações. Não dá para voltar atrás.', Nuvem.ativa() ? 'Apagar os meus dados' : 'Apagar a minha conta', () => { const r = Loja.apagarConta(); if (r.erro) return toast(r.erro); window.pxResumo(null); PILHA.length = 0; NAV = { v: CASA, sub: null }; desenhar(true); toast('Conta apagada'); }, true),
   trocar: () => {

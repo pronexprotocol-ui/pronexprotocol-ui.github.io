@@ -994,9 +994,9 @@ service cloud.firestore {
       allow create: if ativo() && idStr(id) && d().keys().hasOnly(['id', 'sessaoId']) && d().id == id && idStr(d().sessaoId)
         && getAfter(/databases/$(database)/documents/link_inscricoes/$(d().sessaoId + '_' + lkEu())).data.get('lugar', '') == id;
       allow update: if false;
-      allow delete: if lkModera()
+      allow delete: if (signed() && get(/databases/$(database)/documents/link_inscricoes/$(resource.data.sessaoId + '_' + lkEu())).data.get('lugar', '') == id)
         || (signed() && get(/databases/$(database)/documents/link_sessoes/$(resource.data.sessaoId)).data.uid == lkEu())
-        || (signed() && get(/databases/$(database)/documents/link_inscricoes/$(resource.data.sessaoId + '_' + lkEu())).data.get('lugar', '') == id);
+        || lkModera();
     }
     match /link_inscricoes/{id} {
       // quem se inscreveu numa sessão vê quem mais vai (a app pergunta com where('sessaoId', '==', …))

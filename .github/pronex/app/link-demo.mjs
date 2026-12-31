@@ -106,7 +106,8 @@ await p.goto(ENDERECO);
   // 9.6: 955 → 995 KB. Entraram o primeiro ecrã que aparece logo, os ecrãs que se veem sem servidor, a forma de ler igual em toda a app e os filtros de Trabalhos (cerca de 10 KB comprimidos).
   // 9.11: 995 → 1035 KB. Entrou css/primeiro.css (34 KB), que repete de propósito as regras do primeiro ecrã para ele não esperar pelas folhas inteiras: conta aqui duas vezes. O que se descarrega para abrir desceu de 318 para 253 KB comprimidos.
   // 9.13: 1035 → 1130 KB. Entraram 02d-estudar.js e 16-ecra-estudar.js (53 KB): as conversas abertas, os grupos de estudo e o antigo Mural passaram a viver aqui. Chegam depois do primeiro ecrã, que continua nos 298 KB comprimidos.
-  ok(r.js + r.css < 1130, 'JS e CSS juntos abaixo de 1130 KB (' + (r.js + r.css) + ' KB)');
+  // 9.14: 1130 → 1165 KB (15 KB: moderação de Estudar, sessões com o sítio reservado, uma só lista de bloqueios).
+  ok(r.js + r.css < 1165, 'JS e CSS juntos abaixo de 1165 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');
@@ -250,6 +251,25 @@ await p.click('[data-a="denunciar"]'); await p.click('.folha [role=radio] >> nth
 await perfTab('painel'); await p.click('[data-a="pn-sep"][data-s="mod"]'); await shot('moderacao');
 await p.click('[data-a="pn-mod"][data-o="ocultar"]');
 await tab('Pedidos'); ok(!(await p.isVisible('.pedb:has-text("Dúvidas em funções")')), 'pedido ocultado pela moderação sai da lista');
+
+// ---------- 9.14: bloquear com um trabalho a decorrer, uma só lista, moderar o que veio de Estudar, conversas de quem sai ----------
+ok(await p.evaluate(() => {
+  const eu = DB.eu, antes = JSON.stringify(DB), ped = DB.pedidos.find(x => x.uid !== eu && x.estado === 'aberto' && !x.freelancerUid); ped.estado = 'em_curso'; ped.freelancerUid = eu; ped.inicioEm = Date.now();
+  const r = Loja.bloquear(ped.uid), dn = DB.denuncias.find(d => d.uid === eu && d.tipo === 'pedido' && d.alvo === ped.id && d.estado === 'aberta');
+  const bem = r.ok && Loja.bloqueei(ped.uid) && ped.estado === 'em_curso' && !!dn && dn.autor === ped.uid && Loja.bloquear(ped.uid).ok && DB.denuncias.filter(d => d.alvo === ped.id && d.uid === eu).length === 1;
+  DB = JSON.parse(antes); Loja.gravarJa(); return bem;
+}), '9.14: bloquear conta logo, mesmo com um trabalho a decorrer, e a moderação fica a saber (uma vez)');
+ok(await p.evaluate(() => { const u = 'ex_tiago', a = Loja.bloquearEst(u).ok && Loja.bloqueei(u) && Loja.bloqueados().some(x => x.uid === u) && !Loja.muralVisivel().some(x => x.uid === u) && !Loja.pessoasVisiveis().some(x => x.uid === u), b = Loja.bloquearEst(u).ok && !Loja.bloqueei(u); return a && b; }), '9.14: bloquear em Estudar vale também nos Trabalhos, e desbloquear também');
+await p.evaluate(() => {
+  DB.est.mural.push({ id: 'muDen', uid: 'ex_tiago', texto: 'Uma publicação denunciada', img: '', em: Date.now(), likes: {}, reac: {}, tipo: 'post', pin: false, melhor: '', oculto: true });
+  DB.est.denuncias = [['ex_ines', 'spam'], ['ex_rita', 'ofensivo'], ['ex_helena', 'spam']].map(([by, motivo]) => ({ by, motivo, ts: Date.now() - 60000, tipo: 'post', post: 'muDen', autor: 'ex_tiago', text: 'Uma publicação denunciada' })).concat([{ by: 'ex_ines', motivo: 'improprio', ts: Date.now(), tipo: 'perfil', autor: 'ex_rita', campo: 'foto', text: '' }]); Loja.gravarJa(); });
+await perfTab('painel'); await p.click('[data-a="pn-sep"][data-s="mod"]');
+ok(await p.locator('[data-a="pn-est-manter"]').count() === 2 && await p.isVisible('.prop:has-text("Uma publicação denunciada"):has-text("3 pessoas"):has-text("Escondido até decidires")') && await p.isVisible('.prop:has-text("a fotografia")'), '9.14: as denúncias de Estudar aparecem na moderação, juntas por publicação');
+await overflow('moderação de Estudar'); await acess('moderação de Estudar'); await p.click('[data-a="pn-est-manter"][data-k="posts/muDen"]'); await p.waitForTimeout(150);
+ok(await p.evaluate(() => DB.est.mural.find(x => x.id === 'muDen').oculto === false && DB.est.denuncias.length === 1 && DB.registo.some(x => x.acao === 'link_estudar_manter')), '9.14: voltar a mostrar trata todas as denúncias dessa publicação e fica no registo');
+await p.evaluate(() => { DB.est.denuncias.push({ by: 'ex_ines', motivo: 'spam', ts: Date.now(), tipo: 'post', post: 'muDen', autor: 'ex_tiago', text: 'x' }); desenhar(); }); await p.click('[data-a="pn-est-apagar"][data-k="posts/muDen"]'); await p.click('#cf-ok'); await p.waitForTimeout(150);
+ok(await p.evaluate(() => !DB.est.mural.some(x => x.id === 'muDen') && DB.est.denuncias.length === 1), '9.14: apagar tira a publicação e resolve as denúncias'); await p.evaluate(() => { DB.est.denuncias = []; Loja.gravarJa(); });
+ok(await p.evaluate(() => { const antes = JSON.stringify(DB), eu = DB.eu; DB.conversas.push({ id: 'cv_teste', pedidoId: '', uids: ['ex_ines', 'ex_rita'], msgs: [{ id: 'a', uid: 'ex_ines', texto: 'minha', em: 1 }, { id: 'b', uid: 'ex_rita', texto: 'dela', em: 2 }] }); DB.pedidos.forEach(x => { if (['em_curso', 'entregue'].includes(x.estado)) x.estado = 'concluido'; }); Loja.usarComo('ex_ines'); const r = Loja.apagarConta(), c = DB.conversas.find(x => x.id === 'cv_teste'); const bem = r.ok && !!c && c.msgs.length === 1 && c.msgs[0].texto === 'dela'; DB = JSON.parse(antes); DB.eu = eu; Loja.gravarJa(); return bem; }), '9.14: quem apaga a conta leva só as suas mensagens; as da outra pessoa ficam');
 
 // ---------- segurança igual à Pronex_Study ----------
 await tab('Início'); await novoPedido();
@@ -675,7 +695,16 @@ ok(await p.evaluate(() => {
 }) === true, 'trabalho retirado do portefólio fica nos apagados e volta ao repor');
 ok(await p.evaluate(() => !!Loja.marcarSessao({ titulo: 'Sessão no passado', quando: Date.now() - 3600000, duracao: 60, formato: 'online', lugares: 4 }).erro), 'sessão no passado é recusada');
 ok(await p.evaluate(() => !!Loja.inscrever(Loja.sessoes({ minhas: true }).find(s => s.uid === DB.eu).id).erro), 'quem marca não se inscreve na própria sessão');
-await p.click('#vista [data-a="voltar"] >> nth=0'); await p.click('.ses-c:has-text("Funções para o exame")'); await p.click('[data-a="inscrever"]');
+await p.click('#vista [data-a="voltar"] >> nth=0');
+// 9.14: o sítio certo e os nomes de quem vai só se veem depois da inscrição
+ok(!(await p.isVisible('.ses-c:has-text("Sala 12")')) && await p.isVisible('.ses-c:has-text("10 lugares livres")'), '9.14: na lista vê-se quantos lugares há, mas não o sítio certo');
+await p.click('.ses-c:has-text("Funções para o exame")');
+ok(!(await p.isVisible('text=Sala 12')) && await p.isVisible('.ficha:has-text("depois de te inscreveres")') && await p.isVisible('.card:has-text("Vão 2 pessoas")') && !(await p.isVisible('[data-a="ver-pessoa"][data-uid="ex_ines"]')), '9.14: antes da inscrição não se vê o sítio nem os nomes');
+await overflow('sessão por inscrever'); await p.click('[data-a="inscrever"]');
+ok(await p.isVisible('.ficha:has-text("Sala 12")') && await p.isVisible('[data-a="ver-pessoa"][data-uid="ex_ines"]'), '9.14: depois da inscrição vê-se o sítio e quem mais vai');
+ok(await p.evaluate(() => { const i = DB.inscricoes.find(x => x.id === 'se1_' + DB.eu); return !!i.lugar && DB.lugares.some(l => l.id === i.lugar && !('uid' in l)); }), '9.14: o lugar ocupado não diz por quem');
+ok(await p.evaluate(() => { const eu = DB.eu; Loja.desinscrever('se1'); const semLugar = Loja.livres(Loja.sessao('se1')) === 10 && !Loja.vejoSessao(Loja.sessao('se1')); Loja.inscrever('se1'); return semLugar && DB.eu === eu; }), '9.14: quem desiste liberta o lugar e deixa de ver o sítio');
+ok(await p.evaluate(() => { const s = { id: 'se_velha', uid: DB.eu, titulo: 'Sessão antiga', texto: '', area: 'mat', quando: Date.now() + 9e7, duracao: 60, formato: 'escola', onde: 'Sala 3', lugares: 4, em: Date.now(), cancelada: false, oculto: false }; DB.sessoes.push(s); const antes = Loja.ondeSessao('se_velha'); const r = Loja.editarSessao('se_velha', { onde: 'Sala 5', texto: '' }); const bem = antes === 'Sala 3' && r.ok && Loja.ondeSessao('se_velha') === 'Sala 5' && s.onde === ''; DB.sessoes = DB.sessoes.filter(x => x !== s); DB.sessoesonde = DB.sessoesonde.filter(x => x.id !== 'se_velha'); return bem; }), '9.14: uma sessão marcada antes desta versão mantém o sítio e, ao mudar, passa para o formato novo');
 ok(await p.evaluate(() => Loja.inscrito('se1') && Loja.livres(Loja.sessao('se1')) === 9), 'inscrever-me numa sessão conta o lugar');
 ok(await p.evaluate(() => DB.avisos.some(a => a.para === 'ex_helena' && a.alvo.t === 'sessao')), 'quem marcou é avisado da inscrição');
 ok(await p.isVisible('[data-a="sessao-ics"]'), 'juntar a sessão ao calendário');

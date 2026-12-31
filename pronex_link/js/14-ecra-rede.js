@@ -130,10 +130,10 @@ function ecraVaga(id) {
 
 /* ---------- Perfil: blocos da rede ---------- */
 function blocoCabecalhoRede(p, souEu) {
-  const n = Loja.ligados(p.uid).length, ab = (p.aberto || []).map(a => (ABERTO_A.find(x => x[0] === a) || [])[1]).filter(Boolean);
+  const n = Loja.nLigacoes(p.uid), ab = (p.aberto || []).map(a => (ABERTO_A.find(x => x[0] === a) || [])[1]).filter(Boolean);
   if (!p.destaque && !n && !ab.length && souEu) return '';
   return '<div class="rede-cab">' + (p.destaque ? '<p class="destaque">' + esc(p.destaque) + '</p>' : '') + (ab.length ? '<p>Aberto a ' + esc(ab.join(', ').toLowerCase()) + '</p>' : '')
-    + (n ? '<button type="button" class="ligacao" data-a="' + (souEu ? 'rede-seg' : 'ver-ligacoes') + '" data-s="ligacoes" data-uid="' + esc(p.uid) + '">' + n + (n === 1 ? ' ligação' : ' ligações') + '</button>' : '') + (!souEu ? '<div class="acoes">' + botaoLigacao(p.uid, true) + '</div>' : '') + '</div>';
+    + (n ? (souEu ? '<button type="button" class="ligacao" data-a="rede-seg" data-s="ligacoes">' : '<p>') + n + (n === 1 ? ' ligação' : ' ligações') + (souEu ? '</button>' : '</p>') : '') + (!souEu ? '<div class="acoes">' + botaoLigacao(p.uid, true) + '</div>' : '') + '</div>';
 }
 function blocosPerfilRede(p, souEu) {
   // 9.0: cada bloco vai para o separador do perfil a que pertence; o que está vazio não aparece
@@ -223,7 +223,6 @@ Object.assign(ACOES, {
     const fazer = () => { if (resultado(Loja.tirarLigacao(d.uid), null, e === 'ligado' ? 'Ligação removida' : e === 'recebida' ? 'Convite ignorado' : 'Pedido cancelado')) desenhar(); };
     if (e === 'ligado') confirmar('Remover a ligação a ' + (o ? o.nome : 'esta pessoa') + '?', 'Deixam de trocar mensagens diretas. A pessoa não é avisada.', 'Remover', fazer); else fazer(); },
   'mensagem-direta': d => { const r = Loja.conversaDireta(d.uid); if (r.erro) return toast(r.erro); ACOES['ver-conversa']({ id: r.id }); },
-  'ver-ligacoes': d => { const l = Loja.ligados(d.uid).map(Loja.pessoa); folha('Ligações (' + l.length + ')', l.length ? '<div class="lista">' + l.map(p => '<div class="prop fila">' + quemBtn(p, p.destaque || rotuloTipo(p)) + botaoLigacao(p.uid) + '</div>').join('') + '</div>' : '<p class="muted">Ainda sem ligações.</p>'); },
   'ver-atividade': d => { const l = Loja.publicadoPor(d.uid); folha('Publicações', l.map(p => p.reac ? cartaoMural(p) : cartaoPost(p)).join('')); },
   'ver-visitas': () => { const v = Loja.visitas(); folha('Quem viu o teu perfil', '<p class="muted">Últimos 90 dias. Quem ligou o modo privado não aparece.</p>' + (v.length ? '<div class="lista">' + v.map(x => quemBtn(Loja.pessoa(x.uid), quando(x.em))).join('') + '</div>' : '<p class="muted">Ninguém, por agora.</p>') + '<label class="chk"><input type="checkbox" id="vis-priv"' + (Loja.visitaPrivada() ? ' checked' : '') + '>Ver perfis em modo privado (não apareço nas visitas dos outros)</label>', f => {
     $('#vis-priv', f).addEventListener('change', e => { try { localStorage.setItem('pl-visita-privada', e.target.checked ? '1' : '0'); } catch (x) { /* sem acesso */ } toast(e.target.checked ? 'Modo privado ligado' : 'Modo privado desligado'); });

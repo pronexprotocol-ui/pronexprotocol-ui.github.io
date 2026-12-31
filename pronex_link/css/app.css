@@ -511,6 +511,8 @@ details.recolher[open] summary{margin-bottom:8px}
 .selo-r{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--ok,#2E9E6A);margin-bottom:6px}.selo-r svg{width:16px;height:16px}
 .btn.ok{border-color:var(--ok,#2E9E6A);color:var(--ok,#2E9E6A)}
 .ficha{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0}.ficha dt{color:var(--muted);font-size:13.5px}.ficha dd{margin:0;overflow-wrap:anywhere}
+/* 9.14: a lista «Quando, Onde, Lugares» herdava o feitio das etiquetas pequenas: o texto ficava encostado aos cantos */
+dl.ficha{padding:16px 18px;border-radius:20px;font:600 15px/1.45 var(--f-body);align-items:start}
 .conv .grupo-i{flex:none}
 .nums.mini3{grid-template-columns:repeat(3,1fr);margin:0}
 .autor{display:flex;align-items:center;gap:10px;min-width:0}.autor .quem{flex:1;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:0;text-align:left;color:inherit;min-width:0}
@@ -660,3 +662,6 @@ details.hist1 li:last-child{border-left-color:var(--acc)}
 @media (max-width:480px){.prop.fila>.btn.mini[data-a="partilhar"]{font-size:0;gap:0;min-width:44px;min-height:44px;padding:0;justify-content:center}.prop.fila>.btn.mini[data-a="partilhar"] svg{width:20px;height:20px}}
 @container post (min-width:500px){.post-a .post-r span{display:inline}}
 .ligacao.sm{min-height:44px}.post-h .ligacao{min-height:40px}
+
+/* 9.14: a imagem de uma coisa denunciada, no painel da moderação */
+.den-img{display:block;width:auto;height:auto;max-width:min(100%,420px);max-height:420px;border-radius:12px}

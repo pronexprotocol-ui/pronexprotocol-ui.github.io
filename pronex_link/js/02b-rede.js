@@ -45,15 +45,16 @@ Object.assign(Loja, (function () {
       // as validações e recomendações que dei a esta pessoa ficam; a conversa direta fecha-se sozinha
     });
   }
-  // Pessoas que talvez conheças: mesma escola, mesmo curso, áreas em comum, trabalhos juntos, ligações em comum.
+  // 9.14: quantas ligações tem uma pessoa. Com quem são, só ela o vê: das outras, o servidor dá só o número (link_stats/ligacoes).
+  const nLigacoes = uid => (uid !== DB.eu && nuvem() && Nuvem.regras14() ? Nuvem.nLigacoes(uid) : ligados(uid).length);
+  // Pessoas que talvez conheças: mesma escola, mesmo curso, áreas em comum, trabalhos juntos.
   function talvezConhecas(n = 6) {
     const me = eu(); if (!me) return [];
-    const minhas = new Set(ligados()), comigo = new Set(DB.pedidos.filter(p => p.estado === 'concluido' && (p.uid === DB.eu || I.naEquipa(p, DB.eu))).flatMap(p => [p.uid, p.freelancerUid, ...Object.keys(p.equipa || {})]));
+    const comigo = new Set(DB.pedidos.filter(p => p.estado === 'concluido' && (p.uid === DB.eu || I.naEquipa(p, DB.eu))).flatMap(p => [p.uid, p.freelancerUid, ...Object.keys(p.equipa || {})]));
     const norm = s => String(s || '').trim().toLowerCase();
     return Loja.pessoasVisiveis().filter(p => p.uid !== DB.eu && estadoLigacao(p.uid) === 'nenhuma').map(p => {
       let s = 0; const razoes = [];
       if (comigo.has(p.uid)) { s += 5; razoes.push('Trabalharam juntos'); }
-      const comuns = ligados(p.uid).filter(u => minhas.has(u)).length; if (comuns) { s += 2 * comuns; razoes.push(comuns === 1 ? '1 ligação em comum' : comuns + ' ligações em comum'); }
       if (me.escola && norm(me.escola) === norm(p.escola)) { s += 2; if (!razoes.length) razoes.push('Da tua escola'); }
       if (me.curso && cursoVisivel(p) && norm(me.curso) === norm(p.curso)) { s += 2; razoes.push('Do teu curso'); }
       const areas = (p.areas || []).filter(a => (me.areas || []).includes(a)).length; if (areas) { s += areas; if (razoes.length < 2) razoes.push(areas === 1 ? '1 área em comum' : areas + ' áreas em comum'); }
@@ -310,7 +311,7 @@ Object.assign(Loja, (function () {
   }
 
   return {
-    estadoLigacao, ligacao, ligados, convitesLigacao, enviadas, pedirLigacao, aceitarLigacao, tirarLigacao, talvezConhecas,
+    estadoLigacao, ligacao, ligados, nLigacoes, convitesLigacao, enviadas, pedirLigacao, aceitarLigacao, tirarLigacao, talvezConhecas,
     post, podeVerPost, feed, postsDe, publicarPost, editarPost, apagarPost, ocultarPost, reacoesDe, reagir, comentariosDe, comentar, apagarComentario,
     editarCabecalho, guardarFormacao, tirarFormacao, destacar, validacoesDe, validar, testemunhosDe, escreverTestemunho, mostrarTestemunho, apagarTestemunho,
     registarVisita, visitas, visitaPrivada,

@@ -4,7 +4,16 @@ Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…),
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
 ## site-v9.14 · POR-PUBLICAR · conversas, bloqueios e sessões de estudo mais protegidos (Study 9.14.0, Freelancer 9.14.0)
-POR-ESCREVER: pontos da lista, o que muda para quem usa e que dados ficam como estavam.
+Pontos 348 a 354, 356, 358, 359, 360 e 362 da segunda lista. Traz regras novas do servidor, que se publicam depois da app: até lá, a 9.14 porta-se como a 9.13 no que depende delas (`Nuvem.regras14()`).
+- **Bloquear conta logo.** Já se pode bloquear alguém com um trabalho a decorrer: as mensagens param, o trabalho não acaba sozinho e a moderação recebe um aviso para ajudar. A lista é uma só, para Estudar e para Trabalhos; as duas que havia juntam-se, sem desbloquear ninguém.
+- **Sessões de estudo.** O sítio certo e os nomes de quem vai só os vê quem se inscreveu e quem a marcou. Os outros veem quantos lugares sobram. As sessões já marcadas passam para o formato novo na limpeza diária.
+- **Ligações.** Das outras pessoas vê-se quantas ligações têm, e não com quem. «Ligações em comum» deixou de contar nas sugestões.
+- **Conversas.** Quem apaga a conta leva só as suas mensagens. Quando uma conversa é denunciada, as últimas 20 mensagens ficam guardadas para a moderação.
+- **Moderação.** As denúncias de Estudar aparecem no mesmo painel das de Trabalhos, juntas por publicação, e os moderadores também as tratam (antes só o administrador as recebia). O que se esconde fica guardado e volta com o texto que tinha.
+- **Um só filtro de insultos** (`pxInsulto`, em `comum/pronex.js`), com mais expressões e sem travar palavras normais. Ensaio novo: `filtro.mjs`.
+- **Por dentro:** a política de segurança das páginas ficou mais apertada, a análise de código do GitHub usa uma versão fixa, saiu das regras a folga para a app 1.7 e repor uma cópia de segurança não traz de volta contas entretanto apagadas.
+- Corrigido: um aviso enviado à segunda tentativa seguia outra vez no envio seguinte, e esse era recusado.
+- As duas páginas de privacidade dizem o que mudou. **Dados:** nada muda de nome nem sai; as sessões ganham `link_sessoesonde` e `link_lugares`.
 
 ## site-v9.13.1 · 31-12-2026 · dois defeitos corrigidos (Study 9.13.1, Freelancer 9.13.1)
 - **Praticar não abria pelo endereço.** Desde a 9.11, os casos reais e os jogos chegam a seguir ao primeiro ecrã. Quem entrava logo em `/pronex/#praticar` (vindo de Trabalhos, da Comunidade ou do site, ou ao recarregar) ficava com a barra a carregar para sempre. `FOCO.praticar` espera agora por `pxDepois.pronto`, e o `depois.mjs` abre também Praticar, Matérias, Ranking e o progresso pelo endereço.

@@ -15,6 +15,8 @@ Object.assign(Loja, (function () {
   const I = Loja._i, { gravar, limpa, filtro, ritmo, marcar, bloqueadoPorSuspensao: travao } = I;
   const nuvem = () => typeof Nuvem !== 'undefined' && Nuvem.ativa(), E = () => DB.est, eu = () => DB.eu;
   const admin = () => (nuvem() ? Nuvem.admin() : true);
+  // quem modera o que nasceu em Estudar: o administrador e, com as regras novas do servidor, os moderadores
+  const mod = () => (nuvem() ? Nuvem.admin() || (Nuvem.moderador() && Nuvem.regras14()) : true);
   const canalDe = sid => { const m = /^(ca|ge)~([A-Za-z0-9_]{1,40})$/.exec(String(sid || '')); return m ? m[2] : ''; };
   const codigo = n => { const a = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint32Array(n)); return [...r].map(x => a[x % a.length]).join(''); };
   const novoId = c => (nuvem() ? Nuvem.est.id(c) : I.novoId('es'));
@@ -23,7 +25,7 @@ Object.assign(Loja, (function () {
   // Quem só tem conta em Estudar não está em DB.pessoas: o nome e a fotografia vêm do perfil de lá.
   const quem = uid => { const p = Loja.pessoa(uid); if (p) return p; const v = E().perfis[uid]; return v ? Object.assign({ uid, tipo: 'aluno', areas: [], deEstudar: true }, v, { nome: v.nome || 'Estudante' }) : null; };
   const bloqueadoEst = uid => Loja.bloqueado(uid) || E().bloq.includes(uid);
-  const vejo = x => !bloqueadoEst(x.uid) && (!x.oculto || x.uid === eu() || admin());
+  const vejo = x => !bloqueadoEst(x.uid) && (!x.oculto || x.uid === eu() || mod());
   // Escreve e mostra logo. Se o servidor recusar, desfaz e diz porquê.
   function faz(mudar, escrever, desfazer) {
     const fl = travao(); if (fl) return { erro: fl };
@@ -147,7 +149,7 @@ Object.assign(Loja, (function () {
     const peso = (em, uid, n) => em + (perto.has(uid) ? 12 * H : 0) + Math.min(5, n) * H;
     const l = Loja.feed().map(p => ({ t: 'post', id: p.id, uid: p.uid, em: p.em, s: peso(p.em, p.uid, Loja.reacoesDe(p.id).total + Loja.comentariosDe(p.id).length) }))
       .concat(muralVisivel().map(p => ({ t: 'mural', id: p.id, uid: p.uid, em: p.em, q: p.tipo === 'pergunta', s: (p.pin ? 1e14 : 0) + peso(p.em, p.uid, reacoesMural(p.id).total + (E().coms[p.id] || []).length) })))
-      .concat(Loja.duvidas({ estado: 'todas' }).filter(d => !E().bloq.includes(d.uid)).map(d => ({ t: 'duvida', id: d.id, uid: d.uid, em: d.em, q: true, s: peso(d.em, d.uid, Loja.respostasDe(d.id).length) })));
+      .concat(Loja.duvidas({ estado: 'todas' }).filter(d => !bloqueadoEst(d.uid)).map(d => ({ t: 'duvida', id: d.id, uid: d.uid, em: d.em, q: true, s: peso(d.em, d.uid, Loja.respostasDe(d.id).length) })));
     return l.filter(x => ver === 'perguntas' ? x.q : ver === 'ligacoes' ? lig.has(x.uid) : true).sort((a, b) => b.s - a.s);
   }
   // no perfil: o que a pessoa publicou, nas Publicações e no Mural (as do Mural têm o campo `reac`)
@@ -168,10 +170,35 @@ Object.assign(Loja, (function () {
     if (!d) return { erro: 'Já não existe.' };
     const r = faz(() => { if (!nuvem()) (E().denuncias = E().denuncias || []).push(d); }, () => Nuvem.est.novo('denuncias/' + novoId('denuncias'), d, 'ultimoPost')); if (r.ok) marcar('post'); return r;
   }
-  function bloquearEst(uid) { const antes = E().bloq; if (!antes.includes(uid) && antes.length >= 200) return { erro: 'Chegaste ao limite de 200 pessoas bloqueadas.' }; const l = antes.includes(uid) ? antes.filter(x => x !== uid) : antes.concat(uid); return faz(() => { E().bloq = l; }, () => Nuvem.est.bloquear(l), () => { E().bloq = antes; }); }
+  /* ---------- moderar o que nasceu em Estudar (9.14) ----------
+     Várias denúncias da mesma coisa juntam-se numa só linha. `k` é o caminho do que foi denunciado. */
+  const caminhoDen = d => (d.tipo === 'post' && d.post ? 'posts/' + d.post : d.tipo === 'com' && d.post && d.com ? 'posts/' + d.post + '/coments/' + d.com : (d.tipo === 'msg' || !d.tipo) && d.canal && d.msg ? 'canais/' + d.canal + '/msgs/' + d.msg : d.autor ? 'perfis/' + d.autor : '');
+  const localDe = k => { const p = k.split('/'); return p[0] === 'canais' ? [E().msgs, p[1], p[3]] : p[2] === 'coments' ? [E().coms, p[1], p[3]] : p[0] === 'posts' ? [E(), 'mural', p[1]] : null; };
+  const itemLocal = k => { const x = localDe(k); return x ? (x[0][x[1]] || []).find(m => m.id === x[2]) || null : null; };
+  function denunciasEst() {
+    const l = nuvem() ? (mod() ? Nuvem.est.denuncias() : []) : E().denuncias || []; if (!l) return null;   // ainda a ler
+    const por = new Map();
+    l.forEach(d => {
+      const k = caminhoDen(d); if (!k) return;
+      if (!por.has(k)) { const it = nuvem() ? null : itemLocal(k), a = nuvem() ? Nuvem.est.alvo(k) : it && { existe: true, oculto: !!it.oculto, texto: it.texto, img: it.img }; por.set(k, { k, tipo: k.startsWith('perfis/') ? 'perfil' : d.tipo || 'msg', campo: d.campo || '', autor: d.autor, texto: (a && a.texto) || d.text || '', img: (a && a.img) || '', oculto: !!a && a.oculto, existe: k.startsWith('perfis/') || !!(a && a.existe), motivos: {}, quem: new Set(), ids: [], em: 0 }); }
+      const g = por.get(k); g.motivos[d.motivo || 'outro'] = (g.motivos[d.motivo || 'outro'] || 0) + 1; g.quem.add(d.by); g.ids.push(d.id); g.em = Math.max(g.em, d.ts || 0);
+    });
+    const pr = g => Math.min(...Object.keys(g.motivos).map(m => PRIORIDADE_DENUNCIA[m] ?? 9));
+    return [...por.values()].sort((a, b) => pr(a) - pr(b) || b.quem.size - a.quem.size || a.em - b.em);
+  }
+  async function moderarEst(k, acao) {
+    const g = (denunciasEst() || []).find(x => x.k === k); if (!mod() || !g) return { erro: 'Esta denúncia já foi tratada.' };
+    if (nuvem()) try { await Nuvem.est.moderar(g, acao); } catch (e) { return { erro: Nuvem.est.porque(e) }; }
+    else E().denuncias = (E().denuncias || []).filter(d => caminhoDen(d) !== k);
+    const x = localDe(k), it = itemLocal(k);
+    if (it && acao === 'apagar') x[0][x[1]] = x[0][x[1]].filter(m => m !== it); else if (it) { it.oculto = false; it.texto = it.texto || g.texto; it.img = it.img || g.img; }
+    if (!nuvem()) gravar(); return { ok: true };
+  }
+  // 9.14: a lista é uma só (02-loja.js); aqui o mesmo botão bloqueia e desbloqueia.
+  const bloquearEst = uid => { const fl = travao(); return fl ? { erro: fl } : Loja.bloqueei(uid) ? Loja.desbloquear(uid) : Loja.bloquear(uid); };
 
   return { admin, canalDe, quem, bloqueadoEst, msgsCanal, ultimaCanal, enviarCanal, apagarMsgCanal,
     gestudo, gruposEstudo, figuraGrupo, criarGrupoEstudo, entrarGrupoEstudo, sairGrupoEstudo, apagarGrupoEstudo, tirarDoGrupo, deixarVoltar,
     salaEst, salaDoGrupo, naSalaEst, abrirSala, entrarSala, sairSala, outroCiclo, tirarDaSala,
-    muralPost, muralVisivel, comsMural, reacoesMural, reagirMural, comentarMural, apagarComMural, melhorMural, apagarMural, fixarMural, feedTudo, publicadoPor, verMaisMural, deEst, denunciarEst, bloquearEst };
+    muralPost, muralVisivel, comsMural, reacoesMural, reagirMural, comentarMural, apagarComMural, melhorMural, apagarMural, fixarMural, feedTudo, publicadoPor, verMaisMural, deEst, denunciarEst, bloquearEst, caminhoDen, denunciasEst, moderarEst };
 })());

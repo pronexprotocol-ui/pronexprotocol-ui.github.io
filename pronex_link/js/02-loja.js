@@ -87,7 +87,10 @@ const Loja = (function () {
   const study = uid => ((DB.pessoas[uid] || {}).study) || (DB.study || {})[uid] || null;
   const pessoa = uid => DB.pessoas[uid] || null;
   const pedido = id => DB.pedidos.find(p => p.id === id) || null;
-  const bloqueei = uid => (DB.bloqueios[DB.eu] || []).includes(uid);
+  // 9.14: uma só lista de bloqueios para Estudar e Trabalhos. Com conta, está escrita nos dois sítios (as regras de cada lado leem o seu) e vale o que estiver em qualquer deles.
+  const comConta = () => typeof Nuvem !== 'undefined' && Nuvem.ativa();
+  const listaBloqueios = () => [...new Set((DB.bloqueios[DB.eu] || []).concat(comConta() && DB.est ? DB.est.bloq : []))];
+  const bloqueei = uid => (DB.bloqueios[DB.eu] || []).includes(uid) || (comConta() && !!DB.est && DB.est.bloq.includes(uid));
   const bloqueado = uid => bloqueei(uid) || (DB.bloqueios[uid] || []).includes(DB.eu); // em qualquer dos sentidos
   // Um pedido aparece nas listas se não foi ocultado pela moderação e se não há bloqueio com quem o publicou.
   const visivel = p => (p.uid === DB.eu || p.freelancerUid === DB.eu) || (!p.oculto && !bloqueado(p.uid));
@@ -535,18 +538,31 @@ const Loja = (function () {
 
   /* ---------- 7. Comunidade: guardados, bloqueios, recomendações, denúncias ---------- */
   function guardar(t, id) { const g = guardados(), i = g[t].indexOf(id); if (i >= 0) g[t].splice(i, 1); else g[t].unshift(id); gravar(); return i < 0; }
+  function gravarBloqueios(l) {
+    DB.bloqueios[DB.eu] = l;
+    if (comConta()) { DB.est.bloq = l.slice(0, 200); Nuvem.est.bloquear(l).catch(e => toast(Nuvem.est.porque(e))); }
+    return gravar();
+  }
+  // Trabalhos a decorrer entre mim e outra pessoa.
+  const trabalhosCom = uid => DB.pedidos.filter(p => ['em_curso', 'entregue'].includes(p.estado) && ((p.uid === DB.eu && naEquipa(p, uid)) || (p.uid === uid && naEquipa(p, DB.eu))));
+  /* 9.14: bloquear conta logo, mesmo com um trabalho a decorrer. O bloqueio grava-se primeiro e sozinho, para nada do que vem a seguir o atrasar.
+     O trabalho não acaba por causa disso: a moderação recebe um aviso para ajudar a resolvê-lo. */
   function bloquear(uid) {
-    if (uid === DB.eu || !pessoa(uid)) return { erro: 'Pessoa inválida.' };
-    if (DB.pedidos.some(p => ['em_curso', 'entregue'].includes(p.estado) && ((p.uid === DB.eu && p.freelancerUid === uid) || (p.uid === uid && p.freelancerUid === DB.eu)))) return { erro: 'Têm um trabalho a decorrer. Acaba, cancela ou desiste do trabalho antes de bloqueares.' };
-    const l = DB.bloqueios[DB.eu] || (DB.bloqueios[DB.eu] = []);
+    if (uid === DB.eu || !(Loja.quem ? Loja.quem(uid) : pessoa(uid))) return { erro: 'Pessoa inválida.' };
+    const l = listaBloqueios();
+    if (!l.includes(uid) && l.length >= 200) return { erro: 'Chegaste ao limite de 200 pessoas bloqueadas.' };
     if (!l.includes(uid)) l.push(uid);
+    gravarBloqueios(l);
     // as perguntas dessa pessoa nos meus pedidos saem também
     DB.perguntas = DB.perguntas.filter(q => !(q.uid === uid && q.dono === DB.eu));
     DB.propostas.forEach(x => { const p = pedido(x.pedidoId); if (x.estado === 'pendente' && p && ((x.uid === uid && p.uid === DB.eu) || (x.uid === DB.eu && p.uid === uid))) x.estado = 'recusada'; });
-    gravar(); return { ok: true };
+    gravar();
+    const tr = trabalhosCom(uid).filter(p => !DB.denuncias.some(d => d.uid === DB.eu && d.tipo === 'pedido' && d.alvo === p.id && d.estado === 'aberta'));
+    if (tr.length) { tr.forEach(p => DB.denuncias.push({ id: novoId('dn_'), tipo: 'pedido', alvo: p.id, motivo: 'outro', texto: 'Bloqueou a outra pessoa com este trabalho a decorrer.', uid: DB.eu, em: Date.now(), estado: 'aberta', autor: uid, citacao: limpa(p.titulo, 500) })); marcar('post'); gravar(); }
+    return { ok: true, trabalhos: tr.length };
   }
-  function desbloquear(uid) { DB.bloqueios[DB.eu] = (DB.bloqueios[DB.eu] || []).filter(u => u !== uid); gravar(); }
-  const bloqueados = () => (DB.bloqueios[DB.eu] || []).map(pessoa).filter(Boolean);
+  function desbloquear(uid) { gravarBloqueios(listaBloqueios().filter(u => u !== uid)); return { ok: true }; }
+  const bloqueados = () => listaBloqueios().map(u => (Loja.quem ? Loja.quem(u) : pessoa(u)) || { uid: u, nome: 'Pessoa bloqueada', semPerfil: true });
   // Só professores recomendam, e só alunos são recomendados. Uma recomendação por professor e por aluno.
   function recomendar(uid, texto) {
     const e = eu(), q = pessoa(uid); texto = limpa(texto, 400);
@@ -615,7 +631,8 @@ const Loja = (function () {
     const ids = new Set(DB.pedidos.map(p => p.id));
     DB.propostas = DB.propostas.filter(p => p.uid !== u && ids.has(p.pedidoId));
     DB.perguntas = DB.perguntas.filter(q => q.uid !== u && ids.has(q.pedidoId));
-    DB.conversas = DB.conversas.filter(c => !c.uids.includes(u));
+    // 9.14: da conversa saem só as minhas mensagens. O que a outra pessoa escreveu é dela e fica.
+    DB.conversas.forEach(c => { if (c.uids.includes(u) && c.msgs) c.msgs = c.msgs.filter(m => m.uid !== u && m.por !== u); });
     DB.recs = DB.recs.filter(r => r.de !== u && r.para !== u);
     DB.pecas = DB.pecas.filter(x => x.uid !== u);
     DB.avisos = DB.avisos.filter(a => a.para !== u);
@@ -626,6 +643,7 @@ const Loja = (function () {
     Object.values(DB.bloqueios).forEach(l => { const i = l.indexOf(u); if (i >= 0) l.splice(i, 1); });
     delete DB.pessoas[u];
     if (DB.minha === u) DB.minha = '';
+    if (comConta()) Nuvem.contaApagada();
     DB.eu = ''; gravar(); return { ok: true };
   }
 
@@ -676,6 +694,6 @@ const Loja = (function () {
     proximasReunioes: () => { const r = []; if (!ligado('reunioes')) return r; minhasConversas().forEach(c => c.msgs.forEach(m => { if (m.reuniao && m.reuniao.quando > Date.now() && m.reuniao.quando < Date.now() + 7 * DIA) r.push({ c, m }); })); return r.sort((a, b) => a.m.reuniao.quando - b.m.reuniao.quando); },
     fixar: (cid, mid) => { const c = conversa(cid); if (!c || !c.uids.includes(DB.eu)) return { erro: 'Não fazes parte desta conversa.' }; if (!mid) { delete c.fixada; gravar(); return { ok: true }; } const m = c.msgs.find(x => x.id === mid); if (!m) return { erro: 'Mensagem inexistente.' }; c.fixada = { id: m.id, texto: limpa(m.texto || 'Imagem', 200), por: DB.eu }; gravar(); return { ok: true }; }, soModerador,
     // Advertência formal da moderação (fica nos avisos da pessoa e no registo).
-    advertir: (uid, texto) => { texto = limpa(texto, 120); if (texto.length < 5) return { erro: 'Escreve o motivo da advertência.' }; if (!pessoa(uid)) return { erro: 'Pessoa inválida.' }; avisar(uid, 'Advertência da moderação: ' + texto, { t: 'moderacao', id: uid }); gravar(); return { ok: true }; }, agendarApagar, apagarEm, seguidos, seguir, trabalhamosJuntos, criteriosDe, membro, naEquipa, vagasLivres, conversaDe, sairEquipa, primeirosPassos, vistoPor, ligarVisto, anuncio, parados, renovarPedido, destacarPeca, estatisticas, prazosPerto, passarProfessor, guardar, bloquear, desbloquear, recomendar, tirarRecomendacao, denunciar, moderar, mostrarPedido,
+    advertir: (uid, texto) => { texto = limpa(texto, 120); if (texto.length < 5) return { erro: 'Escreve o motivo da advertência.' }; if (!(Loja.quem ? Loja.quem(uid) : pessoa(uid))) return { erro: 'Pessoa inválida.' }; avisar(uid, 'Advertência da moderação: ' + texto, { t: 'moderacao', id: uid }); gravar(); return { ok: true }; }, agendarApagar, apagarEm, seguidos, seguir, trabalhamosJuntos, criteriosDe, membro, naEquipa, vagasLivres, conversaDe, sairEquipa, primeirosPassos, vistoPor, ligarVisto, anuncio, parados, renovarPedido, destacarPeca, estatisticas, prazosPerto, passarProfessor, guardar, bloquear, desbloquear, trabalhosCom, recomendar, tirarRecomendacao, denunciar, moderar, mostrarPedido,
     tema, texto, guiaVisto, verGuia, rascunho, guardarRascunho, usarComo, exportar, apagarConta };
 })();

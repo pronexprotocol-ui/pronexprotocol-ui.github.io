@@ -261,4 +261,26 @@
     };
     try { segue(); } catch (e) { if (falhou) falhou(); }
   };
+
+  /* 9.14: o mesmo filtro em Estudar e em Trabalhos (antes havia duas listas curtas). Só trava insultos e ordens para alguém se magoar; não trava uma palavra
+     que também tenha um uso normal («movimento retardado», «o burro do moleiro», «reputação»). Apanha letras repetidas, algarismos no lugar de letras,
+     letras separadas por pontos ou espaços e um asterisco a tapar uma letra. As frases do ensaio estão em .github/pronex/app/filtro.mjs. */
+  var PALAVROES = 'caralhos? foda foda?ss?e fodas? fode[rsm]? fodam fodid[oa]s? putas? putinhas? putedo fdp cabrao cabroes cabronas? paneleir[oa]s? panascas? panilas maricas conas? punhetas? punheteir[oa]s? mongoloides? monhes? escarumbas? otari[oa]s? badalhoc[oa]s? pandeleir[oa]s? viados? fuck(?:er|ing)?s? motherfucker bitch(?:es)? cunts? assholes? nigg(?:er|a)s? fag(?:got)?s? sluts? whores? kys'.split(' '),
+    FRASES = 'filh[oa]s? d[ae]s? (?:puta|mae puta) vai te foder vao se foder atrasad[oa]s? menta(?:l|is) de merda chupa m[oa]s? mata te vai te matar devias (?:morrer|matar te) kill yourself'.replace(/ (?=vai te foder|vao se|atrasad|de merda|chupa|mata te|vai te matar|devias|kill)/g, '|').split('|').concat(['(?:tu )?es (?:mesmo |muito |tao |um |uma |so )*(?:burr|estupid|gord|nojent|parv)[oa]', '(?:tu )?es (?:mesmo |muito |tao |um |uma |so )*(?:idiota|imbecil|retardad[oa]|anormal|inutil|corn[oa]|aberracao|porc[oa]|lixo)', '(?:seus?|suas?) (?:idiotas?|imbecis?|imbecil|estupid[oa]s?|nojent[oa]s?|cornud[oa]s?|retardad[oa]s?)']),
+    // cada letra pode vir repetida
+    estica = function (r) { return r.replace(/(\[[a-z]+\]|[a-z])(\?)?/g, function (x, a, q) { return a + (q ? '*' : '+'); }); },
+    MAU = new RegExp(' (?:' + PALAVROES.concat(FRASES).map(estica).join('|') + ') '), TAPADAS = 'caralho foda fodasse foder puta putas cabrao paneleiro cona merda fuck bitch'.split(' '),
+    LEET = { '@': 'a', '4': 'a', '3': 'e', '1': 'i', '!': 'i', '0': 'o', '$': 's', '5': 's', '7': 't' };
+  window.pxInsulto = function (t) {
+    var s = String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), limpo = function (x) { return ' ' + x.replace(/[^a-z0-9]+/g, ' ').trim() + ' '; };
+    if (MAU.test(limpo(s))) return true;
+    // algarismos e sinais no lugar de letras, só dentro de uma palavra com letras
+    var l = s.replace(/[a-z0-9@$!]*[a-z][a-z0-9@$!]*/g, function (p) { return p.replace(/!+$/, '').replace(/[@431!0$57]/g, function (c) { return LEET[c]; }); });
+    if (MAU.test(limpo(l)) || MAU.test(limpo(l.replace(/([a-z])[._\-'](?=[a-z])/g, '$1')))) return true;
+    // p.u.t.a, p u t a
+    var soltas = l.match(/(?:^|[^a-z])(?:[a-z][ ._\-]+){3,}[a-z](?![a-z])/g) || [];
+    if (soltas.some(function (x) { var j = x.replace(/[^a-z]/g, ''); return j !== 'cona' && MAU.test(' ' + j + ' '); })) return true;
+    // p*ta, c*ralho
+    return (l.match(/[a-z]+\*{1,2}[a-z*]*[a-z]/g) || []).some(function (x) { var r = new RegExp('^' + x.replace(/\*/g, '[a-z]') + '$'); return x.replace(/\*/g, '').length >= 3 && TAPADAS.some(function (p) { return r.test(p); }); });
+  };
 })();
