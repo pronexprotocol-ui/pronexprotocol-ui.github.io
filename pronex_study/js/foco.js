@@ -136,8 +136,9 @@ const FOCO = (() => {
       el.innerHTML = topo + '<div class="pxs9" role="tablist" aria-label="Praticar">' + SEP.map(t => '<button type="button" role="tab" aria-selected="' + (t[0] === sep) + '" data-sep="' + t[0] + '">' + t[1] + '</button>').join('') + '</div><div class="fp" role="tabpanel">' + h + '</div>';
       el.querySelectorAll('[data-sep]').forEach(b => b.onclick = () => { sep = b.dataset.sep; pinta(M); el.querySelector('[data-sep="' + sep + '"]').focus({ preventScroll: true }); });
       el.querySelectorAll('[data-fp]').forEach(b => b.onclick = () => { const [t, a] = b.dataset.fp.split(':'); if (t === 'troca') escolher({ fica: 'pratica' }); else if (t === 'falar') INSTR.ferramenta('falar'); else if (t === 'prova') INSTR.prova(x); else if (t === 'casos') DESAFIOS.abrir(x); else if (t === 'jogo') JOGOS.abrir(a, x); else if (t === 'm') startSess(a); else if (t === 'd') XD.fazer(x, a); else if (t === 't') X11.tool(a); else if (t === 'fc') X10.open(); else if (t === 'duelo') { commTab = 'rank'; go('comm'); } else if (t === 'data') { profTab = 'edit'; go('profile'); } }); };
-    if (!ultimoM || ultimoM.id !== x) el.innerHTML = topo + '<div class="pxcarga" role="status"><i></i></div>'; else pinta(ultimoM);
-    Promise.all([modelo(x), DESAFIOS.carregar(x).catch(() => null)]).then(([M]) => { if (M) ultimoM = M; pinta(M); });
+    /* 9.13.1: os casos, os jogos e a prova chegam a seguir ao primeiro ecrã (comum/depois.js). Quem entra logo em Praticar, por um endereço ou ao recarregar, espera por eles. */
+    if (pxDepois.ja && ultimoM && ultimoM.id === x) pinta(ultimoM); else el.innerHTML = topo + '<div class="pxcarga" role="status"><i></i></div>';
+    pxDepois.pronto.then(() => Promise.all([modelo(x), DESAFIOS.carregar(x).catch(() => null)])).then(([M]) => { if (M) ultimoM = M; pinta(M); });
   }
 
   /* ---------- Matérias ---------- */

@@ -25,7 +25,7 @@ let LIGACAO = lerLigacao(location.hash);
 function abrirLigacao() {
   const l = LIGACAO; if (!l) return false;
   const existe = l.t === 'pedido' ? Loja.pedido(l.id) : l.t === 'pessoa' ? Loja.pessoa(l.id) : l.t === 'mural' ? Loja.muralPost(l.id) : l.t === 'post' ? Loja.post(l.id) : l.t === 'grupo' ? Loja.grupo(l.id) : l.t === 'vaga' ? Loja.vaga(l.id) : l.t === 'duvida' ? Loja.duvida(l.id) : l.t === 'sessao' ? Loja.sessao(l.id) : l.t === 'sala' ? Loja.sala(l.id) : Loja.conversa(l.id);
-  if (!existe) { if (Date.now() - l.em > 20000 || !Nuvem.ativa()) { LIGACAO = null; if (Date.now() - l.em < 60000) toast('Não encontrei o que essa ligação mostra. Pode ter sido apagado.'); } return false; }
+  if (!existe) { if (Date.now() - l.em > (Nuvem.aLer() ? 60000 : 20000) || !Nuvem.ativa()) { LIGACAO = null; if (Date.now() - l.em < 90000) toast('Não encontrei o que essa ligação mostra. Pode ter sido apagado.'); } return false; }
   LIGACAO = null; PILHA.length = 0;
   if (l.t === 'pessoa' && l.id === DB.eu) NAV = { v: 'perfil', sub: null };
   else NAV = { v: { pedido: 'pedidos', vaga: 'pedidos', pessoa: 'freelancers', grupo: 'freelancers', post: 'inicio', mural: 'inicio', duvida: 'estudo', sessao: 'estudo' }[l.t] || 'conversas', sub: l.t === 'pessoa' ? { t: 'pessoa', uid: l.id } : { t: l.t, id: l.id } };

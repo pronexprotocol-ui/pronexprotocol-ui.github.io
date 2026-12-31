@@ -3,6 +3,11 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.13.1 · POR-PUBLICAR · dois defeitos corrigidos (Study 9.13.1, Freelancer 9.13.1)
+- **Praticar não abria pelo endereço.** Desde a 9.11, os casos reais e os jogos chegam a seguir ao primeiro ecrã. Quem entrava logo em `/pronex/#praticar` (vindo de Trabalhos, da Comunidade ou do site, ou ao recarregar) ficava com a barra a carregar para sempre. `FOCO.praticar` espera agora por `pxDepois.pronto`, e o `depois.mjs` abre também Praticar, Matérias, Ranking e o progresso pelo endereço.
+- **Uma ligação para uma publicação antiga** (`#mural/…`) esperava por todas as outras leituras e desistia aos 20 segundos. Agora lê-se primeiro o que a ligação pede e só se desiste quando a leitura acaba.
+- Os dados de quem já usa a app não mudaram.
+
 ## site-v9.13 · 30-12-2026 · uma só caixa de mensagens e um só sítio para publicar (Study 9.13.0, Freelancer 9.13.0)
 Pontos 96 e 97 da lista das 200 coisas, com o desenho que o Kaizer aprovou a 30-12-2026. **Os dados não mudaram de sítio:** cada mensagem, grupo e publicação continua na coleção onde estava (`canais`, `grupos`, `salas`, `posts`, `link_*`); a app é que os mostra juntos. Nenhuma regra do servidor muda, nenhuma chave nova, e quem tiver a versão anterior continua a ler e a escrever nas mesmas conversas.
 - **Mensagens.** Uma só lista com pessoas, trabalhos, grupos e as conversas abertas a toda a gente (Conversa geral, Matemática, Testes e Sugestões), com filtros. «Nova» leva a falar com uma pessoa, criar um grupo de estudo ou entrar num com o código. Em cada grupo de estudo há «Estudar juntos», com o mesmo relógio para todos, e o convite.
