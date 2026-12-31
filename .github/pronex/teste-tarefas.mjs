@@ -1,6 +1,6 @@
 // Testa avisos.mjs e copia.mjs contra o emulador do Firestore (sem tocar nos dados reais).
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert';
@@ -28,6 +28,30 @@ assert.match(o, /Primeira execução/);
 assert.match(o, /conteúdos escondidos agora: 1/, o);
 assert.equal((await db.doc('posts/p1').get()).get('oculto'), true);
 assert.equal((await db.doc('posts/p2').get()).get('oculto'), undefined);
+// 9.14: o que se escondeu fica guardado à parte, e volta igual quando a moderação decide mostrá-lo
+assert.equal((await db.doc('posts/p1').get()).get('text'), '');
+assert.equal((await db.doc('posts/p2').get()).get('text'), 'y');
+assert.deepEqual([(await db.doc('ocultos/posts~p1').get()).get('text'), (await db.doc('ocultos/posts~p1').get()).get('uid')], ['x', 'bob']);
+run('avisos.mjs');
+assert.equal((await db.doc('ocultos/posts~p1').get()).exists, true, 'enquanto está escondido, fica guardado');
+await db.doc('posts/p1').update({ oculto: false, revisto: true });
+o = run('avisos.mjs');
+assert.match(o, /voltaram a aparecer: 1/, o);
+assert.equal((await db.doc('posts/p1').get()).get('text'), 'x');
+assert.equal((await db.doc('ocultos/posts~p1').get()).exists, false);
+await db.doc('ocultos/posts~jaApagado').set({ uid: 'bob', text: 'z', img: '', em: Timestamp.now() });
+// 9.14: as últimas mensagens de uma conversa denunciada ficam guardadas; só conta a denúncia de quem lá está
+await db.doc('link_conversas/cvp').set({ id: 'cvp', pedidoId: 'x', uids: ['u1', 'u2'] });
+for (let i = 1; i <= 25; i++) await db.doc('link_conversas/cvp/msgs/m' + i).set({ id: 'm' + i, uid: i % 2 ? 'u1' : 'u2', texto: 'mensagem ' + i, em: Date.now() - (30 - i) * 1000 });
+await db.doc('link_denuncias/dnA').set({ id: 'dnA', tipo: 'msg', alvo: 'cvp/m24', motivo: 'ofensivo', uid: 'u1', em: Date.now(), estado: 'aberta' });
+await db.doc('link_denuncias/dnB').set({ id: 'dnB', tipo: 'conversa', alvo: 'cvp', motivo: 'ofensivo', uid: 'u9', em: Date.now(), estado: 'aberta' });
+run('avisos.mjs');
+assert.equal((await db.doc('ocultos/posts~jaApagado').get()).exists, false, 'o que já não existe deixa de estar guardado');
+assert.deepEqual((await db.doc('link_provas/dnA').get()).get('msgs').map((m) => m.id).join(), Array.from({ length: 20 }, (_, i) => 'm' + (i + 6)).join());
+assert.equal((await db.doc('link_provas/dnB').get()).exists, false);
+for (const m of (await db.collection('link_conversas/cvp/msgs').get()).docs) await m.ref.delete();
+for (const x of ['link_conversas/cvp', 'link_denuncias/dnA', 'link_denuncias/dnB', 'link_provas/dnA']) await db.doc(x).delete();
+await db.doc('config/pushEstado').delete(); run('avisos.mjs');
 await db.doc('posts/p1').delete(); await db.doc('posts/p2').delete();
 for (const d of (await db.collection('denuncias').get()).docs) await d.ref.delete();
 await new Promise((r) => setTimeout(r, 50));
@@ -61,6 +85,27 @@ assert.ok((await db.doc('data/users/alice/dia_2026-11-06').get()).exists);
 assert.equal((await db.collection('notifs').get()).size, 2);
 assert.equal((await db.doc('config/pushEstado').get()).data().ate.toMillis(), estado.ate.toMillis());
 console.log('Restauro: a cópia repõe os dados, incluindo subcoleções e datas.');
+// 9.14: quem apagou a conta depois da cópia não volta com ela
+{
+  const f = path.join(tmpdir(), 'pronex-copia-apagadas.json'), feitaEm = new Date(Date.now() - 60000).toISOString(), D = (id, dados, sub) => ({ id, dados, ...(sub ? { sub } : {}) });
+  await getAuth().importUsers(['fica1', 'fica2', 'pediuAntes', 'pediuDepois'].map((uid) => ({ uid, email: uid.toLowerCase() + '@exemplo.pt' })));
+  await db.doc('contasapagadas/pediuDepois').set({ estudar: Timestamp.now() });
+  await db.doc('contasapagadas/pediuAntes').set({ estudar: Timestamp.fromMillis(Date.now() - 5 * 864e5) });
+  writeFileSync(f, JSON.stringify({ app: 'Pronex_Study', feitaEm, colecoes: {
+    perfis: ['fica1', 'saiuDeVez', 'pediuAntes', 'pediuDepois'].map((u) => D(u, { nick: u })),
+    posts: [D('rA', { uid: 'saiuDeVez', text: 'a' }), D('rB', { uid: 'fica1', text: 'b' }, { coments: [D('rc1', { uid: 'pediuDepois', text: 'c' }), D('rc2', { uid: 'fica2', text: 'd' })] })],
+    grupos: [D('rg', { nome: 'G', dono: 'fica1', membros: { fica1: true, saiuDeVez: true } })],
+    link_pessoas: [D('pediuDepois', { nome: 'Só apagou Estudar' })],
+    contasapagadas: [D('fica1', { estudar: { __ts: Date.now() } })] } }));
+  const r = run('restaurar.mjs', f), ha1 = async (c) => (await db.doc(c).get()).exists;
+  assert.match(r, /De contas entretanto apagadas, 4 não voltaram/, r);
+  assert.deepEqual(await Promise.all(['perfis/fica1', 'perfis/pediuAntes', 'posts/rB', 'posts/rB/coments/rc2', 'link_pessoas/pediuDepois'].map(ha1)), [true, true, true, true, true]);
+  assert.deepEqual(await Promise.all(['perfis/saiuDeVez', 'perfis/pediuDepois', 'posts/rA', 'posts/rB/coments/rc1', 'contasapagadas/fica1'].map(ha1)), [false, false, false, false, false]);
+  assert.deepEqual((await db.doc('grupos/rg').get()).get('membros'), { fica1: true });
+  for (const c of ['perfis/fica1', 'perfis/pediuAntes', 'posts/rB/coments/rc2', 'posts/rB', 'link_pessoas/pediuDepois', 'grupos/rg', 'contasapagadas/pediuDepois', 'contasapagadas/pediuAntes']) await db.doc(c).delete();
+  for (const u of ['fica1', 'fica2', 'pediuAntes', 'pediuDepois']) await getAuth().deleteUser(u);
+  console.log('Restauro: as contas apagadas depois da cópia não voltam.');
+}
 
 // ---------- lembretes: só a quem pediu, à hora pedida, e nunca a quem já estudou hoje ----------
 {
@@ -198,6 +243,9 @@ await db.doc('sugestoes/sAvisada').set({ by: 'avisada', text: 'ideia', ts: Date.
 await db.doc('perfis/avisadaLink').set({ nick: 'Link', xp: 10, nivel: 1, streak: 0 });
 await db.doc('link_pessoas/avisadaLink').set({ nome: 'Link' });
 await db.doc('link_pessoas/soLink').set({ nome: 'Só Link' });
+await db.doc('posts/pEscondido').set({ uid: 'x', text: 'antigo', img: '', ts: 3, likes: {}, oculto: true });
+await db.doc('canais/geral/msgs/mEscondida').set({ uid: 'x', text: 'antiga', ts: 3, oculto: true });
+await db.doc('ocultos/posts~deAvisada').set({ uid: 'avisada', text: 'escondido', img: '', em: Timestamp.now() });
 o = run('limpeza.mjs');
 assert.match(o, /Prazos da política: auditoria 1 · denúncias 1 · contas avisadas 1 · voltaram 1 · contas apagadas 3 \(só os dados da Pronex_Study: 1\) · para os dias seguintes 0/, o);
 assert.equal((await db.doc('audit/antigo').get()).exists, false);
@@ -218,6 +266,9 @@ for (const d of ['utilizadores/avisada', 'perfis/avisada', 'consent/avisada', 'd
 const pOutro = (await db.doc('posts/pOutro').get()).data();
 assert.deepEqual([pOutro.likes, pOutro.reac], [{ x: true }, {}], 'gostos e reações da conta apagada saem das publicações dos outros');
 assert.deepEqual((await db.doc('grupos/g_membro0000000001').get()).get('membros'), { x: true });
+assert.deepEqual([(await db.doc('posts/pEscondido').get()).get('text'), (await db.doc('ocultos/posts~pEscondido').get()).get('text'), (await db.doc('canais/geral/msgs/mEscondida').get()).get('text'), (await db.doc('ocultos/canais~geral~msgs~mEscondida').get()).get('text')], ['', 'antigo', '', 'antiga'], 'o que estava escondido passa para o formato novo');
+assert.equal((await db.doc('ocultos/posts~deAvisada').get()).exists, false, 'o que se guardou de uma conta apagada sai com ela');
+assert.equal(!!(await db.doc('contasapagadas/avisada').get()).get('estudar'), true, 'fica só o dia em que a conta foi apagada');
 assert.equal(await existe('avisadaLink'), true, 'com dados na Pronex_Link, a conta de entrada fica');
 assert.equal((await db.doc('perfis/avisadaLink').get()).exists, false, 'mas os dados da Pronex_Study saem');
 assert.equal((await db.doc('link_pessoas/avisadaLink').get()).exists, true);
@@ -253,6 +304,39 @@ assert.equal((await db.doc('bans/antigo').get()).exists, false);
 assert.equal((await db.doc('bans/recente').get()).exists, true);
 assert.equal((await db.doc('bans/definitivo').get()).exists, true);
 console.log('Limpeza: tudo certo.');
+
+// ---------- 9.14: limpeza de Trabalhos (conversas de contas apagadas, sessões, ligações, provas) ----------
+{
+  const M = (id, uid, por) => ({ id, uid, ...(por ? { por } : {}), texto: 'olá', em: Date.now() }), le = async (c) => (await db.doc(c).get()).data(), ha1 = async (c) => (await db.doc(c).get()).exists;
+  await getAuth().importUsers(['lkA', 'lkB', 'lkSoEstudo', 'lkPediu'].map((uid) => ({ uid, email: uid.toLowerCase() + '@exemplo.pt' })));
+  for (const u of ['lkA', 'lkB']) await db.doc('link_pessoas/' + u).set({ uid: u, nome: u });
+  await db.doc('contasapagadas/lkPediu').set({ trabalhos: Timestamp.now() });
+  const cv = async (id, uids) => { await db.doc('link_conversas/' + id).set({ id, pedidoId: 'pd_' + id, uids }); await db.doc('link_conversas/' + id + '/msgs/a').set(M('a', uids[0])); await db.doc('link_conversas/' + id + '/msgs/b').set(M('b', uids[1])); await db.doc('link_conversas/' + id + '/msgs/s').set(M('s', '', uids[1])); };
+  await cv('cvViva', ['lkA', 'lkB']); await cv('cvEstudo', ['lkA', 'lkSoEstudo']); await cv('cvSaiu', ['lkA', 'lkApagada']); await cv('cvPediu', ['lkA', 'lkPediu']); await cv('cvNinguem', ['lkApagada', 'lkPediu']);
+  const fut = Date.now() + 5 * 864e5, S = (id, x = {}) => ({ id, uid: 'lkA', titulo: 'T', quando: fut, duracao: 60, formato: 'escola', onde: '', lugares: 3, em: Date.now(), cancelada: false, oculto: false, ...x });
+  await db.doc('link_sessoes/s1').set(S('s1', { onde: 'Biblioteca' }));
+  await db.doc('link_inscricoes/s1_lkB').set({ id: 's1_lkB', sessaoId: 's1', dono: 'lkA', uid: 'lkB', em: Date.now() });
+  await db.doc('link_lugares/solto').set({ id: 'solto', sessaoId: 's1' }); await db.doc('link_sessoesonde/apagada').set({ id: 'apagada', uid: 'lkA', onde: 'x' });
+  await db.doc('link_ligacoes/lkA_lkB').set({ id: 'lkA_lkB', uids: ['lkA', 'lkB'], de: 'lkA', estado: 'aceite', em: 1 }); await db.doc('link_ligacoes/lkA_lkC').set({ id: 'lkA_lkC', uids: ['lkA', 'lkC'], de: 'lkA', estado: 'pendente', em: 1 });
+  await db.doc('link_denuncias/dAb').set({ estado: 'aberta', em: 1 }); await db.doc('link_denuncias/dRe').set({ estado: 'resolvida', em: 1 });
+  for (const [k, em] of [['dAb', 1], ['dRe', 1], ['dFoi', Date.now()]]) await db.doc('link_provas/' + k).set({ cid: 'cvViva', msgs: [], em });
+  let l = run('link-limpeza.mjs');
+  assert.deepEqual(await Promise.all(['cvViva/msgs/a', 'cvViva/msgs/b', 'cvEstudo/msgs/b', 'cvSaiu/msgs/a', 'cvPediu/msgs/a'].map((c) => ha1('link_conversas/' + c))), [true, true, true, true, true], 'as mensagens de quem cá está ficam, e as de quem usa só Estudar também');
+  assert.deepEqual(await Promise.all(['cvSaiu/msgs/b', 'cvSaiu/msgs/s', 'cvPediu/msgs/b', 'cvNinguem', 'cvNinguem/msgs/a'].map((c) => ha1('link_conversas/' + c))), [false, false, false, false, false]);
+  assert.equal((await le('link_sessoes/s1')).onde, ''); assert.deepEqual(await le('link_sessoesonde/s1'), { id: 's1', uid: 'lkA', onde: 'Biblioteca' }); assert.equal(await ha1('link_sessoesonde/apagada'), false);
+  const lugar = (await le('link_inscricoes/s1_lkB')).lugar; assert.ok(lugar); assert.deepEqual(await le('link_lugares/' + lugar), { id: lugar, sessaoId: 's1' }); assert.equal(await ha1('link_lugares/solto'), false);
+  assert.deepEqual((await le('link_stats/ligacoes')).n, { lkA: 1, lkB: 1 });
+  assert.deepEqual(await Promise.all(['dAb', 'dRe', 'dFoi'].map((k) => ha1('link_provas/' + k))), [true, false, false]);
+  l = run('link-limpeza.mjs');
+  assert.match(l, /sitiosArrumados 0/, l); assert.match(l, /lugaresCriados 0/, l); assert.equal((await le('link_inscricoes/s1_lkB')).lugar, lugar, 'correr outra vez não muda nada');
+  // travão: se quase todas as conversas parecessem de contas apagadas, não se apaga nenhuma
+  for (let i = 0; i < 30; i++) { await db.doc('link_conversas/cvT' + i).set({ id: 'cvT' + i, pedidoId: 'p', uids: ['lkA', 'nao' + i] }); await db.doc('link_conversas/cvT' + i + '/msgs/x').set(M('x', 'nao' + i)); }
+  run('link-limpeza.mjs'); assert.equal(await ha1('link_conversas/cvT3/msgs/x'), true);
+  for (const c of ['link_pessoas', 'link_sessoes', 'link_sessoesonde', 'link_lugares', 'link_inscricoes', 'link_ligacoes', 'link_denuncias', 'link_provas', 'contasapagadas']) for (const d of (await db.collection(c).get()).docs) await d.ref.delete();
+  for (const d of (await db.collection('link_conversas').get()).docs) await db.recursiveDelete(d.ref);
+  for (const u of ['lkA', 'lkB', 'lkSoEstudo', 'lkPediu']) await getAuth().deleteUser(u);
+  console.log('Limpeza de Trabalhos: tudo certo.');
+}
 
 // ---------- 1.36: auditoria da base de dados (só lê) ----------
 const antesAud = (await db.collection('perfis').get()).size;

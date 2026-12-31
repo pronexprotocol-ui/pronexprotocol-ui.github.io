@@ -1,9 +1,10 @@
 // Pronex_Link · limpeza diária e números da comunidade (corre na tarefa «Pronex_Link · tarefas diárias»).
 // Apaga o que já não faz falta guardar e escreve link_stats/geral (números do Início, sem dados pessoais).
 // O registo mostra só contagens: o repositório é público.
+import { getAuth } from 'firebase-admin/auth';
 import { ligar } from './comum.mjs';
 
-const { db } = ligar();
+const { app, db } = ligar();
 const DIA = 864e5, agora = Date.now();
 const c = { avisosAntigos: 0, conversasCanceladas: 0, mensagens: 0, vistosSoltos: 0, cotasAntigas: 0 };
 
@@ -25,6 +26,23 @@ for (const cv of conversas) {
   const ms = await cv.ref.collection('msgs').get();
   c.mensagens += ms.size; await apagarDocs(ms.docs.map(d => d.ref)); await cv.ref.delete(); c.conversasCanceladas++;
 }
+
+// 2b. 9.14: contas que já saíram dos Trabalhos. As mensagens delas saem; as da outra pessoa ficam. Quando as duas saíram, sai a conversa.
+// Só conta quem apagou mesmo: ou já não tem conta para entrar, ou pediu para apagar os dados daqui (contasapagadas) e não voltou a criar perfil.
+// Não ter perfil não chega: há quem use só Estudar.
+{ const vivos = new Set((await db.collection('link_pessoas').select().get()).docs.map(d => d.id)), pediram = new Set((await db.collection('contasapagadas').get()).docs.filter(d => d.get('trabalhos')).map(d => d.id));
+  let contas = null;
+  if (!process.env.FIRESTORE_EMULATOR_HOST || process.env.FIREBASE_AUTH_EMULATOR_HOST) try { contas = new Set(); let p; do { const r = await getAuth(app).listUsers(1000, p); r.users.forEach(u => contas.add(u.uid)); p = r.pageToken; } while (p); if (!contas.size) contas = null; } catch (e) { contas = null; }
+  const saiu = u => !vivos.has(u) && (pediram.has(u) || (contas !== null && !contas.has(u)));
+  const tocadas = conversas.filter(d => !cancelados.has(d.data().pedidoId) && (d.data().uids || []).some(saiu));
+  // Travão: se mais de metade das conversas parecesse órfã, alguma das listas não veio inteira. Para sem apagar nada.
+  if (tocadas.length > 20 && tocadas.length > conversas.length / 2) console.error('Conversas de contas apagadas: ' + tocadas.length + ' de ' + conversas.length + '. Não apaguei nenhuma: confirma o que se passa.');
+  else for (const d of tocadas) {
+    const uids = d.data().uids || [], foram = uids.filter(saiu), ms = await d.ref.collection('msgs').get();
+    const saem = ms.docs.filter(m => foram.length === uids.length || foram.includes(m.get('uid')) || foram.includes(m.get('por')));
+    c.mensagens += saem.length; await apagarDocs(saem.map(m => m.ref));
+    if (foram.length === uids.length) { await d.ref.delete(); cancelados.add(d.data().pedidoId || d.id); c.conversasSemNinguem = (c.conversasSemNinguem || 0) + 1; }
+  } }
 
 // 3. «Vistos» de conversas que já não existem.
 { const ids = new Set(conversas.map(d => d.id)); cancelados.size && conversas.filter(d => cancelados.has(d.data().pedidoId)).forEach(d => ids.delete(d.id));
@@ -55,11 +73,31 @@ for (const cv of conversas) {
   c.estudoVotos = await orfaos('link_votos', 'respostaId', await ids('link_respostas'));
   const lim = Date.now() - 30 * 864e5, ss = await db.collection('link_sessoes').get();
   const velhas = ss.docs.filter(d => (d.get('quando') || 0) + (d.get('duracao') || 0) * 60000 < lim).map(d => d.ref); c.sessoesAntigas = velhas.length; await apagarDocs(velhas);
-  c.estudoInscricoes = await orfaos('link_inscricoes', 'sessaoId', await ids('link_sessoes'));
+  const sessoes = await ids('link_sessoes');
+  c.estudoInscricoes = await orfaos('link_inscricoes', 'sessaoId', sessoes);
+  // 9.14: o sítio de uma sessão e os lugares ocupados têm documentos próprios. As versões anteriores da app ainda escrevem o sítio
+  // na própria sessão e inscrevem-se sem lugar: aqui passa tudo para o formato novo, sem perder nada.
+  c.estudoLugares = await orfaos('link_lugares', 'sessaoId', sessoes);
+  { const s = await db.collection('link_sessoesonde').get(), l = s.docs.filter(d => !sessoes.has(d.id)).map(d => d.ref); await apagarDocs(l); c.estudoSitios = l.length; }
+  c.sitiosArrumados = 0;
+  for (const d of (await db.collection('link_sessoes').get()).docs) { const onde = String(d.get('onde') || ''); if (!onde) continue;
+    const b = db.batch(); b.set(db.doc('link_sessoesonde/' + d.id), { id: d.id, uid: d.get('uid'), onde }); b.update(d.ref, { onde: '' }); await b.commit(); c.sitiosArrumados++; }
+  const insc = (await db.collection('link_inscricoes').get()).docs, usados = new Set(insc.map(d => d.get('lugar')).filter(Boolean)); c.lugaresCriados = 0;
+  for (const d of insc) if (!d.get('lugar')) { const r = db.collection('link_lugares').doc(), b = db.batch(); b.set(r, { id: r.id, sessaoId: d.get('sessaoId') }); b.update(d.ref, { lugar: r.id }); await b.commit(); usados.add(r.id); c.lugaresCriados++; }
+  { const s = await db.collection('link_lugares').get(), l = s.docs.filter(d => !usados.has(d.id)).map(d => d.ref); await apagarDocs(l); c.lugaresLivres = l.length; }
   const grupos = await ids('link_grupos'), peds = new Map((await db.collection('link_pedidos').select('estado').get()).docs.map(d => [d.id, d.get('estado')]));
   let n = 0; for (const g of await db.collection('link_salas').listDocuments()) { const [t, ref] = g.id.split('~'); const viva = t === 'gr' ? grupos.has(ref) : peds.has(ref) && peds.get(ref) !== 'cancelado';
     if (!viva) { const ms = await g.collection('msgs').listDocuments(); n += ms.length; await apagarDocs(ms); } }
   c.salasSoltas = n; }
+
+// 4e. 9.14: provas de denúncias já tratadas há mais de 90 dias, ou de denúncias que já não existem.
+{ const dn = new Map((await db.collection('link_denuncias').select('estado').get()).docs.map(d => [d.id, d.get('estado')]));
+  const s = await db.collection('link_provas').get(), l = s.docs.filter(d => !dn.has(d.id) || (dn.get(d.id) !== 'aberta' && (d.get('em') || 0) < agora - 90 * DIA)).map(d => d.ref);
+  c.provas = l.length; await apagarDocs(l); }
+
+// 4f. 9.14: quantas ligações tem cada pessoa, sem dizer com quem (as regras só deixam ler as próprias).
+{ const n = {}; (await db.collection('link_ligacoes').where('estado', '==', 'aceite').get()).docs.forEach(d => (d.get('uids') || []).forEach(u => { n[u] = (n[u] || 0) + 1; }));
+  await db.doc('link_stats/ligacoes').set({ n, em: agora }); }
 
 // 5. Números da comunidade (link_stats/geral).
 const pessoas = (await db.collection('link_pessoas').get()).docs.map(d => d.data());

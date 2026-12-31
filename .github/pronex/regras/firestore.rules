@@ -24,11 +24,6 @@ service cloud.firestore {
     // Pode escrever na comunidade.
     function ativo() { return conta() && aceitou() && !banido(); }
 
-    // Até esta data, as regras aceitam também as escritas da app 1.7 (sem lote de ritmo,
-    // sem motivo nas denúncias, sem xpIni/streakEm no perfil, sem criadoEm no registo).
-    // Depois desta data, só o formato 1.8 passa. Muda a data se a 1.8 sair mais tarde.
-    function legado() { return request.time < timestamp.date(2026, 11, 25); }
-
     function d() { return request.resource.data; }
     function old() { return resource.data; }
     function isStr(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
@@ -76,7 +71,7 @@ service cloud.firestore {
               : (get(u).data.get('criadoEm', null) == null
                  || get(u).data.criadoEm + duration.value(seg, 's') <= request.time));
     }
-    function ritmo(campo, seg) { return ritmoOk(campo, seg) || legado(); }
+    function ritmo(campo, seg) { return ritmoOk(campo, seg); }
 
     // ---------- Administrador ----------
     match /bans/{uid} {
@@ -261,7 +256,7 @@ service cloud.firestore {
       allow get: if me(uid) || isAdmin();
       allow list: if isAdmin();
       allow create: if me(uid) && regOk()
-        && (d().get('criadoEm', null) == request.time || (legado() && !('criadoEm' in d())))
+        && d().get('criadoEm', null) == request.time
         && d().get('ultimoPost', request.time) == request.time
         && d().get('ultimaMsg', request.time) == request.time;
       allow update: if me(uid) && regOk()
@@ -354,14 +349,12 @@ service cloud.firestore {
           && xp < 100 * (m + 1) + 30 * (m + 1) * m;
       }
       // Criar: até 250 XP (o máximo de uma sessão real) e sequência 0 ou 1.
-      // Na transição, a 1.7 cria com o total que já tem localmente (até 5000 XP).
       function criacaoOk() {
         let r = request.resource.data;
-        return (r.xp <= 250 && r.streak <= 1
-                && r.get('xpIni', -1) is int && r.get('xpIni', -1) >= 0 && r.xpIni <= r.xp
-                && r.get('xpIniEm', null) == request.time
-                && (r.streak == 0 || r.get('streakEm', null) == request.time))
-          || (legado() && r.xp <= 5000);
+        return r.xp <= 250 && r.streak <= 1
+          && r.get('xpIni', -1) is int && r.get('xpIni', -1) >= 0 && r.xpIni <= r.xp
+          && r.get('xpIniEm', null) == request.time
+          && (r.streak == 0 || r.get('streakEm', null) == request.time);
       }
       // Atualizar: o XP nunca desce e sobe no máximo 250 por escrita e 5000 por dia (UTC).
       // O XP da semana e do mês sobem ao mesmo ritmo; na semana ou no mês novos, contam de zero.
@@ -388,7 +381,7 @@ service cloud.firestore {
           && r.get('total', 0) - o.get('total', 0) <= 400
           && r.get('certos', 0) - o.get('certos', 0) <= 400
           && sequenciaOk()
-          && (diaXpOk() || (legado() && !('xpIniEm' in r)));
+          && diaXpOk();
       }
       function diaXpOk() {
         let r = request.resource.data;
@@ -407,14 +400,28 @@ service cloud.firestore {
         let e0 = o.get('streakEm', null);
         let igualEm = r.get('streakEm', null) == e0;
         return (r.streak <= s0 && igualEm)
-          || (r.streak == s0 + 1 && r.get('streakEm', null) == request.time && (e0 == null || outroDia(e0)))
-          || (legado() && r.streak == s0 + 1 && igualEm);
+          || (r.streak == s0 + 1 && r.get('streakEm', null) == request.time && (e0 == null || outroDia(e0)));
       }
       function outroDia(t) {
         return t.date() != request.time.date()
           || (t + duration.value(1, 'h')).date() != (request.time + duration.value(1, 'h')).date();
       }
     }
+
+    // ---------- O que a moderação escondeu (9.14) ----------
+    // Quando a tarefa das denúncias esconde uma publicação, um comentário ou uma mensagem, o texto e a imagem saem do documento,
+    // que toda a gente pode ler, e ficam aqui. O id é o caminho com «~» no lugar de «/». Só os leem quem escreveu e a moderação.
+    match /ocultos/{id} {
+      allow read: if signed() && (resource.data.uid == request.auth.uid || lkModera());
+      allow write: if false;
+    }
+    // Voltar a mostrar: repõe exatamente o que estava guardado (ou só tira a marca, e a tarefa repõe o texto a seguir).
+    function repoeOculto(chave) {
+      let mud = d().diff(old()).affectedKeys();
+      return mud.hasOnly(['oculto', 'revisto', 'text', 'img']) && d().oculto == false && d().revisto == true
+        && (!mud.hasAny(['text', 'img']) || igualAoGuardado(get(/databases/$(database)/documents/ocultos/$(chave)).data));
+    }
+    function igualAoGuardado(o) { return d().text == o.text && d().get('img', '') == o.get('img', ''); }
 
     // ---------- Mural ----------
     match /posts/{id} {
@@ -444,11 +451,11 @@ service cloud.firestore {
         && d().reac.diff(old().get('reac', {})).affectedKeys().hasOnly([request.auth.uid])
         && (!(request.auth.uid in d().reac) || (ativo() && d().reac[request.auth.uid] in ['gosto', 'coracao', 'riso', 'uau', 'fogo'])))
         || (isAdmin() && d().diff(old()).affectedKeys().hasOnly(['pin']) && d().pin is bool)
-        || (isAdmin() && d().diff(old()).affectedKeys().hasOnly(['oculto', 'revisto']) && d().oculto == false && d().revisto == true)
+        || (lkModera() && repoeOculto('posts~' + id))
         || (ativo() && old().uid == request.auth.uid && old().get('tipo', 'post') == 'pergunta'
         && d().diff(old()).affectedKeys().hasOnly(['melhor'])
         && (d().melhor == '' || idStr(d().melhor)));
-      allow delete: if signed() && (old().uid == request.auth.uid || isAdmin());
+      allow delete: if signed() && (old().uid == request.auth.uid || lkModera());
 
       match /coments/{c} {
         allow read: if conta() || (signed() && get(/databases/$(database)/documents/posts/$(id)).data.uid == request.auth.uid);
@@ -460,11 +467,11 @@ service cloud.firestore {
           && isStr(d().text, 1, 500)
           && msOk(d().ts, 1440)
           && ritmo('ultimaMsg', 3);
-        // 1.26: só o administrador volta a mostrar um comentário escondido pela tarefa de denúncias
-        allow update: if isAdmin() && d().diff(old()).affectedKeys().hasOnly(['oculto', 'revisto']) && d().oculto == false && d().revisto == true;
+        // 1.26: só a moderação volta a mostrar um comentário escondido pela tarefa de denúncias
+        allow update: if lkModera() && repoeOculto('posts~' + id + '~coments~' + c);
         // O autor do comentário, o administrador, ou o dono da publicação
         // (a 1.8 apaga os comentários das suas publicações ao apagar a conta).
-        allow delete: if signed() && (old().uid == request.auth.uid || isAdmin()
+        allow delete: if signed() && (old().uid == request.auth.uid || lkModera()
           || (exists(/databases/$(database)/documents/posts/$(id))
               && get(/databases/$(database)/documents/posts/$(id)).data.uid == request.auth.uid));
       }
@@ -490,9 +497,9 @@ service cloud.firestore {
             && d().img.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')))
         && msOk(d().ts, 1440)
         && ritmo('ultimaMsg', 3);
-      allow update: if isAdmin() && d().diff(old()).affectedKeys().hasOnly(['oculto', 'revisto']) && d().oculto == false && d().revisto == true;
-      // 1.26: o dono de um grupo também apaga mensagens do seu grupo
-      allow delete: if signed() && (old().uid == request.auth.uid || isAdmin()
+      allow update: if lkModera() && repoeOculto('canais~' + canal + '~msgs~' + msg);
+      // 1.26: o dono de um grupo também apaga mensagens do seu grupo. 9.14: e a moderação, para tratar uma denúncia.
+      allow delete: if signed() && (old().uid == request.auth.uid || lkModera()
         || (canal.matches('^g_[A-Za-z0-9]{6,30}$')
             && get(/databases/$(database)/documents/grupos/$(canal)).data.dono == request.auth.uid));
     }
@@ -648,12 +655,11 @@ service cloud.firestore {
         && motivoOk()
         && ritmo('ultimoPost', 10)   // 1.46: uma denúncia de cada vez (a app envia com addRitmo)
         && (denunciaPost() || denunciaMsg() || denunciaCom() || denunciaPerfil());
-      allow read, delete: if isAdmin();
+      allow read, delete: if lkModera();   // 9.14: os moderadores também veem as denúncias do que nasceu em Estudar
       allow update: if false;
 
       function motivoOk() {
-        return ('motivo' in d() && d().motivo in ['spam', 'ofensivo', 'assedio', 'improprio', 'dados_pessoais', 'outro'])
-          || (legado() && !('motivo' in d()));
+        return 'motivo' in d() && d().motivo in ['spam', 'ofensivo', 'assedio', 'improprio', 'dados_pessoais', 'outro'];
       }
       // O autor indicado tem de ser o autor real do conteúdo, e o conteúdo tem de existir.
       function denunciaPost() {
@@ -732,6 +738,21 @@ service cloud.firestore {
         && isStr(a.get('texto', ''), 0, 400) && msOk(a.em, 10)
         && (!('criterios' in a) || (a.criterios is map && a.criterios.keys().hasOnly(['qualidade', 'prazo', 'comunicacao'])
             && isInt(a.criterios.get('qualidade', 1), 1, 5) && isInt(a.criterios.get('prazo', 1), 1, 5) && isInt(a.criterios.get('comunicacao', 1), 1, 5)));
+    }
+
+    // 9.14: a app pergunta por este endereço para saber se estas regras já estão no servidor. Não guarda nada.
+    match /link_regras/{v} {
+      allow get: if conta() && v == 'r14';
+    }
+
+    // Quem apaga a conta (ou só os dados de uma das partes) deixa aqui o dia. Assim, se um dia for preciso repor uma cópia
+    // de segurança antiga, os dados dessa pessoa não voltam. Só leva o dia, mais nada.
+    match /contasapagadas/{uid} {
+      allow get: if signed() && request.auth.uid == uid;
+      allow create, update: if signed() && request.auth.uid == uid && d().keys().hasOnly(['estudar', 'trabalhos'])
+        && d().diff(resource == null ? {} : resource.data).affectedKeys().size() > 0
+        && (!d().diff(resource == null ? {} : resource.data).affectedKeys().hasAny(['estudar']) || d().get('estudar', null) == request.time)
+        && (!d().diff(resource == null ? {} : resource.data).affectedKeys().hasAny(['trabalhos']) || d().get('trabalhos', null) == request.time);
     }
 
     match /link_moderadores/{email} {
@@ -827,7 +848,7 @@ service cloud.firestore {
       allow delete: if (signed() && resource.data.uid == lkEu()) || lkModera();
     }
     match /link_ligacoes/{id} {
-      allow read: if conta() && (lkEu() in resource.data.uids || resource.data.estado == 'aceite');
+      allow read: if conta() && lkEu() in resource.data.uids;   // 9.14: cada pessoa lê as suas; das outras vê-se só o número (link_stats/ligacoes)
       allow create: if ativo() && d().keys().hasOnly(['id', 'uids', 'de', 'para', 'estado', 'nota', 'em'])
         && d().id == id && d().de == lkEu() && uidStr(d().para) && d().para != lkEu() && d().estado == 'pendente'
         && id == lkParId(d().de, d().para) && d().uids == (d().de < d().para ? [d().de, d().para] : [d().para, d().de])
@@ -959,9 +980,29 @@ service cloud.firestore {
         || (lkModera() && lkMud().hasOnly(['oculto', 'cancelada']) && d().oculto is bool && d().cancelada is bool);
       allow delete: if (signed() && resource.data.uid == lkEu()) || lkModera();
     }
-    match /link_inscricoes/{id} {
+    // 9.14: o sítio de uma sessão (ou a ligação, se for online) só o leem quem a marcou e quem se inscreveu.
+    match /link_sessoesonde/{id} {
+      allow read: if conta() && (resource.data.uid == lkEu() || lkInscrito(id) || lkModera());
+      allow create, update: if ativo() && idStr(id) && d().keys().hasOnly(['id', 'uid', 'onde']) && d().id == id && d().uid == lkEu()
+        && isStr(d().onde, 0, 120) && getAfter(/databases/$(database)/documents/link_sessoes/$(id)).data.uid == lkEu();
+      allow delete: if (signed() && resource.data.uid == lkEu()) || lkModera();
+    }
+    function lkInscrito(sid) { return exists(/databases/$(database)/documents/link_inscricoes/$(sid + '_' + lkEu())); }
+    // Um lugar ocupado, sem dizer por quem: serve para toda a gente saber quantos sobram.
+    match /link_lugares/{id} {
       allow read: if conta();
-      allow create: if ativo() && d().keys().hasOnly(['id', 'sessaoId', 'dono', 'uid', 'em']) && d().id == id
+      allow create: if ativo() && idStr(id) && d().keys().hasOnly(['id', 'sessaoId']) && d().id == id && idStr(d().sessaoId)
+        && getAfter(/databases/$(database)/documents/link_inscricoes/$(d().sessaoId + '_' + lkEu())).data.get('lugar', '') == id;
+      allow update: if false;
+      allow delete: if lkModera()
+        || (signed() && get(/databases/$(database)/documents/link_sessoes/$(resource.data.sessaoId)).data.uid == lkEu())
+        || (signed() && get(/databases/$(database)/documents/link_inscricoes/$(resource.data.sessaoId + '_' + lkEu())).data.get('lugar', '') == id);
+    }
+    match /link_inscricoes/{id} {
+      // quem se inscreveu numa sessão vê quem mais vai (a app pergunta com where('sessaoId', '==', …))
+      allow read: if conta() && (resource.data.uid == lkEu() || resource.data.dono == lkEu() || lkInscrito(resource.data.sessaoId) || lkModera());
+      allow create: if ativo() && d().keys().hasOnly(['id', 'sessaoId', 'dono', 'uid', 'em', 'lugar']) && d().id == id
+        && (!('lugar' in d()) || idStr(d().lugar))
         && idStr(d().sessaoId) && id == d().sessaoId + '_' + lkEu() && d().uid == lkEu() && msOk(d().em, 10)
         && lkSessaoAberta(get(/databases/$(database)/documents/link_sessoes/$(d().sessaoId)).data);
       allow update: if false;
@@ -1291,7 +1332,9 @@ service cloud.firestore {
       allow update: if ativo() && lkEu() in resource.data.uids && d().diff(resource.data).affectedKeys().hasOnly(['fixada'])
         && (!('fixada' in d()) || (d().fixada is map && d().fixada.keys().hasOnly(['id', 'texto', 'por']) && idStr(d().fixada.get('id', ''))
             && isStr(d().fixada.get('texto', ''), 1, 200) && d().fixada.get('por', '') == lkEu()));
-      allow delete: if signed() && lkEu() in resource.data.uids;
+      // 9.14: ninguém apaga a conversa inteira, porque também é da outra pessoa. Cada uma apaga as suas mensagens; quando as duas
+      // contas saem, a limpeza diária apaga o resto.
+      allow delete: if isAdmin();
 
       function lkConvOk(cid) {
         return d().pedidoId == '' ? lkConvDireta(cid) : lkConvPedido(cid);
@@ -1310,10 +1353,8 @@ service cloud.firestore {
         allow read: if (signed() && lkEu() in get(/databases/$(database)/documents/link_conversas/$(cid)).data.uids) || lkModera();
         allow create: if ativo() && lkMsgOk(cid, m);
         allow update: if false;
-        // Apaga: quem a escreveu (ou o aviso que gerou), o administrador (moderação) ou quem apaga a conversa inteira no mesmo lote.
-        allow delete: if lkModera() || (signed() && (resource.data.get('uid', '') == lkEu() || resource.data.get('por', '') == lkEu()
-          || (lkEu() in get(/databases/$(database)/documents/link_conversas/$(cid)).data.uids
-              && !existsAfter(/databases/$(database)/documents/link_conversas/$(cid)))));
+        // Apaga: quem a escreveu (ou o aviso que gerou) e a moderação.
+        allow delete: if lkModera() || (signed() && (resource.data.get('uid', '') == lkEu() || resource.data.get('por', '') == lkEu()));
 
         // Mensagem de uma pessoa: só enquanto o trabalho está entre as duas. Aviso do sistema (uid ''): escrito por quem faz a ação.
         function lkMsgOk(cid, m) {
@@ -1433,6 +1474,13 @@ service cloud.firestore {
         && ritmo('ultimoPost', 10);
       allow update: if lkModera() && lkMud().hasOnly(['estado']) && d().estado in ['resolvida', 'arquivada'];
       allow delete: if isAdmin() || (signed() && resource.data.uid == lkEu());
+    }
+
+    // 9.14: as últimas mensagens de uma conversa denunciada, guardadas pela tarefa automática no momento da denúncia:
+    // se alguém as apagar a seguir, a moderação continua a ver o que se passou. O id é o da denúncia.
+    match /link_provas/{id} {
+      allow read: if lkModera();
+      allow write: if false;
     }
 
     // Guardados, bloqueios e até onde li cada conversa. Só a própria pessoa.

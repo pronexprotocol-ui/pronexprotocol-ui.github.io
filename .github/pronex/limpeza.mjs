@@ -3,6 +3,7 @@ import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { getAuth } from 'firebase-admin/auth';
 import { readFileSync } from 'node:fs';
 import { ligar } from './comum.mjs';
+import { antigos } from './ocultos.mjs';
 
 const { app, db } = ligar();
 const DOZE_MESES = 365 * 864e5;
@@ -36,11 +37,13 @@ async function apagarConta(uid) {
     if (Object.keys(tira).length) await post.ref.update(tira);
   }
   for (const col of ['sugestoes', 'erros']) await apaga(db.collection(col).where('by', '==', uid));
+  await apaga(db.collection('ocultos').where('uid', '==', uid));
   await apaga(db.collection('notifs').where('alvo', '==', uid));
   for (const doc of ['perfis/', 'utilizadores/', 'consent/', 'premios/']) await db.doc(doc + uid).delete();
   if ((await db.doc('link_pessoas/' + uid).get()).exists) p.soEstudo++;
   else await getAuth(app).deleteUser(uid).catch((e) => { if (e.code !== 'auth/user-not-found') throw e; });
   await db.doc('inatividade/' + uid).delete();
+  await db.doc('contasapagadas/' + uid).set({ estudar: Timestamp.now() }, { merge: true });   // 9.14: repor uma cópia antiga não a traz de volta
   p.apagadas++;
 }
 
@@ -142,6 +145,8 @@ async function main() {
     const velhas = await db.collection('canais/' + g.id + '/msgs').where('ts', '<', Timestamp.fromMillis(Date.now() - 30 * 864e5)).get();
     for (const m of velhas.docs) { if (m.get('img')) { await m.ref.delete(); c.imagens++; } }
   }
+  // 9.14: o que foi escondido antes desta versão passa para o formato novo (ocultos.mjs).
+  c.escondidos = await antigos(db);
   // Duelos com mais de 30 dias e salas que acabaram há mais de um dia (já não servem e enchiam as listas da app).
   for (const d of (await db.collection('duelos').where('ts', '<', Timestamp.fromMillis(Date.now() - 30 * 864e5)).get()).docs) { await d.ref.delete(); c.duelos++; }
   for (const d of (await db.collection('salas').where('fim', '<', Date.now() - 864e5).get()).docs) { await d.ref.delete(); c.salas++; }
@@ -154,7 +159,7 @@ async function main() {
   for (const nome of ['erros', 'sugestoes']) {
     for (const d of (await db.collection(nome).where('ts', '<', Date.now() - DOZE_MESES).get()).docs) { await d.ref.delete(); c.relatorios++; }
   }
-  console.log(`Limpeza: tutor ${c.tutor} · atividade ${c.atividade} · dispositivos ${c.dispositivos} · mensagens ${c.msgs} · grupos ${c.grupos} (antigos fechados: ${c.antigos}) · duelos ${c.duelos} · salas ${c.salas} · imagens ${c.imagens} · suspensões ${c.bans} · relatórios antigos ${c.relatorios}`);
+  console.log(`Limpeza: tutor ${c.tutor} · atividade ${c.atividade} · dispositivos ${c.dispositivos} · mensagens ${c.msgs} · grupos ${c.grupos} (antigos fechados: ${c.antigos}) · duelos ${c.duelos} · salas ${c.salas} · imagens ${c.imagens} · suspensões ${c.bans} · relatórios antigos ${c.relatorios} · escondidos arrumados ${c.escondidos}`);
 }
 
 main()

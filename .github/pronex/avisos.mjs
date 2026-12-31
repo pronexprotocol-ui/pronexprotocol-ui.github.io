@@ -4,6 +4,7 @@
 import { getMessaging } from 'firebase-admin/messaging';
 import { Timestamp, FieldValue } from 'firebase-admin/firestore';
 import { ligar } from './comum.mjs';
+import { esconder, repor } from './ocultos.mjs';
 
 const { app, db } = ligar();
 const fcm = process.env.PUSH_SECO ? null : getMessaging(app);
@@ -24,7 +25,8 @@ async function tokensPorAluno() {
 
 // 1.26: com denúncias de 3 pessoas diferentes, a publicação, o comentário ou a mensagem fica escondida
 // (oculto: true) para todos menos o autor e o administrador, até o administrador decidir no painel.
-// Só esta tarefa (e o administrador) escreve «oculto»: as regras não deixam a app mudá-lo.
+// Só esta tarefa e a moderação escrevem «oculto»: as regras não deixam as outras contas mudá-lo.
+// 9.14: o texto e a imagem ficam guardados à parte (ver ocultos.mjs).
 const LIMITE_DENUNCIAS = 3;
 export async function ocultarDenunciados() {
   const desde = Date.now() - 30 * 864e5;
@@ -46,11 +48,33 @@ export async function ocultarDenunciados() {
     const ref = db.doc(c);
     const doc = await ref.get();
     if (!doc.exists || doc.get('oculto') === true || doc.get('revisto') === true) continue;
-    await ref.update({ oculto: true, ocultoEm: Timestamp.now() });
+    await esconder(db, doc, true);
     ocultos++;
   }
-  console.log(`Denúncias: ${snap.size} · conteúdos escondidos agora: ${ocultos}`);
+  const r = await repor(db);
+  console.log(`Denúncias: ${snap.size} · conteúdos escondidos agora: ${ocultos} · voltaram a aparecer: ${r.repostos}`);
   return ocultos;
+}
+
+// 9.14: quando alguém denuncia uma conversa, as últimas mensagens ficam guardadas em link_provas/{denúncia}. Se a outra pessoa
+// as apagar a seguir, a moderação continua a ver o que se passou. Só conta a denúncia de quem está na conversa.
+export async function guardarProvas() {
+  let n = 0;
+  for (const d of (await db.collection('link_denuncias').where('em', '>', Date.now() - 3 * 864e5).get()).docs) {
+    const v = d.data(), cid = String(v.alvo || '').split('/')[0], sala = v.tipo === 'salamsg';
+    if (v.estado !== 'aberta' || !['msg', 'conversa', 'salamsg'].includes(v.tipo) || !/^[A-Za-z0-9_~-]{1,300}$/.test(cid)) continue;
+    const prova = db.doc('link_provas/' + d.id); if ((await prova.get()).exists) continue;
+    const casa = db.doc((sala ? 'link_salas/' : 'link_conversas/') + cid);
+    if (!sala) { const c = await casa.get(); if (!c.exists || !(c.get('uids') || []).includes(v.uid)) continue; }
+    else { const [tp, ref] = cid.split('~'); if (tp === 'gr') { if (!(await db.doc('link_membros/' + ref + '_' + v.uid).get()).exists) continue; } else { const p = (await db.doc('link_pedidos/' + ref).get()).data(); if (!p || ![p.uid, p.freelancerUid, ...Object.keys(p.equipa || {})].includes(v.uid)) continue; } }
+    let peso = 0; const msgs = (await casa.collection('msgs').orderBy('em', 'desc').limit(20).get()).docs.map((x) => {
+      const m = x.data(), img = String(m.img || ''), cabe = peso + img.length < 600000; if (cabe) peso += img.length;
+      return { id: x.id, uid: String(m.uid || ''), texto: String(m.texto || '').slice(0, 1000), img: cabe ? img : '', temImg: !!img, em: Number(m.em) || 0 };
+    }).reverse();
+    await prova.set({ cid, msgs, em: Date.now() }); n++;
+  }
+  if (n) console.log('Provas guardadas: ' + n);
+  return n;
 }
 
 const ESTRAGADO = new Set(['messaging/registration-token-not-registered', 'messaging/invalid-registration-token', 'messaging/invalid-argument']);
@@ -100,4 +124,4 @@ async function main() {
   console.log(`Avisos: ${snap.size} · enviados: ${enviados} · falhados: ${falhados} · tokens antigos removidos: ${removidos}`);
 }
 
-ocultarDenunciados().catch((e) => console.error('Denúncias:', e.message)).then(main).then(() => process.exit(0)).catch((e) => { console.error('Erro:', e.message); process.exit(1); });
+ocultarDenunciados().catch((e) => console.error('Denúncias:', e.message)).then(guardarProvas).catch((e) => console.error('Provas:', e.message)).then(main).then(() => process.exit(0)).catch((e) => { console.error('Erro:', e.message); process.exit(1); });

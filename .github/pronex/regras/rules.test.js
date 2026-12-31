@@ -1,9 +1,7 @@
 /* Pronex_Study · testes das regras do Firestore v4
    Correr (precisa de Java 11+ e do emulador do Firestore):
      cd sec/tests && npm i && npx firebase emulators:exec --only firestore --project demo-pronex "npx mocha rules.test.js --timeout 20000"
-   As regras são lidas de ../firestore.rules e carregadas em dois projetos:
-     - demo-final:    legado() desligado (só o formato da app 1.8 passa)
-     - demo-transicao: legado() ligado (a app 1.7 continua a funcionar)
+   As regras são lidas de firestore.rules, tal como vão para o servidor (a folga para a app 1.7 saiu na 9.14).
 */
 const fs = require('fs');
 const path = require('path');
@@ -17,11 +15,7 @@ const {
 } = require('firebase/firestore');
 
 const RULES = fs.readFileSync(path.join(__dirname, 'firestore.rules'), 'utf8');
-const DATA_RE = /timestamp\.date\(2026, 11, 25\)/;
-assert(DATA_RE.test(RULES), 'Não encontrei a data de fim da transição nas regras.');
-const RULES_FINAL = RULES.replace(DATA_RE, 'timestamp.date(2000, 1, 1)');
-const RULES_TRANS = RULES.replace(DATA_RE, 'timestamp.date(2999, 1, 1)');
-
+assert(!/legado\(\)/.test(RULES), 'As regras voltaram a ter um período de transição.');
 const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8080').split(':');
 const ADMIN_EMAIL = 'pronex.protocol@gmail.com';
 const ALICE = 'alice_uid_000000000001', BOB = 'bob_uid_00000000000002', ADMIN = 'admin_uid_0000000000003';
@@ -54,7 +48,7 @@ function registo(uid, extra = {}) {
   }, extra);
 }
 
-let envF, envT;
+let envF;
 const ctx = {};
 function users(env) {
   return {
@@ -72,15 +66,14 @@ function users(env) {
 async function seed(env, fn) { await env.withSecurityRulesDisabled(async c => fn(c.firestore())); }
 
 before(async () => {
-  envF = await initializeTestEnvironment({ projectId: 'demo-final', firestore: { rules: RULES_FINAL, host, port: +port } });
-  envT = await initializeTestEnvironment({ projectId: 'demo-transicao', firestore: { rules: RULES_TRANS, host, port: +port } });
+  envF = await initializeTestEnvironment({ projectId: 'demo-final', firestore: { rules: RULES, host, port: +port } });
 });
-after(async () => { if (envF) await envF.cleanup(); if (envT) await envT.cleanup(); });
+after(async () => { if (envF) await envF.cleanup(); });
 beforeEach(async () => {
-  await envF.clearFirestore(); await envT.clearFirestore();
-  ctx.F = users(envF); ctx.T = users(envT);
+  await envF.clearFirestore();
+  ctx.F = users(envF);
   // Estado de base: Alice e Bob registados há 1 minuto, com um post e uma mensagem do Bob
-  for (const env of [envF, envT]) {
+  for (const env of [envF]) {
     await seed(env, async db => {
       for (const u of [ALICE, BOB, ADMIN, SEM_EMAIL]) await setDoc(doc(db, 'consent', u), { versao: '1.4', aceitouEm: tsAgo(60000), idade13: true, termos: true });
       for (const u of [ANON, SEM_EMAIL, SEM_TERMOS]) await setDoc(doc(db, 'utilizadores', u), registo(u, { criadoEm: tsAgo(60000) }));
@@ -828,22 +821,59 @@ describe('Privacidade e contas (v4)', () => {
 });
 
 // =====================================================================
-describe('Transição: a app 1.7 continua a funcionar', () => {
-  it('post com addDoc simples, comentário e mensagem sem lote', async () => {
-    const db = ctx.T.alice;
-    await assertSucceeds(addDoc(collection(db, 'posts'), { uid: ALICE, text: 'x', img: '', ts: Date.now(), likes: {} }));
-    await assertSucceeds(addDoc(collection(db, 'posts/postBob/coments'), { uid: ALICE, text: 'x', ts: Date.now() }));
-    await assertSucceeds(addDoc(collection(db, 'canais/geral/msgs'), { uid: ALICE, text: 'x', ts: Date.now() }));
+
+// =====================================================================
+describe('9.14: o que a moderação esconde', () => {
+  const MOD = 'mod_uid_00000000000010', MOD_EMAIL = 'mod@exemplo.pt';
+  const mod = () => envF.authenticatedContext(MOD, { email: MOD_EMAIL, email_verified: true, firebase: { sign_in_provider: 'password', identities: {} } }).firestore();
+  // como a tarefa das denúncias deixa uma publicação escondida: sem texto, e o texto guardado à parte
+  beforeEach(() => seed(envF, async a => {
+    await setDoc(doc(a, 'link_moderadores', MOD_EMAIL), { por: ADMIN, em: Date.now() });
+    await setDoc(doc(a, 'posts', 'pOc'), { uid: BOB, text: '', img: '', ts: Date.now() - 5000, likes: {}, oculto: true });
+    await setDoc(doc(a, 'ocultos', 'posts~pOc'), { uid: BOB, text: 'o que estava escrito', img: '', em: Date.now() });
+    await setDoc(doc(a, 'canais', 'geral', 'msgs', 'mOc'), { uid: BOB, text: '', ts: Date.now() - 5000, oculto: true });
+    await setDoc(doc(a, 'ocultos', 'canais~geral~msgs~mOc'), { uid: BOB, text: 'uma mensagem', img: '', em: Date.now() });
+    await setDoc(doc(a, 'posts', 'postBob', 'coments', 'cOc'), { uid: BOB, text: '', ts: Date.now() - 5000, oculto: true });
+    await setDoc(doc(a, 'ocultos', 'posts~postBob~coments~cOc'), { uid: BOB, text: 'um comentário', img: '', em: Date.now() });
+  }));
+  it('o que foi escondido só o lê quem escreveu e a moderação, e ninguém o muda', async () => {
+    await assertFails(getDoc(doc(ctx.F.alice, 'ocultos', 'posts~pOc')));
+    await assertFails(getDocs(collection(ctx.F.alice, 'ocultos')));
+    await assertSucceeds(getDoc(doc(ctx.F.bob, 'ocultos', 'posts~pOc')));
+    await assertSucceeds(getDoc(doc(mod(), 'ocultos', 'posts~pOc')));
+    await assertSucceeds(getDoc(doc(ctx.F.admin, 'ocultos', 'posts~pOc')));
+    await assertFails(setDoc(doc(ctx.F.bob, 'ocultos', 'posts~pOc'), { uid: BOB, text: 'outra coisa', img: '', em: Date.now() }));
+    await assertFails(deleteDoc(doc(mod(), 'ocultos', 'posts~pOc')));
   });
-  it('perfil com set() sem xpIni nem streakEm', async () => {
-    const r = doc(ctx.T.alice, 'perfis', ALICE);
-    await assertSucceeds(setDoc(r, perfil(800, { streak: 4 })));
-    await assertSucceeds(setDoc(r, perfil(900, { streak: 5 })));
-    await assertFails(setDoc(r, perfil(850, { streak: 5 })));    // descer continua proibido
+  it('a moderação volta a mostrar com o texto que lá estava, e só com esse', async () => {
+    const ok = { oculto: false, revisto: true };
+    await assertFails(updateDoc(doc(ctx.F.bob, 'posts', 'pOc'), ok));
+    await assertFails(updateDoc(doc(ctx.F.alice, 'posts', 'pOc'), ok));
+    await assertFails(updateDoc(doc(mod(), 'posts', 'pOc'), Object.assign({ text: 'inventado' }, ok)));
+    await assertSucceeds(updateDoc(doc(mod(), 'posts', 'pOc'), Object.assign({ text: 'o que estava escrito', img: '' }, ok)));
+    await assertSucceeds(updateDoc(doc(mod(), 'canais', 'geral', 'msgs', 'mOc'), Object.assign({ text: 'uma mensagem' }, ok)));
+    await assertFails(updateDoc(doc(mod(), 'posts', 'postBob', 'coments', 'cOc'), Object.assign({ text: 'outro' }, ok)));
+    await assertSucceeds(updateDoc(doc(ctx.F.admin, 'posts', 'postBob', 'coments', 'cOc'), ok));   // como o painel da versão anterior: só tira a marca
   });
-  it('denúncia sem motivo e registo sem criadoEm', async () => {
-    await assertSucceeds(addDoc(collection(ctx.T.alice, 'denuncias'), { by: ALICE, canal: 'geral', msg: 'msgBob', autor: BOB, text: 'x', ts: Date.now() }));
-    await seed(envT, async a => deleteDoc(doc(a, 'utilizadores', ALICE)));
-    await assertSucceeds(setDoc(doc(ctx.T.alice, 'utilizadores', ALICE), Object.assign(registo(ALICE), { criado: Date.now() }), { merge: true }));
+  it('os moderadores veem as denúncias do que nasceu em Estudar e apagam o conteúdo; as outras contas não', async () => {
+    await seed(envF, async a => setDoc(doc(a, 'denuncias', 'd1'), { by: ALICE, tipo: 'post', post: 'pOc', autor: BOB, text: 'x', ts: Date.now(), motivo: 'ofensivo' }));
+    const q = db => query(collection(db, 'denuncias'), orderBy('ts', 'desc'), limit(300));
+    await assertSucceeds(getDocs(q(mod()))); await assertSucceeds(getDocs(q(ctx.F.admin)));
+    await assertFails(getDocs(q(ctx.F.alice))); await assertFails(getDoc(doc(ctx.F.alice, 'denuncias', 'd1')));
+    await assertFails(deleteDoc(doc(ctx.F.alice, 'posts', 'pOc')));
+    await assertSucceeds(deleteDoc(doc(mod(), 'posts', 'pOc')));
+    await assertSucceeds(deleteDoc(doc(mod(), 'canais', 'geral', 'msgs', 'mOc')));
+    await assertSucceeds(deleteDoc(doc(mod(), 'posts', 'postBob', 'coments', 'cOc')));
+    await assertSucceeds(deleteDoc(doc(mod(), 'denuncias', 'd1')));
+  });
+  it('quem apaga a conta deixa só o dia; ninguém o escreve por outra pessoa', async () => {
+    const r = db => doc(db, 'contasapagadas', ALICE);
+    await assertFails(setDoc(r(ctx.F.bob), { estudar: serverTimestamp() }));
+    await assertFails(setDoc(r(ctx.F.alice), { estudar: serverTimestamp(), nome: 'Alice' }));
+    await assertFails(setDoc(r(ctx.F.alice), { estudar: Timestamp.fromMillis(Date.now() + DAY) }));
+    await assertSucceeds(setDoc(r(ctx.F.alice), { estudar: serverTimestamp() }, { merge: true }));
+    await assertSucceeds(setDoc(r(ctx.F.alice), { trabalhos: serverTimestamp() }, { merge: true }));
+    await assertFails(setDoc(r(ctx.F.alice), { trabalhos: deleteField() }, { merge: true }));
+    await assertFails(getDoc(r(ctx.F.bob))); await assertFails(getDocs(collection(ctx.F.bob, 'contasapagadas')));
   });
 });

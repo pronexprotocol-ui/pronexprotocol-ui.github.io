@@ -3,6 +3,9 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.14 · POR-PUBLICAR · conversas, bloqueios e sessões de estudo mais protegidos (Study 9.14.0, Freelancer 9.14.0)
+POR-ESCREVER: pontos da lista, o que muda para quem usa e que dados ficam como estavam.
+
 ## site-v9.13.1 · 31-12-2026 · dois defeitos corrigidos (Study 9.13.1, Freelancer 9.13.1)
 - **Praticar não abria pelo endereço.** Desde a 9.11, os casos reais e os jogos chegam a seguir ao primeiro ecrã. Quem entrava logo em `/pronex/#praticar` (vindo de Trabalhos, da Comunidade ou do site, ou ao recarregar) ficava com a barra a carregar para sempre. `FOCO.praticar` espera agora por `pxDepois.pronto`, e o `depois.mjs` abre também Praticar, Matérias, Ranking e o progresso pelo endereço.
 - **Uma ligação para uma publicação antiga** (`#mural/…`) esperava por todas as outras leituras e desistia aos 20 segundos. Agora lê-se primeiro o que a ligação pede e só se desiste quando a leitura acaba.

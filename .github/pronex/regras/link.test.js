@@ -8,8 +8,7 @@ const { initializeTestEnvironment, assertSucceeds, assertFails } = require('@fir
 const { doc, collection, setDoc, updateDoc, getDoc, getDocs, deleteDoc, query, where, writeBatch, serverTimestamp, Timestamp, increment } = require('firebase/firestore');
 const diaUTC = () => { const d = new Date(); return d.getUTCFullYear() + '-' + (d.getUTCMonth() + 1) + '-' + d.getUTCDate(); };
 
-// O período de transição (legado) fica desligado nos testes: o ritmo é sempre verificado, como depois dessa data.
-const RULES = fs.readFileSync(path.join(__dirname, 'firestore.rules'), 'utf8').replace('timestamp.date(2026, 11, 25)', 'timestamp.date(2000, 1, 1)');
+const RULES = fs.readFileSync(path.join(__dirname, 'firestore.rules'), 'utf8');
 const [host, port] = (process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8080').split(':');
 // O email do administrador é lido das próprias regras, para os testes não ficarem desatualizados.
 const ADMIN_EMAIL = (RULES.match(/token\.get\('email', ''\) == '([^']+)'/) || [])[1];
@@ -237,13 +236,20 @@ describe('Pronex_Link · regras', function () {
       await semRegras(f => setDoc(P(f, 'link_privado', ANA), { guardados: {}, bloqueios: [], lidas: {} }));
       await assertSucceeds(escrever(RUI, P(db(RUI), 'link_conversas', c, 'msgs', 'm_c'), msg('m_c', RUI)));
     });
-    it('apagar a conversa inteira leva as mensagens das duas pessoas', async () => {
+    it('9.14: ninguém apaga a conversa da outra pessoa; cada uma apaga só as suas mensagens', async () => {
       await preparar();
       const c = 'cv_pd_1_' + RUI;
-      await semRegras(f => setDoc(P(f, 'link_conversas', c, 'msgs', 'm_r'), msg('m_r', RUI)));
+      await semRegras(async f => { await setDoc(P(f, 'link_conversas', c, 'msgs', 'm_r'), msg('m_r', RUI)); await setDoc(P(f, 'link_conversas', c, 'msgs', 'm_a'), msg('m_a', ANA)); });
       const f = db(ANA), b = writeBatch(f);
       b.delete(P(f, 'link_conversas', c, 'msgs', 'm_r')); b.delete(P(f, 'link_conversas', c));
-      await assertSucceeds(b.commit());
+      await assertFails(b.commit());
+      await assertFails(deleteDoc(P(f, 'link_conversas', c)));
+      await assertFails(deleteDoc(P(f, 'link_conversas', c, 'msgs', 'm_r')));
+      await assertSucceeds(deleteDoc(P(f, 'link_conversas', c, 'msgs', 'm_a')));
+      // as últimas mensagens de uma conversa denunciada: só a moderação as lê
+      await semRegras(async g => { await setDoc(P(g, 'link_provas', 'dn_1'), { cid: c, msgs: [], em: Date.now() }); await setDoc(P(g, 'link_moderadores', EMAIL[PROF]), { por: ADMIN, em: Date.now() }); });
+      await assertSucceeds(getDoc(P(db(PROF), 'link_provas', 'dn_1'))); await assertSucceeds(getDoc(P(db(ADMIN), 'link_provas', 'dn_1')));
+      await assertFails(getDoc(P(db(ANA), 'link_provas', 'dn_1'))); await assertFails(setDoc(P(db(PROF), 'link_provas', 'dn_2'), { cid: c, msgs: [], em: Date.now() }));
     });
     it('cancelar: só quem pediu', async () => {
       await preparar();
@@ -658,7 +664,12 @@ describe('Pronex_Link · regras', function () {
       await assertFails(updateDoc(P(db(ANA), 'link_ligacoes', par(ANA, RUI)), { estado: 'aceite', aceiteEm: Date.now() }));
       await assertFails(getDoc(P(db(ZE), 'link_ligacoes', par(ANA, RUI))));
       await assertSucceeds(updateDoc(P(db(RUI), 'link_ligacoes', par(ANA, RUI)), { estado: 'aceite', aceiteEm: Date.now() }));
-      await assertSucceeds(getDoc(P(db(ZE), 'link_ligacoes', par(ANA, RUI))));
+      // 9.14: uma ligação aceite só a leem as duas pessoas; as outras veem o número, em link_stats/ligacoes
+      await assertFails(getDoc(P(db(ZE), 'link_ligacoes', par(ANA, RUI))));
+      await assertFails(getDocs(query(collection(db(ZE), 'link_ligacoes'), where('estado', '==', 'aceite'))));
+      await assertSucceeds(getDocs(query(collection(db(ANA), 'link_ligacoes'), where('uids', 'array-contains', ANA))));
+      await semear2('link_stats', 'ligacoes', { n: { [ANA]: 1, [RUI]: 1 }, em: Date.now() });
+      await assertSucceeds(getDoc(P(db(ZE), 'link_stats', 'ligacoes')));
       await assertSucceeds(deleteDoc(P(db(ANA), 'link_ligacoes', par(ANA, RUI))));
     });
     it('ligações: quem me bloqueou não recebe pedidos meus', async () => {
@@ -801,6 +812,33 @@ describe('Pronex_Link · regras', function () {
       await assertFails(updateDoc(P(db(PROF), 'link_sessoes', 'se_1'), { cancelada: false }));
       await assertFails(setDoc(P(db(RUI), 'link_inscricoes', 'se_1_' + RUI), ins('se_1', PROF, RUI)));
       await assertSucceeds(deleteDoc(P(db(PROF), 'link_inscricoes', 'se_1_' + ANA)));
+    });
+    it('9.14: o sítio e os nomes de uma sessão só os vê quem se inscreveu; os lugares veem-se sem nomes', async () => {
+      await semear2('link_sessoes', 'se_9', ses('se_9', PROF, { onde: '' }));
+      const onde = (uid, x) => ({ id: 'se_9', uid, onde: x }), O = u => P(db(u), 'link_sessoesonde', 'se_9'), L = (u, id) => P(db(u), 'link_lugares', id);
+      await assertSucceeds(setDoc(O(PROF), onde(PROF, 'Biblioteca, mesa do fundo')));
+      await assertFails(setDoc(O(ANA), onde(ANA, 'Outro sítio')));
+      await assertFails(getDoc(O(ANA))); await assertFails(getDocs(collection(db(ANA), 'link_sessoesonde')));
+      const ins = (uid, lugar) => ({ id: 'se_9_' + uid, sessaoId: 'se_9', dono: PROF, uid, em: Date.now(), lugar });
+      const inscrever = (uid, lugar) => { const f = db(uid), b = writeBatch(f); b.set(P(f, 'link_inscricoes', 'se_9_' + uid), ins(uid, lugar)); b.set(P(f, 'link_lugares', lugar), { id: lugar, sessaoId: 'se_9' }); return b.commit(); };
+      await assertFails(setDoc(L(ANA, 'lg_x'), { id: 'lg_x', sessaoId: 'se_9' }));                          // um lugar sem inscrição
+      await assertSucceeds(inscrever(ANA, 'lg_a')); await assertSucceeds(inscrever(RUI, 'lg_r'));
+      await assertSucceeds(getDoc(O(ANA)));                                                                // inscrita: já vê o sítio
+      await assertFails(getDoc(O(ZE)));
+      const quem = u => query(collection(db(u), 'link_inscricoes'), where('sessaoId', '==', 'se_9'));
+      await assertSucceeds(getDocs(quem(ANA))); await assertFails(getDocs(quem(ZE)));
+      await assertFails(getDocs(collection(db(ZE), 'link_inscricoes')));
+      await assertSucceeds(getDocs(query(collection(db(ZE), 'link_inscricoes'), where('uid', '==', ZE))));
+      await assertSucceeds(getDocs(query(collection(db(PROF), 'link_inscricoes'), where('dono', '==', PROF))));
+      await assertSucceeds(getDocs(collection(db(ZE), 'link_lugares')));                                    // quantos lugares há, sem nomes
+      await assertFails(deleteDoc(L(ZE, 'lg_a'))); await assertFails(deleteDoc(L(RUI, 'lg_a')));
+      { const f = db(ANA), b = writeBatch(f); b.delete(P(f, 'link_inscricoes', 'se_9_' + ANA)); b.delete(P(f, 'link_lugares', 'lg_a')); await assertSucceeds(b.commit()); }
+      await assertFails(getDoc(O(ANA)));                                                                   // desistiu: deixa de ver
+      { const f = db(PROF), b = writeBatch(f); b.delete(P(f, 'link_inscricoes', 'se_9_' + RUI)); b.delete(P(f, 'link_lugares', 'lg_r')); await assertSucceeds(b.commit()); }   // quem marcou tira alguém
+      await assertSucceeds(setDoc(P(db(ZE), 'link_inscricoes', 'se_9_' + ZE), { id: 'se_9_' + ZE, sessaoId: 'se_9', dono: PROF, uid: ZE, em: Date.now() }));   // a versão anterior da app inscreve-se sem lugar
+    });
+    it('9.14: a app sabe se estas regras já estão no servidor', async () => {
+      await assertSucceeds(getDoc(P(db(ANA), 'link_regras', 'r14'))); await assertFails(getDoc(P(db(ANA), 'link_regras', 'outra'))); await assertFails(setDoc(P(db(ANA), 'link_regras', 'r14'), { x: 1 }));
     });
     it('conversas de grupo: só membros do grupo ou da equipa', async () => {
       await semear2('link_grupos', 'gr_1', { id: 'gr_1', nome: 'Clube', descricao: '', tipo: 'clube', area: 'mat', uid: ANA, em: Date.now() });
