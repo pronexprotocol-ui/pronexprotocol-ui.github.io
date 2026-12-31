@@ -747,8 +747,25 @@ const Nuvem = (function () {
     await Fs.setDoc(Fs.doc(fs, 'bans', uid), { motivo: String(motivo).slice(0, 200), por: user.uid, em: Fs.serverTimestamp(), ate });
     DB.bans[uid] = { motivo, ate: ate ? ate.toMillis() : 0 };
   }
-  // 9.14: deixa o dia em que apaguei os dados daqui, para uma cópia de segurança antiga não os trazer de volta. Com as regras antigas, o servidor recusa e fica como estava.
-  const contaApagada = () => Fs.setDoc(Fs.doc(fs, 'contasapagadas', user.uid), { trabalhos: Fs.serverTimestamp() }, { merge: true }).catch(() => { /* a limpeza diária trata */ });
+  /* 9.14: apagar a conta. Ia tudo num só lote: bastava uma coisa que o servidor recusasse (por exemplo, uma reação de outra pessoa a uma publicação minha)
+     para não se apagar nada. Agora vai aos poucos; se um grupo for recusado, vai um a um, e o que mesmo assim ficar sai na limpeza diária. O perfil é o último.
+     Fica também escrito o dia (contasapagadas), para uma cópia de segurança antiga não trazer nada de volta. */
+  function apagarMinhaConta() {
+    const me = user.uid, eu = 'link_pessoas/' + me, ms = mudancas().filter(m => m.k !== 'link_privado/' + me), fid = filaPor(ms, {}, 0), cvs = DB.conversas.map(c => c.id), t0 = Date.now();
+    ms.forEach(m => { if (m.apagar) base.delete(m.k); else base.set(m.k, m.j); }); base.set('link_privado/' + me, estavel(privado()));
+    const lote = l => { const b = Fs.writeBatch(fs); l.forEach(m => { const r = Fs.doc(fs, m.k); if (m.apagar) b.delete(r); else b.set(r, limpo(m.v)); }); return b.commit(); };
+    const vai = async l => { for (let i = 0; i < l.length; i += 10) { const g = l.slice(i, i + 10); try { await lote(g); } catch (e) { for (const m of g) await lote([m]).catch(x => console.warn('Pronex_Link: não apagado', m.k, x && x.code)); } } };
+    const tira = k => Fs.deleteDoc(Fs.doc(fs, k)).catch(() => { /* não existia */ });
+    pendentes++; pintarGravacao(pendentes);
+    (async () => {
+      const primeiro = m => m.k.startsWith('link_lugares/');   // o lugar só se apaga enquanto a inscrição existe
+      await vai(ms.filter(primeiro)); await vai(ms.filter(m => !primeiro(m) && m.k !== eu));
+      await Fs.setDoc(Fs.doc(fs, 'contasapagadas', me), { trabalhos: Fs.serverTimestamp() }, { merge: true }).catch(() => { /* regras antigas: fica sem o dia */ });
+      await Promise.all(['link_privado/' + me, 'link_sus/' + me, 'link_pedidosprof/' + me].concat(cvs.map(c => 'link_vistos/' + c + '_' + me)).map(tira));
+      const novo = DB && DB.pessoas[me]; if (!(novo && !novo.soEstudo && novo.criadoEm > t0)) await vai(ms.filter(m => m.k === eu));   // se entretanto criou outro perfil, esse fica
+      filaTirar(fid);
+    })().finally(() => { pendentes = Math.max(0, pendentes - 1); pintarGravacao(pendentes); });
+  }
   async function retirarSuspensao(uid) { await Fs.deleteDoc(Fs.doc(fs, 'bans', uid)); delete DB.bans[uid]; }
   const apagarMsgAdmin = (cid, mid) => Fs.deleteDoc(Fs.doc(fs, 'link_conversas', cid, 'msgs', mid));
   const apagarMsgSala = (sid, mid) => Fs.deleteDoc(Fs.doc(fs, 'link_salas', sid, 'msgs', mid));
@@ -756,7 +773,7 @@ const Nuvem = (function () {
   /* 9.6: os campos novos (o tamanho de um pedido, a descrição de uma imagem) só se enviam com as regras novas no servidor. Foram publicadas a 28-12-2026, com a
      autorização do Kaizer. Se alguma vez se voltar às regras antigas, isto volta a false: elas recusam o pedido inteiro. */
   const REGRAS_96 = true, aceita96 = () => REGRAS_96 || !ativa;
-  return { est: { novo: estNovo, mudar: estMudar, apagar: estApagar, ler: estLer, id: estId, porque: estPorque, bloquear: estBloquear, denuncias: () => { if (denEst === null) estLerDenuncias(); return denEst; }, alvo: k => denAlvos.get(k) || null, lerDenuncias: estLerDenuncias, moderar: estModerar, lerMural: estLerMural, lerComs: estLerComs }, aceita96, regras14: () => r14, nLigacoes: uid => Number(ligacoesN[uid]) || 0, sessaoDetalhe, contaApagada, aLer: () => redeACarregar, notifsStudy: () => (notifsStudy.todos || []).concat(notifsStudy.eu || []), disponivel, modoDemo, escolherDemo, iniciar, ativa: () => ativa, estado: () => estado, uid: () => (user ? user.uid : ''), email: () => (user ? user.email : ''), admin: () => admin, professor: () => professor, suspensao: () => susp, identidadeStudy: () => !!perfilStudy, msgsLidas: id => !!dados['msgs#' + id],
+  return { est: { novo: estNovo, mudar: estMudar, apagar: estApagar, ler: estLer, id: estId, porque: estPorque, bloquear: estBloquear, denuncias: () => { if (denEst === null) estLerDenuncias(); return denEst; }, alvo: k => denAlvos.get(k) || null, lerDenuncias: estLerDenuncias, moderar: estModerar, lerMural: estLerMural, lerComs: estLerComs }, aceita96, regras14: () => r14, nLigacoes: uid => Number(ligacoesN[uid]) || 0, sessaoDetalhe, apagarMinhaConta, aLer: () => redeACarregar, notifsStudy: () => (notifsStudy.todos || []).concat(notifsStudy.eu || []), disponivel, modoDemo, escolherDemo, iniciar, ativa: () => ativa, estado: () => estado, uid: () => (user ? user.uid : ''), email: () => (user ? user.email : ''), admin: () => admin, professor: () => professor, suspensao: () => susp, identidadeStudy: () => !!perfilStudy, msgsLidas: id => !!dados['msgs#' + id],
     verPerguntas, marcarVisto, vistoEm: cid => vistos[cid] || 0, anuncio: () => anuncioAtual, moderador: () => moderador, cotaHoje: () => (cota.dia === diaUTC() ? cota.n : 0), stats: () => statsGeral,
     moderadores: async () => (await Fs.getDocs(Fs.collection(fs, 'link_moderadores'))).docs.map(d => d.id).sort(),
     juntarModerador: email => Fs.setDoc(Fs.doc(fs, 'link_moderadores', String(email).trim().toLowerCase()), { por: user.uid, em: Date.now() }),

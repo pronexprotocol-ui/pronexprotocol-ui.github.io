@@ -6,6 +6,7 @@ import { ligar } from './comum.mjs';
 
 const { app, db } = ligar();
 const DIA = 864e5, agora = Date.now();
+let saiu = () => false;   // quem apagou a conta (definido em 2b)
 const c = { avisosAntigos: 0, conversasCanceladas: 0, mensagens: 0, vistosSoltos: 0, cotasAntigas: 0 };
 
 async function apagarDocs(refs) {
@@ -33,7 +34,7 @@ for (const cv of conversas) {
 { const vivos = new Set((await db.collection('link_pessoas').select().get()).docs.map(d => d.id)), pediram = new Set((await db.collection('contasapagadas').get()).docs.filter(d => d.get('trabalhos')).map(d => d.id));
   let contas = null;
   if (!process.env.FIRESTORE_EMULATOR_HOST || process.env.FIREBASE_AUTH_EMULATOR_HOST) try { contas = new Set(); let p; do { const r = await getAuth(app).listUsers(1000, p); r.users.forEach(u => contas.add(u.uid)); p = r.pageToken; } while (p); if (!contas.size) contas = null; } catch (e) { contas = null; }
-  const saiu = u => !vivos.has(u) && (pediram.has(u) || (contas !== null && !contas.has(u)));
+  saiu = u => !!u && !vivos.has(u) && (pediram.has(u) || (contas !== null && !contas.has(u)));
   const tocadas = conversas.filter(d => !cancelados.has(d.data().pedidoId) && (d.data().uids || []).some(saiu));
   // Travão: se mais de metade das conversas parecesse órfã, alguma das listas não veio inteira. Para sem apagar nada.
   if (tocadas.length > 20 && tocadas.length > conversas.length / 2) console.error('Conversas de contas apagadas: ' + tocadas.length + ' de ' + conversas.length + '. Não apaguei nenhuma: confirma o que se passa.');
@@ -63,6 +64,8 @@ for (const cv of conversas) {
   const orfaos = async (col, campo, vivos) => { const s = await db.collection(col).get(); const l = s.docs.filter(d => !vivos.has(d.get(campo))).map(d => d.ref); await apagarDocs(l); return l.length; };
   c.redeReacoes = await orfaos('link_reacoes', 'postId', posts); c.redeComentarios = await orfaos('link_comentarios', 'postId', posts);
   c.redeMembros = await orfaos('link_membros', 'grupoId', grupos); c.redeCandidaturas = await orfaos('link_candidaturas', 'vagaId', vagas);
+  // 9.14: as validações que outras pessoas deram a quem já apagou a conta
+  { const s = await db.collection('link_validacoes').get(), l = s.docs.filter(d => saiu(d.get('alvo')) || saiu(d.get('uid'))).map(d => d.ref); await apagarDocs(l); c.validacoesSoltas = l.length; }
   const vs = await db.collection('link_visitas').where('em', '<', lim).get(); c.visitasAntigas = vs.size; await apagarDocs(vs.docs.map(d => d.ref)); }
 
 // 4d. Estudo (0.14): respostas e votos de dúvidas ou respostas apagadas, inscrições de sessões apagadas,

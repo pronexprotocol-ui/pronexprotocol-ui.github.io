@@ -68,7 +68,7 @@ async function abrir(browser, tam, nome) {
   const page = await ctx.newPage();
   page.on('pageerror', e => erros.push(`[${nome}] ${e.message}`));
   const registo = []; page.on('console', m => { registo.push(new Date().toISOString().slice(11, 19) + ' ' + m.type() + ' ' + m.text().slice(0, 3200)); if (registo.length > 40) registo.shift(); }); page._registo = registo;
-  page.on('console', m => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|ERR_|net::/.test(t)) erros.push(`[${nome}] ${t.slice(0, 300)}`); if (/escrita recusada|leitura de/.test(t)) erros.push(`[${nome}] ${t.slice(0, 1500)}`);
+  page.on('console', m => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|ERR_|net::/.test(t)) erros.push(`[${nome}] ${t.slice(0, 300)}`); if (/escrita recusada|leitura de|não apagado/.test(t)) erros.push(`[${nome}] ${t.slice(0, 1500)}`);
     // uma recusa por ritmo que o reenvio automático resolveu (11 s depois) não é um problema: sai da lista
     const re = /reenvio aceite (.+)$/.exec(t); if (re) { const ks = re[1].split('|'); for (let i = erros.length - 1; i >= 0; i--) if (erros[i].startsWith(`[${nome}]`) && /escrita recusada/.test(erros[i]) && ks.every(k => erros[i].includes(k))) { erros.splice(i, 1); break; } } });
   // as Definições e a Conta estão dobradas por assunto: antes de cada toque abrem-se todas. Se entretanto chegarem dados e o ecrã se redesenhar, voltam a dobrar-se: abre-se e tenta-se outra vez
@@ -459,7 +459,9 @@ async function principal() {
     await nav(rui.page, 'Conversas', true);
 
     // ---------- 9.14: sessões com o sítio reservado, ligações, bloqueios e o que a moderação esconde ----------
-    ok(await ana.page.evaluate(() => Nuvem.regras14()), '9.14: a app reconhece as regras novas do servidor');
+    const novas = await ana.page.evaluate(() => Nuvem.regras14());   // com as regras antigas (antes de o Kaizer as publicar), a app tem de funcionar como antes
+    ok(novas, '9.14: a app reconhece as regras novas do servidor');
+    if (novas) {
     const ses = await prof.page.evaluate(() => Loja.marcarSessao({ titulo: 'Revisões para o teste', area: 'mat', quando: Date.now() + 3 * 864e5, duracao: 60, formato: 'escola', onde: 'Biblioteca, mesa 3', lugares: 6, texto: '' }));
     ok(ses.ok && await ate(async () => { const d = await lerDoc('link_sessoes/' + ses.id); return !!d && d.fields.onde.stringValue === ''; }, 30000) && ((await lerDoc('link_sessoesonde/' + ses.id)) || { fields: { onde: {} } }).fields.onde.stringValue === 'Biblioteca, mesa 3', '9.14: a sessão fica no servidor sem o sítio, e o sítio à parte');
     const vejoSes = pg => ate(() => pg.evaluate(id => { if (!Loja.sessao(id)) { Nuvem.carregarRede(true); return false; } return true; }, ses.id), 60000);
@@ -480,6 +482,13 @@ async function principal() {
     ok(await ate(() => ana.page.evaluate(() => { Nuvem.est.lerMural(); return DB.est.mural.some(p => p.id === 'esc1'); }), 40000) && await ana.page.evaluate(() => !Loja.muralVisivel().some(p => p.id === 'esc1') && !DB.est.mural.some(p => p.texto === 'O texto que estava escondido')), '9.14: as outras pessoas não o recebem');
     ok(await ate(() => adm.page.evaluate(async () => { await Nuvem.est.lerDenuncias(); return (Loja.denunciasEst() || []).some(g => g.k === 'posts/esc1' && g.texto === 'O texto que estava escondido' && g.oculto); }), 40000), '9.14: a denúncia de Estudar aparece na moderação, com o texto');
     ok(await adm.page.evaluate(async () => (await Loja.moderarEst('posts/esc1', 'manter')).ok) && await ate(async () => { const p = (await lista('posts')).find(x => x.id === 'esc1'); return !!p && p.oculto === false && p.text === 'O texto que estava escondido'; }, 15000) && !(await lista('denuncias')).some(d => d.id === 'de1'), '9.14: voltar a mostrar repõe o texto e resolve a denúncia');
+    } else {
+      const s = await prof.page.evaluate(() => Loja.marcarSessao({ titulo: 'Revisões para o teste', area: 'mat', quando: Date.now() + 3 * 864e5, duracao: 60, formato: 'escola', onde: 'Biblioteca, mesa 3', lugares: 6, texto: '' }));
+      ok(s.ok && await ate(async () => { const d = await lerDoc('link_sessoes/' + s.id); return !!d && d.fields.onde.stringValue === 'Biblioteca, mesa 3'; }, 30000), 'regras antigas: a sessão guarda-se como na versão anterior');
+      await ate(() => ana.page.evaluate(id => { if (!Loja.sessao(id)) { Nuvem.carregarRede(true); return false; } return true; }, s.id), 60000);
+      await ana.page.evaluate(id => Loja.inscrever(id), s.id);
+      ok(await ate(async () => (await lista('link_inscricoes')).some(i => i.sessaoId === s.id && i.uid === uAna && !i.lugar), 30000) && await ana.page.evaluate(id => Loja.ondeSessao(id) === 'Biblioteca, mesa 3', s.id), 'regras antigas: inscrever-se funciona e mostra o sítio');
+    }
     // bloquear com um trabalho a decorrer: conta logo, nos dois lados, e o trabalho continua a poder andar
     await rui.page.waitForTimeout(11000); await rui.page.evaluate(u => Loja.bloquear(u), uAna);
     const temBloq = async (c, campo) => { const d = await lerDoc(c); return !!d && JSON.stringify((d.fields || {})[campo] || {}).includes(uAna); };
@@ -518,7 +527,8 @@ async function principal() {
     const apagou = await ana.page.evaluate(() => { DB.pedidos.filter(p => ['em_curso', 'entregue'].includes(p.estado)).forEach(p => { if (p.uid === DB.eu) Loja.cancelarPedido(p.id, 'Vou sair da app.'); else Loja.desistir(p.id, 'Vou sair da app.'); }); return new Promise(r => setTimeout(() => r(Loja.apagarConta()), 9000)); });
     ok(apagou && apagou.ok && await ate(async () => !(await lerDoc('link_pessoas/' + uAna)), 60000), 'a Ana apaga os dados dos Trabalhos' + (apagou && apagou.erro ? ': ' + apagou.erro : ''));
     ok(await ate(async () => { const m = await lista('link_conversas/' + cdm + '/msgs'); return m.length > 0 && m.every(x => x.uid === uRui); }, 30000), '9.14: na conversa ficam as mensagens do Rui e saem as da Ana');
-    ok(await ate(async () => !!(await lerDoc('contasapagadas/' + uAna)), 15000), '9.14: fica só o dia em que apagou');
+    ok(!novas || await ate(async () => !!(await lerDoc('contasapagadas/' + uAna)), 15000), '9.14: fica só o dia em que apagou');
+    ok(!(await lista('link_posts')).some(x => x.uid === uAna) && !(await lista('link_pecas')).some(x => x.uid === uAna) && !(await lista('link_avisos')).some(x => x.para === uAna) && !(await lerDoc('link_privado/' + uAna)), 'as publicações, as peças, os avisos e as preferências da Ana saíram todos');
   } finally { await browser.close(); servidor.close(); }
   console.log(erros.length ? '\nPROBLEMAS:\n' + erros.join('\n') : '\nPronex_Link: ensaio sem erros.');
   if (erros.length && process.env.GITHUB_ACTIONS) console.log('::error title=Freelancer com contas::' + erros.join('%0A').replace(/\r?\n/g, '%0A').slice(0, 1500));

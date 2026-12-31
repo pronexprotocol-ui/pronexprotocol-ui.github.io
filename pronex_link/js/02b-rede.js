@@ -296,12 +296,13 @@ Object.assign(Loja, (function () {
   }
 
   // Ao apagar a conta: sai tudo o que era desta pessoa na rede.
+  // Com conta, as reações e as validações que outras pessoas fizeram não são minhas para apagar (o servidor recusa): saem na limpeza diária, com o que apaguei.
   function limparRede(u) {
     DB.posts = DB.posts.filter(p => p.uid !== u); const ids = new Set(DB.posts.map(p => p.id));
     DB.comentarios = DB.comentarios.filter(c => c.uid !== u && ids.has(c.postId));
-    DB.reacoes = DB.reacoes.filter(r => r.uid !== u && ids.has(r.postId));
+    DB.reacoes = DB.reacoes.filter(r => r.uid !== u && (nuvem() || ids.has(r.postId)));
     DB.ligacoes = DB.ligacoes.filter(l => !l.uids.includes(u));
-    DB.validacoes = DB.validacoes.filter(v => v.uid !== u && v.alvo !== u);
+    DB.validacoes = DB.validacoes.filter(v => v.uid !== u && (nuvem() || v.alvo !== u));
     DB.testemunhos = DB.testemunhos.filter(t => t.uid !== u && t.alvo !== u);
     DB.visitas = DB.visitas.filter(v => v.uid !== u && v.alvo !== u);
     DB.membros = DB.membros.filter(m => m.uid !== u);

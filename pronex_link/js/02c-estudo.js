@@ -239,7 +239,7 @@ Object.assign(Loja, (function () {
     const minhas = new Set(DB.duvidas.filter(d => d.uid === u).map(d => d.id));
     DB.duvidas = DB.duvidas.filter(d => d.uid !== u);
     DB.respostas = DB.respostas.filter(r => r.uid !== u && !minhas.has(r.duvidaId));
-    DB.votos = DB.votos.filter(v => v.uid !== u && resposta(v.respostaId));
+    DB.votos = DB.votos.filter(v => v.uid !== u && (nuvem() || resposta(v.respostaId)));
     const ses = new Set(DB.sessoes.filter(s => s.uid === u).map(s => s.id));
     DB.sessoes = DB.sessoes.filter(s => s.uid !== u);
     const lug = new Set(DB.inscricoes.filter(i => i.uid === u && i.lugar).map(i => i.lugar));

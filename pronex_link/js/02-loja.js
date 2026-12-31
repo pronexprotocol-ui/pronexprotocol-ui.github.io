@@ -643,8 +643,7 @@ const Loja = (function () {
     Object.values(DB.bloqueios).forEach(l => { const i = l.indexOf(u); if (i >= 0) l.splice(i, 1); });
     delete DB.pessoas[u];
     if (DB.minha === u) DB.minha = '';
-    if (comConta()) Nuvem.contaApagada();
-    DB.eu = ''; gravar(); return { ok: true };
+    DB.eu = ''; if (comConta()) Nuvem.apagarMinhaConta(); else gravar(); return { ok: true };
   }
 
   return { iniciar, repor, semEspaco: () => semEspaco,

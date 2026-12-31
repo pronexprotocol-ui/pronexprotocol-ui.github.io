@@ -318,6 +318,7 @@ console.log('Limpeza: tudo certo.');
   await db.doc('link_inscricoes/s1_lkB').set({ id: 's1_lkB', sessaoId: 's1', dono: 'lkA', uid: 'lkB', em: Date.now() });
   await db.doc('link_lugares/solto').set({ id: 'solto', sessaoId: 's1' }); await db.doc('link_sessoesonde/apagada').set({ id: 'apagada', uid: 'lkA', onde: 'x' });
   await db.doc('link_ligacoes/lkA_lkB').set({ id: 'lkA_lkB', uids: ['lkA', 'lkB'], de: 'lkA', estado: 'aceite', em: 1 }); await db.doc('link_ligacoes/lkA_lkC').set({ id: 'lkA_lkC', uids: ['lkA', 'lkC'], de: 'lkA', estado: 'pendente', em: 1 });
+  await db.doc('link_validacoes/v1').set({ alvo: 'lkPediu', uid: 'lkA', area: 'mat' }); await db.doc('link_validacoes/v2').set({ alvo: 'lkB', uid: 'lkA', area: 'mat' });
   await db.doc('link_denuncias/dAb').set({ estado: 'aberta', em: 1 }); await db.doc('link_denuncias/dRe').set({ estado: 'resolvida', em: 1 });
   for (const [k, em] of [['dAb', 1], ['dRe', 1], ['dFoi', Date.now()]]) await db.doc('link_provas/' + k).set({ cid: 'cvViva', msgs: [], em });
   let l = run('link-limpeza.mjs');
@@ -327,12 +328,13 @@ console.log('Limpeza: tudo certo.');
   const lugar = (await le('link_inscricoes/s1_lkB')).lugar; assert.ok(lugar); assert.deepEqual(await le('link_lugares/' + lugar), { id: lugar, sessaoId: 's1' }); assert.equal(await ha1('link_lugares/solto'), false);
   assert.deepEqual((await le('link_stats/ligacoes')).n, { lkA: 1, lkB: 1 });
   assert.deepEqual(await Promise.all(['dAb', 'dRe', 'dFoi'].map((k) => ha1('link_provas/' + k))), [true, false, false]);
+  assert.deepEqual(await Promise.all(['v1', 'v2'].map((k) => ha1('link_validacoes/' + k))), [false, true]);
   l = run('link-limpeza.mjs');
   assert.match(l, /sitiosArrumados 0/, l); assert.match(l, /lugaresCriados 0/, l); assert.equal((await le('link_inscricoes/s1_lkB')).lugar, lugar, 'correr outra vez não muda nada');
   // travão: se quase todas as conversas parecessem de contas apagadas, não se apaga nenhuma
   for (let i = 0; i < 30; i++) { await db.doc('link_conversas/cvT' + i).set({ id: 'cvT' + i, pedidoId: 'p', uids: ['lkA', 'nao' + i] }); await db.doc('link_conversas/cvT' + i + '/msgs/x').set(M('x', 'nao' + i)); }
   run('link-limpeza.mjs'); assert.equal(await ha1('link_conversas/cvT3/msgs/x'), true);
-  for (const c of ['link_pessoas', 'link_sessoes', 'link_sessoesonde', 'link_lugares', 'link_inscricoes', 'link_ligacoes', 'link_denuncias', 'link_provas', 'contasapagadas']) for (const d of (await db.collection(c).get()).docs) await d.ref.delete();
+  for (const c of ['link_pessoas', 'link_sessoes', 'link_sessoesonde', 'link_lugares', 'link_inscricoes', 'link_ligacoes', 'link_denuncias', 'link_provas', 'link_validacoes', 'contasapagadas']) for (const d of (await db.collection(c).get()).docs) await d.ref.delete();
   for (const d of (await db.collection('link_conversas').get()).docs) await db.recursiveDelete(d.ref);
   for (const u of ['lkA', 'lkB', 'lkSoEstudo', 'lkPediu']) await getAuth().deleteUser(u);
   console.log('Limpeza de Trabalhos: tudo certo.');
