@@ -13,6 +13,7 @@ Pontos 348 a 354, 356, 358, 359, 360 e 362 da segunda lista. Traz regras novas d
 - **Um só filtro de insultos** (`pxInsulto`, em `comum/pronex.js`), com mais expressões e sem travar palavras normais. Ensaio novo: `filtro.mjs`.
 - **Por dentro:** a política de segurança das páginas ficou mais apertada, a análise de código do GitHub usa uma versão fixa, saiu das regras a folga para a app 1.7 e repor uma cópia de segurança não traz de volta contas entretanto apagadas.
 - Corrigido: um aviso enviado à segunda tentativa seguia outra vez no envio seguinte, e esse era recusado.
+- Corrigido: apagar os dados dos Trabalhos podia ficar a meio, por exemplo quando outra pessoa tinha reagido a uma publicação. Agora vai aos poucos e acaba sempre; o `link-e2e.mjs` passou a ensaiá-lo.
 - As duas páginas de privacidade dizem o que mudou. **Dados:** nada muda de nome nem sai; as sessões ganham `link_sessoesonde` e `link_lugares`.
 
 ## site-v9.13.1 · 31-12-2026 · dois defeitos corrigidos (Study 9.13.1, Freelancer 9.13.1)
