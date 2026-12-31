@@ -1,0 +1,64 @@
+# 62 perguntas novas feitas ao Nex a 31-12-2026 (9.13). Falhou 28: são os pontos 241 a 259 da lista.
+# Uma pergunta por linha. Correm com: node exame.mjs nex     As que passarem a ter resposta certa mudam-se para nex-perguntas.txt, com o que a resposta tem de dizer.
+pq e que esquecemos as coisas
+o k é a sinapse
+psicologia da memoria resumo
+faz-me um resumo de psicologia
+resume os lusíadas em 5 linhas
+quantos cantos têm os lusíadas
+quem escreveu a mensagem
+quando nasceu fernando pessoa
+o que é o heterónimo ricardo reis
+diferença entre caeiro e campos
+o que é o autismo
+o que é a phda
+quanto é 20% de 350
+quanto é 3/4 de 60
+se o iva é 23% e o preço é 50 quanto pago
+calcula 15% de desconto em 80 euros
+resolve x + 5 = 12
+o que é um juro composto
+como se calcula a mediana
+desvio padrão de 2 4 6
+traduz para inglês: eu gosto de estudar à noite
+como se diz saudade em inglês
+corrige esta frase: he go to school yesterday
+past simple de buy
+diferença entre make e do
+quando uso a crase
+à ou há
+porque ou por que
+o que é uma oração subordinada adjetiva
+analisa a frase o gato comeu o peixe
+quem pintou a mona lisa
+o que é o impressionismo
+em que século foi o barroco
+diferença entre gótico e românico
+o que é a fotossíntese
+como faço um cubo no blender
+atalho para duplicar no blender
+porque é que o meu render sai preto
+o meu bevel ficou torto
+erro indexerror list index out of range
+como faço um for em python que conta de 1 a 10
+o que é a perspetiva com dois pontos de fuga
+que lápis uso para sombras
+como sair de um grupo de estudo
+como criar um grupo
+onde estão as minhas mensagens
+como apago uma publicação
+como denuncio alguém
+quanto custa um site
+como falo com o kaizer
+tenho exame daqui a 2 semanas de filosofia
+não consigo concentrar-me
+quero desistir da escola
+odeio matemática
+conta-me uma piada
+és uma inteligência artificial?
+que horas são
+e o segundo?
+dá outro exemplo
+não percebi
+faz-me 5 perguntas sobre kant
+qual é a capital de frança

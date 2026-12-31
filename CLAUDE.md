@@ -17,6 +17,10 @@ Como se cumpre:
 - `.github/pronex/app/preservacao.mjs` abre a versão atual por cima de dados de versões anteriores (`app/dados-antigos/`) e falha se faltar algum registo. Corre nos testes; sem passar não se publica. Ao lançar uma versão que mude o formato dos dados, junta-se um ficheiro novo a `dados-antigos/` com dados da versão anterior.
 - `js/guarda.js` (igual no Study e no Freelancer, primeiro script a correr) guarda no aparelho uma cópia dos dados antes de cada versão nova.
 
+## Fazer uma atualização (31-12-2026)
+O método está em `METODO.md` e corre por um só comando: `node fonte/_nao-publicar/metodo.mjs` (`estado`, `comecar`, `construir`, `ensaiar`, `enviar`, `publicar`).
+`publicar` só avança com as palavras que o Kaizer escreveu para essa versão. Os pontos por fazer estão no documento privado dele. Para procurar pontos novos: `.github/pronex/app/exame.mjs`.
+
 ## Como a app está feita
 - A PRONEX é uma só app com um só menu (Início, Estudar, Trabalhos, Comunidade, Perfil). O mapa está em `ESTRUTURA.md`. Site, Estudar e Trabalhos são tratados em conjunto: cada alteração é feita e testada nos três, no telemóvel, no tablet e no computador, em claro e em escuro.
 - **O menu está num só sítio:** `comum/menu.js`. O site escreve-o ao construir e as apps desenham-no ao abrir. A pesquisa é `comum/procurar.js`, a abertura é `comum/abertura.js`, o estilo é `comum/estilo.css` (tudo) e `comum/pronex.css` (as duas apps).
