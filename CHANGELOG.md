@@ -3,7 +3,7 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
-## site-v9.14 · POR-PUBLICAR · conversas, bloqueios e sessões de estudo mais protegidos (Study 9.14.0, Freelancer 9.14.0)
+## site-v9.14 · 31-12-2026 · conversas, bloqueios e sessões de estudo mais protegidos (Study 9.14.0, Freelancer 9.14.0)
 Pontos 348 a 354, 356, 358, 359, 360 e 362 da segunda lista. Traz regras novas do servidor, que se publicam depois da app: até lá, a 9.14 porta-se como a 9.13 no que depende delas (`Nuvem.regras14()`).
 - **Bloquear conta logo.** Já se pode bloquear alguém com um trabalho a decorrer: as mensagens param, o trabalho não acaba sozinho e a moderação recebe um aviso para ajudar. A lista é uma só, para Estudar e para Trabalhos; as duas que havia juntam-se, sem desbloquear ninguém.
 - **Sessões de estudo.** O sítio certo e os nomes de quem vai só os vê quem se inscreveu e quem a marcou. Os outros veem quantos lugares sobram. As sessões já marcadas passam para o formato novo na limpeza diária.
