@@ -6,7 +6,7 @@ import { ligar } from './comum.mjs';
 
 const { app, db } = ligar();
 const DIA = 864e5, agora = Date.now();
-let saiu = () => false;   // quem apagou a conta (definido em 2b)
+let saiu = () => false, contasVivas = null, pessoasIds = [];   // quem apagou a conta (definido em 2b)
 const c = { avisosAntigos: 0, conversasCanceladas: 0, mensagens: 0, vistosSoltos: 0, cotasAntigas: 0 };
 
 async function apagarDocs(refs) {
@@ -34,6 +34,7 @@ for (const cv of conversas) {
 { const vivos = new Set((await db.collection('link_pessoas').select().get()).docs.map(d => d.id)), pediram = new Set((await db.collection('contasapagadas').get()).docs.filter(d => d.get('trabalhos')).map(d => d.id));
   let contas = null;
   if (!process.env.FIRESTORE_EMULATOR_HOST || process.env.FIREBASE_AUTH_EMULATOR_HOST) try { contas = new Set(); let p; do { const r = await getAuth(app).listUsers(1000, p); r.users.forEach(u => contas.add(u.uid)); p = r.pageToken; } while (p); if (!contas.size) contas = null; } catch (e) { contas = null; }
+  contasVivas = contas; pessoasIds = [...vivos];
   saiu = u => !!u && !vivos.has(u) && (pediram.has(u) || (contas !== null && !contas.has(u)));
   const tocadas = conversas.filter(d => !cancelados.has(d.data().pedidoId) && (d.data().uids || []).some(saiu));
   // Travão: se mais de metade das conversas parecesse órfã, alguma das listas não veio inteira. Para sem apagar nada.
@@ -44,6 +45,29 @@ for (const cv of conversas) {
     c.mensagens += saem.length; await apagarDocs(saem.map(m => m.ref));
     if (foram.length === uids.length) { await d.ref.delete(); cancelados.add(d.data().pedidoId || d.id); c.conversasSemNinguem = (c.conversasSemNinguem || 0) + 1; }
   } }
+
+// 2c. 9.15: quem apagou a conta em Estudar apaga também o que tem em Trabalhos. A app tira logo o perfil e escreve o dia (contasapagadas);
+// o resto sai aqui, na corrida seguinte. Só se procura por quem apagou nos últimos 7 dias. Serve também de rede para o que a app não tenha conseguido apagar.
+// Ficam os trabalhos concluídos (sem nome, porque são também da outra pessoa) e as denúncias, até ao prazo delas.
+{ const lim = agora - 7 * DIA, foram = (await db.collection('contasapagadas').get()).docs.filter(d => { const t = d.get('trabalhos'); return t && t.toMillis && t.toMillis() > lim && saiu(d.id); }).map(d => d.id);
+  c.contasSaidas = foram.length; c.restosApagados = 0;
+  const sai = async q => { const s = await q.get(); c.restosApagados += s.size; await apagarDocs(s.docs.map(d => d.ref)); };
+  for (const u of foram) {
+    for (const col of ['pecas', 'propostas', 'perguntas', 'posts', 'comentarios', 'reacoes', 'testemunhos', 'visitas', 'membros', 'vagas', 'candidaturas', 'duvidas', 'respostas', 'votos', 'sessoes', 'sessoesonde', 'inscricoes', 'vistos', 'validacoes']) await sai(db.collection('link_' + col).where('uid', '==', u));
+    for (const col of ['testemunhos', 'visitas', 'validacoes']) await sai(db.collection('link_' + col).where('alvo', '==', u));
+    for (const [col, k] of [['avisos', 'para'], ['recs', 'de'], ['recs', 'para'], ['vistos', 'para']]) await sai(db.collection('link_' + col).where(k, '==', u));
+    await sai(db.collection('link_ligacoes').where('uids', 'array-contains', u));
+    await apagarDocs((await db.collection('link_pedidos').where('uid', '==', u).get()).docs.filter(d => ['aberto', 'cancelado'].includes(d.get('estado'))).map(d => d.ref));
+    for (const g of (await db.collection('link_grupos').where('uid', '==', u).get()).docs) if ((await db.collection('link_membros').where('grupoId', '==', g.id).limit(1).get()).empty) await g.ref.delete();
+    for (const sala of await db.collection('link_salas').listDocuments()) await sai(sala.collection('msgs').where('uid', '==', u));
+    for (const col of ['link_sus/', 'link_pedidosprof/']) await db.doc(col + u).delete();
+  }
+  // Perfis que ficaram de contas apagadas antes da 9.15: só se contam. Apagá-los é uma decisão do Kaizer.
+  if (contasVivas) c.perfisSemConta = pessoasIds.filter(u => !contasVivas.has(u)).length; }
+
+// 2d. 9.15: denúncias já tratadas e ações dos moderadores com mais de 12 meses, como diz a página de privacidade.
+{ const ano = agora - 365 * DIA, dn = (await db.collection('link_denuncias').where('em', '<', ano).get()).docs.filter(d => d.get('estado') !== 'aberta').map(d => d.ref), md = (await db.collection('link_moderacao').where('em', '<', new Date(ano)).get()).docs.map(d => d.ref);
+  c.denunciasAntigas = dn.length; c.moderacaoAntiga = md.length; await apagarDocs(dn); await apagarDocs(md); }
 
 // 3. «Vistos» de conversas que já não existem.
 { const ids = new Set(conversas.map(d => d.id)); cancelados.size && conversas.filter(d => cancelados.has(d.data().pedidoId)).forEach(d => ids.delete(d.id));

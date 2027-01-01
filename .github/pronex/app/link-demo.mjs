@@ -20,6 +20,7 @@ const servidor = createServer(async (req, res) => {
   if (p === '/favicon.ico') { res.writeHead(200, { 'content-type': 'image/x-icon' }); res.end(await readFile(new URL('../../../fonte/favicon.ico', import.meta.url))); return; }
   if (p === '/config.js') { res.writeHead(200, { 'content-type': TIPOS['.js'] }); res.end('/* ensaio sem servidor */'); return; }
   if (/^\/pronex\/disc\/[a-z_]+\.json$/.test(p) && existsSync(path.join(APP, '..', p))) { res.writeHead(200, { 'content-type': 'application/json' }); res.end(await readFile(path.join(APP, '..', p))); return; }   // a pesquisa também lê o índice das aulas
+  if (/^\/pronex\/(legal|css|fontes|icons|img)\//.test(p) && !p.includes('..') && existsSync(path.join(APP, '..', p))) { res.writeHead(200, { 'content-type': TIPOS[path.extname(p)] || 'application/octet-stream' }); res.end(await readFile(path.join(APP, '..', p))); return; }   // 9.15: as páginas legais são as mesmas para a app toda
   const f = path.join(APP, p.startsWith('/comum/') ? '..' : '', p);   // comum/ (peças, ícones, estilo) fica ao lado das apps
   if (!f.startsWith(p.startsWith('/comum/') ? path.join(APP, '../comum') : APP) || !existsSync(f)) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); res.end(await readFile(f));
@@ -573,7 +574,9 @@ await perfTab('defs'); await p.click('[data-le="d"]');
 await p.click('[data-a="sus"]'); for (let i = 0; i < 10; i++) await p.check(`input[name="sus${i}"][value="${i % 2 === 0 ? 5 : 1}"]`);
 await p.click('#f-sus .btn'); ok(await p.isVisible('#toast:has-text("100 em 100")'), 'questionário SUS dá a nota de 0 a 100');
 ok(await p.evaluate(() => notaSUS([3, 3, 3, 3, 3, 3, 3, 3, 3, 3]) === 50 && notaSUS([1, 2]) === null), 'fórmula do SUS');
-await p.click('[data-a="privacidade"]'); ok(await p.isVisible('.priv h3:has-text("Durante quanto tempo")'), 'política de privacidade com o mapa de dados'); await p.keyboard.press('Escape');
+await p.click('[data-a="privacidade"]'); await p.waitForURL(/\/pronex\/legal\/privacidade\.html#trabalhos$/); await p.waitForSelector('#trabalhos[open] dt:has-text("Durante quanto tempo")');
+ok(await p.locator('.partes details').count() >= 20 && await p.locator('.partes details[open]').count() === 1, '9.15: a privacidade é uma só página e abre na parte de Trabalhos');
+await p.click('.topo .voltar'); await p.waitForSelector('#vista > *', { timeout: 15000 }).catch(() => {}); ok(!/\/legal\//.test(p.url()) && /#perfil/.test(p.url()) && await p.locator('#vista').count() === 1, '«Voltar» leva outra vez a Trabalhos');
 ok(await p.evaluate(() => Loja.uso().some(x => x.id.endsWith('_publicar')) && Loja.uso().every(x => !/uid|ex_/.test(JSON.stringify(x)))), 'contagens de uso sem quem fez');
 // zonas de toque: botões e campos visíveis com pelo menos 44 px de altura (ou de largura, nos ícones redondos)
 {

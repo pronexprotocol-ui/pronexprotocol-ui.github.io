@@ -339,5 +339,7 @@ var HISTSRV=false,SYNCWAIT=Date.now();
 const NEX=(pose,size,gesto)=>pxNex(pose,size||96,(size||96)>=110,gesto);
 
 
-const LEGAL={v:'1.4',data:'6 de novembro de 2026'};
+/* 9.15: uma só página de privacidade para a app toda (legal/privacidade.html). O uso dos dados não mudou: quem aceitou a 1.4 não aceita outra vez (`ok`).
+   Se um dia mudar, sobe-se `v` e deixa-se em `ok` só a nova. */
+const LEGAL={v:'2.0',data:'janeiro de 2027',ok:['1.4','2.0']};
 const LEGAL_BASE=IS_APP?'legal/':'https://pronexprotocol-ui.github.io/pronex_study/legal/';

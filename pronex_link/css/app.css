@@ -415,7 +415,6 @@ details.recolher[open] summary{margin-bottom:8px}
 .sus{border:0;padding:0;margin:0 0 6px}.sus legend{padding:0;margin-bottom:6px;font-weight:500}.sus-o{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .sus-o label{position:relative}.sus-o input{position:absolute;opacity:0;inset:0;margin:0}.sus-o span{display:grid;place-items:center;min-height:44px;border-radius:10px;border:1px solid var(--line2);font-weight:600}
 .sus-o input:checked+span{background:var(--acc,#2A49D8);border-color:transparent;color:#fff}.sus-o input:focus-visible+span{outline:2px solid var(--acc,#2A49D8);outline-offset:2px}
-.priv h3{margin:14px 0 4px;font-size:15px}.priv p{margin:0;line-height:1.55}
 .img-poupada{min-height:44px;width:100%;border-radius:10px;border:1px dashed var(--line2);background:none;color:var(--muted);font:inherit;cursor:pointer}
 .festa{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:80}
 .festa-c{position:relative;display:grid;place-items:center}.festa-c b{padding:12px 20px;border-radius:999px;background:var(--surface);border:1px solid var(--line2);font-size:16px;animation:festa-b 2.2s ease forwards}

@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../pronex_study');
-const pagina = readFileSync(path.join(APP, 'index.html'), 'utf8'), ordem = [...pagina.matchAll(/src="(js\/[^"?]+\.js)(?:\?v=[\d.]+)?"/g)].map(m => m[1]).concat((/data-js="([^"]+)"/.exec(pagina) || ['', ''])[1].split(' ').filter(f => f.startsWith('js/')));   // 9.11: e o que se descarrega a seguir ao primeiro ecrã
+const pagina = readFileSync(path.join(APP, 'index.html'), 'utf8'), ordem = [...pagina.matchAll(/src="(js\/[^"?]+\.js)(?:\?v=[\d.]+)?"/g)].map(m => m[1]).concat((/data-js="([^"]+)"/.exec(pagina) || ['', ''])[1].split(' ').filter(f => f.startsWith('js/'))).concat('js/nex-mais.js');   // 9.11: e o que se descarrega a seguir ao primeiro ecrã; 9.15: as respostas escritas do Nex, na primeira pergunta
 const partes = [], inicio = [];
 let linha = 1;
 for (const f of ordem.concat('sw.js')) {

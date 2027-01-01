@@ -337,6 +337,9 @@ async function principal() {
     passo('a segunda pessoa no mesmo dispositivo vê os termos e consegue publicar');
 
     console.log('Apagar a conta');
+    // 9.15: quem tem um trabalho a decorrer não apaga a conta sem o acabar; sem trabalhos, sai também o perfil de Trabalhos
+    await escrever('link_pessoas/' + uidE, { uid: uidE, nome: 'Eva', tipo: 'aluno', criadoEm: 1 });
+    await escrever('link_pedidos/pdEva', { id: 'pdEva', uid: uidE, estado: 'em_curso', freelancerUid: 'outra', oculto: false });
     await dana.page.evaluate(() => { go('profile'); profTab = 'defs'; renderProfile(); });
     // 9.0: as Definições são uma lista de temas; abre-se o tema onde está o botão
     await dana.page.evaluate(() => { const c = document.querySelector('#x8-s-del').closest('.dob'); if (c && c.lastChild.hidden) c.querySelector('.dob-b').click(); });
@@ -344,9 +347,17 @@ async function principal() {
     await dana.page.fill('#x8-del-t', 'APAGAR');
     await dana.page.fill('#x8-del-p', 'Palavra-passe-1234');
     await dana.page.click('#x8-del-go');
+    await dana.page.getByText('Tens 1 trabalho a decorrer').first().waitFor({ timeout: 15000 });
+    assert(await lerDoc('perfis/' + uidE), 'com um trabalho a decorrer, nada se apaga');
+    await escrever('link_pedidos/pdEva', { id: 'pdEva', uid: uidE, estado: 'concluido', freelancerUid: 'outra', oculto: false });
+    passo('com um trabalho a decorrer, a app explica porque não apaga a conta');
+    await dana.page.fill('#x8-del-t', 'APAGAR'); await dana.page.fill('#x8-del-p', 'Palavra-passe-1234');
+    await dana.page.click('#x8-del-go');
     await dana.page.getByText('Conta apagada').first().waitFor({ timeout: 30000 });
     assert.equal(await lerDoc('perfis/' + uidE), null, 'o perfil devia desaparecer');
     assert.equal(await lerDoc('consent/' + uidE), null);
+    assert.equal(await lerDoc('link_pessoas/' + uidE), null, 'o perfil de Trabalhos também sai');
+    assert((await lerDoc('contasapagadas/' + uidE))?.fields?.trabalhos, 'fica o dia, para a limpeza tirar o resto');
     const textoPosts = JSON.stringify(await jr(docUrl('posts') + '?pageSize=50'));
     assert(!textoPosts.includes('Publicação da Eva'), 'a publicação devia desaparecer');
     passo('apagar a conta remove o perfil, a aceitação e as publicações');

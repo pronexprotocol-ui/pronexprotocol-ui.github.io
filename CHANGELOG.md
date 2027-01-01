@@ -3,6 +3,16 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.15 · POR-PUBLICAR · o Nex acerta mais e uma só página de privacidade (Study 9.15.0, Freelancer 9.15.0)
+Pontos 218, 219, 241 a 259, 302, 303 e 361 da segunda lista. Não precisa de regras novas do servidor.
+- **Uma só página de privacidade** (`pronex_study/legal/privacidade.html`, versão 2.0) para a conta, Estudar, Trabalhos, Comunidade, mensagens e avisos, com as partes por assunto. Os termos (2.0), as regras da comunidade (2.0) e as licenças (1.5) têm o mesmo desenho (`legal.css`, `legal.js`). A política que havia dentro de Trabalhos saiu: o botão abre esta. Quem aceitou a versão 1.4 não volta a ser perguntado (`LEGAL.ok`).
+- **Apagar a conta** em Estudar apaga também o perfil de Trabalhos e o que lá é só da pessoa. Com trabalhos a decorrer, a app pede primeiro para os acabar ou cancelar. A limpeza diária acaba o que ficar a meio.
+- **O Nex** tem respostas escritas (`js/nex-mais.js`, que se descarrega na primeira pergunta): 52 dúvidas da língua, 40 pares de palavras inglesas, 34 primeiros passos e 27 avarias de Blender, Python e Desenho, 74 autores, contas com passos (frações, descontos, IVA, percentagens, equações do 1.º e do 2.º grau, desvio padrão, moda) e palavras soltas com o dicionário da app. Não traduz nem corrige frases: diz porquê e mostra a regra. O que falha procura-se também nos casos reais.
+- **Contactos de apoio:** entrou a linha 1411, em Estudar e em Trabalhos.
+- **Fim de um treino:** «Acertaste 5 de 13», com o que falhou. Abaixo de 60 % não há estrelas. O gesto do Nex numa resposta errada explica em vez de festejar.
+- Os dados de quem usa ficam como estavam: nenhuma chave, campo ou coleção mudou de nome. Entra a coleção `contasapagadas` (só o dia em que uma conta foi apagada).
+- Ensaios: `nex.mjs` passou de 215 para 281 perguntas; `treino.mjs` confirma que o resultado bate certo com as respostas.
+
 ## site-v9.14 · 31-12-2026 · conversas, bloqueios e sessões de estudo mais protegidos (Study 9.14.0, Freelancer 9.14.0)
 Pontos 348 a 354, 356, 358, 359, 360 e 362 da segunda lista. Traz regras novas do servidor, que se publicam depois da app: até lá, a 9.14 porta-se como a 9.13 no que depende delas (`Nuvem.regras14()`).
 - **Bloquear conta logo.** Já se pode bloquear alguém com um trabalho a decorrer: as mensagens param, o trabalho não acaba sozinho e a moderação recebe um aviso para ajudar. A lista é uma só, para Estudar e para Trabalhos; as duas que havia juntam-se, sem desbloquear ninguém.

@@ -95,7 +95,7 @@ como se calcula o irs => IRS
 juros compostos => juro
 diferença entre média e mediana => [Mm]ediana
 o que é a frequência relativa => frequ[êe]ncia|total
-como calculo uma percentagem => total|dividir
+como calculo uma percentagem => 0,20
 o que é a taxa de abstenção => absten
 o que é a maioria absoluta => maioria|metade
 2+2 => 4
@@ -219,7 +219,7 @@ qual é a raiz de 144 => = 12
 quero estudar python => t[óo]picos.*Come[çc]ar
 como citar uma fonte => cita
 quanto tempo falta para o meu teste => marcaste
-traduz casa para inglês => vocabul
+traduz casa para inglês => house, home
 gosto de ti => a seguir
 ângulos do triângulo => D[úu]vidas
 não percebo o cubismo => Cubismo
@@ -228,3 +228,70 @@ porque é que o céu é azul => luz
 para que servem os conectores => conector
 o que é o desvio padrão => m[ée]dia
 o que são os lobos frontais => frontal
+# 9.15: dúvidas da língua, contas com passos, avarias, primeiros passos, autores e ações da app
+o que é uma oração subordinada adjetiva => relativ
+Como faço um for em Python que conta de 1 a 10 => range\(1, 11\)
+Como faço um cubo no Blender => Shift A
+O meu bevel ficou torto => [Ee]scala
+o meu render sai preto => luz
+Quanto é 3/4 de 60 => 45
+15 % de desconto em 80 euros => 68
+quanto é o IVA de 100 euros => 23
+Resolve x + 5 = 12 => x = 7
+resolve 3(x - 2) = 2x + 1 => x = 7
+resolve x² - 5x + 6 = 0 => 2.*3
+Desvio padrão de 2 4 6 => 1,63
+como se calcula a mediana => ordem
+como se calcula o desvio padrão => m[ée]dia
+quando uso a crase => feminin
+porque ou por que => porqu[eê]
+qual é a diferença entre há e à => tempo
+devo escrever mandato ou mandado => mandado
+Diferença entre make e do => homework
+diferença entre say e tell => tell
+Corrige esta frase: he go to school yesterday => went
+traduz house => casa
+como se diz cão em inglês => dog
+Traduz para inglês: eu gosto de cães => frase
+Não consigo concentrar-me => minutos
+quero desistir da escola => 116 111
+quero morrer => 1411
+como apago uma publicação => três pontos
+como saio de um grupo => [Ss]air
+como falo com o Kaizer => WhatsApp
+és uma inteligência artificial => mat[ée]ria
+faz-me um resumo de Psicologia => temas
+Quando nasceu Fernando Pessoa => 1888
+onde nasceu Freud => Freiberg
+quando morreu Kant => 1804
+resolve x² - 5x + 6 = 0 => x = 2 ou x = 3
+2x - 3 = 7 => x = 5
+qual é o x em 3x + 1 = 10 => x = 3
+x/2 = 8 => x = 16
+x² + 4 = 0 => Sem solu
+7x = 2 => 2/7
+2(x+1) = 2x + 2 => Qualquer
+o que quer dizer although em português => .
+como se diz saudade em inglês => .
+traduz to run => correr
+como se diz casa em inglês => house
+como se diz escola em inglês => school
+como se diz livro em inglês => book
+como se diz feliz em inglês => happy
+como se diz correr em inglês => run
+traduz beautiful => bonito
+traduz bought => comprar
+traduz children => crian
+como se diz computadores em inglês => computer
+quem pintou a mona lisa => Leonardo
+odeio matemática => pequeno
+diferença entre since e for => quanto tempo
+houveram muitas pessoas está certo => singular
+erro IndentationError => quatro espaços
+a minha função devolve None => return
+como desenho uma cara => meio da altura
+moda de 2 3 3 5 => 3
+que percentagem é 12 de 48 => 25%
+preço sem IVA de 123 euros => 100
+não consigo entrar na conta => Esqueci-me
+faz-me um resumo de Português => temas

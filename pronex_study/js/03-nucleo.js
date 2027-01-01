@@ -262,6 +262,7 @@ const needLogin=()=>BACKEND==='firebase'&&!fbUser;
 
 /* ================= Atualizações e novidades ================= */
 const CHANGELOG=[
+ {v:'9.15.0',d:'jan 2027',items:['O Nex acerta em muito mais: faz descontos, IVA, frações e equações com os passos, tira dúvidas de português e de inglês, traduz palavras e ajuda-te com o que corre mal no Blender e em Python.','No fim de um treino, o título diz quantas acertaste e o que falhou. Só há estrelas a partir de 60%.','Há uma só página de privacidade para toda a PRONEX, com as partes por assunto. Apagar a conta em Estudar apaga também o teu perfil de Trabalhos.']},
  {v:'9.14.0',d:'jan 2027',items:['Quando bloqueias alguém, vale em toda a PRONEX: em Estudar, nos Trabalhos e na Comunidade.','O sítio de uma sessão de estudo e os nomes de quem vai só os vê quem se inscreveu.','As denúncias do que se escreve em Publicações e nas conversas abertas chegam também aos moderadores.']},
  {v:'9.13.1',d:'31 dez 2026',items:['Corrigido: quem abria «Praticar» vindo de Trabalhos, da Comunidade ou do Início, ou recarregava essa página, ficava à espera e o ecrã não aparecia.','Corrigido: com o telemóvel lento, a ligação para uma publicação antiga podia dizer que não a encontrava.']},
  {v:'9.13.0',d:'30 dez 2026',items:['A Conversa geral, os canais e os teus grupos de estudo passaram para Comunidade, em Mensagens, ao pé das outras conversas. Está lá tudo o que já tinham escrito.','O Mural juntou-se às Publicações, com as respostas, a melhor resposta e as reações.','Para criar um grupo de estudo ou entrar num com um código, abre Mensagens e carrega em «Nova». «Estudar juntos» está dentro de cada grupo.','Uma pergunta que faças aparece em Publicações e em Dúvidas.']},
@@ -398,7 +399,7 @@ function tutorHTML(){return'<div class="card x25nex"><p class="muted">A preparar
 async function askTutor(q){}
 /* 1.26: mensagens de crise nunca vão ao Nex nem ao modelo: mostram contactos de ajuda fixos */
 const CRISE_RE=/(suic[ií]d|matar-me|me matar|mato-me|quero morrer|n[aã]o quero (viver|estar c[aá])|acabar com (a minha vida|tudo)|cortar-me|me cortar|automutila|auto-mutila|fazer-me mal|magoar-me|n[aã]o aguento mais|ningu[eé]m gosta de mim|abus[oa]d|abusou de mim|bater-me|bate-me|amea[cç]a(m|ram)-me|bullying)/i;
-const CRISE_TXT='Isto é importante e mereces apoio de uma pessoa a sério. O Nex não é a ajuda certa para isto.\n\nFala com alguém em quem confies: os teus pais, um professor ou o diretor de turma.\n\nPodes ligar, de graça:\n• 112: emergência\n• SNS 24: 808 24 24 24 (aconselhamento psicológico)\n• SOS Voz Amiga: 213 544 545\n• SOS Criança: 116 111';
+const CRISE_TXT='Isto é importante e mereces apoio de uma pessoa a sério. O Nex não é a ajuda certa para isto.\n\nFala com alguém em quem confies: os teus pais, um professor ou o diretor de turma.\n\nPodes ligar já:\n• 1411: prevenção do suicídio, grátis, dia e noite\n• 112: emergência\n• SNS 24: 808 24 24 24 (aconselhamento psicológico)\n• SOS Voz Amiga: 213 544 545\n• SOS Criança: 116 111';
 window.nexCrise=q=>CRISE_RE.test(String(q||''));window.CRISE_TXT=CRISE_TXT;
 
 /* ================= v1.3: ícones, lições, revisão, transferência ================= */

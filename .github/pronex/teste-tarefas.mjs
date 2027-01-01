@@ -321,7 +321,17 @@ console.log('Limpeza: tudo certo.');
   await db.doc('link_validacoes/v1').set({ alvo: 'lkPediu', uid: 'lkA', area: 'mat' }); await db.doc('link_validacoes/v2').set({ alvo: 'lkB', uid: 'lkA', area: 'mat' });
   await db.doc('link_denuncias/dAb').set({ estado: 'aberta', em: 1 }); await db.doc('link_denuncias/dRe').set({ estado: 'resolvida', em: 1 });
   for (const [k, em] of [['dAb', 1], ['dRe', 1], ['dFoi', Date.now()]]) await db.doc('link_provas/' + k).set({ cid: 'cvViva', msgs: [], em });
+  // 9.15: quem apagou a conta em Estudar deixa de ter coisas em Trabalhos; as das outras pessoas e os trabalhos concluídos ficam
+  const deles = [['link_pecas/x1', { uid: 'lkPediu' }], ['link_posts/x2', { uid: 'lkPediu', oculto: false }], ['link_avisos/x3', { para: 'lkPediu', de: 'lkA', lido: false }], ['link_recs/x4', { de: 'lkA', para: 'lkPediu' }], ['link_ligacoes/x5', { uids: ['lkA', 'lkPediu'], estado: 'aceite' }], ['link_pedidos/x6', { uid: 'lkPediu', estado: 'aberto' }], ['link_grupos/x7', { uid: 'lkPediu', nome: 'Sem ninguém' }], ['link_salas/gr~x8/msgs/m', { uid: 'lkPediu', texto: 'olá' }]];
+  const ficam = [['link_pecas/y1', { uid: 'lkA' }], ['link_posts/y2', { uid: 'lkSoEstudo', oculto: false }], ['link_pedidos/y6', { uid: 'lkPediu', estado: 'concluido', freelancerUid: 'lkA' }], ['link_grupos/y7', { uid: 'lkPediu', nome: 'Com gente' }], ['link_membros/y7_lkA', { grupoId: 'y7', uid: 'lkA' }], ['link_grupos/x8', { uid: 'lkA' }], ['link_membros/x8_lkA', { grupoId: 'x8', uid: 'lkA' }], ['link_salas/gr~x8/msgs/n', { uid: 'lkA', texto: 'olá' }], ['link_pecas/y9', { uid: 'lkAntiga' }]];
+  for (const [k, v] of deles.concat(ficam)) await db.doc(k).set(v);
+  await db.doc('contasapagadas/lkAntiga').set({ trabalhos: Timestamp.fromMillis(Date.now() - 30 * 864e5) });   // já lá vai o prazo de procura
+  await db.doc('link_denuncias/dVelhaAb').set({ estado: 'aberta', em: 1 }); await db.doc('link_moderacao/mVelha').set({ acao: 'x', em: Timestamp.fromMillis(1) }); await db.doc('link_moderacao/mNova').set({ acao: 'x', em: Timestamp.now() });
   let l = run('link-limpeza.mjs');
+  assert.deepEqual(await Promise.all(deles.map(([k]) => ha1(k))), deles.map(() => false), 'o que era de quem apagou a conta sai todo');
+  assert.deepEqual(await Promise.all(ficam.map(([k]) => ha1(k))), ficam.map(() => true), 'o que é dos outros fica');
+  assert.match(l, /contasSaidas 1 /, l); assert.match(l, /perfisSemConta 0/, l);
+  assert.deepEqual(await Promise.all(['link_denuncias/dRe', 'link_denuncias/dVelhaAb', 'link_moderacao/mVelha', 'link_moderacao/mNova'].map(ha1)), [false, true, false, true], 'denúncias tratadas e registo: 12 meses');
   assert.deepEqual(await Promise.all(['cvViva/msgs/a', 'cvViva/msgs/b', 'cvEstudo/msgs/b', 'cvSaiu/msgs/a', 'cvPediu/msgs/a'].map((c) => ha1('link_conversas/' + c))), [true, true, true, true, true], 'as mensagens de quem cá está ficam, e as de quem usa só Estudar também');
   assert.deepEqual(await Promise.all(['cvSaiu/msgs/b', 'cvSaiu/msgs/s', 'cvPediu/msgs/b', 'cvNinguem', 'cvNinguem/msgs/a'].map((c) => ha1('link_conversas/' + c))), [false, false, false, false, false]);
   assert.equal((await le('link_sessoes/s1')).onde, ''); assert.deepEqual(await le('link_sessoesonde/s1'), { id: 's1', uid: 'lkA', onde: 'Biblioteca' }); assert.equal(await ha1('link_sessoesonde/apagada'), false);
@@ -334,8 +344,9 @@ console.log('Limpeza: tudo certo.');
   // travão: se quase todas as conversas parecessem de contas apagadas, não se apaga nenhuma
   for (let i = 0; i < 30; i++) { await db.doc('link_conversas/cvT' + i).set({ id: 'cvT' + i, pedidoId: 'p', uids: ['lkA', 'nao' + i] }); await db.doc('link_conversas/cvT' + i + '/msgs/x').set(M('x', 'nao' + i)); }
   run('link-limpeza.mjs'); assert.equal(await ha1('link_conversas/cvT3/msgs/x'), true);
-  for (const c of ['link_pessoas', 'link_sessoes', 'link_sessoesonde', 'link_lugares', 'link_inscricoes', 'link_ligacoes', 'link_denuncias', 'link_provas', 'link_validacoes', 'contasapagadas']) for (const d of (await db.collection(c).get()).docs) await d.ref.delete();
+  for (const c of ['link_pessoas', 'link_sessoes', 'link_sessoesonde', 'link_lugares', 'link_inscricoes', 'link_ligacoes', 'link_denuncias', 'link_provas', 'link_validacoes', 'link_pecas', 'link_posts', 'link_pedidos', 'link_grupos', 'link_membros', 'link_moderacao', 'contasapagadas']) for (const d of (await db.collection(c).get()).docs) await d.ref.delete();
   for (const d of (await db.collection('link_conversas').get()).docs) await db.recursiveDelete(d.ref);
+  for (const d of await db.collection('link_salas').listDocuments()) await db.recursiveDelete(d);
   for (const u of ['lkA', 'lkB', 'lkSoEstudo', 'lkPediu']) await getAuth().deleteUser(u);
   console.log('Limpeza de Trabalhos: tudo certo.');
 }

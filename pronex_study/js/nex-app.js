@@ -2,6 +2,7 @@
      1. tudo sobre a app: cada resposta tem uma ou duas frases e, quando dá, o botão que leva ao sítio;
      2. coisas rápidas: horas, data, contas de cabeça, conversões;
      3. cultura geral: um resumo da Wikipédia em português (só a palavra pesquisada sai do aparelho; não é um modelo de IA).
+   As respostas escritas (dúvidas da língua, avarias, primeiros passos, contas com passos, autores) estão em js/nex-mais.js.
    Para juntar uma resposta: acrescentar uma linha em APP. A primeira expressão que bater certo é a que responde. */
 const NEXAPP = (() => {
   'use strict';
@@ -28,8 +29,8 @@ const NEXAPP = (() => {
     [/(apagar|eliminar|encerrar|fechar).*(conta|dados)/, 'Em Perfil, Conta, no fim da página. Pede confirmação, e depois já não se recupera.', [{ t: 'Abrir a conta', a: 'conta' }]],
     [/(sair|terminar) (da |a )?(conta|sessao)|logout/, 'Em Perfil, Conta, Sair. O teu progresso fica na conta.', [{ t: 'Abrir a conta', a: 'conta' }]],
     [/(perdi|perco|perder|apag|onde (esta|estao)|guard|copia|backup).*(progresso|dados|registos|exercicios|historico)/, 'O que fazes fica no aparelho e na tua conta, e antes de cada versão nova guarda-se uma cópia. Estão em Perfil, Definições, Os meus registos.', [{ t: 'Abrir as definições', a: 'defs' }]],
-    [/(privacidade|quem ve|meus dados|segur(o|anca)|rgpd)/, 'Os outros só veem o teu perfil público. O histórico é só teu, e podes apagar tudo quando quiseres.', [lig('Privacidade', '../privacidade.html')]],
-    [/(palavra-?passe|password|senha)|entrar na (minha )?conta|(nao consigo|como).*(entrar|iniciar sessao)/, 'Entra-se com o email ou com o Google. Se te esqueceste da palavra-passe, toca em Esqueci-me e recebes um email para pôr outra.'],
+    [/(privacidade|quem ve|meus dados|segur(o|anca)|rgpd)/, 'Os outros veem o teu perfil, os teus pontos e o que publicas. As respostas a cada exercício e esta conversa, não. Podes descarregar ou apagar tudo quando quiseres.', [lig('Privacidade', 'legal/privacidade.html')]],
+    [/(palavra-?passe|password|senha)|entrar na (minha )?conta|(nao consigo|como).*(\bentrar\b(?! (n?um|em) (grupo|sala|conversa))|iniciar sessao)/, 'Entra-se com o email ou com o Google. Se te esqueceste da palavra-passe, toca em Esqueci-me e recebes um email para pôr outra.'],
     [/(notifica|lembrete|avisos?)\b/, 'Os avisos estão no sino, em cima. Os lembretes ligam-se em Perfil, Definições: no máximo um por dia.', [{ t: 'Abrir as definições', a: 'defs' }]],
     [/\b(som|sons|barulho|musica)\b/, 'Liga e desliga em Perfil, Definições, Sons.', [{ t: 'Abrir as definições', a: 'defs' }]],
     [/\b(xp|pontos)\b/, 'Cada resposta certa dá 10 XP e as missões do dia dão mais. O XP da semana decide a tua liga.', [ir('Ver o ranking', 'rank')]],
@@ -52,22 +53,27 @@ const NEXAPP = (() => {
     [/(pagamento|como (se )?paga|recebo o dinheiro|mbway|mb way)/, 'O valor combina-se entre as duas pessoas, na conversa do trabalho. A PRONEX não recebe nem guarda dinheiro.'],
     [/portefolio|portfolio/, 'Está em Perfil, Portefólio. Junta imagens dos teus trabalhos para as pessoas te escolherem.', [lig('Abrir o portefólio', '../pronex_link/#perfil')]],
     [/(perguntar|falar|duvida).*(colega|professor|pessoas|alguem)|\bduvidas\b/, 'Em Estudar, Dúvidas: alunos e professores respondem.', [lig('Abrir as Dúvidas', '../pronex_link/#estudo')]],
+    [/apagar (a |uma |as |o |um )?(minhas? |meu )?(publicac|post)|(publicacao|publicacoes|post)\b.*\bapagar/, 'Em Comunidade, Publicações, toca nos três pontos da tua publicação e depois em Apagar. Saem também as reações e os comentários, e não dá para desfazer.', [lig('Abrir as publicações', '../pronex_link/#rede')]],
+    [/editar (a |uma )?(minha )?(publicac|post)/, 'Em Comunidade, Publicações, toca nos três pontos da tua publicação e depois em Editar.', [lig('Abrir as publicações', '../pronex_link/#rede')]],
+    [/apagar (a |uma |as |minhas? )*(mensage)/, 'Em Comunidade, Mensagens, abre a conversa, toca nos três pontos da tua mensagem e depois em Apagar.', [lig('Abrir as mensagens', '../pronex_link/#conversas')]],
+    [/(sair|deixar) (de |do |da |dum |duma )?(um |uma |o |a )?(grupo|sala)/, 'Em Comunidade, Mensagens, abre a conversa do grupo, toca nos três pontos, em cima, e depois em Sair do grupo. Se for um grupo da Comunidade, o botão também está na página do grupo.', [lig('Abrir as mensagens', '../pronex_link/#conversas')]],
+    [/(falar|contactar|escrever|mensagem|perguntar|contacto).*\b(kaizer|joao paiva|dono)\b/, 'Escreve-lhe por WhatsApp (912 507 674) ou por email (pronex.protocol@gmail.com). Se for um problema na app, usa antes Perfil, Reportar um problema: chega-lhe com os pormenores.', [lig('Contacto', '../contacto.html'), ir('Abrir o perfil', 'profile')]],
     [/(onde|como|mandar|enviar|criar|entrar).*(grupo|conversa|chat|mensage)|falar com/, 'Está tudo em Comunidade, Mensagens: as conversas com pessoas, os grupos e a Conversa geral, aberta a toda a gente. Para começares uma, toca em Nova.', [lig('Abrir as mensagens', '../pronex_link/#conversas')]],
     [/(denunciar|bloquear|assedi|ofensiv)/, 'Em qualquer mensagem ou perfil, toca nos três pontos e escolhe Denunciar ou Bloquear.'],
     [/(ha um|encontrei um|tenho um|reportar).*(erro|problema)|\b(bug|avaria)\b|nao funciona|(dar uma|tenho uma) (sugestao|ideia)/, 'Diz-nos em Perfil, Reportar um problema. Se for num exercício, há um botão debaixo da resposta.', [ir('Abrir o perfil', 'profile')]],
     [/(contactar|^\s*contactos?\W*$|contactos?.{0,12}(pronex|voces|convosco)|(vossos?|qual e o|quais sao os) contactos?|falar com a pronex|(numero|telefone|telemovel).{0,16}pronex|vosso (numero|telefone|telemovel)|whatsapp|email da)/, 'Por WhatsApp (912 507 674) ou por email (pronex.protocol@gmail.com). Respondemos em 24 horas, nos dias úteis.', [lig('Contacto', '../contacto.html')]],
-    [/(quem es|o que e|quem e) (o )?nex|es uma ia|inteligencia artificial/, 'Sou o ajudante da PRONEX. Trabalho no teu aparelho, com a matéria da app. Não mando as tuas conversas para lado nenhum.'],
+    [/(quem es|o que e|quem e) (o )?nex|\b(es|sou|e) (uma? )?(ia|inteligencia artificial|robo|robot|bot|chatgpt|pessoa|humano|programa|real)\b/, 'Não sou uma pessoa nem um ChatGPT: sou um programa. Procuro a resposta no que está escrito nas matérias da PRONEX e faço contas. Por isso às vezes não sei, e digo-te. Trabalho no teu aparelho e não mando as tuas conversas para lado nenhum.', [lig('Como o Nex funciona', 'legal/privacidade.html#tutor')]],
     [/(versao|novidades|o que mudou|atualiza)/, 'As novidades aparecem quando a app se atualiza e ficam em Perfil, Definições, Sobre a app.', [{ t: 'Abrir as definições', a: 'defs' }]],
     [/(convidar|partilhar).*(amigo|colega|app)/, 'Em Perfil, Definições, Convidar colegas: há um link e um código QR.', [{ t: 'Abrir as definições', a: 'defs' }]],
     [/^(ola|oi|ei|boas|bom dia|boa tarde|boa noite|hey|hello|tudo bem|como estas)[ !?.,]*(nex)?[ !?.]*$/, 'Olá! Diz-me o que queres estudar ou o que procuras na app.'],
     [/^(obrigad[oa]|valeu|fixe|boa|top|ok|certo|percebi)[ !.]*(nex)?[ !.]*$/, 'De nada. Bom estudo!'],
-    [/^(traduz|traducao|como se diz)\b/, 'Não traduzo palavras soltas. Em Inglês tens o vocabulário por temas, com a palavra dentro de uma frase.', [ir('Ver as matérias', 'study')]],
     [/^(gosto (muito )?de ti|es (fixe|top|o maior|incrivel)|adoro-?te)/, 'Obrigado! Diz-me o que queres ver a seguir.'],
     [/^(adeus|ate logo|xau|tchau|ate amanha)[ !.]*$/, 'Até já!']
   ];
   const doisD = n => String(n).padStart(2, '0');
   // contas simples: «quanto é 12 x 8», «15% de 240», «raiz de 144». Só algarismos e sinais; nada é executado como código
   function conta(q) {
+    if (/=\s*[^\s?]/.test(q)) return null;   // «7x = 2» é uma equação (js/nex-mais.js)
     let t = q.replace(/quanto (e|da|sao|fica)|qual e (a|o)|calcula|resultado de|igual a|[?=]/g, ' ').trim(), m;
     if ((m = /^(\d+(?:[.,]\d+)?) ?%? ?(?:%|por cento) de (\d+(?:[.,]\d+)?)$/.exec(t))) return [m[1] + '% de ' + m[2], +m[1].replace(',', '.') * +m[2].replace(',', '.') / 100];
     if ((m = /^raiz (?:quadrada )?de (\d+(?:[.,]\d+)?)$/.exec(t))) return ['Raiz de ' + m[1], Math.sqrt(+m[1].replace(',', '.'))];
@@ -94,7 +100,7 @@ const NEXAPP = (() => {
   // perguntas que são claramente sobre a app, mesmo com nome de matéria pelo meio
   // 9.6: uma pergunta que diz a matéria («erros em python», «e-mail formal em inglês») é da matéria, a não ser que fale de um sítio da app
   const MAT = /\b(ingles|filosofia|python|portugues|matematica|psicologia|hca|desenho|blender|modelacao|teologia|emr|programacao|codigo|ficheiros?|pacotes?|bibliotecas?|modulos?)\b/, SITIO = /\b(app|pronex|perfil|definicoes|conta|avisos?|ranking|praticar|comunidade|trabalhos|mudar|trocar|escolher|marcar|onde (esta|estao|fica|vejo))\b/;
-  const daApp = q => { const k = verbos(nrm(q).replace(/^nex[, ]+/, '')); if (MAT.test(k) && !SITIO.test(k)) return false; if (/\b(sem internet|sem rede|sem net|offline|suporte|os meus dados|meus dados|sabes fazer|para que serves)\b|^(gosto (muito )?de ti|adoro-?te|es (fixe|top))/.test(k)) return true; return /\b(app|pronex|vossos?|vossas?|voces|whatsapp|perfil|definicoes|avatar|instalar?|ranking|palavra-?passe|portefolio|notificacoes)\b/.test(k) || /^contactos?\W*$/.test(k) || /^(ola|oi|ei|boas|bom dia|boa (tarde|noite)|obrigad|que horas|que dia|adeus|xau|tchau|hey|fixe|ok)/.test(k) || !!rapido(k) || (/\b(como|onde|posso|consigo|quero|preciso|tens|ha|isto|aqui|minha|meu|meus|minhas|quanto custa|o que sabes|quem es|as|modo|tema)\b/.test(k) && APP.some(x => x[0].test(k))); };
+  const daApp = q => { const k = verbos(nrm(q).replace(/^nex[, ]+/, '')); if (MAT.test(k) && !SITIO.test(k)) return false; if (/\b(sem internet|sem rede|sem net|offline|suporte|os meus dados|meus dados|sabes fazer|para que serves)\b|^(gosto (muito )?de ti|adoro-?te|es (fixe|top))|^(tu )?es (uma? )?(ia|inteligencia artificial|robo|robot|bot|chatgpt|pessoa|humano|programa|real)\b/.test(k)) return true; return /\b(app|pronex|vossos?|vossas?|voces|whatsapp|perfil|definicoes|avatar|instalar?|ranking|palavra-?passe|portefolio|notificacoes)\b/.test(k) || /^contactos?\W*$/.test(k) || /^(ola|oi|ei|boas|bom dia|boa (tarde|noite)|obrigad|que horas|que dia|adeus|xau|tchau|hey|fixe|ok)/.test(k) || !!rapido(k) || (/\b(como|onde|posso|consigo|quero|preciso|tens|ha|isto|aqui|minha|meu|meus|minhas|quanto custa|o que sabes|quem es|as|modo|tema)\b/.test(k) && APP.some(x => x[0].test(k))); };
   /* cultura geral */
   const NAO = /\b(sexo|sexual|porno|nudes?|droga|cocaina|heroina|mdma|canabis|cannabis|bomba|explosiv|arma|pistola|matar|suicid|automutil|anorex|bulimi)\w*/;
   const TIRA = /^(o que (e|sao|foi|foram|significa)|que (e|sao)|quem (e|foi|era|sao|foram)|onde (fica|e|esta|nasceu)|quando (foi|nasceu|morreu|comecou|acabou)|fala-?me (de|do|da|sobre)|explica-?me|sabes (o que e|quem e|quem foi)|define|significado de|historia (de|do|da)|qual (e|foi) (a|o))\s+/;
@@ -117,6 +123,7 @@ const NEXAPP = (() => {
   function agir(a) {
     if (a.a === 'lig') { if (/^https:/.test(a.u)) window.open(a.u, '_blank', 'noopener'); else location.href = a.u; }
     else if (a.a === 'wiki') { try { localStorage.setItem('x90-wiki', '1'); } catch (e) { /* sem acesso: fica só para esta vez */ } askTutor(a.q); }
+    else if (a.a === 'foco25') X11.tool('foc'); else if (a.a === 'tel') location.href = 'tel:' + a.u;
     else if (a.a === 'foco') FOCO.escolher({}); else if (a.a === 'tema') document.querySelector('[data-pxa="tema"]').click();
     else if (a.a === 'defs' || a.a === 'edit' || a.a === 'conta') { profTab = a.a === 'conta' ? 'acc' : a.a; go('profile'); }
     else if (a.a === 'ir' && (a.v === 'rank' || a.v === 'nex')) { commTab = a.v === 'rank' ? 'rank' : 'ai'; go('comm'); } else return false;

@@ -31,13 +31,14 @@ function checkForce(){if(!CFG.minVersion||cmpVer(APP_VERSION,CFG.minVersion)>=0|
   document.body.appendChild(o);o.querySelector('#x8-force').onclick=async e=>{e.currentTarget.disabled=true;e.currentTarget.lastChild.textContent='A atualizar…';try{if(SWREG){await SWREG.update();const w=SWREG.waiting||updWaiting;if(w)w.postMessage('skipWaiting');}}catch(x){}setTimeout(()=>location.reload(),2500);};}
 
 /* ---------- consentimento ---------- */
-const consentOk=()=>LS.get('x8-consent','')===LEGAL.v;
+const consentOk=()=>LEGAL.ok.includes(LS.get('x8-consent',''));
 async function pullConsent(){if(!isFB()||isAnon())return;
   if(LS.get('x8-consent-dono','')!==uid){LS.del('x8-consent');LS.del('x8-consent-em');LS.del('x17-consent-srv');LS.set('x8-consent-dono',uid);}
-  if(consentOk()){if(LS.get('x17-consent-srv','')!==LEGAL.v)await pushConsent();return;}try{const s=await FB.Fs.getDoc(fdoc('consent/'+uid));if(s.exists()&&s.data().versao===LEGAL.v){LS.set('x8-consent',LEGAL.v);LS.set('x8-consent-em',tsOf(s.data().aceitouEm)||Date.now());LS.set('x17-consent-srv',LEGAL.v);}}catch(e){}}
-async function pushConsent(){if(!isFB())return;LS.set('x8-consent-dono',uid);const em=+LS.get('x8-consent-em',Date.now());
-  try{await FB.Fs.setDoc(fdoc('consent/'+uid),{versao:LEGAL.v,aceitouEm:SRV(),idade13:true,termos:true});LS.set('x17-consent-srv',LEGAL.v);}catch(e){}
-  try{await FB.Fs.setDoc(fdoc('utilizadores/'+uid),{consent:{v:LEGAL.v,em}},{merge:true});}catch(e){}}
+  if(consentOk()){if(!LEGAL.ok.includes(LS.get('x17-consent-srv','')))await pushConsent();return;}try{const s=await FB.Fs.getDoc(fdoc('consent/'+uid)),v=s.exists()?String(s.data().versao||''):'';if(LEGAL.ok.includes(v)){LS.set('x8-consent',v);LS.set('x8-consent-em',tsOf(s.data().aceitouEm)||Date.now());LS.set('x17-consent-srv',v);}}catch(e){}}
+/* 9.15: escreve-se a versão que a pessoa aceitou mesmo, e não a mais recente */
+async function pushConsent(){if(!isFB())return;LS.set('x8-consent-dono',uid);const em=+LS.get('x8-consent-em',Date.now()),v=LS.get('x8-consent','')||LEGAL.v;
+  try{await FB.Fs.setDoc(fdoc('consent/'+uid),{versao:v,aceitouEm:SRV(),idade13:true,termos:true});LS.set('x17-consent-srv',v);}catch(e){}
+  try{await FB.Fs.setDoc(fdoc('utilizadores/'+uid),{consent:{v,em}},{merge:true});}catch(e){}}
 
 /* ---------- entrada (primeira utilização) ---------- */
 const knownAcc=()=>{try{return localStorage.getItem('x18-saiu')!=='1'&&!!(localStorage.getItem('x8-consent-dono')||localStorage.getItem('x18-conta'));}catch(e){return false;}};
@@ -106,7 +107,7 @@ function render(){const o=G.o;if(!o)return;const step=G.list[0];o.className='x8g
       '<div class="x8rule">'+pxPeca('comunidade',56)+'<div><b>Respeito</b><p>Sem insultos nem dados de outras pessoas.</p></div></div>'+
       '<div class="x8rule">'+pxPeca('ideia',56)+'<div><b>O Nex pode errar</b><p>Na dúvida, confirma com o professor.</p></div></div>'+
       '<label class="x8chk"><input type="checkbox" id="x8-a1"><i></i><span>Tenho 13 anos ou mais.</span></label>'+
-      '<label class="x8chk"><input type="checkbox" id="x8-a2"><i></i><span>Li e aceito os termos, a política de privacidade e as regras da comunidade.</span></label>'+
+      '<label class="x8chk"><input type="checkbox" id="x8-a2"><i></i><span>Li e aceito os termos, a página de privacidade e as regras da comunidade.</span></label>'+
       '<p class="x8ler">Ler: <a href="'+LEGAL_BASE+'termos.html" target="_blank" rel="noopener">Termos</a> <a href="'+LEGAL_BASE+'privacidade.html" target="_blank" rel="noopener">Privacidade</a> <a href="'+LEGAL_BASE+'regras.html" target="_blank" rel="noopener">Regras</a></p><p class="x8err" role="alert"></p></div>'+
       '<div class="x8dock"><button type="button"class="x8p w" id="x8-acc">Aceitar e continuar</button><p class="x8fine">Termos e privacidade, versão '+LEGAL.v+' · '+LEGAL.data+'</p></div></div>';}
   else if(step==='turma'){
@@ -244,11 +245,11 @@ function settingsHTML(){const em=+LS.get('x8-consent-em',0);const pushOn=LS.get(
     '<div class="x8row"><div class="rt"><b>Todos os avisos</b><span>Vê tudo o que recebeste.</span></div><button type="button"class="x8p gh sm" id="x8-s-nt">Abrir</button></div></div></div>';
   h+='<div class="x8card"><h2>Privacidade e dados</h2><div class="x8kv"><span>Termos aceites</span><b>versão '+esc(LS.get('x8-consent','—'))+(em?' · '+new Date(em).toLocaleDateString('pt-PT'):'')+'</b><span>Conta</span><b>'+esc(fbUser&&fbUser.email||(isAnon()?'automática':'—'))+'</b></div><div>'+
     '<div class="x8row"><div class="rt"><b>Descarregar os meus dados</b><span>Ficheiro com o teu perfil, progresso, publicações e conversas.</span></div><button type="button"class="x8p gh sm" id="x8-s-exp">'+ic('download',18)+'Descarregar</button></div>'+
-    [['privacidade','Política de Privacidade','O que guardamos e porquê'],['termos','Termos de Utilização','As regras de uso da app'],['regras','Regras da comunidade','Como nos tratamos uns aos outros'],['licencas','Licenças','Fontes e software de terceiros']].map(([f,t,s])=>'<div class="x8row"><a class="rt" href="'+LEGAL_BASE+f+'.html" target="_blank" rel="noopener"><b>'+t+'</b><span>'+s+'</span></a>'+ic('doc',18)+'</div>').join('')+'</div></div>';
+    [['privacidade','Privacidade','O que guardamos, quem vê e como se apaga, parte a parte'],['termos','Termos de utilização','O que podes esperar da app e o que esperamos de ti'],['regras','Regras da comunidade','Como nos tratamos uns aos outros'],['licencas','Licenças','Fontes e software de terceiros']].map(([f,t,s])=>'<div class="x8row"><a class="rt" href="'+LEGAL_BASE+f+'.html" target="_blank" rel="noopener"><b>'+t+'</b><span>'+s+'</span></a>'+ic('doc',18)+'</div>').join('')+'</div></div>';
   if(IS_APP)h+='<div class="x8card"><h2>Nex</h2><div><div class="x8row"><div class="rt"><b>Nex avançado</b><span>Reescreve as explicações. Fica guardado no aparelho.</span></div><select id="x8-s-ia" hidden aria-label="Tamanho do Nex avançado"><option value="leve">Leve</option><option value="completo">Completo</option></select><button type="button"class="x8p gh sm" data-nex-instala>Instalar</button></div><div class="x8row"><div class="rt"><b>Remover o Nex avançado</b><span>Liberta espaço no aparelho.</span></div><button type="button"class="x8p gh sm" id="x8-s-iadel">Apagar</button></div></div></div>';
   h+='<div class="x8card"><h2>Sessão</h2><div class="x8btns"><button type="button"class="x8p gh sm" id="x8-s-out">'+ic('out',18)+'Terminar sessão</button>'+(typeof checkUpdates==='function'&&IS_APP?'<button type="button"class="x8p gh sm" id="x8-s-upd">'+ic('refresh',18)+'Procurar atualizações</button>':'')+'</div><p class="x8sub" style="font-size:13px">PRONEX '+esc(APP_VERSION)+'</p></div>';
   if(isFB()){const google=fbUser&&(fbUser.providerData||[]).some(p=>p.providerId==='google.com');
-    h+='<div class="x8card x8danger"><h2>Apagar a minha conta</h2><p>Apaga para sempre o teu perfil, o progresso, as tuas publicações, comentários e mensagens. Não dá para desfazer.</p><div id="x8-del-box">'+(D8.open?
+    h+='<div class="x8card x8danger"><h2>Apagar a minha conta</h2><p>Apaga para sempre a tua conta em toda a PRONEX: o perfil, o progresso, o portefólio, as publicações e as mensagens. O que tens em Trabalhos sai até ao dia seguinte. Não dá para desfazer.</p><div id="x8-del-box">'+(D8.open?
       '<label class="x8f">Escreve <b style="color:var(--x8-coral)">APAGAR</b> para confirmar<input id="x8-del-t" autocomplete="off" value="'+esc(D8.t)+'"></label>'+(google?'':'<label class="x8f">A tua palavra-passe<input id="x8-del-p" type="password" autocomplete="current-password" value="'+esc(D8.p)+'"></label>')+'<div class="x8btns"><button type="button"class="x8p c sm" id="x8-del-go"'+(D8.t.trim().toUpperCase()==='APAGAR'&&!D8.busy?'':' disabled')+'>'+(D8.busy?'A apagar…':'Apagar tudo para sempre')+'</button><button type="button"class="x8p gh sm" id="x8-del-no">Cancelar</button></div><p class="x8err" id="x8-del-e" role="alert">'+esc(D8.err)+'</p>'
       :'<button type="button"class="x8p c sm" id="x8-s-del">'+ic('trash',18)+'Quero apagar a conta</button>')+'</div></div>';}
   return h;}
@@ -278,7 +279,10 @@ async function exportMine(btn){btn.disabled=true;const old=btn.innerHTML;btn.tex
     out.local={cartoes:LS.get('x10-fc',{}),objetivo:LS.get('x11-goal',{}),focoPorDia:LS.get('x11-focus',{}),destaques:LS.get('x12-top',[]),loja:{compradas:LS.get('x12-own',[]),cor:LS.get('x12-skin','lilas'),baus:LS.get('x12-chest',{})}};}
   const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pronex-study-os-meus-dados-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
   logEv('exportou');btn.disabled=false;btn.innerHTML=old;toast('Ficheiro descarregado.');}
+/* 9.15: a conta é uma só. Um trabalho a decorrer tem outra pessoa à espera: acaba-se ou cancela-se antes de apagar a conta. */
+async function trabalhosADecorrer(){const F=FB.Fs,n=new Set();try{for(const c of ['uid','freelancerUid']){const s=await F.getDocs(F.query(fcol('link_pedidos'),F.where(c,'==',uid)));s.docs.forEach(d=>{if(['em_curso','entregue'].includes(d.data().estado))n.add(d.id);});}}catch(e){/* conta sem email confirmado: não pode ter trabalhos */}return n.size;}
 async function deleteMine(){const {Au,auth}=FB,F=FB.Fs,u=auth.currentUser;const google=(u.providerData||[]).some(p=>p.providerId==='google.com');D8.busy=true;D8.err='';renderProfile();
+  const nt=await trabalhosADecorrer();if(nt){D8.busy=false;D8.err='Tens '+nt+(nt===1?' trabalho':' trabalhos')+' a decorrer. Acaba, cancela ou desiste, em Trabalhos, antes de apagares a conta.';renderProfile();return;}
   try{if(google)await Au.reauthenticateWithPopup(u,new Au.GoogleAuthProvider());else if(u.email){if(!D8.p){throw{code:'x8/pw'};}await Au.reauthenticateWithCredential(u,Au.EmailAuthProvider.credential(u.email,D8.p));}}
   catch(e){D8.busy=false;D8.err=e.code==='x8/pw'?'Escreve a tua palavra-passe.':(AUTH_ERR[e.code]||'Não foi possível confirmar que és tu.');renderProfile();return;}
   stopSync();try{EVQ=[];clearTimeout(evT);clearInterval(regT);clearTimeout(syncT);hasProfile=false;}catch(e){}syncProfile=()=>{};registerUser=async()=>{};flushEv=async()=>{};logEv=()=>{};
@@ -300,6 +304,9 @@ async function deleteMine(){const {Au,auth}=FB,F=FB.Fs,u=auth.currentUser;const 
   for(const d of await q1('posts',F.where('likes.'+uid,'==',true))){try{await F.updateDoc(d.ref,{['likes.'+uid]:F.deleteField()});}catch(e){FALHAS++;}}
   for(const c of ['sugestoes','erros'])for(const d of await q1(c,F.where('by','==',uid))){try{await F.deleteDoc(d.ref);}catch(e){FALHAS++;}}
   for(const p of ['perfis/'+uid,'utilizadores/'+uid,'consent/'+uid,'premios/'+uid]){try{await F.deleteDoc(fdoc(p));}catch(e){FALHAS++;}}
+  /* 9.15: o que há em Trabalhos. Fica escrito o dia, o perfil sai já e a limpeza diária tira o resto (link-limpeza.mjs, 2c) */
+  try{await F.setDoc(fdoc('contasapagadas/'+uid),{estudar:SRV(),trabalhos:SRV()},{merge:true});}catch(e){FALHAS++;}
+  for(const p of ['link_pessoas/'+uid,'link_privado/'+uid]){try{await F.deleteDoc(fdoc(p));}catch(e){FALHAS++;}}
   try{const fica=await F.getDocs(F.query(fcol('posts'),F.where('uid','==',uid),F.limit(1)));if(!fica.empty)FALHAS++;}catch(e){FALHAS++;}
   if(FALHAS){D8.busy=false;toast('Não foi possível apagar tudo. Verifica a internet e tenta outra vez.');setTimeout(()=>location.reload(),3500);return;}
   try{['x10-fc','x11-goal','x11-calc','x11-focus','x11-lv','x11-msg','x12-top','x12-chest','x12-spent','x12-own','x12-skin','x12-men','x12-du','x12-notop','x21-dw','x21-cores','x21-wsum','x19-dp'].forEach(k=>localStorage.removeItem(k));}catch(e){}

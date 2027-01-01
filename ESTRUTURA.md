@@ -51,7 +51,7 @@ O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, a
 - **Aulas** (`js/aulas.js`, textos em `_aulas/`): cada tópico com exercícios tem a sua explicação. As aulas gravadas pelo Kaizer entram por `_aulas/videos.json`.
 - **Pistas** (`js/ajuda.js`): três por exercício, da mais leve à mais forte, e «Matéria», que abre a aula na parte certa.
 - **Ferramentas** (`js/instrumentos.js` e `js/instr/`): a barra igual em todas as matérias (Pista, Matéria, Fichas, a ferramenta da matéria e Rascunho). Cada ferramenta só se descarrega quando se abre.
-- **Nex** (`js/nex-app.js` e o motor em `nex/`): responde sobre a app, as matérias, contas e datas, no aparelho. Só procura na Wikipédia se a pessoa autorizar (`x90-wiki`).
+- **Nex** (`js/nex.js`; `js/nex-app.js` sabe da app e `js/nex-mais.js` tem as respostas escritas: dúvidas da língua, avarias, primeiros passos, contas com passos e autores): responde no aparelho. Só procura na Wikipédia se a pessoa autorizar (`x90-wiki`).
 
 ## O que é comum às três partes
 - **A conta:** a mesma (Firebase, projeto `pronex-study`). Quem já tem perfil em Estudar só confirma o ano, o curso e as regras dos trabalhos.

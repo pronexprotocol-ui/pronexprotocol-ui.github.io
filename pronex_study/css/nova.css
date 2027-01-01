@@ -223,6 +223,7 @@ html body .nxchat .composer .x8p{margin:0;flex:none}
 .nxt ul,.nxt ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px;line-height:1.5}
 .nxt li{display:list-item;overflow-wrap:anywhere}
 .nxt b{font-weight:700;color:var(--ink)}
+.nxc{margin:0;padding:12px 14px;border-radius:14px;background:#1B2559;color:#fff;font:500 .94rem/1.55 ui-monospace,Consolas,Menlo,monospace;white-space:pre;overflow-x:auto}
 .nxt.nxfx .help{margin:0}
 .msg .txt:has(>.nxt){white-space:normal}
 .ai .body.nxt{white-space:normal}

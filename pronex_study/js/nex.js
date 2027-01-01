@@ -61,7 +61,8 @@
     let h = '', lst = null; const fech = () => { if (lst) { h += '</' + lst + '>'; lst = null; } };
     String(t == null ? '' : t).split('\n').forEach(ln => {
       const e = E(ln).replace(/\u0002([^\u0003]*)\u0003/g, '<b>$1</b>').replace(/[\u0002\u0003]/g, ''); let m;
-      if ((m = /^• (.*)$/.exec(e))) { if (lst !== 'ul') { fech(); h += '<ul>'; lst = 'ul'; } h += '<li>' + m[1] + '</li>'; }
+      if (ln[0] === '\u0004') { if (lst !== 'pre') { fech(); h += '<pre class="nxc">'; lst = 'pre'; } h += e.slice(1) + '\n'; }   // uma linha de código
+      else if ((m = /^• (.*)$/.exec(e))) { if (lst !== 'ul') { fech(); h += '<ul>'; lst = 'ul'; } h += '<li>' + m[1] + '</li>'; }
       else if ((m = /^\d+\. (.*)$/.exec(e))) { if (lst !== 'ol') { fech(); h += '<ol>'; lst = 'ol'; } h += '<li>' + m[1] + '</li>'; }
       else { fech(); if (e.trim()) h += '<p>' + e + '</p>'; }
     });
@@ -556,12 +557,18 @@
   /* ================= 5. Responder ================= */
   // p: { q, preset?, o? (contexto do exercício: D, m, it, r, conceito, ficha, ctxTxt), area?, est (estado da conversa), onText?, onEstado? }
   // devolve { text, sugestoes?, acoes?, fx?, fonte?, conf, modelo? }
+  // 9.15: as respostas escritas (js/nex-mais.js) só se descarregam na primeira pergunta; sem elas, o Nex responde como dantes
+  let maisP = null;
+  const mais = () => maisP || (maisP = new Promise((ok, mal) => { const s = document.createElement('script'), v = (document.querySelector('script[src*="nex.js"]') || { src: '' }).src.match(/\?.*$/); s.src = 'js/nex-mais.js' + (v ? v[0] : ''); s.onload = () => ok(NEXMAIS); s.onerror = () => { s.remove(); mal(new Error('nex-mais')); }; document.head.appendChild(s); }).catch(() => { maisP = null; return null; }));
   TNEX.responder = async function (p) {
     const est = p.est || (p.est = {}), q = String(p.q || '').trim().slice(0, 600);
+    if (typeof nexCrise === 'function' && nexCrise(q)) return { text: CRISE_TXT, conf: 1, inteira: true };
     // 9.0: o que é sobre a app (ou uma conta) tem resposta imediata, sem carregar a matéria (js/nex-app.js)
     if (!p.o && !est.pend && NEXAPP.daApp(q)) { const a = NEXAPP.responder(q); if (a) return a; }
     let r = null; const n0 = nrm(q).replace(/[?!.…]+$/, '').replace(/-/g, ' ').replace(/\s+/g, ' ').trim(), solto = !(p.o && p.o.it) && (!est.pend || n0.split(' ').length > 3);
     if (solto) {   // 9.6: contas, apoio e o plano para um teste não esperam pelas matérias
+      const X = p.preset ? null : await mais(), foco = est.did || p.foco || null;
+      if (X) { try { r = X.responder(q, foco) || await X.traduz(q) || await resumoDisc(n0) || await X.casoParecido(q, foco); } catch (e) { r = null; } if (r) { est.pend = null; est.ult = null; if (r.did) est.did = r.did; r.solta = true; return r; } }
       try { r = conta(nrm(q).replace(/[?!…\s]+$/, '').replace(/\.$/, '')); if (!r && RX.apoio.test(n0) && !RX.def.test(n0)) r = await apoio(n0); if (!r && /\b(quanto tempo|quantos dias|quando)\b.*\b(teste|exame)\b/.test(n0)) { const k = testDays(); r = k === null ? { text: 'Ainda não marcaste a data. Escreve-me, por exemplo, «tenho teste de Filosofia na quinta».', conf: 1, acoes: [{ t: 'Marcar o teste', a: 'ir', v: 'pratica' }] } : { text: k === 0 ? 'É hoje. Lê o resumo dos tópicos em que erraste e descansa antes de entrar.' : k === 1 ? 'Falta um dia: é amanhã.' : 'Faltam ' + k + ' dias.', conf: 1, sugestoes: ['O que devo estudar hoje?'] }; } if (!r) r = await comecar(n0); if (!r && RX.teste.test(n0) && RX.estudar.test(n0) && !RX.quiz.test(n0) && !RX.def.test(n0)) r = await planoTeste(n0); } catch (e) { r = null; try { console.warn('Nex', e); } catch (x) { } }
       if (r) { est.pend = null; return r; }
     }
@@ -622,6 +629,13 @@
     if (k !== null) { const x = dia(k); A.push({ t: 'Guardar a data do teste', a: 'dteste', v: x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0') }); }
     return { text: L.join('\n'), conf: 1, acoes: A, sugestoes: p0 ? ['Explica-me ' + p0.lab] : [] };
   }
+  // 9.15: «faz-me um resumo de Psicologia»: os temas da matéria, com uma frase e o primeiro tópico de cada um
+  async function resumoDisc(n) {
+    const id = discNoTexto(n); if (!id || !/\b(resum\w*|temas|o que (se )?(estuda|aprende|da)|materia toda|programa)\b/.test(n) || toks(semDisc(n)).filter(w => !PERG.has(w) && !/^(resum\w*|tema|estuda|aprende|materia|tod[ao]|programa|disciplina|faz|quai|principai|ter|tem)$/.test(w)).length) return null;
+    const M0 = await FOCO.modelo(id); if (!M0) return null; const I = await fetch('disc/aulas_indice.json').then(r => r.json()).catch(() => null), ix = (I && I[id]) || [], L = [b(M0.nome + ': ' + pl(M0.temas.length, 'tema', 'temas')), 'Não cabe tudo num resumo. Estes são os temas, com a pergunta por onde cada um começa.'], A = [];
+    M0.temas.forEach(t => { const s = t.nos[0], cid = s ? (id === 'mat' ? AULAS.idMat(s.id) : String(s.id).replace(/~p$/, '')) : null, a = ix.find(x => x[0] === cid); L.push('• ' + b(t.t || t.nome || t.lab) + ' (' + pl(t.nos.length, 'tópico', 'tópicos') + ')' + (a && a[2] ? ': ' + a[2] : '')); if (cid && A.length < 6) A.push({ t: t.t || t.nome || t.lab, a: 'aula', did: id, cid }); });
+    return { text: L.join('\n'), conf: 1, acoes: A, fonte: 'Da matéria da app: ' + M0.nome + '.', did: id, sugestoes: M0.seg ? ['Explica-me ' + M0.seg.lab] : [] };
+  }
   // «quero estudar Python»: diz onde a pessoa ficou e leva-a lá
   async function comecar(n) {
     const id = discNoTexto(n); if (!id || !/\b(estudar|aprender|comecar|treinar|praticar|ver|abrir|rever)\b/.test(n) || toks(semDisc(n)).filter(w => !PERG.has(w) && !/^(estuda|aprender|comeca|treina|pratica|ver|abrir|rever|vamo|agora|hoje|gosta|preciso)$/.test(w)).length) return null;
@@ -664,7 +678,7 @@
   TNEX.corpo = function (m, idx) {
     if (!m.t) return '<span class="typing" aria-label="O Nex está a escrever"><i></i><i></i><i></i></span>';
     // 9.0: a resposta começa curta; o resto abre com um toque
-    const Lm = String(m.t).split('\n'), curta = Lm.length <= 4 && m.t.length <= 420; let k = 0, soma = 0; if (!curta) while (k < Lm.length && (k < 2 || (soma + Lm[k].length < 260 && k < 4))) soma += Lm[k++].length;
+    const Lm = String(m.t).split('\n'), curta = m.i || (Lm.length <= 4 && m.t.length <= 420); let k = 0, soma = 0; if (!curta) while (k < Lm.length && (k < 2 || (soma + Lm[k].length < 260 && k < 4))) soma += Lm[k++].length;
     let h = '<div class="nxt">' + TNEX.fmt(curta || k >= Lm.length ? m.t : Lm.slice(0, k).join('\n')) + '</div>' + (curta || k >= Lm.length ? '' : '<details class="xdmais"><summary>Ver tudo' + pxIco('baixo', 18) + '</summary><div class="nxt">' + TNEX.fmt(Lm.slice(k).join('\n')) + '</div></details>');
     if (m.fx && typeof helpCard === 'function' && typeof HELP !== 'undefined' && HELP[m.fx]) h = '<div class="nxt nxfx">' + helpCard(m.fx) + '</div>';
     if (m.a && m.a.length) h += '<div class="nxacts">' + m.a.map((a, k) => '<button type="button" class="x8p gh sm" data-nxa="' + idx + ':' + k + '">' + E(a.t) + '</button>').join('') + '</div>';
@@ -713,7 +727,7 @@
     const frase = td !== null && td <= 7 ? (td === 0 ? 'O teste é hoje.' : td === 1 ? 'O teste é amanhã.' : 'Faltam ' + td + ' dias para o teste.') : 'Pergunta ao Nex, o tutor';
     const caixa = '<form class="composer" id="tu-f"><input type="text" id="tu-in" maxlength="600" placeholder="Escreve a tua dúvida" autocomplete="off" aria-label="Pergunta ao Nex"><button class="pxenv" type="submit" aria-label="Enviar"' + (tutorBusy ? ' disabled' : '') + '>' + pxIco('enviar', 22, true) + '</button></form>';
     if (!TUTOR.length) return pxPainel({ cor: '#6DBBFF', nome: frase, frase: 'Definições, diferenças, exemplos e exercícios corrigidos, com a matéria da app.', classe: 'nxpn', meio: caixa, acoes: G.map(g => '<button type="button" class="pxb1 p v" data-sug="' + E(g[1]) + '">' + E(g[0]) + '</button>').join(''), fig: '<div class="pxp9-f nex">' + pxNex('ola', 620, true) + '</div>' }) + pxQuemPerguntar('nex') + '<p class="hint nxnota">O Nex trabalha no teu aparelho e responde com a matéria da app. Pode não ter tudo: confirma com o teu professor.</p>';
-    const rapidos = TUTOR.length ? (sugs.length ? sugs : ['Mais simples', 'Dá-me um exemplo']) : [];
+    const rapidos = TUTOR.length ? (sugs.length ? sugs : TUTOR[ult].n ? [] : ['Mais simples', 'Dá-me um exemplo']) : [];
     return '<div class="chat x25chat nxchat">' + pxQuemPerguntar('nex') + '<div class="nx-t"><h1>Nex</h1><button type="button" class="btn sm" id="tu-clear">Nova conversa</button></div><div class="msgs" id="tmsgs" aria-live="polite">' + msgs + '</div>' +
       '<div class="x11tq" role="group" aria-label="Sugestões">' + rapidos.slice(0, 4).map(s => '<button type="button" data-sug="' + E(s) + '"' + (tutorBusy ? ' disabled' : '') + '>' + E(s) + '</button>').join('') + '</div>' + caixa + '</div>';
   };
@@ -726,7 +740,7 @@
     let r;
     try { r = await TNEX.responder({ q, est: EST, foco: FOCO.id(), onText: t => { const c = caixa(); if (c) { c.textContent = t; const bx = document.getElementById('tmsgs'); if (bx) bx.scrollTop = bx.scrollHeight; } }, onEstado: t => { const c = caixa(); if (c) c.textContent = t; } }); }
     catch (e) { r = { text: 'Não consegui responder a isso. Escreve a pergunta de outra forma.' }; }
-    last.t = r.text; if (r.sugestoes && r.sugestoes.length) last.s = r.sugestoes; if (r.acoes && r.acoes.length) last.a = r.acoes; if (r.fx) last.fx = r.fx; if (r.fonte) last.f = r.fonte;
+    last.t = r.text; if (r.sugestoes && r.sugestoes.length) last.s = r.sugestoes; if (r.acoes && r.acoes.length) last.a = r.acoes; if (r.fx) last.fx = r.fx; if (r.fonte) last.f = r.fonte; if (r.inteira) last.i = 1; if (r.solta) last.n = 1;
     tutorBusy = false; saveTutor(); falou = last; renderComm(); falou = null;
   };
   // os botões de ação das respostas (ecrã do Nex)

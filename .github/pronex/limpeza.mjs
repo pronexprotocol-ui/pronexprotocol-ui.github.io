@@ -86,7 +86,7 @@ async function prazosDaPolitica() {
       if (av) { if (av < AGORA - SEIS_MESES) apagar.push(u.uid); continue; }
       if (t < AGORA - DOZE_MESES) {
         if (!SECA) {
-          await db.collection('notifs').add({ titulo: 'A tua conta vai ser apagada', texto: 'Não usas a Pronex_Study há 12 meses. Se não entrares na app nos próximos 6 meses, a conta e os teus dados são apagados, como diz a política de privacidade. Para a manter, basta entrar.', alvo: u.uid, tipo: 'aviso', criadoEm: Timestamp.now(), por: 'limpeza' });
+          await db.collection('notifs').add({ titulo: 'A tua conta vai ser apagada', texto: 'Não usas a PRONEX há 12 meses. Se não entrares nos próximos 6 meses, os teus dados de Estudar são apagados, como diz a página de privacidade. Para os manter, basta entrar.', alvo: u.uid, tipo: 'aviso', criadoEm: Timestamp.now(), por: 'limpeza' });
           await db.doc('inatividade/' + u.uid).set({ avisado: Timestamp.now() });
         }
         p.avisadas++;
