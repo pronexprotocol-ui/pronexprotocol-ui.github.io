@@ -9,10 +9,16 @@ const CASA = 'trabalhos';   // o ecrã em que a secção abre e para onde o bot�
 // NAV.v = ecrã ativo; NAV.sub = o que está aberto por cima dele (um pedido, uma pessoa, uma conversa).
 let NAV = { v: CASA, sub: null };
 const PILHA = [];
-const FILTROS_INICIAIS = { perfTab: 'resumo', pnSep: 'res', pnQ: '', pedSeg: 'abertos', pedArea: '', pedQ: '', pedOrd: 'recentes', pedFmt: '', pesArea: '', pesQ: '', pesDisp: false, pesGuard: false, pesEscola: false, pedEscola: false, pesOrd: 'sugeridos', redeSeg: 'pessoas', vagaTipo: '', lado: '', estSeg: 'duvidas', estArea: '', estExame: '', estEstado: 'todas', estQ: '', cvQ: '', cvF: '', pubVer: '', pubN: 0 };
-const F = Object.assign({}, FILTROS_INICIAIS);
+const FILTROS_INICIAIS = { perfTab: 'resumo', pnSep: 'res', pnQ: '', pedSeg: 'abertos', pedArea: '', pedQ: '', pedOrd: 'recentes', pedFmt: '', pesArea: '', pesQ: '', pesDisp: false, pesGuard: false, pesEscola: false, pedEscola: false, pesOrd: 'sugeridos', redeSeg: 'pessoas', vagaTipo: '', lado: '', estSeg: 'duvidas', estArea: '', estMat: '', estExame: '', estEstado: 'todas', estQ: '', cvQ: '', cvF: '', pubVer: '', pubN: 0 };
+/* 9.16: a área e a ordem de Pedidos e de Pessoas ficam guardadas neste aparelho. Um valor que a app não conheça não entra */
+const FILTROS_FICAM = { pedArea: v => areaCerta(v), pedOrd: v => ['recentes', 'prazo'].includes(v), pesArea: v => areaCerta(v), pesOrd: v => ['sugeridos', 'avaliacao', 'trabalhos', 'recentes', 'nome'].includes(v) };
+const areaCerta = v => v === '' || /^g:(criar|digital|estudo)$/.test(v) || AREAS.some(a => a.id === v);
+function filtrosLidos() { const r = {}; try { const g = JSON.parse(localStorage.getItem('pl-filtros') || '{}') || {}; Object.keys(FILTROS_FICAM).forEach(k => { if (typeof g[k] === 'string' && FILTROS_FICAM[k](g[k])) r[k] = g[k]; }); } catch (e) { /* sem acesso */ } return r; }
+const F = Object.assign({}, FILTROS_INICIAIS, filtrosLidos());
+let filtrosAntes = JSON.stringify(Object.keys(FILTROS_FICAM).map(k => F[k]));
+function guardarFiltros() { const a = JSON.stringify(Object.keys(FILTROS_FICAM).map(k => F[k])); if (a === filtrosAntes) return; filtrosAntes = a; try { localStorage.setItem('pl-filtros', JSON.stringify(Object.fromEntries(Object.keys(FILTROS_FICAM).map(k => [k, F[k]])))); } catch (e) { /* sem acesso */ } }
 
-function ir(v) { PILHA.length = 0; NAV = { v, sub: null }; try { if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v); } catch (e) { /* sem histórico */ } desenhar(true); }
+function ir(v) { PILHA.length = 0; F.afinar = false; NAV = { v, sub: null }; try { if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v); } catch (e) { /* sem histórico */ } desenhar(true); }
 function abrir(sub, v) { PILHA.push(NAV); NAV = { v: v || NAV.v, sub }; desenhar(true); }
 // Dentro do mensageiro, trocar de conversa não empilha ecrãs: «Voltar» sai sempre para a lista.
 function abrirNoMensageiro(sub) { if (NAV.v === 'conversas' && NAV.sub && (NAV.sub.t === 'conversa' || NAV.sub.t === 'sala')) { NAV = { v: 'conversas', sub }; desenhar(true); } else abrir(sub, 'conversas'); }
@@ -51,6 +57,12 @@ const filtrosArea = (acao, sel) => {
   return '<div class="filtros" role="group" aria-label="Área">' + b('', 'Tudo', !sel) + GRUPOS_AREA.map(x => b('g:' + x[0], x[1], !!g && g[0] === x[0])).join('') + '</div>'
     + (g ? '<div class="filtros sub" role="group" aria-label="' + esc(g[1]) + '">' + g[2].map(id => b(sel === id ? 'g:' + g[0] : id, AREA(id).nome, sel === id)).join('') + '</div>' : '');
 };
+/* 9.16: uma só fila antes de cada lista: os separadores e, no fim, «Filtrar». O que se escolhe abre por baixo; o que está escolhido lê-se sempre, com «Limpar» ao lado.
+   No telemóvel, «Filtrar» é só o ícone (o nome continua lá para quem ouve o ecrã) e os separadores deslizam se não couberem. */
+const barraFila = (seg, f) => '<div class="fil16"><div class="fil">' + seg + (f ? '<details class="afinar"' + (F.afinar ? ' open' : '') + '><summary' + (f.on.length ? ' class="on"' : '') + '>' + pxIco('filtro', 20) + '<span>Filtrar</span></summary></details>' : '') + '</div>'
+  + (f ? '<div class="fil-p">' + f.dentro + '</div>' + (f.on.length ? '<p class="fil-on"><span>' + esc(f.on.join(', ')) + '</span><button type="button" class="ligacao" data-a="' + f.limpar + '">Limpar</button></p>' : '') : '') + '</div>';
+const grupoCampo = (t, c) => '<div class="af-g"><b>' + t + '</b>' + c + '</div>';
+const nomeArea = sel => { const g = grupoDe(sel); return g ? (g[2].includes(sel) ? AREA(sel).nome : g[1]) : sel ? AREA(sel).nome : ''; };
 // 5.0: escolher a área pela imagem (Trabalhos > Resumo)
 const areasPecas = () => { const g = GRUPOS_AREA.find(x => x[0] === F.areaG) || GRUPOS_AREA[0]; return '<div class="filtros" role="group" aria-label="Grupo de áreas">' + GRUPOS_AREA.map(x => '<button type="button" data-a="area-grupo" data-g="' + x[0] + '" aria-pressed="' + (x === g) + '">' + x[1] + '</button>').join('') + '</div><div class="pxar" role="group" aria-label="Pedidos por área">' + g[2].map(id => pxCartao({ peca: pecaArea(id), fundo: corArea(id), titulo: AREA(id).nome, attr: 'data-a="ir-area" data-area="' + id + '"' })).join('') + '</div>'; };
 const quemBtn = (p, linha2) => '<button type="button" class="quem" data-a="ver-pessoa" data-uid="' + esc(p ? p.uid : '') + '">' + avatar(p) + '<div><b>' + esc(p ? p.nome : 'Conta apagada') + tagExemplo(p) + '</b><span>' + esc(linha2 != null ? linha2 : rotuloTipo(p)) + '</span></div></button>';
@@ -69,7 +81,7 @@ const quemPediu = (uid, em) => { const q = Loja.pessoa(uid); return '<span class
 function cartaoPedido(p, comPasso) {
   const passo = comPasso ? proximoPasso(p) : '', n = Loja.propostasDe(p.id).filter(x => x.estado === 'pendente' && x.origem === 'proposta').length, pe = pecaArea(p.area);
   return '<div class="ped">' + btnGuardar('pedidos', p.id, p.titulo) + '<button type="button" class="pedb" data-a="ver-pedido" data-id="' + esc(p.id) + '"><span class="ped-f" style="--k:' + corArea(p.area) + '">' + pxFigura(pe, 96) + '</span><span class="ped-t"><strong>' + esc(p.titulo) + '</strong><span>' + esc(passo || AREA(p.area).nome) + '</span>'
-    + (comPasso ? '' : '<span class="ped-r">' + esc(p.precisa) + '</span>') + '<span class="chips">' + (comPasso ? chipEstado(p.estado) : '') + (p.tipo !== 'projeto' ? '<span class="chip">' + esc(TIPO(p.tipo).nome) + '</span>' : '') + chipPrazo(p) + chipTamanho(p) + (p.estado === 'aberto' && n && !comPasso ? '<span class="chip">' + (n === 1 ? '1 proposta' : n + ' propostas') + '</span>' : '') + (Loja.vagasLivres(p) > 0 && (p.vagas || 1) > 1 ? '<span class="chip ok">' + (Loja.vagasLivres(p) === 1 ? 'Falta 1 pessoa' : 'Faltam ' + Loja.vagasLivres(p) + ' pessoas') + '</span>' : '') + (p.oculto ? '<span class="chip bad">Oculto pela moderação</span>' : '') + '</span>' + (comPasso ? '' : quemPediu(p.uid, p.criadoEm)) + '</span></button></div>';
+    + (comPasso ? '' : '<span class="ped-r">' + esc(p.precisa) + '</span>') + '<span class="chips">' + (comPasso ? chipEstado(p.estado) : '') + (tipoCerto(p.tipo, p.area) !== 'projeto' ? '<span class="chip">' + esc(TIPO(p.tipo).nome) + '</span>' : '') + chipPrazo(p) + chipTamanho(p) + (p.estado === 'aberto' && n && !comPasso ? '<span class="chip">' + (n === 1 ? '1 proposta' : n + ' propostas') + '</span>' : '') + (Loja.vagasLivres(p) > 0 && (p.vagas || 1) > 1 ? '<span class="chip ok">' + (Loja.vagasLivres(p) === 1 ? 'Falta 1 pessoa' : 'Faltam ' + Loja.vagasLivres(p) + ' pessoas') + '</span>' : '') + (p.oculto ? '<span class="chip bad">Oculto pela moderação</span>' : '') + '</span>' + (comPasso ? '' : quemPediu(p.uid, p.criadoEm)) + '</span></button></div>';
 }
 function cartaoPessoa(p) {
   const n = Loja.avaliacoes(p.uid).length;

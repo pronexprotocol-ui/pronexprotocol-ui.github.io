@@ -3,6 +3,20 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.16 · POR-PUBLICAR · uma só fila de botões antes de cada lista (Study 9.16.0, Freelancer 9.16.0)
+Pontos 201, 202, 204, 205, 211, 294, 295, 301, 309, 326, 327, 329, 330, 333 e 346 da segunda lista. Não precisa de regras novas do servidor.
+- **Uma só fila** em Praticar, Dúvidas, Pessoas e Pedidos abertos. «Filtrar» está no fim dela e abre por baixo; o que está escolhido lê-se sempre, com «Limpar» ao lado. Num telemóvel de 390 por 844, a lista começa aos 410 px em Praticar (eram 583), aos 471 em Dúvidas (753), aos 412 em Pessoas (598) e aos 526 em Pedidos (592). Numa fila que não cabe, desliza-se.
+- **Praticar:** painel mais baixo, e o que hoje não tem nada para fazer vai para o fim. «Relembrar» diz «O que estás a esquecer».
+- **Perguntar:** a mesma escolha dos dois lados, «Ao Nex», «Às pessoas» e «Sessões de estudo». Endereço novo: `/pronex_link/#estudo-sessoes`.
+- **Dúvidas:** filtram-se pelas dez matérias (e «Outras»). Dentro de uma dúvida, a ligação para a matéria vem depois das respostas e diz o que lá há.
+- **Pedidos:** em «Abertos» só estão os das outras pessoas. «Ajuda com matéria» só se pode escolher para matérias; um pedido antigo de outra área deixa de mostrar essa etiqueta, e o que está guardado não muda.
+- **Os meus trabalhos:** «Preciso de alguém» e «Quero fazer» logo por baixo do painel.
+- **Grupos:** «Apagar» e «Denunciar» passaram para as opções (três pontos), longe de «Entrar» e de «Sair».
+- **Mensagens:** as conversas abertas estão juntas, com um só título, depois das conversas com pessoas e grupos.
+- Corrigido: os botões pequenos com ícone e texto («Ajudou», «Ligar», «Mensagem», «Publicar uma vaga») ficavam num círculo, com o texto de fora.
+- **Dados:** nenhuma chave, campo ou coleção mudou de nome. Entra `pl-filtros`, no aparelho, com a área e a ordem de Pedidos e de Pessoas.
+- Ensaio novo: `filas.mjs`.
+
 ## site-v9.15 · 01-01-2027 · o Nex acerta mais e uma só página de privacidade (Study 9.15.0, Freelancer 9.15.0)
 Pontos 218, 219, 241 a 259, 302, 303 e 361 da segunda lista. Não precisa de regras novas do servidor.
 - **Uma só página de privacidade** (`pronex_study/legal/privacidade.html`, versão 2.0) para a conta, Estudar, Trabalhos, Comunidade, mensagens e avisos, com as partes por assunto. Os termos (2.0), as regras da comunidade (2.0) e as licenças (1.5) têm o mesmo desenho (`legal.css`, `legal.js`). A política que havia dentro de Trabalhos saiu: o botão abre esta. Quem aceitou a versão 1.4 não volta a ser perguntado (`LEGAL.ok`).

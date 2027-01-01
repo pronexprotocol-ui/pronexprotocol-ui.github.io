@@ -25,19 +25,21 @@ function pintarBarras() {
   $('#demo').innerHTML = (sp ? '<span>' + esc(sp) + '</span>' : Nuvem.ativa() ? '' : '<span>Demonstração. Estás a usar a app como <b>' + esc(eu.nome) + '</b>' + (/[.!?]$/.test(eu.nome) ? '' : '.') + '</span>') + trocar;
 }
 // 5.0: passagens que vêm da outra parte: #perguntar abre «Fazer uma pergunta» já preenchida; #procurar abre a pesquisa com o texto
-let PASSAGEM = /^#(perguntar|procurar|perfil-definicoes|area\/[a-z0-9]{1,12})$/.test(location.hash) ? location.hash : '';
+let PASSAGEM = /^#(perguntar|procurar|perfil-definicoes|estudo-sessoes|area\/[a-z0-9]{1,12})$/.test(location.hash) ? location.hash : '';
 if (PASSAGEM === '#perguntar') NAV = { v: 'estudo', sub: null };
+if (PASSAGEM === '#estudo-sessoes') { NAV = { v: 'estudo', sub: null }; F.estSeg = 'sessoes'; }   // 9.16: vem de «Perguntar ao Nex»
 if (PASSAGEM === '#perfil-definicoes') NAV = { v: 'perfil', sub: null };
 // #area/video (do Início): os pedidos já filtrados por essa área
 if (/^#area/.test(PASSAGEM)) NAV = { v: 'pedidos', sub: null };
 function tratarPassagem() {
   const p = PASSAGEM; if (!p) return; PASSAGEM = '';
   if (p === '#perfil-definicoes') { F.perfTab = 'defs'; desenhar(true); return; }
+  if (p === '#estudo-sessoes') { F.estSeg = 'sessoes'; ir('estudo'); return; }
   if (/^#area\//.test(p)) { const a = p.slice(6); if (AREAS.some(x => x.id === a)) ACOES['ir-area']({ area: a }); return; }
   if (p === '#perguntar') { PERG = pxPerguntaLer(); F.estSeg = 'duvidas'; if (NAV.v !== 'estudo') ir('estudo'); setTimeout(() => ACOES['nova-duvida'](), 60); }
   else { PROCURA = pxProcuraLer() || ''; setTimeout(() => ACOES.procurar(), 60); }
 }
-window.addEventListener('hashchange', () => { if (/^#(perguntar|procurar|perfil-definicoes|area\/[a-z0-9]{1,12})$/.test(location.hash)) { PASSAGEM = location.hash; if (DB && Loja.eu()) tratarPassagem(); } });
+window.addEventListener('hashchange', () => { if (/^#(perguntar|procurar|perfil-definicoes|estudo-sessoes|area\/[a-z0-9]{1,12})$/.test(location.hash)) { PASSAGEM = location.hash; if (DB && Loja.eu()) tratarPassagem(); } });
 window.pxMenu.abrir = v => ACOES.ir({ v });   // a mesma ação dos outros botões: fecha folhas e repõe os separadores do ecrã
 window.pxMenu.procurar = () => ACOES.procurar({});
 window.pxMenu.avisos = () => ACOES.avisos({});
@@ -112,7 +114,7 @@ function desenhar(topo) {
   if (topo && !poupanca()) { v.classList.remove('entra'); void v.offsetWidth; v.classList.add('entra'); } // ao mudar de ecrã, o conteúdo entra com suavidade
   if (poupanca()) v.querySelectorAll('img[loading="lazy"]').forEach(im => { const b = document.createElement('button'); b.type = 'button'; b.className = 'img-poupada'; b.textContent = 'Mostrar imagem'; b.addEventListener('click', ev => { ev.stopPropagation(); b.replaceWith(im); }); im.replaceWith(b); });
   v.querySelectorAll('.seg,.filtros').forEach(l => { const a = l.querySelector('[aria-pressed="true"]'); if (a && l.scrollWidth > l.clientWidth) l.scrollLeft = Math.max(0, a.offsetLeft - l.offsetLeft - 20); });   // o separador escolhido fica à vista
-  pintarContagem(); document.title = 'PRONEX';
+  guardarFiltros(); pintarContagem(); document.title = 'PRONEX';
   try { const h = hashDe(NAV); if (location.hash !== h) history.replaceState(null, '', h); } catch (e) { /* sem histórico */ }
   verNovidades();
   if (!topo) Object.keys(porEnviar).forEach(id => { const el = document.getElementById(id); if (el) el.value = porEnviar[id]; });

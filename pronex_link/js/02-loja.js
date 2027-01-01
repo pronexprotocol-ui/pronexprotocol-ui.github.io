@@ -270,7 +270,7 @@ const Loja = (function () {
     const prazo = /^\d{4}-\d{2}-\d{2}$/.test(d.prazo || '') ? d.prazo : '';
     if (prazo && prazo < hojeISO()) return { erro: 'O prazo já passou. Escolhe uma data a partir de hoje.' };
     const vagas = TIPO(d.tipo).id === 'equipa' ? Math.min(5, Math.max(1, parseInt(d.vagas, 10) || 1)) : 1;
-    return { v: { tipo: TIPO(d.tipo).id, area: AREA(d.area).id, titulo, precisa, objetivo, finalidade: limpa(d.finalidade, 300), prazo, formato: FORMATOS.some(f => f.id === d.formato) ? d.formato : '', img: d.img || '', portefolioOk: !!d.portefolioOk, ...(vagas > 1 ? { vagas } : {}), ...(['semanal', 'mensal'].includes(d.recorrente) ? { recorrente: d.recorrente } : {}), ...(['p', 'm', 'g'].includes(d.tamanho) && Nuvem.aceita96() ? { tamanho: d.tamanho } : {}) } };
+    return { v: { tipo: tipoCerto(TIPO(d.tipo).id, AREA(d.area).id), area: AREA(d.area).id, titulo, precisa, objetivo, finalidade: limpa(d.finalidade, 300), prazo, formato: FORMATOS.some(f => f.id === d.formato) ? d.formato : '', img: d.img || '', portefolioOk: !!d.portefolioOk, ...(vagas > 1 ? { vagas } : {}), ...(['semanal', 'mensal'].includes(d.recorrente) ? { recorrente: d.recorrente } : {}), ...(['p', 'm', 'g'].includes(d.tamanho) && Nuvem.aceita96() ? { tamanho: d.tamanho } : {}) } };
   }
   function publicarPedido(d) {
     const sp = bloqueadoPorSuspensao(); if (sp) return { erro: sp };

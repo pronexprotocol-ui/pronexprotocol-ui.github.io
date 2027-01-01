@@ -37,22 +37,24 @@ function ecraEstudo() {
   if (sub && sub.t === 'sessao') return ecraSessao(sub.id);
   if (sub && sub.t === 'pessoa') return ecraPessoa(sub.uid);
   const seg = SEG_ESTUDO.some(s => s[0] === F.estSeg) ? F.estSeg : 'duvidas';
-  const topo = pagina(seg === 'sessoes' ? 'Sessões de estudo' : 'Dúvidas', '<button type="button" class="pxb1" data-a="' + (seg === 'sessoes' ? 'nova-sessao">Marcar uma sessão' : 'nova-duvida">Fazer uma pergunta') + '</button>') + pxQuemPerguntar('estudo') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_ESTUDO.map(s => '<button type="button" data-a="estudo-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
+  const topo = pagina(seg === 'sessoes' ? 'Sessões de estudo' : 'Dúvidas', '<button type="button" class="pxb1" data-a="' + (seg === 'sessoes' ? 'nova-sessao">Marcar uma sessão' : 'nova-duvida">Fazer uma pergunta') + '</button>'), fila = pxQuemPerguntar(seg);
   if (seg === 'sessoes') {
     const minhas = Loja.sessoes({ minhas: true }), outras = Loja.sessoes({ area: F.estArea }).filter(s => !minhas.includes(s));
-    return topo
+    return topo + barraFila(fila, { on: [nomeArea(F.estArea)].filter(Boolean), limpar: 'est-limpar', dentro: grupoCampo('Área', filtrosArea('est-area', F.estArea)) })
       + (minhas.length ? '<div class="col"><h2 class="h2">As tuas sessões</h2><div class="lista">' + minhas.map(cartaoSessao).join('') + '</div></div>' : '')
-      + '<div class="col"><h2 class="h2">Próximas sessões</h2>' + filtrosArea('est-area', F.estArea) + (outras.length ? '<div class="lista">' + outras.map(cartaoSessao).join('') + '</div>' : vazio('Não há sessões marcadas', 'Marca uma: escolhe a matéria, o dia, onde é e quantos lugares há.', '', 'calendario')) + '</div>';
+      + '<div class="col"><h2 class="h2">Próximas sessões</h2>' + (outras.length ? '<div class="lista">' + outras.map(cartaoSessao).join('') + '</div>' : vazio('Não há sessões marcadas', 'Marca uma: escolhe a matéria, o dia, onde é e quantos lugares há.', '', 'calendario')) + '</div>';
   }
-  const l = Loja.duvidas({ area: F.estArea, exame: F.estExame, estado: F.estEstado, q: F.estQ });
-  return topo + filtrosArea('est-area', F.estArea)
-    + '<details class="afinar"' + (F.afinar ? ' open' : '') + '><summary>' + pxIco('filtro', 20) + 'Filtrar</summary><div><label class="procura"><span class="sr">Procurar nas dúvidas</span>' + ico('procurar') + '<input type="search" id="dv-q" placeholder="Procurar nas dúvidas" value="' + esc(F.estQ) + '" autocomplete="off"></label>'
+  // 9.16: filtra-se pelas dez matérias; o que é de outra área está em «Outras»
+  const daMat = d => !F.estMat || (PXD[F.estMat] ? materiaDe(d).id === F.estMat : !PXD[materiaDe(d).id]), l = Loja.duvidas({ exame: F.estExame, estado: F.estEstado, q: F.estQ }).filter(daMat), b = (id, n) => '<button type="button" data-a="est-mat" data-m="' + id + '" aria-pressed="' + (F.estMat === id) + '">' + esc(n) + '</button>', q = F.estQ.trim();
+  const on = [F.estMat && (PXD[F.estMat] ? PXD[F.estMat][1] : 'Outras'), q && '«' + q.slice(0, 18) + '»', F.estExame && 'Exame ' + F.estExame, F.estEstado !== 'todas' && (ESTADOS_DUVIDA.find(e => e[0] === F.estEstado) || [])[1]].filter(Boolean);
+  return topo + barraFila(fila, { on, limpar: 'est-limpar', dentro: grupoCampo('Matéria', '<div class="filtros" role="group" aria-label="Matéria">' + b('', 'Todas') + Object.keys(PXD).map(id => b(id, PXD[id][1])).join('') + b('outras', 'Outras') + '</div>')
+    + '<label class="procura"><span class="sr">Procurar nas dúvidas</span>' + ico('procurar') + '<input type="search" id="dv-q" placeholder="Procurar nas dúvidas" value="' + esc(F.estQ) + '" autocomplete="off"></label>'
     + '<label class="sr" for="dv-exame">Exame</label><select id="dv-exame"><option value="">Todos os exames</option>' + EXAMES.map(e => '<option value="' + e[0] + '"' + (F.estExame === e[0] ? ' selected' : '') + '>' + e[0] + ' · ' + esc(e[1]) + '</option>').join('') + '</select>'
-    + '<label class="sr" for="dv-estado">Mostrar</label><select id="dv-estado">' + ESTADOS_DUVIDA.map(e => '<option value="' + e[0] + '"' + (F.estEstado === e[0] ? ' selected' : '') + '>' + e[1] + '</option>').join('') + '</select></div></details>' + ponteMateria(F.estArea)
-    + '<div class="lista" id="duv-lista">' + (l.length ? l.slice(0, 80).map(cartaoDuvida).join('') : vazio(F.estQ || F.estExame || F.estArea || F.estEstado !== 'todas' ? 'Nenhuma dúvida com estes filtros' : 'Ainda não há dúvidas', 'Pergunta o que não percebeste numa aula ou num exame. Alunos e professores respondem.', '', 'comunidade')) + '</div>';
+    + '<label class="sr" for="dv-estado">Mostrar</label><select id="dv-estado">' + ESTADOS_DUVIDA.map(e => '<option value="' + e[0] + '"' + (F.estEstado === e[0] ? ' selected' : '') + '>' + e[1] + '</option>').join('') + '</select>' })
+    + '<div class="lista" id="duv-lista">' + (l.length ? l.slice(0, 80).map(cartaoDuvida).join('') : vazio(on.length ? 'Nenhuma dúvida com estes filtros' : 'Ainda não há dúvidas', 'Pergunta o que não percebeste numa aula ou num exame. Alunos e professores respondem.', '', 'comunidade')) + '</div>' + (PXD[F.estMat] ? ponteMateria('', { id: F.estMat }) : '');
 }
-// 5.0: da dúvida para a matéria. Se a área tem disciplina no Study, há um cartão que abre o trilho dela.
-const ponteMateria = (area, m) => { const d = m && PXD[m.id] ? m.id : (PXA[area] || [])[1]; return d ? pxPonte({ peca: PXD[d][0], titulo: 'Estudar ' + PXD[d][1], texto: 'Abre o trilho de conceitos e pratica', href: pxDisciplina(d) }) : ''; };
+// 5.0: da dúvida para a matéria. Se a área tem matéria em Estudar, há um cartão que a abre.
+const ponteMateria = (area, m) => { const d = m && PXD[m.id] ? m.id : (PXA[area] || [])[1]; return d ? pxPonte({ peca: PXD[d][0], titulo: 'Estudar ' + PXD[d][1], texto: 'Abre as aulas e os exercícios de ' + PXD[d][1], href: pxDisciplina(d) }) : ''; };
 function ecraDuvida(id) {
   const d = Loja.duvida(id);
   if (!d || !Loja.podeVerDuvida(d)) return btnVoltar() + vazio('Dúvida indisponível', 'Pode ter sido apagada ou ocultada.');
@@ -63,7 +65,7 @@ function ecraDuvida(id) {
     + (!minha && !d.oculto ? '<div class="acoes"><button type="button" class="btn pri" data-a="responder-duvida" data-id="' + esc(id) + '">' + (aMinha ? ico('editar') + 'Mudar a minha resposta' : ico('conversas') + 'Responder') + '</button></div>' : '')
     + (minha && !rs.length ? '<div class="aviso">Quando alguém responder, recebes um aviso. Se resolveres sozinho, junta a explicação ao texto: ajuda quem tiver a mesma dúvida.</div>' : '')
     + (minha && rs.length && !d.resolvida ? '<div class="aviso">Alguma resposta resolveu a tua dúvida? Carrega em «Resolveu a minha dúvida» para a marcar.</div>' : '') + '</article>';
-  h += ponteMateria(d.area, materiaDe(d)) + '<h2 class="h2">' + nRespostas(rs.length) + '</h2>';
+  h += '<h2 class="h2">' + nRespostas(rs.length) + '</h2>';
   h += rs.length ? rs.map(r => {
     const a = Loja.pessoa(r.uid), prof = Loja.eProfessor(r.uid), esc1 = d.resolvida === r.id, v = Loja.votosDe(r.id), votei = Loja.votei(r.id);
     return '<article class="card dresp' + (esc1 ? ' escolhida' : '') + (prof ? ' prof' : '') + '" aria-label="Resposta de ' + esc(nomeCurto(a)) + '">'
@@ -73,6 +75,7 @@ function ecraDuvida(id) {
       + '<div class="acoes curtas">' + (r.uid !== DB.eu ? '<button type="button" class="btn mini' + (votei ? ' pri' : '') + '" data-a="votar-resposta" data-id="' + esc(r.id) + '" aria-pressed="' + votei + '">' + ico('gosto') + (votei ? 'Ajudou-me' : 'Ajudou') + ' · ' + v + '</button>' : '<span class="muted sm">' + v + (v === 1 ? ' pessoa disse que ajudou' : ' pessoas disseram que ajudou') + '</span>')
       + (minha ? '<button type="button" class="btn mini' + (esc1 ? '' : ' ok') + '" data-a="escolher-resposta" data-d="' + esc(id) + '" data-id="' + esc(r.id) + '" aria-pressed="' + esc1 + '">' + ico('certo') + (esc1 ? 'Tirar a escolha' : 'Resolveu a minha dúvida') + '</button>' : '') + '</div></article>';
   }).join('') : vazio('Ainda sem respostas', minha ? 'Partilha a dúvida com quem sabe da matéria.' : 'Sabes a resposta? Explica passo a passo.');
+  h += ponteMateria(d.area, materiaDe(d));   // 9.16: depois das respostas
   if (mod && !minha) h += '<div class="acoes ligeiras"><button type="button" class="back" data-a="ocultar-duvida" data-id="' + esc(id) + '" data-o="' + (d.oculto ? '0' : '1') + '">' + ico('escudo') + (d.oculto ? 'Mostrar a dúvida' : 'Ocultar a dúvida (moderação)') + '</button></div>';
   return h + '</div>';
 }
@@ -116,6 +119,8 @@ function icsSessao(s) {
 Object.assign(ACOES, {
   'estudo-seg': d => { F.estSeg = d.s; desenhar(true); },
   'est-area': d => { F.estArea = d.area; desenhar(); },
+  'est-mat': d => { F.estMat = d.m; desenhar(); },
+  'est-limpar': () => { F.estArea = F.estMat = F.estQ = F.estExame = ''; F.estEstado = 'todas'; F.afinar = false; desenhar(); },
   'ir-duvidas': () => { F.estSeg = 'duvidas'; F.estEstado = 'abertas'; ir('estudo'); },
   'ver-duvida': d => abrir({ t: 'duvida', id: d.id }, 'estudo'),
   'ver-sessao': d => abrir({ t: 'sessao', id: d.id }, 'estudo'),

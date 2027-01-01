@@ -9,7 +9,7 @@ function resultado(r, erroEl, msgOk) {
   fecharFolha(); if (msgOk) toast(msgOk); desenhar(); return true;
 }
 const campo = (id, rotulo, html, ajuda) => '<div class="campo"><label for="' + id + '">' + rotulo + '</label>' + html + (ajuda ? '<small>' + ajuda + '</small>' : '') + '</div>';
-const opcoesArea = (sel, grupo) => AREAS.filter(a => !grupo || a.grupo === grupo || a.id === 'outra' || a.id === sel).map(a => '<option value="' + a.id + '"' + (a.id === sel ? ' selected' : '') + '>' + esc(a.nome) + '</option>').join('');
+const opcoesArea = (sel, grupo) => AREAS.filter(a => !grupo || a.grupo === grupo || a.id === 'outra' || (a.id === sel && grupo !== 'materia')).map(a => '<option value="' + a.id + '"' + (a.id === sel ? ' selected' : '') + '>' + esc(a.nome) + '</option>').join('');
 const ERRO = '<p class="erro" role="alert" hidden></p>';
 function radios(el) { // grupo de botões que se comporta como botões de opção
   el.addEventListener('click', e => { const b = e.target.closest('[role=radio]'); if (!b) return; el.querySelectorAll('[role=radio]').forEach(x => x.setAttribute('aria-checked', x === b)); el.dispatchEvent(new CustomEvent('mudou', { detail: b })); });
@@ -44,6 +44,7 @@ function folhaTexto(titulo, rotulo, ajuda, botao, max, acao, msgOk, inicial) { /
 /* Formulário de pedido: serve para publicar, editar e repetir. `d` = valores iniciais; `editarId` = pedido a editar. */
 function formPedido(d, editarId) {
   d = Object.assign({ tipo: 'projeto', area: 'design', titulo: '', precisa: '', objetivo: '', finalidade: '', prazo: '', formato: '', img: '', portefolioOk: true }, d || {});
+  d.tipo = tipoCerto(d.tipo, d.area);
   const grupoDe = t => (t === 'ajuda' ? 'materia' : 'projeto');
   folha(editarId ? 'Editar pedido' : 'Fazer um pedido', '<form class="form" novalidate>'
     + (editarId ? '' : (LISTA_LOCAL.ler('pl-rascunhos').length ? '<div class="campo"><span class="lb">Os teus rascunhos</span><div class="marcas">' + LISTA_LOCAL.ler('pl-rascunhos').map(r => '<button type="button" data-rascunho="' + esc(r.id) + '">' + esc(r.titulo || 'Sem título') + '</button>').join('') + '</div></div>' : '')
@@ -74,7 +75,7 @@ function formPedido(d, editarId) {
     f.addEventListener('click', e => { const b = e.target.closest('[data-modelo]'); if (!b) return; const m = MODELOS.find(x => x.id === b.dataset.modelo); grupo.querySelectorAll('[role=radio]').forEach(x => x.setAttribute('aria-checked', x.dataset.tipo === m.tipo)); $('#np-area', f).innerHTML = opcoesArea(m.area, grupoDe(m.tipo)); if (!v('np-titulo')) $('#np-titulo', f).value = m.titulo; if (!v('np-precisa')) $('#np-precisa', f).value = m.precisa; $('#np-titulo', f).focus(); });
     // rascunhos e modelos próprios
     let tempo = 0;
-    const campos = r => { grupo.querySelectorAll('[role=radio]').forEach(x => x.setAttribute('aria-checked', x.dataset.tipo === r.tipo)); $('#np-area', f).innerHTML = opcoesArea(r.area, grupoDe(r.tipo)); ['titulo', 'precisa', 'objetivo', 'finalidade', 'formato'].forEach(k => { const el = $('#np-' + k, f); if (el && r[k] != null) el.value = r[k]; }); };
+    const campos = r0 => { const r = Object.assign({}, r0, { tipo: tipoCerto(r0.tipo, r0.area) }); grupo.querySelectorAll('[role=radio]').forEach(x => x.setAttribute('aria-checked', x.dataset.tipo === r.tipo)); $('#np-area', f).innerHTML = opcoesArea(r.area, grupoDe(r.tipo)); ['titulo', 'precisa', 'objetivo', 'finalidade', 'formato'].forEach(k => { const el = $('#np-' + k, f); if (el && r[k] != null) el.value = r[k]; }); };
     f.addEventListener('click', e => {
       const rb = e.target.closest('[data-rascunho]'), mb = e.target.closest('[data-meu]');
       if (rb) { const l = LISTA_LOCAL.ler('pl-rascunhos'), r = l.find(x => x.id === rb.dataset.rascunho); if (r) { campos(r); LISTA_LOCAL.gravar('pl-rascunhos', l.filter(x => x.id !== r.id)); rb.remove(); toast('Rascunho aberto'); } }
@@ -146,10 +147,11 @@ const ACOES = {
   'ver-conversa': d => { fecharFolha(); Loja.marcarLida(d.id); abrirNoMensageiro({ t: 'conversa', id: d.id }); },
   'ped-seg': d => { F.pedSeg = d.s; desenhar(); },
   'ped-seg-ir': d => { F.pedSeg = d.s; ir('pedidos'); },
-  'ped-limpar': () => { if (['vagas', 'guardados', 'historico'].includes(F.pedSeg)) F.pedSeg = 'abertos'; F.pedArea = F.pedQ = F.pedFmt = ''; F.pedEscola = F.afinar = false; desenhar(); },
+  'ped-limpar': () => { if (['vagas', 'guardados', 'historico'].includes(F.pedSeg)) F.pedSeg = 'abertos'; F.pedArea = F.pedQ = F.pedFmt = ''; F.pedOrd = 'recentes'; F.pedEscola = F.afinar = false; desenhar(); },
   lado: d => { F.lado = d.l; desenhar(); },
   'ped-area': d => { F.pedArea = d.area; desenhar(); },
   'pes-area': d => { F.pesArea = d.area; desenhar(); },
+  'pes-limpar': () => { F.pesArea = F.pesQ = ''; F.pesOrd = 'sugeridos'; F.pesDisp = F.pesGuard = F.pesEscola = F.afinar = false; desenhar(); },
   guardar: d => { toast(Loja.guardar(d.t, d.id) ? 'Guardado' : 'Tirado dos guardados'); desenhar(); },
 
   // ----- pedidos -----

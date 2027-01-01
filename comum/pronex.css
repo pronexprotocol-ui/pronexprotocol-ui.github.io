@@ -743,7 +743,8 @@ html body .prop{border:0;background:var(--sup);border-radius:var(--r3);padding:1
 html body .quem{border:0;background:none;color:var(--txt);text-align:left}html body .quem b{font:800 1.08rem/1.2 var(--titulo)}
 html body .resp{border:0;border-radius:16px;background:var(--sup2)}
 html body .btn.mini{min-height:46px}
-html body .btn.mini:has(>svg:only-child){width:46px;padding:0;border-radius:50%}
+/* 9.16: «only-child» não conta com o texto solto: um botão com ícone e texto ficava também num círculo. Só o que não tem texto leva aria-label */
+html body .btn.mini[aria-label]:has(>svg:only-child){width:46px;padding:0;border-radius:50%}
 html body .dp>.pxb1{align-self:flex-start;display:inline-flex;width:auto}
 
 /* ---------- 19. Entrada ---------- */
@@ -1033,3 +1034,37 @@ html body .mts button[aria-checked="true"]{background:var(--k);color:var(--tinta
 @media (min-width:1080px){html body .two:has(>.lado) .feed{max-width:none}html body .feed :is(.post-t,.melhor p){max-width:72ch}}
 html body .cv-gr .pxb1{white-space:nowrap}@media (max-width:360px){html body .cv-gr .pxb1{gap:6px;padding:0 8px;font-size:.88rem}html body :is(.filtros,.cv-fil) button{padding:0 12px;font-size:.9rem}html body .mquem{gap:8px}html body .mquem .cv-f{width:40px;height:40px}}
 @media (max-height:480px) and (orientation:landscape) and (max-width:979px){html body.modo-chat .main{padding-top:calc(var(--barra) + 22px);padding-bottom:0}body.modo-chat #demo{display:none}html body .mlista-h{padding:0 0 6px;gap:6px}html body .mtopo{padding:0 0 4px}html body .mfundo{padding-bottom:8px}.cv-gr{display:inline-flex}html body .cv-gr .pxb1{flex:none;padding:0 18px}html body .cv-sala{padding:6px 14px;margin:4px 0}.cv-sala img{width:40px;height:40px}}
+
+/* ---------- 9.16: uma só fila de botões antes de cada lista ---------- */
+.fil16{margin:0 0 22px}
+.fil{display:flex;align-items:flex-start;gap:8px}
+html body :is(.fil>.seg,.pxs9.desl,.seg.quem16){flex:0 1 auto;min-width:0;flex-wrap:nowrap;overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+html body .fil>.seg{margin:-4px;padding:4px}
+html body .fil-p .filtros button{background:var(--sup2)}
+html body .pxs9.desl{margin:-4px -4px 18px;padding:4px}
+html body #v-comm .seg.quem16{flex-wrap:nowrap;overflow:auto hidden;border-radius:0}
+html body .seg.quem16 a{flex:none;display:inline-flex;align-items:center;min-height:46px;padding:0 17px;border-radius:999px;background:var(--sup);color:var(--txt2);font:700 1rem/1 var(--corpo);white-space:nowrap;text-decoration:none}
+html body .seg.quem16 a:hover{color:var(--txt)}
+html body .seg.quem16 a[aria-current]{background:var(--txt);color:var(--fundo)}
+html body .fil>.afinar{flex:none;margin:0}
+.fil>.afinar>summary.on{box-shadow:inset 0 0 0 2px var(--txt)}
+.fil-p{display:none;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px;padding:16px;border-radius:var(--r3);background:var(--sup)}
+.fil16:has(.afinar[open])>.fil-p{display:flex}
+.fil-p :is(select,.procura){flex:1 1 220px}
+.fil-on{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:8px 0 0;color:var(--txt2);font:600 1rem/1.3 var(--corpo)}
+.cv-tit{margin:18px 0 6px;padding:0 12px;font:700 1rem/1.2 var(--corpo);color:var(--txt2)}
+.cv-tit:first-child{margin-top:4px}
+@media (max-width:599px){
+  html body :is(.fil>.seg,.pxs9.desl,.seg.quem16) :is(button,a){padding:0 15px}
+  .fil>.afinar>summary{width:46px;padding:0;justify-content:center}
+  .fil>.afinar>summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* o painel de Praticar: o botão e a figura numa linha, o título e a frase por baixo, à largura toda */
+  body .pxp9.baixo.fino:has(.pxp9-f){grid-template-columns:minmax(0,1fr) 84px;gap:0 14px;padding-top:calc(var(--barra) + 82px);padding-bottom:20px}
+  body .pxp9.baixo.fino .pxp9-l{display:contents}
+  body .pxp9.baixo.fino .pxvolta{justify-self:start;grid-row:1;white-space:nowrap;text-align:left}
+  body .pxp9.baixo.fino .pxp9-f{grid-row:1;grid-column:2;width:84px}
+  body .pxp9.baixo.fino :is(h1,p){grid-column:1/-1;max-width:none}
+  body .pxp9.baixo.fino h1{margin-top:4px!important;font-size:min(1.9rem,calc((var(--vw,100vw) - 40px)/11.4))}
+  body .pxp9.baixo.fino p{margin-top:6px!important}
+}
+@media (min-width:600px){body .pxp9.baixo.fino{min-height:0;padding-bottom:28px}body .pxp9.baixo.fino:has(.pxp9-f){grid-template-columns:minmax(0,1fr) min(20vw,170px)}body .pxp9.baixo.fino .pxp9-f{width:100%}body .pxp9.baixo.fino h1{max-width:none}}

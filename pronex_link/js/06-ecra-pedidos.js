@@ -7,13 +7,13 @@ const SEGMENTOS = [['abertos', 'Abertos'], ['meus', 'Os meus'], ['fazer', 'A faz
 const DIZ_SEG = { vagas: 'Uma vaga é de uma empresa, de uma associação ou da escola: um estágio, um projeto ou voluntariado, com candidatura e data. Um pedido é de uma pessoa.', guardados: 'Os pedidos que marcaste para ver depois.', historico: 'O que já acabou ou foi cancelado, teu e dos trabalhos que fizeste.' };
 const barraSeg = () => '<div class="seg" role="group" aria-label="Que pedidos mostrar">' + SEGMENTOS.slice(0, 3).map(s => '<button type="button" data-a="ped-seg" data-s="' + s[0] + '" aria-pressed="' + (F.pedSeg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
 function barraFiltrar(resto) {
-  const seg = SEGMENTOS.slice(3).find(s => s[0] === F.pedSeg), g = grupoDe(F.pedArea), on = [seg && seg[1], g && (g[2].includes(F.pedArea) ? AREA(F.pedArea).nome : g[1]), F.pedQ.trim() && '«' + F.pedQ.trim().slice(0, 18) + '»', F.pedFmt === 'escola' ? 'Na escola' : F.pedFmt === 'online' ? 'Online' : ''].filter(Boolean);
-  return '<div class="afl"><details class="afinar"' + (F.afinar ? ' open' : '') + '><summary>' + pxIco('filtro', 20) + (on.length ? 'Filtrar: ' + esc(on.join(', ')) : 'Filtrar') + '</summary><div><div class="af-g"><b>Ver também</b><div class="filtros" role="group" aria-label="Ver também">' + SEGMENTOS.slice(3).map(s => '<button type="button" data-a="ped-seg" data-s="' + s[0] + '" aria-pressed="' + (F.pedSeg === s[0]) + '">' + s[1] + '</button>').join('') + '</div></div><div class="af-g"><b>Área</b>' + filtrosArea('ped-area', F.pedArea) + '</div>' + (resto || '') + '</div></details>' + (on.length ? '<button type="button" class="ligacao" data-a="ped-limpar">Limpar</button>' : '') + '</div>' + (seg ? '<p class="px-sp">' + DIZ_SEG[seg[0]] + '</p>' : '');
+  const seg = SEGMENTOS.slice(3).find(s => s[0] === F.pedSeg), on = [seg && seg[1], nomeArea(F.pedArea), F.pedQ.trim() && '«' + F.pedQ.trim().slice(0, 18) + '»', F.pedFmt === 'escola' ? 'Na escola' : F.pedFmt === 'online' ? 'Online' : '', F.pedEscola ? 'Só da minha escola' : '', F.pedOrd === 'prazo' ? 'Prazo mais próximo' : ''].filter(Boolean);
+  return barraFila(barraSeg(), { on, limpar: 'ped-limpar', dentro: grupoCampo('Ver também', '<div class="filtros" role="group" aria-label="Ver também">' + SEGMENTOS.slice(3).map(s => '<button type="button" data-a="ped-seg" data-s="' + s[0] + '" aria-pressed="' + (F.pedSeg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>') + grupoCampo('Área', filtrosArea('ped-area', F.pedArea)) + (resto || '') }) + (seg ? '<p class="px-sp">' + DIZ_SEG[seg[0]] + '</p>' : '');
 }
 
 function listaPedidos() {
   const q = norm(F.pedQ.trim()), g = Loja.guardados().pedidos;
-  let l = DB.pedidos.filter(p => F.pedSeg === 'abertos' ? (p.estado === 'aberto' || Loja.vagasLivres(p) > 0) && Loja.visivel(p)
+  let l = DB.pedidos.filter(p => F.pedSeg === 'abertos' ? (p.estado === 'aberto' || Loja.vagasLivres(p) > 0) && p.uid !== DB.eu && Loja.visivel(p)   // 9.16: o que é meu está em «Os meus»
     : F.pedSeg === 'meus' ? p.uid === DB.eu && !['concluido', 'cancelado'].includes(p.estado)
       : F.pedSeg === 'fazer' ? p.freelancerUid === DB.eu && ['em_curso', 'entregue'].includes(p.estado)
         : F.pedSeg === 'guardados' ? g.includes(p.id) && Loja.visivel(p)
@@ -28,16 +28,16 @@ function listaPedidos() {
 function ecraPedidos() {
   if (NAV.sub && NAV.sub.t === 'pedido') return ecraPedido(NAV.sub.id);
   if (NAV.sub && NAV.sub.t === 'vaga') return ecraVaga(NAV.sub.id);
-  if (F.pedSeg === 'vagas') return pagina('Vagas') + barraSeg() + barraFiltrar() + blocoVagas();
+  if (F.pedSeg === 'vagas') return pagina('Vagas') + barraFiltrar() + blocoVagas();
   const l = listaPedidos(), filtrado = F.pedQ.trim() || F.pedArea, publicar = '<button type="button" class="btn pri" data-a="novo-pedido">Fazer um pedido</button>';
   const vz = filtrado ? vazio('Nenhum pedido com esse filtro', 'Experimenta outra área ou apaga a pesquisa.', '', 'lupa')
-    : F.pedSeg === 'abertos' ? vazio('Não há pedidos abertos', 'Sê a primeira pessoa a publicar um.', publicar, 'trabalhos')
+    : F.pedSeg === 'abertos' ? (DB.pedidos.some(p => p.uid === DB.eu && p.estado === 'aberto') ? vazio('Não há pedidos de outras pessoas', 'Os teus estão em «Os meus».', '', 'trabalhos') : vazio('Não há pedidos abertos', 'Sê a primeira pessoa a publicar um.', publicar, 'trabalhos'))
       : F.pedSeg === 'meus' ? vazio('Não tens pedidos a decorrer', 'Explica o que precisas e o que queres alcançar. Quem souber fazer responde-te.', publicar, 'ficha')
         : F.pedSeg === 'fazer' ? vazio('Não estás a fazer trabalhos', 'Responde a um pedido aberto. Se a tua proposta for escolhida, o trabalho aparece aqui.', '', 'foguetao')
           : F.pedSeg === 'guardados' ? vazio('Ainda não guardaste pedidos', 'Carrega no marcador de um pedido para o encontrares aqui depois.', '', 'marcador')
             : vazio('Ainda sem histórico', 'Os teus trabalhos concluídos e cancelados ficam aqui.', '', 'trofeu');
   return pagina('Pedidos abertos', '<button type="button" class="pxb1" data-a="novo-pedido">Fazer um pedido</button>')
-    + barraSeg() + barraFiltrar('<label class="procura"><span class="sr">Procurar pedidos</span>' + ico('procurar') + '<input type="search" id="ped-q" placeholder="Procurar pedidos" value="' + esc(F.pedQ) + '" autocomplete="off"></label>'
+    + barraFiltrar('<label class="procura"><span class="sr">Procurar pedidos</span>' + ico('procurar') + '<input type="search" id="ped-q" placeholder="Procurar pedidos" value="' + esc(F.pedQ) + '" autocomplete="off"></label>'
     + '<label class="sr" for="ped-ord">Ordenar</label><select id="ped-ord"><option value="recentes"' + (F.pedOrd === 'recentes' ? ' selected' : '') + '>Mais recentes</option><option value="prazo"' + (F.pedOrd === 'prazo' ? ' selected' : '') + '>Prazo mais próximo</option></select>'
     + '<label class="sr" for="ped-fmt">Formato</label><select id="ped-fmt">' + [['', 'Escola e online'], ['escola', 'Na escola'], ['online', 'Online']].map(o => '<option value="' + o[0] + '"' + (F.pedFmt === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>' + ((Loja.eu().escola || '').trim() ? '<label class="chk"><input type="checkbox" id="ped-escola"' + (F.pedEscola ? ' checked' : '') + '>Só da minha escola</label>' : ''))
     + '<div id="ped-lista" class="grelha">' + (l.length ? l.map(p => cartaoPedido(p, F.pedSeg !== 'abertos' && F.pedSeg !== 'guardados')).join('') : '<div class="tudo">' + vz + '</div>') + '</div>';
