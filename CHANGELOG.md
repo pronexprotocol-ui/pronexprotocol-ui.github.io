@@ -3,7 +3,7 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
-## site-v9.15 · POR-PUBLICAR · o Nex acerta mais e uma só página de privacidade (Study 9.15.0, Freelancer 9.15.0)
+## site-v9.15 · 01-01-2027 · o Nex acerta mais e uma só página de privacidade (Study 9.15.0, Freelancer 9.15.0)
 Pontos 218, 219, 241 a 259, 302, 303 e 361 da segunda lista. Não precisa de regras novas do servidor.
 - **Uma só página de privacidade** (`pronex_study/legal/privacidade.html`, versão 2.0) para a conta, Estudar, Trabalhos, Comunidade, mensagens e avisos, com as partes por assunto. Os termos (2.0), as regras da comunidade (2.0) e as licenças (1.5) têm o mesmo desenho (`legal.css`, `legal.js`). A política que havia dentro de Trabalhos saiu: o botão abre esta. Quem aceitou a versão 1.4 não volta a ser perguntado (`LEGAL.ok`).
 - **Apagar a conta** em Estudar apaga também o perfil de Trabalhos e o que lá é só da pessoa. Com trabalhos a decorrer, a app pede primeiro para os acabar ou cancelar. A limpeza diária acaba o que ficar a meio.
