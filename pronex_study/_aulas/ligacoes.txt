@@ -1,0 +1,46 @@
+// «Também aparece em…», no fim de uma aula (9.16). Uma linha por par: matéria/tópico <> matéria/tópico :: a frase que liga os dois.
+// A mesma frase lê-se nas duas aulas: escreve-a de modo a fazer sentido em ambas. Em Matemática, o nome vem depois de «=».
+portugues/c-pt-sermao-barroco <> hca/c-hc-barroco :: O Barroco quer convencer pela emoção: no púlpito faz-se com palavras, na igreja com ouro, luz e movimento.
+portugues/c-pt-frei-luis <> hca/c-hc-romreal :: O Romantismo põe o sentimento à frente da regra, no teatro de Garrett e na pintura.
+portugues/c-pt-maias <> hca/c-hc-romreal :: O Realismo mostra a sociedade como ela é: Eça num romance, Courbet numa tela.
+portugues/c-pt-cesario <> hca/c-hc-impress :: A cidade do fim do século XIX, vista num passeio: em versos e em pinceladas.
+portugues/c-pt-alvaro-campos <> hca/c-hc-vang2 :: O Futurismo canta a máquina e a velocidade, na «Ode Triunfal» e na pintura.
+portugues/c-pt-ortonimo <> hca/c-hc-modpt :: Pessoa e Almada Negreiros publicaram na mesma revista, Orpheu, em 1915.
+portugues/c-pt-sonetos <> hca/c-hc-renasc :: O soneto chegou a Portugal com o Renascimento, vindo de Itália, tal como a perspetiva.
+portugues/c-pt-lusiadas-estrutura <> hca/c-hc-manuel :: A viagem por mar está n’Os Lusíadas e nas cordas de pedra dos Jerónimos.
+portugues/c-pt-tese-argumentos <> filosofia/c-fil-argumento :: Uma tese e as razões que a apoiam: num texto escrevem-se, em Filosofia põem-se em premissas e conclusão.
+portugues/c-pt-contra-argumentar <> filosofia/c-fil-problema-tese :: Quem conhece a melhor objeção à sua tese defende-a melhor.
+portugues/c-pt-discurso-politico <> filosofia/c-fil-meios-persuasao :: Um discurso convence pelo que diz, por quem o diz e pelo que faz sentir.
+portugues/c-pt-cartoon <> desenho/c-leitura :: Ler uma imagem faz-se por ordem: primeiro o que lá está, depois o que quer dizer.
+portugues/c-gr-passiva <> ingles/c-10-3-2 :: «A carta foi escrita», «The letter was written»: nas duas línguas, a passiva pede um auxiliar e um particípio.
+portugues/c-gr-relativas <> ingles/c-10-5-4 :: Uma oração relativa diz de que pessoa ou de que coisa se fala, em português e em inglês.
+portugues/c-pt-indireto <> ingles/c-11-5-2 :: Ao contar o que alguém disse, o verbo recua no tempo nas duas línguas.
+portugues/c-pt-sintese-cortar <> ingles/c-12-2-4 :: Resumir é escolher antes de escrever, em qualquer língua.
+portugues/c-pt-artigo-opiniao <> ingles/c-11-6-3 :: Uma opinião escrita tem a mesma forma nas duas línguas: a posição, as razões e o fecho.
+hca/c-hc-renasc <> desenho/c-1pf :: As regras da perspetiva que usas no papel foram fixadas no Renascimento.
+hca/c-hc-barpint <> desenho/c-claroescuro :: Caravaggio levou ao limite o claro-escuro que se treina com grafite numa esfera.
+hca/c-hc-pos <> desenho/c-misturas :: Seurat pôs pontos de cor lado a lado e deixou a mistura para os olhos de quem vê.
+hca/c-hc-vang2 <> desenho/c-hist2 :: Os mesmos movimentos, pelo que fizeram à arte e pelo que fizeram ao desenho.
+hca/c-hc-escgrega <> desenho/c-canone :: Policleto escreveu o cânone na Grécia, e ainda hoje se mede uma figura em cabeças.
+hca/c-hc-polis <> filosofia/c-fil-liberdade-democ :: Atenas inventou a democracia e deixou de fora mulheres, escravos e estrangeiros. Quem deve decidir continua a ser uma pergunta.
+hca/c-hc-luzes <> filosofia/c-fil-kant-dever :: Kant escreve no século das Luzes, que pede a cada um que pense pela própria cabeça.
+hca/c-hc-vang2 <> filosofia/c-fil-nao-essencialistas :: Um urinol assinado por Duchamp obrigou os filósofos a perguntar outra vez o que é a arte.
+hca/c-hc-barroco <> teologia/c-reforma :: A Igreja Católica respondeu à Reforma também com arte, feita para comover.
+desenho/c-gestalt <> psicologia/c-ps-percec :: As leis da Gestalt explicam como vemos e servem para compor uma imagem.
+desenho/c-cerebro <> psicologia/c-ps-ver-cerebro :: O que os olhos recebem é tratado atrás, no lobo occipital.
+desenho/c-sombra <> modelacao3d/c-luzes :: A sombra diz onde está a luz, no papel e no Blender.
+desenho/c-enquadramento <> modelacao3d/c-camara :: Enquadrar é decidir o que fica de fora, com um lápis ou com uma câmara.
+desenho/c-gesto <> modelacao3d/c-12-principios :: Uma pose viva começa no movimento do corpo inteiro, e só depois vem o pormenor.
+desenho/c-pixel <> modelacao3d/c-texturas :: Uma textura é uma imagem de píxeis: perto demais da câmara, veem-se os quadrados.
+filosofia/c-fil-ia-conceitos <> python/c-ia :: O programa aprende com os dados que lhe dão. Um lado mostra como, o outro pergunta quem responde por isso.
+filosofia/c-fil-conectivas <> python/c-logicos :: «E», «ou» e «não» seguem as mesmas regras na lógica e no código.
+filosofia/c-fil-falacias <> ingles/c-x8-5 :: Atacar a pessoa em vez da ideia é uma falácia em qualquer língua.
+filosofia/c-fil-mal <> teologia/c-mal :: A mesma pergunta, discutida com argumentos e acompanhada junto de quem sofre.
+filosofia/c-fil-cosmo-teleo <> teologia/c-razoes :: Há argumentos a favor da existência de Deus. Discutir se são bons faz parte das duas matérias.
+filosofia/c-fil-razoes-etica <> teologia/c-etica :: Porque havemos de agir bem? As respostas são várias, e a fé é uma delas.
+filosofia/c-fil-verificacao <> psicologia/c-ps-met-experimental :: Uma hipótese testa-se: a Filosofia pergunta o que o teste prova, a Psicologia ensina a fazê-lo.
+filosofia/c-fil-la-problema <> psicologia/c-ps-jus-imput :: Só se pode culpar quem podia ter escolhido. Os filósofos discutem-no, e os tribunais têm de decidir.
+filosofia/c-fil-subj-rel <> psicologia/c-ps-cultura :: Há costumes diferentes em cada cultura. Daí não se segue que todos sejam igualmente bons.
+psicologia/c-ps-est-descritiva <> mat/m-stdp=Desvio-padrão :: A média diz onde está o centro; o desvio-padrão diz se os valores andam perto dele.
+psicologia/c-ps-met-correl <> mat/m-stcorr=Correlação :: Duas coisas que sobem juntas podem não ser causa uma da outra.
+python/c-etica <> modelacao3d/c-licencas :: O que está na internet tem dono, seja uma textura ou um bocado de código.

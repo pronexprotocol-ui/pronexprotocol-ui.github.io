@@ -20,6 +20,10 @@ Os testes correm `gerar.mjs --ver` e falham se um tópico com exercícios não t
 
 Código e comandos ficam entre linhas com três acentos graves. As partes e os exemplos aparecem pela ordem em que são escritos.
 
+## Também aparece em… (9.16)
+
+`ligacoes.txt` liga duas aulas de matérias diferentes que falam do mesmo: `matéria/tópico <> matéria/tópico :: frase`. A frase lê-se nas duas, no fim da aula, e por isso tem de fazer sentido em ambas. Antes de ligar, lê as duas aulas e confirma que tratam mesmo disso.
+
 ## O esquema de uma aula (9.10)
 
 Cada aula pode ter um esquema, em `esquemas/<disciplina>.txt`. O `gerar.mjs` junta-o à aula e a app desenha-o (`js/esquema.js`, `css/esquema.css`). É texto a sério: lê-se, ouve-se, amplia-se e os nomes tapam-se para treinar de memória.
@@ -97,6 +101,13 @@ Depois de a 9.7 estar publicada, uma correção pequena faz-se no `.json` **e** 
 Estão nos ficheiros `98-<disciplina>.txt`. Compilam-se a partir da 9.7 publicada: `V=98 BASE=68a121d python3 compila.py python 98-python.txt`. Os ids levam `98` (`y98-001`, `b98-…`, `h98-…`, `d98-…`, `f98-…`).
 Um exercício de código escreve-se com `K nível enunciado`, `i|` (ponto de partida), `s|` (solução), `o|` (saída), `t| teste || mensagem` e `d` (dica). `confere98.py` corre cada solução com os testes e mostra a saída dos programas das perguntas; `confere98_3d.py` confirma no Blender as contagens de Modelação 3D.
 As emendas a textos que já estavam publicados ficam em `98-corrige.json`.
+
+## Exercícios e explicações da 9.16
+
+Estão nos ficheiros `916-<disciplina>.txt` (Inglês em dois: `916-ingles-a.txt` e `916-ingles-b.txt`) e compilam-se a partir da 9.15 publicada: `V=916 BASE=e8d30b7 python3 compila.py hca 916-hca.txt`.
+`E nível enunciado` é uma resposta escrita: `m` é a resposta completa, `c ideia | palavras que a mostram` cada ideia que tem de lá estar, e `=` o que se aprende com ela. `%img ficheiro | o que se vê | legenda` junta uma figura.
+Uma explicação nova para uma pergunta que já existia escreve-se em `916-explica-<disciplina>.txt`: `id | texto`, e `{}` no texto é a explicação que lá estava. As emendas a enunciados e opções ficam em `916-corrige.json`.
+Depois de a 9.16 estar publicada, uma correção pequena faz-se no `.json` **e** no `.txt`, como nas anteriores.
 
 ## Tocar na zona certa (9.9)
 

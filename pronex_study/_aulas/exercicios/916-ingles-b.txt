@@ -1,0 +1,351 @@
+// 9.16 · Inglês, nível C1/C2: uma pergunta de entrada, uma difícil ou uma resposta escrita onde faltavam
+@ m1 c-x1-2
+? 1 You look up and see very dark clouds. What do you say?
++ 'It's going to rain.' | vês sinais do que vai acontecer.
+- 'It's raining tomorrow.' | o present progressive serve para planos combinados, e a chuva não combina nada.
+- 'It rains now.' | o que acontece agora pede is raining.
+- 'It was to rain.' | fala de um plano do passado.
+= Going to precisa de uma prova à vista ou de uma intenção; will serve para uma previsão ou uma decisão tomada no momento.
+@ m2 c-x1-4
+? 1 Which sentence is the most careful?
++ 'This may help some students.' | may e some deixam espaço para exceções.
+- 'This helps all students.' | all não deixa nenhuma exceção.
+- 'This clearly helps students.' | clearly reforça em vez de atenuar.
+- 'This always helps.' | always é absoluto.
+= Chama-se hedging: dizer só aquilo que consegues provar. Na escrita académica, é sinal de rigor, e não de fraqueza.
+@ m3 c-x1-5
+? 1 'If I were you, I'd call her.' What is the speaker doing?
++ Giving advice | imagina-se no teu lugar.
+- Telling a past event | were aqui não fala do passado.
+- Making a promise | uma promessa seria «I'll call her».
+- Asking a question | não há pergunta.
+= If I were you é uma expressão fixa para dar conselhos. Na escrita cuidada, usa-se were para todas as pessoas.
+? 3 'Had it not been for the lifeguard, she ____.' Choose the best ending.
++ would have drowned | condição irreal no passado, resultado no passado.
+- would drown now | o acidente já aconteceu, não é de agora.
+- had drowned | na oração principal falta would.
+- will have drowned | fala do futuro.
+= Had it not been for é a versão formal de «if it hadn't been for». Tira-se o if e o had passa para a frente.
+@ m4 c-x2-1
+? 3 Which active sentence CANNOT be made passive?
++ 'Sara resembles her grandmother.' | resemble não descreve uma ação feita a alguém.
+- 'The council has looked into the matter.' | «The matter has been looked into.»
+- 'They made us wait for an hour.' | «We were made to wait for an hour.»
+- 'Somebody paid for the meal.' | «The meal was paid for.»
+= Os verbos com preposição também passivizam e levam a preposição com eles: looked into, paid for, laughed at.
+@ m4 c-x2-2
+? 1 'He is said to be very rich.' What does the sentence mean?
++ People say that he is very rich. | é o que se diz dele.
+- He says that he is very rich. | não é ele quem o diz.
+- He was very rich. | to be fala de agora.
+- He wants to be very rich. | não fala de um desejo.
+= Is said to + verbo: conta o que se diz e deixa claro que não és tu a garantir.
+@ m5 c-x2-4
+? 1 'I'm tired,' said Ana. → Ana said that she ____ tired.
++ was | o presente passa a passado quando se conta o que alguém disse.
+- is being | mudava o sentido.
+- will be | fala do futuro.
+- been | falta o auxiliar.
+= Se o que foi dito continua a ser verdade, podes manter o presente: She said that water boils at 100 °C.
+@ m6 c-x2-5
+? 3 Which sentence is correct?
++ 'Education is the key to a fairer society.' | education, em geral, não leva artigo; a chave de que se fala leva the.
+- 'The education is the key to a fairer society.' | em português leva artigo; em inglês, em geral, não.
+- 'Education is key to the fairer society.' | fairer society não é uma já conhecida.
+- 'The education is a key to fairer society.' | society, com um adjetivo, pede aqui a.
+= Regra para quem fala português: com nomes abstratos em geral (life, education, nature), tira o artigo.
+@ m7 c-x3-2
+? 1 'My brother, who lives in Paris, is a chef.' How many brothers does the speaker probably have?
++ One | as vírgulas mostram que Paris é só mais um dado.
+- Two or more | seria sem vírgulas: my brother who lives in Paris.
+- None | fala do irmão.
+- Two chefs | só se fala de um.
+= Com vírgulas, a relativa junta informação; sem vírgulas, diz qual é. Duas vírgulas mudam o tamanho de uma família.
+@ m8 c-x3-4
+E 3 Write the correct form of the word in capitals: 'The instructions were so confusing that they were almost ____ (COMPREHEND).' Explain in a few words how you built it.
+m Incomprehensible. De comprehend faz-se o adjetivo comprehensible, e o prefixo in- dá o sentido contrário.
+c incomprehensible | incomprehensible
+c Adjetivo formado com -ible | ible, adjetivo, adjective, sufixo, suffix
+c Prefixo negativo in- | prefixo, prefix, negativ, contrario, in-
+= O sentido da frase é que pede o prefixo: se eram confusas, não se percebiam. Na formação de palavras, lê sempre a frase até ao fim.
+@ m9 c-x3-6
+? 1 Which word is the best for an essay? 'The results ____ that sleep matters.'
++ suggest | é preciso e prudente.
+- tell | os resultados não falam.
+- say | é vago e coloquial neste uso.
+- think | resultados não pensam.
+= Suggest, indicate e show vão do mais prudente para o mais seguro. Escolhe o que a tua prova aguenta.
+@ m10 c-x4-2
+? 1 'The museum is wonderful. Sadly, almost nobody visits it.' What does 'Sadly' tell you?
++ How the writer feels about it | o autor lamenta que ninguém vá.
+- How the visitors feel | quase não há visitantes.
+- What time it closes | não fala de horários.
+- Why nobody goes | dá um sentimento, não uma razão.
+= Advérbios como sadly, surprisingly ou thankfully são a voz do autor no meio dos factos.
+@ m12 c-x5-1
+? 3 Which sentence is correct?
++ 'Not only did she win, but she also broke the record.' | inverte só na primeira parte.
+- 'Not only she won, but she also broke the record.' | depois de Not only, no início, há inversão.
+- 'Not only did she won, but she also broke the record.' | depois de did, o verbo fica no infinitivo.
+- 'Not only did she win, but did she also break the record.' | a segunda parte não inverte.
+= A inversão faz-se como numa pergunta: did she win? has he seen? É o mesmo movimento, sem o ponto de interrogação.
+@ m12 c-x5-2
+? 1 'So cold was the water that nobody swam.' What is the normal order?
++ The water was so cold that nobody swam. | a frase começou pelo fim para dar força a cold.
+- Nobody was so cold that the water swam. | troca o sentido.
+- The water swam because it was cold. | não faz sentido.
+- It was the water that was cold. | dá destaque à água, e não ao frio.
+= Trazer uma palavra para o começo dá-lhe destaque. Funciona porque é raro: usa-se uma vez num texto.
+@ m13 c-x5-4
+? 1 'What I need is a holiday.' Which word gets the emphasis?
++ a holiday | o que interessa fica para o fim.
+- What | só abre a estrutura.
+- need | está na parte já conhecida.
+- is | liga as duas partes.
+= What … is … é uma maneira de dizer «espera, agora é que vem»: What I love about Lisbon is the light.
+@ m14 c-x5-6
+? 1 'I like jazz.' — '____' (you like it too)
++ So do I. | so + auxiliar + sujeito, para concordar com uma afirmação.
+- Neither do I. | serve para concordar com uma negação.
+- So I do. | confirma que gostas, mas não diz «também».
+- So am I. | like pede do, e não am.
+= I like → So do I. I'm tired → So am I. I can swim → So can I. O auxiliar copia o da primeira frase.
+@ m15 c-x6-2
+? 1 Which sentence is easier to read?
++ 'The police investigated the theft.' | diz quem fez o quê.
+- 'An investigation of the theft was carried out by the police.' | esconde a ação dentro de um nome.
+- 'The carrying out of an investigation took place.' | tem dois nomes onde bastava um verbo.
+- 'There was an occurrence of theft investigation.' | não se percebe quem fez o quê.
+= Procura o verbo escondido no nome: investigation → investigate, decision → decide, discussion → discuss.
+@ m17 c-x6-5
+? 3 Which sentence is correct?
++ 'Walking home, I saw a shooting star.' | quem ia a andar fui eu, e o sujeito é I.
+- 'Walking home, a shooting star crossed the sky.' | parece que era a estrela que ia para casa.
+- 'Walking home, it was a lovely night.' | it não ia a andar.
+- 'Walking home, the sky looked beautiful.' | o céu também não.
+= Pergunta a cada oração com -ing: quem? A resposta tem de ser o sujeito que vem a seguir à vírgula.
+@ m19 c-x7-4
+? 1 'Time is money.' What is this?
++ A metaphor | fala do tempo como se fosse dinheiro.
+- A fact | o tempo não é, à letra, dinheiro.
+- A euphemism | um eufemismo suaviza algo duro.
+- A question | é uma afirmação.
+= A metáfora espalha-se por outras frases: spend time, save time, waste time. Falamos do tempo como de uma carteira.
+@ m20 c-x7-5
+? 3 You are writing a formal report. Which sentence fits best?
++ 'The team will investigate the causes of the fire.' | investigate é o equivalente formal de look into.
+- 'The team will look into what caused the fire.' | está certo, mas é menos formal.
+- 'The team will dig up why the fire happened.' | dig up é coloquial.
+- 'The team will find out about the fire thing.' | «thing» é vago e coloquial.
+= Os phrasal verbs não são erros. Muitos são neutros, como carry out. Escolhe pelo leitor.
+@ m20 c-x7-6
+? 1 'I picked up some Spanish on holiday.' What does 'picked up' mean here?
++ Learned a little | sem aulas, só por ouvir e falar.
+- Lifted from the floor | é o sentido literal, e não serve para uma língua.
+- Collected by car | é outro sentido: pick somebody up.
+- Improved very quickly | diz-se de vendas ou do tempo, não aqui.
+= O objeto decide o sentido: pick up a coin, a friend, a language.
+@ m21 c-x8-1
+? 3 'The company claims that its new phone is unbreakable.' What does 'claims' suggest about the writer?
++ The writer isn't sure it is true. | claim deixa a responsabilidade com a empresa.
+- The writer has tested the phone. | nada na frase o diz.
+- The writer works for the company. | quem lá trabalha diria «our phone».
+- The writer knows it is true. | usava então «shows» ou «has proved».
+= States é neutro, claims põe alguma distância, admits diz que custou a dizer. O verbo de relato já é um comentário.
+@ m21 c-x8-2
+? 1 'Only twenty people came.' What does 'only' show?
++ The writer expected more people. | vinte pareceu-lhe pouco.
+- The writer counted wrong. | o número não está em causa.
+- Twenty people is a lot for this event. | seria «as many as twenty».
+- Nobody else was invited. | a frase não o diz.
+= Os mesmos vinte podem ser «only twenty» ou «as many as twenty». O número é um facto; a palavra ao lado é uma opinião.
+@ m22 c-x8-3
+? 3 In which word is the stress on the THIRD syllable?
++ education | e-du-CA-tion: antes de -tion.
+- photograph | PHO-to-graph: na primeira.
+- photography | pho-TO-gra-phy: na segunda.
+- comfortable | COM-for-ta-ble: na primeira.
+= Regra útil: nas palavras em -tion, -sion e -ic, o acento cai na sílaba antes do sufixo (education, decision, economic).
+E 2 How is the '-ed' pronounced in 'worked', 'played' and 'wanted'? Give the rule for the third one.
+m Worked acaba em /t/, played em /d/ e wanted em /ɪd/. A terminação lê-se /ɪd/ só quando o verbo acaba em som de t ou de d, como want e need.
+c worked com /t/ | /t/, worked t, som de t, com t, em t
+c played com /d/ | /d/, played d, som de d, com d, em d
+c wanted com /ɪd/, porque acaba em t ou d | /ɪd/, /id/, id, termina em t, acaba em t
+= O erro mais ouvido é ler «work-ed» em duas sílabas. Worked tem só uma: /wɜːkt/.
+@ m22 c-x8-4
+? 1 'I wanted the BLUE one.' (strong stress on BLUE) What is the speaker saying?
++ Not the red one or the green one | o acento corrige a cor.
+- Not two, just one | o acento estaria em ONE.
+- I wanted it, not my sister | o acento estaria em I.
+- I wanted it, but not now | o acento estaria em WANTED.
+= Diz a frase quatro vezes e muda a palavra forte. São quatro respostas a quatro perguntas diferentes.
+@ m23 c-x8-5
+? 3 'After the new mayor arrived, crime went down. She is clearly a great mayor.' What is the weakness?
++ It takes 'after' for 'because of'. | pode haver outra causa.
+- It attacks the mayor instead of her ideas. | até a elogia.
+- It gives only two choices. | não há um «ou… ou».
+- It repeats the conclusion as a reason. | dá uma razão, mas fraca.
+= Chama-se falsa causa. A pergunta que a desmonta: «Was crime already going down before?»
+E 2 'My grandfather smoked and lived to ninety, so smoking isn't dangerous.' Explain why this argument is weak and what evidence would be better.
+m Um só caso não chega para tirar uma regra: é uma generalização apressada. O avô pode ter sido uma exceção. Uma prova melhor seria um estudo com muitas pessoas, que comparasse fumadores e não fumadores.
+c Um só caso, generalização apressada | um caso, um so, generaliza, one case, only one, one person, hasty, exce
+c Podia ser exceção ou haver outras razões | exce, sorte, outras razoes, lucky, other reasons, exception
+c Estudo com muitas pessoas | estudo, muitas pessoas, study, studies, many people, dados, data, statistic, compar
+= «I know someone who…» é o começo de muitas histórias verdadeiras e de quase todos os maus argumentos.
+@ m23 c-x8-6
+? 1 Which sentence concedes a point before arguing against it?
++ 'It is true that buses are slow, but they are cheap and clean.' | aceita uma ideia e depois responde.
+- 'Buses are cheap and clean.' | só dá a tua ideia.
+- 'People who say that they hate buses are simply wrong about them.' | ataca sem conceder nada.
+- 'Are buses slow?' | só faz uma pergunta.
+= Quem aceita o que é verdade do outro lado parece mais justo, e por isso convence mais.
+@ m24 c-x9-2
+? 1 'Both writers believe that schools need more music.' What does this sentence do?
++ It joins two sources in one idea. | é a base de uma síntese.
+- It summarises only the first of the writers. | both quer dizer os dois.
+- It shows a disagreement. | seria «whereas».
+- It gives the reader's opinion. | diz o que os autores pensam.
+= Both junta; whereas separa. Com estas duas palavras já consegues comparar dois textos.
+@ m25 c-x9-3
+? 3 An essay on two texts summarises every point very well but never says what the writer thinks of them. What will it lose?
++ Marks for Content | resumir é só metade.
+- Nothing, because a summary is enough | o enunciado pede também que se avalie.
+- Marks for spelling only | a ortografia não está em causa.
+- All the marks, because opinions are forbidden | pelo contrário, pedem-se.
+= Para cada ponto, duas frases: o que o texto diz e até que ponto concordas, com a tua razão.
+E 2 Name the four criteria used to mark C2 Proficiency Writing and say in a few words what ONE of them means.
+m Content, Communicative Achievement, Organisation e Language. Organisation quer dizer que o texto tem parágrafos claros e ideias bem ligadas.
+c Content e Communicative Achievement | content, communicative
+c Organisation e Language | organisation, organization, language
+c Explica um deles | paragraf, ligad, tarefa, leitor, gramatica, vocabulario, paragraph, linked, reader, grammar, vocabulary, task, register, registo
+= Relê o teu texto quatro vezes depressa, uma por critério. Encontra-se mais do que numa só leitura demorada.
+@ m25 c-x9-4
+? 1 Two texts give opposite views on homework. In your essay, whose ideas do you discuss?
++ Both writers' and then mine | primeiro o que dizem, depois o que penso.
+- Only those of the writer I agree with | ficava metade por tratar.
+- Only mine | os textos serviam para nada.
+- Nobody's: I copy the texts | copiar não é resumir nem avaliar.
+= Uma ordem que funciona: ponto de A, ponto de B, onde concordam ou não, e a minha posição com uma razão.
+@ m27 c-x10-2
+? 3 Which sentence is correctly punctuated?
++ 'The road was closed; we took the train.' | o ponto e vírgula liga duas orações completas.
+- 'The road was closed, we took the train.' | é um comma splice: vírgula onde não chega.
+- 'The road, was closed; we took the train.' | separa o sujeito do verbo.
+- 'The road was closed we took the train.' | faltava separar as duas frases.
+= Em português, a vírgula passava em muitos textos. Em inglês, entre duas orações completas pede-se ponto, ponto e vírgula ou um conector.
+@ m29 c-x10-4
+? 3 In the decision task, your partner has said almost nothing. What is the best thing to do?
++ Ask: 'What do you think about this one?' | interagir também é avaliado.
+- Speak for both, so that the time is used | mostra pouca interação.
+- Wait in silence until they speak | perdem-se os minutos dos dois.
+- Ask the examiner to help your partner | o examinador não entra na tarefa.
+= Um dos critérios do Speaking é Interactive Communication: saber passar a palavra conta tanto como saber usá-la.
+E 2 In the long turn you have two minutes to speak alone. Write a simple plan: how do you start, what do you do in the middle and how do you finish?
+m Começo por responder logo à pergunta numa frase. No meio, dou duas ou três razões, cada uma com um exemplo, e uso uma ideia do cartão se me ajudar. Acabo por voltar à pergunta com uma frase que resume a minha posição.
+c Abre com a resposta ou posição | comeco, responder, posicao, start, answer, introdu, primeiro, first
+c Meio com razões e exemplos | razoes, razao, exemplo, reason, example, ideias, points
+c Fecha a resumir ou a voltar à pergunta | acabo, resum, conclu, voltar, finish, sum up, termino, end
+= Dois minutos são entre 250 e 300 palavras. Ensaia com um cronómetro: quase toda a gente acaba cedo demais.
+@ m29 c-x10-5
+? 1 You see a picture of a woman with a suitcase. Which sentence speculates?
++ 'She might be going on holiday.' | might mostra que é uma hipótese.
+- 'She has a suitcase.' | descreve o que se vê.
+- 'She is a woman.' | descreve o que se vê.
+- 'I have a suitcase too.' | fala de ti, e não da imagem.
+= Descrever é dizer o que está lá; especular é dizer o que pode estar por trás: might be, looks as if, perhaps.
+@ m30 c-x11-1
+? 3 A Portuguese sign says: «Atendimento por ordem de chegada.» What is the best English version?
++ First come, first served. | é o que um inglês escreveria no mesmo cartaz.
+- Attendance by order of arrival. | traduz palavra a palavra, e attendance é presença.
+- Service by order of chegada. | deixa uma palavra por traduzir.
+- We serve who arrives. | perde a ideia da ordem.
+= Um equivalente funcional não traduz as palavras: dá ao leitor a mesma informação da maneira a que está habituado.
+E 2 Explain 'Junta de Freguesia' to an English visitor in one or two sentences. Don't just translate the words.
+m It's the smallest level of local government in Portugal, a bit like a parish council. People go there for local services, such as certificates, and it looks after small things in the neighbourhood.
+c Diz o que é: governo local | local government, council, local authority, parish, local office, government
+c Compara com algo conhecido ou diz o nível | like a, similar, smallest, smaller, level, kind of
+c Dá um exemplo do que faz | certificate, services, neighbourhood, neighborhood, streets, help, documents, looks after
+= A receita para explicar um termo: «It's a kind of…», «It's like…, but…» e um exemplo.
+@ m30 c-x11-2
+? 1 You explain a school letter to your little cousin. What do you change?
++ The words: I use simpler ones | o leitor é outro, e a mensagem é a mesma.
+- The facts: I make them happier | mudar os factos é enganar.
+- Nothing: I read it out | pode não perceber.
+- The language: I use longer words | ficava mais difícil.
+= Mediar é ser uma ponte: o que passa é o mesmo, mas o piso muda consoante quem atravessa.
+@ m31 c-x11-3
+? 3 Which sentence has NO error?
++ 'It depends on the weather, but we'll probably go to the library to study.' | depend on, e library é biblioteca.
+- 'It depends of the weather, but we'll probably go to the library to study.' | em inglês diz-se depend on.
+- 'It depends on the weather, but we'll probably go to the bookshop to borrow a book.' | numa bookshop compra-se; na library é que se pede emprestado.
+- 'It depends from the weather, but we'll probably go to the library to study.' | depend nunca leva from.
+= Faz a tua lista de preposições trocadas: depend on, married to, consist of, arrive at, listen to.
+@ m31 c-x11-4
+? 1 Which sentence is correct?
++ 'I am 16 years old.' | em inglês, a idade diz-se com be.
+- 'I have 16 years.' | é a estrutura do português.
+- 'I have 16 years old.' | mistura as duas.
+- 'I am with 16 years.' | with não entra na idade.
+= O mesmo acontece com hungry, cold e afraid: I'm hungry, e não «I have hunger».
+@ m32 c-x12-1
+? 3 A candidate reads very well but often loses marks in Parts 2, 3 and 4. What should she practise?
++ Grammar and word formation | são as partes de Use of English.
+- Long texts with multiple-choice questions | isso é mais a Part 5.
+- Listening for details | é outra prova.
+- Essay planning | é a prova de Writing.
+= Saber a que parte pertence cada erro poupa semanas: estuda-se o que falha, e não o que já corre bem.
+E 2 Name the parts of the exam where you (a) fill a gap with ONE word and no options, and (b) change a word in capitals. What does each one test?
+m (a) Part 2, open cloze: testa sobretudo a gramática e as palavras pequenas, como preposições, artigos e auxiliares. (b) Part 3, word formation: testa a formação de palavras com prefixos e sufixos.
+c Part 2, open cloze | part 2, open cloze, parte 2
+c Part 3, word formation | part 3, word formation, parte 3, formacao de palavras
+c Diz o que testam | gramatica, grammar, preposi, auxiliar, article, artigo, prefix, sufix, suffix
+= Na Part 2, quase todas as respostas são palavras de três ou quatro letras: as que ninguém estuda.
+@ m32 c-x12-2
+? 3 In Part 6 (gapped text) you have two paragraphs that seem to fit the same gap. What is the best check?
++ See what 'this' or 'he' refer to | as ligações dos dois lados têm de bater certo.
+- Choose the longer one | o tamanho não prova nada.
+- Choose the one that has a word from the title | repetir uma palavra é uma armadilha comum.
+- Leave the gap empty | uma resposta errada não tira pontos.
+= Um parágrafo certo encaixa dos dois lados: no fim do anterior e no começo do seguinte.
+@ m33 c-x12-3
+? 1 'Long hours took their ____ on her health.' You know the expression. What does it mean?
++ The long hours slowly harmed her health. | take its toll é causar estragos aos poucos.
+- The long hours were good for her. | é o contrário.
+- She paid for the long hours. | toll também é portagem, mas não aqui.
+- She rang a bell. | é outro sentido de toll.
+= Na Part 1, as expressões fixas decidem muitas perguntas. Aponta-as inteiras, e não palavra a palavra.
+@ m33 c-x12-4
+? 1 In Part 4, you get a sentence and a KEY word. What can you never do with the key word?
++ Change it | tem de aparecer tal como está.
+- Use it in the middle | pode estar em qualquer lugar.
+- Use it with other words | usa-se sempre com outras.
+- Write it in small letters | as maiúsculas são só para se ver bem.
+= Três coisas a confirmar no fim: a palavra-chave está igual, são entre três e oito palavras e o sentido não mudou.
+@ m34 c-x13-1
+? 1 'He finally owned up to the mistake.' What did he do?
++ He said that it was his mistake. | own up to é admitir a culpa.
+- He bought something. | own sozinho é ter; own up to é outra coisa.
+- He made the mistake again. | nada o diz.
+- He blamed a friend. | é o contrário.
+= Um verbo com duas partículas é uma só peça: own up to, look forward to, put up with.
+@ m34 c-x13-2
+? 1 'If only I had studied!' What is the speaker feeling?
++ Regret | queria que o passado tivesse sido outro.
+- Pride | não estudou.
+- Hope for tomorrow | had studied fala do passado.
+- Boredom | nada o mostra.
+= If only + past perfect lamenta o passado; if only + past simple deseja outro presente: If only I had more time!
+@ m35 c-x13-3
+? 1 'It stands to reason that tired drivers make mistakes.' What does the expression mean?
++ It is logical | qualquer pessoa chega a essa conclusão.
+- It is surprising | é o contrário.
+- It is forbidden | não fala de regras.
+- It is a secret | não faz sentido aqui.
+= Stand to reason aparece sempre com it: It stands to reason that…
+@ m35 c-x13-4
+? 1 'There was a low turnout at the meeting.' What happened?
++ Few people came | turnout é quantas pessoas aparecem.
+- The room was cold | low não fala de temperatura aqui.
+- The meeting ended early | não fala de duração.
+- People spoke quietly | não fala de som.
+= Hardly anybody came = there was a low turnout. É este género de par que a Part 4 pede.

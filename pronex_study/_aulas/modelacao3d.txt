@@ -1121,18 +1121,18 @@ O ficheiro só tem números; o programa de fatiar lê milímetros.
 ~ É uma receita que diz «põe 200» e esquece-se de escrever gramas.
 
 @c-prova-regras
-? Podes ter boa nota final e reprovar?
-# Pesos
-Teste teórico 25%, prova prática 60%, memória e defesa 15%. Abaixo de 8 valores na prática, não há aprovação, mesmo com média positiva.
-# Níveis
-Nota = nível × cotação ÷ 5. Nível 3 numa tarefa de 20: 12 pontos.
-= Gerir 4 horas
+? Faltam 30 minutos e a peça ainda não tem materiais. O que fazes?
+# Lê primeiro quanto vale cada parte
+Se uma tarefa vale 20 pontos e é avaliada de 0 a 5, os pontos são nível × 20 ÷ 5: com nível 3 tens 12. Subir um nível numa tarefa grande vale mais do que a perfeição numa pequena.
+# A peça inteira antes do pormenor
+Faz tudo em formas simples e só depois acrescenta. Assim, a qualquer hora tens uma peça completa para entregar.
+= Gerir quatro horas
 1. Primeiros 15 minutos: ler tudo e planear.
 2. Base de todas as tarefas antes do pormenor.
 3. 3:30: não se modela mais.
 4. 3:30 às 3:50: render final e exportações.
-5. 3:50: conferir nomes e pastas.
-! Esta prova é um modelo, não é oficial. A avaliação do curso é modular, mais a PAP.
+5. 3:50: conferir nomes, pastas e texturas.
+! Deixar a exportação para os últimos cinco minutos. É aí que se descobre que as texturas têm caminhos absolutos e que, noutro computador, a peça aparece cor-de-rosa.
 ~ Um modelo simples entregue vale mais do que um fantástico por exportar.
 
 @c-prova-itens

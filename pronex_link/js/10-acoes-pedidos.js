@@ -9,7 +9,7 @@ function resultado(r, erroEl, msgOk) {
   fecharFolha(); if (msgOk) toast(msgOk); desenhar(); return true;
 }
 const campo = (id, rotulo, html, ajuda) => '<div class="campo"><label for="' + id + '">' + rotulo + '</label>' + html + (ajuda ? '<small>' + ajuda + '</small>' : '') + '</div>';
-const opcoesArea = (sel, grupo) => AREAS.filter(a => !grupo || a.grupo === grupo || a.id === 'outra' || a.id === sel).map(a => '<option value="' + a.id + '"' + (a.id === sel ? ' selected' : '') + '>' + esc(a.nome) + '</option>').join('');
+const opcoesArea = (sel, grupo) => AREAS.filter(a => !grupo || a.grupo === grupo || a.id === 'outra' || (a.id === sel && grupo !== 'materia')).map(a => '<option value="' + a.id + '"' + (a.id === sel ? ' selected' : '') + '>' + esc(a.nome) + '</option>').join('');
 const ERRO = '<p class="erro" role="alert" hidden></p>';
 function radios(el) { // grupo de botões que se comporta como botões de opção
   el.addEventListener('click', e => { const b = e.target.closest('[role=radio]'); if (!b) return; el.querySelectorAll('[role=radio]').forEach(x => x.setAttribute('aria-checked', x === b)); el.dispatchEvent(new CustomEvent('mudou', { detail: b })); });
@@ -44,6 +44,7 @@ function folhaTexto(titulo, rotulo, ajuda, botao, max, acao, msgOk, inicial) { /
 /* Formulário de pedido: serve para publicar, editar e repetir. `d` = valores iniciais; `editarId` = pedido a editar. */
 function formPedido(d, editarId) {
   d = Object.assign({ tipo: 'projeto', area: 'design', titulo: '', precisa: '', objetivo: '', finalidade: '', prazo: '', formato: '', img: '', portefolioOk: true }, d || {});
+  d.tipo = tipoCerto(d.tipo, d.area);
   const grupoDe = t => (t === 'ajuda' ? 'materia' : 'projeto');
   folha(editarId ? 'Editar pedido' : 'Fazer um pedido', '<form class="form" novalidate>'
     + (editarId ? '' : (LISTA_LOCAL.ler('pl-rascunhos').length ? '<div class="campo"><span class="lb">Os teus rascunhos</span><div class="marcas">' + LISTA_LOCAL.ler('pl-rascunhos').map(r => '<button type="button" data-rascunho="' + esc(r.id) + '">' + esc(r.titulo || 'Sem título') + '</button>').join('') + '</div></div>' : '')
@@ -74,7 +75,7 @@ function formPedido(d, editarId) {
     f.addEventListener('click', e => { const b = e.target.closest('[data-modelo]'); if (!b) return; const m = MODELOS.find(x => x.id === b.dataset.modelo); grupo.querySelectorAll('[role=radio]').forEach(x => x.setAttribute('aria-checked', x.dataset.tipo === m.tipo)); $('#np-area', f).innerHTML = opcoesArea(m.area, grupoDe(m.tipo)); if (!v('np-titulo')) $('#np-titulo', f).value = m.titulo; if (!v('np-precisa')) $('#np-precisa', f).value = m.precisa; $('#np-titulo', f).focus(); });
     // rascunhos e modelos próprios
     let tempo = 0;
-    const campos = r => { grupo.querySelectorAll('[role=radio]').forEach(x => x.setAttribute('aria-checked', x.dataset.tipo === r.tipo)); $('#np-area', f).innerHTML = opcoesArea(r.area, grupoDe(r.tipo)); ['titulo', 'precisa', 'objetivo', 'finalidade', 'formato'].forEach(k => { const el = $('#np-' + k, f); if (el && r[k] != null) el.value = r[k]; }); };
+    const campos = r0 => { const r = Object.assign({}, r0, { tipo: tipoCerto(r0.tipo, r0.area) }); grupo.querySelectorAll('[role=radio]').forEach(x => x.setAttribute('aria-checked', x.dataset.tipo === r.tipo)); $('#np-area', f).innerHTML = opcoesArea(r.area, grupoDe(r.tipo)); ['titulo', 'precisa', 'objetivo', 'finalidade', 'formato'].forEach(k => { const el = $('#np-' + k, f); if (el && r[k] != null) el.value = r[k]; }); };
     f.addEventListener('click', e => {
       const rb = e.target.closest('[data-rascunho]'), mb = e.target.closest('[data-meu]');
       if (rb) { const l = LISTA_LOCAL.ler('pl-rascunhos'), r = l.find(x => x.id === rb.dataset.rascunho); if (r) { campos(r); LISTA_LOCAL.gravar('pl-rascunhos', l.filter(x => x.id !== r.id)); rb.remove(); toast('Rascunho aberto'); } }
@@ -117,6 +118,7 @@ const ACOES = {
   ir: d => { if (d.v === 'perfil' && (NAV.v !== 'perfil' || NAV.sub)) F.perfTab = 'resumo'; ir(d.v); },
   voltar: () => voltar(),
   'area-grupo': d => { F.areaG = d.g; desenhar(); },
+  'pessoas-area': d => { F.pesArea = d.area; F.redeSeg = 'pessoas'; ir('freelancers'); },
   'ir-area': d => { F.pedArea = d.area; F.pedSeg = 'abertos'; ir('pedidos'); },
   renovar: d => { if (resultado(Loja.renovarPedido(d.id), null, 'O pedido fica aberto mais 30 dias')) desenhar(); },
   'fechar-parado': d => { if (resultado(Loja.cancelarPedido(d.id, 'Já não é preciso.'), null, 'Pedido fechado')) desenhar(); },
@@ -146,7 +148,8 @@ const ACOES = {
   'ver-conversa': d => { fecharFolha(); Loja.marcarLida(d.id); abrirNoMensageiro({ t: 'conversa', id: d.id }); },
   'ped-seg': d => { F.pedSeg = d.s; desenhar(); },
   'ped-seg-ir': d => { F.pedSeg = d.s; ir('pedidos'); },
-  'ped-limpar': () => { if (['vagas', 'guardados', 'historico'].includes(F.pedSeg)) F.pedSeg = 'abertos'; F.pedArea = F.pedQ = F.pedFmt = ''; F.pedEscola = F.afinar = false; desenhar(); },
+  'pes-limpar': () => { F.pesArea = F.pesQ = ''; F.pesOrd = 'sugeridos'; F.pesDisp = F.pesGuard = F.pesEscola = F.afinar = false; desenhar(); },
+  'ped-limpar': () => { if (['vagas', 'guardados', 'historico'].includes(F.pedSeg)) F.pedSeg = 'abertos'; F.pedArea = F.pedQ = F.pedFmt = ''; F.pedOrd = 'recentes'; F.pedEscola = F.afinar = false; desenhar(); },
   lado: d => { F.lado = d.l; desenhar(); },
   'ped-area': d => { F.pedArea = d.area; desenhar(); },
   'pes-area': d => { F.pesArea = d.area; desenhar(); },
@@ -199,7 +202,7 @@ const ACOES = {
       + '<fieldset class="criterios"><legend>Em detalhe <small>(opcional)</small></legend>' + CRITERIOS.map(c => '<label class="crit"><span>' + c[1] + '</span><select id="cc-' + c[0] + '"><option value="">—</option>' + [5, 4, 3, 2, 1].map(n => '<option value="' + n + '">' + n + (n === 1 ? ' estrela' : ' estrelas') + '</option>').join('') + '</select></label>').join('') + '</fieldset>' + campo('cc-t', 'O que dizes sobre o trabalho?', '<textarea id="cc-t" maxlength="400"></textarea>', 'Opcional. Fica visível no perfil de quem fez.')
       + '<div class="aviso">' + (p.portefolioOk ? 'Ao confirmar, o trabalho entra no portefólio de ' + esc(q ? q.nome : 'quem fez') + ', com a tua avaliação.' : 'Escolheste não mostrar este trabalho no portefólio. Só a avaliação fica visível.') + '</div>' + ERRO + '<button type="submit" class="btn pri w">Confirmar e concluir</button></form>', f => {
       radios($('[role=radiogroup]', f));
-      $('form', f).addEventListener('submit', e => { e.preventDefault(); if (resultado(Loja.concluir(d.id, { estrelas: lerEstrelas(f), texto: $('#cc-t', f).value, criterios: Object.fromEntries(CRITERIOS.map(c => [c[0], $('#cc-' + c[0], f).value])) }), $('.erro', f))) celebrar('Trabalho concluído!'); });
+      $('form', f).addEventListener('submit', e => { e.preventDefault(); if (resultado(Loja.concluir(d.id, { estrelas: lerEstrelas(f), texto: $('#cc-t', f).value, criterios: Object.fromEntries(CRITERIOS.map(c => [c[0], $('#cc-' + c[0], f).value])) }), $('.erro', f))) celebrar('Trabalho concluído'); });
     });
   },
   'fechar-sozinho': d => confirmar('Fechar o trabalho?', 'Quem pediu não respondeu. O trabalho fica concluído sem avaliação' + (Loja.pedido(d.id).portefolioOk ? ' e entra no teu portefólio.' : '.'), 'Fechar o trabalho', () => resultado(Loja.fecharSozinho(d.id), null, 'Trabalho fechado')),

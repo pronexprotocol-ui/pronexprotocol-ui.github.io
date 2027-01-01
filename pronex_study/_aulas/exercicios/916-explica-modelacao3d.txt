@@ -1,0 +1,91 @@
+// 9.16 · explicações curtas: agora dizem quando se usa, como se confirma ou o que corre mal
+b910-015 | Põe a origem no meio da peça e liga Clipping: os vértices do centro deixam de se separar. Aplica o Mirror só quando quiseres fazer diferenças entre os lados.
+b910-017 | Serve para furos, janelas e encaixes. O resultado deixa faces com muitos lados à volta do corte: se a peça for dobrar ou levar Subdivision, limpa-as depois.
+b910-018 | Union junta, Difference tira e Intersect guarda só o que é comum. Se o resultado sair estranho, confirma se as normais dos dois objetos estão para fora.
+m9-04 | 2048 px ÷ 2 m = 1024 px por metro. Mantém o mesmo número em todos os objetos da cena: uma cadeira a 4096 ao lado de uma parede a 256 nota-se logo.
+m10-08 | Número pequeno, abertura grande, menos coisas focadas. f/1,4 desfoca muito; f/11 põe quase tudo nítido. É a mesma regra das máquinas fotográficas.
+b910-034 | Junta-as uma de cada vez e olha: a principal desenha a forma, a de preenchimento abre a sombra e a de recorte separa a figura do fundo. Se ligares as três ao mesmo tempo, não percebes qual está mal.
+m14-04 | Põe o rato na Timeline, seleciona a câmara nova e usa Bind Camera to Markers. A partir desse fotograma, o render muda de câmara sozinho. Uma troca por cena é um corte; dez por minuto cansam.
+m15-02 | Ctrl inverte, Shift alisa e F muda o raio. Com estas três teclas fazes quase tudo sem ir aos menus: numa mão o rato ou a caneta, na outra o teclado.
+m17-02 | Azul é 0, verde 0,5 e vermelho 1. Lê-se assim: um vértice vermelho segue o osso por completo; um azul nem o sente. Num cotovelo, a passagem deve ser gradual.
+m18-07 | 12 × 10 = 120 quads, e cada quad são 2 triângulos: 240. Os motores de jogo contam triângulos; quando comparares modelos, compara sempre a mesma unidade.
+m20-02 | No Blender 5.2.2 vem ligado. Se a tua composição não aparece na imagem final e no Viewer aparece, é a primeira coisa a confirmar.
+m20-10 | Compor a partir de passes evita repetir o render. Guarda em EXR: um PNG já perdeu parte da luz, e o Exposure não a consegue ir buscar.
+m21-01 | Numa figura sem ciclos, há sempre menos uma aresta do que vértices: 18 e 17. Se contares 18 arestas, fechaste um ciclo sem querer, e o Skin vai fazer ali um nó.
+m21-02 | O osso raiz é o pai de todos: mexe-o e mexe-se o boneco inteiro. Se ficar no pé, o boneco roda à volta do pé, e é por isso que se escolhe a bacia.
+m21-08 | Aprova as proporções antes de animar. Dobra um joelho a 90 graus e um braço para cima: se ali a malha não se estraga, aguenta quase todas as poses.
+m23-10 | Seleciona só a face de topo à saída de cada volta; se a seleção se perder, a zona extrude tudo e a torre engorda. Muda Iterations para confirmar que cresce um andar de cada vez.
+m25-01 | Faz a pergunta a cada objeto: a que distância da câmara passa? Um parafuso a dez metros pode ser uma textura; o mesmo parafuso em grande plano tem de ser geometria.
+m25-02 | Assim a peça encaixa em 0, 2, 4, 6 metros sem contas. Com a origem no centro, andas sempre com meios módulos, e aparecem frinchas.
+m26-08 | O glTF leva cores e imagens, e não leva nós de Noise ou Voronoi. Faz bake do material para imagens (cor, rugosidade e normal) e liga essas imagens ao Principled antes de exportar.
+m26-10 | Um LOD só serve se ninguém reparar na troca. Põe os níveis lado a lado, à distância a que vão aparecer, e compara o contorno: é ele que denuncia.
+b910-037 | Num grande plano, vê-se cada aresta do contorno: usa-se o LOD 0, o mais detalhado. Ao longe, a mesma cara com 60 triângulos parece igual e custa muito menos.
+m28-04 | O nome é lido pelo Unreal: prefixo UCX, nome exato da malha e um número. Uma letra trocada e a colisão passa a ser um objeto visível, sem servir para nada.
+m29-10 | Poucas peças fortes valem mais do que muitas médias. Mostra a mesma peça de quatro maneiras: final, em barro, em wireframe e a rodar. Quem avalia quer ver a malha.
+m30-03 | O espaço de cor escolhe-se no nó, depois de criada a imagem. Se um normal map ficar em sRGB, a luz sai errada e a rocha parece molhada ou torta.
+m30-05 | Convexo quer dizer sem reentrâncias: uma linha entre dois pontos da forma nunca sai dela. O Convex Hull faz isso, o Decimate alivia, e repete-se no fim, porque o Decimate pode voltar a criar covas.
+m30-06 | Uma malha, 17 posições. Se as realizasses, o ficheiro guardava 17 malhas. Só se realiza quando é preciso editar cada uma ou quando o destino não aceita instâncias.
+m30-09 | Reimporta os dois ficheiros numa cena vazia e mede: tamanho, número de triângulos e materiais. Escreve na ficha técnica o que confirmaste, e não só o que exportaste.
+m31-05 | Serve-te de medida: se a tua cadeira é maior do que o cubo inicial, tem mais de 2 metros. É a maneira mais rápida de apanhar um erro de escala.
+m31-06 | São 64 no render e 16 na vista. Por isso a vista tem mais grão do que a imagem final. Não aumentes as amostras sem comparar primeiro: a partir de certo ponto não se vê diferença.
+m31-07 | Overhang mostra as zonas que vão ficar no ar durante a impressão. Até cerca de 45 graus, a camada apoia-se na de baixo; acima disso, costuma precisar de suportes. (Intervalos por defeito: Overhang 0°–45°, Sharp 90°–180°.)
+m2-09 | Com a referência ao lado, comparas a cada passo em vez de modelares de memória. O Blender guarda a disposição das áreas no ficheiro: para a semana, está tudo no mesmo sítio.
+m8-09 | Cada face guarda o número do seu slot de material, e a malha não muda. Por isso um objeto só pode ter vermelho por fora e metal numa face, sem o separares em dois.
+m9-09 | Um cubo aberto é uma cruz: são precisos sete cortes para o estender sem o rasgar em pedaços. A grelha mostra se ficou bem: quadrados iguais em todas as faces quer dizer que nenhuma está esticada.
+m11-04 | A luz tem de entrar e sair de cada parede do vidro, e cada passagem gasta um ressalto. Quando se acabam, o Cycles desiste e pinta de preto. O valor de origem é 12: um copo com água já precisa de vários.
+m13-12 | Em blocking vês só as poses e decides o tempo de cada uma. Se o salto não se percebe assim, em spline também não se vai perceber: só fica mais liso. Corrige primeiro as poses.
+m14-11 | A roda roda porque o carro anda: é uma consequência, e as consequências não se animam à mão. Com um driver, mudas a velocidade do carro e as rodas acompanham sem tocares nelas.
+m15-10 | O Voxel Remesh refaz a malha com quadrados iguais, por isso podes puxar a pedra sem esticar as faces. Começa com poucas, para a forma geral, e só baixa o Voxel Size quando fores ao pormenor.
+m16-04 | Na pose em A, os braços estão a meio caminho entre o corpo e a horizontal. Como quase tudo o que uma personagem faz é com os braços em baixo, o ombro tem de se torcer menos.
+m16-06 | Primeiro a cabeça, que é a medida de tudo: 1,20 a dividir por 4 dá 0,30 m. Depois os ombros: uma cabeça e meia, 0,45 m. Trabalhar em cabeças deixa-te mudar a altura sem estragar as proporções.
+m16-10 | Os olhos e a boca mexem-se em círculo, e os anéis de faces à volta deles deixam-nos abrir e fechar sem vincos. Com o Mirror fazes metade e a outra acompanha.
+m16-11 | Faz um dedo, dobra-o e vê se a articulação aguenta. Só depois o duplicas. Um erro num dedo corrige-se uma vez; em quatro, quatro vezes.
+m18-10 | O QuadriFlow não sabe para que serve a rocha: tu é que escolhes o número de faces. Põe a versão leve à distância a que se vai ver. Se a silhueta é a mesma, a leve ganha.
+m18-11 | Um cotovelo precisa de faces a mais onde dobra: um loop de cada lado e um no meio. Testa logo com dois ossos, porque corrigir a malha depois de fazer a mão custa muito mais.
+m19-10 | O normal map engana a luz, não muda a forma. Ao meio da face o cubo parece arredondado, mas no contorno continua a ver-se a aresta: a silhueta é sempre a da malha simples.
+m19-11 | ORM junta três mapas a preto e branco num só ficheiro: oclusão no vermelho, rugosidade no verde, metal no azul. O motor lê uma imagem em vez de três, mas só se todas tiverem as mesmas UV e o mesmo tamanho.
+m24-10 | A queda depende só da gravidade e da altura, por isso o contacto cai sempre no mesmo fotograma. Se no teu ficheiro muda, procura a causa: a escala, a origem do objeto ou a colisão do plano.
+m24-11 | O tecido só se dobra onde há vértices. Com poucas divisões, a toalha cai como cartão; com muitas, demora. Faz o bake no fim: a simulação fica guardada e já não muda quando voltas atrás.
+m25-10 | Com todas as peças na mesma medida, uma parede com porta entra no lugar de uma lisa. E como os duplicados são ligados, corriges uma peça e corriges todas as iguais.
+m25-11 | O terreno e a vegetação saem da mesma regra: nasce onde o chão é quase plano. Muda o limiar e a floresta sobe ou desce sozinha, sem colocares uma árvore à mão.
+m26-11 | O glTF usa Y para cima e o Blender usa Z. A conversão é feita ao sair e desfeita ao entrar, por isso reimportar é a prova: se a animação e a shape key estão lá, estão mesmo no ficheiro.
+m27-07 | 20 mm são 2 cm, e 2 × 2 × 2 dá 8 cm³. Pelo outro lado: 8000 mm³, e cada cm³ tem 1000. O engano comum é multiplicar só duas medidas, que dá uma área.
+m27-11 | O corte dá a cada metade uma face plana para assentar na impressora, sem suportes. Os pinos assimétricos só encaixam de uma maneira, e a folga é o que o plástico precisa para entrar.
+m30-08 | A versão de alta resolução fica no teu computador: serve para passar o pormenor para os mapas. Para o motor vão a de baixa, o LOD1 para quando está longe e uma colisão ainda mais simples.
+m31-02 | O nível vai de 0 a 5. Três em cinco são 60 %, e 60 % de 20 são 12. Serve para planeares a prova: subir um nível numa tarefa de 20 pontos vale mais 4.
+m1-08 | Pensa em três anéis, uns dentro dos outros. Quando o do meio roda 90°, o de fora e o de dentro passam a rodar no mesmo sentido: tens três controlos e só duas direções. O quaternião não usa anéis, e por isso não encrava.
+m2-07 | O .blend guarda o caminho das imagens, e não as imagens. Cor-de-rosa quer dizer «não encontrei o ficheiro». Antes de enviares um projeto, usa Pack Resources ou manda a pasta inteira.
+m3-08 | Pergunta para que serve cada um: a origem é onde o objeto está, o cursor é onde nasce o próximo, o pivô é o centro à volta do qual se roda. Se um objeto roda à volta do sítio errado, olha primeiro para o pivô e depois para a origem.
+m4-08 | O número que escreves depois de E é uma distância ao longo da normal, que aponta para fora da malha. Nas faces de baixo, «para fora» é para baixo. Para irem para dentro, escreve um valor negativo.
+m5-08 | Um ponto em cima do eixo, ao rodar, fica no mesmo sítio. O Spin não sabe isso e faz uma cópia em cada passo. As cópias não se veem, mas dão manchas no sombreamento e estragam o que vier a seguir.
+m6-09 | Aplicar é como imprimir: já não se edita. Por isso aplica-se o mais tarde possível, e só quando outro programa ou a edição à mão o exigem. A cópia guardada é a tua forma de voltar atrás.
+m7-08 | As vistas têm de concordar entre si. Se a altura do objeto de frente não for igual à de lado, tudo o que modelares a partir daí sai torto. Por isso a escala e a linha do chão vêm antes de começares.
+m8-08 | No dielétrico, parte da luz entra, espalha-se lá dentro e volta com cor. No metal, a luz que entra perde-se logo, e só volta a que bate na superfície. Por isso o ouro tem a cor no reflexo e o plástico tem-na no corpo.
+m9-08 | Um normal map guarda direções, e não cores. Se o Blender o tratar como cor, corrige-lhe os valores e a luz sai errada. Daí as duas regras: Non-Color na imagem e um nó Normal Map pelo meio.
+m10-09 | Ao sol, a sombra tem o bordo nítido; com o céu coberto, quase não se vê. Visto daqui, o Sol é pequeno, e as nuvens são uma fonte enorme. Conta o tamanho visto do objeto: uma luz grande muito longe volta a dar sombras duras.
+m11-09 | Primeiro os fotogramas (segundos × fps), depois o tempo. Faz esta conta antes de pedires o render: 45 segundos parecem pouco até os multiplicares por 250.
+m12-07 | Cada objeto foi esticado para encher o seu quadrado UV. A cama é maior, e por isso a mesma grelha fica mais larga. O que tem de ser igual nos dois é o tamanho do quadrado na cena, e não no editor.
+m13-09 | Dope Sheet: quando. Graph Editor: como. Se o gesto acontece tarde, mexe nas chaves; se parece mecânico, mexe na curva.
+m14-09 | Uma bola cai em 12 fotogramas: é esse o timing. Se andar o mesmo em cada fotograma, parece puxada por um fio; se andar cada vez mais, parece cair. Entre as duas só mudou o spacing.
+m15-09 | O detalhe do Multiresolution está preso à malha de base. Se trocares de malha depois de esculpir, perdes esse detalhe. Por isso a base tem de estar acabada antes.
+m16-09 | Partir do próprio corpo poupa dois problemas: a roupa já tem a forma certa e os loops já estão onde o corpo dobra. O afastamento e a espessura evitam que a pele apareça através do tecido.
+m17-09 | Olha para a anca: está no ponto mais baixo na descida e no mais alto na subida. Se andar sempre à mesma altura, a personagem desliza. Metade do ciclo faz-se à mão, e a outra metade é um espelho.
+m18-09 | Faz uma pergunta: isto vai dobrar? Se não, serve uma malha uniforme, feita em segundos. Se sim, os loops têm de dar a volta aos olhos e à boca, e isso faz-se à mão.
+m19-09 | O Blender grava na imagem do nó ativo, mesmo que esse nó não esteja ligado a nada. O erro mais comum é ter outro nó selecionado e gravar por cima da textura errada.
+m20-09 | Três coisas denunciam uma montagem: a sombra que falta, a perspetiva diferente e a luz do lado errado. O Shadow Catcher só resolve a primeira. As outras duas resolvem-se com a câmara e com a iluminação.
+m21-07 | Procura os valores que passam do alvo e voltam: 120° antes de 110°, −10° antes de 0°. É aí que está a ultrapassagem. Um braço que acerta no valor à primeira parece o de uma máquina.
+m22-09 | Um campo não é um número, é uma receita: «para cada ponto, faz esta conta». Só quando um nó a usa é que se sabe em que pontos. O losango é o sinal de que ali cabe uma receita.
+m23-09 | Pergunta se cada passo precisa do resultado do anterior. As telhas não precisam umas das outras: basta um valor por telha. Os ramos nascem das pontas dos ramos de antes, e por isso tem de haver repetição.
+m24-09 | Uma simulação quase nunca sai bem à primeira. Com baixa resolução, cada tentativa demora pouco, e podes fazer muitas. A escala real vem antes de tudo porque a gravidade conta em metros.
+m25-09 | O olho apanha a repetição pelas manchas iguais à mesma distância. Qualquer técnica que mude a cor, tape ou parta esse ritmo ajuda. A mais barata é o Object Info › Random: um nó, e cada cópia fica diferente.
+m26-09 | Não decores a lista: percorre o objeto. Onde está (transformações e origem), como é (normais e UV), de que é feito (materiais e texturas) e como se chama. O que mais falha é a escala por aplicar.
+m27-09 | A impressora precisa de saber, em cada ponto, se está dentro ou fora do objeto. Um buraco, uma face interior ou uma normal ao contrário tiram-lhe essa resposta. A espessura é outro assunto: sem ela, a parede não se segura.
+m28-09 | Imagina o gesto no motor: a porta roda, o candeeiro pousa, a parede encaixa. O pivô fica no ponto que não se mexe durante esse gesto.
+m29-08 | TASL são quatro perguntas: que título, de quem, de onde e com que licença. Se faltar uma, falta a atribuição. Se alteraste a textura, diz também que a alteraste.
+m29-09 | São duas faltas diferentes. Não dizer de quem é resolve-se com uma linha de texto. Usar um modelo NC num trabalho pago não se resolve assim: ou se troca o modelo, ou se pede autorização ao autor.
+m30-07 | Há coisas que o Blender não pode garantir, porque acontecem na importação: a colisão, os níveis de detalhe, o espaço de cor e o canal verde das normais. São estas que se confirmam no motor.
+m31-10 | O primeiro fotograma também conta: de 1 a 300 são 300. Se começasses no 0, o último seria o 299.
+m31-11 | Um canal de 8 bits é 1 byte, e RGBA tem quatro canais. Cada mipmap tem um quarto dos píxeis do anterior, e a soma de todos acrescenta um terço.
+n2-14 | O plano seguinte começa no fotograma a seguir ao fim do anterior: 1 + 48 = 49. O erro habitual é pôr a segunda câmara no 48, que ainda é do primeiro plano.
+n2-18 | Pergunta o que vai acontecer ao ficheiro. Vai ser visto: comprime-se. Vai ser trabalhado: guarda-se tudo o que o render calculou. Vai para cima de um fundo: precisa de alfa, e o JPEG não o tem.
+n3-06 | Há riscos para ti (postura e vista) e para o posto (calor e eletricidade). Uma resposta completa tem dos dois. Quando um render demora, levanta-te: é a pausa que já tens marcada.

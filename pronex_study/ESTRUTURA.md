@@ -32,7 +32,7 @@ Por isso a ordem conta, e um ficheiro pode usar o que os anteriores definiram.
 | `nova.css` | Sistema visual atual (1.31+): cores, botões, superfícies, Início, disciplina, exercício, ranking, Nex, painel |
 | `disciplinas.css` | Trilho, sessão de exercícios e correção das disciplinas (até à 7.0 estes estilos eram postos na página por `js/disciplinas.js`) |
 | `aulas.css` | 7.0: Aprender, a página da aula, o cartão do tópico, as pistas e o arranque do Nex |
-| `app.css` | Estilos históricos de todos os ecrãs. Está ligado no início do `<body>` de propósito: tem de vir depois dos estilos que `js/cristal.js` injeta no `<head>` |
+| `app.css` | Estilos históricos de todos os ecrãs. Está ligado no início do `<body>` de propósito: tem de vir depois das folhas do `<head>` |
 
 Regra prática: cada área nova tem a sua folha de estilos. Na 7.0 saíram 105 classes que nenhum ecrã usava.
 Os ícones vêm todos de `../comum/icones.js` (`pxIco`, ou `IC.<nome>` em `03-nucleo.js`): não se escrevem desenhos em SVG no código.
@@ -135,11 +135,9 @@ O ícone usa o logótipo real da PRONEX, só redimensionado, sobre uma placa e u
 
 ## Publicar uma versão
 
-1. Mudar `APP_VERSION` em `js/04-ecras.js` e acrescentar a entrada no `CHANGELOG` em `js/03-nucleo.js`.
-2. Mudar `VERSION` em `sw.js` (e a lista `FILES`, se houver ficheiros novos).
-3. Enviar para o ramo `app-5`, esperar pelos testes («Pronex_Study · testes») e juntar ao `main`.
+O método está em `METODO.md` e corre por um só comando: `node fonte/_nao-publicar/metodo.mjs`. O número da versão muda-se só com `node fonte/_nao-publicar/versao.mjs X.Y.Z`. Um ficheiro novo entra em `FILES` (indispensável) ou em `RESTO`, no `sw.js`.
 
-Os testes também correm o ESLint ao código (`.github/pronex/app/study-lint.mjs`: variáveis por definir, chaves repetidas, código que nunca corre) e o orçamento de desempenho (`.github/pronex/orcamento.mjs`: o que a app descarrega para abrir, comprimido, não pode passar de 400 KB). Um ficheiro novo em `js/` tem de entrar no `index.html` e no `sw.js`; uma variável global nova usada antes de ser definida vai para a lista `EXTRA` do `study-lint.mjs`.
+Os testes também correm o ESLint ao código (`.github/pronex/app/study-lint.mjs`: variáveis por definir, chaves repetidas, código que nunca corre) e o orçamento de desempenho (`.github/pronex/orcamento.mjs`: o que a app descarrega para abrir, comprimido, não pode passar de 320 KB). Um ficheiro novo em `js/` tem de entrar no `index.html` e no `sw.js`; uma variável global nova usada antes de ser definida vai para a lista `EXTRA` do `study-lint.mjs`.
 
 Os testes e as tarefas do servidor estão em `.github/pronex/` (ver `LEIA-ME.md`, `CONTEUDO.md` e `PONTOS.md` nessa pasta).
 

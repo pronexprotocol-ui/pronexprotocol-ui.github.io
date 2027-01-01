@@ -1,0 +1,186 @@
+// 9.16 · Modelação 3D: uma pergunta de entrada onde só havia exercícios médios e difíceis, e uma resposta escrita onde só se escolhia
+@ m3 c-hierarquia
+E 3 Precisas de 40 cadeiras iguais numa sala e sabes que vais mudar o desenho da cadeira mais tarde. Como as duplicas e porquê? O que acontecia com o outro atalho?
+m Duplico com Alt D, porque as cópias partilham a malha: mudo uma no modo de edição e mudam todas, e o ficheiro não cresce. Com Shift D, cada cadeira ficava com a sua malha, e tinha de refazer a mudança quarenta vezes.
+c Alt D | alt d, alt + d, alt+d
+c A malha é partilhada: muda uma, mudam todas | partilh, mudam todas, todas mudam, mesma malha, mesmos dados, ligad
+c Shift D cria cópias independentes | shift d, shift + d, independent, proprios, uma a uma, cada uma
+= Antes de duplicares, pergunta: quero que estas peças mudem juntas? A resposta escolhe o atalho.
+@ m4 c-selecao
+E 2 Tens uma aresta a mais no meio de uma chapa lisa. Explica a diferença entre a apagar e a dissolver, e diz qual usavas.
+m Se a apagar, desaparecem também as faces que a usam e fica um buraco. Se a dissolver, só sai a aresta e as duas faces juntam-se numa. Como a chapa é lisa e quero mantê-la fechada, dissolvo.
+c Apagar deixa um buraco | buraco, apaga as faces, faces desaparecem, aberta
+c Dissolver junta as faces | junta, fund, une, uma so face
+c Escolhe dissolver | dissolv
+= As duas opções estão no mesmo menu (X). A pergunta é se queres tirar superfície ou só tirar uma linha.
+@ m6 c-subsurf
+E 3 Um cubo com Subdivision Surface ficou com ar de bola. Diz duas maneiras de lhe devolver arestas vivas e o que faz cada uma.
+m Posso juntar loops de apoio com Ctrl R, perto das arestas: quanto mais perto, mais viva fica a aresta. Ou posso dar crease às arestas, com Shift E, que diz ao modificador para as manter duras sem acrescentar geometria. Um Bevel antes da subdivisão também serve.
+c Loops de apoio perto das arestas | loop, ctrl r, apoio, arestas perto
+c Crease ou Bevel | crease, shift e, bevel, chanfro
+c Explica o efeito: proximidade ou sem geometria nova | perto, mais viva, mais dura, sem acrescentar, geometria, segura, mantem
+= O crease é rápido, mas dá uma aresta sem espessura. Para um objeto de perto, os loops ou o Bevel apanham melhor a luz.
+@ m7 c-referencias
+? 1 Vais modelar uma cadeira a partir de uma fotografia tirada de lado. Onde pões a fotografia no Blender?
++ Como imagem de referência, na vista de lado | fica atrás do modelo e serve de guia.
+- Como material da cadeira | assim a foto ficava pintada na peça.
+- Como imagem de fundo do render | só aparece no fim e não ajuda a modelar.
+- Como textura do mundo | serve para iluminar a cena, não para medir.
+= A referência só serve se estiver à escala: acerta-a por uma medida que conheças, como a altura do assento.
+@ m9 c-texturas
+V 1 Uma imagem que dá cor a um objeto lê-se em sRGB, e uma imagem que dá valores, como a rugosidade, lê-se em Non-Color.
+= Os nossos olhos veem a cor em sRGB. A rugosidade não é uma cor: é um número por píxel, e o Blender não lhe pode mexer.
+@ m13 c-keyframes
+E 3 Uma bola tem de estar em baixo no fotograma 1, em cima no 12 e em baixo no 24. Escreve os passos para a animar e diz o que faz o Blender entre as chaves.
+m No fotograma 1, com a bola em baixo, carrego em I para gravar a posição. Vou ao 12, subo a bola e gravo outra chave. Vou ao 24, volto a baixá-la e gravo a terceira. Entre as chaves, o Blender calcula as posições intermédias. Depois acerto o ritmo no Graph Editor.
+c Gravar uma chave em cada posição (I) | tecla i, com i, em i, insiro, insert, chave, gravo, keyframe
+c Três momentos: 1, 12 e 24 | 12, 24
+c O Blender calcula os intermédios | intermed, entre, interpol, calcula
+= Com três chaves a bola mexe-se, mas parece flutuar. O peso vem da curva: trava a subir e acelera a cair.
+@ m13 c-graph
+? 1 Um carrinho anda 10 metros sempre à mesma velocidade. Como é a linha da posição no Graph Editor?
++ Uma reta inclinada | avança o mesmo em cada fotograma.
+- Uma reta horizontal | quer dizer que está parado.
+- Uma curva em S | arranca devagar, acelera e trava.
+- Uma linha vertical | passava de um sítio para o outro num só fotograma.
+= No Graph Editor, a inclinação é a velocidade. Aprende a ler isto e deixas de animar às cegas.
+@ m10 c-luzes
+E 3 Uma fotografia de produto ficou muito escura. Tens uma luz Area de 100 W a 2 m. Diz duas coisas que podes mudar para haver mais luz na peça e o que mais muda em cada caso.
+m Posso subir a potência, por exemplo para 400 W: fica mais clara e as sombras mantêm-se iguais. Ou posso aproximar a luz: a 1 m chega quatro vezes mais luz, mas ela também parece maior vista da peça, e as sombras ficam mais suaves.
+c Subir a potência | potencia, watts, power, exposure
+c Aproximar a luz | aproxim, mais perto, distancia
+c Ao aproximar, as sombras mudam (ou a luz cresce quatro vezes) | sombra, suav, quatro vezes, quadrado
+= Potência muda quanta luz há. Distância muda quanta luz há e que qualidade tem.
+@ m10 c-tres-pontos
+? 1 Um retrato tem uma luz forte de um lado e o outro lado da cara quase preto. Que luz falta para suavizar essa sombra?
++ A de preenchimento | é mais fraca e vem do outro lado.
+- A principal | é a que já lá está.
+- A de recorte | vem de trás e desenha o contorno.
+- O Sol | juntava outra sombra forte.
+= Principal, preenchimento e recorte: uma desenha a forma, outra acalma a sombra e a terceira separa a figura do fundo.
+@ m12 c-estudio-sala
+? 1 Vais modelar o teu quarto. Por onde é melhor começar?
++ Pelas medidas verdadeiras das paredes | tudo o resto se ajusta a elas.
+- Pelos livros da estante | sem a sala à escala, não sabes o tamanho deles.
+- Pela iluminação | ainda não há nada para iluminar.
+- Pelos materiais | sem geometria, não há onde os pôr.
+= Trabalha do grande para o pequeno: caixa, vãos, móveis, objetos. Um erro de escala no princípio estraga tudo o que vem depois.
+@ m12 c-estudio-render
+? 1 Numa imagem de arquitetura, as paredes parecem cair para trás. O que aconteceu à câmara?
++ Está inclinada | as verticais deixam de ser paralelas.
+- Está demasiado longe | a distância não inclina as paredes.
+- Tem pouca luz | a luz não muda a geometria.
+- Está em Cycles em vez de Eevee | o motor não muda a perspetiva.
+= Os fotógrafos de arquitetura mantêm a câmara direita e deslocam o enquadramento. No Blender, é o que faz o Shift Y.
+@ m25 c-modular
+? 1 Queres fazer dez paredes diferentes para um jogo sem modelares dez paredes. Qual é a ideia de um kit modular?
++ Fazer peças que encaixam umas nas outras | como peças de construção com a mesma medida.
+- Fazer uma parede enorme e cortá-la em dez no fim | dava dez peças que não encaixam umas nas outras.
+- Copiar a mesma parede dez vezes | ficavam todas iguais.
+- Pintar a mesma parede com dez cores | muda a cor, não a forma.
+= O segredo é a medida comum: se o módulo é de 2 m, todas as peças têm de ser múltiplos de 2 m.
+@ m14 c-shapekeys
+? 1 Para que serve uma shape key?
++ Para passar a malha de uma forma para outra | por exemplo, uma boca fechada que abre.
+- Para mudar a cor de um objeto | isso faz-se no material.
+- Para mexer o objeto inteiro | para isso basta a posição.
+- Para abrir o ficheiro com uma palavra-passe | não tem nada que ver com segurança.
+= Guarda-se a forma de partida (Basis) e a de chegada, e o Value anda entre 0 e 1. É assim que se fazem muitas expressões da cara.
+@ n2 c-fbx
+E 3 Exportaste uma cadeira em FBX e no motor de jogo aparece cem vezes maior, com ossos a mais no fim de cada cadeia. Diz o que confirmas no Blender antes de voltares a exportar.
+m Confirmo as unidades da cena e se a escala do objeto está aplicada (Ctrl A, Scale), e deixo Scale 1 com Apply Unit ligado no exportador. Para os ossos a mais, desligo Add Leaf Bones, que acrescenta um no fim de cada cadeia. Depois importo o ficheiro numa cena vazia para confirmar.
+c Escala e unidades | escala, scale, unidade, unit, ctrl a, apply
+c Desligar Add Leaf Bones | leaf bones, leaf
+c Voltar a importar para confirmar | import, confirm, cena vazia, abrir de novo, testar
+= Um FBX não se dá por bom quando exporta sem erros. Dá-se por bom quando entra do outro lado com o tamanho certo.
+@ m15 c-resolucao
+? 1 Estás a começar a esculpir uma criatura e ainda não sabes que forma vai ter. O que te serve melhor?
++ Voxel Remesh, que refaz a malha | distribui as faces por igual.
+- Multiresolution desde o início | precisa de uma malha base já decidida.
+- Um cubo sem subdivisões | não há vértices suficientes para esculpir.
+- UV e texturas antes de tudo | o remesh seguinte apagava o trabalho.
+= Primeiro procura a forma, com voxels. Quando estiver decidida, faz a retopologia e só então usas Multiresolution para o pormenor.
+@ m21 c-boneco
+? 1 O modificador Skin parte de uma linha de vértices e arestas. O que faz com ela?
++ Dá-lhe volume | cada vértice ganha uma grossura.
+- Pinta-a com a cor da pele | o nome engana: não mexe em materiais.
+- Transforma-a em ossos | os ossos vêm depois, com Create Armature.
+- Apaga as arestas soltas | pelo contrário, é delas que precisa.
+= Ctrl A, no modo de edição, muda a grossura em cada vértice. É a maneira mais rápida de ter um boneco para animar.
+@ m24 c-passo-bake
+? 1 Uma simulação de tecido fica diferente cada vez que saltas para um fotograma do meio. O que deves fazer?
++ Começar do primeiro ou fazer o bake | cada fotograma depende do anterior.
+- Aumentar a luz da cena | não tem influência no movimento.
+- Apagar todos os fotogramas do meio | ficavas sem a animação.
+- Mudar de câmara | a câmara só mostra, não calcula.
+= Uma simulação é uma história contada por ordem. O bake grava-a, e depois já podes abrir em qualquer página.
+@ m20 c-passes
+? 1 O cliente quer a chávena um pouco mais escura, mas o render demorou seis horas. O que te poupa o trabalho?
++ Uma máscara da chávena num passe | escureces só a chávena, sem repetir o render.
+- Repetir o render com menos luz | escurecia tudo e demorava outra vez.
+- Tirar uma fotografia ao ecrã | perdias qualidade e não isolavas a chávena.
+- Mudar o nome do objeto | não altera a imagem que já está feita.
+= Os passes custam pouco a guardar e poupam horas. O Cryptomatte faz uma máscara de cada objeto sem trabalho nenhum.
+@ n1 c-sequencer
+E 3 Tens 300 imagens numeradas de um render e uma música. Escreve os passos para fazer um vídeo no Video Sequencer.
+m Abro o Video Sequencer e junto as imagens com Add, Image/Sequence, escolhendo todas. Confirmo que a cadência é a mesma do render, por exemplo 24 fps, e que o fim da cena é o fotograma 300. Junto a música com Add, Sound, e corto o que sobra com K. Por fim escolho o formato de vídeo e faço o render da animação.
+c Juntar a sequência de imagens | image, imagens, sequence, sequencia
+c Juntar o som e cortar | sound, som, musica, k, cort
+c Cadência, duração e formato de saída | fps, cadencia, 300, formato, ffmpeg, mp4, video, saida, render
+= Renderizar para imagens e só depois para vídeo parece dar mais trabalho. Dá menos: se o render parar a meio, continuas do sítio onde ficou.
+@ m28 c-colisoes
+? 1 Num jogo, a personagem atravessa uma mesa como se ela não existisse. O que falta à mesa?
++ Uma colisão | o motor só trava no que tem uma forma de colisão.
+- Um material | sem material ficava cinzenta, mas travava na mesma.
+- Uma luz | a luz não impede ninguém de passar.
+- Mais polígonos | uma malha densa sem colisão também se atravessa.
+= A colisão é uma forma simples e invisível, à volta da malha. Quanto mais simples, mais depressa o jogo faz as contas.
+@ m29 c-cdadc
+E 3 Um cliente encomenda-te um modelo 3D e não assinam nada sobre direitos. Um mês depois, usa-o num anúncio que não tinham combinado. Explica o que devias ter feito antes e porquê.
+m Devia ter combinado por escrito a quem ficavam os direitos e que usos eram permitidos: onde, durante quanto tempo e por que preço. Na encomenda vale o que se convenciona, e sem nada escrito abre-se uma discussão. Os direitos morais, como o de ser reconhecido como autor, são sempre meus.
+c Acordo escrito sobre os direitos | escrito, contrato, acordo, clausula, combin, assin
+c Definir os usos, o tempo ou o preço | usos, onde, tempo, preco, permitid, autoriz, limite
+c Direitos morais ou autoria ficam com o criador | morais, autor, autoria, reconhec, credito, nome
+= Isto não substitui um advogado. Mas uma folha com quem, o quê, onde e por quanto tempo evita a maior parte dos problemas.
+@ m29 c-portefolio
+? 1 Porque se mostra um render em barro, todo da mesma cor, num portefólio de modelação?
++ Porque deixa ver a forma, sem texturas | é a forma que se está a avaliar.
+- Porque demora menos a fazer | às vezes demora, mas não é essa a razão.
+- Porque o cliente não gosta de muitas cores | a imagem final tem as cores todas.
+- Porque prova que o modelo é leve | para isso mostra-se o wireframe e a ficha técnica.
+= Uma textura bonita esconde uma malha fraca. Quem contrata sabe disso e procura logo o barro.
+@ m30 c-game-ready
+? 1 O que quer dizer que um modelo está pronto para jogo («game-ready»)?
++ Que é leve, tem mapas, colisão e nomes certos | entra no motor e funciona sem mais trabalho.
+- Que tem milhões de polígonos | isso é a versão de alta resolução, usada para o bake.
+- Que já tem uma personagem a jogar | o modelo é só uma peça do jogo.
+- Que foi feito num motor de jogo | pode ser feito no Blender ou noutro programa.
+= O jogador vê o pormenor da versão pesada, mas quem corre no jogo é a leve. O truque é o bake do normal map.
+@ m22 c-gn-instancias
+? 1 Queres mil árvores numa floresta sem rebentar com a memória. O que fazes?
++ Uso instâncias da mesma árvore | o computador guarda uma e desenha mil.
+- Duplico a árvore mil vezes com Shift D | cada cópia ocupa a sua memória.
+- Faço uma árvore com mil troncos | continuava a pesar e não dava uma floresta.
+- Desligo a luz | não poupa memória nenhuma na malha.
+= Uma instância é como um carimbo: uma só forma, muitas marcas. Muda-se a posição, o tamanho e a rotação de cada uma.
+@ m23 c-gn-zonas
+? 1 Uma torre tem vinte andares iguais, e cada um nasce em cima do anterior. Que ferramenta dos Geometry Nodes repete a mesma receita?
++ A Repeat Zone | o resultado de uma volta entra na seguinte.
+- O nó Join Geometry | junta peças, mas não repete passos.
+- O nó Set Material | só muda o material.
+- Um driver | liga propriedades, não repete geometria.
+= Se já programaste, reconheces isto: é um ciclo «for». Cada volta parte do que a anterior deixou.
+@ m27 c-imp-unidades
+? 1 Exportaste um porta-chaves de 40 mm e o programa da impressora mostra 0,04 mm. O que aconteceu?
++ O ficheiro STL não diz as unidades | o programa leu 0,04 metros como se fossem milímetros.
+- A impressora está avariada | o erro já aparece antes de imprimir.
+- O modelo tem buracos | um buraco não muda o tamanho.
+- Falta o material | o STL não precisa de material.
+= O STL só leva números. Combina sempre em que unidade estão e confirma a medida no programa da impressora antes de carregar em imprimir.
+@ m31 c-prova-regras
+E 3 Numa prova prática de modelação tens quatro horas. Como divides o tempo, e porque guardas a última meia hora?
+m Uso os primeiros dez ou quinze minutos para ler tudo e ver quanto vale cada parte. Modelo e ilumino nas três horas seguintes, a começar pelo que vale mais. Na última meia hora já não crio nada: confirmo o que foi pedido, guardo com os nomes certos e exporto, porque um ficheiro que não abre vale zero.
+c Ler e planear no princípio | ler, plane, enunciado, primeiros minutos, comeco por
+c Fazer primeiro o que vale mais | vale mais, cotac, pontos, importante, essencial, prioridade
+c Última meia hora para confirmar e entregar | confirm, export, guard, entreg, rever, render, nomes
+= Quase ninguém perde uma prova por não saber. Perde-a por não chegar ao fim ou por entregar mal.

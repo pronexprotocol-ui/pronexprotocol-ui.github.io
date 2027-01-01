@@ -67,7 +67,7 @@ const NEXAPP = (() => {
     [/(convidar|partilhar).*(amigo|colega|app)/, 'Em Perfil, Definições, Convidar colegas: há um link e um código QR.', [{ t: 'Abrir as definições', a: 'defs' }]],
     [/^(ola|oi|ei|boas|bom dia|boa tarde|boa noite|hey|hello|tudo bem|como estas)[ !?.,]*(nex)?[ !?.]*$/, 'Olá! Diz-me o que queres estudar ou o que procuras na app.'],
     [/^(obrigad[oa]|valeu|fixe|boa|top|ok|certo|percebi)[ !.]*(nex)?[ !.]*$/, 'De nada. Bom estudo!'],
-    [/^(gosto (muito )?de ti|es (fixe|top|o maior|incrivel)|adoro-?te)/, 'Obrigado! Diz-me o que queres ver a seguir.'],
+    [/^(gosto (muito )?de ti|es (fixe|top|o maior|incrivel)|adoro-?te)/, 'Ainda bem que ajudou. O que queres ver a seguir?'],
     [/^(adeus|ate logo|xau|tchau|ate amanha)[ !.]*$/, 'Até já!']
   ];
   const doisD = n => String(n).padStart(2, '0');

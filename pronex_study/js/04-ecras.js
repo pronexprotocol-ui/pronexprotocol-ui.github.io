@@ -10,7 +10,9 @@ function menuV(){if(view==='comm')return commTab==='rank'?'rank':commTab==='ai'?
   const d=view==='disc'&&window.XD?XD.cur():view==='module'||view==='play'?'mat':'';return d&&typeof FOCO!=='undefined'&&FOCO.id()===d?'home':'study';}
 /* cada ecrã do menu tem um endereço (…/pronex/#ranking): serve para vir de fora, recarregar e partilhar */
 const MORADAS={home:'',aprender:'#aprender',pratica:'#praticar',study:'#disciplinas',nex:'#nex',rank:'#ranking',social:'#conversa',profile:'#perfil'};
-const ecraDaMorada=h=>h==='#turma'?'social':h==='#perfil-definicoes'?(profTab='defs','profile'):Object.keys(MORADAS).find(v=>MORADAS[v]&&MORADAS[v]===h)||'';
+/* 9.16: o separador aberto em Praticar tem endereço: #praticar/jogar, #praticar/missoes… */
+let sepPratica='treino';
+const ecraDaMorada=h=>/^#praticar\/(jogar|missoes|semana|teste)$/.test(h||'')?(sepPratica=h.slice(10),'pratica'):h==='#turma'?'social':h==='#perfil-definicoes'?(profTab='defs','profile'):Object.keys(MORADAS).find(v=>MORADAS[v]&&MORADAS[v]===h)||'';
 /* 5.0: #disciplina/<id> abre o trilho de uma disciplina (vem do site, das Dúvidas e dos Trabalhos); #procurar abre a pesquisa com o texto que vem da outra parte */
 function abrirMorada(h){const m=/^#disciplina\/([a-z0-9]{2,20})$/.exec(h||'');
   if(m){if(m[1]==='mat'){modTab='ex';go('module');}else if(window.XD&&XD.DISC.some(d=>d.id===m[1]))XD.open(m[1]);else go('study');return true;}
@@ -21,12 +23,14 @@ function abrirMorada(h){const m=/^#disciplina\/([a-z0-9]{2,20})$/.exec(h||'');
   const p=/^#prova\/([a-z0-9]{2,20})$/.exec(h||'');if(p&&INSTR.PROVAS[p[1]]){XD.open(p[1]);INSTR.prova(p[1]);return true;}
   if(h==='#procurar'){go('study');X11.procurar(pxProcuraLer()||'');return true;}
   return false;}
+/* 9.16: quando uma ação pede conta, mostra-se o botão que a cria, em vez de explicar o caminho */
+function precisaConta(porque){const s=X11.sheet('Precisas de uma conta','<p class="x8sub">'+porque+' O que já fizeste neste aparelho fica contigo.</p><div class="xdacts"><button type="button" class="x8p l" id="pc-ok">Criar conta</button></div>');s.sh.querySelector('#pc-ok').onclick=()=>{s.close();profTab='defs';go('profile');};}
 function pintarMenu(){pxMenu.pintar({v:menuV(),pontos:{},avisos:typeof X8!=='undefined'?X8.unread():0});}
 pxMenu.procurar=()=>X11.tool('find');pxMenu.avisos=()=>X8.openNotifs();
 function renderChrome(){
   const v=menuV();
   pintarMenu();
-  try{const m=v==='aprender'&&typeof AULAS!=='undefined'?AULAS.morada():MORADAS[v];if(location.hash!==m&&(m||ecraDaMorada(location.hash)))history.replaceState(history.state,'',location.pathname+location.search+m);}catch(e){}
+  try{const m=v==='aprender'&&typeof AULAS!=='undefined'?AULAS.morada():v==='pratica'&&sepPratica!=='treino'?MORADAS[v]+'/'+sepPratica:MORADAS[v];if(location.hash!==m&&(m||ecraDaMorada(location.hash)))history.replaceState(history.state,'',location.pathname+location.search+m);}catch(e){}
   document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 }
 // um ecrã que não existe nunca deixa a página vazia: volta-se a Hoje e o erro segue para o relatório
@@ -105,7 +109,7 @@ function missionsFor(items,goal,date){items=realItems(items);
   return[
     {n:'Faz '+goal+' exercícios',ic:'target',p:Math.min(items.length,goal),m:goal},
     {n:'Acerta 5 seguidos',ic:'flame',p:Math.min(run,5),m:5},
-    novo?{n:'Acerta em 2 temas ou disciplinas diferentes',ic:'trophy',p:Math.min(areas,2),m:2}:{n:'Completa uma simulação ou 6 de pontos fracos',ic:'trophy',p:(sim>=14||weak>=6)?1:0,m:1}
+    novo?{n:'Acerta em 2 temas ou matérias diferentes',ic:'trophy',p:Math.min(areas,2),m:2}:{n:'Completa uma simulação ou 6 de pontos fracos',ic:'trophy',p:(sim>=14||weak>=6)?1:0,m:1}
   ].map(x=>Object.assign(x,{done:x.p>=x.m}));}
 function missionXP(){let x=0;HIST.forEach(d=>{if(d.date==='0000-anteriores')return;x+=missionsFor(d.items||[],d.goal||15,d.date).filter(m=>m.done).length*20;});return x;}
 function weekData(){const out=[],d=new Date();d.setDate(d.getDate()-6);const L=['dom','seg','ter','qua','qui','sex','sáb'];
@@ -159,7 +163,7 @@ function showResult(S){
   const r=document.createElement('div');r.className='result';r.setAttribute('role','dialog');r.setAttribute('aria-label','Resultado');
   r.innerHTML='<div class="box">'+pxNex(!falta?'coroa':p>=80?'vitoria':p>=60?'certo':'errado',170,true,'corpo')+'<h1>'+head+'</h1><div class="bigpct gt" id="r-pct">0%</div><p class="line">'+line+'</p>'+
     '<div class="rstats"><div style="animation-delay:.55s"><b>'+falta+'</b><span>por rever</span></div><div style="animation-delay:.7s"><b class="gt">+'+xp+'</b><span>XP</span></div><div style="animation-delay:.85s"><b>'+run+'</b><span>seguidas</span></div></div>'+
-    '<div class="acts">'+(done.length-okN>0?'<button type="button" class="btn pri" id="r-redo">'+(falta>1?'Refazer os '+falta+' errados':'Refazer o errado')+'</button>':'')+'<button type="button" class="btn'+(done.length-okN>0?'':' pri')+'" id="r-again">'+(S.kind==='tipo'?'Treinar outra vez':'Nova sessão')+'</button><button type="button" class="btn" id="r-rev">Ver correções</button><button type="button" class="btn ghost" id="r-home">'+(S.from==='aprender'?'Voltar à aula':'Voltar aos temas')+'</button></div></div>';
+    '<div class="acts">'+(done.length-okN>0?'<button type="button" class="btn pri" id="r-redo">'+(falta>1?'Refazer os '+falta+' errados':'Refazer o errado')+'</button>':'')+'<button type="button" class="btn'+(done.length-okN>0?'':' pri')+'" id="r-again">'+(S.kind==='tipo'?'Praticar outra vez':'Nova sessão')+'</button><button type="button" class="btn" id="r-rev">Ver correções</button><button type="button" class="btn ghost" id="r-home">'+(S.from==='aprender'?'Voltar à aula':'Voltar aos temas')+'</button></div></div>';
   document.body.appendChild(r);
   const el=r.querySelector('#r-pct');if(RM)el.textContent=p+'%';else{const t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=Math.round(p*e)+'%';if(k<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);}
   if(p>=60){setTimeout(()=>{rain();tone(SND.win);haptic([30,40,30,40,60]);},350);}
@@ -188,12 +192,12 @@ function renderPlay(){
   document.getElementById('segs').innerHTML=S.list.map(([t,n],i)=>{const g=st.ans[K(t,n)];return'<i data-i="'+i+'" class="'+(g===undefined?'':g===ex(t,n).a?'ok':'bad')+(i===S.i?' cur':'')+'" title="Exercício '+(i+1)+'"></i>';}).join('');
   document.querySelectorAll('#segs i').forEach(x=>x.onclick=()=>{S.i=+x.dataset.i;aiState=null;save();loadPad();renderPlay();});
   const ajudas=given!==undefined?'':'<div class="aj-l" role="group" aria-label="Ajudas para este exercício">'+(S.kind==='sim'?'':AJUDA.botao((S.pista||{})[k]||0)+'<button type="button" class="aj-b" id="p-mat">'+pxPeca('aula',34)+'<span>Matéria</span></button>')+INSTR.barra('mat',k)+'</div>';
-  let h='<div class="qtag"><span class="qname">'+esc(TY.n)+'</span>'+((S.combo||0)>=2?'<span class="combo'+(isJust&&given===E.a?' hot':'')+'" style="margin-left:auto">'+IC.flame+S.combo+' seguidas</span>':'')+'</div>'+ajudas+'<div class="ctx">'+E.c+'</div>'+EXE.botaoOuvir('p','Ouvir a pergunta')+'<p class="q">'+E.q+'</p><div class="opts">';
+  let h='<div class="qp"><div class="qtag"><span class="qname">'+esc(TY.n)+'</span>'+((S.combo||0)>=2?'<span class="combo'+(isJust&&given===E.a?' hot':'')+'" style="margin-left:auto">'+IC.flame+S.combo+' seguidas</span>':'')+'</div><div class="ctx">'+E.c+'</div>'+EXE.botaoOuvir('p','Ouvir a pergunta')+'<p class="q">'+E.q+'</p><div class="opts">';
   E.o.forEach((o,j)=>{let cl='opt';if(given!==undefined){if(j===E.a)cl+=' ok';else if(j===given)cl+=' bad';if(isJust&&j===given)cl+=' just';}
     h+='<button type="button" class="'+cl+'" data-j="'+j+'"'+(given!==undefined?' disabled':'')+'>'+(given!==undefined&&(j===E.a||j===given)?EXE.sinal('',j===E.a?'ok':'bad'):'<span class="let">'+'ABCD'[j]+'</span>')+'<span>'+o+'</span></button>';});
-  h+='</div>';
+  h+='</div></div>'+ajudas;/* 9.16: a pergunta e as opções juntas (.qp); as ajudas por baixo, e ao lado no computador */
   /* 7.0: três pistas antes de responder, iguais às das outras matérias (js/ajuda.js) */
-  const np=(S.pista||{})[k]||0;if(given===undefined&&S.kind!=='sim')h+=AJUDA.painel(AJUDA.pistasMat(c.t,E),np);/* a barra das ajudas vem antes da pergunta, como nas outras matérias (js/instrumentos.js) */
+  const np=(S.pista||{})[k]||0;if(given===undefined&&S.kind!=='sim')h+=AJUDA.painel(AJUDA.pistasMat(c.t,E),np);
   if(given!==undefined){const ok=given===E.a;
     h+='<div class="fb '+(ok?'ok':'bad')+(isJust?' just':'')+'">'+pxNex(isJust?(ok?'certo>parado':'errado>parado'):'parado',160,isJust,'meio')+'<h3>'+(ok?'Certo!':'Erraste.')+(ok&&!(st.rtk&&st.rtk[k])?'<span class="xpgain">+10 XP</span>':'')+'</h3>'+(!ok&&E.trap?'<p class="trap">'+E.trap+'</p>':'')+(ok?'':'<p class="xdcerta"><span>Resposta certa</span><b>'+E.o[E.a]+'</b></p>')
       +'<details class="xdmais"'+(aiState&&aiState.key===k?' open':'')+'><summary>Ver as contas'+pxIco('baixo',18)+'</summary><ol>'+E.s.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+(typeof TNEX==='undefined'?'':aiState&&aiState.key===k?'<div class="body nxt" id="ai-body">'+TNEX.fmt(aiState.text)+'</div>':'<div class="xdfba"><button type="button" class="btn sm" id="m-mat">Ler a aula</button><button type="button" class="btn sm" id="ai-btn">Perguntar ao Nex</button></div>')+'</details></div>';
@@ -252,8 +256,8 @@ function corOf(u){if(u===uid)return ME.cor;const p=PERFIS[u];return p?p.cor|0:5;
 (function(){const LSk='x26-seen';let seen=null;const get=()=>{if(seen)return seen;try{seen=JSON.parse(localStorage.getItem(LSk)||'null');}catch(e){}return seen;};
   function snap(){const d=HIST.find(x=>x.date===today());const ms=missionsFor((d||{items:[]}).items,(d&&d.goal)||ME.goal||15).filter(m=>m.done).map(m=>m.n);const bs=BADGES.filter(b=>{try{return b.ok();}catch(e){return false;}}).map(b=>b.id);return{d:today(),ms,bs};}
   function check(){try{const now=snap(),old=get();seen=now;localStorage.setItem(LSk,JSON.stringify(now));if(!old)return;
-    const newM=old.d===now.d?now.ms.filter(m=>!old.ms.includes(m)):[];let newB=now.bs.filter(b=>!old.bs.includes(b));if(newB.length>2)newB=[];/* muitas de uma vez = histórico que chegou de outro dispositivo */
-    newM.forEach(m=>{toast('Missão cumprida: '+m+' · +20 XP');try{tone(SND.win);haptic([20,40,20]);}catch(e){}});
+    const newM=old.d===now.d?now.ms.filter(m=>!old.ms.includes(m)):[];let newB=now.bs.filter(b=>!old.bs.includes(b));if(newB.length>2)newB=[];/* muitas de uma vez = histórico que chegou de outro aparelho */
+    newM.forEach(m=>{toast(m.replace(/^Faz /,'Fizeste ').replace(/^Acerta /,'Acertaste ').replace(/^Completa /,'Completaste ')+'. Mais 20 XP.');try{tone(SND.win);haptic([20,40,20]);}catch(e){}});
     newB.forEach(id=>{const b=BADGES.find(x=>x.id===id);if(b)setTimeout(()=>{toast('Conquista ganha: '+b.n+'. '+b.d+'.');try{tone(SND.win);}catch(e){}},newM.length?2600:0);});}catch(e){}}
   const _pd=persistDay;persistDay=function(date){const r=_pd.apply(this,arguments);if(date===today())setTimeout(check,350);return r;};
   setTimeout(()=>{try{if(!get()){seen=snap();localStorage.setItem(LSk,JSON.stringify(seen));}}catch(e){}},3000);})();
@@ -330,7 +334,7 @@ function renderProfile(){
     h+='<h2>Conquistas em Trabalhos</h2>'+((tr.selos||[]).length?'<ul class="pxselos">'+tr.selos.map(x=>'<li>'+pxPeca('trofeu',48)+'<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div></li>').join('')+'</ul>':'<p class="muted">Ganhas a primeira quando concluíres um trabalho ou completares o teu perfil em Trabalhos.</p>');
   }else if(profTab==='hist'){
     const items=S.it;
-    h+='<div class="sect-h"><p class="store">'+(storeMode==='db'?'Guardado na nuvem: aparece em qualquer dispositivo com a tua conta.':IS_APP?'A ligar à nuvem… por agora está guardado neste dispositivo.':'Guardado neste navegador.')+'</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+(typeof TNEX!=='undefined'&&items.length?'<button type="button" class="btn pri sm" id="hai"><span style="display:inline-flex;width:16px">'+IC.spark+'</span>Analisar com o Nex</button>':'')+(items.length?'<button type="button" class="btn sm" id="hexp">Copiar resumo</button>':'')+'</div></div>';
+    h+='<div class="sect-h"><p class="store">'+(storeMode==='db'?'Guardado na nuvem: aparece em qualquer aparelho com a tua conta.':IS_APP?'A ligar à nuvem… por agora está guardado neste aparelho.':'Guardado neste navegador.')+'</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+(typeof TNEX!=='undefined'&&items.length?'<button type="button" class="btn pri sm" id="hai"><span style="display:inline-flex;width:16px">'+IC.spark+'</span>Analisar com o Nex</button>':'')+(items.length?'<button type="button" class="btn sm" id="hexp">Copiar resumo</button>':'')+'</div></div>';
     if(histAI)h+='<div class="ai"><div class="h">'+IC.spark+'Análise do Nex</div><div class="body nxt" id="hai-body">'+TNEX.fmt(histAI.text)+'</div></div>';
     h+='<textarea id="hexp-t" readonly hidden style="height:150px"></textarea>';
     if(!items.length)h+='<div class="empty">Ainda não fizeste exercícios. Cada resposta fica registada aqui com a data e a hora.</div>';
@@ -460,7 +464,7 @@ dB.onclick=()=>{deg=true;dB.setAttribute('aria-pressed','true');rB.setAttribute(
 rB.onclick=()=>{deg=false;rB.setAttribute('aria-pressed','true');dB.setAttribute('aria-pressed','false');live();};
 
 /* ================= App instalável: instalação e atualizações ================= */
-const APP_VERSION='9.15.0';
+const APP_VERSION='9.16.0';
 let installEvt=null;
 function appBar(){const b=document.getElementById('appbar');if(!b)return;
   const parts=[];
@@ -532,7 +536,7 @@ function openInstallGuide(){
   if(IS_IOS&&!IS_IOS_SAFARI){title='Abre no Safari';steps=[['1','Copia o link da app','<button type="button" class="btn sm" id="ig-copy">Copiar link</button>'],['2','Abre o Safari e cola o link na barra de endereço',''],['3','Segue os passos de instalação que aparecem lá','']];}
   else if(IS_IOS){title='Instalar no iPhone';steps=[['1','Toca no botão Partilhar, em baixo no Safari',share],['2','Desce a lista e toca em "Adicionar ao ecrã principal"',plus],['3','Toca em "Adicionar". O ícone do escudo aparece no ecrã principal','']];}
   else if(IS_ANDROID){title='Instalar no Android';steps=[['1','Toca nos 3 pontos, no canto superior direito do Chrome',dots],['2','Escolhe "Instalar app" (ou "Adicionar ao ecrã principal")',plus],['3','Confirma em "Instalar". A app abre como as outras, em ecrã inteiro','']];}
-  else{title='Instalar no computador';steps=[['1','No Chrome ou no Edge, procura o ícone de instalar no fim da barra de endereço',plus],['2','Clica em "Instalar"',''],['3','A PRONEX abre numa janela própria e fica no menu Iniciar','']];}
+  else{title='Instalar no computador';steps=[['1','No Chrome ou no Edge, procura o ícone de instalar no fim da barra de endereço',plus],['2','Toca em «Instalar»',''],['3','A PRONEX abre numa janela própria e fica no menu Iniciar','']];}
   sh.innerHTML='<span class="grab"></span><div class="eyebrow">Instalação</div><h2 style="font-size:1.35rem">'+title+'</h2><ol class="isteps">'+steps.map(s=>'<li><span class="n">'+s[0]+'</span><span class="t">'+s[1]+'</span>'+(s[2]?'<span class="i">'+s[2]+'</span>':'')+'</li>').join('')+'</ol>'+
     '<p class="hint" style="margin:0">Depois de instalada, recebe as atualizações sozinha: aparece um aviso e tu escolhes quando atualizar.</p><button type="button" class="btn pri" id="ig-ok">Percebi</button>';
   document.body.appendChild(bg);document.body.appendChild(sh);document.addEventListener('keydown',sheetKey);

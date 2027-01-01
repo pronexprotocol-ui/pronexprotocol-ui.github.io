@@ -1,5 +1,5 @@
 /* Pronex_Link · 03b-sistema.js
-   Serviços do dispositivo e ajudas da interface que não são peças de ecrã: imagens em grande, sem internet,
+   Serviços do aparelho e ajudas da interface que não são peças de ecrã: imagens em grande, sem internet,
    avisos do sistema e número no ícone, versão nova, ligações nas mensagens, PDF, contraste, listas locais
    (modelos e rascunhos) e o medidor de clareza dos pedidos. */
 'use strict';
@@ -17,7 +17,7 @@ function pintarRede() {
   let b = document.getElementById('rede');
   if (navigator.onLine !== false) { if (b) b.hidden = true; return; }
   if (!b) { b = document.createElement('div'); b.id = 'rede'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
-  b.textContent = 'Sem internet. O que fizeres fica neste dispositivo e é enviado quando a ligação voltar.'; b.hidden = false;
+  b.textContent = 'Sem internet. O que fizeres fica neste aparelho e é enviado quando a ligação voltar.'; b.hidden = false;
 }
 window.addEventListener('online', () => { pintarRede(); toast('Ligação de volta.'); });
 window.addEventListener('offline', pintarRede);
@@ -27,7 +27,7 @@ const AVISOS_SISTEMA = {
   ligado: () => { try { return localStorage.getItem('pl-push') === '1' && 'Notification' in window && Notification.permission === 'granted'; } catch (e) { return false; } },
   suportado: () => 'Notification' in window,
   async ligar() {
-    if (!('Notification' in window)) { toast(/iPhone|iPad/.test(navigator.userAgent) ? 'No iPhone, instala primeiro a app no ecrã principal para receberes avisos.' : 'Este dispositivo não mostra avisos.'); return false; }
+    if (!('Notification' in window)) { toast(/iPhone|iPad/.test(navigator.userAgent) ? 'No iPhone, instala primeiro a app no ecrã principal para receberes avisos.' : 'Este aparelho não mostra avisos.'); return false; }
     let p = Notification.permission; if (p === 'default') { try { p = await Notification.requestPermission(); } catch (e) { /* recusado */ } }
     if (p !== 'granted') { toast('O browser não deixou mostrar avisos. Muda isso nas definições do site.'); return false; }
     try { localStorage.setItem('pl-push', '1'); } catch (e) { /* sem espaço */ }
@@ -100,10 +100,10 @@ function imprimirHTML(titulo, corpo) {
 }
 const altoContraste = () => !!pxLeitura.v.c;   // 9.6: vale na app toda (comum/movimento.js)
 
-/* ---------- Modelos próprios e rascunhos guardados (só neste dispositivo) ---------- */
+/* ---------- Modelos próprios e rascunhos guardados (só neste aparelho) ---------- */
 const LISTA_LOCAL = {
   ler(k) { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } },
-  gravar(k, l) { try { localStorage.setItem(k, JSON.stringify(l)); return true; } catch (e) { toast('Este dispositivo está sem espaço.'); return false; } }
+  gravar(k, l) { try { localStorage.setItem(k, JSON.stringify(l)); return true; } catch (e) { toast('Este aparelho está sem espaço.'); return false; } }
 };
 
 /* ---------- Qualidade de um pedido ---------- */
@@ -136,11 +136,11 @@ function pintarGravacao(n, falhou) {
 }
 window.addEventListener('offline', () => { if (gravAntes > 0) pintarGravacao(gravAntes); });
 
-// Descrição curta do dispositivo, para o registo do painel (sem nada que identifique a pessoa).
-// Respostas rápidas: as próprias (até 5, guardadas neste dispositivo) antes das da app.
+// Descrição curta do aparelho, para o registo do painel (sem nada que identifique a pessoa).
+// Respostas rápidas: as próprias (até 5, guardadas neste aparelho) antes das da app.
 function minhasRespostas() { try { const l = JSON.parse(localStorage.getItem('pl-respostas') || '[]'); return Array.isArray(l) ? l.filter(x => typeof x === 'string').slice(0, 5) : []; } catch (e) { return []; } }
 function respostasRapidas() { const m = minhasRespostas(); return [...new Set(m.concat(RESPOSTAS_RAPIDAS))].slice(0, 8); }
-// Poupança de dados: guardada neste dispositivo.
+// Poupança de dados: guardada neste aparelho.
 function poupanca() { return !!pxLeitura.v.d; }
 // Celebração ao concluir um trabalho: um momento curto; sem animação para quem a pediu desligada.
 function celebrar(texto) {

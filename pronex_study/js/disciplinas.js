@@ -2,17 +2,17 @@
    Filosofia, Português, Inglês, Desenho A, Teologia, Modelação 3D e Python.
    O conteúdo vem dos manuais e está em disc/<id>.json (formato em .github/pronex/CONTEUDO.md).
    Cada resposta entra no histórico do dia (HIST) como as de Matemática: dá XP, conta para a sequência,
-   para as missões, para o ranking e sincroniza entre dispositivos. A chave do exercício é d:<disc>:<id>.
+   para as missões, para o ranking e sincroniza entre aparelhos. A chave do exercício é d:<disc>:<id>.
 
    Tipos de exercício:
    mc / vf    escolha múltipla e verdadeiro/falso
    escrita    resposta por escrito, corrigida por critérios (ideias-chave com sinónimos): está certa quando
               chega ao objetivo da pergunta, seja qual for a forma de escrever
    texto      excerto + perguntas de interpretação
-   codigo     Python a correr no próprio dispositivo (Pyodide), verificado com testes
+   codigo     Python a correr no próprio aparelho (Pyodide), verificado com testes
    desenho    desenhar no ecrã ou fotografar o desenho em papel + autoavaliação + perguntas de verificação
    tarefa3d   fazer no Blender, enviar captura de ecrã + autoavaliação + perguntas de verificação
-   As imagens (desenhos e capturas) ficam só no dispositivo. */
+   As imagens (desenhos e capturas) ficam só no aparelho. */
 (() => {
   'use strict';
   const DISC = [
@@ -28,6 +28,8 @@
     { id: 'hca', n: 'História da Cultura e das Artes', curto: 'HCA', ic: 'col', cor: '#F2B45A', d: 'Da Grécia antiga à arte digital' }
   ];
   DISC.forEach(d => { d.cor = PXM[d.id] || d.cor; });   // 9.0: a cor de cada matéria está em comum/pronex.js
+  // num aparelho partilhado, o treino a meio e a última nota são só de quem os fez
+  const daConta = () => typeof fbUser !== 'undefined' && fbUser && !fbUser.isAnonymous && uid ? String(uid).slice(0, 10) + '|' : '';
   const L = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const E = s => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s));
   const T = m => { try { toast(m); } catch (e) { } };
@@ -44,7 +46,7 @@
     setTimeout(() => { try { loadFerr(id).catch(() => { }); } catch (e) { } }, 0); return fetch('disc/' + id + '.json').then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(j => { mix(j); verRefs(j); j.mods = j.modulos || []; j.byId = {}; j.mods.forEach(m => (m.itens || []).forEach(it => { it._m = m.id; it._d = j.disc; j.byId[it.id] = it; if (it.z) it.zonas = it.z.map(k => j.zonas[it.img.f][k]); (it.perguntas || []).forEach((q, k) => { q.id = q.id || (it.id + '-' + (k + 1)); q._m = m.id; q._pai = it.id; q._d = j.disc; }); })); CACHE[id] = j; return j; });
   }
-  // A posição da opção certa é baralhada de forma fixa por exercício (a mesma em todos os dispositivos),
+  // A posição da opção certa é baralhada de forma fixa por exercício (a mesma em todos os aparelhos),
   // para a resposta certa não cair sempre na mesma letra.
   function seeded(str) { let h = 2166136261; for (const ch of String(str)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; }
   // não baralhar quando o texto se refere às opções pela letra (ex.: «a opção B»)
@@ -55,14 +57,14 @@
   function flat(it) { return it.tipo === 'texto' ? (it.perguntas || []).map(q => Object.assign({ nivel: it.nivel, pag: it.pag }, q, { _excerto: it.excerto, _titulo: it.enunciado, _ouvir: !!it.ouvir, img: q.img || it.img, dados: q.dados || it.dados })) : [it]; }
   const allOf = j => j.mods.flatMap(m => (m.itens || []).flatMap(flat));
 
-  /* ---------- progresso a partir do histórico (igual em todos os dispositivos) ---------- */
+  /* ---------- progresso a partir do histórico (igual em todos os aparelhos) ---------- */
   function stat(disc) {
     const o = {}; const pre = 'd:' + disc + ':';
     (typeof allItems === 'function' ? allItems() : []).forEach(i => { if (!i || !i.k || i.k.indexOf(pre) !== 0) return; const id = i.k.slice(pre.length); const a = o[id] || (o[id] = { n: 0, ok: 0, last: 0, lastOk: false }); a.n++; if (i.ok) a.ok++; if ((i.ts || 0) >= a.last) { a.last = i.ts || 0; a.lastOk = !!i.ok; } });
     return o;
   }
   // Revisão espaçada: o que erraste volta ao fim de 1, 3 e 7 dias
-  function isDue(a, now) { const D = 864e5; if (!a) return false; if (!a.lastOk) return now - a.last > 0.5 * D; const gap = a.ok >= 3 ? 7 : a.ok === 2 ? 3 : 1; return a.ok < 4 && now - a.last > gap * D && a.n > a.ok; }
+  function isDue(a, now) { const D = 864e5; if (!a) return false; if (!a.lastOk) return now - a.last > 0.5 * D; const gap = a.ok >= 4 ? 35 : a.ok >= 3 ? 7 : a.ok === 2 ? 3 : 1; return a.ok < 5 && now - a.last > gap * D && a.n > a.ok; }   // 9.16: mais uma vez aos 35 dias, para confirmar que ficou
   // na revisão entram as perguntas (as tarefas práticas inteiras ficam no trilho)
   function due(j, st) { const now = Date.now(); return allOf(j).filter(i => !['desenho', 'tarefa3d'].includes(i.tipo) && isDue(st[i.id], now)); }
 
@@ -131,7 +133,7 @@
     return { ok, got, tot, min, cr, short: tokens.length < minWords, copy };
   }
 
-  /* ---------- Python (Pyodide num worker; nada sai do dispositivo) ---------- */
+  /* ---------- Python (Pyodide num worker; nada sai do aparelho) ---------- */
   let PY = null, pyReady = null; const PYQ = {};
   function pyReset() { try { if (PY) PY.terminate(); } catch (e) { } PY = null; pyReady = null; Object.keys(PYQ).forEach(k => { PYQ[k]({ out: '', err: 'O Python foi reiniciado. Tenta outra vez.', tests: [] }); delete PYQ[k]; }); }
   function pyWorker() {
@@ -174,12 +176,12 @@
     el.innerHTML = '<div class="xdload"><span class="xdspin"></span>A abrir ' + E(D.n) + '…</div>';
     // um endereço de matéria abre-se logo ao arrancar: espera-se que o código todo tenha chegado (comum/depois.js)
     Promise.all([load(D.id), pxDepois.pronto]).then(([j]) => { if (view !== 'disc' || S.disc !== D.id || S.sess) return; renderMapa(el, D, j); })
-      .catch(() => { el.innerHTML = '<div class="xdwrap"><button type="button" class="xdback" data-xd="back">← Disciplinas</button><div class="card"><h2>' + E(D.n) + '</h2><p class="muted">Ainda não foi possível abrir os conteúdos desta disciplina. Liga-te à internet e tenta outra vez (depois fica disponível sem rede).</p></div></div>'; bind(el); });
+      .catch(() => { el.innerHTML = '<div class="xdwrap"><button type="button" class="xdback" data-xd="back">Matérias</button><div class="card"><h2>' + E(D.n) + '</h2><p class="muted">Ainda não foi possível abrir esta matéria. Liga-te à internet e tenta outra vez (depois fica disponível sem rede).</p></div></div>'; bind(el); });
   }
   /* ---------- trilho: um passo por tópico ---------- */
   const trail = j => j._trail || (j._trail = mapNodes(j));
   // Cada lição/desafio guarda as estrelas da última vez que foi jogada (as mesmas do resumo). Sem registo (outro
-  // dispositivo, versões antigas), uma lição conta como feita quando acertaste 60% dos seus exercícios; o Desafio só
+  // aparelho, versões antigas), uma lição conta como feita quando acertaste 60% dos seus exercícios; o Desafio só
   // conta quando é jogado.
   const NDK = d => 'x24-nodes-' + d;
   function nodeState(nd, st0) { const its = nd.items, rec = (L.get(NDK(nd.disc), {}) || {})[nd.id];
@@ -253,22 +255,34 @@
   addEventListener('resize', (() => { let t = 0, w = innerWidth; return () => { if (Math.abs(innerWidth - w) < 24) return; w = innerWidth; clearTimeout(t); t = setTimeout(() => { if (S.camR) S.camR(); }, 160); }; })());
   // tocar num conceito abre o cartão do tópico: Aprender, Praticar e Rever (js/aulas.js)
   const conceptSheet = (j, id) => AULAS.folha(j.disc, id, id);
-  // 1.27: «Treinar outra vez» traz outra ordem (dentro de cada nível) e as opções baralhadas de outra forma
+  // 1.27: «Praticar outra vez» traz outra ordem (dentro de cada nível) e as opções baralhadas de outra forma
   function startConcept(j, nd) {
     const TK = 'x27-tries', tr = L.get(TK, {}) || {}, k = j.disc + ':' + nd.id, n = tr[k] | 0; tr[k] = n + 1; L.set(TK, tr);
-    let list = nd.items.slice();
+    // 9.16: também da primeira vez se vai do mais simples para o mais difícil, e as perguntas de um mesmo texto ficam seguidas
+    const r = seeded(k + '#' + n), G = []; nd.items.forEach(it => { const p = it._excerto ? it._excerto : it.id, u = G[G.length - 1]; if (u && u.p === p) u.l.push(it); else G.push({ p, l: [it], lv: it.nivel || 1, i: G.length }); });
+    let list = G.map(g => Object.assign(g, { o: n ? r() : 0 })).sort((a, b) => a.lv - b.lv || a.o - b.o || a.i - b.i).flatMap(g => g.l);
     if (n > 0) {
-      const r = seeded(k + '#' + n);
-      list = list.map((it, i) => ({ it, i, lv: it.nivel || 1, o: r() })).sort((a, b) => a.lv - b.lv || a.o - b.o).map(x => x.it)
-        .map(it => { if (!Array.isArray(it.opcoes) || it.tipo === 'vf') return it; const c = Object.assign({}, it, { _mx: 0 }); mixOne(c, k + it.id + '#' + n); return c; });
+      list = list.map(it => { if (!Array.isArray(it.opcoes) || it.tipo === 'vf') return it; const c = Object.assign({}, it, { _mx: 0 }); mixOne(c, k + it.id + '#' + n); return c; });
     }
+    // 9.16: quem parou a meio continua no exercício em que ficou
+    const M = (L.get(MEIO, {}) || {})[daConta() + k], por = {}; list.forEach(it => { por[it.id] = it; });
+    if (M && Date.now() - M.em < 14 * 864e5) { const ja = M.o.filter(id => por[id]); if (ja.length && ja.length < list.length) { const s1 = new Set(ja), res = {}, first = {}; ja.forEach(id => { first[id] = !!M.f[id]; res[id] = { ok: !!M.f[id], ans: null, rt: true, xp: 0 }; });
+      const L2 = ja.map(id => por[id]).concat(list.filter(it => !s1.has(it.id)), ja.filter(id => !M.f[id] && ['mc', 'vf'].includes(por[id].tipo)).map(id => Object.assign({}, por[id], { _rq: true, _key: id + '#2' })));
+      start(j, L2, nd.lab, false, { node: nd.id, requeue: true, i: ja.length, res, first, vistas: { [ja.length]: 1 } }); T('Continuas onde paraste: exercício ' + (ja.length + 1) + ' de ' + list.length + '.'); return; } }
     start(j, list, nd.lab, false, { node: nd.id, requeue: true });
   }
+  const MEIO = 'x916-meio', chMeio = s => daConta() + s.j.disc + ':' + s.node;
+  function guardaMeio(s) { if (!s || !s.node || s.exam || s.duel) return; const o = L.get(MEIO, {}) || {}, ids = s.list.filter(x => !x._rq && x.id in s.first && s.res[KK(x)]).map(x => x.id); if (s.done || !ids.length) delete o[chMeio(s)]; else { const f = {}; ids.forEach(id => { f[id] = s.first[id] ? 1 : 0; }); o[chMeio(s)] = { o: ids, f, em: Date.now() }; } const ks = Object.keys(o); if (ks.length > 40) delete o[ks.sort((a, b) => o[a].em - o[b].em)[0]]; L.set(MEIO, o); }
+  // a cada sete exercícios, uma pausa: o que já fez, e a escolha de parar ou continuar
+  const pausar = s => s.node && !s.exam && !s.duel && s.i % 7 === 0 && !(s.vistas || {})[s.i] && s.list.slice(s.i).filter(x => !x._rq).length >= 4;
+  function pausa(el) { const s = S.sess, n = s.list.filter(x => !x._rq).length, ok = s.list.slice(0, s.i).filter(x => s.first[x.id]).length, mal = ok / s.i < .6, D = DISC.find(x => x.id === s.j.disc) || DISC[0];
+    el.innerHTML = '<div class="xdwrap"><div class="card xdsum xdpausa" style="--xd:' + D.cor + '">' + pxNex(mal ? 'explicar' : 'convidar', 170, true, 'corpo') + '<h1 tabindex="-1">Já fizeste ' + s.i + ' de ' + n + '</h1><p class="muted">Acertaste ' + ok + ' à primeira.' + (mal ? ' Lê a aula antes de continuares: os próximos são mais difíceis.' : ' Faltam ' + (n - s.i) + ', e podes fazê-los agora ou noutro dia.') + '</p><div class="xdacts">' + (mal ? '<button type="button" class="x8p l" id="xd-pa">Ler a aula</button>' : '') + '<button type="button" class="x8p ' + (mal ? 'gh' : 'l') + '" id="xd-pc">Continuar</button><button type="button" class="x8p gh" id="xd-pp">Parar aqui</button></div></div></div>';
+    const q = x => el.querySelector(x); q('#xd-pc').onclick = () => { (s.vistas = s.vistas || {})[s.i] = 1; render(); scrollTo(0, 0); }; q('#xd-pp').onclick = () => { guardaMeio(s); T('Da próxima vez continuas daqui.'); sair(s); }; if (q('#xd-pa')) q('#xd-pa').onclick = () => { guardaMeio(s); S.sess = null; AULAS.abrir(s.j.disc, String(s.node).replace(/~p$/, ''), s.volta === 'home' ? 'home' : 'disc'); }; q('h1').focus({ preventScroll: true }); }
   const IC2 = { clock: pxIco('relogio', 14), tool: pxIco('ferramenta', 22), ear: pxIco('som', 22) };
   const short = t => String(t || '').replace(/^(Unidade|Módulo|Capítulo|Unit|Chapter)\s*\d+\s*[—–:-]\s*/i, '');
   function kindsHint(id) {
-    return ({ python: 'Os exercícios de código correm aqui, no teu dispositivo (da primeira vez descarrega o Python, cerca de 10 MB). Escreves, carregas em Executar e vês se passou nos testes.',
-      modelacao3d: 'As tarefas práticas fazem-se no Blender: segues os passos, envias a captura de ecrã e respondes a perguntas para confirmar. A captura fica só no teu dispositivo.',
+    return ({ python: 'Os exercícios de código correm aqui, no teu aparelho (da primeira vez descarrega o Python, cerca de 10 MB). Escreves, tocas em Executar e vês se passou nos testes.',
+      modelacao3d: 'As tarefas práticas fazem-se no Blender: segues os passos, envias a captura de ecrã e respondes a perguntas para confirmar. A captura fica só no teu aparelho.',
       desenho: 'Os exercícios de desenho fazem-se no ecrã ou em papel (fotografas o desenho). Depois avalias com os critérios e respondes a perguntas sobre a técnica.',
       filosofia: 'Nas respostas escritas não precisas de usar as palavras do manual: a resposta está certa quando chega às ideias que a pergunta pede.',
       teologia: 'Nas respostas escritas não precisas de usar as palavras do manual: a resposta está certa quando chega às ideias que a pergunta pede.' })[id] || 'Nas respostas escritas a correção procura as ideias que a pergunta pede, escritas à tua maneira.';
@@ -289,6 +303,10 @@
       if (a === 'ouvir') { const pool = shuffle(allOf(j).filter(x => x._excerto && x.tipo === 'mc' && !FIG.tem(x) && x._excerto.length <= 900 && !/paragraph|line \d|lines? \d|gap|parágrafo/i.test(x.enunciado + ' ' + (x.opcoes || []).join(' ')))).slice(0, 6); if (!pool.length) { T('Não há textos para ouvir.'); return; } start(j, pool, 'Ouvir e responder', false, { listen: true }); return; }
       if (a === 'rev') start(j, shuffle(due(j, st0)).slice(0, 12), 'Revisão');
       if (a === 'mem') { memStart(j); return; }
+      // 9.16: «Misturado» em todas as matérias: um exercício de cada tópico já começado, primeiro os que não se veem há mais tempo
+      if (a === 'mix') { const ns = shuffle(trail(j).filter(nd => nd.kind !== 'p' && nd.items.some(i => st0[i.id]))), cada = ns.length < 5 ? 3 : ns.length < 10 ? 2 : 1, serve = i => ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo) && !i._excerto;
+        if (ns.length < 2) { T('Treina primeiro dois tópicos. Depois misturam-se aqui.'); return; }
+        start(j, shuffle(ns.slice(0, 10).flatMap(nd => shuffle(nd.items.filter(serve)).sort((x, y) => ((st0[x.id] || {}).last || 0) - ((st0[y.id] || {}).last || 0)).slice(0, cada))).slice(0, 10), 'Misturado', false, { requeue: true }); return; }
       if (a === 'teste') { const its = trail(j).filter(nd => nd.grp === (S.grp || nd.grp)).flatMap(nd => nd.items), serve = i => ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo), nos = trail(j).filter(nd => nd.grp === (S.grp || nd.grp)), temas = []; nos.forEach(nd => { if (nd.items.some(serve) && !temas.some(t => t[0] === nd.tema.id)) temas.push([nd.tema.id, short(nd.tema.titulo)]); });
         // 9.6: a pessoa escolhe quantas perguntas, que temas e se há tempo
         EXE.preparar({ nome: (DISC.find(x => x.id === D) || {}).n || '', temas }, o => { const uso = o.temas ? nos.filter(nd => o.temas.includes(nd.tema.id)).flatMap(nd => nd.items) : its, dif = uso.filter(i => (i.nivel || 1) >= 2 && serve(i)), P = dif.length >= o.n ? dif : uso.filter(serve), lista = shuffle(P).slice(0, o.n); start(j, lista, 'Teste', true, o.tempo ? { ate: Date.now() + lista.length * 9e4 } : {}); }); return; }
@@ -297,9 +315,9 @@
   // 1.36: revisão da memória — até 5 conceitos a desvanecer, 2 exercícios de cada, misturados (prática intercalada)
   function memStart(j) { const st0 = stat(j.disc);
     const ns = trail(j).filter(nd => nd.grp[0] === 'a').map(nd => [nd, memoria(nd, st0)]).filter(([, m]) => m && m.fade).sort((a, b) => b[1].t - a[1].t).slice(0, 5);
-    if (!ns.length) { T('Nada a desvanecer: a memória está fresca.'); return; }
+    if (!ns.length) { T('Ainda te lembras de tudo o que dominaste. Volta daqui a uns dias.'); return; }
     const list = shuffle(ns.flatMap(([nd]) => shuffle(nd.items.filter(i => ['mc', 'vf', 'escrita', 'codigo'].includes(i.tipo))).slice(0, 2)));
-    start(j, list, 'Memória · ' + ns.length + (ns.length === 1 ? ' conceito' : ' conceitos'), false, { mem: ns.map(([nd]) => nd.id) }); }
+    start(j, list, 'Relembrar, ' + pl(ns.length, 'tópico', 'tópicos'), false, { mem: ns.map(([nd]) => nd.id) }); }
   function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; }
 
   const KK = it => it._key || it.id;
@@ -346,22 +364,22 @@
   function sair(s) { S.sess = null; if (s && s.volta) go(s.volta); else render(); }
   const xpNow = () => { try { return X16.total(); } catch (e) { return 0; } };
   const hush = () => pxCalar();
-  // rascunhos (escrita e código) guardados no dispositivo até acertares
+  // rascunhos (escrita e código) guardados no aparelho até acertares
   const DRK = 'x24-drafts', drGet = (it) => (L.get(DRK, {}) || {})[(it._d || S.disc) + ':' + it.id], drSet = (it, v) => { const o = L.get(DRK, {}) || {}, k = (it._d || S.disc) + ':' + it.id; if (v == null || v === '') delete o[k]; else o[k] = String(v).slice(0, 8000); const ks = Object.keys(o); if (ks.length > 60) delete o[ks[0]]; L.set(DRK, o); };
   function renderSess(el) {
+    if (!S.sess.done && S.sess.i && pausar(S.sess)) { pausa(el); return; }
     const s = S.sess, it = s.list[s.i], D = DISC.find(x => x.id === (it._d || S.disc)) || DISC[0], r = s.res[KK(it)];
     let h = '<div class="xdwrap xdplay" style="--xd:' + D.cor + '"><h1 class="pxsr">' + E(s.title || D.n) + '</h1><div class="xdtop"><button type="button" class="xdback" data-xs="quit" aria-label="Sair">' + pxIco('fechar', 20) + '</button><div class="xdbar" role="progressbar" aria-label="Progresso" aria-valuemin="1" aria-valuemax="' + s.list.length + '" aria-valuenow="' + (s.i + 1) + '">' + s.list.map((x, k) => '<i class="' + (x.tipo === 'flash' ? (k < s.i ? 'ok' : '') : s.res[KK(x)] ? (s.exam ? 'pick' : s.res[KK(x)].ok ? 'ok' : 'bad') : '') + (k === s.i ? ' cur' : '') + '"></i>').join('') + '</div>' + (s.combo >= 2 && !s.exam ? '<span class="xdcombo">' + s.combo + ' seguidas</span>' : '') + '<span class="xdcnt">' + (s.i + 1) + '/' + s.list.length + '</span>' + (s.ate && !s.done ? '<span class="exe-rl" id="xd-rl" role="timer" aria-label="Tempo que falta"></span>' : '') + '</div>';
     const nPista = (s.pista || {})[KK(it)] || 0, comAjuda = !s.exam && !s.duel && !r && it.tipo !== 'flash';
     const ajudas = comAjuda ? '<div class="aj-l" role="group" aria-label="Ajudas para este exercício">' + AJUDA.botao(nPista) + '<button type="button" class="aj-b" data-xs="mat">' + pxPeca('aula', 34) + '<span>Matéria</span></button>' + INSTR.barra(it._d || S.disc, KK(it), it.mod) + '</div>' : '';
     if (s.done) { if (s.duel && !s.sent) { s.sent = 1; duelSend(s); } el.innerHTML = summary(); bindSess(el, it); return; }
-    h += ajudas;
     if (it.tipo === 'flash') { const rv = s.drafts[KK(it)]; h += '<div class="xdteach xdflash"><div class="eyebrow">' + E(short(it.m.titulo)) + '</div><p>' + E(rv ? it.full : it.front) + '</p>' + (rv ? '<p class="xdhint">A palavra era: <b>' + E(it.word) + '</b></p>' : '<p class="xdhint">Lembras-te da palavra que falta? Pensa nela e depois vê.</p>') + '</div><div class="xdnav">' + (rv ? '<button type="button" class="x8p gh" id="xd-fno">Não sabia</button><button type="button" class="x8p l" id="xd-fyes">Sabia</button>' : '<button type="button" class="x8p l" id="xd-frev">Ver a resposta</button>') + '</div></div>'; el.innerHTML = h; bindSess(el, it); return; }
     if (it._rq && !r) h += '<p class="xdrq">Outra vez: este falhou há pouco.</p>';
     h += '<div class="xdcard" style="--xd:' + D.cor + '"><div class="xdmeta">' + (it._excerto || !['mc', 'vf'].includes(it.tipo) ? '<span class="xdtag">' + tagOf(it) + '</span>' : '') + (it.nivel >= 3 ? '<span class="xdtag ex">Exame</span>' : '') + '</div>';
     if (it._excerto) h += (it._d === 'ingles' || S.disc === 'ingles' ? '<button type="button" class="x8p gh sm xdspk" id="xd-spk">' + IC2.ear + ((s.listen || it._ouvir) && !r ? ' Ouvir o texto' : ' Ouvir') + '</button>' : '') + ((s.listen || it._ouvir) && !r ? '<p class="xdhint">Ouve o texto (podes repetir) e responde sem o ler. O texto aparece depois de responderes.</p>' : '<details class="xdexc" open><summary>' + E(it._titulo || 'Lê o texto') + '</summary><div>' + E(it._excerto).replace(/\n/g, '<br>') + '</div></details>');
     if (FIG.tem(it) && !it.zonas) h += FIG.html(it, !!r && !s.exam);   // 9.7: imagem de uma obra ou números de um estudo
     const en = String(it.enunciado || ''), cut = en.indexOf('\n');
-    h += (it._excerto || D.id === 'python' ? '' : EXE.botaoOuvir('p', 'Ouvir a pergunta')) + '<h2 class="xdq"' + (D.id === 'ingles' && !/[ãõçáéíóúâêô]/i.test(en) ? ' lang="en" data-lingua="en"' : '') + '>' + E(cut > 0 ? en.slice(0, cut) : en) + '</h2>' + (cut > 0 ? (S.disc === 'python' || /[=#{}()\[\]]|^\s{2,}/m.test(en.slice(cut)) ? '<pre class="xdpre">' + E(en.slice(cut + 1)) + '</pre>' : '<p class="xdsubq">' + E(en.slice(cut + 1)).replace(/\n/g, '<br>') + '</p>') : '') + body(it, r) + (!r && !s.duel && ['mc', 'vf'].includes(it.tipo) ? '<label class="exe-cz"><input type="checkbox" id="xd-cz"' + (s.cz ? ' checked' : '') + '><span>Tenho a certeza</span></label>' : '') + '</div>';
+    h += '<div class="xdq-l"><h2 class="xdq' + (en.length > 200 ? ' lg' : '') + '"' + (D.id === 'ingles' && !/[ãõçáéíóúâêô]/i.test(en) ? ' lang="en" data-lingua="en"' : '') + '>' + E(cut > 0 ? en.slice(0, cut) : en) + '</h2>' + (it._excerto || D.id === 'python' ? '' : EXE.botaoOuvir('p', 'Ouvir a pergunta')) + '</div>' + (cut > 0 ? (S.disc === 'python' || /[=#{}()\[\]]|^\s{2,}/m.test(en.slice(cut)) ? '<pre class="xdpre">' + E(en.slice(cut + 1)) + '</pre>' : '<p class="xdsubq">' + E(en.slice(cut + 1)).replace(/\n/g, '<br>') + '</p>') : '') + body(it, r) + (!r && !s.duel && ['mc', 'vf'].includes(it.tipo) ? '<label class="exe-cz"><input type="checkbox" id="xd-cz"' + (s.cz ? ' checked' : '') + '><span>Tenho a certeza' + (L.get('x916-certeza', 0) < 3 ? '<small>Marca antes de responder. No fim vês o que acertaste por sorte.</small>' : '') + '</span></label>' : '') + '</div>' + ajudas;   // 9.16: a pergunta primeiro; as ajudas por baixo das opções
     if (comAjuda && nPista) h += AJUDA.painel(AJUDA.pistas(it, conceitoDe(CACHE[it._d || S.disc] || s.j, it)), nPista);
     if (r && !s.exam) h += feedback(it, r) + (it.zonas ? FIG.nomes(it, r) : '');
     else if (r && s.exam) h += '<p class="xdhint" role="status">Resposta guardada. Vês as correções no fim.</p>';
@@ -370,13 +388,17 @@
     if (s.ate) { const rl = document.getElementById('xd-rl'); if (rl) EXE.relogio(rl, s.ate, () => { if (S.sess !== s || s.done) return; s.acabou = 1; s.done = true; render(); scrollTo(0, 0); }); }
     if (s.listen && it._excerto && !r && s.spoke !== KK(it)) { s.spoke = KK(it); setTimeout(() => speak(it._excerto), 300); }
   }
+  // 9.16: o editor de código cresce com o que se escreve (8 a 22 linhas) e, no telemóvel, tem uma fila com os sinais que custam a encontrar no teclado: [o que se lê, [texto, quantas casas volta atrás], nome para o leitor de ecrã]
+  const TECLAS = [['⇥', ['    ', 0], 'Avançar quatro espaços'], ['( )', ['()', 1], 'Parênteses'], [':', [':', 0], 'Dois pontos'], ['=', [' = ', 0], 'Igual'], ['" "', ['""', 1], 'Aspas'], ['[ ]', ['[]', 1], 'Parênteses retos'], ['{ }', ['{}', 1], 'Chavetas'], ['_', ['_', 0], 'Traço em baixo'], ['#', ['# ', 0], 'Cardinal'], ['<', [' < ', 0], 'Menor'], ['>', [' > ', 0], 'Maior'], ['*', [' * ', 0], 'Asterisco'], ['\\', ['\\', 0], 'Barra invertida']];
+  const linhas = t => Math.max(8, Math.min(22, String(t).split('\n').length + 2)), codigoDe = (it, lock) => { const s = S.sess, d = s.drafts[KK(it)]; return d != null ? d : (!lock && drGet(it)) || it.inicio || ''; };
+  const metePy = (ed, t, volta) => { const a = ed.selectionStart; ed.setRangeText(t, a, ed.selectionEnd, 'end'); if (volta) ed.selectionStart = ed.selectionEnd = a + t.length - volta; ed.dispatchEvent(new Event('input')); };
   function body(it, r) {
     const s = S.sess, lock = !!r;
     if (it.zonas) return FIG.toque(it, { r, exame: s.exam, sel: (s.zona || {})[KK(it)], risca: s.risca ? s.risca[KK(it)] : null });   // 9.9: a resposta é um sítio da figura
     if (it.tipo === 'mc') return '<div class="xdopts">' + (it.opcoes || []).map((o, k) => '<button type="button" class="xdopt' + (lock && !s.exam ? (k === it.certa ? ' ok' : (r.ans === k ? ' bad' : '')) : (lock && r.ans === k ? ' pick' : '')) + (!lock && s.risca && s.risca[KK(it)] === k ? ' risca' : '') + '" data-o="' + k + '" ' + (lock ? 'disabled' : '') + '>' + EXE.sinal('ABCD'[k], lock && !s.exam ? (k === it.certa ? 'ok' : r.ans === k ? 'bad' : '') : '') + E(o) + '</button>').join('') + '</div>';
     if (it.tipo === 'vf') return '<div class="xdopts vf">' + [[true, 'Verdadeiro'], [false, 'Falso']].map(([v, n]) => '<button type="button" class="xdopt' + (lock && !s.exam ? (v === it.certa ? ' ok' : (r.ans === v ? ' bad' : '')) : (lock && r.ans === v ? ' pick' : '')) + '" data-v="' + v + '" ' + (lock ? 'disabled' : '') + '>' + EXE.sinal('', lock && !s.exam ? (v === it.certa ? 'ok' : r.ans === v ? 'bad' : '') : '') + n + '</button>').join('') + '</div>';
     if (it.tipo === 'escrita') { const att = s.att[KK(it)] || 0; const curta = shortAns(it), enD = (it._d || S.disc) === 'ingles'; return '<textarea class="xdta" id="xd-ta" aria-label="A tua resposta" rows="' + (curta ? 2 : Math.max(3, Math.min(10, (it.linhas || 3) + 1))) + '" placeholder="' + (curta ? 'Escreve a palavra ou expressão pedida…' : enD ? 'Escreve a tua resposta…' : 'Escreve a tua resposta por palavras tuas…') + '" ' + (lock ? 'disabled' : '') + '>' + E(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : (lock ? '' : drGet(it) || '')) + '</textarea>' + (lock ? '' : (() => { const mw = minWordsOf(it), cur = wcount(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : drGet(it) || ''); return '<p class="xdhint">' + (att ? 'Tentativa 2 de 2: acrescenta o que falta.' : mw >= 8 ? 'Escreve pelo menos ' + mw + ' palavras, por palavras tuas.' : (it.linhas || 3) >= 3 ? 'Desenvolve: explica com 2 ou 3 frases.' : curta ? 'Escreve só a palavra ou expressão pedida.' : enD && (+it.linhas || 1) <= 1 ? 'Uma frase chega.' : 'Uma ou duas frases chegam.') + (mw >= 8 ? ' <span class="xdwc' + (cur >= mw ? ' ok' : '') + '" id="xd-wc" data-min="' + mw + '">' + cur + ' / ' + mw + ' palavras</span>' : '') + '</p>'; })()); }
-    if (it.tipo === 'codigo') return '<div class="xdcode"><div class="xded"><textarea id="xd-code" aria-label="Editor de código Python (Esc e depois Tab para sair)" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" ' + (lock ? 'readonly' : '') + '>' + E(s.drafts[KK(it)] != null ? s.drafts[KK(it)] : (!lock && drGet(it)) || (it.inicio || '')) + '</textarea></div><div class="xdrun"><button type="button" class="x8p gh sm" id="xd-run">▶ Executar</button>' + (it.dica && !s.exam ? '<button type="button" class="x8p gh sm" id="xd-dica">Dica</button>' : '') + '</div><pre class="xdout" id="xd-out">' + E(s.out && s.out[KK(it)] || 'A saída do programa aparece aqui.') + '</pre></div>';
+    if (it.tipo === 'codigo') return '<div class="xdcode"><div class="xded"><textarea id="xd-code" aria-label="Editor de código Python (Esc e depois Tab para sair)" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" rows="' + linhas(codigoDe(it, lock)) + '" ' + (lock ? 'readonly' : '') + '>' + E(codigoDe(it, lock)) + '</textarea></div>' + (lock ? '' : '<div class="xdks" role="group" aria-label="Teclas para escrever código">' + TECLAS.map(([n, , d], k) => '<button type="button" data-k="' + k + '"' + (d ? ' aria-label="' + d + '"' : '') + '>' + E(n) + '</button>').join('') + '</div>') + '<div class="xdrun"><button type="button" class="x8p gh sm" id="xd-run">▶ Executar</button>' + (it.dica && !s.exam ? '<button type="button" class="x8p gh sm" id="xd-dica">Dica</button>' : '') + '</div><pre class="xdout" id="xd-out">' + E(s.out && s.out[KK(it)] || 'A saída do programa aparece aqui.') + '</pre></div>';
     if (it.tipo === 'desenho' || it.tipo === 'tarefa3d') return practical(it, r);
     return '<p class="muted">Este tipo de exercício ainda não é suportado.</p>';
   }
@@ -403,20 +425,29 @@
     }
     return '<button type="button" class="x8p l" id="xd-next">' + (last ? 'Ver resultado' : 'Seguinte') + '</button>';
   }
+  // duas frases que dizem o mesmo por palavras quase iguais: só se mostra uma
+  const repete = (a, b) => { const P = t => new Set(String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]{3,}/g) || []), A = P(a), B = P(b); if (!A.size || !B.size) return false; let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / A.size > .7; };
   function feedback(it, r) {
     const { D0, J0, M0, cx } = ctxDe(it), f = (cx && cx.c.ficha) || {}, mcvf = it.tipo === 'mc' || it.tipo === 'vf', limpa = t => semPrefixo(t);
-    let h = '<div class="xdfb ' + (r.ok ? 'ok' : 'bad') + '" role="status" tabindex="-1">' + pxNex(r.ok ? 'certo>parado' : 'errado>parado', 160, true, 'meio') + '<b>' + (r.ok ? 'Certo!' + (r.rt ? '' : ' <small>+' + (r.xp || 10) + ' XP</small>') : r.gaveup ? 'Vê como se faz' : 'Erraste.') + '</b>';
+    let h = '<div class="xdfb ' + (r.ok ? 'ok' : 'bad') + '" role="status" tabindex="-1">' + pxNex(r.ok ? 'certo>parado' : 'errado>parado', 160, true, 'meio') + (D0.id !== 'python' ? EXE.botaoOuvir('e', 'Ouvir a explicação') : '') + '<b>' + (r.ok ? 'Certo!' + (r.rt ? '' : ' <small>+' + (r.xp || 10) + ' XP</small>') : r.gaveup ? 'Vê como se faz' : 'Erraste.') + '</b>';
     // 1. porque falhou e qual era a resposta; o resto fica em «Saber mais»
     const pq = it.tipo === 'mc' && Array.isArray(it.porque) ? it.porque : null, porqueErra = pq && !r.ok && typeof r.ans === 'number' && pq[r.ans], porqueCerta = pq && pq[it.certa] ? limpa(pq[it.certa]) : it.explicacao || '';
     if (porqueErra) h += '<p>' + E(limpa(porqueErra)) + '</p>'; else if (porqueCerta && it.tipo !== 'escrita' && it.tipo !== 'codigo') h += '<p>' + E(porqueCerta) + '</p>';
-    if (mcvf && !r.ok) h += '<p class="xdcerta"><span>Resposta certa</span><b>' + E(ansTxt(it, it.certa)) + '</b></p>';
+    if (mcvf && !r.ok) h += '<p class="xdcerta"><span>Resposta certa</span><b>' + E(ansTxt(it, it.certa)) + '</b>' + (porqueErra && porqueCerta && !repete(porqueCerta, porqueErra) ? '<small>' + E(porqueCerta.charAt(0).toUpperCase() + porqueCerta.slice(1)) + '</small>' : '') + '</p>';
+    // 9.16: a explicação do exercício (a regra, outro exemplo ou a maneira de não confundir) vê-se sempre, certo ou errado; até à 9.15, nas perguntas de escolha, nunca aparecia
+    const ensina = it.explicacao && (pq || it.tipo === 'escrita' || it.tipo === 'codigo') && !(pq && repete(it.explicacao, porqueCerta)) ? '<div class="xdens"><span>Fica a saber</span><p>' + E(it.explicacao) + '</p></div>' : '';
+    if (mcvf) h += ensina;
     if (it.depois) h += FIG.html({ img: it.depois }, true);   // 9.9: o desenho corrigido ou completo
     if (it.tipo === 'escrita' && r.g) h += '<ul class="xdcr">' + r.g.cr.map(x => '<li class="' + (x.hit ? 'ok' : '') + '">' + (x.hit ? '✓ ' : '○ ') + E(x.c.ideia) + '</li>').join('') + '</ul>' + (!r.ok && !r.gaveup && (r.g.short || r.g.copy) ? '<p class="xdwhy"><b>Porque ainda não:</b> ' + (r.g.copy ? 'a resposta repete o enunciado ou a ajuda. Só conta quando explicas por palavras tuas.' : (r.g.got >= r.g.min ? 'tens as ideias certas, mas a resposta ficou curta. ' : 'a resposta ficou curta. ') + 'Esta pergunta pede pelo menos ' + minWordsOf(it) + ' palavras.') + '</p>' : '') + (!r.ok && r.g.cr.some(x => !x.hit) ? '<p class="xdwhy"><b>O que faltou:</b> ' + r.g.cr.filter(x => !x.hit).map(x => E(x.c.ideia)).join('; ') + '.</p>' : '') + '<div class="xdmodel"><b>Resposta-modelo</b><p>' + E(it.modelo || '') + '</p></div>'
       /* 9.6: a app só confere ideias por palavras; numa resposta longa, a pessoa compara com os critérios e pode pedir a alguém que a leia */
       + ((it.linhas || 1) >= 4 && S.sess && S.sess.drafts[KK(it)] && !r.gaveup ? '<div class="xdler"><p>A app procura as ideias pelas palavras que usaste. Compara tu com a resposta-modelo: uma ideia dita de outra maneira também conta.</p><button type="button" class="x8p gh sm" id="xd-ler">Pedir a leitura de alguém</button></div>' : '');
     if (it.tipo === 'codigo') h += (r.tests ? '<ul class="xdcr">' + r.tests.map(t => '<li class="' + (t.ok ? 'ok' : '') + '">' + (t.ok ? '✓ ' : '✗ ') + E(t.msg || t.codigo) + (t.err && !t.ok ? '<small>' + E(t.err) + '</small>' + ptErr(t.err) : '') + '</li>').join('') + '</ul>' : '') + (r.gaveup || r.ok ? '<div class="xdmodel"><b>' + (r.ok ? 'Uma solução possível' : 'Solução') + '</b><pre>' + E(it.solucao || '') + '</pre></div>' : '');
     if ((it.tipo === 'desenho' || it.tipo === 'tarefa3d') && FB && fbUser && !isAnon()) h += '<button type="button" class="x8p gh sm xdpeer" id="xd-peer">Pedir a um colega do grupo para confirmar</button><p class="xdhint">A imagem vai só para o teu grupo de estudo e é apagada ao fim de 30 dias.</p>';
-    let m = porqueErra && porqueCerta ? '<p>' + E(porqueCerta) + '</p>' : (it.tipo === 'escrita' || it.tipo === 'codigo') && porqueCerta ? '<p>' + E(porqueCerta) + '</p>' : '';
+    if (!mcvf) h += ensina;
+    // o erro mais comum da aula aparece logo quando fala do que a pessoa acabou de trocar; senão, fica em «Saber mais»
+    const aula = cx && AULAS.de(D0.id, cx.c.id), comum = aula && !r.ok && aula.e && aula.e[0] ? '<div class="xdens mal"><span>O erro mais comum neste tópico</span><p>' + AULAS.linha(aula.e[0]) + '</p></div>' : '', bate = comum && AULAS.fala(aula.e[0], String(it.enunciado || '') + ' ' + (typeof r.ans === 'number' && it.opcoes ? it.opcoes[r.ans] + ' ' + it.opcoes[it.certa] : ''));
+    if (bate) h += comum;
+    let m = bate ? '' : comum;
     // 3. não confundir: o que é a opção escolhida e o que é a certa (quando são conceitos ou termos do glossário)
     if (it.tipo === 'mc' && !r.ok && typeof r.ans === 'number' && !(pq && pq[r.ans])) { const a = defDe(J0, it.opcoes[r.ans]), c = defDe(J0, it.opcoes[it.certa]);
       if (a && (!cx || chave(a.t) !== chave(cx.c.nome))) m += '<div class="xdconf"><span>Não confundas</span><p><b>' + E(a.t) + ':</b> ' + E(a.d) + '</p>' + (c && (!cx || chave(c.t) !== chave(cx.c.nome)) ? '<p><b>' + E(c.t) + ':</b> ' + E(c.d) + '</p>' : '') + '</div>'; }
@@ -426,7 +457,6 @@
     else if (!r.ok) { const pts = pontosDe(M0, it, 2); if (pts.length) m += '<div class="xdrule"><span>Da lição' + (M0 ? ' · ' + E(short(M0.titulo)) : '') + '</span><ul class="xdpts">' + pts.map(x => '<li>' + E(x) + '</li>').join('') + '</ul></div>'; }
     // 5. o que fazer a seguir
     m += '<div class="xdfba">' + (S.sess.duel ? '' : '<button type="button" class="x8p gh sm" data-xs="mat">' + 'Ler a aula' + '</button>') + (!S.sess.duel && nexOk() ? '<button type="button" class="x8p gh sm xdnexb" id="xd-nex">' + 'Perguntar ao Nex' + '</button>' : '') + (!S.sess.duel && !r.ok ? '<button type="button" class="x8p gh sm" data-pxperg="' + E(D0.id) + '" data-pxt="' + E(String(it.enunciado || '').slice(0, 140)) + '">Perguntar a um colega</button>' : '') + '</div>';
-    if (D0.id !== 'python') h += EXE.botaoOuvir('e', 'Ouvir a explicação');
     h += '<details class="xdmais"><summary>Saber mais' + pxIco('baixo', 18) + '</summary>' + m + '<button type="button" class="xdrep" data-xdrep="' + E(it.id) + '">Há um erro neste exercício</button></details>';
     return h + '</div>';
   }
@@ -435,7 +465,7 @@
     if (!(it.id in s.first)) s.first[it.id] = !!ok;
     if (ok) drSet(it, null);
     if (s.duel) L.set('x24-dl-' + s.duel, { first: s.first, field: s.duelField });
-    if (['mc', 'vf'].includes(it.tipo) && !it._rq) { const c = document.getElementById('xd-cz'); (s.certeza = s.certeza || {})[it.id] = !!(c && c.checked); s.cz = 0; }
+    if (['mc', 'vf'].includes(it.tipo) && !it._rq) { const c = document.getElementById('xd-cz'); (s.certeza = s.certeza || {})[it.id] = !!(c && c.checked); s.cz = 0; if (c && c.checked) L.set('x916-certeza', Math.min(3, L.get('x916-certeza', 0) + 1)); }
     s.combo = ok ? s.combo + 1 : 0; s.best = Math.max(s.best, s.combo);
     if (ok && !s.exam && s.combo >= 3 && s.combo % 3 === 0) { try { if (typeof floatXP === 'function') (() => { const el = document.querySelector('.xdcombo') || document.querySelector('.xdtop'); const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, width: 0, top: 120 }; floatXP(r.left + r.width / 2, r.top, s.combo + ' seguidas!'); })(); } catch (e) { } }
     // à moda do Duolingo: o que falhou volta no fim da lição (com as opções noutra ordem), até acertares
@@ -449,10 +479,10 @@
   function bindSess(el, it) {
     const s = S.sess, q = sel => el.querySelector(sel);
     el.querySelectorAll('[data-xs="quit"]').forEach(b => b.onclick = () => {
-      const quit = () => { hush(); if (s.duel && !s.sent) { s.sent = 1; duelSend(s); } sair(s); };
+      const quit = () => { hush(); guardaMeio(s); if (s.duel && !s.sent) { s.sent = 1; duelSend(s); } sair(s); };
       const busy = !s.done && (Object.keys(s.res).length || Object.values(s.drafts).some(v => v && (typeof v === 'string' ? v.trim() : v.img || v.drawn)));
       if (!busy || typeof X11 === 'undefined') { quit(); return; }
-      const sh = X11.sheet('Sair da ' + (s.duel ? 'partida' : s.exam ? 'prova' : 'lição') + '?', '<p>' + (s.duel ? 'Se saíres agora, o duelo acaba com as respostas que já deste.' : 'O que já respondeste fica guardado. ' + (s.node ? 'A lição só fica feita quando chegares ao fim.' : '')) + '</p><div class="xdacts"><button type="button" class="x8p gh" id="xd-q-no">Continuar</button><button type="button" class="x8p l" id="xd-q-yes">Sair</button></div>');
+      const sh = X11.sheet('Sair da ' + (s.duel ? 'partida' : s.exam ? 'prova' : 'lição') + '?', '<p>' + (s.duel ? 'Se saíres agora, o duelo acaba com as respostas que já deste.' : 'O que já respondeste fica guardado. ' + (s.node ? 'Da próxima vez continuas daqui.' : '')) + '</p><div class="xdacts"><button type="button" class="x8p gh" id="xd-q-no">Continuar</button><button type="button" class="x8p l" id="xd-q-yes">Sair</button></div>');
       sh.sh.querySelector('#xd-q-no').onclick = sh.close; sh.sh.querySelector('#xd-q-yes').onclick = () => { sh.close(); quit(); }; });
     const pe = q('#xd-peer'); if (pe) pe.onclick = () => peer(it, s.drafts[KK(it)] || {});
     const D0 = DISC.find(x => x.id === (it._d || S.disc)) || DISC[0], J0 = CACHE[D0.id] || s.j, M0 = J0 && J0.mods.find(x => x.id === (it.m ? it.m.id : it._m));
@@ -468,7 +498,7 @@
     const nb = q('#xd-nex'); if (nb) nb.onclick = () => { const r0 = s.res[KK(it)]; const cx0 = conceitoDe(J0, it); nexOpen({ key: 's:' + KK(it) + ':' + (r0 ? 1 : 0), D: D0, m: M0, it, r: r0, conceito: cx0 && cx0.c }, r0 && !r0.ok ? 'simple' : null); };
     const sp = q('#xd-spk'); if (sp) sp.onclick = () => speak(it._excerto);
     const lr = q('#xd-ler'); if (lr) lr.onclick = () => pxPerguntar(it._d || S.disc, 'Podes ler a minha resposta?', 'Pergunta: ' + String(it.enunciado || '').slice(0, 400) + '\n\nA minha resposta: ' + String(S.sess.drafts[KK(it)] || '').slice(0, 700));
-    const nx = q('#xd-next'); if (nx) nx.onclick = () => { hush(); if (s.i < s.list.length - 1) { s.i++; render(); scrollTo(0, 0); } else { s.done = true; render(); scrollTo(0, 0); } };
+    const nx = q('#xd-next'); if (nx) nx.onclick = () => { hush(); if (s.i < s.list.length - 1) { s.i++; render(); scrollTo(0, 0); } else { s.done = true; guardaMeio(s); render(); scrollTo(0, 0); } };
     const again = q('#xd-again'); if (again) again.onclick = () => start(s.j, shuffle(s.list.filter(x => !(s.res[KK(x)] && s.res[KK(x)].ok))), s.title);
     const back = q('#xd-end'); if (back) back.onclick = () => { S.noScroll = false; if (s.from === 'home') { S.sess = null; go('home'); } else sair(s); };
     const cont = q('#xd-cont'); if (cont) cont.onclick = () => { const nd = trail(s.j).find(x => x.id === cont.dataset.n); if (nd) startConcept(s.j, nd); };
@@ -489,13 +519,19 @@
         const g = grade(it, ans, s.shown[KK(it)]); const att = (s.att[KK(it)] || 0) + 1; s.att[KK(it)] = att;
         if (!g.ok && !(it.id in s.first)) s.first[it.id] = false;
         if (g.ok || att >= 2 || s.exam) finish(it, g.ok, ans, { g });
-        else { s.drafts[KK(it)] = ans; render(); const miss = g.cr.filter(x => !x.hit).map(x => x.c.ideia); const box = document.createElement('div'); box.className = 'xdfb bad'; box.setAttribute('role', 'status'); const lv3 = (it.nivel || 1) >= 3 || (it._d || S.disc) === 'ingles'; if (!lv3 && miss[0]) s.shown[KK(it)] = (s.shown[KK(it)] || '') + ' ' + miss[0]; box.innerHTML = '<b>' + (g.copy ? 'Responde por palavras tuas: copiar o enunciado ou a ajuda não conta.' : g.short ? 'Desenvolve mais: faltam ' + Math.max(1, minWordsOf(it) - wcount(ans)) + ' palavras.' : 'Quase! ' + (miss.length === 1 ? 'Falta uma ideia' : 'Faltam ' + miss.length + ' ideias')) + '</b>' + (g.copy || g.short ? '' : lv3 ? '<p>Relê a pergunta: o que é que ela pede exatamente? Usa os conceitos da lição.</p>' : '<p>Pensa nisto: ' + E(miss[0]) + '.</p>'); const c = document.querySelector('.xdcard'); if (c) c.appendChild(box); }
+        else { s.drafts[KK(it)] = ans; render(); const miss = g.cr.filter(x => !x.hit).map(x => x.c.ideia); const box = document.createElement('div'); box.className = 'xdfb bad'; box.setAttribute('role', 'status'); const lv3 = (it.nivel || 1) >= 3 || (it._d || S.disc) === 'ingles'; if (!lv3 && miss[0]) s.shown[KK(it)] = (s.shown[KK(it)] || '') + ' ' + miss[0]; box.innerHTML = '<b>' + (g.copy ? 'Responde por palavras tuas: copiar o enunciado ou a ajuda não conta.' : g.short ? 'Desenvolve mais: faltam ' + Math.max(1, minWordsOf(it) - wcount(ans)) + ' palavras.' : 'Quase! ' + (miss.length === 1 ? 'Falta uma ideia' : 'Faltam ' + miss.length + ' ideias')) + '</b>' + (g.copy || g.short ? '' : lv3 ? '<p>Relê a pergunta: o que é que ela pede exatamente? Usa as palavras da aula.</p>' : '<p>Pensa nisto: ' + E(miss[0]) + '.</p>'); const c = document.querySelector('.xdcard'); if (c) c.appendChild(box); }
       };
       const gv = q('#xd-give'); if (gv) gv.onclick = () => finish(it, false, (ta && ta.value) || '', { g: grade(it, (ta && ta.value) || '', s.shown[KK(it)]), gaveup: true });
     }
     if (it.tipo === 'codigo') {
       const ed = q('#xd-code'), out = q('#xd-out');
-      if (ed) { ed.oninput = () => { s.drafts[KK(it)] = ed.value; if (!s.exam) drSet(it, ed.value); }; ed.onkeydown = e => { if (e.key === 'Escape') { ed._esc = 1; return; } if (e.key === 'Tab' && ed._esc) { ed._esc = 0; return; } ed._esc = 0; if (e.key === 'Tab') { e.preventDefault(); const a = ed.selectionStart; ed.value = ed.value.slice(0, a) + '    ' + ed.value.slice(ed.selectionEnd); ed.selectionStart = ed.selectionEnd = a + 4; s.drafts[KK(it)] = ed.value; } }; }
+      if (ed) {
+        ed.oninput = () => { s.drafts[KK(it)] = ed.value; if (!s.exam) drSet(it, ed.value); const n = linhas(ed.value); if (ed.rows !== n) ed.rows = n; };
+        // Tab avança quatro espaços, Enter mantém o avanço da linha (e avança mais quatro depois de «:») e Apagar recua quatro de uma vez
+        ed.onkeydown = e => { if (e.isComposing) return; if (e.key === 'Escape') { ed._esc = 1; return; } if (e.key === 'Tab' && ed._esc) { ed._esc = 0; return; } ed._esc = 0; const a = ed.selectionStart, l = ed.value.slice(ed.value.lastIndexOf('\n', a - 1) + 1, a);
+          if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); metePy(ed, '    '); } else if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) { const av = /^ */.exec(l)[0] + (/:\s*(#.*)?$/.test(l) ? '    ' : ''); if (av) { e.preventDefault(); metePy(ed, '\n' + av); } } else if (e.key === 'Backspace' && a === ed.selectionEnd && l && !l.trim() && l.length % 4 === 0) { e.preventDefault(); ed.selectionStart = a - 4; metePy(ed, ''); } };
+        el.querySelectorAll('.xdks button').forEach(b => { b.onpointerdown = e => e.preventDefault(); /* o teclado do telemóvel não se fecha */ b.onclick = () => { const [t, v] = TECLAS[b.dataset.k][1]; if (document.activeElement !== ed) ed.focus({ preventScroll: true }); metePy(ed, t, v); }; });
+      }
       const show = t => { s.out = s.out || {}; s.out[KK(it)] = t; if (out) out.textContent = t; };
       const run = (tests) => { if (s.pyBusy) return Promise.resolve(null); s.pyBusy = 1; el.querySelectorAll('#xd-run,#xd-check').forEach(b => b.disabled = true); show(PY ? 'A correr…' : 'A preparar o Python (só da primeira vez demora)…'); return pyRun(ed.value, tests).catch(e => ({ out: '', err: e.message, tests: [] })).then(r => { s.pyBusy = 0; el.querySelectorAll('#xd-run,#xd-check').forEach(b => b.disabled = false); return r; }); };
       const rb = q('#xd-run'); if (rb) rb.onclick = () => run([]).then(r => { if (!r) return; show((r.out || '') + (r.err ? (r.out ? '\n' : '') + r.err : '') || '(o programa não escreveu nada)'); const ex = el.querySelector('.xderr'); if (ex) ex.remove(); if (r.err && out) out.insertAdjacentHTML('afterend', '<div class="xderr">' + ptErr(r.err) + '</div>'); });
@@ -566,6 +602,8 @@
     const xp = Math.max(0, xpNow() - (s.xp0 || 0));
     const stars = n ? (ok1 === n ? 3 : ok1 / n >= 0.75 ? 2 : 1) : 3, nota = n ? Math.round(ok1 / n * 200) / 10 : 0;
     if (s.node && !s.saved) { s.saved = 1; const nd = trail(s.j).find(x => x.id === s.node); if (nd && okAll / Math.max(1, n) >= 0.6) saveNode(s.j.disc, s.node, stars); }
+    if (s.node && !s.duel && s.ult === undefined) { const U = L.get('x916-ult', {}) || {}, ku = daConta() + s.j.disc + ':' + s.node; s.ult = U[ku] || null; U[ku] = [ok1, n, Date.now()]; L.set('x916-ult', U); }
+    const comparar = s.ult && s.ult[1] ? '<p class="muted">Da última vez acertaste à primeira ' + s.ult[0] + ' de ' + s.ult[1] + '. Hoje, ' + ok1 + (n === s.ult[1] ? '' : ' de ' + n) + '.</p>' : '';
     try { if (stars === 3 && !s.exam && typeof burst === 'function') burst(innerWidth / 2, innerHeight / 3, 40); } catch (e) { }
     let nxt = null; if (s.node && s.j) { const st0 = stat(s.j.disc); nxt = nextNode(s.j, st0, s.node); }
     const nd0 = s.node && trail(s.j).find(x => x.id === s.node), passed = !nd0 || nodeState(nd0, stat(s.j.disc)).done;
@@ -574,15 +612,15 @@
       return '<p class="muted">' + (!passed ? 'Com 60% de respostas certas passas este tópico. Lê a aula e volta a treinar.' : nd0 ? 'Já tinhas passado este tópico, e isso não se perde. Vê o que falhou e volta a treinar.' : 'Vê o que falhou antes de continuares.') + '</p>' + (L.length ? '<div class="exe-sr"><h2>O que falhou</h2><ul>' + L.slice(0, 4).map(x => '<li>' + E(x.length > 130 ? x.slice(0, 127) + '…' : x) + '</li>').join('') + (L.length > 4 ? '<li>e mais ' + (L.length - 4) + ', em «Rever as respostas»</li>' : '') + '</ul></div>' : ''); };
     let memMsg = '';
     if (s.mem && s.j) { if (!s.memDone) { s.memDone = []; const st1 = stat(s.j.disc); s.mem.forEach(id => { const nd = trail(s.j).find(x => x.id === id); if (!nd) return; const its = ex.filter(x => nd.items.some(i => i.id === x.id)); if (its.length && its.every(x => s.first[x.id])) { saveNode(s.j.disc, id, nodeState(nd, st1).stars); s.memDone.push(nd.lab); } }); }
-      memMsg = '<p class="muted xdmemmsg">' + (s.memDone.length ? 'Brilho recuperado: ' + E(s.memDone.join(', ')) + '. A próxima revisão destes conceitos fica mais afastada.' : 'Nenhum conceito ficou com tudo certo à primeira: voltam a aparecer para rever.') + '</p>'; }
+      memMsg = '<p class="muted xdmemmsg">' + (s.memDone.length ? 'Já te lembras outra vez: ' + E(s.memDone.join(', ')) + '. A próxima revisão destes tópicos fica mais afastada.' : 'Nenhum tópico ficou com tudo certo à primeira: voltam a aparecer para rever.') + '</p>'; }
     if (s.duel) return '<div class="xdwrap"><div class="card xdsum"><div class="eyebrow">' + E(s.title) + '</div><h1>' + Math.min(5, ok1) + ' de 5</h1><p class="muted">O resultado foi enviado. Vês quem ganhou na Comunidade, em Duelos, quando o teu colega jogar.</p>' + review(s, ex) + '<div class="xdacts"><button type="button" class="x8p l" id="xd-end">Fechar</button></div></div></div>';
     return '<div class="xdwrap"><div class="card xdsum">' + pxNex(!foi || (n && ok1 / n < 0.5) ? 'errado' : n && ok1 === n ? 'coroa' : 'vitoria', 170, true, 'corpo') +
-      (s.exam ? '<h1>' + ok1 + ' de ' + n + ' certas</h1><p class="xdnota">' + nota.toLocaleString('pt-PT') + ' valores</p>' : !foi ? '<h1>Acertaste ' + okAll + ' de ' + n + '</h1>' + naoFoi() : '<div class="xdstars" role="img" aria-label="' + stars + (stars === 1 ? ' estrela' : ' estrelas') + ' em 3">' + [1, 2, 3].map(k => '<span class="' + (k <= stars ? 'on' : '') + '">' + (pxIco('estrela', 54, true)) + '</span>').join('') + '</div><h1>' + (stars === 3 ? 'Perfeito!' : stars === 2 ? 'Muito bem!' : 'Passaste.') + '</h1>' + falta(s, nd0)) +
+      (s.exam ? '<h1>' + ok1 + ' de ' + n + ' certas</h1><p class="xdnota">' + nota.toLocaleString('pt-PT') + ' valores</p>' : !foi ? '<h1>Acertaste ' + okAll + ' de ' + n + '</h1>' + naoFoi() : '<div class="xdstars" role="img" aria-label="' + stars + (stars === 1 ? ' estrela' : ' estrelas') + ' em 3">' + [1, 2, 3].map(k => '<span class="' + (k <= stars ? 'on' : '') + '">' + (pxIco('estrela', 54, true)) + '</span>').join('') + '</div><h1>' + (stars === 3 ? 'Acertaste tudo à primeira' : stars === 2 ? 'Passaste, com poucos erros' : 'Passaste.') + '</h1>' + falta(s, nd0)) +
       (s.acabou ? '<p class="muted">O tempo acabou. O que ficou por responder conta como errado.</p>' : '') +
       '<div class="xdsg"><div><b>+' + xp + '</b><span>XP</span></div><div><b>' + (n ? Math.round(ok1 / n * 100) : 0) + '%</b><span>à primeira</span></div><div><b>' + s.best + '</b><span>seguidas</span></div></div>' +
-      memMsg + (okAll < n ? '<p class="muted">Os que falhaste voltam mais tarde, para rever.</p>' : (ex.some(x => s.res[KK(x)] && s.res[KK(x)].rt) ? '<p class="muted">Os exercícios em que já tinhas acertado não dão XP outra vez.</p>' : '')) +
+      comparar + memMsg + (okAll < n ? '<p class="muted">Os que falhaste voltam mais tarde, para rever.</p>' : (ex.some(x => s.res[KK(x)] && s.res[KK(x)].rt) ? '<p class="muted">Os exercícios em que já tinhas acertado não dão XP outra vez.</p>' : '')) +
       certeza(s, ex) + (n ? review(s, ex) : '') +
-      '<div class="xdacts">' + (s.node && !passed ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(s.node) + '">' + 'Treinar outra vez</button>' + (s.volta === 'aprender' ? '' : '<button type="button" class="x8p gh" id="xd-aula">Ler a aula</button>') : nxt && s.node ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(nxt.id) + '">Continuar: ' + E(nxt.lab) + (nxt.m.id !== (nd0 || {}).m?.id ? ' · ' + E(short(nxt.m.titulo)) : '') + '</button>' : '') + (!s.node && okAll < n ? '<button type="button" class="x8p l" id="xd-again">Refazer os errados (' + (n - okAll) + ')</button>' : '') + '<button type="button" class="x8p gh" id="xd-end">' + (s.volta === 'pratica' ? 'Voltar a Praticar' : s.volta === 'aprender' ? 'Voltar à aula' : s.volta === 'home' || s.from === 'home' ? 'Voltar ao meu estudo' : 'Voltar aos temas') + '</button></div></div></div>';
+      '<div class="xdacts">' + (s.node && !passed ? (s.volta === 'aprender' ? '' : '<button type="button" class="x8p l" id="xd-aula">Ler a aula</button>') + '<button type="button" class="x8p ' + (s.volta === 'aprender' ? 'l' : 'gh') + '" id="xd-cont" data-n="' + E(s.node) + '">' + 'Praticar outra vez</button>' : nxt && s.node ? '<button type="button" class="x8p l" id="xd-cont" data-n="' + E(nxt.id) + '">Continuar: ' + E(nxt.lab) + (nxt.m.id !== (nd0 || {}).m?.id ? ' · ' + E(short(nxt.m.titulo)) : '') + '</button>' : '') + (!s.node && okAll < n ? '<button type="button" class="x8p l" id="xd-again">Refazer os errados (' + (n - okAll) + ')</button>' : '') + '<button type="button" class="x8p gh" id="xd-end">' + (s.volta === 'pratica' ? 'Voltar a Praticar' : s.volta === 'aprender' ? 'Voltar à aula' : s.volta === 'home' || s.from === 'home' ? 'Voltar ao meu estudo' : 'Voltar aos temas') + '</button></div></div></div>';
   }
   // correção de cada pergunta no fim da prova (no teste e no duelo não se vê nada antes)
   function review(s, ex) { const bad = ex.filter(x => !(s.res[KK(x)] || {}).ok).length;
@@ -628,8 +666,8 @@
   ];
   function ptErr(err) { const e = String(err || ''); for (const [re, t] of PTE) { const m = e.match(re); if (m) { const ln = (e.match(/line (\d+)/) || [])[1]; return '<p class="xdpte"><b>O que quer dizer:</b> ' + E(t.replace(/\$(\d)/g, (_, d) => m[+d] || '')) + (ln ? ' (linha ' + ln + ')' : '') + '</p>'; } } return ''; }
 
-  /* ---------- ouvir (Inglês): voz do próprio dispositivo, sem internet ---------- */
-  function speak(txt) { pxFalar(String(txt || '').slice(0, 3000), 'en-GB', null, () => T('Este dispositivo não consegue ler o texto em voz alta.')); }
+  /* ---------- ouvir (Inglês): voz do próprio aparelho, sem internet ---------- */
+  function speak(txt) { pxFalar(String(txt || '').slice(0, 3000), 'en-GB', null, () => T('Este aparelho não consegue ler o texto em voz alta.')); }
 
   /* ---------- cartões de memória (a partir das ideias-chave das lições) ---------- */
   const CARD_BAD = new Set('corretamente sempre tambem atraves exemplo exemplos importante portugues ingles vocabulario quando porque entre outro outra outros outras sobre depois antes muito pouco forma formas maneira podem pode deve devem tambem ainda'.split(' '));
@@ -649,14 +687,14 @@
   function flashDue(d, j) { const st0 = L.get(FCK(d), {}), now = Date.now(); return cardsOf(j).filter(c => !st0[c.id] || st0[c.id].due <= now).length; }
   function startFlash(j) { const st0 = L.get(FCK(j.disc), {}), now = Date.now(); let pool = cardsOf(j).filter(c => !st0[c.id] || st0[c.id].due <= now);
     const seenM = new Set(stat(j.disc) ? Object.keys(stat(j.disc)).map(id => (j.byId[id] || {})._m) : []); const pri = pool.filter(c => seenM.has(c.m.id)); pool = (pri.length >= 5 ? pri : pool).slice(0, 15);
-    if (!pool.length) { T('Não há cartões para hoje. Volta amanhã!'); return; }
+    if (!pool.length) { T('Não há cartões para hoje. Volta amanhã.'); return; }
     S.sess = { j, list: pool.map(c => Object.assign({ tipo: 'flash' }, c)), i: 0, title: 'Cartões de memória', res: {}, att: {}, drafts: {}, combo: 0, best: 0, first: {}, flash: true, volta: ['home', 'pratica', 'aprender'].includes(view) ? view : '' }; render(); if (view !== 'disc') { host(); go('disc'); } scrollTo(0, 0); }
   function flashRate(c, ok) { const st0 = L.get(FCK(S.sess.j.disc), {}), cur = st0[c.id] || { b: 0 }; const b = ok ? Math.min(FGAP.length - 1, (cur.b | 0) + 1) : 0; st0[c.id] = { b, due: Date.now() + (ok ? FGAP[b] : 0.3) * DAYMS }; L.set(FCK(S.sess.j.disc), st0); }
 
   /* ---------- revisão de hoje: o que erraste em todas as disciplinas, misturado ---------- */
   function dueAll() { const used = new Set(); (typeof allItems === 'function' ? allItems() : []).forEach(i => { if (i && i.k && i.k.indexOf('d:') === 0) used.add(i.k.split(':')[1]); });
     return Promise.all([...used].filter(d => DISC.some(x => x.id === d)).map(d => load(d).then(j => due(j, stat(d)).map(it => Object.assign(it, { _d: d }))).catch(() => []))).then(a => a.flat()); }
-  function startToday() { dueAll().then(list => { if (!list.length) { T('Nada para rever hoje. Boa!'); return; } const j = CACHE[list[0]._d]; S.disc = list[0]._d; host(); S.forceR = true; go('disc'); start(j, shuffle(list).slice(0, 10), 'Revisão de hoje', false, { requeue: true, from: 'home' }); }); }
+  function startToday() { dueAll().then(list => { if (!list.length) { T('Nada para rever hoje.'); return; } const j = CACHE[list[0]._d]; S.disc = list[0]._d; host(); S.forceR = true; go('disc'); start(j, shuffle(list).slice(0, 10), 'Revisão de hoje', false, { requeue: true, from: 'home' }); }); }
 
   /* ---------- ligação à app ---------- */
   // Lista de disciplinas: Matemática + as do manual; as restantes "em breve"
@@ -686,17 +724,17 @@
     load(d.disc).then(j => { S.disc = d.disc; host(); S.forceR = true; go('disc'); start(j, duelItems(j, d.seed), 'Duelo com ' + (d.a === uid ? d.nB : d.nA), true, { duel: d.id, duelField: d.a === uid ? 'ra' : 'rb' }); }).catch(() => T('Não foi possível abrir o duelo. Verifica a internet.')); }
   function duelSend(s) { const ex = s.list, v = Math.min(5, ex.filter(x => s.first[x.id]).length); try { localStorage.setItem('x19-dp', JSON.stringify({ id: s.duel, field: s.duelField, v })); } catch (e) { }
     const F = FB.Fs; F.updateDoc(fdoc('duelos/' + s.duel), { [s.duelField]: v }).then(() => { try { localStorage.removeItem('x19-dp'); } catch (e) { } T('Resultado do duelo enviado: ' + v + '/5.'); }).catch(() => T('O resultado fica guardado e é enviado quando houver ligação.')); }
-  /* ---------- Nex nas disciplinas: o tutor do dispositivo, com a lição e o exercício como contexto ----------
-     Corre no próprio dispositivo (IA8, WebLLM). Nada sai do telemóvel. Só ajuda depois de o aluno responder
+  /* ---------- Nex nas disciplinas: o tutor do aparelho, com a lição e o exercício como contexto ----------
+     Corre no próprio aparelho (IA8, WebLLM). Nada sai do telemóvel. Só ajuda depois de o aluno responder
      (ou sobre a lição), para não resolver os exercícios por ele. */
   const NEXH = {};
-  // 1.33: o Nex (js/nex.js) responde com a matéria da app em qualquer dispositivo
+  // 1.33: o Nex (js/nex.js) responde com a matéria da app em qualquer aparelho
   const nexOk = () => typeof TNEX !== 'undefined';
   const ansTxt = (it, a) => it.tipo === 'mc' && typeof a === 'number' ? (it.z ? a + 1 : 'ABCD'[a]) + ') ' + (it.opcoes || [])[a] : it.tipo === 'vf' && typeof a === 'boolean' ? (a ? 'Verdadeiro' : 'Falso') : String(a == null ? '' : a).slice(0, 1500);
   function nexCtx(o) {
     const D = o.D, m = o.m, it = o.it, r = o.r, L1 = (m && m.licao) || {}; let c = 'Disciplina: ' + D.n + '.\n';
     if (m) c += 'Tema do manual: ' + short(m.titulo) + (m.pags ? ' (págs. ' + m.pags.join('–') + ')' : '') + '.\n' + (L1.resumo ? 'Resumo da lição: ' + L1.resumo + '\n' : '') + ((L1.pontos || []).length ? 'Ideias-chave: ' + L1.pontos.join(' | ') + '\n' : '') + (L1.exemplo ? 'Exemplo do manual: ' + String(L1.exemplo).slice(0, 600) + '\n' : '');
-    if (o.conceito) c += 'Conceito a estudar: ' + o.conceito.nome + '. ' + ((o.conceito.ficha || {}).texto || '') + ((o.conceito.ficha || {}).exemplo ? ' Exemplo: ' + o.conceito.ficha.exemplo : '') + '\n';
+    if (o.conceito) c += 'Tópico a estudar: ' + o.conceito.nome + '. ' + ((o.conceito.ficha || {}).texto || '') + ((o.conceito.ficha || {}).exemplo ? ' Exemplo: ' + o.conceito.ficha.exemplo : '') + '\n';
     if (o.ficha) c += 'Ficha de consulta «' + o.ficha.titulo + '»: ' + (o.ficha.linhas || []).map(l => l.a + ' = ' + l.b).join(' | ').slice(0, 1500) + '\n';
     if (it) {
       if (it._excerto) c += 'Texto: ' + String(it._excerto).slice(0, 900) + '\n';
@@ -723,7 +761,7 @@
       const ult = st.msgs.length - 1;
       const msgs = st.msgs.map((mm, i) => '<div class="xdnm ' + (mm.r === 'u' ? 'u' : 'a') + '">' + (mm.r === 'u' ? E(mm.t) : mm.t ? TNEX.corpo(mm, i) : '<span class="xdspin"></span> O Nex está a procurar na matéria…') + '</div>').join('');
       const sug = !st.busy && ult >= 0 && st.msgs[ult].r === 'a' ? (st.msgs[ult].s || []) : [];
-      const h = '<p class="xdhint" style="margin:0">' + E(o.D.n) + (o.m ? ' · ' + E(short(o.m.titulo)) : '') + (o.it ? ' · sobre este exercício' : '') + '</p><div class="xdnmsgs" id="xd-nmsgs" aria-live="polite">' + (msgs || '<p class="muted">Pergunta o que não percebeste. O Nex responde com a lição, a regra do conceito e as fichas desta disciplina.</p>') + '</div>' +
+      const h = '<p class="xdhint" style="margin:0">' + E(o.D.n) + (o.m ? ' · ' + E(short(o.m.titulo)) : '') + (o.it ? ' · sobre este exercício' : '') + '</p><div class="xdnmsgs" id="xd-nmsgs" aria-live="polite">' + (msgs || '<p class="muted">Pergunta o que não percebeste. O Nex responde com a aula, a regra do tópico e as fichas desta matéria.</p>') + '</div>' +
         '<div class="xdnchips">' + sug.map(x => '<button type="button" class="xdchip" data-nsug="' + E(x) + '">' + E(x) + '</button>').join('') + chips.filter(c => !st.msgs.some(mm => mm.t === NEXQ[c])).map(c => '<button type="button" class="xdchip" data-nq="' + c + '"' + (st.busy ? ' disabled' : '') + '>' + E(NEXQ[c]) + '</button>').join('') + '</div>' +
         '<form class="xdnform" id="xd-nform"><input id="xd-nin" maxlength="400" placeholder="Escreve a tua pergunta…" autocomplete="off" aria-label="Pergunta ao Nex"' + (st.busy ? ' disabled' : '') + '><button type="submit" class="x8p l sm"' + (st.busy ? ' disabled' : '') + '>Perguntar</button></form><p class="x8fine" style="margin:6px 0 0">O Nex responde com a matéria da app: confirma no manual' + (o.it && o.it.pag ? ' (pág. ' + E(o.it.pag) + ')' : '') + '.</p>';
       const sh = typeof X11 !== 'undefined' ? X11.sheet('Pergunta ao Nex', h, { onClose: () => { st.open = false; } }) : null; if (!sh) return; st.open = true;
@@ -770,7 +808,7 @@
       const wire = () => fb.querySelectorAll('[data-fnex]').forEach(b => b.onclick = () => { const f = F.fichas.find(x => x.id === b.dataset.fnex); nexOpen({ key: 'f:' + D.id + ':' + f.id, D, m: j.mods.find(x => x.id === f.mod), ficha: f }); });
       wire(); let tm = 0; fq.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { fb.innerHTML = toolsBody(F, D, j, modId, fq.value.trim()); wire(); }, 120); };
       const fg = sh.sh.querySelector('#xd-fnexg'); if (fg) fg.onclick = () => nexOpen({ key: 'g:' + D.id + ':' + (modId || ''), D, m: modId ? j.mods.find(x => x.id === modId) : null });
-    }).catch(() => T('As ferramentas desta disciplina ainda não estão disponíveis offline. Liga-te à internet e tenta outra vez.'));
+    }).catch(() => T('As ferramentas desta matéria ainda não foram descarregadas. Liga-te à internet e tenta outra vez.'));
   }
 
   // Resumo para o Início: progresso e os conceitos à volta do próximo passo de uma disciplina.
@@ -802,7 +840,7 @@
   // começa a prática de um tópico sem mudar de ecrã antes: no fim volta-se ao sítio de onde se veio
   const praticar = (id, n) => load(id).then(j => { const nd = trail(j).find(x => x.id === n) || trail(j).find(x => x.id === n + '~p'); if (!nd) return; host(); S.disc = id; S.sess = null; startConcept(j, nd); }).catch(semRede);
   // uma ação de treino sem passar primeiro pela página da disciplina: rev, mem, cards, teste, ouvir, tools; ou a ficha de um conceito
-  const semRede = () => T(navigator.onLine === false ? 'Sem ligação: esta disciplina ainda não foi descarregada neste dispositivo. Abre-a uma vez com internet.' : 'Não foi possível abrir. Tenta outra vez.');
+  const semRede = () => T(navigator.onLine === false ? 'Sem ligação: esta matéria ainda não foi descarregada neste aparelho. Abre-a uma vez com internet.' : 'Não foi possível abrir. Tenta outra vez.');
   function fazer(id, a) { return load(id).then(j => { host(); S.disc = id; S.sess = null; S.grp = 'a' + curAno(j, stat(id)); const c = document.createElement('div'); c.innerHTML = '<button type="button" data-xd="' + a + '"></button>'; bind(c, j); c.firstChild.click(); }).catch(semRede); }
   function ficha(id, n) { return load(id).then(j => { host(); S.disc = id; S.sess = null; conceptSheet(j, n); }).catch(semRede); }
   function mudarAno(id, ano) { L.set(ANOK(id), String(ano)); S.grp = null; }
@@ -810,7 +848,7 @@
   // as frases do caderno, como cartões de memória
   const treinarCartoes = (d, L0) => load(d).then(j => { if (L0.length) { host(); S.disc = d; start(j, shuffle(L0).slice(0, 15), 'As minhas frases'); } }).catch(() => T('Precisas de internet da primeira vez.'));
   window.XD = { pyGuardar, treinarCartoes, registar: record, emSessao: () => S.sess ? { fim: !!S.sess.done, i: S.sess.i, n: S.sess.list.length, combo: S.sess.combo } : null, modelo, fazer, ficha, mudarAno, open, DISC, load, grade, stat, startToday, ptErr, duel, nexOpen, openTools, pyRun, back, resumo, irPara, cur: () => S.disc, memoria: id => load(id).then(j => { open(id); setTimeout(() => memStart(j), 80); }),
-    ferr: loadFerr, conceitoDe, materia, indice, itensDe, praticar, itens: j => allOf(j), certTxt, ansTxt, treinar: (id, n) => load(id).then(j => { const nd = trail(j).find(x => x.id === n); if (nd) { open(id); setTimeout(() => startConcept(j, nd), 60); } }).catch(() => T(navigator.onLine === false ? 'Sem ligação: esta disciplina ainda não foi descarregada neste dispositivo. Abre-a uma vez com internet.' : 'Não foi possível abrir este conceito. Tenta outra vez.')) };
+    ferr: loadFerr, conceitoDe, materia, indice, itensDe, praticar, itens: j => allOf(j), certTxt, ansTxt, treinar: (id, n) => load(id).then(j => { const nd = trail(j).find(x => x.id === n); if (nd) { open(id); setTimeout(() => startConcept(j, nd), 60); } }).catch(() => T(navigator.onLine === false ? 'Sem ligação: esta matéria ainda não foi descarregada neste aparelho. Abre-a uma vez com internet.' : 'Não foi possível abrir este tópico. Tenta outra vez.')) };
   // Início: «Revisão de hoje» com o que erraste em todas as disciplinas novas
   function dueCount() { const now = Date.now(), per = {}; let n = 0; (typeof allItems === 'function' ? allItems() : []).forEach(i => { if (i && i.k && i.k.indexOf('d:') === 0) per[i.k.split(':')[1]] = 1; });
     let ds = 0; Object.keys(per).filter(d => DISC.some(x => x.id === d)).forEach(d => { const st0 = stat(d); const c = Object.values(st0).filter(a => isDue(a, now)).length; if (c) { n += c; ds++; } }); return { n, ds }; }
@@ -824,7 +862,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-xdrep]'); if (!b) return; e.preventDefault();
   // 1.39: também com o email por confirmar (as regras passaram a aceitar); sem sessão, diz porquê.
   if (typeof FB === 'undefined' || !FB || !FB.Fs || typeof fbUser === 'undefined' || !fbUser) { if (typeof toast === 'function') toast('Sem ligação ao servidor. Verifica a internet e tenta outra vez.'); return; }
-  if (typeof isAnon === 'function' && isAnon()) { if (typeof toast === 'function') toast('Para reportares precisas de uma conta. Cria-a em Perfil → Definições.'); return; }
+  if (typeof isAnon === 'function' && isAnon()) { precisaConta('Assim dizemos-te quando o erro ficar corrigido.'); return; }
   const id = b.dataset.xdrep, disc = (typeof XD !== 'undefined' && XD.cur && XD.cur()) || '';
   const M = [['certa', 'A resposta dada como certa está errada'], ['enunciado', 'O enunciado não se percebe'], ['correcao', 'A correção da minha resposta foi injusta'], ['outro', 'Outro erro']];
   const sh = X11.sheet('Reportar erro', '<p class="x8sub">O administrador vai rever este exercício.</p><div class="x25acts">' + M.map(([k, t]) => '<button type="button" class="x8p gh w" data-rm="' + k + '">' + t + '</button>').join('') + '</div>');
@@ -832,6 +870,6 @@ document.addEventListener('click', e => {
     const t = M.find(m => m[0] === x.dataset.rm)[1]; const ta = document.getElementById('xd-ta');
     const text = ('Exercício ' + (disc ? disc + ':' : '') + id + ' · ' + t + (ta && ta.value ? ' · resposta: ' + ta.value : '')).slice(0, 1000);
     sh.close(); addRitmo('sugestoes', { by: uid, text, tipo: 'erro', ver: typeof APP_VERSION !== 'undefined' ? APP_VERSION : '', ts: Date.now() }, 'ultimoPost')
-      .then(() => { b.textContent = 'Erro reportado. Obrigado!'; b.disabled = true; toast('Obrigado! O administrador vai rever este exercício.'); }).catch((e) => toast(typeof explicarFalha === 'function' ? explicarFalha(e, 'Não foi possível enviar o reporte.') : 'Não foi possível enviar o reporte. Tenta outra vez.'));
+      .then(() => { b.textContent = 'Recebemos o teu aviso. Vamos ver este exercício.'; b.disabled = true; toast('Recebemos o teu aviso. Vamos rever este exercício.'); }).catch((e) => toast(typeof explicarFalha === 'function' ? explicarFalha(e, 'Não foi possível enviar o reporte.') : 'Não foi possível enviar o reporte. Tenta outra vez.'));
   });
 });

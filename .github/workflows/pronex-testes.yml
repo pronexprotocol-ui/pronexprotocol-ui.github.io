@@ -39,6 +39,8 @@ jobs:
           java-version: 21
       - name: Conteúdo das disciplinas
         run: node .github/pronex/validar-conteudo.mjs
+      - name: Palavras (as que não se dizem, em ESCRITA.md)
+        run: node .github/pronex/palavras.mjs
       - name: Segurança da página (CSP, sem onclick, sem IA na nuvem)
         run: node .github/pronex/verificar-seguranca.mjs
       - name: Filtro de insultos (o que trava e o que nunca pode travar)
@@ -161,6 +163,10 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node comunidade.mjs
+      - name: Uma só fila de botões antes de cada lista
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node filas.mjs
       - name: O Nex responde a perguntas reais (nex-perguntas.txt)
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
@@ -185,6 +191,10 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node figuras.mjs
+      - name: A explicação que se vê sempre, a pausa, a pesquisa, os filtros e as conversas sem avisos
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node ensina.mjs
       - name: A prova simulada, do princípio à correção
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
@@ -193,6 +203,10 @@ jobs:
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app
         run: node zonas.mjs
+      - name: Cada tipo de pergunta, antes e depois de responder
+        if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
+        working-directory: .github/pronex/app
+        run: node tipos.mjs
       - name: Os esquemas das aulas veem-se inteiros, em todos os tamanhos
         if: ${{ !cancelled() }}   # corre mesmo que outro ensaio falhe: vêem-se todos os problemas de uma vez
         working-directory: .github/pronex/app

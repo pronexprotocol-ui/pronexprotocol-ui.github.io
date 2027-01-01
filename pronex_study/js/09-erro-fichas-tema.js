@@ -14,7 +14,7 @@ const X13=(()=>{
     document.documentElement.style.colorScheme=light?'light':'dark';const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',light?'#F4F6FF':'#0A0F2C');}
   if(mq&&mq.addEventListener)mq.addEventListener('change',applyTheme);
   pxMenu.aoTema=v=>{ls.set('x13-theme',v);applyTheme();if(view!=='play')refresh();};   // o botão claro/escuro da barra de cima
-  function themeHTML(){const p=themePref();return'<div class="x8card x13theme"><h3 aria-level="2">Aparência</h3><div class="x8row"><div><b>Tema</b><span>'+(p==='auto'?'Segue o tema do dispositivo':p==='claro'?'Fundo claro':'Fundo escuro')+'</span></div><div class="x11seg" role="group" aria-label="Tema">'+
+  function themeHTML(){const p=themePref();return'<div class="x8card x13theme"><h3 aria-level="2">Aparência</h3><div class="x8row"><div><b>Tema</b><span>'+(p==='auto'?'Segue o tema do aparelho':p==='claro'?'Fundo claro':'Fundo escuro')+'</span></div><div class="x11seg" role="group" aria-label="Tema">'+
     [['escuro','Escuro'],['claro','Claro'],['auto','Auto']].map(([k,n])=>'<button type="button" data-x13th="'+k+'" class="'+(p===k?'on':'')+'" aria-pressed="'+(p===k)+'">'+n+'</button>').join('')+'</div></div></div>';}
   function bindTheme(el){el.querySelectorAll('[data-x13th]').forEach(b=>b.onclick=()=>{ls.set('x13-theme',b.dataset.x13th);if(window.pxTema)window.pxTema(b.dataset.x13th);applyTheme();renderProfile();});}
 
@@ -43,7 +43,7 @@ const X13=(()=>{
       S.sh.querySelector('.x13steps').classList.add('x13done');S.sh.querySelectorAll('[data-x13s]').forEach(x=>x.disabled=true);
       if(R.k>=0){const w=S.sh.querySelector('[data-x13s="'+R.k+'"]');w.classList.add('bad');w.insertAdjacentHTML('afterend','<div class="x13fix"><b>Certo:</b> '+R.good+'</div>');}
       if(!right&&k>=0)S.sh.querySelector('[data-x13s="'+k+'"]').classList.add('miss');
-      const msg=right?(R.k<0?'Boa! A resolução estava toda certa.':'Boa! Encontraste o erro no passo '+(R.k+1)+'.'):(R.k<0?'Não havia erro: a resolução estava toda certa.':k<0?'Havia um erro no passo '+(R.k+1)+'.':'O primeiro erro estava no passo '+(R.k+1)+'.');
+      const msg=right?(R.k<0?'A resolução estava toda certa, e tu viste-o.':'Encontraste o erro no passo '+(R.k+1)+'.'):(R.k<0?'Não havia erro: a resolução estava toda certa.':k<0?'Havia um erro no passo '+(R.k+1)+'.':'O primeiro erro estava no passo '+(R.k+1)+'.');
       const last=ER.n>=ER.tot;S.sh.querySelector('#x13-fb').innerHTML='<div class="x13msg '+(right?'ok':'no')+'">'+NEX8(right?'festejar':'incentivar',56)+'<div><b>'+msg+'</b>'+(R.E.trap?'<span>'+R.E.trap+'</span>':'')+'</div></div><button type="button" class="x8p w" id="x13-nx">'+(last?'Ver resultado':'Seguinte')+'</button>';
       S.sh.querySelector('#x13-nx').onclick=()=>{S.close();if(last)errEnd();else errNext();};S.sh.querySelector('#x13-nx').focus();});}
   function errEnd(){const H=ls.get('x13-err',{j:0,ok:0,best:0});H.j++;H.ok+=ER.ok;H.best=Math.max(H.best||0,ER.ok);ls.set('x13-err',H);
@@ -218,7 +218,7 @@ const X13P=(()=>{
   function boot(){let n=0;const t=setInterval(()=>{n++;if(ready()){clearInterval(t);register(false);}else if(n>40)clearInterval(t);},3000);}
   return{register,unregister,boot,devId,VAPID};
 })();
-// O interruptor "Avisos no dispositivo" (Definições) e o botão da central de notificações pedem a permissão;
+// O interruptor "Avisos no aparelho" (Definições) e o botão da central de notificações pedem a permissão;
 // depois de concedida, regista-se o token. Espera-se pela resposta ao pedido de permissão.
 function x13pAfterAsk(){let n=0;const t=setInterval(()=>{n++;if(Notification.permission==='granted'&&localStorage.getItem('x8-push')==='1'){clearInterval(t);X13P.register(true);}else if(n>60||Notification.permission==='denied')clearInterval(t);},500);}
 document.addEventListener('change',e=>{const t=e.target;if(!t||t.id!=='x8-s-push')return;if(t.checked)x13pAfterAsk();else X13P.unregister();},true);

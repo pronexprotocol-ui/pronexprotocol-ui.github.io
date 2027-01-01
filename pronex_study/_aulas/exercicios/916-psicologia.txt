@@ -1,0 +1,22 @@
+// 9.16 · Psicologia: uma resposta escrita nos três tópicos do cérebro que só tinham figuras para tocar
+@ m2 c-ps-ver-neuronio
+E 2 Tocas numa panela quente. Conta o caminho do sinal dentro de um neurónio e até ao neurónio seguinte, com quatro palavras: dendrites, axónio, neurotransmissor e sinapse.
+m O sinal chega às dendrites e, se for forte o suficiente, corre pelo axónio como um impulso elétrico. No fim do axónio, as vesículas largam um neurotransmissor no espaço entre os dois neurónios, a sinapse. O neurónio seguinte recebe-o nas dendrites e o sinal continua.
+c Entra pelas dendrites | dendrite
+c Percorre o axónio | axonio
+c O neurotransmissor passa na sinapse | neurotransmissor, sinapse
+= Dentro do neurónio o sinal é elétrico; de um para o outro é químico. É nesse intervalo que atuam muitos medicamentos.
+@ m2 c-ps-ver-cerebro
+E 2 Lês em voz alta uma frase que está no quadro. Diz três zonas do cérebro que trabalham e o que faz cada uma.
+m O lobo occipital trata do que os olhos veem e reconhece as letras. O lobo temporal ajuda a compreender as palavras e a ouvir a minha própria voz. O lobo frontal decide falar e comanda os músculos da boca. Nenhuma zona faz isto sozinha.
+c Occipital: ver | occipital, visao, ver, olhos
+c Temporal: compreender ou ouvir | temporal, wernicke, compreend, ouvir
+c Frontal: decidir, falar, mexer | frontal, broca, motor, falar, mexer
+= Dizer «a leitura está ali» é uma simplificação. Uma tarefa do dia a dia acende uma rede, e não um ponto.
+@ m17 c-ps-ver-lesoes
+E 2 Depois de um AVC, o senhor Amadeu percebe tudo, mas as palavras saem-lhe uma a uma, com esforço. Que zona pode estar afetada, e como o distingues de quem fala depressa e sem sentido?
+m Pode estar afetada a área de Broca, no lobo frontal esquerdo, que serve para produzir a fala. Ele compreende, mas não consegue dizer. Quem fala depressa e sem sentido tem o problema contrário: a fala sai bem, mas não compreende, e isso aponta para a área de Wernicke, no lobo temporal. Só um exame confirma o lugar da lesão.
+c Área de Broca: produzir a fala | broca
+c Compreende, mas não consegue dizer | compreende, percebe, nao consegue dizer, produz
+c Distingue de Wernicke: fala fluente sem compreensão | wernicke, sem sentido, nao compreende, temporal
+= O neuropsicólogo começa sempre pelas duas perguntas: o que é que a pessoa ainda consegue fazer, e o que é que deixou de conseguir?

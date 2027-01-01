@@ -3,9 +3,9 @@
 
    Como responde
    1. Lê a matéria que já está na app (conceitos, lições, fichas, glossário, fórmulas de Matemática e
-      exercícios com explicação) e monta um índice de pesquisa no próprio dispositivo.
+      exercícios com explicação) e monta um índice de pesquisa no próprio aparelho.
    2. Percebe o que foi pedido (definição, diferença, exemplo, resumo, exercício, conta, explicação de um
-      exercício) e responde com o texto da matéria. Funciona em qualquer dispositivo e sem internet.
+      exercício) e responde com o texto da matéria. Funciona em qualquer aparelho e sem internet.
    3. Se o modelo opcional estiver instalado (WebLLM, ver IA8 em js/06), usa-o só como reforço: para
       reescrever por outras palavras ou tentar o que não está na matéria, sempre com a matéria encontrada
       como contexto. Se o modelo falhar, fica a resposta da matéria.
@@ -158,7 +158,7 @@
     return [...new Set([dito, foco].concat(P.filter(x => x[1] >= Math.max(2, alto * .6)).slice(0, 3).map(x => x[0])).filter(Boolean))];
   };
   TNEX.carregar = async function (L) { const Ds = (window.XD && XD.DISC) || []; if (L.includes('mat')) { try { await AULAS.carregar('mat'); } catch (e) { /* sem rede: ficam as fórmulas */ } } kbMat(); await Promise.all(L.map(id => { const D = Ds.find(d => d.id === id); return D ? kbDisc(D) : null; })); };
-  const ALIAS = [[/\bfiguras? de (estilo|linguagem|retorica)\b/, 'recursos expressivos'], [/\bif clauses?\b/, 'conditional'], [/\bverbos? modais\b/, 'modal verbs'], [/\bdiscurso indireto\b/, 'reported speech'],
+  const ALIAS = [[/\bfiguras? de (estilo|linguagem|retorica)\b/, 'recursos expressivos'], [/\bif clauses?\b/, 'conditional'], [/\bverbos? modais\b/, 'modal verbs'], [/\bdiscurso indireto\b/, 'reported speech'], [/\breported speech\b/, 'reported speech reporting'],   // «speech» sozinho levava a «Connected speech»
     // 1.38: palavras curtas que se confundem (sem acentos, «há» e «à» ficam «ha» e «a» e perdiam-se na pesquisa)
     [/\b(ha ou a|a ou ha|ha e a|a e ha)\b/, 'palavras que se confundem ha'], [/\b(senao ou se nao|se nao ou senao)\b/, 'palavras que se confundem senao'], [/\b(acerca ou ha cerca|ha cerca ou acerca)\b/, 'palavras que se confundem acerca'],
     [/\b(uv maps?|mapas? uv|uv mapping)\b/, 'uv'],
@@ -232,7 +232,7 @@
     return L.join('\n');
   }
   const lerAula = d => d.simples || d.tipo === 'parte' ? [{ t: 'Ler a aula' + (d.min ? ' · ' + d.min + ' min' : ''), a: 'aula', did: d.did, cid: d.cid || 'm-' + d.key }] : [];
-  const acoesDe = d => d.tipo === 'parte' ? lerAula(d) : d.tipo === 'conceito' ? lerAula(d).concat([{ t: 'Treinar este conceito', a: 'conc', did: d.did, cid: d.cid }])
+  const acoesDe = d => d.tipo === 'parte' ? lerAula(d) : d.tipo === 'conceito' ? lerAula(d).concat([{ t: 'Praticar este tópico', a: 'conc', did: d.did, cid: d.cid }])
     : d.tipo === 'formula' && d.tt0 >= 0 ? lerAula(d).concat([{ t: 'Treinar este tipo de exercício', a: 'mat', v: d.tt0 }])
       : d.tipo === 'ex' && d.cd ? [{ t: 'Treinar «' + curto(d.cd.titulo, 30) + '»', a: 'conc', did: d.did, cid: d.cd.cid }]
         : d.did !== 'mat' ? [{ t: 'Abrir fichas e glossário de ' + d.disc, a: 'ferr', did: d.did, mid: d.mid || null }] : [];
@@ -295,7 +295,7 @@
     else { L.push(b('Não é essa.') + ' A certa é ' + cert); if (it.tipo === 'mc' && Array.isArray(it.porque) && it.porque[ans]) L.push(b('Porque a tua opção falha') + ': ' + it.porque[ans]); }
     if (it.explicacao) L.push(b('Explicação') + ': ' + it.explicacao);
     if (cd && cd.texto && !ok) L.push(b('A regra · ' + cd.titulo) + ': ' + cd.texto);
-    return { text: L.join('\n'), sugestoes: ['Outro exercício'].concat(cd ? [cd.titulo] : []), fonte: 'Da matéria da app'+ '.', conf: 1, acoes: cd ? [{ t: 'Treinar este conceito', a: 'conc', did: est.pool.did, cid: cd.cid }] : [] };
+    return { text: L.join('\n'), sugestoes: ['Outro exercício'].concat(cd ? [cd.titulo] : []), fonte: 'Da matéria da app'+ '.', conf: 1, acoes: cd ? [{ t: 'Praticar este tópico', a: 'conc', did: est.pool.did, cid: cd.cid }] : [] };
   }
 
   /* ---------- contas ---------- */
@@ -363,7 +363,7 @@
     if (est.pend) { const r = corrige(n2, est); if (r) return r; if (n2.split(' ').length <= 2 && n2.length <= 14) return { text: est.pend.it.tipo === 'mc' ? 'Responde com a letra da opção (A, B, C ou D) ou escreve «não sei».' : 'Responde «verdadeiro» ou «falso», ou escreve «não sei».', conf: 1, sugestoes: est.pend.it.tipo === 'mc' ? est.pend.it.opcoes.map((_, k) => 'ABCD'[k]).concat(['Não sei']) : ['Verdadeiro', 'Falso', 'Não sei'] }; est.pend = null; }
     if (o && !p.preset) { const k = /(porque|onde|em que).*(errad|errei|nao esta cert|falh)/.test(n2) ? 'why' : /porque.*(certa|correta)/.test(n2) ? 'ok' : RX.simples.test(n2) ? 'simple' : RX.quiz.test(n2) ? 'more' : RX.resumo.test(n2) && toks(semDisc(n2).replace(RX.resumo, ' ')).filter(w => !PERG.has(w)).length < 1 ? 'sum' : RX.exemplo.test(n2) && toks(n2).filter(w => !PERG.has(w)).length < 1 ? 'ex' : null; if (k) { const r = doPreset(k, o, est); if (r) return r; } }
     if (n.length < 34 && RX.ola.test(n2) && toks(n2).filter(w => !PERG.has(w)).length < 3) return { text: 'Olá' + (typeof ME !== 'undefined' && ME.nick ? ', ' + ME.nick : '') + '! Diz-me a matéria que queres ver (por exemplo «o que é a mediana?») ou pede «um exercício de ' + nomeDisc(pref || 'filosofia') + '».', conf: 1, sugestoes: ['O que sabes fazer?', 'Dá-me um exercício de ' + nomeDisc(pref || 'filosofia')] };
-    if (RX.sobre.test(n2)) return { text: 'Sou o Nex, o tutor do PRONEX Study. Respondo com a matéria que está na app: conceitos, lições, fichas, glossário e fórmulas de Matemática.\n' + b('Podes pedir-me') + '\n• uma definição: «o que é o complemento oblíquo?»\n• uma diferença: «diferença entre média e mediana»\n• um exemplo ou um resumo: «exemplo de modus ponens», «resume a lição sobre Kant»\n• um exercício: «dá-me um exercício de Python» (eu corrijo a tua resposta)\n• uma conta: «15% de 240»\nSe a resposta não estiver na matéria, digo-te isso em vez de inventar.', conf: 1, sugestoes: ['Dá-me um exercício de ' + nomeDisc(pref || 'filosofia'), 'Diferença entre média e mediana'] };
+    if (RX.sobre.test(n2)) return { text: 'Sou o Nex, o tutor do PRONEX Study. Respondo com a matéria que está na app: aulas, fichas, glossário e fórmulas de Matemática.\n' + b('Podes pedir-me') + '\n• uma definição: «o que é o complemento oblíquo?»\n• uma diferença: «diferença entre média e mediana»\n• um exemplo ou um resumo: «exemplo de modus ponens», «resume a lição sobre Kant»\n• um exercício: «dá-me um exercício de Python» (eu corrijo a tua resposta)\n• uma conta: «15% de 240»\nSe a resposta não estiver na matéria, digo-te isso em vez de inventar.', conf: 1, sugestoes: ['Dá-me um exercício de ' + nomeDisc(pref || 'filosofia'), 'Diferença entre média e mediana'] };
     if (n.length < 40 && RX.obrig.test(n2) && toks(n2).filter(w => !PERG.has(w)).length < 2) return { text: 'Boa. Quando quiseres, continua: outra pergunta ou «outro exercício».', conf: 1, sugestoes: est.pool ? ['Outro exercício'] : [] };
     const c0 = conta(n); if (c0) return c0;
     if (RX.outro.test(n2) && est.pool) { const r = est.pool.did === 'mat' ? null : fazQuiz(est.pool.did, est.pool.d, est); if (r) return r; }
@@ -375,11 +375,11 @@
       let d = null, dq = did || pref;
       if (tk.length) { const R = procurar(tk.join(' '), { did: dq, forte: !!did, tipos: ['conceito', 'licao', 'formula', 'termo', 'linha'] }).r; if (R.length && R[0].cob >= .5) { d = R[0].d; dq = d.did; } }
       else if (!did && est.ult) { d = est.ult; dq = d.did; }
-      if (dq === 'mat' || (d && d.did === 'mat')) { const f = d && d.tipo === 'formula' ? d : null; return { text: 'Os exercícios de Matemática têm números novos de cada vez e fazem-se no ecrã de treino' + (f ? ': abre «' + f.titulo + '».' : '. Abre Estudar → Matemática e escolhe o tipo.'), conf: 1, acoes: f && f.tt0 >= 0 ? [{ t: 'Treinar «' + curto(f.titulo, 32) + '»', a: 'mat', v: f.tt0 }] : [{ t: 'Abrir Matemática', a: 'ir', v: 'study' }] }; }
+      if (dq === 'mat' || (d && d.did === 'mat')) { const f = d && d.tipo === 'formula' ? d : null; return { text: 'Os exercícios de Matemática têm números novos de cada vez e fazem-se no ecrã de treino' + (f ? ': abre «' + f.titulo + '».' : '. Abre Matemática, em Estudar, e escolhe o tipo.'), conf: 1, acoes: f && f.tt0 >= 0 ? [{ t: 'Treinar «' + curto(f.titulo, 32) + '»', a: 'mat', v: f.tt0 }] : [{ t: 'Abrir Matemática', a: 'ir', v: 'study' }] }; }
       if (!dq) dq = 'filosofia';
       const r = fazQuiz(dq, d && d.tipo !== 'termo' && d.tipo !== 'linha' ? d : (d && d.mid ? { mid: d.mid } : null), est);
       if (r) { const k = +(/\b(\d{1,2}) (?:exercicios|perguntas|questoes)\b/.exec(n2) || [])[1]; if (k > 1) { r.text = 'Vamos a isso, uma de cada vez. Quando responderes, pede «outro exercício».\n' + r.text; r.acoes = [{ t: 'Fazer um treino de ' + nomeDisc(dq), a: 'fazer', did: dq, v: 'teste' }]; } return r; }
-      return { text: 'Ainda não consegui abrir os exercícios de ' + nomeDisc(dq) + ' (precisam de ter sido carregados uma vez com internet). Abre a disciplina em Estudar e tenta outra vez.', conf: 1 };
+      return { text: 'Ainda não consegui abrir os exercícios de ' + nomeDisc(dq) + ' (precisam de ter sido carregados uma vez com internet). Abre a matéria em Estudar e tenta outra vez.', conf: 1 };
     }
 
     // o erro mais comum de um tópico: o que foi pedido, o da resposta anterior ou o que se está a estudar
@@ -470,7 +470,7 @@
     if (k === 'more') {
       if (did === 'mat') return null;
       const cd = c ? KB.docs.find(d => d.tipo === 'conceito' && d.did === did && d.cid === c.id) : null;
-      return fazQuiz(did, cd || (m ? { mid: m.id } : null), est, it ? (it._pai || it.id) : null) || { text: 'Não há mais exercícios deste conceito para te dar aqui. Continua a sessão: os próximos são do mesmo tema.', conf: 1 };
+      return fazQuiz(did, cd || (m ? { mid: m.id } : null), est, it ? (it._pai || it.id) : null) || { text: 'Não há mais exercícios deste tópico para te dar aqui. Continua a sessão: os próximos são do mesmo tema.', conf: 1 };
     }
     if (k === 'err') return dA ? { text: b('O erro mais comum em ' + c.nome) + '\n' + dA.erro.join('\n') + '\n' + b('Para não caíres nele') + ': ' + dA.simples, conf: 1, fonte } : null;
     if (k === 'ex' && dA && dA.resolvido.length) return { text: exemploDe(dA), conf: 1, fonte };
@@ -532,7 +532,7 @@
     return null;
   }
 
-  /* ================= 4. Modelo opcional no dispositivo ================= */
+  /* ================= 4. Modelo opcional no aparelho ================= */
   const M = TNEX.modelo = {
     est: '?',                                                 // '?', 'semgpu', 'nao', 'instalado', 'pronto'
     async ver() {
@@ -586,7 +586,7 @@
         try {
           if (p.onEstado) p.onEstado(e0 === 'pronto' ? 'O Nex está a escrever…' : 'A carregar o modelo do Nex…');
           const t = await M.gerar([{ role: 'system', content: SYS }, { role: 'user', content: 'MATÉRIA:\n' + curto(r.ctx || simples(r.text), 1500) + '\n\nPEDIDO DO ALUNO: ' + (r.pedido || q) }], p.onText);
-          if (t && t.length > 20) { try { aiQuotaOk(); } catch (e) { } r.base = r.text; r.text = t; r.fx = null; r.fonte = 'Escrito pelo modelo no teu dispositivo, a partir da matéria da app. Pode errar: confirma com o teu professor.'; if (r.naoSei) r.sugestoes = []; }
+          if (t && t.length > 20) { try { aiQuotaOk(); } catch (e) { } r.base = r.text; r.text = t; r.fx = null; r.fonte = 'Escrito pelo modelo no teu aparelho, a partir da matéria da app. Pode errar: confirma com o teu professor.'; if (r.naoSei) r.sugestoes = []; }
         } catch (e) { /* fica a resposta da matéria */ }
       }
     }

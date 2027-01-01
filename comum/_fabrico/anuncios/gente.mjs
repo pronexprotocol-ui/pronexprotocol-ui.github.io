@@ -34,7 +34,7 @@ for (const [nome, P] of Object.entries(PESSOAS)) {
   // sem o fio da lua
   i = corpo.indexOf('  // 3.º o fio da lua'); j = corpo.indexOf('  // 4.º o casaco aberto'); corpo = corpo.slice(0, i) + corpo.slice(j); corpo = troca(corpo, "'#7C4024'", "'" + (nome === 'rita' ? '#A9613F' : '#552C18') + "'"); corpo = troca(corpo, "'#383448'", 'COR.cas[1]');
   // no gesto de desenhar fica só o lápis: o que se desenha está na cena
-  gestos = troca(gestos, 'if (u > 3.3) { g.save(); g.scale(.86', 'if (0) { g.save(); g.scale(.86', 1); gestos = troca(gestos, 'else if (u > .35) { const L = pontoCubo(kk);', 'else if (0) { const L = pontoCubo(kk);', 1);
+  gestos = troca(gestos, 'if (u > 3.3) { const z', 'if (0) { const z', 1); gestos = troca(gestos, 'if (u > .35 && u < 3.6) { const L = pontoCubo(kk);', 'if (0) { const L = pontoCubo(kk);', 1);
   i = motor.indexOf('self.pxKz ='); motor = motor.slice(0, i) + `window.pxGente.${nome} = { instante, QUADROS, FOTO, dura: n => G[n].d };`;
   fora += '(function () {\n' + [base, cab, corpo, gestos, motor].join('\n') + '\n})();\n';
 }

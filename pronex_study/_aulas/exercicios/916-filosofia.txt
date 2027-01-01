@@ -1,0 +1,169 @@
+// 9.16 · Filosofia: uma pergunta de entrada em cada tópico que só tinha exercícios médios e difíceis, e uma resposta escrita nas conectivas
+@ n1 c-fil-conectivas
+E 3 «Se estudares, passas.» Em que caso podes dizer que quem te prometeu isto te enganou? E porque não te enganou nos outros três?
+m Só me enganou se eu estudar e não passar: antecedente verdadeiro e consequente falso. Se estudei e passei, cumpriu. Se não estudei, a promessa não dizia o que acontecia, por isso não foi quebrada, quer eu passe quer não.
+c Falsa quando estudo e não passo | estudar e nao passar, estudei e nao passei, nao passar, nao passei, antecedente verdadeiro e consequente falso
+c Estudar e passar cumpre a promessa | cumpr, estudei e passei, verdadeira
+c Se não estudei, a promessa não foi quebrada | nao estud, nada dizia, nao prometeu, nao foi quebrada, antecedente falso
+= É por isto que a tabela da condicional tem três linhas verdadeiras e só uma falsa. Não é uma regra estranha: é o que já fazes quando julgas uma promessa.
+@ m6 c-fil-la-objecoes
+? 1 Um juiz diz: «Se tudo está determinado, ninguém merece castigo.» Que posição está a ser posta em causa?
++ O determinismo radical | se não podíamos ter agido de outra maneira, perde-se a ideia de culpa.
+- O libertismo | o libertista defende que somos livres e, por isso, responsáveis.
+- O determinismo moderado | o moderado diz que a responsabilidade é compatível com o determinismo.
+- Nenhuma: isto é uma questão de leis | as leis supõem uma ideia de responsabilidade, e é essa que se discute.
+= Cada posição tem um ponto fraco. O do determinismo radical é o mérito e a culpa; o do libertismo, a sorte; o do moderado, a manipulação.
+@ m7 c-fil-objetivismo
+? 1 Qual destas frases é de um objetivista moral?
++ A tortura é errada, mesmo onde a aprovam. | a verdade do juízo não depende do que lá se pensa.
+- A tortura é errada para nós, mas certa para eles. | isto é relativismo cultural.
+- Dizer que a tortura é errada é só dizer que não gosto dela. | isto é subjetivismo.
+- Não há nada certo nem errado. | isto nega que haja verdades morais.
+= Objetivista não quer dizer teimoso: pode estar enganado e mudar de ideias. O que defende é que há algo para acertar.
+@ m9 c-fil-mill-objecoes
+? 1 Um cirurgião podia salvar cinco doentes se matasse um visitante saudável. Porque é que este caso serve contra o utilitarismo?
++ Porque parece mandar fazer uma injustiça | e quase toda a gente acha que matar o visitante é errado.
+- Porque mostra que salvar pessoas é errado | ninguém diz isso: o problema é a maneira.
+- Porque prova que só as intenções contam | essa é outra teoria, e o caso não a prova.
+- Porque os cinco doentes não querem ser salvos | o caso não fala disso, e querem.
+= O caso não acaba com o utilitarismo. Obriga o utilitarista a explicar porque é que respeitar regras costuma dar melhores consequências.
+@ m10 c-fil-criticos-rawls
+? 1 Um milhão de pessoas paga, de livre vontade, um euro para ver um jogador. Ele fica muito mais rico do que os outros. Para Nozick, isto é justo?
++ Sim, porque cada um deu o que era seu e quis dar | a justiça está na maneira como se chegou ali.
+- Não, porque ninguém devia ter mais do que os outros | esse é um critério de igualdade, que Nozick recusa.
+- Não, porque o jogador não merece o talento que tem | essa ideia é mais próxima de Rawls.
+- Só se ajudar os mais pobres | esse é o princípio da diferença, de Rawls.
+= Rawls olha para o resultado e pergunta quem ficou pior. Nozick olha para trás e pergunta se alguém foi roubado ou enganado.
+@ m11 c-fil-animais
+? 1 Singer diz que os interesses de um animal devem contar. Que característica é suficiente para ter interesses?
++ Sentir dor e prazer | quem sofre tem interesse em não sofrer.
+- Saber falar | um bebé não fala e os interesses dele contam.
+- Ser inteligente | a inteligência não muda a dor que se sente.
+- Pertencer à espécie humana | é esse preconceito que Singer chama especismo.
+= Igual consideração não é tratamento igual: um porco não precisa de votar. Precisa de que a dor dele conte como dor.
+@ m12 c-fil-cetico
+? 1 Um amigo pergunta «como sabes?» a cada resposta que lhe dás. Onde é que isto pode acabar?
++ Num ponto sem razões, num círculo ou nunca | são as três saídas do problema da justificação.
+- Numa prova definitiva, se tiveres paciência para isso | cada prova pede outra, e é esse o problema.
+- No momento em que ele se cansar | isso acaba com a conversa, não com a pergunta.
+- Numa mentira | podes dizer sempre a verdade e continuar sem uma razão última.
+= O cético não te chama mentiroso. Pergunta se as tuas crenças, mesmo as verdadeiras, estão bem apoiadas.
+@ m13 c-fil-cogito
+? 1 Imagina que um génio te engana em tudo: nas cores, nas contas, no teu corpo. O que é que ele não te consegue tirar?
++ A certeza de que existes enquanto pensas | para seres enganado, tens de existir.
+- A certeza de que tens mãos | podes estar a sonhar que as tens.
+- A certeza de que 2 + 3 são 5 | Descartes admite que o génio também te engane nisso.
+- A certeza de que há outras pessoas | podem ser só imagens postas por ele.
+= Experimenta duvidar de que estás a duvidar. Ao fazê-lo, já estás a pensar: foi aí que Descartes encontrou um chão.
+@ n2 c-fil-descartes-hume
+? 1 De onde vem a ideia de Deus? Descartes e Hume respondem de maneira diferente. Qual é a resposta de Hume?
++ Juntámos e aumentámos ideias da experiência | bondade e sabedoria humanas, levadas ao infinito.
+- Nasceu connosco | essa é a resposta de Descartes: é uma ideia inata.
+- Deus pô-la em nós, como a marca do artista na obra | também é de Descartes.
+- Ninguém tem essa ideia | Hume não nega que a tenhamos: explica como a fizemos.
+= Regra prática: diante de uma ideia, Descartes pergunta se é clara e distinta; Hume pergunta de que impressão veio.
+@ m15 c-fil-verificacao
+? 1 Viste mil corvos, todos pretos. O que podes concluir com toda a certeza?
++ Que esses mil corvos eram pretos | é só isso que a observação garante.
+- Que todos os corvos são pretos | o próximo pode ser branco: a indução não dá certeza.
+- Que o próximo corvo será preto | é provável, mas não é certo.
+- Que é a cor preta que faz deles corvos | nada do que viste fala de causas.
+= Um só corvo branco chega para refutar «todos os corvos são pretos». Mil corvos pretos não chegam para o provar.
+@ m16 c-fil-conjeturas
+? 1 Um astrólogo diz: «Esta semana pode trazer-te mudanças, ou talvez não.» Porque é que isto não é uma conjetura científica?
++ Porque nada do que aconteça a pode desmentir | sem risco de estar errada, não diz nada.
+- Porque está errada | nem sequer se pode mostrar que está errada.
+- Porque o astrólogo não estudou ciências | o que conta é a afirmação, não quem a faz.
+- Porque fala do futuro | a ciência também faz previsões, mas arrisca.
+= Uma boa conjetura diz o que não pode acontecer. Quanto mais proíbe, mais se arrisca e mais ensina.
+@ m17 c-fil-objetividade
+? 1 Dois laboratórios, em países diferentes, repetem a mesma experiência e comparam os resultados. Porque é que isso torna a ciência mais objetiva?
++ Porque outros podem testar o mesmo | o resultado deixa de depender de uma só pessoa.
+- Porque os cientistas nunca se enganam | enganam-se, e é por isso que se repete.
+- Porque os cientistas não têm opiniões | têm, mas o método corrige-as.
+- Porque a maioria tem sempre razão | não é uma votação: é um teste que qualquer um pode repetir.
+= Para Popper, a objetividade não está na cabeça do cientista. Está na crítica que os outros podem fazer.
+@ m19 c-fil-cosmo-teleo
+? 1 Encontras um relógio na praia e pensas: alguém o fez. Paley usa esta ideia para falar de quê?
++ Da natureza, que parece ter um fim | olhos, asas e mãos servem para alguma coisa, como as peças do relógio.
+- Da origem dos relógios | o relógio é só a comparação.
+- Da teoria da evolução | essa veio depois e dá outra explicação.
+- Da impossibilidade de conhecermos Deus | Paley pensa que a natureza o mostra.
+= É um argumento por analogia: vale tanto quanto a natureza se parecer mesmo com um relógio. Foi aí que Hume atacou.
+@ m23 c-fil-realismo
+? 1 Ninguém vê um eletrão a olho nu, mas a teoria dos eletrões faz funcionar o teu telemóvel. O que diz um realista?
++ Que a teoria acerta porque eles existem | se não existissem, tanto acerto seria um milagre.
+- Que os eletrões são só uma maneira útil de fazer contas | é o que diz o instrumentalista.
+- Que só existe o que se vê | o realista aceita entidades que não se veem.
+- Que a teoria está provada para sempre | diz que é aproximadamente verdadeira, e pode ser corrigida.
+= As duas posições usam o mesmo telemóvel. Discutem o que o bom funcionamento nos autoriza a dizer sobre o mundo.
+@ m31 c-fil-tecnologia
+? 1 «As redes sociais não são boas nem más: depende de como as usas.» Que tese é esta?
++ A da neutralidade da tecnologia | a culpa ou o mérito é só de quem usa.
+- A do princípio da precaução | esse pede prudência quando há risco de dano grave.
+- A do capitalismo de vigilância | essa fala do lucro feito com os nossos dados.
+- A da responsabilidade de Jonas | Jonas pensa no que deixamos às gerações futuras.
+= Experimenta responder-lhe: uma aplicação desenhada para não a largares deixa-te usá-la «como quiseres»?
+@ m25 c-fil-virtudes-cuidado
+? 1 Para Aristóteles, como é que alguém se torna uma pessoa justa?
++ A praticar ações justas até ser um hábito | como se aprende a tocar um instrumento.
+- A nascer com esse talento | nascemos com a capacidade, não com a virtude feita.
+- A decorar regras | saber a regra não chega para agir bem.
+- A calcular as consequências de cada ação | isso é mais próximo do utilitarismo.
+= A pergunta das virtudes não é «o que devo fazer agora?», é «que pessoa me estou a tornar?».
+@ m26 c-fil-aristoteles-felic
+? 1 Alguém ganha a lotaria e passa uma semana muito contente. Aristóteles diria que é feliz?
++ Não: a felicidade é uma vida inteira bem vivida | «uma andorinha não faz a primavera».
+- Sim: a felicidade é sentir-se bem | isso é contentamento, que vai e vem.
+- Sim: a felicidade depende do dinheiro | os bens ajudam, mas não são a felicidade.
+- Não: a felicidade é impossível | é difícil, mas está ao alcance de quem pratica a virtude.
+= Por isso custa dizer que alguém é feliz a meio do caminho: a palavra, para ele, julga uma vida, e não um dia.
+@ m27 c-fil-liberdade-democ
+? 1 Ninguém te proíbe de ir à universidade, mas não tens dinheiro para pagar o quarto. Que liberdade tens e qual te falta?
++ Tens a negativa e falta-te a positiva | ninguém te impede, mas não consegues fazê-lo.
+- Tens a positiva e falta-te a negativa | é ao contrário.
+- Tens as duas | não consegues mesmo ir, por isso alguma coisa falta.
+- Não tens nenhuma | ninguém te impede, e isso já é uma forma de liberdade.
+= Negativa: «quem me impede?» Positiva: «consigo mesmo?» Muitas discussões políticas são sobre qual das duas conta mais.
+@ m29 c-fil-arte-moral
+? 1 Um filme excelente mostra um assassino com simpatia. «É um mau filme, porque é imoral.» Quem diria isto?
++ Um moralista radical, como Tolstói | julga o valor da arte pelo valor moral.
+- Um autonomista radical, como Wilde | diria que a moral não entra na conversa.
+- Alguém que só olha para a técnica | falaria da imagem e do som.
+- Ninguém: um filme não se avalia moralmente | há várias posições que o fazem.
+= Separa duas perguntas: o filme mostra o mal, ou recomenda-o? Mostrar não é aprovar.
+@ m2 c-fil-validade
+? 3 Um argumento tem premissas verdadeiras e conclusão verdadeira. O que se pode dizer da validade dele?
++ Nada, só com isso | pode ser válido ou não: falta ver se a conclusão se segue das premissas.
+- Que é válido, porque tudo nele é verdade | «Lisboa é em Portugal; logo, 2 + 2 = 4» tem tudo verdadeiro e não é válido.
+- Que é sólido | para ser sólido, tem primeiro de ser válido.
+- Que é inválido, porque não prova nada de novo | dizer algo novo não faz parte da validade.
+= Só uma combinação decide sem mais conversa: premissas verdadeiras e conclusão falsa. Nesse caso, é inválido.
+@ m10 c-fil-criticos-rawls
+? 3 Um professor dá mais tempo de apoio aos alunos com mais dificuldades, mesmo que os melhores aprendam um pouco menos. Que princípio de Rawls o justifica, e em que condição?
++ O da diferença, se quem está pior ficar melhor assim | é a condição que torna justa uma desigualdade.
+- O da liberdade, porque cada aluno é livre de estudar | as liberdades básicas não estão em causa.
+- O da utilidade, se a média das notas da turma subir | esse é o critério de Mill, e não protege os piores.
+- O da titularidade, se todos os alunos tiverem pago o mesmo | essa é a teoria de Nozick.
+= O princípio da diferença não manda igualar tudo. Aceita desigualdades que melhorem a vida de quem está pior.
+@ m16 c-fil-conjeturas
+? 3 Uma teoria prevê que um planeta passa num certo ponto. Não passa. O autor diz: «Há uma lua invisível que o desviou, e que nunca se poderá detetar.» O que diria Popper?
++ Que é uma hipótese ad hoc: salva a teoria sem se poder testar | a lua foi inventada de forma a ninguém a poder negar.
+- Que é uma boa conjetura, porque explica o desvio | explicar não chega: tem de se arriscar a falhar.
+- Que a teoria ficou corroborada | falhou o teste, e isso é o contrário de o ter passado.
+- Que a teoria deve ser abandonada sem mais discussão | podia salvar-se com uma hipótese que se pudesse testar.
+= Foi assim que se descobriu Neptuno: um desvio, uma hipótese… mas essa dizia para onde apontar o telescópio.
+@ m27 c-fil-liberdade-democ
+E 3 Numa turma, 20 alunos votam para que os outros 5 façam sempre a limpeza. Foi uma votação livre. É democrático? Responde com uma ideia de Mill.
+m A maioria decidiu, mas isso não chega. Mill chama a isto tirania da maioria: usar o voto para prejudicar uma minoria. Uma democracia precisa de limites que protejam cada pessoa, mesmo contra a vontade dos outros. Uma decisão justa repartia o trabalho por todos.
+c Tirania da maioria | tirania, maioria
+c Votar não chega: há direitos ou limites | limite, direito, proteg, minoria, nao chega, nao basta
+c Dá uma alternativa ou uma razão de justiça | todos, repart, justo, injust, rodar, igual, prejudic, dano
+= Contar votos é uma maneira de decidir. A pergunta de Mill vem antes: sobre que coisas é que a maioria tem o direito de decidir?
+@ m11 c-fil-animais
+E 3 Um dono trata bem o cão «porque quem maltrata cães acaba por maltratar pessoas». Que filósofo pensa assim, e o que falta nesta razão, segundo Singer?
+m É a posição de Kant: só temos deveres indiretos para com os animais, porque a crueldade nos endurece. Para Singer, falta o principal: o cão sofre, e o interesse dele em não sofrer conta por si mesmo, ainda que ninguém mais seja prejudicado.
+c Kant e os deveres indiretos | kant, indiret
+c O sofrimento do próprio cão conta | sofr, dor, interesse, sente
+c Conta por si, e não por causa das pessoas | por si, proprio, diretamente, independente, mesmo que, ainda que
+= Um teste: se ninguém soubesse e o dono nunca fosse cruel com pessoas, continuava a ser errado? Kant hesita; Singer não.

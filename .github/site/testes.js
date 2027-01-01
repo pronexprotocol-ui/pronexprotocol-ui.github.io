@@ -30,9 +30,16 @@ const precos = [
     p.on('pageerror', e => erros.push(`${pg} ${w} ${tema}: erro JS ${e.message}`));
     p.on('console', m => { if (m.type() === 'error') erros.push(`${pg} ${w} ${tema}: consola ${m.text().slice(0, 160)}`); });
     p.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400 && !pg.includes('404')) erros.push(`${pg}: ${r.status()} ${r.url()}`); });
+    await p.addInitScript(t => localStorage.setItem('pronex-tema-comum', t === 'dark' ? 'escuro' : 'claro'), tema);   // a página segue a escolha da pessoa, e não só a do aparelho
     await p.goto(`${base}/${pg}`, { waitUntil: 'networkidle' });
     const larg = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (larg > 1) erros.push(`${pg} ${w}: página ${larg}px mais larga que o ecrã`);
+    // 9.16: um botão tem de se distinguir do que está por trás (no tema escuro, três botões escuros estavam sobre a página escura)
+    if (w === 1440) (await p.evaluate(() => {
+      const C = s => { const m = (s.match(/[\d.]+/g) || [0, 0, 0, 0]).map(Number); return m.length < 4 ? [...m, 1] : m; }, lum = c => { const f = c.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+      const fundo = e => { let c = [255, 255, 255]; const P = []; for (let x = e; x; x = x.parentElement) P.unshift(x); P.forEach(x => { const k = C(getComputedStyle(x).backgroundColor); if (k[3] > 0) c = c.map((v, i) => v * (1 - k[3]) + k[i] * k[3]); }); return lum(c); };
+      return [...document.querySelectorAll('.pxb1')].filter(e => e.offsetWidth && !getComputedStyle(e).boxShadow.includes('inset')).filter(e => { const x = fundo(e), y = fundo(e.parentElement); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05) < 1.1; }).map(e => e.textContent.trim().slice(0, 40));
+    })).forEach(x => erros.push(`${pg} ${tema}: o botão «${x}» não se distingue do fundo`));
     if (!pg.includes('404') && !(await p.evaluate(() => window.PRONEX_OK))) erros.push(`${pg} ${w}: script.js não terminou`);
     await c.close();
   }

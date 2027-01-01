@@ -212,7 +212,7 @@ Object.assign(Loja, (function () {
   const porLerSala = sid => { const u = ultimaSala(sid); return !!u.em && u.uid !== DB.eu && u.em > desde(sid); };
   // Quantas por ler: um número, quando as mensagens já aqui estão; -1 quando só se sabe que há.
   function nPorLerSala(sid) { if (!porLerSala(sid)) return 0; const t = desde(sid), l = msgsSala(sid), n = l.filter(m => m.em > t && m.uid !== DB.eu).length; return n && l[0].em <= t || n && !nuvem() ? n : -1; }
-  const salasPorLer = () => salas().filter(s => s.tipo !== 'ca' && porLerSala(s.id)).length;   // as conversas abertas não contam para o número do menu: há sempre alguém a escrever lá
+  const salasPorLer = () => salas().filter(s => s.tipo !== 'ca' && !Loja.muda(s.id) && porLerSala(s.id)).length;   // as conversas abertas não contam para o número do menu: há sempre alguém a escrever lá
   function marcarLidaSala(sid) {
     const u = ultimaSala(sid); if (!u.em || lidaSala(sid) >= u.em) return;
     if (!DB.lidas[DB.eu]) DB.lidas[DB.eu] = {}; DB.lidas[DB.eu][sid] = u.em; gravar();

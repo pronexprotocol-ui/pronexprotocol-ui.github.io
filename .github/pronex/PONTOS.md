@@ -1,13 +1,22 @@
-# Pronex_Study · como funcionam os pontos, ligas e rankings
+# PRONEX · como funcionam os pontos, as ligas e os rankings de Estudar
 
-Documento de referência para continuar o desenvolvimento (versão 1.19.0, 8 nov 2026).
-O código está todo em `pronex_study/index.html`; as regras do servidor em `.github/pronex/regras/firestore.rules`;
-as tarefas automáticas em `.github/pronex/*.mjs` e `.github/workflows/pronex-*.yml`.
+Revisto a 1-1-2027, na 9.16. Onde está cada parte:
+
+| Parte | Ficheiro |
+|---|---|
+| Histórico dos dias, envio para a conta e perfil público | `pronex_study/js/03-nucleo.js` |
+| Registo de uma resposta das matérias | `pronex_study/js/disciplinas.js` |
+| Missões do dia (`missionsFor`) | `pronex_study/js/04-ecras.js` |
+| XP a partir do histórico (`ledger`), nível, ligas, rankings, «Os teus pontos» e carteira (`X16`) | `pronex_study/js/10-pontos-ligas.js` |
+| Regras do servidor | `.github/pronex/regras/firestore.rules` |
+| Fecho da semana e prémios | `.github/pronex/ligas.mjs` e `.github/workflows/pronex-ligas.yml` |
+
+Edita-se em `pronex_study/` e nunca em `pronex/`, que é a cópia publicada (`node fonte/_nao-publicar/espelho.mjs`).
 
 ## 1. Do exercício ao XP
 
 1. Responder chama `record(t, n, g, modo)`.
-   - Se o exercício já foi feito neste dispositivo (`st.seen`) ou já foi acertado noutro (histórico da conta, 8.3), conta como repetido (`rt: 1`) e vale 0 XP.
+   - Se o exercício já foi feito neste aparelho (`st.seen`) ou já foi acertado noutro (histórico da conta, 8.3), conta como repetido (`rt: 1`) e vale 0 XP.
 2. O item `{ts, t, tn, tema, q, esc, cert, ok, mode, rt?}` entra em `HIST` no dia de hoje (data do telemóvel).
 3. `persistDay` → `putDay` grava em `data/users/{uid}/dia_AAAA-MM-DD` com `arrayUnion`.
    - Junta ao que já está no servidor; nunca substitui.
@@ -50,7 +59,7 @@ Erros:
 - Se a escrita for recusada, a app tenta outra vez sem `top` e guarda o motivo em `window.SYNC_ERR`.
 - O ranking mostra o aviso «Os pontos não estão a chegar ao ranking», com o motivo.
 
-## 3. Rankings (separador Ranking da Comunidade)
+## 3. Rankings (em Perfil, «Ranking da semana»)
 
 Fonte: `PERFIS`, que junta duas consultas:
 - `perfis` ordenados por `xp` (300 primeiros)
@@ -72,24 +81,23 @@ Ficam de fora: sem `nick`, `ranking: false` ou `banned: true`.
 
 ## 4. Ligas (`.github/pronex/ligas.mjs`, todos os dias às 00:07 UTC)
 
-- 5 ligas: Bronze, Prata, Ouro, Safira, Diamante. Grupos de até 12 alunos da mesma liga.
+- 5 ligas: Bronze, Prata, Ouro, Safira, Diamante. Grupos de até 12 pessoas da mesma liga.
 - Na primeira execução de cada semana (segunda-feira de Lisboa, `semanaDe`) fecha a semana anterior.
 - O XP da semana que acabou é `wxp` se `wk === semana`; senão `pwxp` se `pwk === semana`; senão 0.
 - Em cada grupo sobem os 1–3 primeiros (só se tiverem XP > 0 e estiverem ativos, +15 moedas) e descem os 1–3 últimos.
-- Pódio da turma: 30, 20 e 10 moedas, com medalha de ouro, prata e bronze.
+- Os três com mais XP da semana, entre todas as pessoas: 30, 20 e 10 moedas, com medalha de ouro, prata e bronze.
 - Os prémios vão para `premios/{uid}` e não se repetem para a mesma semana e motivo.
 - Nos outros dias só junta alunos novos e tira contas apagadas.
 - Resultado guardado em `config/ligas`: `semana`, `grupos`, `tierDe`, `anterior`.
 
 ## 5. Moedas e baús
 
-- Ficam só no telemóvel (localStorage): `x12-chest`, `x12-spent`, `x12-top`.
+- Guardam-se no aparelho (`x12-chest`, `x12-spent`, `x12-top`) e na conta (`data/users/{uid}/loja`, desde a 1.21).
 - Moedas ganhas:
   - +10 por dia com o objetivo cumprido; senão +3 com 5 ou mais exercícios novos.
   - Baús abertos.
   - Prémios das ligas copiados de `premios/{uid}`.
 - Baús: recordes de sequência de 3, 7, 14, 30, 60 e 100 dias.
-- Desde a 1.21, as moedas gastas, os baús e as compras ficam na conta (`data/users/{uid}/loja`).
 
 ## 6. Duelos e salas
 
@@ -109,7 +117,7 @@ Ficam de fora: sem `nick`, `ranking: false` ou `banned: true`.
 - O chat do grupo está em `canais/{g_código}/msgs`.
 - Grupos apagados e grupos antigos de código curto são fechados e limpos por `limpeza.mjs`.
 
-## 8. Pontos abertos (revistos a 24-12-2026, na 8.3)
+## 8. Pontos abertos
 
 Já resolvidos: as moedas e os baús ficam na conta (`data/users/{uid}/loja`, 1.21); nos duelos os dois jogadores recebem os mesmos números; um exercício já acertado noutro aparelho conta como repetido (8.3).
 
@@ -123,4 +131,4 @@ Já resolvidos: as moedas e os baús ficam na conta (`data/users/{uid}/loja`, 1.
 - Tarefas: `.github/pronex/teste-tarefas.mjs`
 - App: `.github/pronex/app/e2e.mjs` e `entrada-iphone.mjs`
 
-Correm no GitHub Actions («Pronex_Study · testes») com o Firebase simulado, em cada alteração.
+Correm no GitHub Actions («Pronex_Study · testes») com o Firebase simulado, em cada versão.

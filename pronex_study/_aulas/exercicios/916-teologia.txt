@@ -1,0 +1,264 @@
+// 9.16 · Teologia: uma pergunta de entrada, uma difícil ou uma resposta escrita onde faltavam. Cada posição aparece com o nome de quem a defende
+@ m1 c-autoridade
+? 1 Para a Reforma, um credo antigo pode ser corrigido pela Bíblia, mas a Bíblia não é corrigida por um credo. Como se chama esta ideia?
++ Sola Scriptura | a Escritura é a norma que julga as outras.
+- Magistério | é a autoridade de ensino da Igreja Católica.
+- Livre-arbítrio | trata da liberdade da vontade.
+- Sucessão apostólica | liga os bispos de hoje aos apóstolos.
+= Não quer dizer que os credos não contam. Quer dizer que estão num degrau abaixo.
+@ m15 c-cruz
+E 2 Explica a uma pessoa que nunca entrou numa igreja porque é que os cristãos dizem que a cruz foi uma vitória, se Jesus morreu nela. Usa o nome de uma teoria.
+m À vista, a cruz é uma derrota: um homem é condenado e morto. Para os cristãos, a morte não teve a última palavra, porque acreditam na ressurreição. A teoria Christus Victor, ligada a Gustaf Aulén, diz que Cristo enfrentou ali o pecado, a morte e o mal e os venceu. Outras teorias, como a da substituição penal, olham para a mesma cruz e sublinham a culpa que foi perdoada.
+c Parece uma derrota, mas lê-se com a ressurreição | ressurrei, ultima palavra, derrota, ressuscit
+c Christus Victor, ou outra teoria com nome | christus victor, aulen, abelardo, anselmo, substitui, resgate, influencia moral
+c Diz o que foi vencido ou perdoado | pecado, morte, mal, culpa, amor
+= Explicar a quem está de fora é um bom teste: se só consegues dizê-lo com palavras de dentro, ainda não está claro.
+@ m21 c-reforma
+? 1 O que fez Lutero a 31 de outubro de 1517?
++ Publicou 95 teses contra as indulgências | é a data que se usa para marcar o começo da Reforma.
+- Fundou a Igreja Anglicana, em Inglaterra | essa separação deu-se em 1534, com Henrique VIII.
+- Convocou o Concílio de Trento | foi a resposta católica, a partir de 1545.
+- Traduziu a Bíblia inteira para alemão | só publicou a tradução completa em 1534.
+= As teses eram um convite a debater. Foi a imprensa que fez delas um acontecimento em toda a Alemanha.
+@ m22 c-protestantismo
+E 2 Um colega diz: «Os protestantes são todos iguais.» Responde-lhe com duas famílias diferentes e uma diferença concreta entre elas.
+m Não são. Os luteranos nasceram com Lutero, no século XVI, e batizam crianças. Os batistas surgiram no século XVII e batizam só quem já pode dizer que crê. Têm em comum a autoridade da Bíblia e a salvação pela graça, recebida pela fé, mas organizam as igrejas de maneira diferente.
+c Nomeia duas famílias | luteran, batista, anglican, metodist, pentecost, presbiter, reformad, calvin, menonita
+c Uma diferença concreta | batiz, crianca, espirito, linguas, bispo, organiza, estado, culto, origem, seculo
+c Diz o que têm em comum | comum, biblia, graca, fe, escritura, reforma
+= Uma boa resposta a «são todos iguais» não é «não». É um exemplo que o mostre.
+@ m31 c-cosmovisao
+E 2 Uma pessoa sobrevive a um acidente grave. O que diria um teísta, um deísta e um ateu sobre o que aconteceu?
+m O teísta podia agradecer a Deus, porque acredita num Deus que age no mundo. O deísta diria que Deus criou as leis da natureza, mas não interveio naquele momento. O ateu explicaria com o cinto, os médicos e a sorte, porque não acredita que Deus exista. Os três viram o mesmo acidente.
+c Teísta: Deus age | teis, age, agrad, interv, cuid
+c Deísta: Deus não intervém | deis, nao interv, leis da natureza, criou
+c Ateu: explicação sem Deus | ateu, sem deus, sorte, medic, cinto, acaso, nao existe
+= Uma cosmovisão não muda os factos. Muda a história que contamos com eles.
+@ m31 c-vida-publica
+E 2 Uma igreja quer que a câmara proíba outra religião de abrir um local de culto no bairro. Avalia o pedido, usando a lei portuguesa e um princípio cristão.
+m A Constituição, no artigo 41.º, garante a liberdade de religião e de culto a todos, e a câmara não pode proibir um culto por ser de outra religião. Do lado cristão, fazer aos outros o que queremos que nos façam pede que se defenda para os outros a liberdade que queremos para nós. A igreja pode discordar e falar da sua fé, mas não pode pedir ao Estado que cale os outros.
+c Liberdade de religião na lei | 41, constituicao, liberdade de religiao, liberdade religiosa, lei
+c Vale para todos, não só para os próprios | todos, outros, tambem, igual
+c Princípio cristão: tratar os outros como queremos ser tratados, dignidade | que nos facam, faz aos outros, dignidade, proximo, amor, respeit
+= As minorias evangélicas portuguesas conhecem bem o outro lado desta história: durante o Estado Novo, foram elas a ver a sua liberdade limitada.
+@ m9 x-santidade
+? 3 Uma igreja diz aos jovens que usar calças de ganga é pecado. Outra diz que, como a salvação é pela graça, ninguém tem de mudar de vida. Que erros são estes?
++ Legalismo e, na segunda, licenciosidade | uma acrescenta regras humanas; a outra usa a graça como desculpa.
+- Licenciosidade na primeira e legalismo na segunda | é ao contrário.
+- Legalismo nas duas | a segunda tira exigências em vez de as acrescentar.
+- Nenhum: são duas maneiras certas de viver a santidade | Cl 2.20-23 e Gl 5.13 criticam uma e outra.
+= Os dois desvios têm a mesma raiz: olham para uma lista de regras, para a cumprir ou para a deitar fora, e deixam de olhar para o carácter.
+@ m10 x-pentecostal
+? 3 Uma paróquia católica tem um grupo de oração onde se fala em línguas. Ninguém saiu da Igreja Católica. Como se classifica este movimento?
++ Renovação carismática | vive os dons dentro de uma igreja histórica.
+- Pentecostalismo clássico | formou igrejas próprias, como as Assembleias de Deus.
+- Neopentecostalismo | surgiu mais tarde, com igrejas e ênfases próprias.
+- Movimento de santidade | é do século XIX e não se define pelas línguas.
+= Para os distinguir, faz duas perguntas: quando nasceu e em que igreja ficou?
+@ m10 x-ad-origens
+E 2 Alguém cita um documento das Assemblies of God dos Estados Unidos e diz: «É isto que a CADP ensina.» Explica o erro e diz o que devia ter feito.
+m As Assembleias de Deus de cada país são autónomas e têm declarações de fé próprias. Partilham a origem e muitas convicções, mas um texto americano só compromete a igreja americana. Para saber o que a CADP confessa, devia ler a Declaração de Fé da CADP e citá-la.
+c São igrejas autónomas | autonom, independent, cada pais, proprias
+c Têm declarações próprias e não se atribui a uma o que diz a outra | declarac, propria, nao se pode atribuir, so compromete, diferente
+c Ir à fonte certa: a Declaração da CADP | ler a declaracao, fonte, cadp, citar, consultar
+= É a mesma regra que se usa em História: uma fonte só prova aquilo de que fala.
+@ m12 x-metodos
+? 1 Vais estudar uma carta de Paulo. Qual é a primeira pergunta do método histórico-gramatical?
++ O que quis ele dizer a quem a leu? | o sentido começa em quem escreveu e em quem recebeu.
+- O que sinto ao ler isto? | pode vir depois, mas não é por aí que se começa.
+- Que palavra aparece mais vezes na carta? | ajuda, mas não chega para dar o sentido.
+- Que número esconde o texto? | o método não procura mensagens cifradas.
+= Aplicar o texto à vida é o último passo. Quem começa por aí costuma encontrar no texto o que já pensava.
+@ m13 x-aliancas
+? 1 Que sinal liga a Bíblia à aliança com Noé?
++ O arco-íris | em Génesis 9, lembra a promessa de não voltar a destruir a terra com um dilúvio.
+- A circuncisão | é o sinal da aliança com Abraão.
+- O sábado | é o sinal da aliança do Sinai.
+- O cálice | na Última Ceia, liga-se à nova aliança.
+= Cada aliança tem uma promessa e um sinal que a faz lembrar. Aprende-as aos pares.
+? 3 Uma igreja batiza bebés porque «a aliança continua e o batismo tomou o lugar da circuncisão». Que sistema está por trás deste argumento?
++ A teologia da aliança | sublinha a continuidade entre Israel e a Igreja.
+- O dispensacionalismo | distingue fortemente Israel e a Igreja.
+- A teologia da prosperidade | trata de bens e bênçãos, e não do batismo.
+- A cristologia do Logos | fala de quem é Cristo.
+= Nem todos os que seguem a teologia da aliança batizam bebés: há batistas reformados. Mas quem os batiza nas igrejas reformadas argumenta assim.
+@ m18 x-batismo-esp
+? 3 Em Atos 8, os samaritanos creem e são batizados, e só depois recebem o Espírito. Como lê este texto James Dunn, que não segue a leitura pentecostal?
++ A conversão ainda não estava completa | por isso não há um segundo momento separado da conversão.
+- Mostra uma segunda experiência, distinta da conversão | é a leitura pentecostal clássica.
+- Mostra que os dons acabaram com os apóstolos | é o argumento cessacionista, e não o de Dunn.
+- Mostra que o Espírito é dado pelo sacramento | aproxima-se da leitura católica.
+= Ninguém discute o que o texto conta. Discute-se se o que aconteceu ali é regra para todos ou um caso especial.
+@ m18 x-cadp6
+? 1 O que é a glossolalia?
++ Falar em línguas | em contexto religioso, sem que sejam línguas que se aprenderam.
+- Traduzir um texto antigo | isso é trabalho de tradutor.
+- Ler a Bíblia em voz alta | não tem nome especial.
+- Estudar a origem das palavras | chama-se etimologia.
+= Vem do grego «glōssa», língua, e «laliá», fala. Quando se afirma que é uma língua humana verdadeira, usa-se a palavra xenolalia.
+@ m19 x-dons
+? 3 Um pregador tem dons impressionantes, mas humilha quem trabalha com ele. O que ensina 1 Coríntios 13 sobre este caso?
++ Sem amor, os dons não valem nada | a maturidade vê-se no carácter.
+- Os dons provam que ele é maduro | em Corinto havia muitos dons e muita imaturidade.
+- Os dons desaparecem quando alguém peca | o texto não diz isso.
+- O amor é um dos nove dons | Paulo chama-lhe o caminho ainda melhor, e não um dom da lista.
+= O dom diz o que alguém consegue fazer. O fruto diz quem essa pessoa é.
+@ m18 x-lucas-atos
+? 3 Um autor escreve: «Lucas mostra o Espírito a dar poder para testemunhar. Não o leiam com os óculos de Paulo.» Quem defende isto?
++ Robert Menzies | fala do «Espírito de profecia» em Lucas.
+- James Dunn | liga o dom do Espírito à conversão, em Lucas como em Paulo.
+- Benjamin Warfield | defendeu que os dons de sinal cessaram.
+- Leon Morris | é conhecido pelo debate sobre a propiciação.
+= A pergunta de fundo é de método: cada autor bíblico pode ter a sua voz, ou devem ler-se todos de uma só vez?
+@ m18 x-pneuma-comp
+? 1 Paulo, João e Lucas falam do Espírito Santo. Qual deles lhe chama Paráclito?
++ João | a palavra quer dizer defensor, ou o que está ao lado para ajudar.
+- Lucas | sublinha sobretudo o poder para testemunhar.
+- Paulo | fala do Espírito que dá vida e distribui dons.
+- Nenhum deles | a palavra aparece nos capítulos 14 a 16 de João.
+= Uma palavra para cada um ajuda a começar: João, defensor; Lucas, poder; Paulo, vida.
+@ m24 x-cadp-3a5
+? 1 A Ceia do Senhor recorda que acontecimento?
++ A morte de Jesus | «fazei isto em memória de mim» (Lucas 22.19).
+- O nascimento de Jesus | esse celebra-se no Natal.
+- O batismo de Jesus | deu-se no rio Jordão, antes do ministério.
+- A criação do mundo | não é o tema da Ceia.
+= O ponto 5 da Declaração de Fé da CADP diz que a Ceia é memorial da morte, da ressurreição e da segunda vinda.
+? 3 O ponto 3 da CADP fala de «Salvação eterna» e o ponto 12 diz que se pode perder a salvação. Qual destas leituras junta os dois sem apagar nenhum?
++ É eterna em si, e conserva-a quem permanece na fé | um ponto fala da dádiva e o outro, da pessoa.
+- Os pontos contradizem-se, e por isso só o ponto 3 conta | apaga o ponto 12.
+- A salvação só dura até ao primeiro pecado | nenhum dos dois pontos o diz.
+- A salvação nunca se perde, façamos o que fizermos | é a posição calvinista, e contraria o ponto 12.
+= Antes de dizeres que um texto se contradiz, procura a leitura em que as duas frases cabem. Só depois de falhares é que tens uma contradição.
+@ m25 x-cadp-8a14
+? 3 Num trabalho, um aluno escreve: «A CADP rejeita o aniquilacionismo no ponto 9.» O que deve o professor responder?
++ Que o ponto não toma essa posição | não se põe num texto o que lá não está.
+- Que está certo, porque morte eterna só tem um sentido | há mais do que uma leitura, e o ponto não escolhe.
+- Que a CADP defende o aniquilacionismo | o ponto também não diz isso.
+- Que o ponto 9 trata de outro assunto | trata mesmo da morte eterna.
+= Citar bem é dizer três coisas separadas: o que o texto afirma, o que se pode concluir e o que ele deixa em aberto.
+@ m16 x-espiritual
+? 1 Na tradição evangélica, o que são os anjos?
++ Seres criados que servem Deus | Hebreus 1.14 chama-lhes espíritos ao serviço de Deus.
+- Pessoas boas que morreram | a Bíblia não ensina que os mortos se tornam anjos.
+- Deuses mais pequenos | seria politeísmo.
+- Símbolos do bem, sem existência própria | há quem o defenda, mas não é esta tradição.
+= A palavra grega «ángelos» quer dizer mensageiro. Diz mais sobre o que fazem do que sobre o que são.
+@ m27 x-hebraico
+? 3 Qādaš quer dizer «ser santo» e qiddēš quer dizer «santificar». A raiz é a mesma. O que mudou?
++ O binyan: passou do Qal para o Piel | o padrão do verbo muda o sentido da raiz.
+- O tempo: passou do presente para o passado | o hebraico marca sobretudo o aspeto, e não é isso que muda aqui.
+- O género: passou do masculino para o feminino | as duas formas são masculinas.
+- A língua: a segunda é aramaica | as duas são hebraicas.
+= Três consoantes dão a ideia; o padrão diz o que se faz com ela. Em português, temos algo parecido em «claro» e «aclarar».
+@ m27 x-aramaico
+? 3 Encontras a palavra malkāʾ, «o rei», num texto do Antigo Testamento. Como sabes que é aramaico, e não hebraico?
++ O artigo está no fim da palavra | em hebraico viria antes: hammelek.
+- A palavra tem um m no princípio | muitas palavras hebraicas também têm.
+- O aramaico não tem consoantes | tem, como o hebraico.
+- O Antigo Testamento só usa aramaico nos Salmos | usa-o sobretudo em Daniel e em Esdras.
+= Outro sinal é «bar», filho, em vez do hebraico «bēn». Está no nome Bartolomeu: filho de Tolmai.
+@ m28 x-grego
+? 3 Um pregador diz: «O verbo está no aoristo, por isso aconteceu uma só vez e para sempre.» O que há de errado?
++ O aoristo mostra a ação como um todo, sem dizer quanto durou | é o contexto que diz se foi uma vez só.
+- O aoristo indica uma ação que se repete | isso é mais próprio do presente e do imperfeito.
+- O grego do Novo Testamento não tem aoristo | é até muito frequente.
+- O aoristo só se usa para o futuro | usa-se sobretudo para o passado.
+= Há um exemplo claro: em João 2.20, diz-se que o templo «foi construído» em 46 anos, e o verbo está no aoristo.
+@ m28 x-falacias
+? 1 Para saber o que uma palavra quer dizer num versículo, o que conta mais?
++ O uso dela naquela frase | o sentido nasce do contexto.
+- A origem da palavra, séculos antes | as palavras mudam de sentido.
+- Todos os sentidos do dicionário ao mesmo tempo | numa frase, costuma valer um só.
+- O som da palavra | não dá o sentido.
+= Em português é igual: quem diz «banco» pode estar a falar de dinheiro ou de descansar. É a frase que decide.
+@ m29 x-concilios
+? 3 Dizer que Cristo tem uma só vontade parecia uma maneira simples de o manter unido. Porque foi a ideia rejeitada em 681?
++ Porque lhe faltava uma vontade humana | o concílio afirmou duas vontades, em harmonia.
+- Porque Cristo não teria vontade nenhuma | ninguém o defendia ali.
+- Porque negava que Cristo fosse Deus | esse era o erro de Ário, tratado em 325.
+- Porque fazia de Cristo duas pessoas | esse é o erro atribuído a Nestório.
+= A regra que os concílios repetem: tudo o que é humano foi assumido, menos o pecado. Se faltar uma parte, Cristo deixa de ser um de nós.
+@ m29 x-erros
+? 1 Queres saber em que acredita um grupo religioso que não conheces. Onde começas?
++ Nos textos do próprio grupo | é a fonte mais justa.
+- Nos vídeos de quem o critica | podem ajudar depois, mas não para começar.
+- No que se diz na rua | é muitas vezes um resumo errado.
+- Num só ex-membro | conta uma experiência, não a doutrina toda.
+= Um bom teste: uma pessoa do grupo lia o teu resumo e dizia «sim, é isto que eu creio»?
+? 3 Alguém afirma: «Jesus era só um homem, e Deus adotou-o como filho no batismo.» Que nome tem esta ideia, e que texto de João levanta o problema?
++ Adocionismo; João 1.1,14: o Verbo já era Deus e fez-se carne | o Filho existe antes do batismo.
+- Arianismo; João 11.35: «Jesus chorou» | Ário via o Filho como criatura, e este texto fala de outra coisa.
+- Docetismo; João 19.34: saiu sangue e água | o docetismo nega o corpo verdadeiro, e não a divindade.
+- Universalismo; João 3.16 | trata de quem é salvo.
+= Cada erro antigo protege uma verdade e perde outra. Este protege a humanidade de Jesus e perde o resto.
+@ m30 x-milenio
+? 1 De que livro da Bíblia vem a expressão «mil anos», que dá nome ao milénio?
++ Apocalipse | no capítulo 20.
+- Génesis | conta os começos.
+- Salmos | o Salmo 90 compara mil anos a um dia, mas não fala deste reinado.
+- Atos | conta os primeiros anos da Igreja.
+= Pré-, pós- e amilenismo leem o mesmo capítulo. Divergem em duas coisas: se os mil anos são literais e se Cristo volta antes ou depois deles.
+@ m33 x-obreiro
+? 3 Uma igreja recolhe dinheiro para ajudar outra cidade. Paulo manda vários homens de confiança acompanhá-lo (2Co 8). O que se pratica hoje com a mesma ideia?
++ Duas pessoas a contar as ofertas e contas mostradas à igreja | evita a suspeita antes de ela nascer.
+- Só o pastor saber quanto entrou | tira a toda a gente a possibilidade de confirmar.
+- Não falar de dinheiro à igreja, para não criar problemas | o silêncio é que costuma criá-los.
+- Dar o dinheiro sem registo, porque Deus sabe | Paulo queria ser correto também diante das pessoas.
+= Prestar contas não é desconfiar de alguém. É proteger quem mexe no dinheiro e quem o dá.
+@ m33 x-etica-pastoral
+? 1 Um líder diz: «Se não fizeres o que te mando, Deus castiga-te.» O que é isto?
++ Manipulação espiritual | usa o nome de Deus para controlar uma pessoa.
+- Aconselhamento pastoral | aconselhar é ajudar a decidir, e não ameaçar.
+- Disciplina da igreja | tem etapas e procura restaurar (Mateus 18).
+- Profecia | uma profecia é avaliada pelos outros, e não serve para mandar na vida de alguém.
+= Um sinal de alarme: a pessoa fica com medo de fazer perguntas. Se te acontecer, fala com alguém de fora em quem confies.
+@ m34 x-sermao
+? 3 Um sermão parte de Filipenses 4.13, «Tudo posso naquele que me fortalece», e promete êxito nos negócios. O que lhe falta para ser expositivo?
++ Explicar o contexto: viver com pouco ou com muito | a ideia tem de sair da passagem.
+- Mais ilustrações sobre negócios | tornavam o erro mais memorável.
+- Mais versículos sobre dinheiro, para provar a ideia | passava a temático, e este continuava mal lido.
+- Um tom de voz mais forte | não muda o sentido do texto.
+= Uma boa pergunta para qualquer sermão: se o texto não existisse, o pregador dizia o mesmo?
+@ m35 x-aconselhamento
+? 3 Uma mulher conta ao pastor que o marido lhe bate. Ele diz que está arrependido e quer voltar para casa. O que deve o pastor separar?
++ O perdão da reconciliação | perdoar não obriga a voltar, e a segurança vem primeiro.
+- O pecado da doença | não é o que decide este caso.
+- A fé das obras | é outro debate.
+- A lei da igreja e a do país | um crime é sempre tratado pela lei do país.
+= Em Portugal, a violência doméstica é crime público: qualquer pessoa pode denunciar. O 800 202 148 é gratuito e atende a qualquer hora.
+@ m35 x-educacao
+? 3 Qual destes objetivos de uma aula se pode verificar no fim?
++ Contar por palavras suas a parábola do bom samaritano | vê-se se a pessoa consegue ou não.
+- Gostar mais da parábola do bom samaritano | é bom, mas não se consegue verificar numa aula.
+- Compreender o que é o amor na parábola do samaritano | é vago: como se vê que compreendeu?
+- Ouvir com atenção a história do bom samaritano | diz o que se faz na aula, e não o que se aprende.
+= Experimenta acabar a frase «no fim, a pessoa consegue…» com um verbo que se veja: contar, comparar, escolher, explicar.
+@ m36 x-ad-portugal
+? 3 Três livros dizem que um movimento começou em 1913, mas dois deles copiaram a data do primeiro. Quantas fontes independentes tens?
++ Uma | repetir não é confirmar.
+- Três | só se cada um tivesse dados próprios.
+- Duas | as duas cópias dependem da primeira.
+- Nenhuma | o primeiro livro é uma fonte, ainda que esteja sozinho.
+= Antes de contares fontes, pergunta a cada uma: onde foste buscar isto? Muitas vezes a resposta é a mesma.
+@ m39 x-investig
+? 3 Uma carta de 1930, assinada por um missionário, conta que «milhares» se converteram numa aldeia. O papel e a letra são verdadeiros. O que falta fazer?
++ A crítica interna: podia ele saber, e tinha interesse em exagerar? | um documento autêntico pode enganar-se.
+- Nada: se é autêntica, é verdadeira | autêntica quer dizer que foi mesmo ele que a escreveu.
+- Deitá-la fora, porque foi um missionário que a escreveu | o ponto de vista dele também informa.
+- A crítica externa: ver a data e o autor | essa já está feita.
+= Crítica externa: isto é o que diz ser? Crítica interna: posso acreditar no que conta? São duas perguntas, e a primeira não responde à segunda.
+@ m41 x-prova-a
+? 3 Pedem-te para comentar um ponto da Declaração de Fé da CADP. Qual destas frases perde pontos?
++ «A CADP ensina, como as igrejas americanas, que…» | atribui à CADP um texto que não é dela.
+- «O ponto 6 afirma a atualidade dos dons» | está no texto.
+- «A Declaração não define a duração da Tribulação» | é verdade, e mostra que leste bem.
+- «Outras tradições leem este texto de outra maneira» | reconhecer o debate valoriza a resposta.
+= Escreve com o texto ao lado: uma frase para o que ele diz, outra para o que se conclui e outra para o que outros defendem.
+@ m41 x-prova-b
+? 1 Um caso da prova descreve uma pessoa que sofre. Por onde deve começar a tua resposta?
++ Pelo cuidado com a pessoa e pela sua segurança | a doutrina vem depois, e ao serviço dela.
+- Pela lista de versículos que conheces | sem olhar para a pessoa, parece um sermão.
+- Pela culpa de quem sofre | acrescenta dor e costuma estar errado.
+- Pela história do dogma | não responde ao que é urgente.
+= Os amigos de Job fizeram bem durante sete dias, quando se sentaram calados ao lado dele. Estragaram tudo quando começaram a explicar.

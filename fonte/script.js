@@ -111,11 +111,11 @@
 
   // uma peça que roda ao arrastar; sozinha, dá uma volta devagar, e só enquanto está à vista
   $$('[data-gira]').forEach(c => {
-    const N = 108, f = pelicula({ tela: $('canvas', c), n: N, volta: true, perto: 12, ficheiro: k => base + 'comum/objetos/gira/' + String(k).padStart(3, '0') + '.webp' + carimbo }), POR_SI = calmo ? 0 : N / 7; let a = 0, vel = POR_SI, x0 = null, t0 = 0, quadro = 0, visto = false;
-    f.vai(0); f.pede(poupa ? .26 : 1);
+    const N = 108, f = pelicula({ tela: $('canvas', c), n: N, volta: true, perto: 12, ficheiro: k => base + 'comum/objetos/gira/' + String(k).padStart(3, '0') + '.webp' + carimbo }), POR_SI = calmo || poupa ? 0 : N / 7; let a = 0, vel = POR_SI, x0 = null, t0 = 0, quadro = 0, visto = false;
+    f.vai(0); f.pede(1 / N);   // 9.16: ao abrir vem uma imagem; as outras só quando a peça está à vista (com poupança de dados, só quando alguém lhe toca)
     const roda = t => { quadro = 0; if (!visto) return; const dt = Math.min(.05, (t - (t0 || t)) / 1000); t0 = t; if (x0 === null) { vel += (POR_SI - vel) * (1 - Math.exp(-dt * 2.4)); a += vel * dt; f.vai(a); } if (x0 !== null || Math.abs(vel) > .05) quadro = requestAnimationFrame(roda); }, anda = () => { if (!quadro && visto) { t0 = 0; quadro = requestAnimationFrame(roda); } };
-    if (window.IntersectionObserver) new IntersectionObserver(l => { visto = l[l.length - 1].isIntersecting; anda(); }).observe(c); else { visto = true; anda(); }
-    let tm = 0; c.addEventListener('pointerdown', e => { x0 = e.clientX; tm = e.timeStamp; vel = 0; try { c.setPointerCapture(e.pointerId); } catch (x) { /* dedo já levantado */ } });
+    if (window.IntersectionObserver) new IntersectionObserver(l => { visto = l[l.length - 1].isIntersecting; if (visto && !poupa) f.pede(1); anda(); }).observe(c); else { visto = true; f.pede(1); anda(); }
+    let tm = 0; c.addEventListener('pointerdown', e => { f.pede(1); x0 = e.clientX; tm = e.timeStamp; vel = 0; try { c.setPointerCapture(e.pointerId); } catch (x) { /* dedo já levantado */ } });
     c.addEventListener('pointermove', e => { if (x0 === null) return; const d = (e.clientX - x0) * N / 460, dt = Math.max(.004, (e.timeStamp - tm) / 1000); tm = e.timeStamp; x0 = e.clientX; a += d; vel = vel * .6 + Math.max(-260, Math.min(260, d / dt)) * .4; f.vai(a); });
     ['pointerup', 'pointercancel'].forEach(n => c.addEventListener(n, () => { x0 = null; anda(); }));
   });

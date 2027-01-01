@@ -1,0 +1,283 @@
+// 9.16 · explicações que só davam a tradução ou a fórmula: agora trazem a pista na frase, outro exemplo ou o erro de quem fala português
+n1-01 | Bi- quer dizer dois: bilingual, bicycle. Com três línguas, diz-se trilingual; quem fala só uma é monolingual.
+n1-07 | Look! manda olhar para o que acontece agora: is talking. Se fosse todos os dias, era «Our teacher talks to him every day».
+n1-08 | É verdade hoje e amanhã: present simple, com -s na terceira pessoa. «She is speaking three languages» queria dizer que as fala todas neste momento.
+n1-10 | This term mostra que é só por uns meses: is learning. Compara: «Rui speaks Portuguese» é para sempre, «Rui is learning Spanish» é por agora.
+n1-13 | Pergunta se dá para contar um a um: one language, two languages, logo how many. How much time, porque não se diz «two times» para falar de tempo.
+n1-14 | Advice não tem plural nem a/an. Diz-se some advice ou a piece of advice. Não o confundas com advise, com s, que é o verbo.
+n1-16 | Information não se conta: much ou any numa frase negativa. «Many informations» junta dois erros de uma vez.
+n1-17 | Homework fica sempre no singular, como luggage e furniture. Para contar, diz-se two pieces of homework ou two assignments.
+n1-18 | Few sem a muda o sentido: «a few students» são alguns; «few students» são poucos, quase nenhuns. Com incontáveis é igual: a little / little.
+n1-22d | They vem depois de dois nomes de pessoas. Troca e lê: «what matters is that the two engineers understand each other». Faz sentido, está certo.
+n2-01 | Charge é carregar; charger é o que carrega. O -er faz isto muitas vezes: print, printer; speak, speaker; open, opener.
+n2-02 | Inventa-se o que não havia (the telephone); descobre-se o que já lá estava (America, penicillin). Discover the telephone seria encontrá-lo debaixo da cama.
+n2-04 | Password junta pass e word: a palavra que deixa passar. Key é a chave de uma porta; code é um código, como o PIN.
+n2-07 | Last year está acabado: bought. Sem data, podia ser «My parents have bought me a laptop», porque interessa o portátil que tenho agora.
+n2-10 | Send, sent, sent: o d passa a t. Acontece o mesmo com spend, spent; lend, lent; build, built.
+n2-12 | Ever pergunta «alguma vez na vida», sem data: have you ever used. Se a resposta tiver data, muda-se para o past simple: «Yes, I used one last summer.»
+n2-13 | Ago conta do presente para trás e quer o past simple: took. «We have taken it two weeks ago» é um erro muito comum.
+n2-15 | Yet quer dizer «ainda não» e vai para o fim: hasn't finished his project yet. Numa afirmação usa-se already: has already finished.
+n2-17 | Off desliga, on liga: switch off, turn off, log off. Na escola ouves também «put your phones away», que é guardá-los.
+n2-18 | Com it, a partícula fica no fim: turn it up. Com um nome, tens as duas hipóteses: turn the sound up ou turn up the sound.
+n2-20 | Set up é montar e pôr a funcionar: set up a printer, set up a tent, set up a company. Nos três casos, no fim há algo pronto a usar.
+n2-21 | Log in é entrar, log out é sair. Num computador da escola, quem não sai deixa a conta aberta ao seguinte.
+n3-01 | Head é cabeça, line é linha: a linha à cabeça da notícia. O texto por baixo é the article, e quem o escreve é the journalist.
+n3-02 | Go + adjetivo mostra uma mudança: go viral, go bad (estragar-se), go mad (enlouquecer).
+n3-04 | Fake é falso de propósito: fake news, a fake ID. Wrong é errado sem querer: a wrong number.
+n3-05 | O -ist dá a pessoa: journalist, artist, scientist. O -ism dá a atividade ou a ideia: journalism, tourism.
+n3-06 | As fotografias não publicam, são publicadas: are posted. Pergunta sempre se o sujeito faz a ação ou a recebe.
+n3-07 | Um só texto, em 1992: was. Se fossem muitos: «The first messages were sent in 1992».
+n3-10 | English é singular: is. Speak é irregular: speak, spoke, spoken. O particípio é a terceira forma.
+n3-11 | O agente só aparece se interessar: «stolen by somebody» não diz nada de novo. «Stolen by my neighbour» já diria.
+n3-12 | Fast tem uma sílaba: faster. Com três, usa-se more: more expensive. «More faster» junta os dois, e está errado.
+n3-13 | Of all e in the world anunciam um superlativo. Useful tem duas sílabas e leva the most; useful não fica «usefullest».
+n3-14 | Good, better, the best. Bad, worse, the worst. São os dois que mais se usam, e os dois são irregulares.
+n3-15 | Bad, worse, the worst. Pista na frase: the antes da lacuna pede o superlativo.
+n3-16 | Cheaper than, e nunca «cheaper that» nem «cheaper of». Than só aparece em comparações; then é «depois».
+n3-18 | Boring depende de quem lê. Um facto seria «Newspapers sell fewer copies than twenty years ago»: pode ir-se ver aos números.
+n4-01 | Pocket é bolso: dinheiro para o bolso. Em inglês americano diz-se allowance.
+n4-02 | Peer é alguém igual a ti, da mesma idade ou do mesmo grupo. A pressão pode ser boa: amigos que estudam também puxam por ti.
+n4-04 | Gap é um espaço entre duas coisas: a generation gap, a gap year, a gap in the text. Nas provas, «fill the gap» é preencher a lacuna.
+n4-06 | Should dá um conselho e leva o verbo sem to: should go. Mais forte do que isso é must; mais leve, could.
+n4-09 | It's the rule: é obrigação. Num cartaz lê-se must; a conversar, ouve-se mais have to.
+n4-10 | Can, must, should e might nunca levam to. Os que levam são ought to e have to.
+n4-12 | As nuvens são a prova: going to. Sem prova, só com opinião: «I think it will rain this summer».
+n4-13 | O telefone toca e decides naquele momento: I'll answer it. «I'm going to answer it» queria dizer que já o tinhas decidido.
+n4-15 | Já está decidido: is going to study. Repara que study fica igual: depois de to vem sempre o infinitivo.
+n4-16 | I think, maybe e probably costumam trazer will. A negativa é won't, e não «willn't».
+n5-01 | Get on well with é dar-se bem. O contrário é «we don't get on». Em inglês americano, ouve-se get along.
+n5-02 | Fazer amigos é make friends, sempre no plural, mesmo que faças só um. «Do friends» é tradução à letra.
+n5-04 | Take up é começar um passatempo; give up é deixá-lo: «I took up judo and gave it up a month later.»
+n5-05 | Hang out é estar com amigos sem plano. Hang up é desligar o telefone. Muda a partícula, muda tudo.
+n5-06 | Depois de if vem o presente, mesmo a falar do futuro: if you join. O will fica do outro lado da vírgula.
+n5-07 | Unless já traz o «não» lá dentro: unless you leave = if you don't leave. «Unless you don't leave» negava duas vezes.
+n5-09 | If we win (presente), we will play (futuro). Se trocares a ordem, tira-se a vírgula: «We will play if we win».
+n5-10 | If you study, you will pass. «If you will study» é o erro a evitar: nunca will na parte do if.
+n5-11 | Had não é passado aqui: é a maneira inglesa de dizer «se tivesse». A pessoa não tem o dinheiro.
+n5-12 | I would talk é o conselho. «If I were you» usa were com I, e é das poucas vezes em que isso está certo.
+n5-14 | O amigo vive longe: lived marca a distância da realidade, e não o passado.
+n5-15 | Vira as duas partes: don't have passa a had, don't cycle passa a would cycle. O que era «não» na realidade é «sim» na imaginação.
+n5-16 | Who para pessoas, which para coisas, that para as duas. Em português é tudo «que», e por isso custa.
+n5-17 | Where porque se joga no parque: «we play there». Se fosse «the park ____ I like», era which ou that, porque gosto do parque.
+n5-19 | Whose é «cujo» e vem colado a um nome: whose mother. Não o confundas com who's, que é who is.
+n6-01 | Chuva é a causa, ficar em casa é o efeito: so. Ao contrário: «We stayed at home because it was raining».
+n6-02 | Although abre com a ideia que fazia esperar o contrário: cansada, e mesmo assim acabou. Não juntes but na segunda parte.
+n6-04 | Porque é que aprendes? Because. Em português, «porque» e «por que»; em inglês, because para responder e why para perguntar.
+n6-05 | However vem entre pontos e leva vírgula a seguir. But ficava no meio: «I like the city, but I prefer the countryside».
+n6-06 | Fecha com um pedido de resposta e o teu nome. Yours faithfully, a um amigo, soava a carta do banco.
+n6-08 | Agradecer a mensagem dele liga o teu e-mail ao anterior. «I am writing to inform you» é para formal.
+n6-11 | Truque: o nome e o sincerely andam juntos. Sem nome (Sir or Madam), faithfully; com nome (Mr Silva), sincerely.
+n6-16 | Uma opinião tem alguém que a defende: In my opinion, I think, I believe. «Students have homework» é só um facto.
+n6-18 | For instance dá um exemplo entre vários. Such as faz o mesmo, mas no meio da frase: «animals such as the lynx».
+n7-01 | Danger é perigo; en-danger-ed é posto em perigo. O lince-ibérico foi critically endangered e recuperou; o dodó é extinct.
+n7-02 | Drought lê-se «draut» e é falta de chuva. Flood é o contrário: água a mais.
+n7-04 | Re-new-able: que se pode renovar. O sol e o vento não acabam por os usarmos; o carvão e o petróleo sim.
+n7-07 | O rio já transbordou, e nada o muda: hadn't rained. O had leva tudo um passo para trás no tempo.
+n7-08 | A barragem não foi feita e os estragos aconteceram: would have caused. As duas partes falam do passado: é uma third conditional.
+n7-10 | Left earlier não aconteceu, por isso perdeu-se algo: wouldn't have missed. Na fala, ouve-se «wouldn't've».
+n7-12 | Now é a pista: o resultado é de agora, logo would be, e não «would have been».
+n7-13 | Não falas francês hoje (spoke) e perdeste-te ontem (would have understood). O if olha para o presente, e o resultado para o passado.
+n7-15 | Ten years ago de um lado, today do outro: dois tempos, condicional mista.
+n7-17 | However, but, although e whereas mudam de direção. Quando vês um, a ideia principal costuma estar a seguir.
+n8-01 | Sign é assinar; signature é a assinatura. «Subscribe» é seguir um canal ou pagar uma revista.
+n8-02 | Raise precisa de alguém que levante: raise awareness, raise money, raise your hand. Rise sobe sozinho: prices rise.
+n8-04 | Trial é um teste ou um julgamento. Clinical trial é com medicamentos; a free trial é experimentar de graça.
+n8-05 | Donate é dar, donor é quem dá, donation é o que se dá: «The donor made a donation».
+n8-06 | At the moment pede algo em curso: is being built. São três peças: is + being + particípio.
+n8-07 | Tomorrow: will be announced. O be fica igual em todas as pessoas, porque vem depois de will.
+n8-09 | Mantém o tempo: have developed passa a has been developed. Muda have para has, porque vaccine é singular.
+n8-10 | Depois de um modal, a passiva é sempre be + particípio: should be banned, can be used, must be done.
+n8-11 | Não és tu que testas: have my eyes tested. «I'm going to test my eyes» era fazê-lo sozinho, em casa.
+n8-12 | Ela não mandou roubar nada. Have + objeto + particípio serve também para o que nos fazem sem querermos.
+n8-14 | We repaired our car diria que fomos nós. We had our car repaired diz que pagámos a alguém.
+n8-15 | A ordem é fixa: have + coisa + particípio. «Have repaired the roof» já é outra coisa: present perfect.
+n8-19 | Purpose, aim e goal são quase iguais. Nas perguntas de leitura aparece «The main purpose of the text is to…».
+n9-01 | Receipt é o talão (o p não se lê: «ri-SIT»); recipe é a receita de cozinha; prescription é a do médico. Em português, chamamos receita às duas últimas.
+n9-02 | Bargain é uma pechincha e também regatear: to bargain. Sale é a época de saldos; for sale é «vende-se».
+n9-04 | Target é o alvo. Antes de escrever um anúncio, escolhe-se a target audience: quem é que queremos que compre?
+n9-05 | Segunda mão: second-hand. O contrário é brand new, novo em folha.
+n9-07 | -able quer dizer «que se pode»: affordable, drinkable, readable. I can't afford it é «não tenho dinheiro para isso».
+n9-08 | Ir- antes de r, il- antes de l, im- antes de p ou m: irresponsible, illegal, impossible. É para se dizer melhor.
+n9-09 | O sentido pede o contrário, porque escondem o preço. Os prefixos mais comuns são un-, in- e dis-; honest leva dis-.
+n9-10 | The ____ of pede um nome: popularity. Muitos adjetivos fazem-no com -ity: able, ability; similar, similarity.
+n9-11 | -less é «sem» e -ful é «com»: useless, useful; careless, careful. Uma garrafa vazia ficou sem uso.
+n9-12 | Make a complaint, make a mistake, make a decision. Do fica para tarefas: do the shopping, do your homework.
+n9-13 | Out of é «sem»: out of stock, out of time, out of money. In stock é o contrário.
+n9-15 | By diz o meio: by card, by bus, by e-mail. In cash é a exceção a decorar.
+n9-16 | Take back é ir devolver à loja; give back é devolver a uma pessoa; get a refund é receber o dinheiro.
+n9-18 | Repara no que o anúncio não quer: que penses. A urgência serve para saltares a pergunta «preciso disto?».
+n10-01 | Intern é a pessoa, internship é o estágio. O -ship dá o estado: friendship, leadership.
+n10-02 | Employ é empregar; hire é contratar, mais falado. Employer manda, employee é mandado.
+n10-04 | Apply for the job, apply to the company: pelo lugar, à empresa. Application é a candidatura.
+n10-05 | Remote é distante: o remote control também trabalha de longe. Work from home é fazê-lo em casa.
+n10-06 | A reunião começou antes de eu chegar: had started. «Started» sozinho dizia que começou quando entrei.
+n10-07 | By the end of this year marca a meta no futuro; will have worked diz o que estará feito até lá.
+n10-09 | Começou em junho e continua: has been looking. O -ing mostra a atividade a durar, sem dizer que acabou.
+n10-11 | Fill in the form, com nome; fill it in, com pronome. Em inglês americano também se ouve fill out.
+n10-12 | Turn down é recusar ou baixar o som. Com him e it, a partícula vai para o fim: turned it down.
+n10-14 | Carry out é fazer algo planeado: a survey, a plan, an experiment. Carry on é continuar.
+n10-15 | Num texto formal: set up, establish; look into, investigate; find out, discover. O verbo de origem latina sobe o registo.
+n11-01 | Estereótipo: «all teenagers are lazy». Procura a palavra all, escrita ou escondida: é ela que faz de uma pessoa um molde.
+n11-02 | Refugee foge; immigrant muda-se por escolha, para trabalhar ou estudar; tourist volta a casa.
+n11-04 | Diverse é o adjetivo, diversity é o nome. O mesmo par: equal, equality; able, ability.
+n11-06 | Like passa a liked, porque Tom o disse ontem. Se ele ainda gosta, «he likes» também se aceita.
+n11-07 | O dia seguinte ao da conversa já não é amanhã: the next day. Yesterday passa a the day before; here passa a there.
+n11-09 | Can, could; will, would; may, might. Should e could ficam iguais.
+n11-10 | Três mudanças: I passa a she, have lived passa a had lived e here passa a there.
+n11-11 | Sai o do e volta a ordem normal: where I came from. «Asked me where did I come from» mistura as duas coisas.
+n11-12 | Um pedido: ask + pessoa + to. Uma ordem: tell + pessoa + to. «Asked me help» precisa do to.
+n11-14 | Sem where, when ou what, entra if: «asked me if I celebrated». O do desaparece.
+n11-15 | Not to, por esta ordem: told us not to use. O don't da ordem direta não passa para a indireta.
+n11-19 | Customs também é a alfândega de um aeroporto. Aqui, fascinating e the town's mostram que são tradições.
+n12-01 | Despite + the high price (nome); although + the price was high (oração). «Despite the price was high» junta os dois.
+n12-02 | Whereas põe duas coisas lado a lado, sem dizer que uma é surpresa. Although diz que é.
+n12-04 | O sujeito é o mesmo (she), por isso basta being. «Despite she was nervous» é o erro que se procura aqui.
+n12-05 | Com although no princípio, há vírgula no meio e o however desaparece. Duas marcas de contraste na mesma frase é uma a mais.
+n12-06 | 60 a 80 palavras são cinco ou seis frases: uma para dizer ao que vens, três para os pontos pedidos e uma para fechar.
+m3-01 | In case é por precaução: levo o guarda-chuva in case it rains, mesmo que não chova. If é condição: abro-o if it rains.
+m3-08 | O arrependimento olha para trás: wish + past perfect. «I wish I studied harder» seria sobre agora.
+m4-01 | Let não tem passiva: «she was let go» quer dizer que foi despedida. Usa-se was allowed to.
+m4-10a | Uma passiva sem agente às vezes esconde: «Steps have been taken» não diz que foi a própria empresa. Pergunta sempre by whom?
+m5-01 | Suggest doing ou suggest that we do. «He suggested me to postpone» é tradução do português.
+m6-01 | Information, advice, news e equipment não têm plural. Para contar: two pieces of information.
+m6-06 | Damage no singular são estragos; damages no plural é a indemnização que o tribunal manda pagar. Um s que vale dinheiro.
+m7-02 | Expressões de tempo levam 's: yesterday's meeting, a week's holiday, two hours' work.
+m8-03 | Economical poupa (um carro, uma pessoa); economic é da economia (a crise). «An economical crisis» seria uma crise baratinha.
+m8-10 | Draw é tirar: draw a conclusion, draw money from a bank. Em português «tira-se» uma conclusão, e aqui as duas línguas concordam.
+m12-02 | No sooner … than, porque sooner é um comparativo. Hardly … when, porque hardly não é. A confusão entre os dois é clássica.
+m14-02 | I hope so e I hope not. Com think, as duas servem: I don't think so, I think not.
+m15-01 | In diz o que mudou (a rise in unemployment); of diz quanto (a rise of 5 %).
+m15-02 | Solution to, answer to, key to: as três apontam para o problema. «Solution of» é das trocas mais comuns.
+m20-10 | O to aqui é preposição, e por isso vem -ing: looking forward to seeing. O mesmo com be used to doing.
+m21-07 | Simpático é nice ou friendly. Sympathetic é quem compreende a tua dor: «She was very sympathetic when I failed».
+m27-02 | Its, sem apóstrofo, é posse, como his e her. It's é it is. Lê a frase com it is: se não der, tira o apóstrofo.
+m31-01 | Married to, porque em inglês alguém é casado «a» alguém. Get married não leva preposição: «They got married in May».
+m31-02 | Lend sai da minha mão, borrow vem para ela: «Can I borrow your pen?», «Can you lend me your pen?».
+m31-03 | Library é a biblioteca, onde não se paga. Bookshop é onde se compra. Um falso amigo que já fez muita gente entrar na porta errada.
+m31-05 | Funny faz rir; fun é divertido. «The party was funny» diz que foi estranha ou cómica, e não que gostaste.
+m31-09 | Advice não se conta: pieces of advice. All of it, no singular, já dava a pista.
+m31-10a | Last summer acabou: worked. O present perfect não aceita datas: nem «yesterday», nem «in 2020».
+n4-08 | Mustn't proíbe: não podes fumar aqui. Cuidado com don't have to, que só diz que não és obrigado: «You don't have to come».
+n8-08 | Na passiva com modal, o verbo principal vai para o particípio: must + be + signed. Quem assina fica por dizer, porque o que interessa é a petição.
+n9-17 | Mislead é levar alguém ao engano. Um anúncio misleading pode não ter uma mentira: basta esconder o que te faria mudar de ideias.
+n10-03 | Retire é reformar-se. Não confundas com resign, que é demitir-se por vontade própria, nem com be fired, que é ser despedido.
+n10-13 | Take on é contratar: a empresa está a crescer. Para despedir diz-se lay off ou dismiss: «They laid off fifty workers».
+n14-08 | Está ao contrário: theatre é britânico e theater é americano. Acontece o mesmo com centre e center, metre e meter.
+n15-03 | Speech é a fala: freedom of speech é poder dizer o que pensas sem ser castigado por isso. Diz-se também free speech.
+m2-05 | May deixa a hipótese em aberto: talvez esteja, talvez não. Can't fecha-a: tenho a certeza de que não está. É a diferença entre 50 % e 0 %.
+m4-06 | As janelas não limpam nada: são limpas por alguém. Need + -ing diz isso sem usar a passiva. Também: «My shoes need repairing».
+m5-02 | Accuse pede sempre of, e depois de uma preposição o verbo vai para -ing: «accuse someone of lying». Com blame é for: «blame someone for losing».
+m8-05 | Bring something to life é dar vida a uma coisa parada: um livro, uma festa, uma sala. As expressões fixas não deixam trocar o verbo: não se diz «take to life».
+m12-05 | «Never have I seen…» soa a discurso ou a texto literário. Num email a um colega escreve-se «I've never seen…»: a ordem normal é a neutra.
+m14-04 | O to fica no lugar do verbo que não se repete: «not allowed to (help)». Sem ele, a frase parece cortada. O mesmo em «I'd love to».
+m14-05 | So substitui uma frase depois de think, hope, suppose e believe: «I think so». Know e be sure não o aceitam: dizem-se sozinhos.
+m14-06 | Do so retoma uma ação que alguém decide fazer: «Candidates who wish to withdraw must do so in writing». Com verbos como like ou know não serve.
+m15-03 | Cada verbo tem o seu nome, e não há regra que o diga: refuse, refusal; propose, proposal; arrive, arrival. Aprende os dois ao mesmo tempo.
+m16-03 | Depois de propose, suggest e demand that, o verbo fica na forma simples, mesmo com he ou she: «They propose that he leave». É o conjuntivo inglês.
+m16-04 | To all intents and purposes quer dizer «na prática». O contrato existe no papel, mas é como se não existisse. As palavras não se trocam por sinónimos.
+m16-06 | É uma frase de discurso formal, a meio caminho de «seja como for». Num SMS diz-se Anyway: «Can't make it tonight. Anyway, see you Friday!»
+m16-07 | Há pares com a ordem gravada: pros and cons, black and white, bread and butter. Trocá-los percebe-se, mas denuncia logo quem não é falante.
+m17-01 | In spite of e despite são seguidos de nome ou de -ing. Despite nunca leva of. Although pede uma frase com sujeito: «although she felt ill».
+m18-01 | On the contrary nega o que foi dito: não é preguiçoso, é o oposto. On the other hand só junta outro lado, sem negar o primeiro.
+m19-02 | Vem das cartas de adivinhar: o que está on the cards é provável que aconteça. Out of the blue é quase o contrário: sem ninguém esperar.
+m19-05 | Add insult to injury é piorar o que já era mau. A decisão foi má; tomá-la à porta fechada foi o insulto por cima da ferida.
+m19-06 | Um texto académico diz o que aconteceu, sem imagens: ignored ou neglected. Turn a blind eye fica para a conversa, a crónica e o jornal.
+m20-03 | Out costuma pôr de fora: rule out é excluir uma hipótese. Ouve-se em notícias: «Police have ruled out murder».
+m20-04 | Pick up tem muitos sentidos, e é o sujeito que os separa: vendas não apanham nada, por isso só podem ter subido. «You pick up a language» já é aprender.
+m20-05 | No boxe, quem atira a toalha ao ringue desiste do combate. Throw in the towel passou para tudo: um negócio, um curso, um projeto.
+m21-05 | Sparsely é «com pouca gente e espalhada». Hardly também quer dizer pouco, mas «hardly attended» não se usa: as palavras escolhem companhia.
+m23-03 | O carro dela não torna o relatório falso. Quem ataca a pessoa em vez das provas está a fugir ao assunto: é isso o ad hominem.
+m23-05 | Quem lê já pensou nessa objeção. Se a disseres tu primeiro e mostrares até onde vale, ganhas confiança e voltas à tua tese mais forte.
+m24-04 | O resumo é a voz do autor em menos palavras. A tua opinião, por curta que seja, muda o que ele disse. Guarda-a para a parte de comentário.
+m24-05 | «Photosynthesis» ou «Magna Carta» não têm outra maneira de se dizer. Parafraseia-se o resto da frase: a estrutura e as palavras comuns.
+m25-02 | Questionable e rests on dizem que o argumento tem um ponto fraco. Apresentar seria «The text argues that…»; julgar é isto.
+m25-06 | Com poucas palavras não cabem os dois pontos de cada texto e a tua avaliação. Antes de contares palavras, confirma que tens os quatro pontos.
+m26-01 | A Part 2 dá três tarefas à escolha, e o intervalo é o mesmo para todas: 280 a 320. A Part 1, o ensaio, é mais curta: 240 a 280.
+m26-05 | Num artigo falas com o leitor, e uma pergunta puxa-o: «But who pays for it?». Uma ou duas chegam. Num ensaio académico, afirma em vez de perguntar.
+m27-06 | O hífen serve para juntar palavras que se podiam ler mal. O -ly já mostra que highly depende de qualified, por isso não é preciso. Com well já é: «a well-known engineer».
+m29-01 | São 16 minutos para duas pessoas. Quando sobra uma, o exame faz-se a três e sobe para 24. Conta com cerca de metade do tempo a falares tu.
+m30-01 | Tuition são as aulas e fees é o que se paga por elas. Tip é uma gorjeta, e em Portugal «propina» nunca quer dizer isso. No Brasil quer dizer suborno.
+m32-01 | São 53 itens em sete partes, em hora e meia. Dá pouco mais de minuto e meio por item, a contar com a leitura dos textos.
+m32-05 | Cada espaço da Part 2 leva uma palavra inteira. Se só te ocorre «don't», a resposta é outra: relê a frase à procura de um not ou de um nor.
+m32-06 | Cada frase da Part 4 vale até dois pontos, um por metade. Uma resposta incompleta pode valer um; uma linha em branco vale sempre zero.
+m33-01 | Toll era o imposto que se pagava para passar. Take its toll é cobrar esse preço aos poucos, em estragos: «The long hours took their toll on her health».
+m33-02 | Store aqui não é loja, é valor guardado. Set great store by é dar muita importância: «She sets great store by punctuality».
+m33-03 | Dois cães à volta do mesmo osso: a bone of contention é aquilo por que as pessoas discutem. Contention é disputa, e só esta palavra entra na expressão.
+m34-02 | Hedge é uma sebe. Um pedido de desculpa rodeado de condições («se te ofendi…») está vedado como um jardim. Por isso hedged, e não fenced nem walled.
+m34-03 | Own up to é assumir uma coisa que fizeste mal. O up muda o verbo: own sozinho é só ter. «Nobody owned up to breaking the window».
+m35-01 | It stands to reason quer dizer «é lógico que». Repara que o texto não o garante: «supporters argue» mostra que é a opinião deles.
+m35-02 | Poucos e com muito espaço between, entre uns e outros: few and far between são coisas raras. «Good jobs are few and far between».
+m35-03 | Trazer à luz é dar a conhecer o que estava escondido: bring to light. Quando a coisa se descobre sozinha, diz-se come to light.
+n1-03 | É a língua em que aprendeste a falar. Diz-se também first language. Quem cresce com duas é bilingual.
+n1-09 | Know é um estado, não uma ação a decorrer: «I know the answer». O mesmo com like, want, need e believe.
+n1-19 | This retoma a ideia toda da frase anterior, não uma palavra só. Para confirmares, troca-o: «Playing games online helps them learn English». Faz sentido.
+n2-19 | Back up é fazer uma cópia de segurança. Como verbo são duas palavras; como nome é uma: «Do you have a backup?»
+n3-03 | Rely on é confiar em. O que é reliable merece essa confiança: diz quem escreveu, quando e com que dados. O contrário é unreliable.
+n3-08 | O facto é o mesmo. Na ativa interessa quem fez; na passiva interessa o vídeo. O by só aparece quando vale a pena dizer quem foi.
+n3-17 | However vira a frase para o outro lado: «It was late. However, nobody left». Começa uma frase nova e leva vírgula a seguir; but não leva.
+n4-03 | Volunteer é quem oferece o seu trabalho. Também é verbo: «She volunteers at a hospital». Atenção à ortografia: dois ee, ao contrário de «voluntário».
+n4-11 | Don't have to dá liberdade: podes vir ou não. Mustn't tira-a: é proibido vires. Em português «não tens de» e «não podes» também são diferentes.
+n4-14 | Está combinado com alguém, com hora e sítio: present continuous. Para uma intenção tua, sem combinação, usa going to: «I'm going to study more».
+n4-17 | Podes saber mais do que o texto, mas a pergunta é sobre o que ele diz. Sublinha a linha que prova a tua resposta: se não a encontrares, não está lá.
+n4-18 | Some são alguns; all são todos. As palavras pequenas decidem muitas perguntas de verdadeiro ou falso: procura sempre all, always, never e only.
+n5-03 | Fall out with é zangar-se com alguém. Para voltar às boas diz-se make up: «They fell out in May and made up in June».
+n5-13 | If + past não fala do passado: fala de uma coisa que não é verdade agora. Se ela tivesse mesmo um cão, diria «I walk my dog every day».
+n5-18 | Para coisas, servem that e which. Para pessoas, who e that. Depois de uma vírgula, só which: «My bike, which is red, was stolen».
+n6-07 | Escreve-se como se fala com um amigo: I'm, can't, don't. Numa carta formal desdobram-se: I am, cannot, do not.
+n6-13 | Dear Sir or Madam serve para quem não sabes o nome. A um amigo escreve-se Hi Ana ou Dear Ana, e acaba-se com Love ou See you.
+n6-17 | In my opinion e I think dizem o mesmo, e juntos gastam palavras. Escolhe um e avança para a razão: «In my opinion, schools should start later because…»
+n7-03 | Nascem poucos e vive-se mais: a média de idades sobe. É o que acontece em Portugal. Ageing pode escrever-se aging em inglês americano.
+n8-03 | NGO é non-governmental organisation, em português ONG: não depende do governo. A Amnesty International é uma. Lê-se letra a letra: en-gee-oh.
+n8-13 | Na primeira, a tesoura estava na tua mão. Have + coisa + particípio diz que pagaste ou pediste a alguém: «I had my car repaired».
+n8-16 | Quem escreve quer que tu faças uma coisa: assinar. Isso é persuadir. Descrever mostra, narrar conta e entreter diverte, mas nenhum te pede nada.
+n8-18 | Said mostra de quem é a opinião: dos lojistas. A autora só a conta. A dela viria com I think ou In my view.
+n9-03 | Impulse é o impulso de um momento. Os doces junto à caixa do supermercado estão lá por isso. O contrário é fazer uma lista e cumpri-la.
+n9-06 | Advertisement, ou só ad, é o anúncio que vês. Advertising é a atividade toda, e não se conta. O advertiser é quem paga.
+n10-08 | O -ing mostra o esforço a correr, sem dizer se acabou. Para contar resultados muda-se de tempo: «I've applied for six jobs this morning».
+n10-16 | Na primeira linha diz-se ao que se vem: I am writing to apply for, e o nome do lugar. Os teus gostos podem esperar; «Hi!» e «cool» são de conversa.
+n10-17 | Numa carta formal escreve-se por extenso: I am, cannot, would like. As contrações dão o tom de uma conversa, e não é esse que queres aqui.
+n11-03 | Emigrate começa por e, de exit: sair. Immigrate começa por im, de in: entrar. A mesma pessoa emigra de Portugal e imigra para França.
+n11-08 | Tell pede logo a pessoa: «She told me that…». Say não: «She said that…». Se quiseres a pessoa com say, precisas de to: «She said to me».
+n11-13 | Uma pergunta de sim ou não conta-se com if ou whether, e a ordem volta ao normal: I was, e não was I. Sem ponto de interrogação.
+n12-07 | Hi! é para quem conheces. Num email formal usa-se Dear Ms Silva ou, sem saberes o nome, Dear Sir or Madam. A simpatia mostra-se no resto do texto.
+n12-12 | Um parágrafo é uma ideia, a razão dela e um exemplo. Se precisas de dizer «e também», está na altura de abrir outro.
+n12-16 | O texto de opinião do exame 550 pede pelo menos 160 palavras. Com 120 falta um quarto, e quase sempre é a justificação que fica por escrever.
+n13-04 | Interested pede sempre in, e a seguir vem um nome ou -ing: «interested in working». Com good é at, com afraid é of: aprende-os aos pares.
+n13-06 | This aponta para trás: alguma coisa teve de ser dita antes. Numa tarefa de ordenar frases, a que começa por This nunca é a primeira.
+n13-08 | Da primeira vez que se fala de uma coisa usa-se a; depois já se sabe qual é, e usa-se the. «A new table», e a seguir «the table».
+n13-09 | Quem faz o teste sabe que procuras palavras iguais e põe-nas nos títulos errados. Lê o parágrafo, diz a ideia por palavras tuas e só depois escolhe.
+n13-13 | Eventually é «por fim», depois de muito tempo. «Eventualmente» diz-se possibly ou maybe. Meses de procura dão-te a pista: acabou por encontrar.
+n13-14 | Sensible é ajuizado, sensato. Uma pessoa sensível é sensitive. Poupar dinheiro é uma decisão com juízo: a frase ajuda-te.
+n13-15 | Impact e effect são o que uma coisa provoca. Os dois usam-se com have e on: «have an impact on», «have an effect on».
+n13-16 | Actually corrige ou surpreende: «na verdade, nunca estive em Londres». Para «atualmente» usa currently ou nowadays.
+n14-01 | No prédio, um britânico apanha o lift e um americano o elevator. Escalator é a escada rolante nos dois lados.
+n14-03 | São a mesma estação. O fall americano vem da queda das folhas, the fall of the leaves, que também se dizia em Inglaterra há séculos.
+n14-06 | O inglês americano tirou o u: color, favorite, neighbor. As outras três são britânicas. Se escreves para Chicago, usa a ortografia de lá.
+n14-07 | Travelled com dois l e centre com -re são os dois britânicos. Nas outras frases há uma palavra de cada lado, e é isso que o professor não quer.
+n14-11 | Mind, enjoy, avoid e finish pedem -ing: «Do you mind opening the window?». Responder «No» quer dizer que não te importas, ou seja, sim.
+n14-12 | Agree, decide, promise e refuse pedem to + verbo, porque falam do que ainda vai acontecer: «They agreed to postpone the meeting».
+n14-13 | Stop to smoke é parar o que fazias para ires fumar. Stop smoking é largar o vício. To diz para quê; -ing diz o que acaba.
+n14-18 | O inglês tem várias normas, não uma certa e as outras erradas. Na Índia e em Singapura há vocabulário, pronúncia e construções próprias, usadas por milhões.
+n14-19 | As duas ortografias são aceites. O que tira pontos é misturar: colour numa linha e center na outra. Escolhe a que conheces melhor e mantém-na.
+n15-01 | Equality é ter os mesmos direitos. Não a confundas com equity, que é dar a cada um aquilo de que precisa para lá chegar.
+n15-02 | Asylum é a proteção dada a quem foge de perseguição. Diz-se seek asylum, pedir asilo, e a pessoa é an asylum seeker.
+n15-06 | Foi aprovada pela ONU a 10 de dezembro de 1948, três anos depois da Segunda Guerra Mundial. Por isso o Dia dos Direitos Humanos é a 10 de dezembro.
+n15-08 | São 30 artigos, todos curtos. O primeiro começa por dizer que todos nascemos livres e iguais em dignidade e direitos.
+n15-11 | Doze horas a trabalhar: só pode estar exausta. Must é uma conclusão tirada dos factos. O contrário é can't: «She can't be tired, she slept all day».
+n15-13 | Might have + particípio olha para trás sem ter a certeza: talvez o tenham perdido. Se tivesses a certeza, dirias must have missed.
+n15-16 | O resumo diz o que o autor disse, mais curto. Com a tua opinião passa a comentário, que é outro tipo de texto e outro exercício.
+n16-01 | Turnout é quanta gente apareceu para votar. Uma high turnout é participação alta; quando é baixa, o que sobra é a abstenção.
+n16-03 | Numas eleições escolhes pessoas; num referendo respondes a uma pergunta, muitas vezes com yes ou no. O Brexit decidiu-se num referendo, em 2016.
+n16-06 | Ninguém quer dizer quem o disse: «The president is said to be…». Com uma frase inteira também dá: «It is said that the president is…».
+n16-08 | Dizem o mesmo: é o que as pessoas pensam. It is thought that pede uma frase; the vote is thought pede to + verbo. As duas soam a notícia.
+n16-13 | Claim deixa a afirmação por conta dos outros, e até mostra alguma dúvida. A posição de quem escreve vem com In my view ou I believe.
+n16-17 | Everybody e never não admitem exceções, e basta uma para a frase cair. Um argumento forte diz quantos, onde e com que provas.
+n17-01 | Letters são as letras do alfabeto ou as cartas. A letra de uma canção é lyrics, sempre no plural: «I love the lyrics».
+n17-02 | Setting é onde e quando: Lisboa, 1974. O plot é o que acontece e o cast são os atores.
+n17-03 | Predict é prever. Num final predictable já sabias o que ia acontecer. O que surpreende é unpredictable, ou a twist.
+n17-06 | A exposição causa o interesse: interesting. Quem a visita fica interested. O -ing é da coisa, o -ed é da pessoa.
+n17-07 | Somos nós que sentimos, por isso -ed: disappointed. O final é que foi disappointing.
+n17-08 | Boring é quem aborrece os outros. Quem está aborrecido é bored: «I'm bored». Um -ing trocado e insultas-te sozinho.
+n17-13 | Foi o primeiro cantautor a recebê-lo. A Academia disse que ele criou novas formas de poesia na tradição da canção americana.
+n17-15 | Recomendar é dizer a alguém que experimente, e para quem serve: «I'd recommend this to anyone who likes mysteries». As outras frases só informam.
+n17-16 | Contar o fim estraga a leitura: é um spoiler. Diz como começa, o que te agradou e para quem serve, e pára antes do que surpreende.

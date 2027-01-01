@@ -1,0 +1,83 @@
+// 9.16 · explicações que só davam a fonte ou repetiam a resposta: agora dizem o que procurar, o erro mais comum ou outro exemplo
+m4-09 | Lê as premissas pela ordem em que encaixam: a conclusão de um passo é a premissa do seguinte. Se Deus leva à moral objetiva e esta leva a factos morais, negar os factos morais nega tudo para trás.
+m5-01 | Pergunta sempre: não há uma terceira hipótese? Aqui há várias, como limitar as horas ou ensinar a usar. O falso dilema esconde-as com um «ou… ou».
+m5-09 | Para atacar uma analogia, procura uma diferença que conte. Estar perto ou longe da criança conta? Singer diz que não; quem discorda tem de dizer porquê.
+m6-08 | Um exemplo ajuda: quem fica em casa porque quer é livre, e quem fica porque a porta está trancada não é. Nos dois casos há causas; só no segundo há coação. ({})
+m7-06 | Repara na diferença: «esta ação causa dor» pode observar-se; «esta ação é errada» não. É uma questão de metaética, que pergunta o que é um juízo moral, e não de ética normativa, que pergunta o que devemos fazer.
+m7-09 | O passo decisivo é este: «devemos ser tolerantes» é, ele próprio, um juízo moral para todos. Se o relativista o defende como válido em todo o lado, deixou de ser relativista.
+m8-06 | Testa com um caso: um burlão inteligente e calmo é mais perigoso do que um burlão tonto. A inteligência não o torna melhor; falta-lhe a boa vontade. ({})
+m8-07 | Uma prova rápida: se a ordem começa por «se queres…», é hipotética. «Se queres ter amigos, não mintas» é hipotética; «não mintas» é categórica. ({})
+m8-08 | O problema não é as consequências serem más. É a máxima destruir-se a si própria: se todos prometessem em falso, ninguém acreditava em promessas, e já não havia como prometer em falso. ({})
+m9-06 | As quatro teses separam-se: só contam as consequências, só conta o bem-estar, soma-se o de todos e cada um vale por um. Podes aceitar umas e recusar outras, e é assim que se critica o utilitarismo. ({})
+m9-07 | O teste de Mill é perguntar a quem experimentou os dois prazeres. É também aqui que o atacam: e se alguém conhecer os dois e preferir o mais baixo? ({})
+m9-09 | A crítica mais citada brinca com a palavra: «visível» quer dizer que se pode ver, mas «desejável» quer dizer que merece ser desejado, e não que se pode desejar. ({})
+m10-07 | Exemplo: entre uma sociedade com ordenados de 1 e 100 e outra com 10 e 20, o maximin escolhe a segunda, porque o pior ordenado é melhor. ({})
+m10-08 | A frase a reter é que o utilitarismo não leva a sério a diferença entre as pessoas: trata a sociedade como uma só pessoa, que sofre aqui para ganhar ali. ({})
+m10-09 | Para responder a Nozick, Rawls não nega que os espectadores sejam livres. Diz que as regras do jogo, como os impostos, já fazem parte do que é justo antes de alguém pagar o bilhete. ({})
+m11-07 | Quem recusa a conclusão tem de recusar uma premissa. A mais discutida é a segunda: dois interesses semelhantes valem o mesmo, seja qual for a espécie? ({})
+m12-01 | Falta uma das três e deixa de haver conhecimento: um palpite certo é crença verdadeira sem justificação; uma teoria bem apoiada e falsa é crença justificada sem verdade.
+m12-07 | As três saídas têm nome: não parar nunca (regressão), voltar ao princípio (círculo) ou parar sem razão (dogmatismo). O fundacionalista responde que há crenças que se justificam a si próprias. ({})
+m13-07 | O argumento não diz que estás a sonhar. Diz que não tens um sinal seguro para saber que não estás. Basta isso para a dúvida entrar. ({})
+m13-08 | Repara que não é um raciocínio do género «tudo o que pensa existe; eu penso». É algo que se vê de uma só vez, ao tentar duvidar. ({})
+m13-09 | O ponto fraco está na segunda premissa: porque é que a causa de uma ideia teria de ser tão perfeita como aquilo que ela representa? Hume dá outra origem à ideia de Deus. ({})
+m13-10 | O círculo, em duas linhas: sei que Deus existe porque o percebo com clareza; sei que o que percebo com clareza é verdade porque Deus existe. ({})
+m14-04 | Explicar é dizer de onde vem; justificar é dizer porque está certo. O hábito explica que esperes o sol amanhã, mas não prova que ele nasça.
+m14-06 | Para usares o princípio, pega numa ideia e pergunta de que impressão veio. Quem nasceu cego não tem a ideia de vermelho: é uma das razões que Hume dá. ({})
+m14-07 | O teste é negar a frase. «O triângulo tem quatro lados» é uma contradição; «amanhã não nasce o sol» é falso, mas consegues imaginá-lo. ({})
+m14-08 | O erro comum é responder «mas sempre funcionou». Isso é usar a indução para defender a indução, e é esse o círculo que Hume aponta. ({})
+m14-09 | Vês a bola branca tocar na vermelha e a vermelha mexer-se. Não vês uma terceira coisa, «a força». Esperá-la é algo que acontece em ti, depois de muitas repetições. ({})
+m15-05 | Para veres que o problema interessa, pensa num tribunal ou num hospital: é preciso decidir o que conta como prova científica e o que não conta. {}.
+m15-09 | O que tem de aparecer é a ordem: primeiro um problema, depois uma hipótese, a seguir uma previsão e só então a observação. Sem a hipótese, Semmelweis não saberia para onde olhar. ({})
+m16-06 | «Todos os cisnes são brancos» é falsificável desde que foi dita; só foi falsificada quando se viu um cisne preto. Uma teoria boa é falsificável e ainda não foi falsificada.
+m16-09 | Einstein arriscou: previu quanto a luz das estrelas se desviaria perto do Sol, e em 1919 podia ter corrido mal. Popper procurou na psicanálise uma previsão que pudesse falhar, e não a encontrou. ({})
+m17-06 | Um paradigma é mais do que uma teoria: diz também que perguntas valem a pena, que instrumentos se usam e o que é uma boa resposta. Por isso custa tanto mudá-lo.
+m18-07 | Dá sempre um contraexemplo à medida da teoria: um desenho geométrico feito com calma é arte e pode não transmitir sentimento nenhum; um grito transmite-o e não é arte. ({})
+m18-09 | A palavra que salva a teoria é «classificativo»: dizer que é arte não é dizer que é boa. A objeção mais forte pergunta se basta alguém do mundo da arte querer. ({})
+m18-10 | Weitz compara «arte» com «jogo»: não há nada comum ao xadrez, à macaca e ao futebol, só parecenças. A objeção responde que pode haver algo comum que não se vê à primeira. ({})
+m19-07 | O ponto mais discutido não é «tem de haver uma causa primeira», é o passo seguinte: porque teria essa causa de ser Deus? ({})
+m19-09 | A redução ao absurdo tem sempre a mesma forma: supõe-se o contrário do que se quer provar e mostra-se que isso leva a uma contradição. ({})
+m19-10 | Cem euros imaginados têm as mesmas características que cem euros na carteira. Existir não lhes acrescenta uma característica: diz só que há alguns. ({})
+m20-06 | O fideísta radical diz que a razão estorva. Pascal não vai tão longe: a razão tem limites, e é ela própria que os reconhece. ({})
+m20-07 | Repara que Pascal não prova que Deus existe. Diz que vale a pena apostar que sim. A objeção dos muitos deuses pergunta: em qual deles? ({})
+m20-10 | Não confundas: Leibniz não diz que tudo é bom. Diz que nenhum outro mundo possível seria, no conjunto, melhor. Voltaire riu-se disso no Cândido, depois do terramoto de Lisboa. ({})
+m22-06 | O teste é procurar uma crença útil e falsa. Pensar que o remédio de açúcar cura pode ajudar o doente, e continua a ser falso. ({})
+m22-08 | Na testemunhal, não acreditam em ti por seres quem és. Na hermenêutica, ainda não há palavras para o que te aconteceu: foi assim antes de existir a expressão «assédio sexual». ({})
+m23-05 | É uma inferência para a melhor explicação: entre «a teoria é mais ou menos verdadeira» e «acertou por milagre», a primeira explica melhor. ({})
+m23-06 | O realista costuma responder que o que sobrevive de uma teoria antiga é a parte que a fazia acertar: a estrutura ou as equações, e não tudo o que ela dizia. ({})
+m24-07 | O anel de Giges, de que Gláucon fala, volta aqui: porque cumpriria o contrato quem nunca fosse apanhado? É a objeção mais difícil para Hobbes. ({})
+m25-05 | Prometeste ir ao cinema e, no caminho, há um acidente. Os dois deveres são verdadeiros; naquele momento, ajudar pesa mais. A promessa não desaparece: fica uma explicação por dar. ({})
+m25-06 | A objeção do colapso: se a melhor regra admite todas as exceções que dão melhor resultado, volta a ser um consequencialismo de atos com outro nome. ({})
+m25-08 | A ética do cuidado não diz que só as mulheres cuidam. Diz que as relações contam na moral, para todos. Confundir as duas coisas é a crítica e o mal-entendido mais comuns. ({})
+m26-05 | Um exemplo de cada: pão, natural e necessário; um prato de restaurante, natural e não necessário; ser famoso, nem uma coisa nem outra. ({})
+m26-06 | Uma objeção forte, de Thomas Nagel: a morte pode ser má pelo que nos tira, mesmo que já cá não estejamos para o sentir. ({})
+m26-07 | O argumento passa da função para a virtude: se o que nos distingue é a razão, viver bem é usá-la bem. A objeção pergunta se os seres humanos têm mesmo uma função, como uma faca. ({})
+m27-05 | Guarda a diferença numa frase: para Hobbes, sem Estado perde-se tudo, por isso dá-se quase tudo; para Locke, já há direitos antes do Estado, e ele só existe para os guardar. ({})
+m27-06 | Obedecer e concordar são coisas diferentes: posso fazer o que a lei manda por achar que está certo. Wolff critica quem o faz só porque é lei. ({})
+m27-07 | O risco está numa frase: «Obrigo-te para teu bem, porque o teu verdadeiro eu quer isto.» Quem decide qual é o teu verdadeiro eu passa a mandar em ti em nome da tua liberdade. ({})
+m27-08 | O princípio do dano traça a linha: a maioria pode proibir o que prejudica os outros, e não o que só desagrada aos outros. ({})
+m28-05 | Camus recusa duas saídas: o suicídio e a esperança que finge que o problema não existe. Fica a revolta: viver com os olhos abertos, como Sísifo a descer a montanha. ({})
+m29-05 | O círculo: a boa arte é a que os bons críticos aprovam, e os bons críticos são os que reconhecem a boa arte. Hume tenta sair dele com o tempo: o que continua a agradar séculos depois. ({})
+m29-07 | Sibley nota que nenhuma lista de factos obriga a ver a delicadeza: linhas finas e cores claras podem dar uma obra delicada ou uma obra sem força. É preciso olhar. ({})
+m29-08 | Um filme sobre a máfia pode mostrar crimes sem os recomendar. O moralista moderado olha para a resposta que a obra pede a quem a vê, e não para o assunto dela. ({})
+f97-041b | A pergunta continua atual: quem joga um jogo violento fica mais agressivo, como temia Platão, ou mais calmo, como sugere Aristóteles? Dar a tua opinião é escolher e dizer porquê.
+m30-05 | A ideia de Agostinho percebe-se com a memória: lembrares-te do que fizeste ontem não te obrigou a fazê-lo. Saber uma coisa não é causá-la. ({})
+m30-08 | Com um só caso testas os quatro: a origem do universo pode ser lida como guerra, como duas perguntas diferentes, como conversa ou como uma só história. ({})
+m31-05 | Um exemplo: quantas provas pedes antes de dizer que um brinquedo é seguro? A resposta depende do mal que um engano faria, e isso é um valor. ({})
+m31-07 | O princípio da precaução não manda parar tudo. Diz que, quando o dano pode ser grave e sem volta, a falta de certeza não serve de desculpa para não fazer nada. ({})
+m32-02 | O argumento de Locke: sou dono de mim, logo do meu trabalho; se o misturo com uma terra que não é de ninguém, ela passa a ser minha, desde que fique bastante para os outros. ({})
+m32-05 | Os quatro aspetos respondem a uma pergunta: de que é que o trabalhador fica separado? Do que produz, da atividade, da sua natureza humana e dos outros. ({})
+m32-07 | O exemplo do título é de propósito: deve o surfista receber, mesmo que só queira surfar? Quem defende a reciprocidade diz que não; Van Parijs diz que sim. ({})
+m32-08 | Duas frases para as separar: «quantos empregos vão desaparecer?» responde-se com dados; «quem deve pagar por essa mudança?» responde-se com razões.
+m33-05 | Numa demonstração, não interessa quem ouve: o teorema vale para todos. Num argumento, interessa: o que convence um júri pode não convencer um cientista. ({})
+m33-08 | Procura-os num anúncio: o dentista de bata branca é êthos, a criança a sorrir é páthos e «menos 40 % de cáries» é lógos. ({})
+n1-01 | Procura primeiro os indicadores: «dado que» e «porque» vêm antes de premissas; «logo» e «segue-se que» vêm antes da conclusão. A conclusão pode estar no meio ou no princípio.
+n1-05 | O contrário de «nenhuma» não é «todas»: basta uma para a desmentir. Por isso a negação é «algumas», e as duas frases nunca são verdadeiras ao mesmo tempo nem falsas ao mesmo tempo.
+n1-07 | Lê em português: «se chove, há nuvens; chove; e não há nuvens». Não pode ser tudo verdade. Uma tautologia dá sempre V, uma contradição dá sempre F e uma contingência dá os dois.
+n1-10 | Troca por um caso claro: «é mãe apenas se é mulher». Ser mulher é necessário para ser mãe, e a seta vai de mãe para mulher. O que vem depois de «apenas se» fica à direita.
+n1-14 | Há duas teses juntas: tudo está determinado, e isso não deixa lugar à liberdade. O determinista moderado aceita a primeira e recusa a segunda.
+n1-17 | Procura a marca «numa sociedade», «segundo o código», «para aquela cultura». Sem ela, a frase ou é objetivista ou fala só do gosto de quem a diz.
+m3-03 | «Todos os gatos são pretos» e «Nenhum gato é preto» não podem ser as duas verdadeiras, mas são as duas falsas: há gatos pretos e gatos de outras cores. É isso que as separa das contraditórias, em que uma é sempre verdadeira.
+m7-02 | «Mentir é errado» é um juízo moral. «Este filme é belo» também avalia, mas ninguém é má pessoa por discordar. O valor é a caixa grande; a moral é uma parte dela.
+m32-04 | Para Marx, conta quem decide o que se faz, como se faz e para quem fica. Podes ganhar bem e não te reconheceres no que produzes. O salário compra coisas, não devolve o trabalho a quem o fez.
+m1-06 | Explica uma palavra de cada vez. Atividade: faz-se, não se decora. Conceptual: pergunta o que as palavras querem dizer. Crítica: pede razões a toda a gente, também a quem tem fama.
+m33-01 | Saiu das Aprendizagens Essenciais na revisão de março de 2026. Continua a ajudar-te a escrever um bom ensaio, mas não gastes com ela o tempo de preparar o exame.

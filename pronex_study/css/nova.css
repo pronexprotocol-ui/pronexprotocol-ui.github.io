@@ -297,10 +297,8 @@ html body .x8fb>div:nth-child(2){flex:1;text-align:left}
 /* ---------- 18. 1.36 ---------- */
 /* fim da sessão: as ações ficam sempre à vista */
 /* Com três ou quatro erradas, a revisão empurrava «Treinar outra vez» e «Continuar» para fora do ecrã. */
-html body .xdsum .xdacts{position:sticky;bottom:12px;z-index:6;padding:10px;margin:14px -6px 0;border-radius:20px;border:1px solid var(--line2);background:var(--bg);}
-@media (max-width:760px){html body .xdsum .xdacts{bottom:calc(72px + env(safe-area-inset-bottom))}}
 /* No fim de uma sessão os botões estão em baixo: o aviso aparece em cima, sem os tapar. */
-body:has(.xdsum .xdacts) .toast,body:has(.result) .toast{top:calc(66px + env(safe-area-inset-top,0px));bottom:auto}
+
 /* memória: o cristal de um conceito dominado perde o brilho com o tempo (--mem de 0, acabado de rever, a 1, a desvanecer) */
 
 html body .xdtrail .node.fade .xdfade{position:absolute;top:0;left:calc(50% + 22px);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFB23D;color:#241500;box-shadow:0 0 0 3px var(--bg);z-index:2}
@@ -382,6 +380,7 @@ html body .jg-par button{min-height:84px;padding:12px 14px;font-size:1rem}html b
 html body .jg-par button.sel{background:#0A0F2C;color:#fff}html body .jg-par button.sel *{color:inherit}html body .jg-par button.ok{opacity:.5;cursor:default;box-shadow:none}
 html body .jg-par .fcard .branch>div{background:#EEF2FF;border-color:#C9D6FF;color:#0A0F2C}
 .jg-par .fcard{display:block;padding:0;border:0;background:none;box-shadow:none;margin:0;overflow-x:auto;font-size:.95rem}
+.jg-st{min-height:44px;margin-top:10px;padding:0 18px;border:0;border-radius:999px;background:var(--sup2);color:var(--txt);font:700 .95rem/1 var(--corpo);cursor:pointer}.jg-st[aria-pressed="true"]{background:var(--txt);color:var(--fundo)}
 .jg-min{flex:1;display:flex;flex-direction:column;min-height:min(560px,100%)}.jg-pts{font:800 1.3rem/1 var(--titulo)}.jg-min .jg-t{font:800 1.3rem/1 var(--titulo)}
 .jg-bar{display:block;height:14px;margin-top:14px;border-radius:14px;background:rgba(10,15,44,.16);overflow:hidden}.jg-bar::before{content:"";display:block;height:100%;border-radius:14px;background:#0A0F2C;transform-origin:0 50%;transform:scaleX(var(--p,1))}
 .jg-fr{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;margin:18px 0;padding:30px 24px;border-radius:32px;background:#fff;text-align:center;touch-action:pan-y;user-select:none}

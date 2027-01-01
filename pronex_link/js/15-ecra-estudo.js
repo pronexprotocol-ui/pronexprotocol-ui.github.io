@@ -37,22 +37,23 @@ function ecraEstudo() {
   if (sub && sub.t === 'sessao') return ecraSessao(sub.id);
   if (sub && sub.t === 'pessoa') return ecraPessoa(sub.uid);
   const seg = SEG_ESTUDO.some(s => s[0] === F.estSeg) ? F.estSeg : 'duvidas';
-  const topo = pagina(seg === 'sessoes' ? 'Sessões de estudo' : 'Dúvidas', '<button type="button" class="pxb1" data-a="' + (seg === 'sessoes' ? 'nova-sessao">Marcar uma sessão' : 'nova-duvida">Fazer uma pergunta') + '</button>') + pxQuemPerguntar('estudo') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_ESTUDO.map(s => '<button type="button" data-a="estudo-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
+  const topo = pagina(seg === 'sessoes' ? 'Sessões de estudo' : 'Dúvidas', '<button type="button" class="pxb1" data-a="' + (seg === 'sessoes' ? 'nova-sessao">Marcar uma sessão' : 'nova-duvida">Fazer uma pergunta') + '</button>'), sep = pxQuemPerguntar(seg);   // 9.16: uma só fila: ao Nex, às pessoas, sessões de estudo
   if (seg === 'sessoes') {
     const minhas = Loja.sessoes({ minhas: true }), outras = Loja.sessoes({ area: F.estArea }).filter(s => !minhas.includes(s));
-    return topo
+    return topo + filaFiltrar(sep, [nomeArea(F.estArea)].filter(Boolean), 'duv-limpar', '<div class="af-g"><b>Área</b>' + filtrosArea('est-area', F.estArea) + '</div>')
       + (minhas.length ? '<div class="col"><h2 class="h2">As tuas sessões</h2><div class="lista">' + minhas.map(cartaoSessao).join('') + '</div></div>' : '')
-      + '<div class="col"><h2 class="h2">Próximas sessões</h2>' + filtrosArea('est-area', F.estArea) + (outras.length ? '<div class="lista">' + outras.map(cartaoSessao).join('') + '</div>' : vazio('Não há sessões marcadas', 'Marca uma: escolhe a matéria, o dia, onde é e quantos lugares há.', '', 'calendario')) + '</div>';
+      + '<div class="col"><h2 class="h2">Próximas sessões</h2>' + (outras.length ? '<div class="lista">' + outras.map(cartaoSessao).join('') + '</div>' : vazio('Não há sessões marcadas', 'Marca uma: escolhe a matéria, o dia, onde é e quantos lugares há.', '', 'calendario')) + '</div>';
   }
-  const l = Loja.duvidas({ area: F.estArea, exame: F.estExame, estado: F.estEstado, q: F.estQ });
-  return topo + filtrosArea('est-area', F.estArea)
-    + '<details class="afinar"' + (F.afinar ? ' open' : '') + '><summary>' + pxIco('filtro', 20) + 'Filtrar</summary><div><label class="procura"><span class="sr">Procurar nas dúvidas</span>' + ico('procurar') + '<input type="search" id="dv-q" placeholder="Procurar nas dúvidas" value="' + esc(F.estQ) + '" autocomplete="off"></label>'
+  // 9.16: filtra-se pelas dez matérias de Estudar (e pelas outras áreas), não pelas áreas de trabalho
+  const mts = MATERIAS.filter(m => PXD[m.id] || DB.duvidas.some(d => materiaDe(d).id === m.id)), mt = MATERIAS.find(m => m.id === F.estMat), l = Loja.duvidas({ area: '', exame: F.estExame, estado: F.estEstado, q: F.estQ }).filter(d => !mt || materiaDe(d).id === mt.id);
+  const on = [mt && mt.nome, F.estExame && 'Exame ' + F.estExame, F.estEstado !== 'todas' && (ESTADOS_DUVIDA.find(e => e[0] === F.estEstado) || [])[1], F.estQ.trim() && '«' + F.estQ.trim().slice(0, 18) + '»'].filter(Boolean);
+  return topo + filaFiltrar(sep, on, 'duv-limpar', '<label class="sr" for="dv-mat">Matéria</label><select id="dv-mat"><option value="">Todas as matérias</option>' + mts.map(m => '<option value="' + m.id + '"' + (F.estMat === m.id ? ' selected' : '') + '>' + esc(m.nome) + '</option>').join('') + '</select><label class="procura"><span class="sr">Procurar nas dúvidas</span>' + ico('procurar') + '<input type="search" id="dv-q" placeholder="Procurar nas dúvidas" value="' + esc(F.estQ) + '" autocomplete="off"></label>'
     + '<label class="sr" for="dv-exame">Exame</label><select id="dv-exame"><option value="">Todos os exames</option>' + EXAMES.map(e => '<option value="' + e[0] + '"' + (F.estExame === e[0] ? ' selected' : '') + '>' + e[0] + ' · ' + esc(e[1]) + '</option>').join('') + '</select>'
-    + '<label class="sr" for="dv-estado">Mostrar</label><select id="dv-estado">' + ESTADOS_DUVIDA.map(e => '<option value="' + e[0] + '"' + (F.estEstado === e[0] ? ' selected' : '') + '>' + e[1] + '</option>').join('') + '</select></div></details>' + ponteMateria(F.estArea)
-    + '<div class="lista" id="duv-lista">' + (l.length ? l.slice(0, 80).map(cartaoDuvida).join('') : vazio(F.estQ || F.estExame || F.estArea || F.estEstado !== 'todas' ? 'Nenhuma dúvida com estes filtros' : 'Ainda não há dúvidas', 'Pergunta o que não percebeste numa aula ou num exame. Alunos e professores respondem.', '', 'comunidade')) + '</div>';
+    + '<label class="sr" for="dv-estado">Mostrar</label><select id="dv-estado">' + ESTADOS_DUVIDA.map(e => '<option value="' + e[0] + '"' + (F.estEstado === e[0] ? ' selected' : '') + '>' + e[1] + '</option>').join('') + '</select>')
+    + '<div class="lista" id="duv-lista">' + (l.length ? l.slice(0, 80).map(cartaoDuvida).join('') : vazio(on.length ? 'Nenhuma dúvida com estes filtros' : 'Ainda não há dúvidas', 'Pergunta o que não percebeste numa aula ou num exame. Alunos e professores respondem.', '', 'comunidade')) + '</div>' + (mt ? ponteMateria(mt.area, mt) : '');
 }
 // 5.0: da dúvida para a matéria. Se a área tem disciplina no Study, há um cartão que abre o trilho dela.
-const ponteMateria = (area, m) => { const d = m && PXD[m.id] ? m.id : (PXA[area] || [])[1]; return d ? pxPonte({ peca: PXD[d][0], titulo: 'Estudar ' + PXD[d][1], texto: 'Abre o trilho de conceitos e pratica', href: pxDisciplina(d) }) : ''; };
+const ponteMateria = (area, m) => { const d = m && PXD[m.id] ? m.id : (PXA[area] || [])[1]; return d ? pxPonte({ peca: PXD[d][0], titulo: 'Estudar ' + PXD[d][1], texto: 'Abre as aulas e os exercícios de ' + PXD[d][1], href: pxDisciplina(d) }) : ''; };
 function ecraDuvida(id) {
   const d = Loja.duvida(id);
   if (!d || !Loja.podeVerDuvida(d)) return btnVoltar() + vazio('Dúvida indisponível', 'Pode ter sido apagada ou ocultada.');
@@ -62,8 +63,8 @@ function ecraDuvida(id) {
     + (textoDuvida(d) ? '<p class="txt">' + ligacoes(esc(textoDuvida(d))) + '</p>' : '') + (imgSegura(d.img) ? '<img loading="lazy" decoding="async" class="zoom post-img" tabindex="0" src="' + imgSegura(d.img) + '" alt="Imagem da dúvida">' : '')
     + (!minha && !d.oculto ? '<div class="acoes"><button type="button" class="btn pri" data-a="responder-duvida" data-id="' + esc(id) + '">' + (aMinha ? ico('editar') + 'Mudar a minha resposta' : ico('conversas') + 'Responder') + '</button></div>' : '')
     + (minha && !rs.length ? '<div class="aviso">Quando alguém responder, recebes um aviso. Se resolveres sozinho, junta a explicação ao texto: ajuda quem tiver a mesma dúvida.</div>' : '')
-    + (minha && rs.length && !d.resolvida ? '<div class="aviso">Alguma resposta resolveu a tua dúvida? Carrega em «Resolveu a minha dúvida» para a marcar.</div>' : '') + '</article>';
-  h += ponteMateria(d.area, materiaDe(d)) + '<h2 class="h2">' + nRespostas(rs.length) + '</h2>';
+    + (minha && rs.length && !d.resolvida ? '<div class="aviso">Alguma resposta resolveu a tua dúvida? Toca em «Resolveu a minha dúvida» para a marcar.</div>' : '') + '</article>';
+  h += '<h2 class="h2">' + nRespostas(rs.length) + '</h2>';
   h += rs.length ? rs.map(r => {
     const a = Loja.pessoa(r.uid), prof = Loja.eProfessor(r.uid), esc1 = d.resolvida === r.id, v = Loja.votosDe(r.id), votei = Loja.votei(r.id);
     return '<article class="card dresp' + (esc1 ? ' escolhida' : '') + (prof ? ' prof' : '') + '" aria-label="Resposta de ' + esc(nomeCurto(a)) + '">'
@@ -73,6 +74,7 @@ function ecraDuvida(id) {
       + '<div class="acoes curtas">' + (r.uid !== DB.eu ? '<button type="button" class="btn mini' + (votei ? ' pri' : '') + '" data-a="votar-resposta" data-id="' + esc(r.id) + '" aria-pressed="' + votei + '">' + ico('gosto') + (votei ? 'Ajudou-me' : 'Ajudou') + ' · ' + v + '</button>' : '<span class="muted sm">' + v + (v === 1 ? ' pessoa disse que ajudou' : ' pessoas disseram que ajudou') + '</span>')
       + (minha ? '<button type="button" class="btn mini' + (esc1 ? '' : ' ok') + '" data-a="escolher-resposta" data-d="' + esc(id) + '" data-id="' + esc(r.id) + '" aria-pressed="' + esc1 + '">' + ico('certo') + (esc1 ? 'Tirar a escolha' : 'Resolveu a minha dúvida') + '</button>' : '') + '</div></article>';
   }).join('') : vazio('Ainda sem respostas', minha ? 'Partilha a dúvida com quem sabe da matéria.' : 'Sabes a resposta? Explica passo a passo.');
+  h += ponteMateria(d.area, materiaDe(d));
   if (mod && !minha) h += '<div class="acoes ligeiras"><button type="button" class="back" data-a="ocultar-duvida" data-id="' + esc(id) + '" data-o="' + (d.oculto ? '0' : '1') + '">' + ico('escudo') + (d.oculto ? 'Mostrar a dúvida' : 'Ocultar a dúvida (moderação)') + '</button></div>';
   return h + '</div>';
 }
@@ -108,13 +110,17 @@ function formDuvida(d) {
     + ERRO + '<button type="submit" class="btn pri w">' + (d ? 'Guardar' : 'Publicar a pergunta') + '</button></form>';
 }
 // Ficheiro de calendário (.ics) para a sessão: abre no calendário do telemóvel ou do computador.
-function icsSessao(s) {
-  const z = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const t = x => String(x || '').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Pronex_Link//PT', 'BEGIN:VEVENT', 'UID:' + s.id + '@pronex-link', 'DTSTAMP:' + z(Date.now()), 'DTSTART:' + z(s.quando), 'DTEND:' + z(Loja.fimSessao(s)), 'SUMMARY:' + t(s.titulo), 'LOCATION:' + t(s.formato === 'online' ? 'Online' : Loja.ondeSessao(s.id) || 'Na escola'), 'DESCRIPTION:' + t((s.texto ? s.texto + '\n' : '') + location.origin + location.pathname + '#sessao/' + s.id), 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:' + t(s.titulo), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+// 9.16: um só ficheiro de calendário para sessões, reuniões e prazos. o = { id, titulo, de, ate (em milissegundos) ou dia ('AAAA-MM-DD'), onde, texto, antes }
+function ics(o) {
+  const z = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), t = x => String(x || '').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n'), dia = o.dia && o.dia.replace(/-/g, '');
+  const seg = o.dia && new Date(Date.parse(o.dia + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10).replace(/-/g, '');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PRONEX//PT', 'BEGIN:VEVENT', 'UID:' + o.id + '@pronex', 'DTSTAMP:' + z(Date.now()), o.dia ? 'DTSTART;VALUE=DATE:' + dia : 'DTSTART:' + z(o.de), o.dia ? 'DTEND;VALUE=DATE:' + seg : 'DTEND:' + z(o.ate), 'SUMMARY:' + t(o.titulo), o.onde ? 'LOCATION:' + t(o.onde) : '', 'DESCRIPTION:' + t(o.texto), 'BEGIN:VALARM', 'TRIGGER:-' + (o.antes || 'PT30M'), 'ACTION:DISPLAY', 'DESCRIPTION:' + t(o.titulo), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
 }
+function darIcs(nome, texto) { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type: 'text/calendar' })); a.download = nome + '.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); } catch (e) { toast('Não foi possível criar o ficheiro.'); } }
+const icsSessao = s => ics({ id: s.id, titulo: s.titulo, de: s.quando, ate: Loja.fimSessao(s), onde: s.formato === 'online' ? 'Online' : Loja.ondeSessao(s.id) || 'Na escola', texto: (s.texto ? s.texto + '\n' : '') + location.origin + location.pathname + '#sessao/' + s.id });
 Object.assign(ACOES, {
   'estudo-seg': d => { F.estSeg = d.s; desenhar(true); },
+  'duv-limpar': () => { F.estArea = F.estMat = F.estExame = F.estQ = ''; F.estEstado = 'todas'; F.afinar = false; desenhar(); },
   'est-area': d => { F.estArea = d.area; desenhar(); },
   'ir-duvidas': () => { F.estSeg = 'duvidas'; F.estEstado = 'abertas'; ir('estudo'); },
   'ver-duvida': d => abrir({ t: 'duvida', id: d.id }, 'estudo'),
@@ -164,7 +170,7 @@ Object.assign(ACOES, {
   'nova-sessao': () => {
     const am = new Date(Date.now() + 86400000);
     folha('Marcar uma sessão de estudo', '<form class="form" novalidate>' + campo('ss-t', 'Título', '<input id="ss-t" maxlength="100" placeholder="Ex.: Revisões de Física e Química para o exame">')
-      + campo('ss-a', 'Disciplina ou área', '<select id="ss-a">' + AREAS.map(a => '<option value="' + a.id + '"' + ((F.estArea || 'mat') === a.id ? ' selected' : '') + '>' + esc(a.nome) + '</option>').join('') + '</select>')
+      + campo('ss-a', 'Matéria ou área', '<select id="ss-a">' + AREAS.map(a => '<option value="' + a.id + '"' + ((F.estArea || 'mat') === a.id ? ' selected' : '') + '>' + esc(a.nome) + '</option>').join('') + '</select>')
       + '<div class="linhaf">' + campo('ss-d', 'Dia', '<input type="date" id="ss-d" min="' + hojeISO() + '" value="' + isoDe(am) + '">') + campo('ss-h', 'Hora', '<input type="time" id="ss-h" value="16:00" step="300">') + campo('ss-du', 'Duração', '<select id="ss-du">' + [[30, '30 min'], [45, '45 min'], [60, '1 hora'], [90, '1 h 30'], [120, '2 horas'], [180, '3 horas']].map(x => '<option value="' + x[0] + '"' + (x[0] === 60 ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select>') + '</div>'
       + '<div class="linhaf">' + campo('ss-f', 'Formato', '<select id="ss-f">' + FORMATOS_SESSAO.map(x => '<option value="' + x[0] + '">' + x[1] + '</option>').join('') + '</select>') + campo('ss-l', 'Lugares', '<input type="number" id="ss-l" min="2" max="30" value="8" inputmode="numeric">') + '</div>'
       + campo('ss-o', 'Onde', '<input id="ss-o" maxlength="120" placeholder="Ex.: Biblioteca, sala 12">', Loja.sitioReservado() ? 'Só o vê quem se inscrever. Se for online, podes pôr aqui a ligação.' : 'Online: diz onde vai estar a ligação (por exemplo, «na conversa do grupo»). Não ponhas a ligação aqui se a sessão for só para alguns.')
@@ -184,13 +190,16 @@ Object.assign(ACOES, {
   desinscrever: d => confirmar('Desistir da sessão?', 'O teu lugar fica livre para outra pessoa.', 'Desistir', () => resultado(Loja.desinscrever(d.id), null, 'Desististe da sessão')),
   'tirar-inscrito': d => confirmar('Tirar esta pessoa da sessão?', 'O lugar fica livre.', 'Tirar', () => resultado(Loja.desinscrever(d.id, d.uid), null, 'Pessoa tirada da sessão')),
   'ocultar-sessao': d => resultado(Loja.ocultarSessao(d.id, d.o === '1'), null, d.o === '1' ? 'Sessão ocultada' : 'Sessão visível'),
-  'sessao-ics': d => { const s = Loja.sessao(d.id); if (!s) return; try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([icsSessao(s)], { type: 'text/calendar' })); a.download = 'sessao-' + s.id + '.ics'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); } catch (e) { toast('Não foi possível criar o ficheiro.'); } },
+  'sessao-ics': d => { const s = Loja.sessao(d.id); if (s) darIcs('sessao-' + s.id, icsSessao(s)); },
+  'prazo-ics': d => { const p = Loja.pedido(d.id); if (p && p.prazo) darIcs('prazo-' + p.id, ics({ id: 'prazo-' + p.id, titulo: 'Entregar: ' + p.titulo, dia: p.prazo, antes: 'P1D', texto: location.origin + location.pathname + '#pedido/' + p.id })); },
+  'reuniao-ics': d => { const c = Loja.conversa(d.c), m = c && c.msgs.find(x => x.id === d.m); if (!m || !m.reuniao) return; const o = Loja.pessoa(c.uids.find(u => u !== DB.eu)); darIcs('reuniao-' + m.id, ics({ id: m.id, titulo: 'Reunião' + (o ? ' com ' + o.nome : ''), de: m.reuniao.quando, ate: m.reuniao.quando + 1800000, onde: m.reuniao.onde, texto: 'Marcada na PRONEX.' })); },
   'salamsg-menu': d => {
     const m = Loja.msgsSala(d.s).find(x => x.id === d.m); if (!m) return; const meu = m.uid === DB.eu, cn = Loja.canalDe(d.s), g = cn && Loja.gestudo(cn), posso = meu || (cn && (Loja.admin() || (g && g.dono === DB.eu)));
-    folha('Mensagem', '<p class="citacao">' + esc(m.texto || 'Imagem') + '</p><div class="lista">' + (m.texto ? '<button type="button" class="conv" id="sm-cp"><div><b>Copiar o texto</b></div></button>' : '')
+    folha('Mensagem', '<p class="citacao">' + esc(semCitacao(m.texto) || 'Imagem') + '</p><div class="lista"><button type="button" class="conv" id="sm-rp"><div><b>Responder</b><span>A tua mensagem mostra a que estás a responder.</span></div></button>' + (m.texto ? '<button type="button" class="conv" id="sm-cp"><div><b>Copiar o texto</b></div></button>' : '')
       + (posso ? '<button type="button" class="conv" id="sm-ap"><div><b>Apagar mensagem</b><span>Deixa de aparecer a toda a gente.</span></div></button>' : '') + (!meu ? '<button type="button" class="conv" id="sm-den"><div><b>Denunciar mensagem</b><span>A moderação vê o texto da mensagem.</span></div></button>' : '') + '</div>', f => {
       const cp = $('#sm-cp', f), ap = $('#sm-ap', f), dn = $('#sm-den', f);
-      if (cp) cp.addEventListener('click', () => { fecharFolha(); copiar(m.texto, 'Texto copiado'); });
+      $('#sm-rp', f).addEventListener('click', () => { fecharFolha(); RESPOSTA = { c: d.s, id: m.id, uid: m.uid, nome: nomeCurto(Loja.quem(m.uid)), texto: semCitacao(m.texto) || 'Imagem' }; desenhar(); const t = $('#msg-t'); if (t) t.focus(); });
+      if (cp) cp.addEventListener('click', () => { fecharFolha(); copiar(semCitacao(m.texto), 'Texto copiado'); });
       if (ap) ap.addEventListener('click', () => { fecharFolha(); confirmar('Apagar esta mensagem?', 'Deixa de aparecer na conversa.', 'Apagar', () => resultado(Loja.apagarMsgSala(m.id, d.s), null, 'Mensagem apagada'), true); });
       if (dn) dn.addEventListener('click', () => { fecharFolha(); ACOES.denunciar({ tipo: 'salamsg', id: d.s + '/' + m.id }, { autor: m.uid, citacao: m.texto || 'Imagem' }); });
     });

@@ -1,0 +1,41 @@
+// 9.16 · explicações curtas
+m8-02 | Cada tinta tira uma parte da luz: o ciano tira o vermelho e o amarelo tira o azul. Sobra o verde. Por isso se chama síntese subtrativa.
+m11-06 | Experimenta com um lápis: três montes, o mais longe quase branco, o mais perto escuro. Lê-se logo a distância, sem cor nenhuma. Com cor, junta-se o azulado do longe.
+m11-10 | Semicerra os olhos ou fotografa o desenho a preto e branco: se não distingues os quatro planos, aproxima menos os valores uns dos outros. Os limites também perdem nitidez ao longe.
+m19-03 | Redundância repete, complementaridade acrescenta, contraponto contradiz. Aqui o texto diz festa e a imagem diz solidão. O leitor procura o que aconteceu no meio, e é isso que prende.
+m19-08 | O teste é encher a figura toda de preto. Se ainda se percebe quem é, a silhueta funciona. Muda as proporções e os atributos (chapéu, mochila, cabelo) antes de mexeres nos olhos.
+m21-03 | O ícone parece-se com a coisa (retrato, mapa); o índice nasce dela (pegada, fumo); o símbolo depende de um acordo (bandeira, letra). Pergunta: parece-se, foi causado ou combinou-se?
+m21-07 | Uma pegada desenhada num sinal de praia parece-se com um pé (ícone), lembra quem passou (índice) e ali quer dizer «caminho para peões» (símbolo). É o uso que decide o que pesa mais.
+m3-06 | Semicerra os olhos a olhar para uma janela: vês manchas claras e escuras, e não linhas. Onde dois valores se encontram aparece o limite da forma, sem ser preciso contorná-la.
+m3-07 | O traço é o gesto que ficou no papel: grosso, fino, rápido, com aquele lápis. A linha é o elemento da composição: reta, curva, contorno. Numa justificação, a palavra certa vale pontos.
+m8-07 | O preto apaga a cor que está por baixo e a sombra fica suja e igual em todo o lado. Um azul-violeta ou a complementar escurecem e deixam a cor respirar.
+d916-011 | São como os andaimes de um prédio: diagonais, terços, eixos. Servem para decidires onde fica cada coisa, e no fim podem desaparecer sem a composição cair.
+m20-06 | Primeiro separa-se o problema em partes: o que pedem, para quem, o que já existe. Só depois se começa a juntar, que é a síntese: ideias, maqueta, versão final. Saltar a análise é desenhar sem saber para quê.
+m22-06 | A grafite aqui é construção, não é meio expressivo. Por isso não conta para o número de meios. Mas convém que não fique à vista por cima do trabalho.
+m1-08 | Divide o lado maior pelo menor e compara com 1,41. Com 1,5, a folha é mais comprida do que um formato A. Se ampliares para ela um esboço feito em A4, sobra espaço no lado maior.
+m1-09 | De milímetros para polegadas divides por 25,4; de polegadas para píxeis multiplicas por 300. 210 ÷ 25,4 × 300 dá 2480. Faz um lado e confirma o outro com a proporção da folha.
+m2-08 | Se parares a meio um desenho começado pelo todo, tens um desenho simples. Se parares a meio um desenho começado pelo olho, tens um olho. Na prova, só o primeiro dá pontos na estrutura.
+m2-09 | O que muda é onde está o modelo: à tua frente, na tua memória ou só na tua ideia. Treinar a observação ajuda os outros dois, porque é dela que vem o que lembras e o que inventas.
+m3-08 | A linha modulada mostra de que lado vem a luz sem precisares de mancha. Engrossa onde há peso ou sombra e quase desaparece onde a luz bate. Se engrossar ao acaso, parece só tremida.
+m3-09 | Liga cada escolha ao que ela faz: horizontal, repouso; oblíqua, queda; regularidade, ordem; contraste, alerta. Dizer só «linhas calmas» não explica nada a quem lê.
+m4-09 | Calculas os dois fatores e usas o menor, porque com o maior o desenho saía da folha. Confirma sempre o outro lado: 15 × 2,33 dá 35, e cabe nos 44.
+m5-09 | Percorre a esfera da luz para a sombra: brilho, luz, meio-tom, separatriz, sombra própria, luz refletida. Depois sai para a mesa, com a sombra de contacto e a projetada. A que mais se esquece é a luz refletida.
+m6-08 | Desconta primeiro e divide depois. O terço é do espaço livre (1125 cm²), e não da folha inteira. Um registo pequeno demais perde pontos, mesmo que esteja bem desenhado.
+m6-09 | O tamanho do desenho escolhe-se pelo instrumento: a marca mais fina que ele faz tem de caber no pormenor mais pequeno. As miniaturas custam dez minutos e poupam um desenho recomeçado.
+m7-09 | Na parede do fundo mede-se com a régua. Na lateral não, porque encolhe ao afastar-se. Por isso medes onde podes e levas a medida pela fuga. As diagonais dão o meio verdadeiro, que não é o meio medido na folha.
+m8-09 | As tintas não são filtros perfeitos: cada uma deixa passar um pouco da luz que devia absorver. Esses restos, somados, dão castanho. O preto à parte dá sombras limpas e gasta menos tinta.
+m9-09 | Dividir em três com a régua dá partes iguais na folha e erradas no espaço, porque as mais distantes têm de encolher. A diagonal faz essa conta por ti: corta cada fuga no sítio certo.
+m10-09 | A garrafa é um eixo com elipses enfiadas. Se as elipses estiverem bem, a silhueta sai sozinha, porque só tem de tocar em todas. Quem começa pela silhueta fica com um lado diferente do outro.
+m11-09 | Quanto mais longe, menos de tudo: menos contraste, menos pormenor, menos cor quente. Se o fundo tiver tanto pormenor como a frente, salta para cima e a profundidade perde-se.
+m12-09 | Quem faz a aguada é a gota: leva a cor para a faixa seguinte, cada vez com mais água. Se parares, a gota seca e deixa uma risca que já não sai.
+m13-09 | Vai-se do que não se vê para o que se vê: movimento, medidas, estrutura, volume e, no fim, o contorno. Um contorno bonito em cima de uma proporção errada tem de ser apagado inteiro.
+m14-09 | Não precisas de desenhar o movimento, só o instante em que a figura não podia ficar parada. Quem está a ponto de cair já se está a mexer aos olhos de quem vê.
+m15-09 | Quem avalia não vê só o trabalho final: vê como lá chegaste. A fase que costuma faltar é a decisão, com uma frase a dizer porque escolheste aquele estudo e não outro.
+m16-09 | A diferença está na quantidade. Se as duas cores ocuparem metade cada uma, competem. Se uma tiver quase tudo e a outra um ponto, esse ponto chama os olhos.
+m17-09 | O traçado serve para decidires onde pôr o que importa, e depois apaga-se. Se a grelha se notar no fim, foi ela que mandou, e não tu.
+m18-09 | Imagina a cara desenhada numa bola que roda: a metade que se afasta fica mais estreita. O erro mais comum é desenhar os dois olhos do mesmo tamanho.
+m19-09 | Anda à volta da imagem. Se de um sítio certo ela se vê direita, é anamorfose. Se está deformada de todos os lados, é distorção.
+m20-08 | Requisito é o que o pedido exige; restrição é o que o pedido não deixa fazer. As duas cores são uma restrição que manda no desenho todo, e por isso se resolve antes de escolher a imagem.
+m21-09 | A mesma forma vermelha pode querer dizer amor, perigo ou saldos. A marca na folha é uma só; muda o que se entende. Por isso se diz primeiro o que lá está, e só depois o que quer dizer.
+m22-08 | Justificar é dizer porquê, e não descrever. «Usei azul» não chega. «Usei azul na janela para a luz quente do candeeiro sobressair» já é uma justificação. Faz uma frase destas para cada tópico.
+n1-06 | Ao anoitecer, o vermelho de uma flor passa a quase preto, e o contorno continua lá. Os cones precisam de luz; os bastonetes veem com pouca, mas só em cinzentos. Se pintares à noite, confirma as cores de dia.

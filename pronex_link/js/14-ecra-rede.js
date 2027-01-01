@@ -60,7 +60,7 @@ function botaoLigacao(uid, grande) {
   const e = Loja.estadoLigacao(uid), c = 'btn' + (grande ? '' : ' mini');
   if (e === 'eu') return '';
   if (e === 'ligado') return '<button type="button" class="' + c + ' pri" data-a="mensagem-direta" data-uid="' + esc(uid) + '">' + ico('conversas') + 'Mensagem</button>';
-  if (e === 'enviada') return '<button type="button" class="' + c + '" data-a="tirar-ligacao" data-uid="' + esc(uid) + '" aria-label="Pedido enviado. Carrega para cancelar">Pedido enviado</button>';
+  if (e === 'enviada') return '<button type="button" class="' + c + '" data-a="tirar-ligacao" data-uid="' + esc(uid) + '" aria-label="Pedido enviado. Toca para cancelar">Pedido enviado</button>';
   if (e === 'recebida') return '<button type="button" class="' + c + ' pri" data-a="aceitar-ligacao" data-uid="' + esc(uid) + '">Aceitar ligação</button>';
   return '<button type="button" class="' + c + ' pri" data-a="ligar" data-uid="' + esc(uid) + '">' + ico('mais') + 'Ligar</button>';
 }
@@ -70,7 +70,7 @@ function ecraRede() {
   if (NAV.sub && NAV.sub.t === 'grupo') return ecraGrupo(NAV.sub.id);
   if (NAV.sub && NAV.sub.t === 'pessoa') return ecraPessoa(NAV.sub.uid);
   const seg = SEG_REDE.some(s => s[0] === F.redeSeg) ? F.redeSeg : 'pessoas', nL = Loja.ligados().length, nC = Loja.convitesLigacao().length;
-  const topo = pagina('Pessoas') + '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_REDE.map(s => '<button type="button" data-a="rede-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + (s[0] === 'ligacoes' ? (nL ? ' ' + nL : '') + (nC ? ' <span class="bolha">' + nC + '</span>' : '') : '') + '</button>').join('') + '</div>';
+  const cab = pagina('Pessoas'), sep = '<div class="seg" role="group" aria-label="O que mostrar">' + SEG_REDE.map(s => '<button type="button" data-a="rede-seg" data-s="' + s[0] + '" aria-pressed="' + (seg === s[0]) + '">' + s[1] + (s[0] === 'ligacoes' ? (nL ? ' ' + nL : '') + (nC ? ' <span class="bolha">' + nC + '</span>' : '') : '') + '</button>').join('') + '</div>', topo = cab + sep;
   if (seg === 'ligacoes') {
     const l = Loja.ligados().map(Loja.pessoa).sort((a, b) => a.nome.localeCompare(b.nome, 'pt')), sug = Loja.talvezConhecas(8);
     return topo + blocoConvites()
@@ -80,18 +80,22 @@ function ecraRede() {
   }
   if (seg === 'grupos') {
     const g = Loja.grupos(), meus = g.filter(x => Loja.membro(x.id)), outros = g.filter(x => !Loja.membro(x.id));
-    const cg = x => '<button type="button" class="card grupo-c" data-a="ver-grupo" data-id="' + esc(x.id) + '"><span class="grupo-i" style="--ac:' + esc(AREA(x.area || 'outra').cor) + '">' + ico(ICO_AREA[x.area] || 'pessoas') + '</span><span><b>' + esc(x.nome) + '</b><span class="muted sm">' + esc((TIPOS_GRUPO.find(t => t[0] === x.tipo) || ['', 'Grupo'])[1]) + ' · ' + Loja.membrosDe(x.id).length + (Loja.membrosDe(x.id).length === 1 ? ' membro' : ' membros') + '</span></span></button>';
+    const cg = x => '<button type="button" class="card grupo-c" data-a="ver-grupo" data-id="' + esc(x.id) + '">' + pxFigura(x.area && x.area !== 'outra' ? pecaArea(x.area) : 'comunidade', 60) + '<span><b>' + esc(x.nome) + '</b><span class="muted sm">' + esc((TIPOS_GRUPO.find(t => t[0] === x.tipo) || ['', 'Grupo'])[1]) + ' · ' + Loja.membrosDe(x.id).length + (Loja.membrosDe(x.id).length === 1 ? ' membro' : ' membros') + '</span></span></button>';
     return topo + '<div class="acoes"><button type="button" class="btn pri" data-a="novo-grupo">' + ico('mais') + 'Criar um grupo</button></div>'
       + '<div class="col"><h2 class="h2">Os teus grupos</h2>' + (meus.length ? '<div class="grelha">' + meus.map(cg).join('') + '</div>' : vazio('Ainda não estás em grupos', 'Entra num grupo para veres o que lá se publica.', '', 'nex:ola')) + '</div>'
       + (outros.length ? '<div class="col"><h2 class="h2">Descobrir grupos</h2><div class="grelha">' + outros.map(cg).join('') + '</div></div>' : '');
   }
-  return topo + blocoConvites() + ecraFreelancers();
+  return cab + blocoConvites() + ecraFreelancers(sep);
 }
 function ecraGrupo(id) {
   const g = Loja.grupo(id); if (!g) return btnVoltar() + vazio('Grupo indisponível', 'Pode ter sido apagado.');
   const sou = Loja.membro(id), ms = Loja.membrosDe(id), posts = Loja.feed(id), criador = Loja.pessoa(g.uid);
-  return btnVoltar() + '<div class="card grupo-h" style="--ac:' + esc(AREA(g.area || 'outra').cor) + '"><span class="grupo-i g">' + ico(ICO_AREA[g.area] || 'pessoas') + '</span><div><h1>' + esc(g.nome) + '</h1><span class="muted">' + esc((TIPOS_GRUPO.find(t => t[0] === g.tipo) || ['', 'Grupo'])[1]) + ' · ' + ms.length + (ms.length === 1 ? ' membro' : ' membros') + (criador ? ' · criado por ' + esc(criador.nome) : '') + '</span>' + (g.descricao ? '<p>' + ligacoes(esc(g.descricao)) + '</p>' : '') + '</div>'
-    + '<div class="acoes">' + (sou ? '<button type="button" class="btn pri" data-a="ver-sala" data-id="gr~' + esc(id) + '">' + ico('conversas') + 'Conversa do grupo</button>' : '') + (sou ? '<button type="button" class="btn" data-a="sair-grupo" data-id="' + esc(id) + '">Sair do grupo</button>' : '<button type="button" class="btn pri" data-a="entrar-grupo" data-id="' + esc(id) + '">Entrar no grupo</button>') + (g.uid === DB.eu || Loja.eAdmin() ? '<button type="button" class="btn" data-a="apagar-grupo" data-id="' + esc(id) + '">Apagar</button>' : '<button type="button" class="btn" data-a="denunciar" data-tipo="grupo" data-id="' + esc(id) + '">' + ico('bandeira') + 'Denunciar</button>') + '</div></div>'
+  // 9.16: o mesmo painel das outras páginas, com a figura da área; sair, denunciar e apagar estão em «Opções»
+  const mt = Object.keys(PXD).find(k => PXD[k][2] === g.area), fg = g.area && g.area !== 'outra' ? pecaArea(g.area) : 'comunidade';
+  return pxPainel({ cor: mt ? pxCorDe(mt) : g.area && g.area !== 'outra' ? corArea(g.area) : '#FF8CC6', figura: fg, nome: g.nome, classe: 'baixo', cima: '<button type="button" class="pxvolta" data-a="voltar">' + pxIco('voltar', 18) + 'Voltar</button>',
+    frase: esc((TIPOS_GRUPO.find(t => t[0] === g.tipo) || ['', 'Grupo'])[1]) + ', ' + ms.length + (ms.length === 1 ? ' membro' : ' membros') + (criador ? '. Criado por ' + esc(criador.nome) + (/\.$/.test(criador.nome) ? '' : '.') : '.'),
+    acoes: (sou ? '<button type="button" class="pxb1" data-a="ver-sala" data-id="gr~' + esc(id) + '">Conversa do grupo</button>' : '<button type="button" class="pxb1" data-a="entrar-grupo" data-id="' + esc(id) + '">Entrar no grupo</button>') + '<button type="button" class="pxb1 v" data-a="grupo-menu" data-id="' + esc(id) + '">Opções</button>' })
+    + (g.descricao ? '<p class="px-sp grande">' + ligacoes(esc(g.descricao)) + '</p>' : '')
     + '<div class="two"><div class="col g22">' + (sou ? compositor(id) : '<div class="aviso">Entra no grupo para publicares e comentares aqui.</div>') + (posts.length ? posts.map(p => cartaoPost(p)).join('') : vazio('Ainda sem publicações', sou ? 'Sê a primeira pessoa a publicar no grupo.' : 'Quando alguém publicar, aparece aqui.')) + '</div>'
     + '<div class="col g22"><div class="card"><h2>Membros</h2><div class="lista">' + ms.slice(0, 30).map(m => quemBtn(Loja.pessoa(m.uid), m.uid === g.uid ? 'Criou o grupo' : 'Entrou ' + quando(m.em))).join('') + '</div></div></div></div>';
 }
@@ -248,6 +252,8 @@ Object.assign(ACOES, {
   }),
   'entrar-grupo': d => { if (resultado(Loja.entrarGrupo(d.id), null, 'Entraste no grupo')) desenhar(); },
   'sair-grupo': d => confirmar('Sair do grupo?', 'Deixas de ver as publicações do grupo em Comunidade.', 'Sair', () => { if (resultado(Loja.sairGrupo(d.id), null, 'Saíste do grupo')) { if (!Loja.grupo(d.id)) voltar(); else desenhar(); } }),
+  'grupo-menu': d => { const g = Loja.grupo(d.id); if (!g) return; const op = (a, t, x, m) => '<button type="button" class="conv" data-a="' + a + '"' + (m || '') + ' data-id="' + esc(d.id) + '"><div><b>' + t + '</b>' + (x ? '<span>' + x + '</span>' : '') + '</div></button>';
+    folha(g.nome, '<div class="lista">' + (Loja.membro(d.id) ? op('sair-grupo', 'Sair do grupo', 'Deixas de ver o que lá se publica.') : '') + (g.uid !== DB.eu ? op('denunciar', 'Denunciar o grupo', 'A moderação vai ver.', ' data-tipo="grupo"') : '') + (g.uid === DB.eu || Loja.eAdmin() ? op('apagar-grupo', 'Apagar o grupo', 'Deixa de existir para toda a gente.') : '') + '</div>'); },
   'apagar-grupo': d => confirmar('Apagar o grupo?', 'O grupo deixa de existir para toda a gente.', 'Apagar', () => { if (resultado(Loja.apagarGrupo(d.id), null, 'Grupo apagado')) voltar(); }),
   'ir-vagas': () => { F.pedSeg = 'vagas'; ir('pedidos'); },
   'nova-vaga': () => folha('Publicar uma vaga', '<form class="form" novalidate>' + campo('vg-t', 'Título', '<input id="vg-t" maxlength="100" placeholder="Ex.: Estágio em fotografia (FCT)">') + campo('vg-e', 'Quem oferece', '<input id="vg-e" maxlength="80" placeholder="Empresa, escola ou associação">') + '<div class="linhaf">' + campo('vg-ti', 'Tipo', '<select id="vg-ti">' + TIPOS_VAGA.map(t => '<option value="' + t[0] + '">' + t[1] + '</option>').join('') + '</select>') + campo('vg-a', 'Área', '<select id="vg-a">' + AREAS.map(a => '<option value="' + a.id + '">' + esc(a.nome) + '</option>').join('') + '</select>') + '</div>'

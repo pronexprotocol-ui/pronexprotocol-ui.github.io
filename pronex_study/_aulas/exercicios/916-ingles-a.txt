@@ -1,0 +1,343 @@
+// 9.16 · Inglês, 10.º a 12.º: perguntas de nível de exame onde faltavam e uma pergunta de entrada onde só havia médias e difíceis
+@ n1 c-10-1-3
+? 3 Which e-mail sentence has NO mistake?
++ 'Could you give me some information about your courses?' | information não tem plural e pede some.
+- 'Could you give me some informations about your courses?' | informations não existe em inglês.
+- 'Could you give me an information about your courses?' | an só vem antes de nomes contáveis.
+- 'Could you give me many information about your courses?' | many só vem antes de plurais.
+= Para contar o que não se conta, usa uma medida: a piece of information, two pieces of advice.
+@ n1 c-10-1-4
+? 3 'English is an official language in over fifty countries, yet most of the people who speak it learned it at school.' What can we conclude?
++ Most English speakers are not native speakers. | quem a aprendeu na escola tem outra língua materna.
+- English is easy to learn at school. | o texto não diz se é fácil ou difícil.
+- English is spoken in exactly fifty countries. | o texto diz «over fifty», mais de cinquenta.
+- People in fifty countries speak only English. | ser língua oficial não quer dizer ser a única.
+= Uma conclusão certa usa outras palavras para a mesma ideia. Uma errada costuma repetir as palavras do texto e mudar-lhes o sentido.
+@ n2 c-10-2-1
+E 3 Complete the three related words: 'Alexander Graham Bell was a famous ____ (INVENT). He had a very ____ (INVENT) mind, and the telephone was his best-known ____ (INVENT).' Write them in order.
+m inventor, inventive, invention
+c A pessoa: inventor | inventor
+c O adjetivo: inventive | inventive
+c A coisa: invention | invention
+= Depois de «a famous» vem um nome de pessoa; entre «very» e um nome vem um adjetivo; depois de «his best-known» vem um nome.
+@ n2 c-10-2-3
+? 3 Tom lives in Porto. He moved there in 2020. Which sentence says this correctly?
++ He has lived in Porto since 2020. | começou no passado e continua agora.
+- He lives in Porto since 2020. | com since e uma situação que continua, pede-se o present perfect.
+- He has lived in Porto in 2020. | in 2020 é um tempo acabado: pede o past simple.
+- He lived in Porto since 2020. | o past simple dizia que já lá não vive.
+= Em português dizemos «vive lá desde 2020», com o presente. Em inglês, não: é o erro mais comum de quem fala português.
+@ n2 c-10-2-4
+? 3 Your screen is black, your phone is at 1% and there is a charger next to you. What do you do, in order?
++ You plug in the phone and then turn it on. | primeiro a corrente, depois ligar.
+- You turn on the phone and then plug it out. | «plug out» não se usa: diz-se unplug.
+- You log in the phone and then set it off. | log in é para contas; set off é fazer disparar.
+- You back up the phone and then turn it down. | back up é fazer cópia; turn down é baixar.
+= Com um pronome, a partícula vai para o fim: turn it on, plug it in, back it up.
+@ n3 c-10-3-1
+? 3 A post says: 'Scientists shocked! One fruit cures everything.' There is no author, no date and no link. What should a careful reader do first?
++ Look for it in other reliable sources. | se for verdade, outros órgãos sérios também a dão.
+- Share it, because it has thousands of likes. | viral não quer dizer verdadeiro.
+- Believe it, because it mentions several scientists. | não diz quais, nem onde publicaram.
+- Comment on it to help it go viral. | ajudava a espalhar uma possível mentira.
+= Três perguntas em inglês que valem para qualquer notícia: Who says so? When? How do they know?
+@ n3 c-10-3-3
+E 3 Rewrite without changing the meaning, using NOT AS: 'Printed newspapers are more expensive than online news.' → Online news is…
+m Online news is not as expensive as printed newspapers.
+c not as expensive as | not as expensive as, isn't as expensive as
+c printed newspapers | printed newspapers, printed ones
+= Quando inverte a comparação, o adjetivo não muda: A is more expensive than B = B is not as expensive as A.
+@ n3 c-10-3-4
+? 3 'The video had two million views. It was filmed in 2019, but people shared it as if it showed last week's storm.' Why is this fake news?
++ The video shows a different event. | a mentira está no contexto, e não na imagem.
+- The video was made entirely by a computer. | o texto diz que foi filmado em 2019.
+- The number of views is false. | nada no texto põe o número em causa.
+- There was no storm last week. | o texto fala da tempestade como verdadeira.
+= Uma fotografia verdadeira pode contar uma mentira. Por isso se pergunta sempre quando e onde foi tirada.
+@ n4 c-10-4-1
+? 3 'My parents don't understand why I send voice messages instead of calling.' What is this an example of?
++ A generation gap | duas gerações veem a mesma coisa de maneira diferente.
+- Peer pressure | essa vem dos amigos da mesma idade.
+- Pocket money | é o dinheiro que os pais dão.
+- A part-time job | é um trabalho de poucas horas.
+= «Gap» é uma distância: há também a gap year (um ano de pausa) e mind the gap, no metro de Londres.
+@ n4 c-10-4-2
+? 3 The museum is free on Sundays. What should the sign say?
++ You don't have to buy a ticket on Sundays. | não é preciso, mas ninguém te proíbe.
+- You mustn't buy a ticket on Sundays. | proibia comprar bilhete.
+- You shouldn't to buy a ticket on Sundays. | depois de should não há to.
+- You haven't to buy a ticket on Sundays. | a negativa de have to faz-se com don't.
+= Em português, «não tens de» e «não podes» são diferentes. Em inglês também: don't have to e mustn't.
+@ n4 c-10-4-4
+? 3 'A few students in the study slept better without their phones.' Which statement is FALSE, according to the text?
++ Phones stopped all the students from sleeping well. | o texto fala só de alguns alunos.
+- Some students slept better without phones. | é o que o texto diz, por outras palavras.
+- The study looked at students and sleep. | está na frase.
+- Not every student is mentioned as sleeping better. | «a few» deixa os outros de fora.
+= Sublinha as palavras que limitam: a few, some, often, may. É nelas que quase todas as afirmações falsas tropeçam.
+@ n5 c-10-5-1
+? 3 'Rita and Joana fell out last month, but they've made up now.' What is their situation today?
++ They are friends again. | fall out é zangar-se; make up, aqui, é fazer as pazes.
+- They are still angry with each other. | but … now mostra que mudou.
+- They have never met. | se se zangaram, já se conheciam.
+- They live in different cities. | fall out não quer dizer mudar de casa.
+= Make up tem três sentidos comuns: fazer as pazes, inventar (make up a story) e maquilhar-se.
+@ n6 c-10-6-1
+? 3 Which text uses the linkers correctly?
++ 'I love the sea. However, I can't swim, so I stay on the beach.' | contraste e depois consequência.
+- 'I love the sea, however I can't swim, because I stay on the beach.' | ficar na praia é a consequência, não a causa.
+- 'I love the sea, so I can't swim. Although, I stay on the beach.' | gostar do mar não faz com que não saiba nadar.
+- 'Although I love the sea, but I can't swim.' | em inglês não se junta although com but.
+= Antes de escolheres o conector, diz em português o que liga as duas ideias: mas, porque ou por isso?
+@ n7 c-11-1-1
+E 3 Complete with words formed from the capitals: '____ (POLLUTE) from cars is ____ (HARM) to our health, so cities need more ____ (SUSTAIN) transport.' Write them in order.
+m Pollution, harmful, sustainable
+c Nome: pollution | pollution
+c Adjetivo: harmful | harmful
+c Adjetivo: sustainable | sustainable
+= No princípio da frase, antes do verbo, falta um nome. Depois de is e antes de transport faltam adjetivos.
+@ n7 c-11-1-3
+? 1 'If I had studied medicine, I would be a doctor now.' Is the speaker a doctor?
++ No, the speaker didn't study medicine. | a frase imagina um passado diferente.
+- Yes, since last year. | a frase é imaginária.
+- Yes, because 'I would be' means 'I am'. | would be quer dizer «seria».
+- We can't know, because the sentence doesn't say. | sabe-se: had studied mostra que não estudou.
+= Passado imaginado (had studied), presente imaginado (would be … now). O «now» diz-te que é uma condicional mista.
+@ n7 c-11-1-4
+? 1 'Cities are hotter than the countryside because concrete keeps the heat.' What is the CAUSE?
++ Concrete keeps the heat. | vem depois de because.
+- Cities are hotter. | é o efeito.
+- The countryside is hot. | o texto diz o contrário.
+- There is more rain in cities. | o texto não fala de chuva.
+= Because, due to e as a result of apresentam a causa. So e therefore apresentam o efeito.
+@ n8 c-11-2-1
+? 3 'We collected 3,000 signatures, and the council has finally agreed to keep the library open.' What worked?
++ The petition | as assinaturas levaram a câmara a mudar de ideias.
+- The clinical trial | é um ensaio com medicamentos.
+- The election | ninguém votou para um cargo.
+- The donation | não se fala de dinheiro dado.
+= To sign a petition, to launch a campaign, to raise awareness: aprende o verbo e o nome juntos.
+@ n8 c-11-2-2
+? 1 Choose the passive sentence.
++ The bridge was built in 1966. | interessa a ponte, e não quem a construiu.
+- The workers built the bridge. | quem faz a ação é o sujeito: voz ativa.
+- They are building a bridge. | voz ativa, em curso.
+- The bridge is very old. | is é só o verbo ser com um adjetivo.
+= A passiva tem sempre duas peças: uma forma de be e um particípio (was built, is made, will be sold).
+@ n8 c-11-2-3
+? 1 'I had my hair cut yesterday.' Who cut it?
++ Somebody else did it for me | é esse o sentido de have + objeto + particípio.
+- I cut it myself | seria «I cut my hair».
+- Nobody: it is still long | a frase diz que foi cortado.
+- My hair, by itself | não faz sentido.
+= Em português dizemos «cortei o cabelo» nos dois casos. Em inglês, a diferença tem de se ver.
+@ n8 c-11-2-4
+? 1 'Maria, 16, started a beach clean-up. Her teacher says she is an inspiration.' Which part is an opinion?
++ She is an inspiration. | é o que a professora pensa.
+- Maria is 16. | pode confirmar-se.
+- Maria started a beach clean-up. | pode confirmar-se.
+- Maria has a teacher. | pode confirmar-se.
+= Um facto verifica-se; uma opinião discute-se. Repara em quem a diz: «Her teacher says…».
+@ n9 c-11-3-1
+? 3 An advert for a sports drink shows only teenagers playing football. What does this tell you about the company?
++ Teenagers are its target audience. | é a quem o anúncio se dirige.
+- Teenagers made the advert. | aparecer num anúncio não é fazê-lo.
+- The drink is a bargain. | nada se diz sobre o preço.
+- The company only employs teenagers. | o anúncio não fala de quem lá trabalha.
+= Numa publicidade, quem aparece costuma ser quem eles querem que compre, ou quem esse público gostava de ser.
+@ n9 c-11-3-3
+? 3 You bought a jacket online and it has a hole. Which message is correct?
++ 'I'd like to make a complaint and ask for a refund.' | make a complaint e ask for a refund.
+- 'I'd like to do a complaint and make a refund.' | diz-se make a complaint, e quem devolve o dinheiro é a loja.
+- 'I'd like to take a complaint and ask a refund.' | faltam o verbo certo e a preposição for.
+- 'I'd like to complain a refund.' | complain about something; ask for a refund.
+= Aprende com um verbo de cada vez: make a complaint, make a decision, do the shopping, do a favour.
+@ n9 c-11-3-4
+? 1 'Nine out of ten dentists recommend it!' What is the advert using to persuade you?
++ Experts and numbers | parecem provas, mesmo que não se diga quem foi perguntado.
+- A famous singer | não aparece nenhum.
+- A lower price | não se fala de preço.
+- Fear of missing out | essa diz «só hoje» ou «últimas unidades».
+= A pergunta a fazer: ten dentists, chosen by whom?
+@ n10 c-11-4-1
+? 3 'After her internship, the company offered Lara a full-time job. She now has five people working for her.' What is Lara today?
++ A manager | tem pessoas a trabalhar para ela.
+- Unemployed | quer dizer sem emprego.
+- An intern | foi estagiária, mas já não é.
+- Retired | quer dizer reformada.
+= Employer emprega; employee é empregado. O -er faz a ação, o -ee recebe-a: trainer e trainee.
+@ n10 c-11-4-2
+? 1 'When I arrived, the film had started.' What happened first?
++ The film started. | had started é anterior a arrived.
+- I arrived. | foi depois.
+- Both at the same time. | seria «When I arrived, the film started».
+- We don't know. | o past perfect diz-nos a ordem.
+= O past perfect serve para isto: mostrar qual de duas coisas do passado veio antes.
+@ n11 c-11-5-1
+? 3 'She isn't good at football because she's Japanese.' What is wrong with this idea?
++ It uses a stereotype. | julga alguém pela origem.
+- It is a custom. | um costume é algo que um grupo faz.
+- It shows tolerance. | tolerância é aceitar a diferença.
+- It is about heritage. | património é o que se recebe do passado.
+= Stereotype é a ideia feita; prejudice é julgar alguém por ela; discrimination é tratá-lo pior por isso.
+@ n11 c-11-5-3
+? 1 'Where is the station?' → He asked me where…
++ the station was. | nas indiretas, a ordem é a de uma afirmação.
+- was the station. | mantém a ordem da pergunta direta.
+- is the station. | falta mudar o tempo e a ordem.
+- the station did be. | did não entra nas perguntas indiretas.
+= Troca o ponto de interrogação por um ponto final e lê em voz alta: «where the station was.» Soa a afirmação, e é.
+@ n11 c-11-5-4
+? 1 'The girls lost their bags, but the police found them.' What does 'them' refer to?
++ The bags | foi o que se perdeu e se encontrou.
+- The girls | elas não se perderam.
+- The police | a polícia é quem encontra.
+- The station | não está na frase.
+= Substitui a palavra e lê: «the police found the bags». Se faz sentido, acertaste.
+@ n12 c-11-6-1
+? 1 'Although it was raining, we went to the beach.' What does 'although' mean?
++ Embora | mostra um contraste.
+- Porque | seria because.
+- Por isso | seria so.
+- Quando | seria when.
+= Despite quer dizer quase o mesmo, mas leva um nome: despite the rain, although it was raining.
+@ n12 c-11-6-2
+? 1 You are writing a formal e-mail to a hotel. You don't know the person's name. How do you start?
++ Dear Sir or Madam, | é a saudação quando não sabes o nome.
+- Hey there, | é para amigos.
+- Dear Hotel, | escreve-se a pessoas, e não a edifícios.
+- To whom it may interest in your hotel, | não se usa como saudação.
+= Dear Sir or Madam acaba com Yours faithfully; Dear Mr Silva acaba com Yours sincerely.
+@ n12 c-11-6-3
+? 1 In an opinion text, where do you first tell the reader what you think?
++ In the introduction | o leitor fica a saber para onde vais.
+- Only in the title | o título dá o assunto, não chega para a posição.
+- In the last word | era tarde demais.
+- Nowhere: you only give facts | sem opinião, não é um texto de opinião.
+= Uma frase chega: «In my opinion, schools should start later.» O resto do texto serve para a defender.
+@ n12 c-11-6-4
+? 1 Before you start writing a 160-word opinion text, what helps you most?
++ A short plan with my ideas | em três minutos evitas repetir-te.
+- Counting the words of the question | não te dá ideias.
+- Starting with the conclusion | sem argumentos, não há o que concluir.
+- Writing it all in Portuguese first | gasta tempo e traz frases difíceis de traduzir.
+= O plano pode ter cinco linhas: posição, razão 1 e exemplo, razão 2 e exemplo, o outro lado, conclusão.
+@ n13 c-11-7-1
+? 1 'I'm good ____ maths.' Choose the word.
++ at | good at, bad at.
+- in | é como dizemos em português, mas não em inglês.
+- on | on usa-se para superfícies e dias.
+- of | good of seria outra construção.
+= Muitas lacunas testam o par adjetivo + preposição: interested in, afraid of, good at, famous for.
+@ n13 c-11-7-2
+? 1 Which sentence comes SECOND? (1) 'Ana bought a bike.' (2) '____'
++ 'She rides it to school every day.' | she e it retomam Ana e a bike.
+- 'A girl has a dog.' | fala de outra coisa.
+- 'Ana is a girl who bought a bike.' | repete a primeira.
+- 'However, a bike was bought.' | não há nada a contrariar.
+= Os pronomes são setas para trás: she, it e this precisam de algo que já tenha sido dito.
+@ n13 c-11-7-3
+? 1 'The library opens at 9. On Saturdays it closes at 1. It is closed on Sundays.' Choose the best heading.
++ Opening hours | o parágrafo fala só de horários.
+- Books for children | não fala de livros.
+- A busy Saturday | o sábado é só um pormenor.
+- How to borrow a book | não diz como se requisita.
+= Um bom título serve para o parágrafo inteiro. Se só serve para uma frase, está errado.
+@ n13 c-11-7-4
+? 1 'The exam was quite hard.' Which word could replace 'hard' here?
++ difficult | num exame, hard é difícil.
+- solid | serve para uma parede dura, não para um exame.
+- strong | fala de força.
+- late | nada tem que ver com hora.
+= Hard tem vários sentidos: a hard chair, a hard exam, work hard. Quem decide é a palavra ao lado.
+@ n14 c-12-1-1
+? 3 A Londoner tells a New Yorker: 'My flat is on the first floor.' Where will the New Yorker probably look?
++ At street level | nos Estados Unidos, o first floor é o rés do chão.
+- One floor above the street | é onde o londrino mora de facto.
+- In the basement | fica abaixo do chão.
+- On the roof | não há confusão que leve lá.
+= Ground floor (BrE) = first floor (AmE). As palavras iguais com sentidos diferentes enganam mais do que as diferentes.
+@ n14 c-12-1-2
+? 3 Which sentence mixes British and American English?
++ 'The color of the theatre was my favourite.' | color é americano; theatre e favourite são britânicos.
+- 'The colour of the theatre was my favourite.' | é tudo britânico.
+- 'The color of the theater was my favorite.' | é tudo americano.
+- 'The centre was painted grey.' | é tudo britânico.
+= No exame, as duas variedades estão certas. O que se penaliza é misturá-las no mesmo texto.
+@ n15 c-12-2-1
+? 3 'He had to flee his country because of his opinions, and he has now been given asylum in Portugal.' What is he?
++ A refugee | fugiu por perseguição e recebeu proteção.
+- A tourist | viaja por gosto e volta para casa.
+- A candidate | concorre a um cargo ou a um emprego.
+- A slave | o texto não fala de escravatura.
+= Todo o refugiado é um migrante, mas nem todo o migrante é refugiado: a diferença está em ter sido obrigado a fugir.
+@ n15 c-12-2-3
+? 1 The lights are off and nobody answers the door. 'They ____ be at home.'
++ can't | tenho quase a certeza de que não estão.
+- must | dizia que tenho a certeza de que estão.
+- should | dá um conselho ou uma expectativa.
+- mustn't | proíbe, não serve para deduzir.
+= O contrário de must, numa dedução, é can't: She must be tired / She can't be tired.
+@ n15 c-12-2-4
+? 1 Your summary has the same number of words as the text. What is the problem?
++ It isn't a summary. | um resumo tem de ser muito mais curto.
+- It needs more examples. | ficava ainda maior.
+- It needs your opinion. | um resumo não leva a tua opinião.
+- Nothing: the longer, the better. | o que se pede é o essencial.
+= Um teste: consegues dizer a ideia do texto numa só frase? Começa por aí.
+@ n16 c-12-3-1
+? 3 'Turnout fell to 48%.' What does this mean?
++ More than half of the voters didn't vote. | votaram 48 em cada 100.
+- The winner got 48% of the votes. | isso seria the share of the vote.
+- 48% of the votes were not valid. | seriam spoilt ballots.
+- 48% of the people changed their vote. | turnout mede quem foi votar.
+= Turnout e abstention somam 100 %: uma afluência de 48 % é uma abstenção de 52 %.
+@ n16 c-12-3-2
+? 1 'It is said that the king is ill.' Who says so?
++ The sentence doesn't tell us. | é para isso que se usa esta estrutura.
+- The king | a frase fala dele, mas não diz que foi ele.
+- The speaker saw the king | só repete o que se diz.
+- A doctor | não é referido.
+= As notícias usam It is said / reported / believed that… para contar algo sem garantir que é verdade.
+@ n16 c-12-3-3
+? 1 'Critics say that 16-year-olds are too young to vote.' Is this the writer's opinion?
++ Not necessarily: it is what critics say. | o autor só relata.
+- Yes, because it is in the text. | um texto pode trazer opiniões de outros.
+- Yes, because writers never quote others. | citam, e muitas vezes para discordar.
+- No, because it is false. | uma opinião não é verdadeira nem falsa.
+= Procura quem fala antes do that: critics say, supporters claim, I believe.
+@ n16 c-12-3-4
+? 1 In a debate, how do you disagree politely?
++ 'I see your point, but I disagree.' | reconhece a ideia e só depois discorda.
+- 'You are wrong, and everybody here knows it.' | é direto demais e fecha a conversa.
+- 'That's stupid.' | ataca a pessoa em vez da ideia.
+- 'Whatever.' | mostra desinteresse.
+= A fórmula é sempre a mesma: primeiro mostra que ouviste, depois dá a tua razão.
+@ n17 c-12-4-1
+? 3 'The plot is weak, but the cast is outstanding.' What did the critic like?
++ The actors | cast é o elenco, e outstanding é um grande elogio.
+- The story | disse que é fraca.
+- The music | não fala de banda sonora.
+- Nothing | but … outstanding mostra que gostou de alguma coisa.
+= Numa crítica, o que vem depois de but é o que costuma ficar na memória do leitor.
+@ n17 c-12-4-2
+E 3 Complete with the correct form of the words in capitals: 'The film was so ____ (BORE) that half of the audience fell asleep. I was ____ (DISAPPOINT), because the book is ____ (FASCINATE).' Write them in order.
+m boring, disappointed, fascinating
+c O filme causa tédio: boring | boring
+c A pessoa sente: disappointed | disappointed
+c O livro causa fascínio: fascinating | fascinating
+= Pergunta quem sente. Se é a pessoa, -ed; se é aquilo que provoca o sentimento, -ing.
+@ n17 c-12-4-3
+? 1 'The Beatles played their last concert on a roof in London in 1969.' What kind of information is this?
++ A fact | tem um lugar e uma data que se podem confirmar.
+- An opinion | não há nenhum juízo.
+- A prediction | fala do passado.
+- A piece of advice | não diz a ninguém o que fazer.
+= Nos textos sobre cultura, separa logo o que aconteceu do que o autor achou: «played» é facto, «brilliantly» seria opinião.
+@ n17 c-12-4-4
+? 1 What should a film review NOT do?
++ Tell the ending | estraga a surpresa a quem ainda não viu.
+- Give the title | é a primeira coisa que o leitor precisa.
+- Say who directed it | ajuda a situar o filme.
+- Recommend it or not | é para isso que se lê uma crítica.
+= Em inglês, a quem conta o fim diz-se «No spoilers!».

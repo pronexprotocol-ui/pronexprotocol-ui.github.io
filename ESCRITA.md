@@ -25,6 +25,10 @@ Quando uma regra daqui e um texto antigo não baterem certo, muda-se o texto.
 | Avisos | Notificações, alertas do sistema | Um nome por assunto |
 | Definições | Configurações, preferências | Português de Portugal |
 | Ecrã, telemóvel, computador, ficheiro | Tela, celular, desktop, arquivo | Português de Portugal |
+| Praticar | Treinar | É o nome que está no menu |
+| Matéria, tópico | Disciplina, conceito, trilho | Um nome por assunto |
+| Aparelho | Dispositivo | É a palavra que as pessoas usam |
+| Tocar, carregar | Clicar | Serve para o telemóvel e para o computador |
 | Guardar, apagar, transferir | Salvar, deletar, baixar | Português de Portugal |
 | Conquistas | Selos, badges, medalhas | Uma só coleção, no Perfil |
 | Sequência, dias seguidos | Streak, ofensiva | Percebe-se à primeira |

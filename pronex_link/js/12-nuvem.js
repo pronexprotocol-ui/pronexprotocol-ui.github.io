@@ -17,7 +17,7 @@ const Nuvem = (function () {
     posts: 'link_posts', comentarios: 'link_comentarios', reacoes: 'link_reacoes', ligacoes: 'link_ligacoes', validacoes: 'link_validacoes', testemunhos: 'link_testemunhos', visitas: 'link_visitas', grupos: 'link_grupos', membros: 'link_membros', vagas: 'link_vagas', candidaturas: 'link_candidaturas',
     duvidas: 'link_duvidas', respostas: 'link_respostas', votos: 'link_votos', sessoes: 'link_sessoes', inscricoes: 'link_inscricoes', sessoesonde: 'link_sessoesonde', lugares: 'link_lugares' };
   const disponivel = () => !!window.FIREBASE_CONFIG;
-  // 0.20: no site publicado entra-se sempre com a conta PRONEX. A demonstração (dados de exemplo, só neste dispositivo)
+  // 0.20: no site publicado entra-se sempre com a conta PRONEX. A demonstração (dados de exemplo, só neste aparelho)
   // fica apenas para os ensaios e para quem desenvolve, num servidor local.
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const modoDemo = () => { if (!LOCAL) return false; try { return localStorage.getItem(MODO) === 'demo'; } catch (e) { return false; } };
@@ -500,7 +500,7 @@ const Nuvem = (function () {
   /* ---------- escrever ---------- */
   function privado() { const me = user.uid, a = (DB.apagarEm || {})[me]; return Object.assign({ guardados: DB.guardados[me] || { pedidos: [], pessoas: [] }, bloqueios: DB.bloqueios[me] || [], lidas: DB.lidas[me] || {}, seguidos: (DB.seguidos || {})[me] || [] }, a ? { apagarEm: a } : {}, cursoPrivadoDe(me) ? { curso: cursoPrivadoDe(me) } : {}); }
   function cursoPrivadoDe(me) { const p = DB.pessoas[me]; return p && p.cursoPrivado && p.curso ? String(p.curso).slice(0, 60) : ''; }
-  // repõe no meu perfil (só neste dispositivo) o curso privado guardado em link_privado
+  // repõe no meu perfil (só neste aparelho) o curso privado guardado em link_privado
   function reporCursoPrivado() { const me = user.uid, p = DB.pessoas[me], c = (dados.privado || {}).curso; if (p && p.cursoPrivado && c && !p.curso) p.curso = c; }
   // Lista o que mudou em DB desde a última leitura do servidor.
   function mudancas() {
@@ -527,7 +527,7 @@ const Nuvem = (function () {
   let pendentes = 0; // lotes enviados à espera da confirmação do servidor (sem internet, ficam à espera)
   function enviar() {
     if (!ativa) return 'Sem ligação à conta.';
-    // tema, texto, rascunho e guia ficam só neste dispositivo
+    // tema, texto, rascunho e guia ficam só neste aparelho
     gravarLocal('tema', DB.tema); gravarLocal('texto', DB.texto); gravarLocal('rascunho', DB.rascunhos[user.uid] || null); if (DB.guia[user.uid]) gravarLocal('guia', true);
     const ms = mudancas();
     if (!ms.length) return true;
@@ -658,7 +658,7 @@ const Nuvem = (function () {
     if (d.tipo === 'professor' && !professor) {
       try { await Fs.setDoc(Fs.doc(fs, 'link_pedidosprof', user.uid), { uid: user.uid, email: String(user.email || '').toLowerCase(), nome: String(d.nome || '').trim().slice(0, 40), disciplina: String(d.curso || '').trim().slice(0, 60), em: Date.now() }); }
       catch (e) { return { erro: 'Para entrares como professor, o administrador tem de confirmar o teu email. Por agora entra como aluno.' }; }
-      return { erro: 'Pedimos ao administrador para confirmar que és professor. Por agora entra como aluno; quando for confirmado, passas a professor em Perfil → Conta.' };
+      return { erro: 'Pedimos ao administrador para confirmar que és professor. Por agora entra como aluno; quando for confirmado, passas a professor no Perfil, em Conta.' };
     }
     // o nome é o da Pronex_Study quando lá existe (as regras exigem-no)
     if (perfilStudy && typeof perfilStudy.nick === 'string' && /^[^ ].{0,38}[^ ]$/.test(perfilStudy.nick)) d.nome = perfilStudy.nick;

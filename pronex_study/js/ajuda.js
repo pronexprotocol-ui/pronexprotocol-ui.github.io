@@ -56,7 +56,7 @@ const AJUDA = (() => {
   }
 
   /* ---------- o desenho, igual para todas ---------- */
-  const botao = n => '<button type="button" class="aj-b" data-pista' + (n >= MAX ? ' disabled' : '') + '>' + pxPeca('pista', 34) + '<span>' + (n ? (n >= MAX ? 'Sem mais pistas' : 'Outra pista') : 'Pista') + '</span>' + (n ? '<em>' + n + ' de ' + MAX + '</em>' : '') + '</button>';
+  const botao = n => '<button type="button" class="aj-b" data-pista' + (n >= MAX ? ' disabled' : '') + '>' + pxPeca('pista', 34) + '<span>' + (n ? (n >= MAX ? 'Sem mais pistas' : 'Outra pista') : 'Pista') + '</span>' + (n ? '<em><span aria-hidden="true">' + n + '/' + MAX + '</span><span class="pxsr">' + n + ' de ' + MAX + '</span></em>' : '') + '</button>';
   const painel = (P, n) => n ? '<section class="aj-p" aria-live="polite" aria-label="Pistas">' + pxNex('cara', 44) + '<div>' + P.textos.slice(0, n).map((t, i) => i === n - 1 ? '<div class="aj-t nova">' + t + '</div>' : '<details class="aj-t"><summary>Pista ' + (i + 1) + '</summary><div>' + t + '</div></details>').join('') + '</div></section>' : '';
 
   /* ---------- a matéria de um exercício, numa folha por cima da sessão ---------- */

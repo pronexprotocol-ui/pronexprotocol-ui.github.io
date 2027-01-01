@@ -1,0 +1,171 @@
+// 9.16 · História da Cultura e das Artes: uma resposta escrita sobre uma obra ou um caso, em cada tópico que só tinha perguntas de escolher
+@ m1 c-hc-ordens
+%img esq-ordens | Três colunas lado a lado, com as letras A, B e C. A coluna A pousa diretamente no degrau; as outras duas têm uma base redonda. | As três ordens gregas: dórica (A), jónica (B) e coríntia (C)
+E 2 Vais explicar a alguém, por mensagem e sem imagem, como se distinguem estas três colunas. Escreve duas ou três frases.
+m Olha primeiro para baixo: a dórica não tem base, as outras têm. Depois olha para cima: a dórica tem um capitel liso, a jónica tem duas volutas, que são espirais, e a coríntia tem folhas de acanto.
+c Dórica: sem base e capitel liso | sem base, nao tem base, capitel liso, capitel simples, simples
+c Jónica: volutas ou espirais | voluta, espiral, espirais, caracol
+c Coríntia: folhas de acanto | folha, acanto
+= Quem só olha para o capitel perde a pista mais fácil, que é a base. Uma boa descrição segue uma ordem: de baixo para cima.
+@ m1 c-hc-teatro
+%img esq-teatro | Planta de um teatro ao ar livre: uma bancada em meio círculo (1), um círculo no centro (2) e uma construção retangular (3). | Teatro grego: 1, koilon; 2, orquestra; 3, skene
+E 2 Entras num teatro grego no século V a.C. para ver uma tragédia. Conta o que se passa em cada uma das três partes do desenho.
+m Sento-me na bancada, o koilon, que aproveita a encosta. No círculo do centro, a orquestra, o coro canta e dança e comenta o que acontece. Atrás está a skene, a construção onde os atores mudam de máscara e de fato e que serve de cenário.
+c Koilon: o público na bancada | koilon, bancada, sento, encosta, publico
+c Orquestra: o coro | coro, orquestra
+c Skene: os atores | skene, atores, mascara, cenario
+= Orquestra, para nós, são músicos. Para os gregos era o sítio de dançar: a palavra vem do verbo «dançar».
+@ m2 c-hc-romesc
+E 2 Um senador romano manda fazer o seu retrato em mármore e pede que se vejam as rugas. Um atleta grego do século V a.C. é esculpido sem um único defeito. Explica a diferença.
+m O retrato romano quer mostrar aquela pessoa: as rugas são sinal de idade, experiência e respeito, e ligam-se ao culto dos antepassados, de quem se guardavam máscaras. A escultura grega clássica não mostra uma pessoa, mostra um ideal de beleza e de proporção, e por isso tira os defeitos.
+c Romano: realista, mostra a pessoa | realis, pessoa, individu, defeitos, idade, experiencia, respeito
+c Grego: ideal de beleza | ideal, perfeic, perfeito, proporc, beleza, harmonia
+c Liga o retrato romano aos antepassados ou à função pública | antepassad, mascara, familia, autoridade, politic, prestigio
+= Não se trata de um saber esculpir melhor do que o outro. Cada um fez exatamente o que a sua cultura lhe pedia.
+@ m2 c-hc-pinturom
+%img vila-livia | Parede pintada com árvores de fruto, flores e pássaros, sobre um fundo azul, com uma cerca baixa. | Jardim pintado da Vila de Lívia, Prima Porta, c. 30-20 a.C.
+E 2 Esta sala não tinha janelas. Explica o que esta pintura fazia a quem lá estava e diz como se pintava assim numa parede.
+m A pintura fazia desaparecer a parede: dava a ilusão de se estar num jardim, com árvores, fruta e pássaros, e refrescava uma sala fechada. Era feita a fresco, com a cor aplicada sobre a argamassa ainda húmida, que ao secar prende a tinta à parede.
+c Ilusão de um jardim ou de espaço aberto | jardim, ilusao, abre, aberto, natureza, exterior, janela
+c Técnica do fresco | fresco
+c Tinta sobre argamassa húmida | humida, molhada, fresca, argamassa, reboco, estuque
+= «Fresco» quer dizer isso mesmo: a parede ainda está fresca. Se já estiver seca, a tinta fica à superfície e cai.
+@ m3 c-hc-monges
+%img esq-mosteiro | Planta de um mosteiro: uma igreja comprida (1), um corredor à volta de um pátio verde (2) e duas alas (3 e 4). | Planta simplificada de um mosteiro: 1, igreja; 2, claustro; 3, sala do capítulo e dormitório; 4, refeitório
+E 2 Descreve o dia de um monge andando pela planta: diz três sítios por onde passa e o que faz em cada um.
+m De madrugada vai à igreja rezar com os outros. Depois passa pelo claustro, onde lê e caminha em silêncio, e reúne-se na sala do capítulo para ouvir um capítulo da Regra. Come no refeitório, calado, e à tarde trabalha na horta ou copia livros no scriptorium.
+c Igreja: oração | igreja, reza, rezar, oracao, cantar
+c Claustro ou sala do capítulo: leitura, reunião | claustro, capitulo, le, ler, caminha, reun
+c Trabalho ou refeição | refeitorio, come, comer, horta, trabalh, scriptorium, copia, dormitorio
+= A planta é a Regra desenhada: «ora et labora», reza e trabalha, com cada hora do dia no seu lugar.
+@ m3 c-hc-romanesc
+%img esq-portal | Portal com vários arcos encaixados. O 1 marca a zona em meia-lua por cima da porta, o 2 os arcos, o 3 a peça horizontal e o 4 o lado da porta. | Portal românico: 1, tímpano; 2, arquivoltas; 3, lintel; 4, jambas
+E 2 És o mestre de uma igreja do século XII e quase ninguém sabe ler. O que esculpias no tímpano e como tornavas a cena clara para todos?
+m Esculpia Cristo em majestade ou o Juízo Final, com os salvos de um lado e os condenados do outro. Fazia Cristo maior do que todos, porque é o mais importante, e os monstros bem assustadores. Como quase ninguém lia, a pedra tinha de ensinar sozinha, e estava por cima da porta, onde toda a gente passa.
+c Um tema religioso (Juízo Final, Cristo em majestade) | juizo final, cristo, majestade, salvos, condenados, inferno, santos, biblia
+c Tamanho conforme a importância, ou figuras expressivas | maior, tamanho, importan, monstro, exager, deform, simples
+c Função didática: ensinar quem não lê | ensinar, nao sab, analfabet, didatic, mensagem, aprender
+= Uma figura deformada no Românico não é falta de jeito. É uma escolha: o que importa é que se perceba de longe.
+@ m3 c-hc-iluminura
+%img teodora | Mosaico com uma imperatriz ao centro, com coroa e manto roxo, rodeada de damas e homens de pé, todos de frente, sobre fundo dourado. | A imperatriz Teodora e a sua corte, São Vital de Ravena, c. 547
+E 2 Aponta três escolhas do artista que fazem estas pessoas parecerem fora do mundo real e diz para que serve isso.
+m O fundo é dourado e não representa nenhum sítio. As figuras estão todas de frente, com os olhos muito abertos, quase sem volume nem sombra. Os pés parecem pairar, sem peso. Isso tira-as do tempo e do espaço: mostra um poder que vem de Deus e dura para sempre.
+c Fundo dourado, sem lugar | dourad, ouro, fundo
+c Frontalidade, olhos grandes, figuras planas | frente, frontal, olhos, plan, sem volume, sombra, pairar, pes, iguais, rigid
+c Sentido: sagrado, eterno, poder divino | sagrad, etern, divin, deus, poder, espiritual, fora do tempo
+= Não perguntes se está parecido. Pergunta o que o artista ganhou por não o fazer parecido.
+@ m4 c-hc-cidade
+E 2 Um camponês do século XIII muda-se para a cidade. Diz duas coisas que lá pode encontrar e que não havia na aldeia, e um perigo que aparece em 1348.
+m Encontra uma universidade, onde se estudam leis, medicina e teologia, e corporações, que juntam os que têm o mesmo ofício e ensinam os aprendizes. Há também mercados e uma catedral em construção. Em 1348 chega a Peste Negra, que mata cerca de um terço dos europeus e se espalha mais depressa onde vive muita gente junta.
+c Uma novidade da cidade | universidade, mercado, feira, comercio, burgues, catedral
+c Outra novidade: corporações ou ofícios | corporac, oficio, aprendiz, mestre, artesa, trabalho, emprego, loja
+c A Peste Negra | peste
+= A mesma coisa que faz crescer a cidade (gente, comércio, viagens) é a que espalha a doença.
+@ m4 c-hc-gotarte
+%img descida-weyden | Dez figuras quase em tamanho natural descem o corpo de Cristo. Uma mulher de azul desmaia na mesma posição que ele. O fundo é dourado e liso. | Rogier van der Weyden, A Descida da Cruz, c. 1435
+E 3 Compara a posição de Maria com a de Cristo. O que quis o pintor que sentíssemos, e em que se distingue esta pintura das figuras bizantinas?
+m Maria desmaia com o corpo na mesma curva que o de Cristo, como se morresse com ele: sentimos que a dor de um é a dor do outro. Ao contrário das figuras bizantinas, que são planas, de frente e sem emoção, estas têm volume, peso, lágrimas e gestos humanos.
+c A posição de Maria repete a de Cristo | repete, mesma curva, mesma posicao, igual, paralel, como ele, espelh
+c Emoção: a dor partilhada | dor, sofr, emoc, trist, compaixao, chor, lagrima
+c Ao contrário do bizantino: volume e humanidade | volume, peso, human, natural, realis, plan, rigid, frontal
+= O fundo ainda é dourado, como dantes, mas as pessoas já são de carne. É por isso que se fala de uma passagem entre dois mundos.
+@ m5 c-hc-renasc
+%img criacao-adao | Homem deitado estica o braço para um velho de barba, rodeado de anjos, que lhe estende o dedo. Os dedos quase se tocam. | Miguel Ângelo, A Criação de Adão, Capela Sistina, c. 1511
+E 2 Como se vê o antropocentrismo neste fresco, apesar de o tema ser religioso?
+m O tema é Deus a criar o homem, mas Adão ocupa metade da cena e é mostrado como um corpo belo, forte e sereno, à altura de Deus. Os dois olham-se e quase se tocam. O ser humano não aparece pequeno nem submisso: está no centro, com dignidade própria.
+c Adão tem a mesma importância ou tamanho que Deus | mesma altura, a altura, mesmo tamanho, metade, igual, centro, importancia
+c O corpo humano é belo, forte, estudado | corpo, bel, fort, muscul, anatomi, nu
+c Antropocentrismo: o ser humano no centro | ser humano, humano no centro, dignidade, antropocentr, valor do homem
+= Antropocentrismo não quer dizer deixar de acreditar em Deus. Quer dizer que o ser humano passa a merecer a atenção principal.
+@ m5 c-hc-renpint
+%img ultima-ceia | Treze figuras sentadas do mesmo lado de uma mesa comprida, em grupos de três. A do centro tem os braços abertos, à frente de uma janela. | Leonardo da Vinci, A Última Ceia, 1495-1498
+E 3 Explica de que maneiras Leonardo leva o nosso olhar para a figura do centro.
+m As linhas do teto e das paredes convergem para um ponto de fuga que está atrás da cabeça de Cristo. A janela clara faz-lhe de moldura. Ele está isolado, com os braços abertos em triângulo, enquanto os outros se agitam em grupos de três e se viram para ele.
+c A perspetiva converge na cabeça de Cristo | perspetiva, perspectiva, ponto de fuga, linhas, converg
+c A janela ou a luz por trás | janela, luz, moldura, clar
+c A composição: isolado, triângulo, grupos à volta | isolad, sozinho, triangul, piramide, grupos, gestos, viram, centro, calm
+= Descobrir o ponto de fuga é meio caminho: pergunta sempre porque é que o pintor o pôs ali.
+@ m5 c-hc-renarq
+? 1 Um edifício tem arcos redondos, colunas clássicas, simetria e uma cúpula. De que época é mais provável que seja?
++ Renascimento | volta às formas da Antiguidade, com medidas simples e simetria.
+- Românico | também tem arcos redondos, mas as paredes são grossas e não há ordens clássicas.
+- Gótico | usa o arco quebrado e sobe em altura.
+- Barroco | também usa colunas, mas prefere a curva e o movimento.
+= Uma pista só engana, porque o arco redondo aparece em várias épocas. O conjunto (colunas clássicas, simetria e cúpula) é que decide.
+E 3 Compara estas duas ideias de igreja: a catedral gótica, alta e comprida, e a igreja renascentista de planta centrada. O que quer cada uma dizer sobre Deus e sobre o ser humano?
+m A catedral gótica leva o olhar para cima e para longe: o ser humano sente-se pequeno e caminha até ao altar. A igreja de planta centrada organiza-se à volta de um ponto, com medidas proporcionais ao corpo: quem está no meio percebe o espaço todo de uma vez, e Deus aparece na perfeição do círculo e da geometria.
+c Gótico: altura, verticalidade, grandeza de Deus | alt, vertical, ceu, pequen, subir, grandeza
+c Renascimento: centro, círculo, proporção | centr, circul, proporc, geometri, simetri, equilibri, perfei
+c Relaciona a forma com o lugar do ser humano | ser humano, homem, pessoa, corpo, medida, sente
+= Uma planta também é uma ideia. Antes de descreveres o edifício, pergunta onde é que ele te põe.
+@ m6 c-hc-barpint
+V 1 A pintura barroca usa muitas vezes contrastes fortes entre luz e sombra.
+= Chama-se claro-escuro. Em Caravaggio, a luz entra de lado e deixa o fundo na escuridão, como num palco com um só foco.
+%img vocacao-mateus | Homens sentados a uma mesa numa sala escura. À direita, duas figuras de pé; uma delas aponta. Um raio de luz entra pelo mesmo lado. | Caravaggio, A Vocação de São Mateus, 1599-1600
+E 2 Cristo chama Mateus. Explica o trabalho que a luz faz nesta cena e o que há de estranho na roupa dos homens.
+m A luz entra do mesmo lado que Cristo e cai sobre a mesa: é ela que mostra quem está a ser chamado, como se fosse a própria voz de Deus. A roupa é estranha porque é a do tempo do pintor, e não a do tempo de Cristo: a cena podia estar a acontecer numa taberna de Roma, naquele dia.
+c A luz vem do lado de Cristo e aponta para Mateus | luz, lado, aponta, ilumin, raio
+c Sentido da luz: o chamamento, a presença de Deus | deus, chama, divin, sagrad, grac, escolh
+c Roupa do século XVII: aproxima a cena de quem vê | roupa, tempo do pintor, epoca, seculo, atual, taberna, aproxima, contempor
+= Trazer o sagrado para a rua era o que a Igreja queria depois do Concílio de Trento, mas nem toda a gente gostou de ver santos com ar de pobres.
+@ m6 c-hc-barcen
+E 3 Luís XIV transformava o acordar numa cerimónia a que a nobreza assistia. Explica porque é que isso era uma forma de governar e como a arquitetura de Versalhes ajudava.
+m Assistir ao acordar do rei era um privilégio, e os nobres disputavam-no. Enquanto viviam em Versalhes à espera de um favor, não conspiravam nas suas terras. O palácio repetia a ideia: o eixo dos jardins e das avenidas parte do quarto do rei, como se tudo saísse dele.
+c A cerimónia controlava a nobreza | control, nobre, privilegi, favor, vigi, depend, conspir
+c O rei é o centro | centro, sol, tudo gira, absolut, poder
+c A arquitetura: eixo, jardins, quarto do rei | eixo, jardim, jardins, quarto, avenida, simetri, palacio, espelhos
+= É uma ideia que ainda serve: quem decide como as pessoas se movem e quem entra onde tem um poder que não precisa de ordens.
+@ m7 c-hc-rococo
+%img baloico | Mulher com vestido cor-de-rosa num baloiço, num jardim cheio de folhas. Um homem deitado olha para ela e outro empurra na sombra. | Jean-Honoré Fragonard, O Baloiço, c. 1767
+E 2 Dá três razões, tiradas do que vês, para dizer que esta pintura é rococó e não barroca.
+m O tema é leve e malicioso, um jogo amoroso num jardim, e não uma cena religiosa ou heroica. As cores são claras: cor-de-rosa, verdes e azuis suaves, sem o contraste violento de luz e sombra. As formas são curvas e delicadas, com folhas que parecem renda.
+c Tema galante ou amoroso | amor, galant, jogo, leve, divert, malicios, intim, namoro, sedu
+c Cores claras e suaves | cor, rosa, clar, suave, pastel
+c Formas curvas, delicadas ou assimétricas | curv, delicad, assimetr, decorativ, folha, renda, ornament
+= O Barroco quer impressionar uma multidão; o Rococó quer agradar a quem está na sala. O tamanho da plateia explica quase tudo.
+@ m8 c-hc-romreal
+%img britadores | Dois homens de roupa rasgada, um velho e um novo, partem e carregam pedra à beira de uma estrada. Não se lhes vê a cara. | Gustave Courbet, Os Britadores de Pedra, 1849
+E 3 Porque é que esta pintura chocou o público de 1849? Compara-a com o que um pintor romântico podia ter feito com o mesmo tema.
+m Chocou porque mostrava, num quadro grande, trabalhadores pobres, sem beleza nem heroísmo, e esse tamanho era para reis, deuses e batalhas. Um romântico teria feito deles heróis ou vítimas, com um céu de tempestade e gestos dramáticos. Courbet mostra só o trabalho, duro e repetido, sem emoção acrescentada.
+c Trabalhadores pobres em grande formato, sem idealização | pobre, trabalhador, sem ideal, tamanho, grande, comum, sem beleza, sem heroi
+c O Romantismo teria dramatizado | romantic, emoc, dramat, heroi, tempestade, sentiment, exager
+c O Realismo mostra a vida como ela é | real, como e, objetiv, sem enfeit, verdade, dia a dia, quotidian
+= Não se lhes vê a cara, e isso também é uma escolha: podiam ser quaisquer uns.
+@ m8 c-hc-ferro
+%img palacio-cristal | Edifício enorme de ferro e vidro, com uma nave alta em abóbada e várias alas, visto de um jardim. | Palácio de Cristal, em Sydenham, Londres, fotografia do século XIX
+E 2 Este edifício montou-se em poucos meses. Explica como foi possível e diz o que isso mudou na profissão de arquiteto.
+m Foi possível porque as peças de ferro e de vidro eram todas iguais, feitas em fábrica e só montadas no local, como um jogo de construção. Isso aproximou a arquitetura da engenharia: passou a contar o cálculo, a repetição e a rapidez, e discutia-se se um edifício sem pedra nem ornamento era arquitetura.
+c Peças iguais, feitas em fábrica | pecas, fabrica, iguais, serie, padron, modul, industri, prefabric
+c Montagem no local, rápida | mont, rapid, encaix, local
+c Engenharia e nova ideia de arquitetura | engenh, calcul, ornament, pedra, nova, material, estrutura a vista
+= Paxton, que o desenhou, fazia estufas. Às vezes, a novidade vem de quem está fora da profissão.
+@ m9 c-hc-cine
+%img esq-planos | Três enquadramentos. No A vê-se só a cara de uma pessoa; no B vê-se da cintura para cima; no C a pessoa é minúscula numa rua com prédios. | A: grande plano. B: plano médio. C: plano geral
+E 2 Vais filmar esta cena só com três planos: uma rapariga está perdida numa cidade, pede ajuda e percebe que a deixaram sozinha. Diz a ordem dos planos e o que cada um faz sentir.
+m Começo com um plano geral: ela é minúscula entre os prédios, e percebemos que está perdida. Passo a um plano médio, quando fala com alguém, para se verem os gestos e o outro a afastar-se. Acabo num grande plano da cara, para se ver o momento em que percebe que ficou sozinha.
+c Plano geral para situar ou mostrar que está perdida | plano geral, c mostra, comeco com o c, geral
+c Plano médio para a ação ou a conversa | plano medio, medio
+c Grande plano para a emoção | grande plano, cara, rosto, emoc
+= Outra ordem também serve, se souberes dizer porquê. Começar no grande plano cria mistério: vemos a emoção antes de sabermos a causa.
+@ m9 c-hc-vang1
+%img mulher-chapeu | Retrato de uma mulher de chapéu enorme. A cara tem manchas verdes, amarelas e cor-de-rosa. | Henri Matisse, Mulher com Chapéu, 1905
+E 2 Uma visitante diz: «A cara dela não é verde. O pintor enganou-se.» Responde-lhe.
+m Não se enganou: a cor não está ali para copiar a cara. Matisse usa a cor com liberdade, escolhida pelo efeito que faz ao lado das outras, e o verde faz vibrar o cor-de-rosa. Foi por isso que um crítico chamou «feras» a estes pintores, e daí vem o nome Fauvismo.
+c A cor não copia a realidade | nao copi, liberdade, livre, arbitrari, nao e real, independente, nao represent, escolh
+c A cor serve para o efeito ou a emoção | efeito, emoc, sentir, vibra, contrast, express, harmoni
+c Fauvismo ou «feras» | fauv, fera
+= Uma boa resposta não diz «é arte moderna, não percebes». Diz o que o pintor quis fazer e mostra-o no quadro.
+@ m10 c-hc-pop
+E 3 Compara Pollock, que salpica tinta numa tela no chão, com Warhol, que repete latas de sopa em serigrafia. O que pensa cada um sobre a mão do artista?
+m Para Pollock, o gesto é tudo: cada salpico é único e a tela guarda a energia do corpo que pintou. Warhol faz o contrário: usa uma técnica mecânica, repete e delega nos ajudantes, para que a obra pareça feita por uma máquina, como os produtos que mostra. Um procura a marca pessoal, o outro apaga-a.
+c Pollock: gesto único, energia | gesto, unic, energia, corpo, emoc, pessoal, acao
+c Warhol: repetição mecânica, produção em série | repet, serie, mecanic, maquina, serigrafia, fabrica, industri
+c Opõe a marca pessoal à sua ausência | marca pessoal, apaga, impessoal, contrario, ausencia, sem mao, enquanto
+= Repara que Warhol não está a ser preguiçoso. Numa sociedade em que tudo se fabrica em série, fabricar arte em série é a mensagem.
+@ m10 c-hc-arqcont
+E 2 Escolhe um edifício contemporâneo que conheças ou de que já tenhas ouvido falar. Diz como é por fora e o que a forma quer provocar em quem o vê.
+m O Guggenheim de Bilbau, de Frank Gehry, tem paredes curvas cobertas de titânio, que parecem mover-se e mudam de cor com a luz. Não se consegue dizer onde é a frente. Provoca surpresa e curiosidade: obriga a andar à volta e fez da cidade um destino.
+c Nomeia um edifício ou um arquiteto | guggenheim, gehry, siza, pompidou, piscinas, mares, pavilhao, souto de moura, casa da musica, koolhaas, serralves, maat, calatrava, oriente, estadio, zaha, hadid, museu, casa das historias, torre
+c Descreve a forma, o material ou a cor | curv, betao, branc, vidro, titanio, metal, tubos, inclin, janela, ferro, madeira, pedra, pala, linhas, volum
+c Diz o efeito em quem vê | provoca, surpre, curios, sentir, parece, impress, calma, estranh, movimento, integr, paisagem, leve, convida
+= Descrever primeiro, interpretar depois. Se começares por «é bonito», já não consegues dizer porquê.

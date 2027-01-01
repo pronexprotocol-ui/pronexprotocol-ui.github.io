@@ -1,0 +1,162 @@
+// 9.16 · Python: uma pergunta de entrada onde só havia exercícios médios e difíceis, e uma resposta escrita onde só se escolhia. As saídas foram todas executadas (916-confere.py)
+@ n1 c-algoritmo
+E 3 Escreve, em passos numerados, um algoritmo para encontrar o aluno mais alto de uma fila, olhando só para dois alunos de cada vez. Diz qual dos passos é uma seleção e qual é uma repetição.
+m 1. Fica com o primeiro aluno como «mais alto até agora». 2. Passa ao aluno seguinte. 3. Se ele for mais alto do que o «mais alto até agora», troca. 4. Repete os passos 2 e 3 até ao fim da fila. 5. Diz quem ficou. O passo 3 é a seleção e o passo 4 é a repetição.
+c Começa com um candidato (o primeiro) | primeiro, candidato, ate agora, comec
+c Compara e troca se for mais alto (seleção) | se for, compara, troca, selecao, mais alto do que
+c Repete até ao fim (repetição) | repet, ate ao fim, seguinte, enquanto
+= Repara que nunca olhas para a fila inteira. É exatamente assim que um programa encontra o máximo de uma lista.
+@ m21 c-match
+? 1 O que faz o último case?\nmatch cor:\n    case "verde":\n        print("segue")\n    case "vermelho":\n        print("para")\n    case _:\n        print("atenção")
++ Apanha tudo o que não for verde nem vermelho | o _ é o «qualquer outra coisa».
+- Compara cor com o texto "_" | para isso tinha de estar entre aspas.
+- Corre sempre, mesmo depois do verde | só corre um case, o primeiro que serve.
+- Dá erro, porque _ não foi definido | no match, o _ tem um sentido próprio.
+= É o «else» do match. Tem de ser o último, porque apanha tudo.
+@ m7 c-rastreio
+? 1 Quantas vezes aparece a palavra «olá»?\nfor i in range(3):\n    for j in range(2):\n        print("olá")
++ 6 | por cada uma das 3 voltas de fora, há 2 de dentro.
+- 5 | 3 + 2, mas aqui multiplica-se.
+- 3 | só contaste o ciclo de fora.
+- 2 | só contaste o ciclo de dentro.
+= Um ciclo dentro de outro multiplica. Pensa num relógio: por cada hora, o ponteiro dos minutos dá a volta toda.
+@ m8 c-copias
+? 1 O que escreve este programa?\na = [1, 2]\nb = a\nb.append(3)\nprint(a)
++ [1, 2, 3] | a e b são dois nomes para a mesma lista.
+- [1, 2] | só seria assim se b fosse uma cópia.
+- [3] | o append junta ao fim, não substitui.
+- Dá erro | juntar um elemento a uma lista é permitido.
+= Escrever b = a não faz uma lista nova: cola outra etiqueta na mesma caixa. Para copiar, usa b = a[:] ou b = a.copy().
+@ m10 c-parametros
+? 1 O que escreve este programa?\ndef ola(nome="amigo"):\n    print("Olá,", nome)\n\nola()
++ Olá, amigo | sem argumento, usa-se o valor por omissão.
+- Olá, nome | nome é uma variável, não o texto «nome».
+- Olá, | falta aqui o valor por omissão.
+- Dá erro, porque falta o argumento | dava, se não houvesse um valor por omissão.
+= Um valor por omissão torna o argumento facultativo: ola() e ola("Rita") funcionam os dois.
+@ m12 c-regex
+? 1 Para que serve uma expressão regular?
++ Para descrever a forma de um texto | por exemplo, quatro algarismos, um traço e três algarismos.
+- Para fazer contas mais depressa | trabalha com texto, não com números.
+- Para traduzir texto | não percebe o que as palavras querem dizer.
+- Para desenhar na janela | não tem relação com gráficos.
+= «\d{4}-\d{3}» lê-se: quatro algarismos, um traço, três algarismos. É a forma de um código postal.
+@ n2 c-json-formato
+E 2 Este texto devia ser JSON, mas tem três erros: {'nome': "Ana", "idade": 16, "ativo": True,} Diz quais são e escreve-o bem.
+m O nome da chave está entre plicas, e em JSON usam-se sempre aspas. O valor True escreve-se true, com minúscula. E há uma vírgula a mais antes de fechar. Fica assim: {"nome": "Ana", "idade": 16, "ativo": true}
+c Aspas em vez de plicas | aspas, plicas, "nome"
+c true com minúscula | true, minuscula
+c Vírgula a mais no fim | virgula
+= O JSON parece-se tanto com um dicionário de Python que enganam estas três coisas: as plicas, o True e a vírgula final.
+@ n2 c-json-ficheiros
+? 1 Tens um dicionário e queres guardá-lo num ficheiro já aberto, para o voltares a ler amanhã. O que usas?
++ json.dump(dados, f) | escreve no ficheiro f.
+- json.load(f) | faz o contrário: lê do ficheiro.
+- print(dados) | mostra no ecrã e perde-se.
+- dados.save() | os dicionários não têm esse método.
+= dump despeja para o ficheiro; load carrega do ficheiro. Com um s no fim (dumps, loads) trabalham com texto em vez de ficheiros.
+@ m13 c-erros-dados
+? 1 O que escreve este programa?\ntry:\n    n = int("doze")\n    print(n)\nexcept ValueError:\n    print("Escreve um número.")
++ Escreve um número. | int("doze") lança um ValueError, que é apanhado.
+- 12 | o Python não traduz palavras em números.
+- doze | a conversão falha antes do print.
+- O programa para com um erro a vermelho | só parava se não houvesse o except.
+= O try é «experimenta»; o except é «se correr mal, faz isto». A pessoa vê uma frase que percebe em vez de um erro.
+@ m13 c-raise
+? 1 Numa função que recebe uma idade, o que faz esta linha?\nif idade < 0:\n    raise ValueError("A idade não pode ser negativa.")
++ Para a função e avisa quem a chamou de que o valor não serve | o erro leva uma mensagem clara.
+- Muda a idade para zero e continua a função como se nada fosse | nada é corrigido: o programa interrompe-se.
+- Escreve a mensagem no ecrã e continua | quem só escreve é o print.
+- Apanha um erro que já tinha acontecido | quem apanha é o except.
+= raise lança, except apanha. Lançar cedo evita que uma idade de -5 chegue ao fim do programa.
+@ m11 c-venv
+E 2 Dois projetos teus precisam de versões diferentes do mesmo pacote. Explica a um colega o que é um ambiente virtual e como resolve isto.
+m Um ambiente virtual é uma pasta do projeto com o seu próprio Python e os seus próprios pacotes. Crio um em cada projeto com python -m venv .venv e ativo-o antes de instalar. Assim, cada projeto tem a versão de que precisa, e mexer num não estraga o outro.
+c É uma pasta ou espaço isolado, com pacotes próprios | pasta, isolad, separad, proprio, propria
+c Um ambiente por projeto | cada projeto, um em cada, por projeto, cada um
+c Evita conflitos de versões | versao, versoes, conflit, estrag, diferentes
+= A pasta .venv não se guarda no repositório. Guarda-se a lista, no requirements.txt, e cada pessoa cria a sua.
+@ m16 c-propriedades
+? 1 Uma classe tem @property por cima de def area(self). Como se lê a área de um objeto r?
++ r.area | a propriedade usa-se como um atributo, sem parênteses.
+- r.area() | sem o @property era assim.
+- area(r) | area pertence à classe, não é uma função solta.
+- r["area"] | isso é para dicionários.
+= Por dentro é uma função que faz a conta; por fora parece um valor guardado. Quem usa a classe não precisa de saber.
+@ m14 c-ordem-superior
+? 1 O que escreve este programa?\nnomes = ["Rui", "Ana", "Beatriz"]\nprint(sorted(nomes, key=len))
++ ['Rui', 'Ana', 'Beatriz'] | ordena pelo tamanho; com o mesmo tamanho, mantém a ordem.
+- ['Ana', 'Beatriz', 'Rui'] | essa é a ordem alfabética, sem o key.
+- ['Beatriz', 'Ana', 'Rui'] | do maior para o menor pedia reverse=True.
+- [3, 3, 7] | a key serve para comparar, mas o que sai são os nomes.
+= key recebe uma função, sem parênteses: key=len quer dizer «usa o len de cada um para decidir a ordem».
+@ m15 c-recursao-av
+? 1 Uma pasta tem pastas lá dentro, que têm outras pastas. Porque é que uma função recursiva serve bem para contar os ficheiros todos?
++ Porque cada pasta se trata como a de fora | a função chama-se a si própria para cada pasta de dentro.
+- Porque uma função recursiva é sempre mais rápida | às vezes é até mais lenta.
+- Porque não precisa de caso de paragem | precisa: uma pasta sem pastas lá dentro.
+- Porque os ciclos não funcionam com pastas | funcionam, mas o código fica mais confuso.
+= Quando uma coisa contém outras do mesmo género (pastas, comentários com respostas), a recursão costuma ser a resposta.
+@ m23 c-decoradores-arg
+? 1 Por cima de uma função está escrito @repetir(3). O que é o 3?
++ Um argumento dado ao decorador | diz-lhe, por exemplo, quantas vezes repetir.
+- Um argumento dado à função decorada | esse dá-se quando a função é chamada.
+- O número da linha | o Python não usa isso.
+- O número de funções que o decorador muda | muda uma só: a que vem a seguir.
+= @repetir(3) são dois passos: repetir(3) fabrica um decorador, e esse decorador é que envolve a função.
+@ n3 c-ia
+E 3 Um programa aprende a distinguir cães de gatos com mil fotografias, mas todas as dos gatos foram tiradas dentro de casa. Mostras-lhe um cão num sofá e ele diz «gato». Explica o que aconteceu e como o corrigias.
+m O modelo não aprendeu o que é um gato: aprendeu que fotografias dentro de casa são gatos. Os dados de treino tinham um viés, e ele usou a pista mais fácil. Corrigia-o juntando fotografias de gatos na rua e de cães em casa, e testando com imagens que ele nunca viu.
+c Aprendeu a pista errada (a casa, o fundo) | casa, fundo, sofa, pista, dentro
+c Dados enviesados ou pouco variados | vies, envies, variad, desequilibr, dados, so tinha, todas as fotografias
+c Juntar exemplos variados e testar com imagens novas | juntar, mais fotografias, variedade, na rua, testar, novas, nunca viu
+= Um modelo não sabe o que tu querias ensinar. Aprende o que os exemplos têm em comum, e às vezes é outra coisa.
+@ n3 c-classificador
+? 1 Um programa separa maçãs de laranjas só pelo peso: acima de 180 g diz «laranja». O que é o 180?
++ O limiar que ele aprendeu com os exemplos | é o valor que separa os dois grupos.
+- O número de frutas usadas no treino | não tem relação com a quantidade de exemplos.
+- A percentagem de respostas certas | essa é a exatidão, e nunca passa de 100 %.
+- O peso da fruta que está a ser vista | esse muda de fruta para fruta.
+= Um só limiar falha quando uma maçã é grande. Por isso os modelos melhores usam várias características ao mesmo tempo.
+@ n3 c-etica
+E 2 Queres fazer uma aplicação para a tua escola com os nomes, as fotografias e as notas dos alunos. Diz três cuidados a ter antes de escrever a primeira linha de código.
+m São dados pessoais, por isso preciso de autorização dos alunos e, se forem menores, dos pais. Só peço o que é mesmo preciso: as notas talvez não sejam. Guardo tudo protegido, com acesso só para quem deve, e digo às pessoas durante quanto tempo fica e como pedir para apagar.
+c Autorização ou consentimento | autoriza, consentimento, permiss, pais, licenca
+c Pedir só o necessário | so o necessario, necessari, minimo, so o que, preciso, nao sejam
+c Proteger o acesso ou permitir apagar | proteg, palavra-passe, senha, acesso, segur, apagar, encript, cifr
+= O dado mais seguro é o que não guardaste. Antes de criares um campo, pergunta para que serve.
+@ m25 c-genericos
+? 1 Uma função está anotada assim: def primeiro(itens: list[str]) -> str. O que dizem as anotações?
++ Que recebe uma lista de textos e devolve um texto | são uma promessa para quem lê e para o editor.
+- Que o Python recusa outras listas quando o programa corre | as anotações não são verificadas em execução.
+- Que a função transforma a lista num só texto comprido | diz o tipo do resultado, não o que faz.
+- Que a função só aceita uma lista com um elemento | não diz nada sobre o tamanho.
+= As anotações não mudam o que o programa faz. Servem para ti, para a tua equipa e para o editor te avisar antes de te enganares.
+@ m10 c-parametros
+? 3 O que escreve este programa?\ndef guarda(nome, visto={}):\n    visto[nome] = len(visto) + 1\n    return visto\n\nguarda("Ana")\nprint(guarda("Rui"))
++ {'Ana': 1, 'Rui': 2} | o dicionário por omissão é criado uma só vez e fica o mesmo nas duas chamadas.
+- {'Rui': 1} | só seria assim se houvesse um dicionário novo em cada chamada.
+- {'Ana': 1} | a segunda chamada também escreve no dicionário.
+- {'Rui': 2} | a Ana continua lá dentro desde a primeira chamada.
+= O valor por omissão cria-se quando a função é definida, não quando é chamada. Por isso se escreve visto=None e, dentro da função, if visto is None: visto = {}.
+@ m8 c-copias
+? 3 O que escreve este programa?\na = [[1, 2], [3, 4]]\nb = a.copy()\nb[0].append(9)\nb.append(5)\nprint(a)
++ [[1, 2, 9], [3, 4]] | a cópia é nova por fora, mas as listas de dentro são as mesmas.
+- [[1, 2], [3, 4]] | só seria assim se as listas de dentro também fossem copiadas.
+- [[1, 2, 9], [3, 4], 5] | o 5 entra só em b, que é outra lista por fora.
+- [[1, 2], [3, 4], 5] | troca os dois casos: o que passa para a é o 9.
+= copy() copia só a camada de fora. Para copiar também o que está dentro usa-se copy.deepcopy(a).
+@ m7 c-rastreio
+? 3 O que escreve este programa?\nn = 0\nfor i in range(4):\n    if i == 2:\n        continue\n    for j in range(i):\n        n += 1\nprint(n)
++ 4 | 0 voltas com i = 0, uma com i = 1, nenhuma com i = 2 e três com i = 3.
+- 6 | contaste também as duas voltas de i = 2, que o continue salta.
+- 1 | paraste em i = 2, mas o continue só salta essa volta.
+- 3 | falta a volta que se faz com i = 1.
+= Faz uma tabela com uma linha por cada valor de i e escreve quantas voltas dá o ciclo de dentro. Num programa com saltos, a tabela falha menos do que a cabeça.
+@ m21 c-match
+? 3 O que escreve este programa?\ndef tipo(x):\n    match x:\n        case []:\n            return "vazia"\n        case [a]:\n            return "um"\n        case [a, *resto]:\n            return len(resto)\n\nprint(tipo([4, 8, 15, 16]))
++ 3 | o 4 fica em a, e os outros três ficam em resto.
+- 4 | len(resto) não conta o primeiro, que ficou em a.
+- um | esse case só serve para uma lista com um único elemento.
+- vazia | esse case só serve para uma lista sem nada.
+= O match compara a forma da lista: nenhum elemento, um só, ou o primeiro e o resto. O asterisco guarda tudo o que sobra.

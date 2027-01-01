@@ -2,7 +2,7 @@
    Lista de freelancers e o perfil de uma pessoa (o meu ou o de outra): apresentação, áreas, experiências,
    portefólio, selos, recomendações e avaliações. O separador Perfil mostra o meu perfil e as definições. */
 'use strict';
-function ecraFreelancers() {
+function ecraFreelancers(sep) {
   if (NAV.sub && NAV.sub.t === 'pessoa') return ecraPessoa(NAV.sub.uid);
   const q = norm(F.pesQ.trim()), g = Loja.guardados().pessoas;
   let l = Loja.pessoasVisiveis().filter(p => p.areas.length);
@@ -13,11 +13,11 @@ function ecraFreelancers() {
   if (q) l = l.filter(p => norm(p.nome + ' ' + p.bio + ' ' + p.oferece + ' ' + p.ferramentas.join(' ') + ' ' + p.areas.map(a => AREA(a).nome).join(' ')).includes(q));
   const ORD = { sugeridos: (a, b) => (b.disponivel - a.disponivel) || (Loja.concluidos(b.uid) - Loja.concluidos(a.uid)) || (Loja.media(b.uid) - Loja.media(a.uid)), avaliacao: (a, b) => (Loja.media(b.uid) || 0) - (Loja.media(a.uid) || 0) || Loja.concluidos(b.uid) - Loja.concluidos(a.uid), trabalhos: (a, b) => Loja.concluidos(b.uid) - Loja.concluidos(a.uid), recentes: (a, b) => (b.criadoEm || 0) - (a.criadoEm || 0), nome: (a, b) => a.nome.localeCompare(b.nome, 'pt') };
   l.sort(ORD[F.pesOrd] || ORD.sugeridos);
-  return filtrosArea('pes-area', F.pesArea)
-    + '<details class="afinar"' + (F.afinar ? ' open' : '') + '><summary>' + pxIco('filtro', 20) + 'Filtrar</summary><div><label class="procura"><span class="sr">Procurar pessoas</span>' + ico('procurar') + '<input type="search" id="pes-q" placeholder="Nome, área ou programa" value="' + esc(F.pesQ) + '" autocomplete="off"></label>'
+  const ga = grupoDe(F.pesArea), on = [ga && (ga[2].includes(F.pesArea) ? AREA(F.pesArea).nome : ga[1]), q && '«' + F.pesQ.trim().slice(0, 18) + '»', F.pesDisp && 'Disponíveis', F.pesGuard && 'Guardados', F.pesEscola && minhaEscola && 'Da minha escola', { avaliacao: 'Melhor avaliação', trabalhos: 'Mais trabalhos', recentes: 'Chegaram há pouco', nome: 'Por nome' }[F.pesOrd]].filter(Boolean);
+  return filaFiltrar(sep || '', on, 'pes-limpar', '<div class="af-g"><b>Área</b>' + filtrosArea('pes-area', F.pesArea) + '</div><label class="procura"><span class="sr">Procurar pessoas</span>' + ico('procurar') + '<input type="search" id="pes-q" placeholder="Nome, área ou programa" value="' + esc(F.pesQ) + '" autocomplete="off"></label>'
     + '<label class="sr" for="pes-ord">Ordenar</label><select id="pes-ord">' + [['sugeridos', 'Sugeridos'], ['avaliacao', 'Melhor avaliação'], ['trabalhos', 'Mais trabalhos'], ['recentes', 'Chegaram há pouco'], ['nome', 'Nome']].map(o => '<option value="' + o[0] + '"' + (F.pesOrd === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>'
-    + '<label class="chk"><input type="checkbox" id="pes-disp"' + (F.pesDisp ? ' checked' : '') + '>Disponíveis</label><label class="chk"><input type="checkbox" id="pes-guard"' + (F.pesGuard ? ' checked' : '') + '>Guardados</label>' + (minhaEscola ? '<label class="chk"><input type="checkbox" id="pes-escola"' + (F.pesEscola ? ' checked' : '') + '>Da minha escola</label>' : '') + '</div></details>'
-    + '<div id="pes-lista" class="grelha">' + (l.length ? l.map(cartaoPessoa).join('') : '<div class="tudo">' + vazio(F.pesGuard && !g.length ? 'Ainda não guardaste ninguém' : 'Ninguém com esse filtro', F.pesGuard && !g.length ? 'Carrega no marcador de um perfil para o encontrares aqui depois.' : 'Experimenta outra área ou apaga a pesquisa.', '', 'lupa') + '</div>') + '</div>';
+    + '<label class="chk"><input type="checkbox" id="pes-disp"' + (F.pesDisp ? ' checked' : '') + '>Disponíveis</label><label class="chk"><input type="checkbox" id="pes-guard"' + (F.pesGuard ? ' checked' : '') + '>Guardados</label>' + (minhaEscola ? '<label class="chk"><input type="checkbox" id="pes-escola"' + (F.pesEscola ? ' checked' : '') + '>Da minha escola</label>' : ''))
+    + '<div id="pes-lista" class="grelha">' + (l.length ? l.map(cartaoPessoa).join('') : '<div class="tudo">' + vazio(F.pesGuard && !g.length ? 'Ainda não guardaste ninguém' : 'Ninguém com esse filtro', F.pesGuard && !g.length ? 'Toca no marcador de um perfil para o encontrares aqui depois.' : 'Experimenta outra área ou apaga a pesquisa.', '', 'lupa') + '</div>') + '</div>';
 }
 
 /* 5.0: o cabeçalho do perfil é o mesmo em toda a app (comum/pronex.js, pxCabecalho): os números do estudo e dos trabalhos juntos.
@@ -29,7 +29,8 @@ function cabecalhoPessoa(p, souEu, feitos, av) {
     + (mp.liga ? '<span class="chip">' + pxPeca(PXL[mp.liga] || 'liga_bronze', 20) + 'Liga ' + esc(mp.liga) + '</span>' : '') + (p.exemplo ? '<span class="chip">Exemplo</span>' : '') + (souEu && p.cursoPrivado ? '<span class="chip">Curso: só tu o vês</span>' : '') + (Loja.suspensao(p.uid) && (souEu || Loja.eAdmin()) ? '<span class="chip bad">Suspensa</span>' : '');
   return pxCabecalho({ avatar: avatar(p, 'lg'), nome: p.nome, etiqueta: (p.tipo === 'professor' ? 'Professor' : 'Aluno') + (xp || st.nivel || mp.nivel ? ' · Nível ' + nivel : ''), linha: esc(curso), capa: imgSegura(p.capa), cor: (p.areas || []).length ? corArea(p.areas[0]) : '', fichas,
     acoes: souEu ? '<button type="button" class="btn pri" data-a="editar-perfil">' + ico('editar') + 'Editar perfil</button>' : '', extra: blocoCabecalhoRede(p, souEu),
-    nums: [[dias, dias === 1 ? 'dia seguido' : 'dias seguidos', 'ofensiva', souEu ? '../pronex/#perfil' : ''], [pxNum(xp), 'XP no total', 'xp', souEu ? '../pronex/#perfil' : ''], [feitos, feitos === 1 ? 'trabalho feito' : 'trabalhos feitos', 'trabalhos'], [av.length ? Loja.media(p.uid).toFixed(1).replace('.', ',') : '', 'avaliação média', 'trofeu']].filter(n => n[0] !== '') });
+    // 9.16: no perfil de outra pessoa, primeiro o que ela já fez e a nota; só depois os dias seguidos e o XP
+    nums: (L => souEu ? L : [L[2], L[3], L[0], L[1]])([[dias, dias === 1 ? 'dia seguido' : 'dias seguidos', 'ofensiva', souEu ? '../pronex/#perfil' : ''], [pxNum(xp), 'XP no total', 'xp', souEu ? '../pronex/#perfil' : ''], [feitos, feitos === 1 ? 'trabalho feito' : 'trabalhos feitos', 'trabalhos'], [av.length ? Loja.media(p.uid).toFixed(1).replace('.', ',') : '', 'avaliação média', 'trofeu']]).filter(n => n[0] !== '') });
 }
 function ecraPessoa(uid) {
   const p = Loja.pessoa(uid), souEu = uid === DB.eu, eu = Loja.eu();

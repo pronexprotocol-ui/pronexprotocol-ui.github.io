@@ -1,0 +1,553 @@
+// 9.16 · Português: uma resposta escrita em cada tópico, mais perguntas de entrada (nível 1) e difíceis (nível 3) onde faltavam
+@ m1 c-pt-verso
+E 3 Lê em voz alta: «Aquela triste e leda madrugada». Divide o verso em sílabas métricas, diz quantas tem e explica porque não contas a última sílaba.
+m A / que / la / tris / te e / le / da / ma / dru / ga(da): são dez sílabas métricas, um decassílabo. O «e» de «triste» junta-se ao «e» seguinte, porque as duas vogais se leem de uma só vez. A última sílaba, «da», não conta porque a contagem para na última sílaba tónica, «ga».
+c Dez sílabas métricas: decassílabo | dez, 10, decassilabo
+c A vogal final de «triste» junta-se ao «e» | junta, juntam, elisao, liga, unem, uma so, sinalefa
+c A contagem para na última sílaba tónica | tonica, acentuada, ultima forte
+= O que costuma falhar é contar sílabas gramaticais. Na leitura em voz alta, as vogais que se encontram fundem-se e o que vem depois da última tónica fica de fora.
+@ n1 c-pt-leitura-expressiva
+E 3 Vais ler em voz alta estes versos de Camões: «Alma minha gentil, que te partiste / Tão cedo desta vida, descontente». Diz onde paras e onde não paras, e porquê.
+m Faço uma pausa depois de «gentil», porque a vírgula separa o vocativo. Não paro no fim do primeiro verso: a frase continua em «Tão cedo desta vida», há enjambement. Paro outra vez antes de «descontente», que fica isolado pela vírgula e deve ouvir-se bem, porque diz o estado de quem partiu.
+c Pausa depois de «gentil» (vírgula, vocativo) | gentil, vocativo, primeira virgula
+c Sem pausa no fim do primeiro verso | enjambement, encavalgamento, frase continua, nao paro no fim, sem pausa no fim
+c Pausa antes de «descontente», para lhe dar peso | descontente, destacar, realcar
+= Quem lê poesia pela primeira vez para sempre no fim do verso. A regra é outra: seguem-se a pontuação e o sentido da frase.
+@ m2 c-pt-fonologicos
+E 3 O latim «arena» deu «areia». Indica os dois processos por que a palavra passou e mostra em que sítio aconteceu cada um.
+m Primeiro caiu o n entre vogais: arena passou a area. É uma síncope, porque a supressão se deu no interior da palavra. Depois apareceu um i entre o e e o a, para separar as duas vogais: area passou a areia. É uma epêntese, um acrescento no interior da palavra.
+c Síncope: queda do n no interior | sincope, queda do n, caiu o n, supressao
+c Epêntese: acrescento do i no interior | epentese, acrescento, insercao, apareceu um i
+c A posição (interior da palavra, entre vogais) dá o nome ao processo | interior, entre vogais, meio da palavra
+= Faz sempre um passo de cada vez: o que caiu, o que entrou, o que mudou. Só depois dás o nome, e o nome depende do sítio.
+@ m27 c-pt-rel-semanticas
+E 3 Um texto diz: «Comprou um cão. O animal não parava quieto e a cauda derrubava tudo.» Que relação há entre «cão» e «animal», e entre «cão» e «cauda»? Explica como isso liga as frases.
+m «Animal» é hiperónimo de «cão», porque é o termo geral que o inclui. «Cauda» é merónimo de «cão», porque é uma parte dele. Estas relações ligam as frases sem repetir a palavra: percebe-se que «o animal» é o cão de que se falou e que a cauda é a dele. É coesão lexical.
+c «Animal» é o termo geral (hiperónimo) | hiperonimo, termo geral, mais geral, hiperonimia
+c «Cauda» é uma parte (merónimo) | meronimo, parte, meronimia, holonimo
+c Evita repetir a palavra e dá coesão ao texto | coesao, repetir, repeticao, ligam, retoma
+= Para não trocares: se podes dizer «um cão é um animal», é hiperonímia. Se só podes dizer «um cão tem cauda», é todo e parte.
+@ n2 c-pt-htm
+E 3 Um colega diz: «Os Lusíadas e a História Trágico-Marítima falam da mesma coisa, são o mesmo livro com outro nome.» Responde-lhe.
+m Os dois falam das viagens por mar dos portugueses, mas mostram lados opostos. Os Lusíadas são uma epopeia em verso que celebra os feitos dos navegadores. A História Trágico-Marítima reúne relatos em prosa de naufrágios, com fome, morte, medo e cobiça, e mostra o preço que se pagou pela expansão.
+c Em comum: as viagens marítimas portuguesas | viagens, mar, expansao, navegacao, navegadores
+c Os Lusíadas celebram, em verso épico | epopeia, celebra, glorifica, verso, feitos, epico
+c A outra mostra naufrágios e sofrimento, em prosa | naufragio, sofrimento, morte, prosa, tragico
+= Uma boa comparação tem sempre as duas metades: o que há em comum e o que separa, com um exemplo de cada lado.
+@ m18 c-pt-classes
+E 3 Compara a palavra «muito» em «Bebi muito café», «Estou muito cansado» e «Muito se disse sobre isso». Diz a classe em cada frase e a prova que usaste.
+m Em «muito café» é quantificador: vem antes de um nome e concorda com ele (muita água, muitos cafés). Em «muito cansado» é advérbio de quantidade e grau: modifica um adjetivo e não varia (elas estão muito cansadas). Em «Muito se disse» é pronome indefinido: ocupa sozinho o lugar de um grupo nominal.
+c Quantificador em «muito café» (concorda com o nome) | quantificador, concorda com o nome, antes do nome
+c Advérbio em «muito cansado» (invariável) | adverbio, invariavel, modifica o adjetivo
+c Pronome em «Muito se disse» (está sozinho) | pronome, sozinho, lugar do grupo nominal, ocupa o lugar
+= A classe não está na palavra, está no que ela faz na frase. A prova mais rápida é mudar o género ou o número e ver se «muito» acompanha.
+@ m19 c-pt-complementos
+E 2 Escreve duas frases com o verbo «falar»: uma com complemento indireto e outra com complemento oblíquo. Mostra a prova de cada uma.
+m «Falei ao diretor.» O complemento é indireto, porque se substitui por lhe: falei-lhe. «Falei da viagem.» O complemento é oblíquo, porque não aceita lhe: «falei-lhe» já não quer dizer o mesmo, só posso dizer «falei dela» ou «falei disso».
+c Uma frase com complemento indireto | falei ao, falei a, falou ao, falou a, falei-lhe, falamos ao
+c Uma frase com complemento oblíquo | falei de, falei do, falei da, falei sobre, falei com, falou de, falou com, falou sobre
+c A prova é a substituição por «lhe» | lhe, substitui
+= O oblíquo também começa por preposição, e é por isso que se confunde. Quem decide é o «lhe»: aceita, é indireto; não aceita, é oblíquo.
+@ m19 c-pt-predicativos
+? 1 Em «O Rui está doente», que palavra diz como está o sujeito?
++ doente | é o predicativo do sujeito: atribui um estado ao Rui.
+- está | é o verbo copulativo, que só faz a ligação.
+- O Rui | é o sujeito, de quem se diz alguma coisa.
+- Nenhuma: falta um complemento | com «estar», o que completa a frase é o predicativo.
+= Os verbos ser, estar, ficar, parecer e permanecer ligam o sujeito a uma qualidade ou a um estado. Essa qualidade é o predicativo do sujeito.
+E 3 Compara «A Ana ficou delegada» com «A turma elegeu a Ana delegada». Que função tem «delegada» em cada frase e a quem se refere?
+m Em «A Ana ficou delegada», «delegada» é predicativo do sujeito: «ficar» é copulativo e a palavra refere-se ao sujeito, a Ana. Em «A turma elegeu a Ana delegada», é predicativo do complemento direto: refere-se a «a Ana», que aqui é o complemento direto (elegeu-a delegada).
+c Predicativo do sujeito na primeira | predicativo do sujeito
+c Predicativo do complemento direto na segunda | predicativo do complemento direto
+c A prova: verbo copulativo / elegeu-a delegada | copulativo, elegeu-a, substitui, ficar
+= Nas duas frases, «delegada» diz alguma coisa da Ana. O que muda é a função da Ana: sujeito numa, complemento direto na outra.
+@ m26 c-pt-formacao-irregular
+E 2 Explica como se formaram «foto», «OVNI» e «miau». Dá o nome do processo e diz o que aconteceu em cada uma.
+m «Foto» vem de «fotografia», que foi encurtada: é uma truncação. «OVNI» junta as iniciais de «objeto voador não identificado» e lê-se como uma palavra: é um acrónimo. «Miau» imita o som do gato: é uma onomatopeia.
+c Foto: truncação (encurtada) | truncacao, encurtada, encurtou, cortada, abreviada
+c OVNI: acrónimo (lê-se como palavra) | acronimo, iniciais
+c Miau: onomatopeia (imita um som) | onomatopeia, imita, som
+= Entre sigla e acrónimo, decide a leitura: «GNR» lê-se letra a letra, «OVNI» lê-se de uma vez.
+@ m31 c-pt-sintese-cortar
+E 3 Reduz a uma frase de até 15 palavras: «As praias do concelho encheram-se este verão. Em julho, por exemplo, a praia do rio teve dias com mais de dois mil banhistas, muitos vindos de longe, com geleiras e guarda-sóis às riscas. Os parques de estacionamento não chegaram.» Diz o que cortaste e porquê.
+m «As praias do concelho encheram-se no verão e faltou estacionamento.» Cortei o exemplo da praia do rio, o número de banhistas e o pormenor das geleiras e dos guarda-sóis, porque ilustram a ideia mas não a acrescentam.
+c A ideia da enchente das praias | encheram, cheias, enchente, lotadas, muita gente
+c A falta de estacionamento | estacionamento, estacionar
+c Cortou o exemplo e os pormenores | exemplo, pormenor, geleiras, numero, guarda-sois
+= Pergunta a cada frase: se eu a tirar, perde-se uma ideia ou só uma ilustração? Na síntese ficam as ideias.
+@ n1 c-pt-exposicao-oral
+E 3 Tens três minutos para apresentar um livro. Escreve os cinco tópicos da tua ficha, pela ordem em que os vais dizer, sem frases completas.
+m 1. Abertura: pergunta à turma sobre o tema. 2. Livro, autor e data. 3. A história em duas frases, sem o final. 4. O que me marcou: uma passagem curta, lida, com a página. 5. Fecho: a quem o recomendo e porquê.
+c Uma abertura que prende | abertura, pergunta, comecar, introducao, apresentar
+c O essencial do livro (autor, história ou tema) | autor, historia, tema, enredo, personagens
+c Uma opinião ou passagem escolhida | passagem, citacao, opiniao, marcou, gostei, excerto
+c Um fecho | fecho, conclusao, recomendo, terminar, final
+= Tópicos, não frases: se escreveres o texto todo, vais lê-lo. Cinco pontos curtos obrigam-te a falar.
+@ n1 c-pt-compreender-oral
+E 3 Um anúncio a uma bebida mostra amigos a rir na praia, com música alegre, e no fim ouve-se: «Há verões que não se esquecem.» Nunca se fala do sabor nem dos ingredientes. O que está o anúncio a vender, e como?
+m Vende uma emoção: a amizade, o verão e as boas memórias, ligadas à bebida. Faz isso com a imagem dos amigos, a música e a frase final, que fala de verões e não do produto. O que falta também diz muito: não há informação sobre o sabor, os ingredientes ou o preço.
+c Vende uma emoção ou um estilo de vida | emocao, amizade, memorias, felicidade, sensacao, estilo de vida
+c Usa imagem, música e slogan em conjunto | musica, imagem, slogan, frase final, som
+c Repara no que não é dito | ingredientes, sabor, informacao, falta, preco, nao diz
+= Ouvir bem um anúncio é fazer duas perguntas: o que me fazem sentir, e o que não me disseram?
+@ n1 c-pt-relato-viagem
+E 3 Transforma esta nota num relato de viagem, com duas ou três frases: «Sintra, sábado, nevoeiro, palácio fechado, chá num café.»
+m No sábado subimos a Sintra debaixo de um nevoeiro tão cerrado que só demos pelo palácio quando batemos no portão, e estava fechado. Fiquei desiludido, mas não me arrependi. Acabámos num café pequeno, com as mãos à volta de uma chávena de chá, a ver a serra aparecer e desaparecer.
+c Está na primeira pessoa | subimos, fomos, fui, cheguei, chegamos, vi, vimos, estava, fiquei, acabamos, entramos, entrei, tomei, bebi, bebemos
+c Conta o que aconteceu, por ordem | palacio, fechado, depois, quando, cafe
+c Tem uma impressão pessoal ou uma descrição | nevoeiro, cerrado, bonito, frio, desiludido, pena, gostei, parecia, senti, silencio
+= Um relato não é uma lista do que se viu: junta o que aconteceu (narração), como era (descrição) e o que sentiste (subjetividade).
+@ m22 c-pt-deixis
+E 2 A Marta manda uma mensagem: «Estou aqui. Vens agora?» Que três coisas é preciso saber para perceber a mensagem, e que palavras dependem de cada uma?
+m É preciso saber quem fala e com quem fala («estou», «vens»), onde está a Marta («aqui») e a que horas mandou a mensagem («agora»). São deíticos: pessoais, espacial e temporal.
+c Quem fala e a quem (deixis pessoal) | quem fala, pessoal, marta, pessoa, estou, vens
+c Onde está (deixis espacial) | onde, espacial, lugar, aqui
+c Quando mandou (deixis temporal) | quando, temporal, horas, agora, momento
+= Um deítico é uma seta que aponta para a situação. Sem saber quem, onde e quando, a seta não acerta em nada.
+@ m25 c-pt-atos
+E 2 Com a mesma ideia, «fazer o trabalho», escreve um ato assertivo, um diretivo e um compromissivo.
+m Assertivo: «O trabalho está feito.» Diretivo: «Faz o trabalho, se faz favor.» Compromissivo: «Prometo que faço o trabalho até sexta.» No primeiro digo como as coisas são, no segundo tento que alguém aja e no terceiro comprometo-me eu.
+c Assertivo: afirma um facto | esta feito, fiz, fez, e para, tem, afirmo, ja
+c Diretivo: leva outra pessoa a agir | faz, faca, podes fazer, peco-te, tens de, facam
+c Compromissivo: compromete quem fala | prometo, garanto, juro, comprometo, vou fazer, farei
+= Pergunta quem fica com a tarefa: o outro (diretivo), eu (compromissivo) ou ninguém, só se informa (assertivo).
+@ m33 c-pt-apreciacao
+E 3 Escreve duas frases sobre um filme ou uma série que viste: a primeira só descreve, a segunda aprecia e dá a razão.
+m «A série passa-se numa escola de Lisboa e tem oito episódios de quarenta minutos.» «O que a distingue é a naturalidade dos diálogos, porque as personagens falam como alunos verdadeiros e não como adultos a imitá-los.»
+c Uma frase com factos que se confirmam | episodios, minutos, passa-se, conta, historia, realizado, dura, personagens, filme, serie
+c Uma frase com juízo de valor | melhor, pior, distingue, excelente, fraco, interessante, conseguido, excessivo, belo, aborrecido, gostei, brilhante, impressionante, envolvente
+c A razão do juízo | porque, ja que, pois, uma vez que, por causa, graças
+= «Gostei muito» é opinião sem prova. Uma apreciação vale pelo que vem a seguir ao «porque».
+@ n1 c-pt-artigo-opiniao
+E 3 Num artigo lê-se: «Há quem diga que os trabalhos de casa criam hábitos. Talvez. Mas um aluno que chega a casa às oito da noite não cria hábitos: cria olheiras.» Identifica o contra-argumento, a forma como o autor lhe responde e o efeito da última palavra.
+m O contra-argumento é que os trabalhos de casa criam hábitos. O autor concede-o («Talvez») e depois refuta-o com um caso concreto: quem chega às oito da noite está demasiado cansado. «Olheiras» surpreende, porque ocupa o lugar de «hábitos»: torna a crítica irónica e mais fácil de lembrar.
+c Contra-argumento: os TPC criam hábitos | criam habitos, criar habitos, habitos de trabalho, habitos de estudo
+c Concede («Talvez») e refuta com um caso | talvez, concede, refuta, mas, responde, caso, exemplo, cansado
+c Efeito irónico ou inesperado de «olheiras» | ironia, ironico, humor, inesperad, surpreende, cansaco
+= Num bom artigo de opinião, a posição contrária aparece dita com justiça antes de ser combatida. Procura o «mas»: é aí que a resposta começa.
+@ n2 c-pt-desassossego
+E 3 Bernardo Soares é ajudante de guarda-livros e escreve o que vê da janela do escritório, na Rua dos Douradores. Explica como uma vida tão pequena pode dar um livro tão grande.
+m Porque o assunto do livro não é o que lhe acontece, é o que ele pensa e sente. A vida por fora é monótona, com o escritório, a rua e a chuva, mas é por dentro que tudo se passa: o tédio, o sonho e a observação da cidade. Cada pormenor serve de ponto de partida para pensar, e por isso o livro é feito de fragmentos e não de uma história.
+c O que importa é o mundo interior | interior, pensa, sente, sonho, por dentro, reflexao, sensacoes
+c A vida exterior é monótona ou banal | monotona, tedio, rotina, banal, escritorio, quotidiano
+c A forma são fragmentos, sem uma história | fragmento, sem historia, sem enredo, apontamentos, soltos
+= Uma boa resposta liga o tema (o tédio, o sonho) à forma (os fragmentos): o livro não tem enredo porque a vida dele também não.
+@ m21 c-pt-modal
+E 2 Reescreve «O Rui está em casa» de três maneiras: com dúvida, com obrigação e com um juízo de valor.
+m Com dúvida: «Talvez o Rui esteja em casa.» Com obrigação: «O Rui tem de estar em casa às dez.» Com um juízo de valor: «Ainda bem que o Rui está em casa.» São as modalidades epistémica, deôntica e apreciativa.
+c Dúvida (epistémica) | talvez, deve estar, e possivel, provavelmente, se calhar, estara
+c Obrigação (deôntica) | tem de, tem que, deve ficar, e obrigado, precisa de
+c Juízo de valor (apreciativa) | ainda bem, felizmente, infelizmente, que bom, que pena, e otimo, e lamentavel, e bom que
+= O facto é sempre o mesmo. O que a modalidade mostra é a posição de quem fala: não tem a certeza, exige ou avalia.
+@ m20 c-pt-coordenacao
+E 3 «Não vou à praia, que está frio» e «Está tão frio que não vou à praia». Classifica a oração introduzida por «que» em cada frase e explica como as distingues.
+m Na primeira, «que está frio» é coordenada explicativa: «que» equivale a «pois» e justifica o que se disse. Na segunda, «que não vou à praia» é subordinada adverbial consecutiva: depende de «tão» e exprime a consequência. A prova é o par «tão… que»: se existe, é consecutiva.
+c Primeira: coordenada explicativa | explicativa, pois, justifica
+c Segunda: subordinada consecutiva | consecutiva, consequencia
+c A prova é «tão… que» | tao, correlacao, par
+= «Que» não diz nada sozinho. Troca-o por «pois»: se a frase se mantém, é explicativa.
+@ m20 c-pt-substantivas
+V 1 Em «Ele disse que vinha», a oração «que vinha» pode ser substituída por «isso».
+= «Ele disse isso.» Se cabe «isso», a oração faz o papel de um nome: é uma subordinada substantiva completiva.
+E 3 Escreve uma frase em que uma oração completiva seja sujeito e outra em que seja complemento direto. Mostra como confirmas cada uma.
+m «É preciso que venhas cedo»: a oração é sujeito, porque posso dizer «Isso é preciso». «O Rui pediu que viesses cedo»: a oração é complemento direto, porque posso dizer «O Rui pediu-o» ou «pediu isso».
+c Uma completiva com função de sujeito | e preciso que, convem que, e importante que, e possivel que, e necessario que, e bom que, sujeito
+c Uma completiva com função de complemento direto | disse que, quero que, pediu que, sei que, espero que, acho que, complemento direto
+c A prova com «isso» ou «o» | isso, pronome, substitu
+= Troca a oração inteira por «isso» e vê onde ele fica: «Isso é preciso» (sujeito) ou «Pediu isso» (complemento direto).
+@ m24 c-pt-indireto
+E 2 Passa para discurso indireto: «Amanhã trago-te aqui o livro», prometeu a Inês ao Rui. Diz três coisas que mudaram.
+m A Inês prometeu ao Rui que no dia seguinte lhe levaria ali o livro. Mudou a pessoa (trago passa à 3.ª pessoa e te passa a lhe), mudou o tempo (o presente com valor de futuro passa a condicional) e mudaram os deíticos (amanhã passa a no dia seguinte, aqui passa a ali).
+c Tempo: levaria ou traria | levaria, traria, condicional, levava, trazia
+c «no dia seguinte» em vez de «amanhã» | no dia seguinte
+c «lhe» e 3.ª pessoa em vez de «te» | lhe, terceira pessoa, 3 pessoa, ali
+= Esquece-se quase sempre o «aqui». Faz uma lista rápida: pessoa, tempo, hoje/amanhã, aqui/ali.
+@ m30 c-pt-grupo3-criterios
+E 3 Um texto de opinião tem 380 palavras (o limite é 350), está bem escrito, mas fala de outro tema. Explica o que lhe acontece na classificação e qual dos problemas é mais grave.
+m O mais grave é fugir ao tema: se tiver zero no parâmetro B (tema e pertinência), o texto é anulado e perde os 44 pontos, por muito bem escrito que esteja. Passar o limite em 30 palavras é um problema pequeno: desconta-se um ponto por palavra a mais, até ao máximo de cinco.
+c Fugir ao tema: zero em B anula o texto | anula, zero, tema, parametro b, pertinencia
+c Palavras a mais: desconto até 5 pontos | cinco, 5 pontos, desconto, desconta, um ponto por palavra
+c O tema é o mais grave | mais grave, pior, muito pior, pequeno, menos importante
+= Antes de começares a escrever, sublinha o tema no enunciado. Cinco pontos recuperam-se; quarenta e quatro, não.
+@ mg01 c-gr-nome
+E 2 Escreve uma frase com um nome coletivo no singular e explica porque o verbo fica no singular, apesar de serem muitos.
+m «A equipa chegou cansada.» «Equipa» designa várias pessoas, mas é um nome no singular: o verbo concorda com a palavra, e não com o número de pessoas. Por isso é «chegou» e não «chegaram».
+c Usa um nome coletivo | equipa, turma, rebanho, cardume, multidao, matilha, banda, bando, grupo, frota, orquestra, arquipelago, alcateia, enxame, publico, familia
+c O nome está no singular | singular
+c O verbo concorda com a palavra, não com a quantidade | concorda, palavra, e nao com
+= «A gente vamos» e «A turma foram» são o mesmo erro: concordar com a ideia em vez de concordar com a palavra.
+@ mg01 c-gr-adjetivo
+E 2 «Comprei um livro escolar muito interessante.» Diz a subclasse de «escolar» e a de «interessante» e dá a prova.
+m «Escolar» é relacional: liga o livro ao domínio da escola e não aceita grau, porque não se diz «livro muito escolar». «Interessante» é qualificativo: atribui uma qualidade e aceita grau, como mostra «muito interessante».
+c «Escolar» é relacional | relacional
+c «Interessante» é qualificativo | qualificativo
+c A prova é o grau («muito») | grau, muito, superlativo
+= Põe «muito» antes do adjetivo. Se soar mal, é relacional.
+@ mg01 c-gr-verbo
+E 2 Usa o verbo «correr» em duas frases: uma em que seja intransitivo e outra em que seja transitivo direto. Explica a diferença.
+m «O Rui corre todas as manhãs»: é intransitivo, porque não pede nenhum complemento, e «todas as manhãs» só diz quando. «O Rui correu a maratona»: é transitivo direto, porque «a maratona» é o complemento direto (correu-a).
+c Uma frase sem complemento (intransitivo) | intransitivo, sem complemento, nao pede, nao tem complemento
+c Uma frase com complemento direto | maratona, cortina, riscos, risco, metros, prova, transitivo direto, correu a, correu o, mundo
+c A prova: substitui-se por o ou a | correu-a, correu-o, correu-os, substitui, pronome
+= A subclasse é do verbo naquela frase. O mesmo verbo pode mudar quando muda o que o acompanha.
+@ mg01 c-gr-auxiliar
+E 2 «O João tem estudado» e «O João tem um livro». Em que frase «tem» é auxiliar? Explica como vês isso.
+m É auxiliar na primeira frase: acompanha o verbo principal «estudado», no particípio, e ajuda a formar o tempo composto. Na segunda é o verbo principal: significa «possuir» e tem um complemento direto, «um livro».
+c Auxiliar na primeira | primeira, tem estudado
+c Acompanha um verbo no particípio | participio, estudado, outro verbo, tempo composto
+c Na segunda é principal e significa possuir | possuir, principal, posse, complemento direto
+= Procura outro verbo logo a seguir. Se existe e é ele que dá o sentido, o primeiro é auxiliar.
+@ mg01 c-gr-adverbio
+E 3 Muda o sítio de «só» em «A Ana comeu a sopa» e escreve três frases com sentidos diferentes. Explica o que muda.
+m «Só a Ana comeu a sopa»: mais ninguém comeu. «A Ana só comeu a sopa»: não fez ou não comeu mais nada. «A Ana comeu a sopa só ontem»: não comeu noutro dia. O advérbio de exclusão afeta o que vem logo a seguir a ele.
+c «Só a Ana»: mais ninguém | so a ana, mais ninguem, ninguem mais
+c «A Ana só comeu»: nada mais | ana so comeu, comeu so a sopa, mais nada, nada mais
+c Afeta o que está junto dele | junto, a seguir, posicao, lugar, sitio, antes, perto
+= É um bom teste à atenção: numa pergunta de exame ou num contrato, «só» fora do sítio muda tudo.
+@ mg02 c-gr-determinante
+E 2 «Aquele casaco é caro; prefiro este.» Diz a classe de «aquele» e de «este» e mostra a diferença.
+m «Aquele» é determinante demonstrativo, porque vem antes do nome «casaco» e o acompanha. «Este» é pronome demonstrativo, porque está sozinho e substitui «este casaco».
+c «Aquele» é determinante | determinante
+c «Este» é pronome | pronome
+c Acompanhar o nome ou substituí-lo | acompanha, antes do nome, substitui, sozinho, lugar
+= Procura o nome logo a seguir. Há nome, é determinante; não há, é pronome.
+@ mg02 c-gr-pronome
+E 2 Reescreve sem repetir «a Joana» nem «o bilhete»: «Encontrei a Joana. Dei o bilhete à Joana. A Joana guardou o bilhete.»
+m «Encontrei a Joana. Dei-lhe o bilhete e ela guardou-o.» «Lhe» substitui «à Joana», «ela» substitui o sujeito e «o» substitui «o bilhete».
+c «lhe» por «à Joana» | dei-lhe, lhe
+c «o» por «o bilhete» | guardou-o, guardou o
+c «ela» ou «que» pelo sujeito | ela, que o guardou, que guardou
+= Um pronome só funciona quando se percebe de quem se fala. Por isso o nome aparece uma vez, no princípio.
+@ mg02 c-gr-quantificador
+E 2 «Todos os alunos passaram» e «Alguns alunos passaram». A segunda frase pode ser verdadeira se todos tiverem passado? Explica com o nome de cada quantificador.
+m «Todos» é quantificador universal: abrange o conjunto inteiro. «Alguns» é existencial: diz que há pelo menos um ou uns poucos. Se todos passaram, também é verdade que alguns passaram, mas a frase dá uma ideia errada, porque quem a ouve pensa que houve quem não passasse.
+c «Todos» é universal | universal, conjunto inteiro, abrange todos
+c «Alguns» é existencial | existencial, pelo menos um, parte
+c É verdade, mas leva a pensar que nem todos passaram | verdade, verdadeira, leva a pensar, da a entender, engana, sugere
+= É a mesma diferença que usas em Filosofia e em Matemática: um só contraexemplo deita abaixo «todos», mas não deita abaixo «alguns».
+@ mg02 c-gr-conectores
+E 3 Junta «Chovia» e «Fomos à praia» de três maneiras: com uma conjunção coordenativa, com uma subordinativa e com uma locução prepositiva.
+m «Chovia, mas fomos à praia» (coordenativa adversativa). «Embora chovesse, fomos à praia» (subordinativa concessiva, com o verbo no conjuntivo). «Apesar da chuva, fomos à praia» (locução prepositiva, seguida de um nome).
+c Coordenativa: mas, porém | chovia mas, mas fomos, porem, contudo, no entanto, todavia
+c Subordinativa: embora, ainda que + conjuntivo | embora chovesse, ainda que chovesse, mesmo que chovesse, embora
+c Locução prepositiva: apesar de | apesar
+= «Apesar de» não introduz uma oração com verbo conjugado: pede um nome («a chuva») ou um infinitivo («estar a chover»).
+@ mg03 c-gr-tipos-frase
+E 3 Pede a alguém que se cale de três maneiras: com uma frase imperativa, com uma interrogativa e com uma declarativa. Qual é a mais delicada, e porquê?
+m «Cala-te.» «Podes falar mais baixo?» «Não consigo ouvir o filme.» A interrogativa e a declarativa são mais delicadas do que a imperativa, porque não dão uma ordem: deixam ao outro a decisão. O tipo da frase muda, mas a intenção é a mesma.
+c Uma frase imperativa | cala-te, calem-se, cale-se, fala mais baixo, silencio, para de falar
+c Uma frase interrogativa | podes, podias, importas-te, sera que, queres
+c Uma frase declarativa | nao consigo, estou a tentar, ha muito barulho, esta muito barulho, nao ouco
+c Justifica a delicadeza | ordem, delicad, educad, decisao, escolha, indireta
+= O tipo de frase é a forma; o ato de fala é a intenção. Uma pergunta pode ser um pedido.
+@ mg03 c-gr-passiva
+E 2 Passa para a passiva «Os bombeiros tinham apagado o fogo» e diz como escolheste o tempo do verbo «ser».
+m «O fogo tinha sido apagado pelos bombeiros.» O verbo «ser» fica no mesmo tempo do verbo da ativa: «tinham apagado» é mais-que-perfeito composto, por isso fica «tinha sido». O particípio concorda com «o fogo».
+c «tinha sido apagado» | tinha sido apagado
+c «pelos bombeiros» | pelos bombeiros
+c O tempo de «ser» é o mesmo do verbo da ativa | mesmo tempo, mais-que-perfeito, tempo da ativa
+= O erro mais comum é escrever «foi apagado», que muda o tempo. Conta os verbos: a passiva tem sempre mais um do que a ativa.
+@ mg03 c-gr-concordancia
+E 2 Corrige e explica: «Houveram muitos problemas e faltou duas cadeiras.»
+m «Houve muitos problemas e faltaram duas cadeiras.» «Haver», com o sentido de existir, é impessoal: não tem sujeito e fica no singular. «Faltar» tem sujeito, «duas cadeiras», que está no plural, e por isso o verbo também vai para o plural.
+c «Houve» no singular | houve muitos, houve
+c «Faltaram» no plural | faltaram
+c «Haver» é impessoal; «faltar» tem sujeito | impessoal, nao tem sujeito, sem sujeito, sujeito
+= Os dois erros são o contrário um do outro: num põe-se o plural onde não há sujeito, no outro esquece-se o sujeito porque vem depois.
+@ mg04 c-gr-sujeito
+E 2 Encontra o sujeito de «Ontem chegaram ao porto dois navios com refugiados» e explica como não te deixaste enganar pela ordem das palavras.
+m O sujeito é «dois navios com refugiados». Confirma-se pela concordância: o verbo está no plural porque «dois navios» está no plural, e posso dizer «Eles chegaram». «Ontem» e «ao porto» indicam o tempo e o lugar, não quem chegou.
+c «dois navios com refugiados» | dois navios
+c Prova pela concordância ou por «eles» | concorda, plural, eles
+c Nem sempre vem antes do verbo | depois do verbo, ordem, tempo, lugar, posicao
+= O sujeito não é «o que vem primeiro». É o grupo que obriga o verbo a mudar quando muda de número.
+@ mg04 c-gr-predicado-vocativo
+E 3 Compara «Maria, lê o texto» com «Maria lê o texto». Diz a função de «Maria» em cada frase e o que a vírgula faz.
+m Na primeira, «Maria» é vocativo: alguém chama a Maria e pede-lhe que leia. O sujeito é «tu», subentendido. Na segunda, «Maria» é sujeito: conta-se que ela lê. A vírgula separa o vocativo do resto da frase, e sem ela muda o sentido.
+c Vocativo na primeira | vocativo, chama, chamar
+c Sujeito na segunda | sujeito
+c A vírgula separa e muda o sentido | virgula, separa, muda o sentido
+= Entre sujeito e verbo nunca há vírgula. Por isso, quando há uma, já sabes que «Maria» não é o sujeito.
+@ mg04 c-gr-mod-frase
+E 2 Escreve duas frases com «naturalmente»: numa é modificador de frase, na outra é modificador do grupo verbal.
+m «Naturalmente, a Rita aceitou.» Aqui é modificador de frase: quer dizer «como era de esperar» e incide sobre a frase inteira. «A Rita falou naturalmente.» Aqui é modificador do grupo verbal: diz de que maneira ela falou.
+c À cabeça da frase, com vírgula | naturalmente,
+c Junto do verbo, a dizer o modo | falou naturalmente, agiu naturalmente, sorriu naturalmente, respondeu naturalmente, comportou, modo, maneira
+c Explica a diferença: opinião sobre a frase ou modo da ação | opiniao, frase inteira, como era de esperar, atitude, de que maneira, como falou, modo
+= A vírgula ajuda, mas a prova é o sentido: «Falou como?» tem resposta só no segundo caso.
+@ mg05 c-gr-cd
+E 2 Em «A notícia surpreendeu os alunos», mostra com duas provas que «os alunos» é complemento direto.
+m Primeira prova: substitui-se por um pronome, «A notícia surpreendeu-os». Segunda prova: na passiva passa a sujeito, «Os alunos foram surpreendidos pela notícia».
+c Substituição por «os» | surpreendeu-os, substitui, pronome
+c Passa a sujeito na passiva | passiva, foram surpreendidos, sujeito
+= Perguntar «o quê?» também funciona, mas falha com sujeitos depois do verbo. O pronome e a passiva não falham.
+@ mg05 c-gr-ci
+E 2 Responde sem repetir nomes: «Já entregaste o trabalho à professora?» Explica a palavra que se formou.
+m «Já lho entreguei.» «Lho» é a contração de «lhe» (à professora, complemento indireto) com «o» (o trabalho, complemento direto). O pronome vem antes do verbo por causa do «já».
+c «lho» | lho
+c lhe + o | lhe, contracao, juncao, junta
+c Complemento indireto e complemento direto | indireto, direto, professora, trabalho
+= «Já entreguei-lho» está errado: o «já» puxa o pronome para antes do verbo.
+@ mg06 c-gr-pred-suj
+E 2 «O Rui continua doente» e «O Rui continua o trabalho». Em que frase há predicativo do sujeito? Dá a prova.
+m Há predicativo do sujeito na primeira: «doente» diz como está o Rui e concorda com ele (os irmãos continuam doentes). Na segunda, «o trabalho» é complemento direto: «continuar» quer dizer «prosseguir» e posso dizer «continua-o».
+c Predicativo na primeira frase | primeira, doente, predicativo
+c Diz um estado do sujeito | estado, como esta, propriedade, qualidade, sujeito
+c Na segunda é complemento direto | complemento direto, prosseguir, segunda
+= O mesmo verbo pode ser copulativo ou transitivo. Pergunta se o que vem a seguir fala do sujeito ou se é outra coisa.
+@ mg06 c-gr-pred-cd
+E 2 «Achei o filme aborrecido.» Substitui «o filme» por um pronome e explica o que isso prova.
+m «Achei-o aborrecido.» O pronome substitui só «o filme», e «aborrecido» fica de fora. Isso prova que «aborrecido» não faz parte do complemento direto: é predicativo do complemento direto, diz o que eu achei do filme.
+c «Achei-o aborrecido» | achei-o aborrecido, achei o aborrecido
+c «aborrecido» fica de fora do pronome | fica de fora, fora, nao entra, separado, nao faz parte
+c É predicativo do complemento direto | predicativo do complemento direto, predicativo
+= Compara com «Vi o filme aborrecido»: aí o pronome leva tudo («Vi-o») e «aborrecido» pertence ao grupo nominal.
+@ mg06 c-gr-mod-gv
+E 3 «O Pedro mora em Coimbra» e «O Pedro trabalha em Coimbra». Em que frase «em Coimbra» é modificador? Justifica.
+m É modificador em «O Pedro trabalha em Coimbra»: posso tirá-lo e a frase continua completa, «O Pedro trabalha». Em «O Pedro mora em Coimbra» é complemento oblíquo: «morar» exige o lugar, e «O Pedro mora» fica incompleta.
+c Modificador com «trabalha» | trabalha, segunda
+c A prova é retirar o grupo | tirar, retirar, retirado, completa, sem ele
+c Com «mora» é complemento exigido pelo verbo | exige, obliquo, incompleta, selecionado, complemento
+= O lugar não é sempre modificador. Quem decide é o verbo: há verbos que não vivem sem ele.
+@ mg06 c-gr-nome-funcoes
+E 2 «O medo do escuro» e «o casaco do Rui». Em qual é complemento do nome e em qual é modificador? Explica.
+m «Do escuro» é complemento do nome: «medo» é o nome de um sentimento e pede que se diga de quê. «Do Rui» é modificador do nome: diz de quem é o casaco, mas «casaco» não precisa dessa informação para estar completo.
+c «do escuro» é complemento | escuro, medo
+c «do Rui» é modificador | modificador, rui
+c O nome exige ou não exige | pede, exige, precisa, selecionado, de que
+= Os nomes ligados a verbos ou a sentimentos (chegada, construção, medo, desejo) costumam pedir complemento. Os nomes de objetos, não.
+@ mg06 c-gr-comp-adj
+E 2 Completa com um grupo à tua escolha e dá o nome da função: «A Sofia está orgulhosa…» e «O Miguel é capaz…».
+m «A Sofia está orgulhosa do irmão» e «O Miguel é capaz de resolver isto sozinho». «Do irmão» e «de resolver isto sozinho» são complementos do adjetivo: completam o sentido de «orgulhosa» e de «capaz» e são introduzidos por «de».
+c Completa «orgulhosa de…» | orgulhosa de, orgulhosa do, orgulhosa da, orgulhosa dos, orgulhosa por
+c Completa «capaz de…» | capaz de
+c Complemento do adjetivo | complemento do adjetivo
+= «Muito orgulhosa» é outra coisa: «muito» só gradua o adjetivo, é um modificador.
+@ mg07 c-gr-coord
+E 2 Junta as frases com «não só… mas também» e com «ou… ou»: «O Rui canta. O Rui toca piano.» O que muda no sentido?
+m «O Rui não só canta, mas também toca piano»: soma as duas coisas, é uma coordenação copulativa. «Ou o Rui canta, ou toca piano»: apresenta uma alternativa, é disjuntiva, e fica a ideia de que não faz as duas ao mesmo tempo.
+c «não só canta, mas também toca» | nao so canta, mas tambem toca
+c «ou canta, ou toca» | ou canta ou toca, ou o rui canta, ou toca piano
+c Somar ou escolher | soma, copulativa, alternativa, disjuntiva, escolha, ou uma ou outra
+= O conector não é enfeite: muda o que se afirma.
+@ mg07 c-gr-advers-concl
+E 3 «Estudou muito; ___, teve boa nota» e «Estudou muito; ___, teve má nota.» Completa com um conector em cada frase e explica porque não podes trocá-los.
+m «Estudou muito; por isso, teve boa nota.» «Estudou muito; no entanto, teve má nota.» Na primeira, a nota é o resultado esperado: a oração é conclusiva. Na segunda contraria o que se esperava: é adversativa. Se trocasse, a frase deixava de fazer sentido.
+c Conclusivo na primeira | por isso, portanto, logo, por conseguinte, assim
+c Adversativo na segunda | no entanto, mas, contudo, porem, todavia
+c Resultado esperado ou contrariado | esperad, consequencia, resultado, contraria, contrario, oposicao, contraste
+= Antes de escolheres o conector, decide a relação: o segundo facto segue-se do primeiro ou vai contra ele?
+@ mg08 c-gr-completivas
+E 2 «Não sei se ela vem» e «Se ela vier, avisa-me». Classifica as duas orações com «se» e dá a prova.
+m Em «Não sei se ela vem», a oração é completiva: posso dizer «Não sei isso». Em «Se ela vier, avisa-me», é adverbial condicional: apresenta uma condição e não se troca por «isso», mas por «caso ela venha».
+c Completiva na primeira | completiva, substantiva
+c Condicional na segunda | condicional, condicao
+c A prova com «isso» ou «caso» | isso, caso
+= «Se» tem dois trabalhos: depois de verbos de saber e perguntar introduz uma completiva; nas outras frases costuma ser condição.
+@ mg08 c-gr-infinitivas
+V 1 Em «Quero dormir», o que eu quero é «dormir»: a oração é o complemento direto de «quero».
+= «Quero isso.» A oração tem o verbo no infinitivo e faz o mesmo papel que faria um nome.
+E 2 Transforma a oração com «que» numa oração com infinitivo: «É importante que vocês cheguem cedo.» O que acontece ao verbo?
+m «É importante vocês chegarem cedo.» O «que» desaparece e o verbo passa do conjuntivo («cheguem») para o infinitivo pessoal («chegarem»), que continua a mostrar a pessoa.
+c «chegarem cedo» | chegarem
+c O «que» desaparece | desaparece, sai, sem o que, cai, perde
+c Infinitivo pessoal | infinitivo
+= O infinitivo pessoal é uma raridade do português: um infinitivo que diz quem faz a ação.
+@ mg08 c-gr-rel-sem-ant
+F 1 Em «Quem chegar primeiro escolhe o lugar», há um nome antes de «quem» a que ele se refere.
+= Não há nenhum nome antes: por isso se chama relativa sem antecedente. «Quem chegar primeiro» funciona como um grupo nominal e é o sujeito de «escolhe».
+E 2 Transforma «Agradeço às pessoas que me ajudaram» usando «quem». O que desapareceu, e que função ficou a ter a oração?
+m «Agradeço a quem me ajudou.» Desapareceu o antecedente «as pessoas», e por isso a relativa deixou de ser adjetiva e passou a ser sem antecedente, ou substantiva. A oração «a quem me ajudou» é complemento indireto (agradeço-lhes).
+c «a quem me ajudou» | a quem me ajudou, quem me ajudou
+c Desapareceu o antecedente | antecedente, pessoas
+c Complemento indireto | complemento indireto, lhe, lhes
+= Repara no verbo: com «quem» passa ao singular (ajudou), porque o «quem» é singular.
+@ mg09 c-gr-relativos
+E 2 Corrige e explica: «O filme que te falei ganhou um prémio.»
+m «O filme de que te falei ganhou um prémio.» O verbo «falar» pede a preposição «de» (falar de um filme), e essa preposição tem de aparecer antes do relativo. «De que» é o complemento oblíquo de «falei».
+c «de que te falei» | de que te falei, do qual te falei
+c O verbo «falar» pede «de» | falar de, pede, exige, preposicao
+c Função: complemento oblíquo | obliquo, complemento
+= Volta a pôr a relativa por ordem: «Falei-te DE um filme». A preposição que aparece aí não pode desaparecer.
+@ mg10 c-gr-causal-final
+E 2 Completa «Acendi a luz…» com uma oração causal e depois com uma final. Qual vem de trás e qual aponta para a frente?
+m «Acendi a luz porque estava escuro» é causal: a causa vem de trás, já existia antes de eu agir. «Acendi a luz para ver o mapa» é final: o objetivo aponta para a frente, é o que eu quero conseguir.
+c Uma causal | porque, como estava, visto que, ja que, por estar
+c Uma final | para ver, para que, a fim de, para poder, para ler
+c Causa antes, objetivo depois | antes, objetivo, de tras, frente, depois, quero
+= «Porque estava escuro» responde a «por que motivo?»; «para ver» responde a «com que fim?».
+@ mg10 c-gr-temporal
+E 2 Transforma «Quando acabou o jogo, saímos» usando «mal», «antes que» e um particípio. Em qual delas mudou a ordem dos acontecimentos?
+m «Mal acabou o jogo, saímos.» «Saímos antes que o jogo acabasse.» «Acabado o jogo, saímos.» A ordem muda com «antes que»: agora a saída acontece primeiro e o jogo ainda não terminou.
+c «Mal acabou o jogo» | mal acabou
+c «antes que o jogo acabasse» | antes que
+c «Acabado o jogo» ou «Terminado o jogo» | acabado, terminado
+c A ordem muda com «antes que» | ordem, primeiro, ainda nao, muda
+= «Antes que» pede conjuntivo (acabasse), porque o facto ainda não se deu.
+@ mg10 c-gr-concess-cond
+E 2 «Se chover, não vou» e «Mesmo que chova, vou». Explica o papel da chuva em cada frase.
+m Na primeira, a chuva é a condição: se acontecer, muda o que eu faço. É uma condicional. Na segunda, a chuva é um obstáculo que não me impede: aconteça ou não, vou na mesma. É uma concessiva.
+c Condição na primeira | condicao, condicional, depende
+c Obstáculo que não impede, na segunda | obstaculo, concessiva, nao impede, na mesma, apesar
+= Pergunta se o resultado depende daquilo. Depende: condicional. Não depende: concessiva.
+@ mg11 c-gr-tempos
+E 2 Completa com o verbo «ter»: «Se eu ___ tempo, ia contigo», «Quando eu ___ tempo, vou contigo» e «Talvez eu ___ tempo amanhã». Diz os tempos.
+m «Se eu tivesse tempo, ia contigo»: pretérito imperfeito do conjuntivo. «Quando eu tiver tempo, vou contigo»: futuro do conjuntivo. «Talvez eu tenha tempo amanhã»: presente do conjuntivo.
+c tivesse (imperfeito do conjuntivo) | tivesse
+c tiver (futuro do conjuntivo) | tiver
+c tenha (presente do conjuntivo) | tenha
+= As três são do conjuntivo, porque falam de coisas que não são certas. «Se eu teria» é sempre erro.
+@ mg11 c-gr-valor-temporal
+E 2 Um jornal escreve: «Morre aos 90 anos a atriz…». O verbo está no presente, mas ela já morreu. Porque se escreve assim?
+m É o presente com valor de passado, próximo do presente histórico: o facto é anterior ao momento em que se lê. O jornal usa-o para dar atualidade e aproximar o leitor do acontecimento. O tempo do verbo e o tempo do facto não coincidem.
+c O facto é anterior (valor de passado) | passado, anterior, ja aconteceu, ja morreu, anterioridade
+c Dá atualidade ou proximidade | atual, proxim, aproxima, impacto, agora, vivo, imediat
+c Tempo gramatical e valor temporal não são o mesmo | nao coincide, tempo do verbo, tempo gramatical, diferente, historico
+= O tempo verbal é a roupa; o valor temporal é o que está lá dentro. Para o encontrar, pergunta quando aconteceu.
+@ mg11 c-gr-aspeto
+E 2 Com «ler um livro», escreve uma frase com a ação concluída, outra com a ação em curso e outra com um hábito.
+m Concluída: «Li o livro em dois dias.» Em curso: «Estava a ler o livro quando telefonaste.» Hábito: «Leio um livro por mês.» São os valores perfetivo, imperfetivo e habitual.
+c Concluída (perfetivo) | li o, li um, leu, acabei de ler, perfetivo
+c Em curso (imperfetivo) | estava a ler, estou a ler, lia, imperfetivo
+c Hábito (habitual) | leio, por mes, todos, todas as, sempre, costumo, habitual
+= O tempo diz quando; o aspeto diz como decorre. «Li» e «estava a ler» são ambos passado, mas só o primeiro chegou ao fim.
+@ mg11 c-gr-modal
+E 2 «Podes sair» e «Pode chover». O verbo é o mesmo. Diz o valor modal de cada frase e como o percebeste.
+m «Podes sair» tem valor deôntico: dá uma permissão. «Pode chover» tem valor epistémico: exprime uma possibilidade. Percebe-se trocando: «Tens autorização para sair» e «É possível que chova».
+c Deôntico (permissão) na primeira | deontic, permissao, autorizacao, autoriza
+c Epistémico (possibilidade) na segunda | epistemic, possibilidade, possivel, probabilidade
+c A prova é trocar por outra expressão | trocar, substitu, autorizacao, e possivel que, contexto
+= Ninguém dá autorização à chuva. Quando a permissão não faz sentido, o valor só pode ser de possibilidade.
+@ mg12 c-gr-colocacao
+E 2 Corrige e explica: «Não vi-o», «Já disse-te isso» e «Todos me-o deram».
+m «Não o vi», «Já te disse isso» e «Todos mo deram». «Não», «já» e «todos» atraem o pronome, que passa para antes do verbo (próclise). Na última, «me» e «o» contraem-se em «mo».
+c «Não o vi» | nao o vi
+c «Já te disse isso» | ja te disse
+c «Todos mo deram» | mo deram
+c Palavras que atraem o pronome (próclise) | atraem, proclise, antes do verbo, puxa
+= Uma lista curta resolve quase tudo: não, nunca, já, também, só, todos, alguém, que e quem puxam o pronome para a frente.
+@ mg12 c-gr-formas-pron
+E 2 Substitui o que vem depois do verbo por um pronome: «Vou comprar os bilhetes», «Eles viram a Rita» e «Tu fazes os trabalhos».
+m «Vou comprá-los»: depois de -r, a consoante cai e o pronome passa a los. «Eles viram-na»: depois de terminação nasal, a passa a na. «Tu faze-los»: depois de -s, a consoante cai e fica los.
+c comprá-los | compra-los
+c viram-na | viram-na
+c faze-los | faze-los
+= Olha só para o fim do verbo: -r, -s, -z dão lo/la; -am, -em, -ão, -õe dão no/na; os outros ficam com o/a.
+@ mg14 c-gr-homofonas
+E 2 Escreve uma frase com «há» e «à» e outra com «mas» e «mais», todas certas, e diz como escolhes entre «há» e «à».
+m «Há dois dias fui à praia.» «Queria mais um bolo, mas já não havia.» Uso «há» quando é o verbo haver (existe ou passou tempo) e «à» quando é a junção de a com a, antes de um nome feminino.
+c Usa «há» do verbo haver | ha dois, ha um, ha uma, ha muito, ha tres, verbo haver, haver
+c Usa «mas» e «mais» | mas
+c Critério: «há» é verbo; «à» é a + a | verbo, existe, a + a, contracao, juncao, passou, feminino
+= Troca por «existe» ou «faz»: se a frase se mantém, é «há».
+@ mg14 c-gr-formas-verbais
+E 2 Corrige as três frases: «Tu fizestes o jantar?», «O polícia interviu» e «Quando eu vir a Lisboa, aviso-te» (de regresso a Lisboa).
+m «Tu fizeste o jantar?»: a 2.ª pessoa do singular não leva s no fim. «O polícia interveio»: «intervir» conjuga-se como «vir». «Quando eu vier a Lisboa, aviso-te»: «vier» é do verbo vir; «vir» é do verbo ver.
+c fizeste | fizeste
+c interveio | interveio
+c vier | vier
+= «Quando eu te vir» (ver) e «quando eu vier» (vir) trocam-se muito. Experimenta no plural: «quando virmos» e «quando viermos».
+@ mg15 c-gr-discurso
+E 2 Passa a discurso direto: «A mãe perguntou ao João se tinha jantado e mandou-o lavar os dentes.»
+m A mãe perguntou ao João: «Já jantaste?» E acrescentou: «Lava os dentes.» A 3.ª pessoa passa a 2.ª, o mais-que-perfeito passa a pretérito perfeito e a ordem volta ao imperativo.
+c «Jantaste?» ou «Já jantaste?» | jantaste
+c «Lava os dentes» no imperativo | lava os dentes, vai lavar
+c Pontuação do discurso direto | «, ", —, :
+= O caminho de volta é mais difícil do que o de ida. Imagina a cena e escreve o que a pessoa disse mesmo.
+@ m1 c-pt-recursos
+? 1 «As tuas mãos são gelo.» Que recurso expressivo é este?
++ Metáfora | diz que as mãos são gelo, sem «como».
+- Comparação | precisava de um elemento comparativo: «são frias como gelo».
+- Personificação | era preciso dar às mãos uma ação ou um sentimento humano.
+- Aliteração | era preciso repetir o mesmo som consonântico.
+= Se houver «como» ou «parece», é comparação. Se uma coisa passa a ser a outra, é metáfora.
+@ m2 c-pt-evolucao
+V 1 Uma palavra pode ter sofrido mais do que uma alteração na passagem do latim para o português.
+= É o mais comum. «Nocte» perdeu o c, que passou a i, e manteve o resto: «noite». Por isso se explica a evolução passo a passo.
+@ m7 c-pt-reflexoes
+? 1 Nas reflexões de Os Lusíadas, em nome de quem fala o Poeta?
++ Em nome próprio | interrompe a narração para dizer o que pensa.
+- Em nome de Vasco da Gama | o Gama narra, mas as reflexões são do Poeta.
+- Em nome do Velho do Restelo | o Velho é uma personagem com a sua fala.
+- Em nome dos deuses | os deuses agem no plano mitológico.
+= As reflexões vêm quase sempre no fim dos cantos: a história para e ouve-se a voz de Camões.
+@ m18 c-pt-que-como
+? 1 Em «O livro que li», a palavra «que» está no lugar de quê?
++ o livro | é um pronome relativo: retoma o nome que está antes.
+- eu | o sujeito de «li» está subentendido.
+- li | «li» é o verbo da oração relativa.
+- Nada: só liga as frases | se só ligasse, não tinha antecedente.
+= Pergunta: li o quê? O livro. Se o «que» aponta para um nome anterior, é pronome relativo.
+@ m31 c-pt-sintese-redigir
+F 1 Numa síntese, a melhor maneira de começar é «Neste texto, o autor fala de…».
+= Essa abertura não diz nada sobre as ideias. Começa logo pelo tema: «As bibliotecas estão a mudar de função.»
+@ m22 c-pt-deixis-relato
+? 1 Lês num livro: «Chegou a 3 de maio e partiu no dia seguinte.» Em que dia partiu?
++ A 4 de maio | «no dia seguinte» conta-se a partir da data que está no texto.
+- Amanhã | isso seria a partir do dia em que lês.
+- Não se pode saber | sabe-se: a data de referência está escrita.
+- A 3 de maio | esse é o dia da chegada.
+= «No dia seguinte» depende do texto; «amanhã» depende do momento em que se fala.
+@ m25 c-pt-atos-indiretos
+? 1 Alguém diz «Tens horas?». O que quer mesmo?
++ Que lhe digam as horas | a pergunta é um pedido feito de forma indireta.
+- Saber se tens um relógio | é o que a forma diz, mas não é a intenção.
+- Oferecer-te um relógio | não há nenhuma oferta na frase.
+- Dizer que é tarde | podia ser noutro contexto, mas não é o uso normal.
+= Quando a forma da frase não corresponde à intenção, o ato é indireto. Responder «Tenho» e ir embora seria uma piada.
+@ m21 c-pt-aspetual
+? 1 Qual destas frases mostra um hábito?
++ Janto às oito. | repete-se sem um limite marcado: é habitual.
+- Jantei às oito. | aconteceu uma vez e acabou.
+- Estou a jantar. | a ação está a decorrer agora.
+- Vou jantar às oito. | fala de um momento futuro, uma vez.
+= O presente serve muitas vezes para hábitos. «Janto às oito» não quer dizer que estou a jantar agora.
+@ m24 c-pt-indireto-livre
+? 1 «Olhou para o relógio. Já eram dez horas! Onde estaria ele?» Quem está a pensar «Onde estaria ele?»?
++ A personagem que olhou para o relógio | ouvimos o pensamento dela na voz do narrador.
+- O autor do livro | o autor não entra na história.
+- O leitor | a pergunta faz parte da narração.
+- A pessoa de quem se está à espera | é dela que se fala, não é ela que pensa.
+= No discurso indireto livre, o narrador empresta a voz à personagem: fica a 3.ª pessoa, mas guardam-se as exclamações e as perguntas dela.
+@ mg16 c-gr-analise
+? 1 Queres analisar uma frase comprida. O que procuras primeiro?
++ Os verbos principais | cada um corresponde a uma oração.
+- As vírgulas | ajudam, mas nem todas separam orações.
+- Os adjetivos | só interessam depois, dentro de cada grupo.
+- A palavra mais comprida | o tamanho não diz nada sobre a função.
+= Conta os verbos, conta as orações, liga-as. Só depois vais à função de cada grupo.
+@ m6 c-pt-medida-velha
+E 3 Tens dois poemas de Camões: um em versos de sete sílabas, com mote e voltas, sobre uma rapariga que vai à fonte; outro em decassílabos, com duas quadras e dois tercetos, sobre o amor que atormenta. Diz a que tradição pertence cada um e como o vês pela forma e pelo tema.
+m O primeiro é de medida velha: a redondilha maior, o mote e as voltas vêm da tradição peninsular, e o tema é do quotidiano, com graça. O segundo é de medida nova: o decassílabo e o soneto vieram de Itália, com Sá de Miranda, e o tema é a reflexão sobre o amor.
+c Primeiro: medida velha (redondilha, mote, voltas) | medida velha, tradicional, redondilha, vilancete
+c Segundo: medida nova (decassílabo, soneto, Itália) | medida nova, soneto, italia, renascentista
+c Liga a forma ao tema | tema, quotidiano, graca, reflexao, sofrimento, assunto
+= A forma chega para decidir, mas a resposta fica completa quando mostra que o tom também muda.
+@ n1 c-pt-cartoon
+E 3 Um cartoon mostra uma família à mesa: cada um olha para o seu telemóvel e o avô, que está sem telemóvel, conversa com o gato. Título: «Jantar em família». Explica o alvo da crítica e de onde vem o humor.
+m O alvo é o uso do telemóvel que isola as pessoas, mesmo quando estão juntas. O humor vem da ironia do título, que promete convívio e mostra o contrário, e do exagero de o avô só ter o gato para falar. A relação entre imagem e texto é que faz a crítica.
+c Alvo: o telemóvel isola as pessoas | isola, telemovel, nao falam, nao conversam, sozinho, solidao, falta de comunicacao, dependencia
+c Ironia: o título contradiz a imagem | ironia, ironico, titulo, contradiz, contrario, contraste
+c Exagero do avô com o gato | exagero, gato, avo
+= Num cartoon, o texto e a imagem raramente dizem o mesmo. O sentido está na diferença entre os dois.
+@ m34 c-pt-tese-argumentos
+E 3 Um aluno escreveu: «As aulas deviam começar às nove. O meu primo mora longe e acorda às seis.» Diz o que é a tese, o que falta entre as duas frases e escreve-o.
+m A tese é que as aulas deviam começar às nove. O caso do primo é só um exemplo: falta o argumento, a razão geral que o exemplo ilustra. Por exemplo: «Os adolescentes precisam de dormir mais de manhã, e quem dorme pouco aprende pior.»
+c Identifica a tese | tese, aulas deviam comecar, comecar as nove
+c Percebe que falta o argumento (o primo é só exemplo) | falta o argumento, falta a razao, exemplo, caso
+c Escreve uma razão geral | dormir, sono, aprend, atencao, rendimento, cansad, descans, transporte
+= Um exemplo sozinho não convence, porque pode haver outro ao contrário. A razão geral é que faz a ponte entre o caso e a tese.
+@ n1 c-pt-debate
+E 3 Num debate sobre uniformes na escola, alguém diz: «O uniforme tira a liberdade a toda a gente.» Responde em duas ou três frases: reconhece o que há de justo e contra-argumenta.
+m Percebo que escolher a roupa é uma forma de nos mostrarmos, e isso conta. No entanto, hoje essa escolha também serve para gozar com quem não pode comprar certas marcas. Com uniforme, essa pressão diminui e continuamos livres em tudo o resto.
+c Reconhece o argumento do outro | percebo, compreendo, concordo, tens razao, e verdade, reconheco, e certo
+c Marca a oposição com um conector | no entanto, mas, contudo, porem, todavia, apesar
+c Apresenta uma razão própria | porque, marcas, igual, pressao, dinheiro, gozar, diferenca, poupa, identidade, seguranca
+= Começar por reconhecer a razão do outro não enfraquece a tua posição: mostra que a ouviste e obriga-o a responder ao teu argumento.
+@ m30 c-pt-rever-pontuar
+E 3 Encontra e corrige os três erros: «Os alunos que estudam, conseguem melhores notas. No poema Autopsicografia, Pessoa diz que o poeta finge. Houveram muitas leituras deste texto.»
+m «Os alunos que estudam conseguem melhores notas»: não há vírgula entre o sujeito e o verbo. «No poema "Autopsicografia"»: o título de um poema escreve-se entre aspas. «Houve muitas leituras»: «haver», com o sentido de existir, fica no singular.
+c Tirou a vírgula entre sujeito e predicado | virgula, estudam conseguem
+c Pôs o título do poema entre aspas | aspas, «autopsicografia», "autopsicografia"
+c «Houve» em vez de «Houveram» | houve muitas, houve
+= Na revisão, lê três vezes: uma pelas ideias, outra pelos verbos e outra só pela pontuação. Ninguém apanha tudo de uma vez.

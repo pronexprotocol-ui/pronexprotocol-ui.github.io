@@ -1,0 +1,173 @@
+{
+ "teologia": {
+  "m40-03": {
+   "enunciado": "Num trabalho de investigação, as fontes que usas e a forma como argumentas valem mais do que o número de páginas.",
+   "explicacao": "Quem avalia procura duas coisas: se foste às fontes certas e se cada afirmação tem uma razão. Quarenta páginas sem argumento são só um resumo comprido."
+  },
+  "m40-08": {
+   "enunciado": "Que extensão costuma ter o resumo de um trabalho de investigação?",
+   "explicacao": "O resumo diz o problema, como o estudaste e a que conclusão chegaste. Em inglês, serve para ser encontrado por quem não lê português.",
+   "porque": [
+    "A introdução apresenta o tema com calma; o resumo cabe num parágrafo.",
+    "Uma página é demais, e falta a versão em inglês.",
+    "Sem palavras-chave, ninguém encontra o trabalho numa pesquisa.",
+    "Certo: um parágrafo em cada língua, com as palavras-chave."
+   ]
+  },
+  "m41-01": {
+   "enunciado": "Tens 180 minutos para uma prova de 200 pontos. Quanto tempo podes gastar numa pergunta de 40 pontos?",
+   "opcoes": [
+    "Cerca de 36 minutos",
+    "Cerca de 20 minutos",
+    "Cerca de 60 minutos",
+    "Cerca de 45 minutos"
+   ],
+   "certa": 0,
+   "explicacao": "Divide o tempo pelos pontos: 180 ÷ 200 = 0,9 minutos por ponto. Faz esta conta no início da prova e escreve ao lado de cada pergunta a hora a que tens de passar à seguinte.",
+   "porque": [
+    "Certo: 40 × 0,9 = 36.",
+    "Com 20 minutos, entregavas metade do que a pergunta vale.",
+    "Uma hora é um terço da prova, e a pergunta vale um quinto.",
+    "Em 45 minutos cabiam 50 pontos: os minutos a mais faltam noutra pergunta."
+   ]
+  },
+  "m41-02": {
+   "enunciado": "Se a maioria dos membros de uma igreja pensa uma coisa, podes escrever num trabalho que é isso que a igreja ensina.",
+   "certa": false,
+   "explicacao": "O que os membros pensam e o que a igreja publicou são coisas diferentes. Se não está no documento oficial, escreve «muitos membros defendem», e não «a igreja ensina»."
+  },
+  "m24-05": {
+   "enunciado": "O que diz a Declaração de Fé da Convenção das Assembleias de Deus em Portugal sobre o efeito do batismo nas águas?",
+   "explicacao": "O texto pede que os batizandos já sejam pessoas convertidas. Por isso o batismo não dá a salvação: abre a porta à vida da igreja e à Ceia."
+  },
+  "m24-09": {
+   "enunciado": "Um documento oficial antigo tem a palavra «actual». Vais citá-lo num trabalho. Como escreves essa palavra?",
+   "opcoes": [
+    "Corrijo-a para «atual», sem avisar quem lê",
+    "Uso a grafia antiga em todo o meu trabalho, para ficar igual",
+    "Não cito o documento, porque a grafia antiga lhe tira o valor",
+    "Deixo «actual», tal como está no documento"
+   ],
+   "certa": 3,
+   "explicacao": "O que está entre aspas são as palavras do outro, letra por letra. O teu texto segue o Acordo Ortográfico; a citação fica como foi escrita.",
+   "porque": [
+    "Mudar uma palavra entre aspas é pôr no documento o que ele não diz.",
+    "Só a citação fica com a grafia antiga. O teu texto segue a de hoje.",
+    "A grafia mostra a época do documento; não lhe tira valor.",
+    "Certo: uma citação copia-se sem emendas."
+   ]
+  },
+  "m25-02": {
+   "enunciado": "A Declaração de Fé da Convenção das Assembleias de Deus em Portugal diz que a «morte eterna» é um castigo consciente sem fim e rejeita expressamente o aniquilacionismo.",
+   "explicacao": "O ponto 9 fala de «morte eterna» e não diz em que consiste: nem castigo consciente sem fim, nem destruição definitiva. Quem cita um texto só pode dizer o que lá está."
+  },
+  "m39-07": {
+   "enunciado": "Duas declarações de fé pentecostais dizem quase o mesmo em três pontos. O investigador pode concluir que uma foi copiada da outra.",
+   "explicacao": "As duas podem ter bebido da mesma fonte, como a Bíblia ou uma declaração mais antiga. Para falar de cópia é preciso uma prova: datas, contactos ou frases iguais."
+  },
+  "m41-06": {
+   "enunciado": "Numa igreja, membros acusam o tesoureiro de irregularidades e criticam a liderança por mudar o louvor sem consulta; as discussões passaram às redes sociais. A Declaração de Fé dessa igreja diz, no ponto 10, que a administração se decide por consenso e que os crentes são informados do uso do dinheiro. Propõe um plano de ação."
+  }
+ },
+ "modelacao3d": {
+  "m31-01": {
+   "enunciado": "Tens quatro horas para modelar, dar material e entregar uma peça. Qual destas ordens te protege melhor de ficares sem nada para entregar?",
+   "opcoes": [
+    "Escolher primeiro os materiais, que são o que se vê",
+    "Acabar uma parte de cada vez, com todo o pormenor",
+    "Fazer a peça inteira em formas simples e só depois o pormenor",
+    "Modelar até ao fim do tempo e fazer o render a seguir"
+   ],
+   "certa": 2,
+   "explicacao": "Com a peça inteira em formas simples, tens sempre alguma coisa para entregar. O pormenor é o que se corta se o tempo faltar.",
+   "porque": [
+    "O material muda com a forma: acabavas por o fazer duas vezes.",
+    "Se o tempo acabar a meio, tens meia peça perfeita.",
+    "Certo: a qualquer hora tens uma peça completa.",
+    "O render e a exportação também gastam tempo, e é neles que aparecem os erros."
+   ]
+  },
+  "m31-02": {
+   "enunciado": "Uma tarefa vale 20 pontos e é avaliada de 0 a 5. Com nível 3, quantos pontos tens?"
+  },
+  "m31-03": {
+   "enunciado": "Entregas um .blend com as texturas em caminhos absolutos. No computador de quem avalia, as texturas abrem.",
+   "certa": false,
+   "explicacao": "O caminho absoluto aponta para uma pasta que só existe no teu computador. Usa caminhos relativos e envia a pasta inteira, ou guarda as texturas dentro do .blend com Pack Resources."
+  },
+  "m31-04": {
+   "enunciado": "Numa prova de quatro horas, faltam 30 minutos e a peça está quase pronta. O que deixas de fazer?",
+   "explicacao": "A última meia hora é para fechar: render final, exportações e ficha de entrega. Um erro de malha feito aqui já não tem tempo de ser corrigido.",
+   "porque": [
+    "Certo: a malha fica como está, e só se ajusta a luz e o render.",
+    "Grava até ao fim: é agora que um bloqueio custa mais.",
+    "A ficha faz parte da entrega.",
+    "Um teste rápido poupa um render final estragado."
+   ]
+  },
+  "m30-02": {
+   "enunciado": "Pediste 300 faces ao QuadriFlow e a rocha ficou com 333 quads. Quantos triângulos conta o motor de jogo?",
+   "opcoes": [
+    "333",
+    "666",
+    "600",
+    "999"
+   ],
+   "certa": 1,
+   "explicacao": "Cada quad são dois triângulos: 333 × 2 = 666. O QuadriFlow aproxima-se do número pedido, mas não o garante. Por isso conta-se o resultado, e não o pedido.",
+   "porque": [
+    "São os quads; o motor parte cada um em dois.",
+    "Certo: 333 × 2 = 666.",
+    "É o dobro do que pediste, e não do que ficou.",
+    "Um quad dá dois triângulos, e não três."
+   ]
+  },
+  "m30-04": {
+   "enunciado": "A malha de colisão de uma rocha (UCX_) deve ter a mesma densidade da malha visível, para colidir com precisão.",
+   "explicacao": "O motor faz contas com a colisão a toda a hora e quer formas simples. Numa rocha de 666 triângulos, bastam uns 40, desde que a forma seja convexa e fechada."
+  },
+  "m30-06": {
+   "enunciado": "Espalhas 17 cópias da mesma rocha por um terreno com Geometry Nodes. Porque não usas Realize Instances?"
+  },
+  "m30-07": {
+   "enunciado": "Exportaste uma rocha para o Unreal: um FBX com a malha SM_Rocha_A e a colisão UCX_SM_Rocha_A, um LOD1 como objeto separado e as texturas à parte. O que confirmas no motor depois de importar?"
+  },
+  "m21-04": {
+   "enunciado": "Um esqueleto feito com Skin tem 17 arestas. Com Create Armature, ficas com 18 ossos e a malha recebe 18 grupos de vértices."
+  },
+  "m21-05": {
+   "enunciado": "Quantos fotogramas tem um vídeo de 4 s a 24 fps?"
+  },
+  "m21-07": {
+   "enunciado": "Um boneco acena. O braço está a 0° no fotograma 1, a 120° no 14, a 110° no 20, a −10° no 84 e a 0° no 96. Entre o 20 e o 68, o antebraço alterna entre 35° e −15°. Que princípios da animação vês aqui? Justifica com os fotogramas."
+  },
+  "m5-07": {
+   "enunciado": "Como se verifica se uma malha tem buracos indesejados?"
+  },
+  "m3-09": {
+   "enunciado": "Modelar uma mesa: tampo de 1,40 × 0,80 × 0,04 m com a face de cima a 0,76 m e quatro pernas de 0,05 × 0,05 m recuadas 0,05 m dos bordos, com duplicados ligados."
+  }
+ },
+ "desenho": {},
+ "python": {
+  "m30-07": {
+   "enunciado": "Um programa que cataloga ficheiros tem quatro módulos: modelo (as classes), armazenamento (a base de dados), relatorios e cli (os comandos). Que regra devem seguir as dependências entre eles?"
+  },
+  "m30-08": {
+   "enunciado": "Um gerador produz os ficheiros de uma pasta um a um, e o executemany recebe-o diretamente. Assim, o programa não precisa de ter a lista toda em memória.",
+   "explicacao": "O executemany pede um item de cada vez. Uma pasta com 10 000 ficheiros entra na base de dados sem que os 10 000 estejam em memória ao mesmo tempo."
+  },
+  "m30-09": {
+   "enunciado": "Alguém escreve um comando com argumentos inválidos num programa de linha de comandos. Que código de saída deve o programa devolver?"
+  },
+  "m33-07": {
+   "enunciado": "Um programa importa um CSV ou lista as faixas de um artista, mas não faz as duas coisas ao mesmo tempo. Alguém pede as duas no mesmo comando. Que código de saída devolve o main?",
+   "explicacao": "O 0 diz que correu bem, o 1 que os dados ou um ficheiro falharam, o 2 que o comando foi mal escrito. Quem usa o programa noutro script lê este número, e não a mensagem."
+  },
+  "m33-08": {
+   "enunciado": "Um programa tem um erro de sintaxe na última linha. As linhas de cima ainda chegam a correr.",
+   "certa": false,
+   "explicacao": "O Python lê o ficheiro inteiro antes de começar e, com um erro de sintaxe, não corre nada. Por isso, numa prova, corre o programa uma última vez antes de o entregares."
+  }
+ }
+}

@@ -49,6 +49,7 @@ function novidades(v) {
     let achei = 0; for (const f of readdirSync(path.join(RAIZ, pasta)).filter(f => f.endsWith('.js'))) { const m = new RegExp("\\{\\s*v:\\s*'" + v.replace(/\./g, '\\.') + "'[^\\]]*\\]").exec(readFileSync(path.join(RAIZ, pasta, f), 'utf8')); if (m) { achei = (m[0].split('[')[1].match(/'(?:[^'\\]|\\.)*'/g) || []).length; break; } }
     if (!achei) P.push('faltam as novidades da ' + v + ' em ' + nome); else if (achei > 3) P.push('as novidades de ' + nome + ' têm ' + achei + ' pontos. No máximo, três');
   }
+  if (/\.0$/.test(v) && !readFileSync(path.join(AQUI, 'site/novidades.js'), 'utf8').includes("['" + curta(v) + "'")) P.push('a página «O que há de novo» não fala da ' + curta(v) + ' (site/novidades.js)');
   return P;
 }
 function navegador() {
@@ -101,7 +102,7 @@ const PASSOS = {
   },
 
   ensaiar: async () => {
-    preparar(); const L = ['rapido.mjs'].concat(tem('tudo') ? ['menu.mjs', 'toques.mjs', 'defeitos.mjs', 'treino.mjs', 'comunidade.mjs', 'instrumentos.mjs', 'figuras.mjs', 'zonas.mjs', 'esquemas.mjs', 'prova.mjs', 'aulas.mjs', 'atualizar.mjs', 'link-demo.mjs', 'movimento.mjs'] : []), M = [];
+    preparar(); const L = ['rapido.mjs'].concat(tem('tudo') ? ['menu.mjs', 'filas.mjs', 'toques.mjs', 'defeitos.mjs', 'treino.mjs', 'ensina.mjs', 'comunidade.mjs', 'instrumentos.mjs', 'figuras.mjs', 'zonas.mjs', 'tipos.mjs', 'esquemas.mjs', 'prova.mjs', 'aulas.mjs', 'atualizar.mjs', 'link-demo.mjs', 'movimento.mjs'] : []), M = [];
     for (const f of L) { const t = Date.now(), r = spawnSync(process.execPath, [f], { cwd: APP, encoding: 'utf8', env: process.env, maxBuffer: 1 << 28 }), s = ((r.stdout || '') + (r.stderr || '')).trim().split('\n').filter(l => !/agent-proxy|connect_rejected/.test(l)); console.log((r.status ? 'FALHA ' : 'ok    ') + f + ' (' + Math.round((Date.now() - t) / 1000) + ' s)'); if (r.status) { M.push(f); console.log(s.slice(-14).map(l => '      ' + l).join('\n')); } }
     if (M.length) parar('falharam: ' + M.join(', ')); console.log('Tudo certo.');
   },

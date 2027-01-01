@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '9.15.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
+const APP_VERSION = '9.16.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -30,6 +30,8 @@ const TIPOS_PEDIDO = [
   { id: 'ajuda', nome: 'Ajuda com matéria', desc: 'Explicações e dúvidas' },
   { id: 'equipa', nome: 'Alguém para a equipa', desc: 'Um parceiro para um projeto teu' }
 ];
+/* 9.16: «Ajuda com matéria» só serve às matérias. Num pedido de vídeo ou de um site, feito numa versão anterior, conta como projeto; o que está guardado não muda */
+const tipoCerto = (tipo, area) => (tipo === 'ajuda' && area !== 'outra' && AREA(area).grupo !== 'materia' ? 'projeto' : tipo);
 const TIPO = id => TIPOS_PEDIDO.find(t => t.id === id) || TIPOS_PEDIDO[0];
 const FORMATOS = [{ id: '', nome: 'Tanto faz' }, { id: 'escola', nome: 'Na escola' }, { id: 'online', nome: 'À distância' }];
 
@@ -179,6 +181,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '9.16.0', d: 'janeiro de 2027', itens: ['A área e a ordem que escolhes ficam guardadas, e o teu próprio pedido só aparece em «Os meus».', 'Nos grupos, respondes a uma mensagem certa. Qualquer conversa pode ficar sem avisos.', 'Cada proposta mostra uma peça do portefólio de quem a fez. Prazos, reuniões e sessões de estudo vão para o teu calendário.'] },
   { v: '9.15.0', d: 'janeiro de 2027', itens: ['Há uma só página de privacidade para toda a PRONEX, com uma parte só sobre os Trabalhos. Abre-se em Perfil.', 'Quem apaga a conta em Estudar apaga também o perfil de Trabalhos. Com trabalhos a decorrer, é preciso acabá-los ou cancelá-los primeiro.', 'Os contactos de apoio têm agora a linha 1411, grátis, dia e noite.'] },
   { v: '9.14.0', d: 'janeiro de 2027', itens: ['Podes bloquear uma pessoa mesmo com um trabalho a decorrer. Vale em toda a PRONEX, e a moderação ajuda a resolver o trabalho.', 'O sítio de uma sessão de estudo e os nomes de quem vai só os vê quem se inscreveu.', 'Das tuas ligações, os outros veem quantas são, e não com quem.'] },
   { v: '9.13.1', d: 'dezembro de 2026', itens: ['Corrigido: com o telemóvel lento, a ligação para uma publicação antiga podia dizer que não a encontrava.', 'Corrigido: o botão Praticar, em Estudar, abre sempre.'] },
@@ -232,14 +235,14 @@ const NOVIDADES = [
   { v: '0.8.0', d: 'novembro de 2026', itens: ['Os teus primeiros passos no Início: o caminho até ao primeiro trabalho, com o que já fizeste.', 'Medidor de clareza ao publicar um pedido, com uma dica de cada vez.', 'A troca da app (sem dinheiro, sem trabalhos para nota) explicada logo no guia, e as palavras da app num glossário.', 'Definições mais arrumadas, filtros lado a lado e um só botão para partilhar.', 'Mais segurança: os avisos têm ritmo próprio, e a base de dados passa a ser auditada nos testes.'] },
   { v: '0.7.0', d: 'novembro de 2026', itens: ['«Visto» nas conversas, só entre pessoas que o ligam (Perfil → Definições).', 'Modelos de pedido teus e vários rascunhos guardados («Guardar para mais tarde»).', 'As perguntas de um pedido só são carregadas quando o abres: a app abre mais depressa.', 'Com perfil na Pronex_Study, o nome é sempre o de lá, também no servidor.', 'Quando o servidor recusa uma alteração, só essa parte volta atrás.'] },
   { v: '0.6.0', d: 'novembro de 2026', itens: ['Pesquisa geral (tecla /): pedidos, pessoas e conversas num só sítio. Tecla N para um pedido novo.', 'Responder a uma mensagem concreta; ligações nas mensagens passam a abrir.', 'Tarefas com data, aviso de prazos a chegar e filtro por formato (escola ou online).', 'Alertas de pedidos novos nas áreas que segues.', 'Portefólio e comprovativo em PDF, um trabalho em destaque, dias em que podes e os teus números.', 'Pedidos parados há mais de um mês: mantém ou fecha.', 'Professores pedem a confirmação na própria app.', 'Painel: gráficos, anúncio para todos, CSV para a escola, arquivar todas as denúncias e histórico por pessoa.', 'Contraste alto, deslizar da borda para voltar e aviso quando há versão nova.', 'Mais segurança: pedidos ocultados fechados no servidor, quem foi bloqueado deixa de poder escrever, ritmo nas denúncias.'] },
-  { v: '0.5.0', d: 'novembro de 2026', itens: ['Ligações diretas: partilha um pedido aberto com uma ligação que o abre logo (também por WhatsApp ou Instagram).', 'Avisos no dispositivo e número no ícone da app, como na Pronex_Study (liga em Perfil → Definições).', 'Imagens em grande: carrega numa imagem de uma conversa, de uma entrega ou de um pedido.', 'Aviso quando estás sem internet; o que fizeres é enviado quando a ligação voltar.', 'Escolher imagens ficou mais simples e os separadores do painel cabem no telemóvel.', 'Mais segurança: os avisos só chegam de quem está ligado a ti por um pedido ou por uma recomendação.'] },
+  { v: '0.5.0', d: 'novembro de 2026', itens: ['Ligações diretas: partilha um pedido aberto com uma ligação que o abre logo (também por WhatsApp ou Instagram).', 'Avisos no aparelho e número no ícone da app, como na Pronex_Study (liga em Perfil → Definições).', 'Imagens em grande: carrega numa imagem de uma conversa, de uma entrega ou de um pedido.', 'Aviso quando estás sem internet; o que fizeres é enviado quando a ligação voltar.', 'Escolher imagens ficou mais simples e os separadores do painel cabem no telemóvel.', 'Mais segurança: os avisos só chegam de quem está ligado a ti por um pedido ou por uma recomendação.'] },
   { v: '0.4.0', d: 'novembro de 2026', itens: ['A mesma segurança da Pronex_Study: filtro de insultos, aviso de contactos, ritmo entre mensagens, aviso de crise e suspensões.', 'Perfil com o nome, a foto, a cor, o nível e a sequência da Pronex_Study.', 'Conversa com avatar, nome e hora em cada mensagem, e um menu para denunciar ou apagar.', 'Painel de controlo com PIN para o administrador.'] },
   { v: '0.3.0', d: 'novembro de 2026', itens: ['Contas verdadeiras: entras com a mesma conta da Pronex_Study e tudo fica guardado no servidor, em tempo real.', 'Professores confirmados pelo administrador.', 'O modo de demonstração continua disponível, sem conta.'] },
   { v: '0.2.0', d: 'novembro de 2026', itens: ['Avisos, perguntas nos pedidos, lista de tarefas, guardados e selos.', 'Recomendações de professores e avaliação nos dois sentidos.', 'Editar pedidos, desistir de um trabalho e fechar trabalhos sem resposta.', 'Bloquear pessoas, painel de moderação, apagar a conta e copiar os dados.', 'Fotografia de perfil, ferramentas, níveis por área e perfil completo.'] },
   { v: '0.1.0', d: 'novembro de 2026', itens: ['Primeira versão: pedidos, freelancers, conversas, perfil e portefólio.'] }
 ];
 
-/* Dados de exemplo. Só existem neste dispositivo e servem para experimentar a app antes de haver contas.
+/* Dados de exemplo. Só existem neste aparelho e servem para experimentar a app antes de haver contas.
    Todas as pessoas aqui são inventadas e aparecem marcadas com «Exemplo». */
 function dadosExemplo(agora) {
   const dia = 86400000, t = n => agora - n * dia;

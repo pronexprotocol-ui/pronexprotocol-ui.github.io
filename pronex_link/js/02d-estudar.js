@@ -1,7 +1,7 @@
 /* Pronex_Link · 02d-estudar.js
    9.13: o que nasceu em Estudar e agora também se vê na Comunidade: as conversas abertas a toda a gente, os grupos de estudo
    (com «Estudar juntos») e as publicações do antigo Mural. Continua tudo guardado onde sempre esteve; aqui só se lê e se escreve lá.
-   Os dados estão em DB.est. Com conta, quem os lê e grava é Nuvem.est (12-nuvem.js); na demonstração ficam neste dispositivo.
+   Os dados estão em DB.est. Com conta, quem os lê e grava é Nuvem.est (12-nuvem.js); na demonstração ficam neste aparelho.
    DB.est = { grupos: [{ id, nome, dono, membros: { uid: true }, expulsos }], salas: [{ id, nome, dono, membros: { uid: ms }, fim, min, grupo }],
               msgs: { canal: [{ id, uid, texto, img, em, oculto }] }, ult: { canal: { em, uid, texto } },
               mural: [{ id, uid, texto, img, em, likes, reac, tipo, pin, melhor, oculto }], coms: { publicação: [{ id, uid, texto, em }] }, perfis: { uid: … }, bloq: [uid] } */

@@ -1,0 +1,120 @@
+// 9.16 · explicações que só repetiam a resposta: agora trazem a pista para não confundir, outro exemplo ou o erro mais comum
+m3-13 | Lembra-te da ordem: na socialização primária mandam a família e a casa; na secundária entram a escola, os amigos, o trabalho e os media. Uma série que vês todos os dias também te ensina o que é normal.
+m3-20 | O mesmo caso, dos dois lados: comer insetos. «Que nojo, são atrasados» é etnocentrismo; «naquele país é comida, como para nós os caracóis» é relativismo. Compreender um costume não obriga a aprová-lo.
+m4-06 | O teste é este: consegues fazê-lo sem conseguires explicar como? Então é procedimental. A data de uma batalha é semântica; o teu último aniversário é episódica.
+m4-09 | O logótipo do panda da WWF vive desta lei: faltam-lhe contornos e vês o animal inteiro. Não a confundas com a proximidade, que junta coisas que estão perto.
+m4-10 | Se os adeptos estivessem juntos numa bancada, seria proximidade. Aqui estão espalhados, e o que os une é a cor: semelhança.
+m4-14 | No exame, não chega dizer «figura e fundo». Dá o exemplo e mostra o que acontece às duas partes: quando o vaso de Rubin é figura, as caras passam a fundo, e nunca vês os dois ao mesmo tempo.
+m5-02 | Não confundas com castigo. No reforço, o comportamento aumenta: aqui, o aluno estuda mais. É negativo porque se retira algo desagradável, as queixas. Negativo quer dizer tirar, e não quer dizer mau.
+m5-10 | No princípio, a birra costuma piorar antes de desaparecer. Quem cede nesse momento ensina a criança a insistir mais. A extinção só funciona se for sempre igual.
+m5-14 | Uma pergunta separa-os: o que vem antes, ou o que vem depois? No clássico, o estímulo vem antes e a resposta é automática (salivar). No operante, a consequência vem depois e muda o que a pessoa escolhe fazer.
+m5-20 | São quatro: atenção, retenção, reprodução e motivação. Pensa em aprender um truque num vídeo: reparaste, lembras-te, consegues fazê-lo e tens vontade. Se falhar um, não o fazes. Aqui bastava explicares dois.
+m6-01 | Com medo de um cão: o coração dispara (fisiológica), pensas «vai morder» (cognitiva) e recuas de olhos abertos (comportamental). Os genes influenciam-nos, mas não são uma parte da emoção que se sente.
+m6-04 | O coração bate depressa: se estás num exame, chamas-lhe nervos; se vês quem te interessa, chamas-lhe paixão. A ativação é parecida, e é a interpretação que lhe dá o nome.
+m6-06 | O teste: continuavas a fazê-lo se ninguém visse e ninguém pagasse? Então é intrínseca. Se só o fazes pela nota ou pelo prémio, é extrínseca.
+m6-14 | Com um susto: para James-Lange, tremes e por isso tens medo; para Cannon-Bard, tremes e tens medo ao mesmo tempo. Troca-se muitas vezes a ordem da primeira: começa no corpo.
+m6-15 | Há um risco: quando se paga por uma coisa de que alguém já gostava, o gosto pode diminuir. Chama-se efeito de sobrejustificação.
+m7-01 | Junta os nomes aos pares para não os trocares: Bowlby fez a teoria da vinculação, Ainsworth testou-a com a Situação Estranha e Harlow mostrou, com macacos, que o conforto conta mais do que o leite.
+m7-07 | O que distingue os estilos é o regresso, e não a partida. Chorar quando a mãe sai é comum; na vinculação segura, a criança procura-a e acalma-se quando ela volta.
+m7-14 | A conclusão é a parte que dá pontos: os bebés tinham comida e higiene, e mesmo assim adoeciam. Precisar de alguém é tão básico como precisar de comer.
+m7-17 | Cerca de dois terços das crianças mostravam vinculação segura. As outras dividiam-se pelos estilos evitante e resistente; o desorganizado foi descrito mais tarde. São números de amostras americanas e variam com a cultura.
+m8-03 | Mudava muito. «Caloroso» e «frio» são traços centrais: puxam pelos outros. Trocar «educado» por «rude», no mesmo estudo, mudava menos a impressão.
+m8-04 | Um exemplo que serve: alguém passa à tua frente na fila e pensas «que malcriado». Nem te ocorre que não viu a fila. Quando és tu, a explicação é a situação: «não reparei».
+m8-06 | Os três vêm em cadeia: penso mal do grupo (estereótipo), sinto antipatia (preconceito), recuso a casa (discriminação). Só o último é um ato, e é esse que a lei proíbe.
+m8-08 | Uma palavra para cada um: o estereótipo pensa-se, o preconceito sente-se, a discriminação faz-se. Dá o mesmo grupo nos três exemplos, para se ver a diferença.
+m8-09 | Por isso conta tanto o primeiro minuto de uma entrevista. O contrário, quando pesa mais a última informação, chama-se efeito de recência.
+m8-14 | Mostra as três voltas: o professor espera pouco do aluno, dá-lhe menos atenção, o aluno aprende menos e o professor conclui que tinha razão. A expectativa fabricou a prova.
+m8-20 | O exemplo clássico é o fumador: «sei que faz mal» e «fumo». Para acalmar o mal-estar, pode deixar de fumar ou arranjar uma desculpa. A segunda é mais fácil, e por isso é mais comum.
+m9-03 | O aliado nem precisa de dar a resposta certa: basta que quebre a unanimidade. Por isso, numa reunião, a primeira pessoa a discordar abre a porta às outras.
+m9-08 | Procura sempre o que mudou de uma versão para a outra: a distância à vítima, a presença de quem manda ou o prestígio do lugar. Um fator bem explicado diz o que mudou e porque isso pesa na decisão.
+m9-14 | Podias escolher entre a unanimidade, a resposta pública ou secreta, o tamanho do grupo e a dificuldade da tarefa. Para cada um, diz em que sentido o conformismo sobe ou desce.
+m10-02 | Por isso, numa emergência, não grites só «ajudem-me!». Aponta para uma pessoa: «Tu, de casaco azul, liga para o 112.» Com um responsável, o efeito desaparece.
+m10-03 | O altruísmo não conta com nada em troca. Ajudar para parecer bem é ajuda, e é bem-vinda, mas não é altruísmo.
+m10-04 | Com uma testemunha, toda a responsabilidade é dela. Com dez, cada uma sente que tem um décimo, e pensa que outra já ligou.
+m10-06 | Juntar os grupos no mesmo sítio não chegou: até piorou. Só quando a água faltou e o camião avariou, problemas que nenhum grupo resolvia sozinho, é que deixaram de ser rivais.
+m10-07 | As crianças que viram um adulto bater no boneco Bobo batiam-lhe mais, e da mesma maneira. Se viam o adulto ser castigado, imitavam-no menos.
+m10-14 | A cadeia que se espera: mais testemunhas, responsabilidade repartida, cada um espera pelos outros, ninguém age. Falta muitas vezes o passo do meio, e é ele que explica.
+m10-20 | Na frustração, a agressão vem de dentro, de um objetivo bloqueado. Na aprendizagem social, vem de fora, de um modelo que se viu. A crítica a Dollard: muita gente frustrada não agride ninguém.
+m11-10 | Da tradição comportamental vêm técnicas como a exposição; da cognitiva, o registo e a discussão de pensamentos. Na prática, um medo trata-se pelas duas portas: o que se faz e o que se pensa.
+m11-12 | A resposta alternativa não é «sou ótimo». É um meio-termo verdadeiro: «Queria mais, mas um 15 mostra que sei quase tudo.» Procura palavras como sempre, nunca, tudo e nada.
+m11-18 | Exemplo: uma amiga chega calada e pensas logo «fiz alguma coisa». Pode ter dormido mal. Personalizar é pores-te no centro de algo que tem muitas causas.
+m11-28 | Três colunas chegam para começar: situação («não me responderam»), pensamento («estão zangados comigo») e emoção («ansiedade, 7 em 10»). Só depois se pergunta que provas há.
+m11-30 | Liga os três passos: fugir alivia, e por isso reforça a fuga; ficar mostra que o perigo não vem; subir aos poucos permite ficar. Uma exposição grande demais pode fazer a pessoa fugir e piorar o medo.
+m12-08 | A limitação prova-se com um caso: ter um QI de 145 é raro e não é doença; sofrer muito num luto é normal. Nenhum critério sozinho decide, por isso os clínicos juntam vários.
+m12-24 | Se não pudesse fazer nada, como esperar por uma nota, seria mais útil o coping focado na emoção: falar com alguém, respirar, passear. Nenhum é melhor em tudo; depende de a situação se poder mudar.
+m12-28 | O mesmo caso serve para os dois: antes de um teste, fazer um plano muda o problema; ouvir música para acalmar muda o que se sente. Evita dar dois exemplos do mesmo género.
+m12-38 | Os estudos encontram a mesma coisa em terapias muito diferentes: quando a relação é boa, os resultados são melhores. Aliança não é amizade: tem objetivos combinados e limites claros.
+m12-42 | Os quatro grupos respondem a perguntas diferentes: volta (intrusão), foge (evitamento), pensa e sente pior (cognições e humor), está sempre em alerta (hiperativação).
+m12-49 | São quatro: intrusão, evitamento, alterações negativas do humor e dos pensamentos, e hiperativação. Bastavam dois, cada um com um exemplo do que a pessoa vive.
+m12-50 | Três momentos organizam a resposta: antes (a história da pessoa), durante (a gravidade) e depois (o apoio que teve). O apoio de quem está perto é dos fatores que mais protegem.
+m12-54 | Negativo não quer dizer mau: quer dizer que falta. Nos sintomas positivos há algo a mais, como vozes ou ideias delirantes; nos negativos falta vontade, expressão ou convívio.
+m12-56 | Pensa num copo: a predisposição é a água que já lá está, e o stress é a que se deita. Transborda mais cedo em quem começa mais cheio. Por isso se trabalha também para reduzir o stress.
+m12-64 | Ilusão: há casaco e vê-se um homem. Alucinação: não há nada e vê-se um homem. Uma ilusão destas acontece a qualquer pessoa cansada e não é sinal de doença.
+m12-66 | É como o tempo e o clima: o afeto é o tempo que faz agora, e o humor é o clima das últimas semanas. Alguém pode sorrir na consulta e dizer que anda triste há meses.
+m12-69 | A pergunta que as separa: está lá alguma coisa? Se está e foi mal percebida, é ilusão. Se não está, é alucinação. Os exemplos têm de mostrar isso.
+s97-031a | Mudar de casa para melhor também cansa: novos caminhos, novas regras, novas pessoas. A escala mede quanto a vida mudou, e não se a mudança foi boa ou má.
+m13-18 | Compara: «O que viste?» e «Viste a faca?». A segunda põe uma faca na memória de quem a ouve. Loftus mostrou que trocar um verbo na pergunta muda o que as testemunhas dizem recordar.
+m13-28 | Exemplo: o arguido diz que não bebe, os registos do hospital mostram o contrário e a família confirma-o. Uma fonte engana; três que não falaram entre si dificilmente se enganam da mesma maneira.
+m13-31 | Atirar uma moeda ao ar dava 50 %. Os polícias e os juízes não acertam muito mais do que as outras pessoas, mas costumam estar mais confiantes. O nervosismo não é prova de mentira.
+m13-34 | Falso positivo: a máquina diz «mente» e a pessoa dizia a verdade. O aparelho mede suor, respiração e pulso, que também mudam com o medo de não ser acreditado.
+m13-44 | Estático não se muda: a idade do primeiro crime, por exemplo. Dinâmico pode mudar: consumo, emprego, amigos. É nos dinâmicos que a intervenção trabalha.
+m13-46 | Um instrumento obriga a olhar para os mesmos fatores em todos os casos. Sem ele, um caso recente ou chocante pesa demais na decisão. Mesmo assim, erra: dá uma probabilidade, e não uma certeza.
+m13-49 | Um truque: se escreves no passado («teve», «cometeu»), é estático; se escreves no presente («consome», «vive»), pode ser dinâmico. Os primeiros ajudam a prever; os segundos, a prevenir.
+m13-50 | «Risco de 30 %» quer dizer que, em cem pessoas parecidas, cerca de trinta voltam a agredir. Não diz se esta é uma delas. Por isso as decisões sobre a liberdade de alguém pedem prudência e revisão.
+m14-10 | A pergunta que decide é: no momento do crime, a pessoa conseguia perceber que era errado e agir de acordo com isso? Se sim, culpa e pena. Se não, trata-se a perigosidade, com uma medida de segurança.
+m15-02 | Uma pista por estádio: o bebé conhece a mexer, a criança pequena imagina mas é enganada pela aparência, a criança em idade escolar raciocina com coisas concretas, e o adolescente com hipóteses. As idades variam; a ordem não.
+m15-10 | O nome a usar é conservação do número. Mais velha, a criança responderá: «São as mesmas, só as afastaste.» Olha para duas coisas ao mesmo tempo, o comprimento e o espaço, e desfaz a mudança na cabeça.
+m15-11 | Oito, do nascimento à velhice, e é isso que o distingue de Freud: para Erikson, continuamos a desenvolver-nos a vida toda. O da adolescência é identidade contra confusão de papéis.
+m15-18 | Duas perguntas dão os quatro estatutos de Marcia: explorou? comprometeu-se? Aqui, nem uma coisa nem outra: difusão. Se explorasse sem decidir, seria moratória.
+m15-20 | Três ideias a ligar: o corpo muda, a cabeça já pensa em hipóteses e os outros começam a pedir escolhas. Por isso se experimentam papéis, grupos e estilos, e isso é normal nesta idade.
+m15-22 | Uma lei que dá mais licença de parentalidade é macrossistema: a criança não a conhece, e muda-lhe o dia a dia. Bronfenbrenner vai do mais perto (micro) ao mais largo (macro).
+m15-29 | A pergunta é: a criança está lá? Na sala de aula está (micro). No emprego do pai não está, mas se ele perder o emprego ela sente-o (exo).
+s97-020b | As crianças com síndrome de Down tinham resultados mais baixos nos testes de inteligência e acertavam. Logo, a dificuldade das crianças autistas não vinha do nível intelectual: estava ligada a perceber o que o outro pensa.
+m16-09 | O mesmo desejo, três vozes: «Quero o bolo» (id), «Roubar é feio» (superego), «Compro um depois do almoço» (ego). O ego é o que negoceia.
+m16-10 | O que mostra que é negação é ela recusar o facto, e não a emoção. Se aceitasse o diagnóstico e falasse dele com frieza, seria mais próximo da intelectualização.
+m16-12 | Dos cinco grandes traços, este é o que melhor prevê o desempenho na escola e no trabalho. Os outros são abertura à experiência, extroversão, amabilidade e neuroticismo.
+m16-14 | Pensa numa balança: se dá 60 kg e, um minuto depois, 72, não é fiel. Se dá sempre 65 e pesas 60, é fiel, mas não é válida.
+m16-15 | «Às vezes és sociável, outras vezes precisas de estar sozinho.» Serve a quase toda a gente, e por isso cada um acha que fala de si. Os horóscopos vivem disto.
+m16-16 | É uma dimensão normal da personalidade, e não um diagnóstico. Quem está no outro extremo não é «melhor»: reage menos ao que corre mal, o que às vezes também tem custos.
+m16-19 | Um relógio dez minutos adiantado é fiel e não é válido: erra sempre o mesmo. Por isso um teste pode ser fiel sem ser válido, mas não pode ser válido sem ser fiel.
+m16-22 | De baixo para cima: fisiológicas, segurança, pertença, estima e autorrealização. A crítica mais comum: há artistas com fome que criam, e por isso a ordem não é igual para todos.
+m16-28 | Como se mede, de 0 a 10, a autorrealização de alguém? Sem uma resposta, não se pode testar a teoria. Mesmo assim, Rogers foi dos primeiros a gravar e a estudar sessões de terapia.
+m16-30 | Um tímido, visto pelas duas: a psicanálise procura o conflito antigo que ele não conhece; o humanista pergunta o que o impede de ser quem é e confia que ele consegue crescer.
+m17-01 | É o «efeito cocktail». E tem um pormenor: se alguém disser o teu nome noutra conversa, ouves. O que foi filtrado não desapareceu por completo.
+m17-09 | Numa aula: escolher a voz do professor e não a do corredor é seletiva; aguentar cinquenta minutos é sustentada; ouvir e tirar apontamentos é dividida.
+m17-10 | Planear, inibir e mudar de estratégia são três das mais pedidas. Com um exemplo: fazer o plano do estudo, não pegar no telemóvel e trocar de método quando o primeiro não resulta.
+m17-15 | Há dois sistemas: um guarda o que sabemos dizer, e o outro o que sabemos fazer. H.M. perdeu o primeiro, com a remoção do hipocampo, e manteve o segundo.
+m17-16 | Retrógrada olha para trás: perde-se o que veio antes da lesão. Anterógrada olha para a frente: deixa de se conseguir guardar o que vem depois. O nome diz para que lado falha.
+s99-023 | Broca: fala pouco e com esforço, mas compreende. Wernicke: fala muito e sem sentido, e não compreende. A pista está na compreensão, e a doente percebe tudo.
+m18-09 | Reler dá a sensação de saber, porque o texto parece familiar. Fecha o caderno e escreve o que te lembras: o que faltar é o que tens de estudar.
+m18-10 | Um plano completo diz o quê, quando e como te testas. Por exemplo: um tema por dia, no dia seguinte perguntas sobre o anterior, e na véspera só revisão e sono. Justifica com o espaçamento e com o testar-se.
+m18-11 | Não quer dizer que basta querer. Quer dizer que, perante um 8, se pergunta «o que mudo no estudo?» em vez de «sou burro». A palavra que ajuda é «ainda»: ainda não sei.
+m18-12 | Weiner faz três perguntas: a causa está em mim ou fora? é estável? posso controlá-la? «O teste era fácil» está fora, e não se controla.
+m18-17 | Seligman viu-o primeiro em cães que não conseguiam evitar choques: quando já podiam fugir, não tentavam. O caminho de volta são pequenos êxitos em que a pessoa vê que o que faz conta.
+m18-20 | «Sou burro» é interna, estável e incontrolável: a pior combinação para voltar a tentar. Uma boa resposta troca-a por algo que se controla, como o método ou o tempo de estudo, sem fingir que a nota foi boa.
+m19-05 | Chama-se efeito Hawthorne a mudarmos o que fazemos por sabermos que nos observam. Estudos mais recentes puseram em causa os dados originais, mas o cuidado ficou: observar já mexe no que se observa.
+m19-06 | «Dá o teu melhor» parece motivar e não diz quando acabas. «Três capítulos até sexta» diz-te o que fazer, quando parar e se conseguiste.
+m19-09 | Um teste: se faltar, queixas-te, mas se houver, nem reparas? É higiénico, como a temperatura da sala. Se te dá vontade de fazer mais, é motivador, como ter responsabilidade num projeto.
+m19-10 | Liga cada medida a uma teoria e a um efeito: mais autonomia (Herzberg, fator motivador) e metas claras com retorno (Locke e Latham). «Aumentar o ordenado» sozinho evita a insatisfação, mas não motiva por muito tempo.
+m19-11 | Não é o mesmo que deixar fazer tudo: isso é o estilo permissivo. O democrático ouve, decide com o grupo e acompanha.
+m19-14 | O autoritário até produzia muito, com ele na sala. A diferença viu-se quando saiu: no grupo democrático, o trabalho continuava.
+m19-19 | Uma frase para cada uma: «não tenho forças» (exaustão), «já nem quero saber das pessoas» (cinismo), «não faço nada bem» (falta de realização). Estar só cansado não chega para ser burnout.
+m20-10 | Dois ratos correm o mesmo labirinto; quando se fecha o caminho habitual, usam um atalho. Tinham um mapa na cabeça. O cognitivismo quis estudar esse mapa, e manteve do behaviorismo a exigência de o provar com experiências.
+m21-09 | Troca-as menos se completares a frase: «Quero ver o efeito de … em …». Efeito do sono (independente) na memória (dependente).
+m21-10 | Os dois pilares são manipular e controlar. Quem dorme mais pode ter melhores notas por muitas razões; só quando sorteias quem dorme mais é que as outras razões ficam iguais nos dois grupos.
+m21-19 | Quando se vendem mais gelados, há mais afogamentos. Nenhum causa o outro: é o calor que faz subir os dois. Perante uma correlação, procura sempre uma terceira variável.
+m21-22 | Com ordenados de 800, 900, 1000, 1100 e 9000, a média é 2560 e a mediana é 1000. Um valor extremo puxa a média e quase não mexe na mediana.
+m21-29 | Duas turmas com média 12: numa, toda a gente teve entre 11 e 13; na outra, metade teve 6 e metade 18. Precisam de aulas diferentes, e só o desvio-padrão o mostra.
+m21-30 | p < 0,05 diz que o resultado seria raro se não houvesse efeito. Não diz que o efeito é grande nem que é importante. Pergunta quantas pessoas, que diferença e se alguém o repetiu.
+m22-09 | Faz a conta: 130 − 100 = 30, e 30 ÷ 15 = 2 desvios. Cerca de 2 pessoas em cada 100 estão acima disso. O número compara-te com a tua idade; não mede quanto «tens» de inteligência.
+m22-10 | O efeito Flynn é o argumento mais forte: os genes de uma população não mudam em cinquenta anos, e as pontuações subiram. Mudaram a escola, a alimentação e o treino a pensar em abstrato.
+m23-09 | Para cada princípio, diz o que o psicólogo faz ou não faz por causa dele. Por exemplo, pela competência, não aceita um caso para o qual não tem formação: encaminha-o.
+m5-19 | É a punição vicariante. Quem vê o colega ser castigado não precisa de o ser também: imagina a mesma consequência e trava. Com uma recompensa acontece o inverso.
+m7-03 | Spitz observou bebés bem alimentados e limpos que adoeciam e se apagavam. Faltava-lhes alguém que lhes falasse, pegasse neles e respondesse. O afeto não é um extra: é uma necessidade.
+m12-43 | Sofrer nas primeiras semanas é esperado e não é, por si, uma perturbação. A maioria das pessoas recupera com o tempo e com apoio. O diagnóstico só se põe quando os sintomas duram e impedem a vida.
+m15-03 | Cada estádio usa o que o anterior construiu: não se pensa em abstrato sem antes se ter pensado sobre coisas concretas. As idades são médias, e uma criança pode chegar mais cedo ou mais tarde.
+m15-13 | São oito estádios, do nascimento à velhice. Depois da identidade, na adolescência, ainda vêm a intimidade, a generatividade e a integridade.
+m16-03 | Se soubesses que te estás a defender, a defesa deixava de servir. Quem nega não mente: não vê. Decidir não pensar num assunto é outra coisa e é consciente.
+m17-13 | A inteligência pode estar intacta: o que se perde é o acesso às palavras. Na afasia de Broca custa produzir a fala; na de Wernicke custa compreendê-la. A causa mais comum é um AVC no hemisfério esquerdo.
+m21-23 | A curva é alta ao meio e baixa nas pontas. Entre um desvio-padrão abaixo e um acima da média estão cerca de 68 % dos casos; entre dois, cerca de 95 %.
+m22-03 | Um QI de 100 não quer dizer 100 respostas certas: quer dizer que estás na média da tua idade. É uma posição num grupo, como um lugar numa fila.

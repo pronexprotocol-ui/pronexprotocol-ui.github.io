@@ -174,9 +174,38 @@ html body .xdopt.risca{opacity:.5;text-decoration:line-through}
 /* ---------- instrumentos (9.5): a mesma barra de ajuda em todas as matérias e uma ferramenta por matéria (js/instrumentos.js e js/instr/) ---------- */
 #v-play .toolrow{display:none!important}
 #v-play .aj-l{margin:10px 0 16px}
-@media(max-width:560px){.aj-l:has([data-ins]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.aj-l:has([data-ins])>.aj-b{grid-column:span 2;justify-content:flex-start;padding:5px 8px;gap:6px}.aj-l:has([data-ins])>:is([data-ins=ferramenta],[data-ins=rascunho]){grid-column:span 3}.aj-l>.aj-b:first-child[data-ins=fichas]{grid-column:1/-1}.aj-b:has(em){display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 6px;align-content:center}.aj-b:has(em)>:first-child{grid-row:1/3}}
-.aj-b span{text-align:left}
-@media(max-width:380px){.aj-l:has([data-ins])>.aj-b{font-size:14.5px;padding:5px 6px;gap:4px}.aj-l:has([data-ins])>.aj-b>:first-child{width:28px!important;height:28px!important}}
+.aj-b span{text-align:center}
+/* 9.16: as ajudas numa fila só, por baixo das opções: a pergunta é a primeira coisa que se vê. No computador ficam ao lado, por extenso, no sítio onde depois aparece a explicação */
+html body .aj-l,html body #v-play .aj-l{display:flex;flex-wrap:nowrap;gap:6px;margin:10px 0 2px}
+html body .aj-b{position:relative;flex:1 1 auto;flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:68px;padding:8px 5px;border-radius:18px;font-size:13px}
+html body .aj-b>:first-child{width:30px!important;height:30px!important}
+.aj-b em{position:absolute;top:5px;right:5px;padding:2px 6px;border-radius:99px;background:var(--bt);color:var(--bt-t,#fff);font:700 13px/1.15 var(--f-body)}
+.aj-b .aj-i{display:none}
+@media(max-width:350px){html body .aj-l{gap:4px}html body .aj-b{padding:8px 2px}}
+.xdq-l{display:flex;align-items:flex-start;gap:12px}.xdq-l .exe-o{flex:none;float:none;margin:-6px 0 0}
+html body .xdfb>.exe-o{position:absolute;top:16px;right:16px;float:none;margin:0}html body .xdfb>.exe-o~b:first-of-type{padding-right:60px}
+.exe-cz small{display:block;margin-top:2px;font:400 14.5px/1.35 var(--f-body);color:var(--txt2)}
+/* 9.16: uma pergunta comprida lê-se como texto, e não como um título de dezasseis linhas */
+html body .xdq.lg{font:600 clamp(1.05rem,1rem + .35vw,1.2rem)/1.5 var(--f-body);letter-spacing:0}
+/* 9.16: o editor de código é um editor: letra de largura fixa, linhas que não se partem e altura para o que lá está */
+html body .xded #xd-code{display:block;min-height:0;max-height:70vh;padding:16px;font:500 16px/1.55 'JetBrains Mono',ui-monospace,Consolas,monospace;tab-size:4;white-space:pre;overflow:auto;resize:vertical}
+.xdks{display:none}
+@media(pointer:coarse){.xdks{position:sticky;bottom:0;z-index:2;display:flex;gap:8px;overflow-x:auto;padding:6px 2px;background:var(--fundo);scrollbar-width:none}.xdks::-webkit-scrollbar{display:none}html body .xdks button{flex:none;min-width:46px;min-height:46px;padding:0 12px;border:0;border-radius:14px;background:var(--sup2);color:var(--txt);font:600 16px/1 'JetBrains Mono',ui-monospace,Consolas,monospace}}
+@media(min-width:1000px){html body #v-disc .xdplay:has(>.xdcard .xdcode){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:1000px){
+  html body #v-disc .xdplay:has(>.xdcard),html body #v-play>:is(.playtop,.segs,.playgrid,#segs){max-width:1120px}
+  html body #v-disc .xdplay:has(>.xdcard){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr auto;column-gap:44px;row-gap:14px;align-items:start}
+  .xdplay:has(>.xdcard)>:is(.xdtop,.xdrq){grid-column:1/-1}.xdplay>.xdtop{grid-row:1}.xdplay>.xdrq{grid-row:2}
+  .xdplay>.xdcard{grid-column:1;grid-row:3/6}.xdplay>.xdnav:not(.xdfix){grid-column:1;grid-row:6}
+  .xdplay>:is(.aj-l,.xdfb){grid-column:2;grid-row:3}.xdplay>.aj-p{grid-column:2;grid-row:4}.xdplay>.zn-s{grid-column:1;grid-row:7;margin-top:0}html body .xdplay .zn-r figcaption{min-height:0;padding-right:0}html body .xdplay>.xdnav.xdfix{grid-column:2;grid-row:5;margin:0}.xdplay:has(>.xdcard)>.xdhint{grid-column:1}
+  html body .xdplay>.xdfb:has(>.pxnex){margin-top:150px}
+  html body #v-play #qcard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:44px;align-items:start}
+  #qcard>.qp{grid-column:1;grid-row:1/4}#qcard>.aj-l{grid-column:2;grid-row:1}html body #qcard>.fb:not(.summary){grid-column:2;grid-row:1/4;position:sticky;top:250px}#qcard>.aj-p{grid-column:2;grid-row:2}#qcard>.qnav{grid-column:1/-1;grid-row:4}#qcard>.fb.summary{grid-column:1/-1}
+  html body #qcard>.fb:not(.summary):has(>.pxnex){margin-top:150px}
+  html body .aj-l,html body #v-play .aj-l{flex-direction:column;gap:8px;margin:0}
+  html body .aj-b{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:56px;padding:8px 18px 8px 12px;font-size:16px}.aj-b em{top:50%;right:14px;transform:translateY(-50%)}
+  .aj-b .aj-i{display:inline}.aj-b .aj-c{display:none}
+}
 @media(min-width:800px){html body .x11sh:has(.ins){width:min(94vw,960px);max-width:none}}
 .ins{--c:var(--k);font:500 1rem/1.5 var(--corpo);color:var(--txt)}
 .ins h3{margin:22px 0 10px;font:800 1.2rem/1.2 var(--titulo);letter-spacing:-.01em}.ins p{margin:0 0 10px}
@@ -219,9 +248,27 @@ html body .xdopt.risca{opacity:.5;text-decoration:line-through}
 .ins-op{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-bottom:14px}.ins-op button{min-height:54px;padding:8px 18px;border:0;border-radius:18px;background:var(--sup2);color:var(--txt);font:700 1.05rem/1.2 var(--corpo);text-align:left;cursor:pointer}.ins-op .sim{background:#35D6A4;color:#0A0F2C}.ins-op .nao{background:#FF8F78;color:#0A0F2C}
 /* 9.6: sem aula anterior, o botão da seguinte ocupa a linha toda */
 .au-vz:has(>span){grid-template-columns:minmax(0,1fr)}.au-vz>span{display:none}
+/* 9.16: «Também aparece em…»: a mesma ideia noutra matéria, com a cor e a figura dela */
+.au-tb{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.au-tb button{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;padding:12px;border:0;border-radius:20px;background:var(--surface);box-shadow:var(--luz);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.au-tb button:hover{background:var(--surface2)}
+.au-tb .pxcp{width:88px;aspect-ratio:1;border-radius:16px}
+.au-tb button>span:last-child{display:grid;gap:3px}
+.au-tb small{font:600 13px/1.2 var(--f-body);color:var(--muted)}.au-tb b{font:700 16.5px/1.3 var(--f-display);text-wrap:balance}.au-tb i{font:400 15px/1.45 var(--f-body);font-style:normal;color:var(--ink2,var(--ink))}
 
 /* 9.6: treinar a falar inglês */
 .fal-c{display:grid;gap:10px;margin:0 0 16px;padding:22px 24px;border-radius:var(--r3,26px);background:#FF7D8B;color:#0A0F2C}.fal-c small{font:700 .95rem/1 var(--corpo)}.fal-c b{font:800 clamp(1.35rem,5vw,1.9rem)/1.2 var(--titulo);text-wrap:balance}.fal-c p{margin:0;font:600 1.02rem/1.45 var(--corpo)}
 .fal-e{margin:0 0 14px;font:600 1rem/1.45 var(--corpo);color:var(--txt2)}.ins .fal-b button.grava{background:#FF5F6B;color:#0A0F2C}
 .fal-l{display:grid;gap:4px;margin:0 0 16px;padding:16px 20px;border:0;border-radius:20px;background:var(--sup2)}.fal-l legend{float:left;padding:0;font:800 1.08rem/1.2 var(--titulo)}.fal-l label{display:flex;align-items:center;gap:12px;min-height:44px;font:600 1rem/1.35 var(--corpo)}.fal-l input{width:24px;height:24px;flex:none}
 .xdler{display:grid;justify-items:start;gap:12px;margin:14px 0 0;padding:16px 20px;border-radius:20px;background:var(--sup2)}.xdler p{margin:0;font:600 1rem/1.45 var(--corpo)}
+/* 9.16: a explicação vê-se sempre depois de responder; na aula, a pessoa escreve o que acha antes de ler e faz o último passo do exemplo */
+html body .xdens{margin:12px 0 0;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.35)}
+.xdens span{display:block;margin:0 0 8px;font:700 .92rem/1 var(--corpo)}html body .xdens p{margin:0;font:500 1.05rem/1.5 var(--corpo)}
+html body .xdcerta small{font:500 1rem/1.45 var(--corpo)}
+.au-ant{margin-top:12px}.au-ant>summary{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:18px;background:var(--sup2);font:700 1rem/1.2 var(--corpo);cursor:pointer;list-style:none}.au-ant>summary::-webkit-details-marker{display:none}.au-ant[open]>summary svg{transform:rotate(180deg)}
+.au-partes ol{margin:8px 0 0;padding:0;list-style:none}.au-partes button{width:100%;min-height:48px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:500 1.03rem/1.35 var(--corpo);text-align:left;cursor:pointer}.au-partes li:last-child button{border-bottom:0}.au-ant+.au-ant{margin-top:8px}
+@media (min-width:1180px){.au-partes{display:none}}
+.au-ant textarea{display:block;width:100%;box-sizing:border-box;min-height:96px;margin-top:10px;padding:14px 18px;border:2px solid transparent;border-radius:18px;background:var(--sup2);color:var(--txt);font:500 1.06rem/1.5 var(--corpo);resize:vertical}.au-ant textarea:focus{border-color:var(--acao);outline:0}.au-ant textarea::placeholder{color:var(--txt2);opacity:1}
+.au-cmp{margin:30px 0 0;padding:22px 24px;border-radius:var(--r3,26px);background:var(--sup2)}.au-cmp[hidden]{display:none}.au-cmp h2{margin:0 0 8px;font:800 1.3rem/1.2 var(--titulo)}.au-cmp p{margin:0;color:var(--txt2)}.au-cmp blockquote{margin:12px 0;padding:14px 18px;border-radius:18px;background:var(--sup);font:600 1.06rem/1.5 var(--corpo);white-space:pre-wrap;overflow-wrap:anywhere}
+.au-tu{flex:1 1 100%;margin:0;font:500 1.02rem/1.45 var(--corpo)}
+html body .xdpausa{border:0;background:none;box-shadow:none;padding:0 0 24px}html body .au-vz b{hyphens:manual;-webkit-hyphens:manual}

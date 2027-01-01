@@ -29,7 +29,7 @@
       [SUB('study'), 'Matérias', 'É aqui que mudas de matéria. O que já fizeste nas outras fica guardado.', 'cima'],
       [SUB('nex'), 'Tutor Nex', 'Perguntas-me o que não percebeste e eu explico passo a passo. A conversa é só tua.', 'cima'],
       ['[data-pxa=procurar]', 'Procurar', 'Escreves uma palavra e encontras aulas, exercícios e ferramentas.', 'cima'],
-      ['#fc-go', 'Começa por aqui', 'Este botão leva-te sempre ao que tens a seguir. Bom estudo!', 'certo']],
+      ['#fc-go', 'Começa por aqui', 'Este botão leva-te sempre ao que tens a seguir. Bom estudo.', 'certo']],
     freelancer: [
       ['', 'Olá, sou o Nex!', 'Mostro-te como se pede e como se faz um trabalho aqui. Demora menos de um minuto.', 'acenar'],
       [SUB('trabalhos'), 'Os meus trabalhos', 'O que pediste e o que estás a fazer, com a conversa, as tarefas e as entregas.', 'cima'],
@@ -89,8 +89,8 @@
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-pxa=volta]'); if (!b) return; if (window.pxBarra && pxBarra.fechar) pxBarra.fechar(); var g = document.getElementById('pxgav'); if (g && g.open) g.close(); setTimeout(function () { volta(b.getAttribute('data-volta') || ''); }, 120); });
   /* ---------- tocar no Nex ---------- onde quer que esteja, ele reage e diz uma coisa útil sobre o ecrã aberto (nunca a mesma duas vezes seguidas) */
   var FALAS = {
-    home: ['Carrega no botão branco: leva-te sempre ao que tens a seguir.', 'Pouco de cada vez, em vários dias: é assim que a matéria fica.', 'Estuda aqui sem rede: as matérias que abriste ficam guardadas.'],
-    aprender: ['Cada aula tem a ideia, um exemplo resolvido e o erro mais comum.', 'Olhos cansados? Abre uma aula, carrega em «Ouvir» e eu leio.', 'Lê a aula e faz logo os exercícios. É aí que ficas a saber.'],
+    home: ['Toca no botão branco: leva-te sempre ao que tens a seguir.', 'Pouco de cada vez, em vários dias: é assim que a matéria fica.', 'Estuda aqui sem rede: as matérias que abriste ficam guardadas.'],
+    aprender: ['Cada aula tem a ideia, um exemplo resolvido e o erro mais comum.', 'Olhos cansados? Abre uma aula, toca em «Ouvir» e eu leio.', 'Lê a aula e faz logo os exercícios. É aí que ficas a saber.'],
     pratica: ['Não sabes por onde começar? «Rever os erros» é uma boa escolha.', 'Farto de exercícios? Abre «Jogar» e corre contra mim.', 'Em «Próximo teste» dizes-me o dia, e eu reparto a matéria.'],
     study: ['Cada matéria tem a sua cor, sempre a mesma.', 'Muda de matéria quando quiseres. O que fizeste fica guardado.'],
     nex: ['Escreve a dúvida como a dirias a um colega.', 'Pede-me um exemplo, e eu resolvo-o passo a passo.', 'Escreve uma conta, e eu mostro-te como se faz.'],

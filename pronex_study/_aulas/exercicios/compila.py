@@ -3,7 +3,7 @@
 import os,json,sys,re,random,subprocess,hashlib
 AQUI=os.path.dirname(os.path.abspath(__file__))+'/'; R=os.path.abspath(AQUI+'../../..')+'/'; disc,fs=sys.argv[1],sys.argv[2:]; P=f'pronex_study/disc/{disc}.json'
 J=json.loads(subprocess.run(['git','show',os.environ.get('BASE','01a18cf')+':'+P],cwd=R,capture_output=True,text=True).stdout)
-VER=os.environ.get('V','97'); PRE={'hca':'h','portugues':'p','teologia':'t','filosofia':'f','psicologia':'s','python':'y','modelacao3d':'b','desenho':'d'}[disc]+VER; FONTE={'hca':'programa'}.get(disc)
+VER=os.environ.get('V','97'); PRE={'hca':'h','portugues':'p','teologia':'t','filosofia':'f','psicologia':'s','python':'y','modelacao3d':'b','desenho':'d','ingles':'i'}[disc]+VER; FONTE={'hca':'programa'}.get(disc)
 mods={m['id']:m for m in J['modulos']}; conc={}
 def anda():
     for a in J['mapa']['anos']:
@@ -135,10 +135,27 @@ for it in tot:
     if it['tipo']=='escrita' and len(it['criterios'])<2: erros.append(it['id']+' poucos critérios')
 if erros: print('\n'.join(erros[:40]))
 if USA: J['zonas']={f:{k:{q:ZONAS[f][k][q] for q in 'ocdl' if q in ZONAS[f][k]} for k in ZONAS[f] if k in ks} for f,ks in sorted(USA.items())}
+if os.path.exists(AQUI+VER+'-explica-'+disc+'.txt'):   # explicações novas para perguntas já publicadas: id | texto ({} é a explicação que lá estava)
+    TD={}
+    for m in J['modulos']:
+        for e in m['itens']: TD[e['id']]=e; TD.update({p['id']:p for p in e.get('perguntas') or []})
+    for l in open(AQUI+VER+'-explica-'+disc+'.txt',encoding='utf8'):
+        if not l.strip() or l.startswith('//'): continue
+        k,x=[q.strip() for q in l.split(' | ',1)]
+        if k not in TD: sys.exit('explicação para uma pergunta que não existe: '+k)
+        TD[k]['explicacao']=x.replace('{}',(TD[k].get('explicacao') or '').strip().rstrip('.'))
+if os.path.exists(AQUI+VER+'-refaz.json'):   # perguntas já publicadas que mudam de texto, com o mesmo id (o progresso guarda-se pelo id): {disciplina: {id: {campo: valor}}}
+    TD={}
+    for m in J['modulos']:
+        for e in m['itens']: TD[e['id']]=e; TD.update({p['id']:p for p in e.get('perguntas') or []})
+    for k,x in json.load(open(AQUI+VER+'-refaz.json',encoding='utf8')).get(disc,{}).items():
+        if k not in TD: sys.exit('refazer uma pergunta que não existe: '+k)
+        if 'opcoes' in x and not (len(x['opcoes'])==len(x['porque'])==len(set(x['opcoes'])) and x['porque'][x.get('certa',TD[k]['certa'])].startswith('Certo')): sys.exit('opções e porquês não batem certo: '+k)
+        TD[k].update(x)
 j=json.dumps(J,ensure_ascii=False,separators=(',',':'))
 if os.path.exists(AQUI+VER+'-corrige.json'):   # emendas a textos já publicados: [[antes, depois], …] por disciplina
     for a,b in json.load(open(AQUI+VER+'-corrige.json',encoding='utf8')).get(disc,[]):
-        if a not in j: sys.exit('emenda sem efeito: '+a[:60])
+        if a not in j: print('emenda sem efeito (a explicação já foi reescrita?):',a[:70],file=sys.stderr); continue
         j=j.replace(a,b)
 open(R+P,'w',encoding='utf8').write(j)
 al=[e for m in J['modulos'] for e in m['itens']]; 

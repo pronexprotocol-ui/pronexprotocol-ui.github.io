@@ -52,7 +52,7 @@ Object.assign(ACOES, {
       return ped.concat(pes, cvs, sal, duv, pub);
     } });
   },
-  'avisos-sistema': async () => { if (AVISOS_SISTEMA.ligado()) { AVISOS_SISTEMA.desligar(); toast('Avisos no dispositivo desligados'); } else if (await AVISOS_SISTEMA.ligar()) { toast('Avisos ligados. Vais saber das mensagens e propostas mesmo com a app fechada no fundo.'); } desenhar(); },
+  'avisos-sistema': async () => { if (AVISOS_SISTEMA.ligado()) { AVISOS_SISTEMA.desligar(); toast('Avisos no aparelho desligados'); } else if (await AVISOS_SISTEMA.ligar()) { toast('Avisos ligados. Vais saber das mensagens e propostas mesmo com a app fechada no fundo.'); } desenhar(); },
 
   // ----- perfil -----
   'editar-perfil': () => {
@@ -66,7 +66,7 @@ Object.assign(ACOES, {
           + '<details class="afinar"><summary>Escolher uma imagem pronta</summary>' + pxAvataresHTML() + '</details>'
           + '<div class="campo"><span class="lb" id="ep-cl">Cor do avatar</span><div class="cores" role="radiogroup" aria-labelledby="ep-cl">' + cores.map(c => '<button type="button" role="radio" class="av g' + c + '" data-cor="' + c + '" aria-checked="' + ((p.cor || 0) === c) + '" aria-label="Cor ' + (c + 1) + '"></button>').join('') + '</div></div>')
       + (daStudy ? '<input type="hidden" id="ep-nome" value="' + esc(p.nome) + '">' : campo('ep-nome', 'Nome', '<input type="text" id="ep-nome" maxlength="40" autocomplete="name" value="' + esc(p.nome) + '">'))
-      + campo('ep-curso', p.tipo === 'professor' ? 'Disciplina ou área' : 'Ano e curso', '<input type="text" id="ep-curso" maxlength="60" value="' + esc(p.curso) + '">')
+      + campo('ep-curso', p.tipo === 'professor' ? 'Matéria ou área' : 'Ano e curso', '<input type="text" id="ep-curso" maxlength="60" value="' + esc(p.curso) + '">')
       + '<label class="chk"><input type="checkbox" id="ep-cpriv"' + (p.cursoPrivado ? ' checked' : '') + '><span>Não mostrar o ano e curso no meu perfil (fica só para mim).</span></label>'
       + campo('ep-escola', 'Escola', '<input type="text" id="ep-escola" maxlength="60" value="' + esc(p.escola || '') + '" placeholder="Nome da tua escola">', 'Ajuda a encontrar pessoas da tua escola.')
       + campo('ep-links', 'Os teus portefólios noutros sites', '<textarea id="ep-links" rows="2" maxlength="600" placeholder="https://www.behance.net/…">' + esc((p.links || []).join('\n')) + '</textarea>', 'Até 4 ligações (Behance, ArtStation, GitHub, YouTube…), uma por linha, a começar por https://.')
@@ -142,7 +142,7 @@ Object.assign(ACOES, {
   'novo-pedido-desafio': () => { const d = Loja.desafio(); if (!d) return; formPedido({ area: d.area || '', titulo: '', precisa: 'Para o desafio do mês «' + d.titulo + '»: ' }); },
   'sus-depois': () => { try { localStorage.setItem('pl-sus-fechado', '1'); } catch (e) { /* sem acesso */ } desenhar(); },
   sus: () => folha('O que achas da app?', '<form class="form" id="f-sus" novalidate><p class="muted">De 1 (discordo totalmente) a 5 (concordo totalmente).</p>' + SUS.map((q, i) => '<fieldset class="sus"><legend>' + (i + 1) + '. ' + esc(q) + '</legend><div class="sus-o">' + [1, 2, 3, 4, 5].map(n => '<label><input type="radio" name="sus' + i + '" value="' + n + '"><span>' + n + '</span></label>').join('') + '</div></fieldset>').join('') + ERRO + '<button type="submit" class="btn pri w">Enviar as respostas</button></form>', f => {
-    $('form', f).addEventListener('submit', e => { e.preventDefault(); const r = SUS.map((_, i) => Number(($('input[name="sus' + i + '"]:checked', f) || {}).value || 0)); const x = Loja.responderSUS(r); if (x.erro) { const er = $('.erro', f); er.textContent = x.erro; er.hidden = false; return; } fecharFolha(); toast('Obrigado! A tua nota para a app: ' + x.nota + ' em 100'); desenhar(); });
+    $('form', f).addEventListener('submit', e => { e.preventDefault(); const r = SUS.map((_, i) => Number(($('input[name="sus' + i + '"]:checked', f) || {}).value || 0)); const x = Loja.responderSUS(r); if (x.erro) { const er = $('.erro', f); er.textContent = x.erro; er.hidden = false; return; } fecharFolha(); toast('A tua nota para a app: ' + x.nota + ' em 100'); desenhar(); });
   }),
   privacidade: d => { location.href = PRIVACIDADE_PAG + (d && d.s ? '#' + d.s : ''); },
   'imprimir-cv': d => {
@@ -161,6 +161,10 @@ Object.assign(ACOES, {
     const csv = [['data', 'acao', 'alvo', 'detalhe']].concat(r.map(x => [new Date(x.em).toISOString(), x.acao, x.alvo || '', x.detalhe || ''])).map(l => l.map(q).join(';')).join('\n'), a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' })); a.download = 'pronex_link_registo_' + hojeISO() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   },
+  // 9.16: silenciar durante uma hora, até amanhã às oito ou sempre
+  silenciar: d => { const am = new Date(); am.setDate(am.getDate() + 1); am.setHours(8, 0, 0, 0); const op = (t, x, v) => '<button type="button" class="conv" data-v="' + v + '"><div><b>' + t + '</b>' + (x ? '<span>' + x + '</span>' : '') + '</div></button>';
+    folha('Silenciar a conversa', '<p class="muted">Continuas a receber as mensagens. Esta conversa só deixa de contar no menu e de te avisar, neste aparelho.</p><div class="lista">' + (Loja.muda(d.id) ? op('Voltar a avisar', '', 0) : op('Durante uma hora', '', Date.now() + 3600000) + op('Até amanhã', 'Volta a avisar às 8 h.', am.getTime()) + op('Sempre', 'Até voltares aqui para mudar.', 8e15)) + '</div>', f => f.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const v = +b.dataset.v; Loja.silenciar(d.id, v); fecharFolha(); toast(v ? 'Conversa silenciada' : 'Esta conversa volta a avisar'); desenhar(); })); },
+  'conversa-menu': d => folha('Conversa', '<div class="lista"><button type="button" class="conv" data-a="silenciar" data-id="' + esc(d.id) + '"><div><b>' + (Loja.muda(d.id) ? 'Voltar a avisar' : 'Silenciar') + '</b><span>' + (Loja.muda(d.id) ? 'Está silenciada neste aparelho.' : 'Uma hora, até amanhã ou sempre.') + '</span></div></button><button type="button" class="conv" data-a="denunciar" data-tipo="conversa" data-id="' + esc(d.id) + '"><div><b>Denunciar esta conversa</b><span>A moderação lê as últimas mensagens.</span></div></button></div>'),
   'msg-menu': d => {
     const c = Loja.conversa(d.c), m = c && c.msgs.find(x => x.id === d.m); if (!m) return;
     const meu = m.uid === DB.eu;
@@ -228,7 +232,7 @@ Object.assign(ACOES, {
   'como-funciona': () => folha('Como funciona', '<div class="aviso troca"><b>A troca</b> ' + esc(TROCA) + '</div><ol class="passosg">' + COMO_FUNCIONA.map(p => '<li><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></li>').join('') + '</ol><h3>Perguntas frequentes</h3>' + PERGUNTAS_FREQUENTES.map(p => '<details><summary>' + esc(p[0]) + '</summary><p>' + esc(p[1]) + '</p></details>').join('')),
   glossario: () => folha('Palavras da app', '<dl class="dl glossario">' + GLOSSARIO.map(g => '<div><dt>' + esc(g[0]) + '</dt><dd>' + esc(g[1]) + '</dd></div>').join('') + '</dl>'),
   guia: () => folha('Bem-vindo à ' + APP_NOME, '<div class="aviso troca"><b>A troca</b> ' + esc(TROCA) + '</div><ol class="passosg">' + COMO_FUNCIONA.map(p => '<li><b>' + esc(p[0]) + '</b><span>' + esc(p[1]) + '</span></li>').join('') + '</ol><h3 class="h3">Exemplos de pedidos</h3><div class="lista">' + EXEMPLOS_PEDIDO.map(x => '<div class="exemplo"><b>' + esc(x[0]) + '</b><span class="muted sm">' + esc(x[1]) + '</span><p class="sm">' + esc(x[2]) + '</p></div>').join('') + '</div><div class="acoes"><button type="button" class="btn" data-a="editar-perfil">Preencher o meu perfil</button><button type="button" class="btn pri" data-a="fechar-folha">Começar</button></div>'),
-  instalar: () => folha('Instalar a app', '<p class="muted">Quando a app estiver publicada no seu endereço, instala-se assim:</p><h3>Android (Chrome)</h3><ol class="regras"><li>Abre o endereço da app no Chrome.</li><li>Carrega nos três pontos, no canto superior direito.</li><li>Escolhe «Instalar app» ou «Adicionar ao ecrã principal».</li></ol><h3>iPhone (Safari)</h3><ol class="regras"><li>Abre o endereço da app no Safari.</li><li>Carrega no botão Partilhar.</li><li>Escolhe «Adicionar ao ecrã principal».</li></ol>'),
+  instalar: () => folha('Instalar a app', '<p class="muted">Quando a app estiver publicada no seu endereço, instala-se assim:</p><h3>Android (Chrome)</h3><ol class="regras"><li>Abre o endereço da app no Chrome.</li><li>Toca nos três pontos, no canto superior direito.</li><li>Escolhe «Instalar app» ou «Adicionar ao ecrã principal».</li></ol><h3>iPhone (Safari)</h3><ol class="regras"><li>Abre o endereço da app no Safari.</li><li>Toca no botão Partilhar.</li><li>Escolhe «Adicionar ao ecrã principal».</li></ol>'),
   novidades: () => folha('Novidades', NOVIDADES.map(n => '<div class="aval"><b class="b15">Versão ' + n.v + '</b><span class="muted sm">' + n.d + '</span><ul class="regras">' + n.itens.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></div>').join('')),
 
   // ----- conta (Firebase) -----
@@ -257,7 +261,7 @@ Object.assign(ACOES, {
   'repor-apagado': d => { const r = Loja.reporApagado(d.id); toast(r && r.ok ? 'Reposto.' : (r && r.erro) || 'Não foi possível repor.'); fecharFolha(); desenhar(); },
   'descartar-rascunho': () => confirmar('Descartar o pedido por acabar?', 'O que escreveste neste pedido deixa de estar guardado.', 'Descartar', () => { Loja.guardarRascunho(null); desenhar(); }, true),
   'apagar-conta': () => folha(Nuvem.ativa() ? 'Apagar os teus dados da ' + APP_NOME + '?' : 'Apagar a tua conta?', '<p class="muted">Apaga o perfil, o portefólio, os pedidos por concluir, as conversas e as recomendações.</p><div class="aviso">Recomendado: <b>apagar daqui a 7 dias</b>. Até lá a conta continua a funcionar e podes cancelar. Se mudares de ideias, não perdes nada.</div><div class="acoes"><button type="button" class="btn pri" id="ap-7">Apagar daqui a 7 dias</button><button type="button" class="btn perigo" id="ap-ja">Apagar já</button></div>', f => {
-    $('#ap-7', f).addEventListener('click', () => { Loja.agendarApagar(true); fecharFolha(); toast('Os teus dados vão ser apagados daqui a 7 dias. Podes cancelar em Perfil → Conta.'); desenhar(); });
+    $('#ap-7', f).addEventListener('click', () => { Loja.agendarApagar(true); fecharFolha(); toast('Os teus dados vão ser apagados daqui a 7 dias. Podes cancelar no Perfil, em Conta.'); desenhar(); });
     $('#ap-ja', f).addEventListener('click', () => { fecharFolha(); ACOES['apagar-conta-ja'](); });
   }),
   'cancelar-apagar': () => { Loja.agendarApagar(false); toast('Cancelado: os teus dados ficam.'); desenhar(); },
@@ -287,5 +291,5 @@ Object.assign(ACOES, {
       f.addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; Loja.usarComo(b.dataset.u); Object.assign(F, FILTROS_INICIAIS); fecharFolha(); toast('A usar como ' + Loja.eu().nome); ir(CASA); });
     });
   },
-  repor: () => confirmar('Apagar tudo e recomeçar?', 'Apaga o teu perfil, os pedidos e as conversas deste dispositivo e repõe os exemplos.', 'Apagar tudo', () => { Loja.repor(); Object.assign(F, FILTROS_INICIAIS); aplicarTema(); ir(CASA); }, true)
+  repor: () => confirmar('Apagar tudo e recomeçar?', 'Apaga o teu perfil, os pedidos e as conversas deste aparelho e repõe os exemplos.', 'Apagar tudo', () => { Loja.repor(); Object.assign(F, FILTROS_INICIAIS); aplicarTema(); ir(CASA); }, true)
 });

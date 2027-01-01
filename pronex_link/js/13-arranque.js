@@ -25,19 +25,21 @@ function pintarBarras() {
   $('#demo').innerHTML = (sp ? '<span>' + esc(sp) + '</span>' : Nuvem.ativa() ? '' : '<span>Demonstração. Estás a usar a app como <b>' + esc(eu.nome) + '</b>' + (/[.!?]$/.test(eu.nome) ? '' : '.') + '</span>') + trocar;
 }
 // 5.0: passagens que vêm da outra parte: #perguntar abre «Fazer uma pergunta» já preenchida; #procurar abre a pesquisa com o texto
-let PASSAGEM = /^#(perguntar|procurar|perfil-definicoes|area\/[a-z0-9]{1,12})$/.test(location.hash) ? location.hash : '';
+let PASSAGEM = /^#(perguntar|procurar|perfil-definicoes|estudo-sessoes|area\/[a-z0-9]{1,12})$/.test(location.hash) ? location.hash : '';
 if (PASSAGEM === '#perguntar') NAV = { v: 'estudo', sub: null };
+if (PASSAGEM === '#estudo-sessoes') { NAV = { v: 'estudo', sub: null }; F.estSeg = 'sessoes'; }   // 9.16: vem de «Perguntar ao Nex»
 if (PASSAGEM === '#perfil-definicoes') NAV = { v: 'perfil', sub: null };
 // #area/video (do Início): os pedidos já filtrados por essa área
 if (/^#area/.test(PASSAGEM)) NAV = { v: 'pedidos', sub: null };
 function tratarPassagem() {
   const p = PASSAGEM; if (!p) return; PASSAGEM = '';
   if (p === '#perfil-definicoes') { F.perfTab = 'defs'; desenhar(true); return; }
+  if (p === '#estudo-sessoes') { F.estSeg = 'sessoes'; ir('estudo'); return; }
   if (/^#area\//.test(p)) { const a = p.slice(6); if (AREAS.some(x => x.id === a)) ACOES['ir-area']({ area: a }); return; }
   if (p === '#perguntar') { PERG = pxPerguntaLer(); F.estSeg = 'duvidas'; if (NAV.v !== 'estudo') ir('estudo'); setTimeout(() => ACOES['nova-duvida'](), 60); }
   else { PROCURA = pxProcuraLer() || ''; setTimeout(() => ACOES.procurar(), 60); }
 }
-window.addEventListener('hashchange', () => { if (/^#(perguntar|procurar|perfil-definicoes|area\/[a-z0-9]{1,12})$/.test(location.hash)) { PASSAGEM = location.hash; if (DB && Loja.eu()) tratarPassagem(); } });
+window.addEventListener('hashchange', () => { if (/^#(perguntar|procurar|perfil-definicoes|estudo-sessoes|area\/[a-z0-9]{1,12})$/.test(location.hash)) { PASSAGEM = location.hash; if (DB && Loja.eu()) tratarPassagem(); } });
 window.pxMenu.abrir = v => ACOES.ir({ v });   // a mesma ação dos outros botões: fecha folhas e repõe os separadores do ecrã
 window.pxMenu.procurar = () => ACOES.procurar({});
 window.pxMenu.avisos = () => ACOES.avisos({});
@@ -59,7 +61,7 @@ function talvezCarregarRede() {
   if (rede && k !== ultimoEcraRede) Nuvem.carregarRede(); ultimoEcraRede = k;
 }
 // 9.0: nas Definições e na Conta vê-se só a lista dos temas
-const TEMA = { tema: '' }, PECAD = { 'Aparência': 'design', Acessibilidade: 'texto', 'O que achas da app?': 'ideia', Privacidade: 'cadeado', 'As tuas respostas rápidas': 'texto', Avisos: 'sino', '«Visto» nas conversas': 'comunidade', 'Alertas de pedidos novos': 'alvo', 'Pessoas bloqueadas': 'cuidado', Ajuda: 'pergunta', 'Alguém te incomoda?': 'cuidado', 'Cópia dos teus dados': 'nuvem', 'Apagar a conta': 'cuidado' };
+const TEMA = { tema: '' }, PECAD = { 'Aparência': 'design', Acessibilidade: 'texto', 'O que achas da app?': 'ideia', Privacidade: 'cadeado', 'As tuas respostas rápidas': 'texto', Avisos: 'sino', '«Visto» nas conversas': 'comunidade', 'Alertas de pedidos novos': 'megafone', 'Pessoas bloqueadas': 'cuidado', Ajuda: 'pergunta', 'Alguém te incomoda?': 'cuidado', 'Cópia dos teus dados': 'nuvem', 'Apagar a conta': 'cuidado' };
 /* 9.6: enquanto o servidor não responde (ou sem internet), vê-se o que já lá estava da última vez, com a hora. É só para ver: nada se escreve a partir daqui */
 const ECRAS_VISTOS = ['trabalhos', 'pedidos', 'inicio', 'freelancers', 'estudo', 'conversas']; let vistoRelogio = 0;
 function vistoAntes(ent, k) {
@@ -94,6 +96,7 @@ function desenhar(topo) {
   if (verApagarAgendado()) { desenhar(true); return; }
   if (abrirLigacao()) topo = true;
   if (PASSAGEM) tratarPassagem();
+  filtrosGuardar();
   // guarda o foco e o texto por enviar, para os repor depois de pintar
   const v = $('#vista'), ativo = document.activeElement, fid = ativo && ativo.id && v.contains(ativo) ? ativo.id : '', pos = fid && ativo.selectionStart != null ? ativo.selectionStart : null;
   // o que se está a escrever em qualquer caixa do ecrã sobrevive a uma nova pintura (por exemplo, quando chegam dados novos)
@@ -122,7 +125,7 @@ function desenhar(topo) {
     if (ch) { const fim = topo || chFim || chId !== (NAV.sub ? NAV.sub.id : ''); ch.scrollTop = fim ? ch.scrollHeight : chTop; if (fim) { requestAnimationFrame(() => { ch.scrollTop = ch.scrollHeight; }); ch.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => { ch.scrollTop = ch.scrollHeight; }, { once: true }); }); } }
     if (NAV.sub && NAV.sub.t === 'conversa') Loja.marcarLida(NAV.sub.id); else if (NAV.sub && NAV.sub.t === 'sala') Loja.marcarLidaSala(NAV.sub.id);
   } else if (topo) window.scrollTo(0, 0);
-  if (Loja.semEspaco()) toast('Este dispositivo está sem espaço: a última alteração pode não ter ficado guardada.');
+  if (Loja.semEspaco()) toast('Este aparelho está sem espaço: a última alteração pode não ter ficado guardada.');
 }
 // 9.3: da primeira vez em Trabalhos e em Comunidade: o vídeo (com «Passar à frente») e, em Trabalhos, a volta guiada pelo Nex. Espera que não haja nenhuma folha aberta
 const FILMES1 = { trabalhos: ['trabalhos', 'Como funcionam os Trabalhos'], pedidos: ['trabalhos', 'Como funcionam os Trabalhos'], inicio: ['comunidade', 'Para que serve a Comunidade'] };
@@ -132,7 +135,7 @@ function talvezGuia() {
   setTimeout(() => { guiaPedido = false; if (ocupado() || !DB || !Loja.eu() || FILMES1[NAV.v] !== f || NAV.sub) return; pxGuia.primeira({ id: f[0], video: f[0], titulo: f[1], depois: viu => { if (viu && f[0] === 'trabalhos') setTimeout(() => pxGuia.volta('freelancer', null, true), 350); } }); }, 2200);
 }
 function ligarEntrada() {
-  const tipoRadios = f => { const g = $('[role=radiogroup]', f); if (!g) return null; radios(g); g.addEventListener('mudou', e => { const prof = e.detail.dataset.tipo === 'professor'; $('#en-cl').textContent = prof ? 'Disciplina ou área' : 'Ano e curso'; $('#en-curso').placeholder = prof ? 'Matemática' : '11.º, Multimédia'; const pr = $('#en-prof'); if (pr) pr.hidden = !prof; }); return g; };
+  const tipoRadios = f => { const g = $('[role=radiogroup]', f); if (!g) return null; radios(g); g.addEventListener('mudou', e => { const prof = e.detail.dataset.tipo === 'professor'; $('#en-cl').textContent = prof ? 'Matéria ou área' : 'Ano e curso'; $('#en-curso').placeholder = prof ? 'Matemática' : '11.º, Multimédia'; const pr = $('#en-prof'); if (pr) pr.hidden = !prof; }); return g; };
   const erro = t => { const er = $('#en-erro'); if (er) { er.textContent = t; er.hidden = !t; } else toast(t); };
   // o aviso leva ao campo que falta e desaparece assim que a pessoa o corrige
   const faltaEm = t => { const e = /nome/i.test(t) ? $('#en-nome') : /13|idade/i.test(t) ? $('#en-idade') : /regras/i.test(t) ? $('#en-regras') : /email/i.test(t) ? $('#en-email') : null; if (e) e.focus(); };
@@ -162,7 +165,7 @@ function ligarEntrada() {
 // O formulário do perfil (ecrã de entrada e folha de quem só tem conta em Estudar): `feito` corre depois de o perfil existir
 function ligarPerfil(fp, feito) {
   const er = $('.erro', fp), erro = t => { er.textContent = t; er.hidden = !t; }, g = $('[role=radiogroup]', fp); radios(g);
-  g.addEventListener('mudou', e => { const prof = e.detail.dataset.tipo === 'professor'; $('#en-cl', fp).textContent = prof ? 'Disciplina ou área' : 'Ano e curso'; $('#en-curso', fp).placeholder = prof ? 'Matemática' : '11.º, Multimédia'; const pr = $('#en-prof', fp); if (pr) pr.hidden = !prof; });
+  g.addEventListener('mudou', e => { const prof = e.detail.dataset.tipo === 'professor'; $('#en-cl', fp).textContent = prof ? 'Matéria ou área' : 'Ano e curso'; $('#en-curso', fp).placeholder = prof ? 'Matemática' : '11.º, Multimédia'; const pr = $('#en-prof', fp); if (pr) pr.hidden = !prof; });
   const faltaEm = t => { const e = /nome/i.test(t) ? $('#en-nome', fp) : /13|idade/i.test(t) ? $('#en-idade', fp) : /regras|caixas/i.test(t) ? $('#en-regras', fp) : null; if (e && e.type !== 'hidden') e.focus(); };
   fp.addEventListener('submit', async e => {
     e.preventDefault(); const b = $('.btn.pri', fp); b.disabled = true; erro('');
@@ -191,6 +194,7 @@ document.addEventListener('change', async e => {
   else if (t.id === 'pes-guard') { F.pesGuard = t.checked; desenhar(); }
   else if (t.id === 'vaga-tipo') { F.vagaTipo = t.value; desenhar(); }
   else if (t.id === 'pes-ord') { F.pesOrd = t.value; desenhar(); }
+  else if (t.id === 'dv-mat') { F.estMat = t.value; desenhar(); }
   else if (t.id === 'dv-exame') { F.estExame = t.value; desenhar(); }
   else if (t.id === 'dv-estado') { F.estEstado = t.value; desenhar(); }
   else if (t.id === 'pes-escola') { F.pesEscola = t.checked; desenhar(); }
@@ -206,7 +210,7 @@ document.addEventListener('change', async e => {
 function enviarMsg(form) {
   const t = $('#msg-t', form), texto = t.value;
   if (!texto.trim()) return;
-  if (form.id === 'escrever-sala') return verificarAntes([texto], () => { const r = Loja.enviarSala(form.dataset.id, texto, ''); if (r.erro) return toast(r.erro); const n0 = $('#msg-t'); if (n0) n0.value = ''; desenhar(true); const n = $('#msg-t'); if (n) { n.value = ''; n.focus({ preventScroll: true }); } });
+  if (form.id === 'escrever-sala') return verificarAntes([texto], () => { const rs = RESPOSTA && RESPOSTA.c === form.dataset.id, r = Loja.enviarSala(form.dataset.id, rs ? comCitacao(RESPOSTA, texto) : texto, ''); if (r.erro) return toast(r.erro); if (rs) RESPOSTA = null; const n0 = $('#msg-t'); if (n0) n0.value = ''; desenhar(true); const n = $('#msg-t'); if (n) { n.value = ''; n.focus({ preventScroll: true }); } });
   verificarAntes([texto], () => {
     const r = Loja.enviarMensagem(form.dataset.id, texto, '', RESPOSTA && RESPOSTA.c === form.dataset.id ? RESPOSTA : null);
     if (r.ok) RESPOSTA = null;

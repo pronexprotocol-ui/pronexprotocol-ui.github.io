@@ -7,7 +7,8 @@ const TI = '#0A0F2C', BR = '#FFFFFF', C = document.getElementById('c'), g = C.ge
 const cl = v => Math.max(0, Math.min(1, v)), fase = (t, a, b) => cl((t - a) / (b - a)), sai = x => 1 - Math.pow(1 - cl(x), 4), entra = x => Math.pow(cl(x), 3), meio = x => { x = cl(x); return x < .5 ? 16 * x ** 5 : 1 - Math.pow(-2 * x + 2, 5) / 2; };
 // a versão inglesa é o mesmo vídeo, com a voz e os textos traduzidos (ingles.js). Sem tradução fica o texto como está e avisa-se na consola
 let INGLES = false; const SEMTR = new Set(), tr = s => { if (!INGLES || typeof s !== 'string') return s; const e = (window.TX_EN || {})[s]; if (e != null) return e; if (/[a-zà-ú]{3}/i.test(s) && !Object.values(window.TX_EN).includes(s)) SEMTR.add(s); return s; };
-const mola = x => { x = cl(x); return x === 0 ? 0 : x === 1 ? 1 : Math.pow(2, -9 * x) * Math.sin((x * 7.5 - .75) * 2.0944) + 1; };
+// 9.16: passa 5 % do tamanho e assenta. Antes passava 37 % e cada coisa que entrava parecia um engano
+const mola = x => { x = cl(x * 1.2); const u = x - 1; return x === 0 ? 0 : 1 + 2.15 * u * u * u + 1.15 * u * u; };
 const imagem = u => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { console.error('falta', u); ok(null); }; i.src = u; });
 const R = '../../../', mat = id => R + 'comum/materias/' + id + '.webp', obj = id => R + 'comum/objetos/' + id + '-g.webp';
 // a largura de cada letra, com os acertos entre letras que a fonte já traz
@@ -39,6 +40,8 @@ function eu(gestos, t, x, alt, o) {
   K.instante(g, { gesto: L[i][1], t: Math.max(0, d), quadro: o.meio ? 'meio' : 'corpo', x: x - w / 2, y: base - h + (1 - sobe) * h * 1.1 + (o.desce || 0) * h * 1.15, w, relogio: 1.3, alvo: o.alvo, coroa: L.slice(0, i).some(q => q[1] === 'coroa'), fala: o.fala, ...(ant && d < .3 ? { de: ant[1], deT: L[i][0] - ant[0] + d, mistura: d / .3 } : {}) });
 }
 const CICLO = new Set(['parado', 'mostrar', 'apontar', 'apontar-e', 'pensar', 'falar', 'desenhar', 'ler', 'procurar', 'andar', 'andar-e', 'sentar', 'apresentar', 'apresentar-e', 'confiante', 'chamar', 'explicar', 'explicar-e', 'indicar', 'indicar-e', 'cima', 'cima-e', 'um', 'dois', 'tres', 'um-e', 'dois-e', 'tres-e', 'branca', 'convidar', 'convidar-e']);
+// de uma cor para a outra (k = 0 a 1): nada muda de cor de uma imagem para a seguinte
+const tom = (a, b, k) => { if (k <= 0) return a; if (k >= 1) return b; const n = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), [x, y] = [n(a), n(b)]; return 'rgb(' + x.map((v, i) => Math.round(v + (y[i] - v) * k)).join(',') + ')'; };
 function caixa(x, y, l, a, r, cor) { g.fillStyle = cor; g.beginPath(); g.roundRect(x, y, l, a, r); g.fill(); }
 // a marca, sempre em cima e ao meio, com o nome na letra do próprio logótipo. À volta fica uma zona livre onde nada entra (pedido de 26-12-2026; quem confirma é confere-marca.mjs)
 const NOME_P = new Path2D('M0 1.52L0 98.61L32.47 98.61L32.47 62.81L65.89 62.81C83.22 62.81 98.92 49.37 98.92 32.29C98.92 12.87 86.95 1.52 67.27 1.52ZM61.16 27.18C64.24 27.18 66.45 28.7 66.45 32.03C66.45 35.07 64.24 37.15 61.16 37.15L32.47 37.15L32.47 27.18ZM107.21 1.52L107.21 98.61L139.68 98.61L139.68 62.68L154.94 62.68L175.44 98.61L210.68 98.61L187.4 60.21C198.89 55.61 207.52 45.21 207.52 32.29C207.52 12.87 195.55 1.52 175.87 1.52ZM169.76 27.05C172.84 27.05 175.05 28.57 175.05 32.03C175.05 35.24 172.84 37.32 169.76 37.32L139.68 37.32L139.68 27.05ZM267.68 100C295.29 100 317.75 77.68 317.75 49.93C317.75 22.32 295.29 0 267.68 0C240.07 0 217.62 22.32 217.62 49.93C217.62 77.68 240.07 100 267.68 100ZM267.68 67.97C257.84 67.97 249.78 59.9 249.78 49.93C249.78 40.1 257.84 32.03 267.68 32.03C277.52 32.03 285.58 40.1 285.58 49.93C285.58 59.9 277.52 67.97 267.68 67.97ZM328.16 1.52L328.16 98.61L360.62 98.61L360.62 49.8L361.71 49.8L400.16 98.61L432.62 98.61L432.62 1.52L400.16 1.52L400.16 52.02L399.16 52.02L360.62 1.52ZM446.47 1.52L446.47 98.61L532.2 98.61L532.2 73.08L478.93 73.08L478.93 62.81L532.2 62.81L532.2 37.15L478.93 37.15L478.93 27.05L532.2 27.05L532.2 1.52ZM608.47 1.52L593.08 23.02L592.26 23.02L577 1.52L539.11 1.52L573.79 50.07L539.11 98.61L577 98.61L592.08 77.24L593.21 77.24L608.47 98.61L645.79 98.61L611.37 50.07L645.79 1.52Z');
@@ -49,23 +52,24 @@ const som = (t, n) => EVENTOS.push([t, n]);
 const PASSA = {
   circulo: (k, i) => { const x = i % 2 ? 0 : W, y = i % 3 ? H : 0; g.arc(x, y, Math.hypot(W, H) * 1.02 * meio(k), 0, 7); },
   cortina: k => { const y = H * 1.25 * (1 - meio(k)), c = H * .24 * Math.sin(Math.PI * k); g.moveTo(-9, H + 9); g.lineTo(-9, y); g.quadraticCurveTo(W / 2, y - c, W + 9, y); g.lineTo(W + 9, H + 9); g.closePath(); },
-  faixas: k => { const n = V ? 4 : 6; for (let j = 0; j < n; j++) { const q = meio(cl(k * 1.55 - j * .55 / n)), a = H * q; g.rect(W / n * j - .5, j % 2 ? H - a : 0, W / n + 1, a); } },
+  // 9.16: a cena nova entra inteira, da direita. As faixas às tiras pareciam um vídeo estragado
+  faixas: k => { const x = W * 1.02 * (1 - meio(k)); g.rect(x, -9, W * 1.1, H + 18); },
   lado: k => { const q = meio(k), x = W * 1.35 * (1 - q); g.moveTo(x, -9); g.lineTo(W * 1.4, -9); g.lineTo(W * 1.4, H + 9); g.lineTo(x - W * .32 * (1 - q), H + 9); g.closePath(); },
   porta: k => { const q = meio(k), l = W * 1.04 * q, a = H * 1.04 * Math.pow(q, .8), r = Math.min(l, a) * .24 * (1 - q); g.roundRect(W / 2 - l / 2, H / 2 - a / 2, l, a, r); }
 }, ORDEM = ['circulo', 'cortina', 'faixas', 'lado', 'porta'];
 
 /* ---------- anúncio de uma matéria: a pergunta, o que há lá dentro, um exercício, os números ---------- */
 const M = {
-  mat: { nome: 'Matemática', cor: '#5B7CFF', g: 'Muda o método|e muda quem é eleito', d: [['bandeira', 'Eleições: Borda,|Hondt e Sainte-Laguë'], ['moeda', 'Salário, IRS e juros,|passo a passo'], ['barras', 'Estatística que se|lê num gráfico']], q: '500 € a 3 % ao ano.|Quanto tens um ano depois?', o: ['503 €', '515 €', '530 €'], c: 1, n: [['28', 'aulas'], ['42', 'tipos de exercício']] },
-  filosofia: { nome: 'Filosofia', cor: '#B7A8FF', g: 'E se nunca|tiveste escolha?', d: [['pergunta', 'Livre-arbítrio,|Kant e Mill'], ['texto', 'Argumentos que se|aguentam de pé'], ['lupa', 'Descartes, Hume|e a ciência']], q: '«Penso, logo existo.»|Quem o escreveu?', o: ['Kant', 'Descartes', 'Hume'], c: 1, n: [['78', 'aulas'], ['369', 'exercícios']] },
-  portugues: { nome: 'Português', cor: '#FF9452', g: 'Um texto diz mais|do que parece', d: [['livro', 'De Camões a|Pessoa e Saramago'], ['texto', 'Gramática, da|palavra à frase'], ['ficha', 'Treino para|o exame 639']], q: '«O livro que me deste é bom.»|O que é «que me deste»?', o: ['Oração relativa', 'Vocativo', 'Predicativo'], c: 0, n: [['119', 'aulas'], ['734', 'exercícios']] },
-  ingles: { nome: 'Inglês', cor: '#FF7D8B', g: 'How far can|your English go?', d: [['mapa', 'Do B1 ao B2,|tema a tema'], ['fones', 'Ler, ouvir|e escrever'], ['ficha', 'Treino para|o exame 550']], q: 'I ___ here since 2020.', o: ['live', 'am living', 'have lived'], c: 2, n: [['137', 'aulas'], ['883', 'exercícios']] },
-  desenho: { nome: 'Desenho A', cor: '#FF8CC6', g: 'Ver é o|primeiro traço', d: [['ideia', 'Luz, volume|e espaço'], ['foto', 'Cor, perspetiva|e figura humana'], ['design', 'Desenhas no ecrã|ou no papel']], q: 'Onde se encontram|as linhas paralelas?', o: ['No ponto de fuga', 'Na linha de terra', 'Na sombra'], c: 0, n: [['52', 'aulas'], ['373', 'exercícios']] },
-  teologia: { nome: 'EMR', cor: '#35D0B2', g: 'De onde vem|o sentido da vida?', d: [['livro', 'Antigo e|Novo Testamento'], ['comunidade', 'Fé, ética|e sociedade'], ['lupa', 'Fé, razão|e ciência']], q: 'Quem escreveu a|Carta aos Romanos?', o: ['Pedro', 'Lucas', 'Paulo'], c: 2, n: [['86', 'aulas'], ['393', 'exercícios']] },
-  modelacao3d: { nome: 'Modelação 3D', cor: '#4FE0A0', g: 'Tudo começa|num cubo', d: [['foguetao', 'Modelar, iluminar|e animar'], ['ferramentas', 'Tarefas práticas|no Blender'], ['pista', 'Do Blender ao|motor de jogo']], q: 'No Blender, o que puxa|uma face para fora?', o: ['Bevel', 'Extrude', 'Loop Cut'], c: 1, n: [['79', 'aulas'], ['517', 'exercícios']] },
-  python: { nome: 'Python', cor: '#5CB8FF', g: 'Escreve, executa|e vê acontecer', d: [['ficha', 'Decisões, ciclos|e funções'], ['telefone', 'O código corre no|teu telemóvel'], ['quadro', 'Ficheiros, dados e|um projeto teu']], q: 'O que escreve|print(7 // 2)?', o: ['3', '3.5', '4'], c: 0, n: [['78', 'aulas'], ['385', 'exercícios']] },
-  psicologia: { nome: 'Psicologia', cor: '#C79BFF', g: 'Porque é que fazes|o que fazes?', d: [['ideia', 'Cérebro, emoção|e memória'], ['perfil', 'Como aprendes|e como cresces'], ['estudar', 'E as cadeiras|da licenciatura']], q: 'Quem mostrou que|aprendemos a observar?', o: ['Bandura', 'Freud', 'Pavlov'], c: 0, n: [['56', 'aulas'], ['560', 'exercícios']] },
-  hca: { nome: 'História da Cultura|e das Artes', curto: 'HCA', cor: '#FFB84D', g: 'Cada época|deixou uma pista', d: [['mapa', 'Antiguidade e|Idade Média'], ['foto', 'Idade Moderna|e século XIX'], ['video', 'Do século XX|à arte digital']], q: 'De que estilo são|os Jerónimos?', o: ['Barroco', 'Manuelino', 'Românico'], c: 1, n: [['20', 'aulas'], ['80', 'exercícios']] }
+  mat: { nome: 'Matemática', cor: '#5B7CFF', g: 'Muda o método|e muda quem é eleito', d: [['bandeira', 'Eleições: Borda,|Hondt e Sainte-Laguë'], ['moeda', 'Salário, IRS e juros,|passo a passo'], ['barras', 'Estatística que se|lê num gráfico']], q: '500 € a 3 % ao ano.|Quanto tens um ano depois?', o: ['503 €', '515 €', '530 €'], c: 1, n: [['42', 'aulas'], ['42', 'tipos de exercício']] },
+  filosofia: { nome: 'Filosofia', cor: '#B7A8FF', g: 'E se nunca|tiveste escolha?', d: [['pergunta', 'Livre-arbítrio,|Kant e Mill'], ['texto', 'Argumentos que se|aguentam de pé'], ['quimica', 'Descartes, Hume|e a ciência']], q: '«Penso, logo existo.»|Quem o escreveu?', o: ['Kant', 'Descartes', 'Hume'], c: 1, n: [['78', 'aulas'], ['462', 'exercícios']] },
+  portugues: { nome: 'Português', cor: '#FF9452', g: 'Um texto diz mais|do que parece', d: [['livro', 'De Camões a|Pessoa e Saramago'], ['texto', 'Gramática, da|palavra à frase'], ['ficha', 'Treino para|o exame 639']], q: '«O livro que me deste é bom.»|O que é «que me deste»?', o: ['Oração relativa', 'Vocativo', 'Predicativo'], c: 0, n: [['119', 'aulas'], ['850', 'exercícios']] },
+  ingles: { nome: 'Inglês', cor: '#FF7D8B', g: 'How far can|your English go?', d: [['mapa', 'Do B1 ao B2,|tema a tema'], ['fones', 'Ler, ouvir|e escrever'], ['ficha', 'Treino para|o exame 550']], q: 'I ___ here since 2020.', o: ['live', 'am living', 'have lived'], c: 2, n: [['138', 'aulas'], ['793', 'exercícios']] },
+  desenho: { nome: 'Desenho A', cor: '#FF8CC6', g: 'Ver é o|primeiro traço', d: [['ideia', 'Luz, volume|e espaço'], ['quadro', 'Cor, perspetiva|e figura humana'], ['design', 'Desenhas no ecrã|ou no papel']], q: 'Onde se encontram|as linhas paralelas?', o: ['No ponto de fuga', 'Na linha de terra', 'Na sombra'], c: 0, n: [['52', 'aulas'], ['353', 'exercícios']] },
+  teologia: { nome: 'EMR', cor: '#35D0B2', g: 'De onde vem|o sentido da vida?', d: [['livro', 'Antigo e|Novo Testamento'], ['comunidade', 'Fé, ética|e sociedade'], ['quimica', 'Fé, razão|e ciência']], q: 'Quem escreveu a|Carta aos Romanos?', o: ['Pedro', 'Lucas', 'Paulo'], c: 2, n: [['86', 'aulas'], ['525', 'exercícios']] },
+  modelacao3d: { nome: 'Modelação 3D', cor: '#4FE0A0', g: 'Tudo começa|num cubo', d: [['foguetao', 'Modelar, iluminar|e animar'], ['ferramentas', 'Tarefas práticas|no Blender'], ['dado', 'Do Blender ao|motor de jogo']], q: 'No Blender, o que puxa|uma face para fora?', o: ['Bevel', 'Extrude', 'Loop Cut'], c: 1, n: [['79', 'aulas'], ['485', 'exercícios']] },
+  python: { nome: 'Python', cor: '#5CB8FF', g: 'Escreve, executa|e vê acontecer', d: [['ficha', 'Decisões, ciclos|e funções'], ['cartao_digital', 'O código corre no|teu telemóvel'], ['python', 'Ficheiros, dados e|um projeto teu']], q: 'O que escreve|print(7 // 2)?', o: ['3', '3.5', '4'], c: 0, n: [['78', 'aulas'], ['458', 'exercícios']] },
+  psicologia: { nome: 'Psicologia', cor: '#C79BFF', g: 'Porque é que fazes|o que fazes?', d: [['ideia', 'Cérebro, emoção|e memória'], ['degraus', 'Como aprendes|e como cresces'], ['estudar', 'E as cadeiras|da licenciatura']], q: 'Quem mostrou que|aprendemos a observar?', o: ['Bandura', 'Freud', 'Pavlov'], c: 0, n: [['59', 'aulas'], ['630', 'exercícios']] },
+  hca: { nome: 'História da Cultura|e das Artes', curto: 'HCA', cor: '#FFB84D', g: 'Cada época|deixou uma pista', d: [['mapa', 'Antiguidade e|Idade Média'], ['quadro', 'Idade Moderna|e século XIX'], ['video', 'Do século XX|à arte digital']], q: 'De que estilo são|os Jerónimos?', o: ['Barroco', 'Manuelino', 'Românico'], c: 1, n: [['42', 'aulas'], ['361', 'exercícios']] }
 };
 // ao alto, uma frase comprida reparte-se por mais linhas para as letras ficarem grandes
 const aoAlto = f => { const L = ['']; f.replace('|', ' ').split(' ').forEach(p => { const u = L[L.length - 1]; if (u && (u + ' ' + p).length > 12) L.push(p); else L[L.length - 1] = u ? u + ' ' + p : p; }); return L.join('|'); };
@@ -74,18 +78,18 @@ function materia(id) {
   const m = M[id], U = SEQ.filter(c => c !== m.cor), f = IMG.f; CENAS = [];
   junta(2.7, U[U.length - 1], t => { if (V) { texto(aoAlto(m.g), W / 2, H * .3, 118, W * .86, { s: t - .12 }); eu([[0, 'pensar']], t, W / 2, 980, { meio: 1 }); } else { texto(m.g, W * .06, H * .54, 118, W * .56, { s: t - .12, al: 'left' }); eu([[0, 'pensar']], t, W * .8, 560); } });
   junta(2.3, m.cor, t => { peca(f, W / 2, V ? H * .42 : H * .43, V ? 600 : 390, { s: t, r: -16 }); texto(m.nome, W / 2, V ? H * .74 : H * .84, V ? 118 : 104, W * .88, { s: t - .3 }); }, { passa: 'porta' });
-  m.d.forEach((x, i) => junta(1.75, U[i], t => { if (V) { peca(IMG['d' + i], W / 2, H * .4, 500, { s: t, r: 14 }); texto(x[1], W / 2, H * .69, 98, W * .86, { s: t - .2 }); } else { peca(IMG['d' + i], i % 2 ? W * .27 : W * .73, H * .54, 400, { s: t, r: i % 2 ? -14 : 14 }); texto(x[1], i % 2 ? W * .49 : W * .07, H * .54, 92, W * .44, { s: t - .2, al: 'left' }); } }));
+  m.d.forEach((x, i) => junta(2.4, U[i], t => { if (V) { peca(IMG['d' + i], W / 2, H * .4, 500, { s: t, r: 14 }); texto(x[1], W / 2, H * .69, 98, W * .86, { s: t - .2 }); } else { peca(IMG['d' + i], i % 2 ? W * .27 : W * .73, H * .54, 400, { s: t, r: i % 2 ? -14 : 14 }); texto(x[1], i % 2 ? W * .49 : W * .07, H * .54, 92, W * .44, { s: t - .2, al: 'left' }); } }));
   const resp = 3.1;
   junta(5.4, BR, t => {
     const top = V ? H * .235 : H * .26; texto(m.q, V ? W / 2 : W * .39, top, V ? 74 : 60, V ? W * .88 : W * .66, { s: t - .15 });
     const l = V ? W * .78 : 420, a = V ? 104 : 88, gap = V ? 22 : 18;
     if (V) eu([[0, 'pensar'], [resp + .06, 'certo']], t, W / 2, 690, { a: .25, meio: 1 }); else eu([[0, 'pensar'], [resp + .06, 'vitoria']], t, W * .82, 520, { a: .25 });
     m.o.forEach((o, i) => { const e = sai(fase(t, 1 + i * .14, 1.6 + i * .14)), x = V ? W / 2 : W * .39, y = V ? H * .365 + i * (a + gap) : H * .475 + i * (a + gap), certo = i === m.c, k = fase(t, resp, resp + .28); if (e <= 0) return;
-      g.save(); g.translate(x - (1 - e) * W * .5, y); const z = certo && k > 0 ? 1 + .07 * Math.sin(Math.PI * fase(t, resp, resp + .5)) : 1; g.scale(z, z); if (!certo) g.globalAlpha = 1 - .62 * k; caixa(-l / 2, -a / 2, l, a, a / 2, certo && k > 0 ? '#35D6A4' : '#E3E9FF'); texto(o, 0, 0, V ? 50 : 42, l * .82); g.restore(); });
+      g.save(); g.translate(x - (1 - e) * W * .5, y); const z = certo && k > 0 ? 1 + .07 * Math.sin(Math.PI * fase(t, resp, resp + .5)) : 1; g.scale(z, z); if (!certo) g.globalAlpha = 1 - .62 * k; caixa(-l / 2, -a / 2, l, a, a / 2, tom('#E3E9FF', '#35D6A4', certo ? k : 0)); texto(o, 0, 0, V ? 50 : 42, l * .82); g.restore(); });
   });
   junta(2.6, U[3], t => { m.n.forEach((n, i) => { const x = V ? W / 2 : W * (i ? .7 : .3), y = V ? H * (i ? .68 : .38) : H * .5, k = t - .1 - i * .2, v = String(Math.round(+n[0] * sai(fase(k, 0, 1.2)))); texto(v, x, y - (V ? 40 : 34), V ? 250 : 220, W * (V ? .8 : .4), { s: k > .5 ? 9 : k }); texto(n[1], x, y + (V ? 130 : 112), V ? 66 : 54, W * .4, { s: k - .1 }); }); });
   junta(3.6, m.cor, t => { const nome = m.curto || m.nome; if (V) { texto('Estuda ' + nome + '|de graça', W / 2, H * .3, 120, W * .86, { s: t - .15 }); eu([[0, 'vitoria']], t, W / 2, 560); } else { texto('Estuda|' + nome + '|de graça', W * .07, H * .56, 128, W * .46, { s: t - .15, al: 'left' }); eu([[0, 'apontar-e']], t, W * .77, 570); } });
-  som(.1, 'subir'); let s = 2.7; som(s + .05, 'abrir'); s += 2.3; m.d.forEach(() => { som(s + .04, 'escolher'); s += 1.75; }); som(s + 1, 'toque'); som(s + 1.14, 'toque'); som(s + 1.28, 'toque'); som(s + resp, 'certo'); s += 5.4; som(s + .1, 'escolher'); s += 2.6; som(s + .05, 'vitoria');
+  som(.1, 'subir'); let s = 2.7; som(s + .05, 'abrir'); s += 2.3; m.d.forEach(() => { som(s + .04, 'escolher'); s += 2.4; }); som(s + 1, 'toque'); som(s + 1.14, 'toque'); som(s + 1.28, 'toque'); som(s + resp, 'certo'); s += 5.4; som(s + .1, 'escolher'); s += 2.6; som(s + .05, 'vitoria');
 }
 /* ---------- a marca: ele mostra o que vendemos e o que isso muda na vida da pessoa. Sem preços, sem prazos em dias e sem endereço (pedido de 25-12-2026).
    A duração de cada cena e o momento de cada coisa vêm da voz de guia (voz-marca.json, feito por voz.py). «marca» sai sem voz; «marca-voz» leva a voz e a boca dele acompanha-a. ---------- */
@@ -176,11 +180,18 @@ function capa(nome) {
   texto(tx, V ? W / 2 : W * .055, V ? H * .225 : m ? H * .325 : H * .35, V ? 128 : m ? 128 : 142, V ? W * .88 : W * .52, { al: V ? 'center' : 'left' });
 }
 const fotoCapa = nome => { capa(nome); return C.toDataURL('image/png').slice(22); };
-async function prepara(nome, formato) {
+/* 9.16: a versão curta (a da primeira vez, menos de 30 s) são cenas inteiras do vídeo completo, seguidas. Cada uma entra com a sua passagem, a partir da cena que aqui a antecede.
+   Antes cortava-se o vídeo já gravado, e viam-se bocados de cenas que não faziam parte. K: os números das cenas que ficam */
+function encurta(K) {
+  const ini = CENAS.map((_, i) => CENAS.slice(0, i).reduce((a, c) => a + c.dur, 0)), novo = []; let t = 0; const E = [], L = [];
+  K.forEach(k => { const a = ini[k], z = a + CENAS[k].dur, d = t - a; EVENTOS.forEach(e => { if (e[0] >= a - .001 && e[0] < z) E.push([e[0] + d, e[1]]); }); FALAS.forEach(f => { if (f[0] >= a - .001 && f[0] < z) L.push([f[0] + d, f[1]]); }); novo.push(CENAS[k]); t += CENAS[k].dur; });
+  CENAS = novo; EVENTOS = E; FALAS = L;
+}
+async function prepara(nome, formato, curto) {
   V = formato === 'v'; W = V ? 720 : 1280; H = V ? 1280 : 720; C.width = W * ESCALA; C.height = H * ESCALA; g.setTransform(ESCALA, 0, 0, ESCALA, 0, 0); g.imageSmoothingQuality = 'high'; EVENTOS = []; IMG = {}; await document.fonts.load('800 80px B', 'Aãç€∞'); await document.fonts.load('600 30px I', 'Aãç'); await document.fonts.ready; LOGO = await imagem(R + 'comum/logo.webp');
   const id = nome.replace('materia-', '');
   INGLES = /-en$/.test(nome) && !!APRESENTA[nome.slice(0, -3)]; const base = INGLES ? nome.slice(0, -3) : nome;
-  if (APRESENTA[base]) { COMVOZ = true; FALAS = []; RELOGIO = 0; CENAS = []; VOZ = await (await fetch('voz-' + nome + '.json')).json(); await APRESENTA[base].prepara(); APRESENTA[base].cenas(); }
+  if (APRESENTA[base]) { COMVOZ = true; FALAS = []; RELOGIO = 0; CENAS = []; VOZ = await (await fetch('voz-' + nome + '.json')).json(); IMG.alvos = await (await fetch('/seq/ecras/alvos.json')).json(); await APRESENTA[base].prepara(); APRESENTA[base].cenas(); if (curto) encurta(curto); }
   else if (M[id]) { IMG.f = await imagem(mat(id)); for (const [i, d] of M[id].d.entries()) IMG['d' + i] = await imagem(obj(d[0])); materia(id); }
   else if (/^marca/.test(nome)) { COMVOZ = /voz$/.test(nome); FALAS = []; VOZ = await (await fetch('voz-marca.json')).json(); const pasta = (u, n) => Promise.all(Array.from({ length: n }, (_, i) => imagem(u + String(i).padStart(3, '0') + '.webp'))); IMG.q = await pasta(CENA60, 173); IMG.g = await pasta(GIRA, 180); IMG.real = await imagem(R + 'imagens/projeto-lifecatch.jpg'); for (const [k, n] of Object.entries({ loja: 'loja', etiqueta: 'etiqueta', foguetao: 'foguetao', t0: 'cafe', t1: 'foto', t2: 'beleza', n0: 'cafe', n1: 'mala', n2: 'calendario' })) IMG[k] = await imagem(obj(n)); servicos(/en$/.test(nome)); }
   else if (nome === 'personagem') personagem(); else { IMG.f = await imagem(obj('foguetao')); boasVindas(); }
@@ -189,10 +200,18 @@ async function prepara(nome, formato) {
 // uma cena, com a câmara a aproximar-se devagar para nada ficar parado
 function cena(c, t, z) { g.fillStyle = c.cor; g.fillRect(0, 0, W, H); g.save(); const e = 1 + (c.fixo ? 0 : .028 * t / c.dur) + (z || 0); g.translate(W / 2, H * .56); g.scale(e, e); g.translate(-W / 2, -H * .56); c.faz(t); g.restore(); }
 function pinta(s) {
-  let a = 0, i = 0; while (i < CENAS.length - 1 && s >= a + CENAS[i].dur) a += CENAS[i++].dur; const t = s - a, c = CENAS[i], ant = CENAS[i - 1], T = .58;
+  let a = 0, i = 0; while (i < CENAS.length - 1 && s >= a + CENAS[i].dur) a += CENAS[i++].dur; const t = s - a, c = CENAS[i], ant = CENAS[i - 1], T = .7;
   if (ant && t < T && c.passa !== 'nada') { // a cena anterior continua por baixo e afasta-se enquanto a cor nova entra
     const k = t / T; cena(ant, ant.dur + t, .10 * meio(k)); if (!ant.semmarca) marca(corMarca(ant)); g.save(); g.beginPath(); (PASSA[c.passa] || PASSA[ORDEM[i % ORDEM.length]])(k, i); g.clip(); cena(c, t); if (!c.semmarca) marca(corMarca(c)); g.restore();
+  } else if (ant && c.passa === 'nada' && t < .42) { // 9.16: a mesma cor e o mesmo título: o que muda funde-se, em vez de saltar
+    cena(ant, ant.dur + t); const B = pinta.B || (pinta.B = document.createElement('canvas')); B.width = C.width; B.height = C.height; B.getContext('2d').drawImage(C, 0, 0); cena(c, t); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1 - meio(t / .42); g.drawImage(B, 0, 0); g.restore(); if (!c.semmarca) marca(corMarca(c));
   } else { cena(c, t); if (!c.semmarca) marca(corMarca(c)); }
 }
 const corMarca = c => c.cor === '#10143A' ? BR : TI;
+// 9.16: quanto muda cada imagem em relação à anterior (em 32 × 18 quadrados). Uma coisa que aparece ou desaparece de uma imagem para a outra vê-se aqui: SALTOS=1 no filma-apresenta.mjs
+function mudancas(de, n, fps) {
+  const B = mudancas.B || (mudancas.B = document.createElement('canvas')), x = mudancas.x || (mudancas.x = B.getContext('2d', { willReadFrequently: true })), lw = V ? 18 : 32, lh = V ? 32 : 18, R = []; if (B.width !== lw) { B.width = lw; B.height = lh; } x.imageSmoothingQuality = 'medium';
+  for (let i = 0; i < n; i++) { pinta((de + i) / fps); x.drawImage(C, 0, 0, lw, lh); const d = x.getImageData(0, 0, lw, lh).data, a = mudancas.a; let m = 0, s = 0, q = 0; if (a) for (let j = 0; j < d.length; j += 4) { const v = Math.abs(d[j] - a[j]) + Math.abs(d[j + 1] - a[j + 1]) + Math.abs(d[j + 2] - a[j + 2]); s += v; if (v > m) { m = v; q = j / 4; } } mudancas.a = d; R.push([m / 3, s / 3 / (lw * lh), q % lw, Math.floor(q / lw)]); }
+  return R;
+}
 const foto = (s, q) => { pinta(s); return C.toDataURL('image/jpeg', q || .93).slice(23); };

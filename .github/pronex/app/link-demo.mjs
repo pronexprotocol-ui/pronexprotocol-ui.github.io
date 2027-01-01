@@ -108,7 +108,8 @@ await p.goto(ENDERECO);
   // 9.11: 995 → 1035 KB. Entrou css/primeiro.css (34 KB), que repete de propósito as regras do primeiro ecrã para ele não esperar pelas folhas inteiras: conta aqui duas vezes. O que se descarrega para abrir desceu de 318 para 253 KB comprimidos.
   // 9.13: 1035 → 1130 KB. Entraram 02d-estudar.js e 16-ecra-estudar.js (53 KB): as conversas abertas, os grupos de estudo e o antigo Mural passaram a viver aqui. Chegam depois do primeiro ecrã, que continua nos 298 KB comprimidos.
   // 9.14: 1130 → 1165 KB (15 KB: moderação de Estudar, sessões com o sítio reservado, uma só lista de bloqueios).
-  ok(r.js + r.css < 1165, 'JS e CSS juntos abaixo de 1165 KB (' + (r.js + r.css) + ' KB)');
+  // 9.16: 1165 → 1180 KB. Entraram a linha única dos filtros, as respostas a uma mensagem, as conversas sem avisos e o calendário (cerca de 4 KB comprimidos). O primeiro ecrã continua abaixo dos 320 KB comprimidos.
+  ok(r.js + r.css < 1180, 'JS e CSS juntos abaixo de 1180 KB (' + (r.js + r.css) + ' KB)');
 }
 // ---------- entrada e guia ----------
 await p.fill('#en-nome', 'Kaizer'); await p.click('#f-entrada .btn.pri');

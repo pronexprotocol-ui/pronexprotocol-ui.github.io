@@ -102,6 +102,16 @@ for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json')).sort()) {
   if (pista.mc >= 12 && pista.longa / pista.mc > 0.2) err(f, `a opção certa é a mais comprida em ${pista.longa} de ${pista.mc} perguntas de escolha múltipla (máximo 20%)`);
   const nvf = pista.vfV + pista.vfF;
   if (nvf >= 10 && (pista.vfV / nvf < 0.3 || pista.vfV / nvf > 0.7)) err(f, `verdadeiro/falso desequilibrado: ${pista.vfV} verdadeiras e ${pista.vfF} falsas (cada lado entre 30% e 70%)`);
+  // 9.16: nenhuma pergunta fica sem uma explicação que se perceba, nem um tópico sem perguntas fáceis, difíceis e uma de escrever
+  const expl = (i) => String(i.explicacao || '').length + (i.tipo === 'mc' && Array.isArray(i.porque) ? String(i.porque[i.certa] || '').length : 0);
+  for (const i of ids.values()) if (!['texto', 'escrita'].includes(i.tipo) && expl(i) < 40) err(f, `${i.id}: a explicação é curta de mais («${String(i.explicacao || '').slice(0, 60)}»)`);
+  if (j.modulos && j.mapa) {
+    const mod = new Map(j.modulos.flatMap((m) => (m.itens || []).map((i) => [i.id, i]))), TX = j.mapa.extra, T = [...(j.mapa.anos || []), ...(Array.isArray(TX) ? TX : TX ? [TX] : [])].flatMap((a) => (a.temas || []).flatMap((t) => t.conceitos || []));
+    for (const c of T) { const L = (c.itens || []).map((i) => mod.get(i)).filter(Boolean); if (!L.length) continue;
+      if (!L.some((i) => i.nivel === 1)) err(f, `o tópico «${c.nome}» não tem perguntas fáceis`);
+      if (!L.some((i) => i.nivel === 3)) err(f, `o tópico «${c.nome}» não tem perguntas difíceis`);
+      if (!L.some((i) => ['escrita', 'texto', 'codigo', 'desenho', 'tarefa3d'].includes(i.tipo))) err(f, `o tópico «${c.nome}» não tem nada para escrever ou fazer`); }
+  }
   if (j.mapa) {
     const vistos = new Set();
     const conc = (c, onde) => {
@@ -132,12 +142,15 @@ try { execFileSync('node', [new URL('../../pronex_study/_aulas/casos.mjs', impor
 // 8.3: vale também para as explicações, as pistas, as opções, os resumos, as fichas e as aulas; e não se remete para secções, páginas ou exercícios de um livro.
 {
   const MANUAL = /(segundo|\b[Oo]|\b[Dd]o|\b[Nn]o|\b[Pp]elo|\b[Aa]o|\bneste|\beste) manual\b(?! (sobre um ficheiro|e recupera-se|a várias cores|de (instruções|psicologia|diagnóstico)|em linha))/, SECAO = /\((?:cf\.? |secção |tabela de |quadro de )?\d{1,2}\.\d{1,2}\.\d{1,2}\)|\b[Vv]er \d{1,2}\.\d|\((?:Exercício \d+\.\d+|[Uu]nidade \d+|pp?\. \d[^)]*)\)|\bsecção \d+\.\d|\b(?:exercício|exemplo) \d+\.\d|\bExercise \d+\.\d|\(chave(?:: \d|, (?:p|Exerc))|\b(?:modelo|ordem|notas) da chave\b|\b[Cc]have do Exerc|\bsoluções,? pp?\. ?\d|\bpp?\. ?\d{2,3}\b|\b(?:Figura|Tabela) \d+\.\d|[Pp]rova simulada \d, item|\bTreino T\.\d|\b[Ss]olução (?:do item|I+V?\.\d)|\bitem I+V?\.\d|[Pp]roposta de resposta d/;
+  // 9.16: «no projeto do Nível 1», «no artigo X», «as AE», «RF4» e «prova desta disciplina» eram do livro de onde as perguntas vieram
+  const FORMAL = /(?:^|[.;:(] |\be (?:só para esses )?)(?:[Nn]ão )?(?:[Uu]tilize|[Uu]se|[Ff]aça|[Ee]screva|[Rr]esponda|[Ii]ndique|[Ee]xplique|[Ii]dentifique|[Ii]ntroduza|[Ss]elecione|[Rr]egiste|[Cc]rie|[Cc]alcule|[Dd]etermine|[Oo]bserve|[Ll]eia|[Jj]ustifique|[Aa]ssinale) (?![a-z]+ mostre)/;   // 9.16: trata-se por tu, e uma pergunta também
+  const CURSO = /\bAEs?\b|\bR(?:N)?F\d|\bPC[AE]P [A-Z]\.\d|[Tt]este teórico, item|exemplo resolvido \d|[Tt]arefa \d\b|tabela P\d|\b(?:neste|deste|desta|nesta) (?:curso|disciplina)\b|[Nn]o projeto d[oa] [^.]{0,40}\(Nível|núcleo de referência|[Ee]xemplo resolvido \(|\(G\d/;
   const fora = new Set(['id', 'fonte', 'chaves', 'titulo', 'refs', 'nota']);
   for (const f of readdirSync(DIR).filter((x) => x.endsWith('.json') && !/indice/.test(x))) {
     const vai = (o, onde) => {
       if (Array.isArray(o)) return o.forEach((x, i) => vai(x, (x && x.id) || onde + '/' + i));
       if (o && typeof o === 'object') { for (const k in o) if (!fora.has(k)) vai(o[k], (o.id || onde.split('·')[0]) + '·' + k); return; }
-      if (typeof o === 'string') { const m = MANUAL.exec(o) || SECAO.exec(o); if (m) erros.push(f + ' ' + onde + ': remete para um livro que o aluno não vê («' + m[0] + '»)'); }
+      if (typeof o === 'string') { const t = !/ingles/.test(f) && /·enunciado/.test(onde) && FORMAL.exec(o); if (t) erros.push(f + ' ' + onde + ': trata por você («' + t[0].trim() + '»)'); const m = MANUAL.exec(o) || SECAO.exec(o) || (/·(enunciado|explicacao|porque)/.test(onde) && CURSO.exec(o)); if (m) erros.push(f + ' ' + onde + ': remete para um livro que o aluno não vê («' + m[0] + '»)'); }
     };
     vai(JSON.parse(readFileSync(path.join(DIR, f), 'utf8')), f);
   }

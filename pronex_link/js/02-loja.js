@@ -1,7 +1,7 @@
 /* Pronex_Link · 02-loja.js
    Onde os dados vivem. Os ecrãs só LEEM de `DB` (e das leituras `Loja.…`) e só ESCREVEM através das ações `Loja.…()`.
    Cada ação valida tudo, grava e devolve { ok: true } ou { erro: 'texto para mostrar' }.
-   Nesta versão os dados ficam guardados neste dispositivo (modo de demonstração). Para ligar às contas da
+   Nesta versão os dados ficam guardados neste aparelho (modo de demonstração). Para ligar às contas da
    Pronex_Study troca-se o interior das ações por escritas no Firebase: os ecrãs não mudam. Ver ESTRUTURA.md.
    Secções: 1 guardar · 2 leituras · 3 perfil · 4 pedidos · 5 trabalho · 6 conversas e avisos · 7 comunidade · 8 conta */
 'use strict';
@@ -40,13 +40,13 @@ const Loja = (function () {
     try { localStorage.setItem(CHAVE, JSON.stringify(DB)); semEspaco = false; return true; }
     catch (e) { semEspaco = true; return false; }
   }
-  // Faz uma mudança e desfaz tudo se não couber no dispositivo (acontece com imagens grandes).
+  // Faz uma mudança e desfaz tudo se não couber no aparelho (acontece com imagens grandes).
   function comEspaco(mudar) {
     const antes = JSON.stringify(DB); mudar();
     if (typeof Nuvem !== 'undefined' && Nuvem.ativa()) { const r = Nuvem.enviar(); if (r === true) return { ok: true }; DB = JSON.parse(antes); return { erro: r }; }
     if (gravar()) return { ok: true };
     DB = JSON.parse(antes); memoria = DB;
-    return { erro: 'Não há espaço neste dispositivo para guardar isto. Usa uma imagem mais pequena ou apaga imagens antigas.' };
+    return { erro: 'Não há espaço neste aparelho para guardar isto. Usa uma imagem mais pequena ou apaga imagens antigas.' };
   }
   function vazio() {
     const ex = dadosExemplo(Date.now());
@@ -106,7 +106,11 @@ const Loja = (function () {
   const ultima = c => (c.msgs.length ? c.msgs[c.msgs.length - 1].em : 0);
   const minhasConversas = () => DB.conversas.filter(c => c.uids.includes(DB.eu)).sort((a, b) => ultima(b) - ultima(a));
   const naoLidas = c => { const k = (DB.lidas[DB.eu] || {})[c.id] || 0; return c.msgs.filter(m => m.em > k && m.uid !== DB.eu && m.por !== DB.eu).length; };
-  const totalNaoLidas = () => minhasConversas().reduce((n, c) => n + naoLidas(c), 0);
+  /* 9.16: silenciar uma conversa. Fica só neste aparelho (pl-mudas): { conversa: até quando, em milissegundos }. A conversa continua na lista; só deixa de contar e de avisar */
+  let mudasDe = null; const mudas = () => { if (!mudasDe) { try { mudasDe = JSON.parse(localStorage.getItem('pl-mudas')) || {}; } catch (e) { mudasDe = {}; } } return mudasDe; };
+  const muda = id => (mudas()[id] || 0) > Date.now();
+  function silenciar(id, ate) { const m = mudas(); if (ate) m[id] = ate; else delete m[id]; Object.keys(m).forEach(k => { if (m[k] <= Date.now()) delete m[k]; }); try { localStorage.setItem('pl-mudas', JSON.stringify(m)); } catch (e) { /* vale até fechar a app */ } }
+  const totalNaoLidas = () => minhasConversas().reduce((n, c) => n + (muda(c.id) ? 0 : naoLidas(c)), 0);
   // Equipas: num pedido «Alguém para a equipa» com vagas > 1, além de quem faz (freelancerUid) entram outras pessoas
   // em p.equipa = { uid: id da proposta aceite }. Cada uma tem a sua conversa e o trabalho entra no portefólio de todas.
   const membro = (p, uid) => !!(p && p.equipa && p.equipa[uid]);
@@ -139,7 +143,7 @@ const Loja = (function () {
   // O que falta para o perfil estar completo.
   function completo(uid) {
     const p = pessoa(uid); if (!p) return { pct: 0, falta: [] };
-    const itens = [[!!p.curso, p.tipo === 'professor' ? 'Disciplina ou área' : 'Ano e curso'], [p.bio.length >= 20, 'Apresentação'], [p.areas.length > 0, 'Pelo menos uma área'], [p.oferece.length >= 10, 'O que te disponibilizas a fazer'], [p.experiencias.length > 0, 'Uma experiência'], [portefolio(uid).length > 0, 'Um trabalho no portefólio']];
+    const itens = [[!!p.curso, p.tipo === 'professor' ? 'Matéria ou área' : 'Ano e curso'], [p.bio.length >= 20, 'Apresentação'], [p.areas.length > 0, 'Pelo menos uma área'], [p.oferece.length >= 10, 'O que te disponibilizas a fazer'], [p.experiencias.length > 0, 'Uma experiência'], [portefolio(uid).length > 0, 'Um trabalho no portefólio']];
     return { pct: Math.round(itens.filter(i => i[0]).length / itens.length * 100), falta: itens.filter(i => !i[0]).map(i => i[1]) };
   }
   function selos(uid) {
@@ -270,7 +274,7 @@ const Loja = (function () {
     const prazo = /^\d{4}-\d{2}-\d{2}$/.test(d.prazo || '') ? d.prazo : '';
     if (prazo && prazo < hojeISO()) return { erro: 'O prazo já passou. Escolhe uma data a partir de hoje.' };
     const vagas = TIPO(d.tipo).id === 'equipa' ? Math.min(5, Math.max(1, parseInt(d.vagas, 10) || 1)) : 1;
-    return { v: { tipo: TIPO(d.tipo).id, area: AREA(d.area).id, titulo, precisa, objetivo, finalidade: limpa(d.finalidade, 300), prazo, formato: FORMATOS.some(f => f.id === d.formato) ? d.formato : '', img: d.img || '', portefolioOk: !!d.portefolioOk, ...(vagas > 1 ? { vagas } : {}), ...(['semanal', 'mensal'].includes(d.recorrente) ? { recorrente: d.recorrente } : {}), ...(['p', 'm', 'g'].includes(d.tamanho) && Nuvem.aceita96() ? { tamanho: d.tamanho } : {}) } };
+    return { v: { tipo: tipoCerto(TIPO(d.tipo).id, AREA(d.area).id), area: AREA(d.area).id, titulo, precisa, objetivo, finalidade: limpa(d.finalidade, 300), prazo, formato: FORMATOS.some(f => f.id === d.formato) ? d.formato : '', img: d.img || '', portefolioOk: !!d.portefolioOk, ...(vagas > 1 ? { vagas } : {}), ...(['semanal', 'mensal'].includes(d.recorrente) ? { recorrente: d.recorrente } : {}), ...(['p', 'm', 'g'].includes(d.tamanho) && Nuvem.aceita96() ? { tamanho: d.tamanho } : {}) } };
   }
   function publicarPedido(d) {
     const sp = bloqueadoPorSuspensao(); if (sp) return { erro: sp };
@@ -297,7 +301,7 @@ const Loja = (function () {
   // Anúncio: pode ter data de fim (ate) e ser só para professores (para).
   const anuncio = () => { const a = (typeof Nuvem !== 'undefined' && Nuvem.ativa() ? Nuvem.anuncio() : DB.anuncio) || null; if (!a) return null; if (a.ate && a.ate < hojeISO()) return null; if (a.para === 'professores' && !eAdmin() && (pessoa(DB.eu) || {}).tipo !== 'professor') return null; return a; };
   // Primeiros passos de quem chegou agora: o caminho até ao primeiro trabalho, com o que já está feito.
-  function primeirosPassos(areasSeguidas) { // areasSeguidas: quantas áreas a pessoa segue nos alertas (fica no dispositivo)
+  function primeirosPassos(areasSeguidas) { // areasSeguidas: quantas áreas a pessoa segue nos alertas (fica no aparelho)
     const e = eu(); if (!e) return [];
     const prof = e.tipo === 'professor', c = completo(DB.eu);
     return [
@@ -479,7 +483,7 @@ const Loja = (function () {
     if (conversaFechada(c)) return { erro: 'Esta conversa está fechada.' };
     if (!texto && !img) return { erro: '' };
     const outro = c.uids.find(u => u !== DB.eu);
-    if (bloqueei(outro)) return { erro: 'Bloqueaste esta pessoa. Desbloqueia-a em Perfil → Definições para voltares a escrever.' };
+    if (bloqueei(outro)) return { erro: 'Bloqueaste esta pessoa. Desbloqueia-a no Perfil, em Definições para voltares a escrever.' };
     const fl = filtro(texto) || bloqueadoPorSuspensao() || ritmo('msg'); if (fl) return { erro: fl };
     const m = { id: novoId('m_'), uid: DB.eu, texto, img: img || '', em: Date.now() };
     if (resp && c.msgs.some(x => x.id === resp.id)) m.resp = { id: resp.id, uid: resp.uid || '', texto: limpa(resp.texto || 'Imagem', 140) };
@@ -647,7 +651,7 @@ const Loja = (function () {
   }
 
   return { iniciar, repor, semEspaco: () => semEspaco,
-    eu, pessoa, pedido, bloqueei, bloqueado, bloqueados, visivel, pessoasVisiveis, propostasDe, conversa, conversaAtiva, conversaFechada, ultima, minhasConversas, naoLidas, totalNaoLidas,
+    eu, pessoa, pedido, bloqueei, bloqueado, bloqueados, visivel, pessoasVisiveis, propostasDe, conversa, conversaAtiva, conversaFechada, ultima, minhasConversas, naoLidas, totalNaoLidas, muda, silenciar,
     avaliacoes, media, concluidos, portefolio, comoPede, convites, emCurso, avisos, avisosPorLer, guardados, guardado, perguntasDe, recsDe, completo, selos, destaques, numeros, paraTi, sugeridos, prazoInfo, podeFecharSozinho,
     criarPerfil, editarPerfil, guardarExperiencia, tirarExperiencia, guardarPeca, tirarPeca, apagados, reporApagado,
     publicarPedido, editarPedido, cancelarPedido, enviarProposta, convidar, aceitar, recusar,

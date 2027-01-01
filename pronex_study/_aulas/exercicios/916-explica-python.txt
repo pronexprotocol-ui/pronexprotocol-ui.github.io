@@ -1,0 +1,14 @@
+// 9.16 · explicações curtas
+m5-11 | count procura da esquerda para a direita e não volta atrás: «b-an-an-a» tem duas. Por isso "aaaa".count("aa") dá 2, e não 3.
+m11-10 | randint(1, 6) imita um dado: inclui o 1 e o 6. Já range(1, 6) para no 5. É das trocas que mais erros dão em jogos.
+m12-12 | Tira-se a mudança de linha com linha.rstrip("\n") ou pede-se ao print que não ponha outra, com end="". Num ficheiro de números, int(linha) ignora-a sozinho.
+m31-13 | [::-1] lê de trás para a frente. [1:3] começa no índice 1 e para antes do 3: «y» e «t». Para saberes quantos caracteres saem, subtrai: 3 − 1 = 2.
+m32-06 | raise … from e guarda o erro original em __cause__. Na mensagem de erro veem-se os dois, e percebe-se que «cfg» falhou por causa de um número mal escrito.
+m32-08 | «a» é 97 e «A» é 65: a distância entre minúscula e maiúscula é sempre 32. Não precisas de decorar a tabela, só de saber que as letras estão seguidas: chr(65 + 1) é «B».
+m32-10 | find devolve a posição ou −1 quando não encontra; index faz o mesmo, mas lança ValueError. Cuidado: −1 também é um índice válido (o último), por isso confirma antes de o usares.
+m32-12 | Dentro da classe, __saldo passa a chamar-se _Conta__saldo. Não está escondido a sério: serve para uma subclasse não lhe mexer sem querer.
+n1-09 | Oval para começar e acabar, retângulo para fazer, paralelogramo para ler ou mostrar e losango para decidir. Do losango saem sempre dois caminhos: se só sai um, não há decisão.
+m2-12 | 1e3 lê-se «um vezes dez elevado a três». Python guarda-o como float, por isso print(1e3) mostra 1000.0. Para um inteiro, escreve 1000 ou int(1e3).
+m9-10 | As chavetas vazias já estavam ocupadas pelo dicionário quando os conjuntos apareceram. Com valores lá dentro não há dúvida: {1, 2} é um conjunto e {"a": 1} é um dicionário.
+m31-05 | Começa em 2 e anda de 3 em 3: 2, 5, 8. O seguinte seria 11, mas o fim nunca entra. São três voltas, três asteriscos. Um asterisco por linha, porque cada print muda de linha.
+m31-09 | Segue com o dedo: quando i é 0, range(0) não corre nenhuma vez; com 1 corre uma; com 2 corre duas. Soma-se 0 + 1 + 2 e dá 3. Um ciclo dentro de outro não é sempre uma multiplicação.

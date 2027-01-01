@@ -60,6 +60,13 @@ for (const [nome, W, H] of TAMANHOS) {
     const r = await p.evaluate(SEP => { const a = document.querySelector('#pxn a[aria-current="page"]'), t = document.querySelector(SEP + '[aria-current]'), v = [...document.querySelectorAll('[data-view]')].find(x => !x.hidden) || document.getElementById('vista') || document.querySelector('main'); return { s: a ? a.querySelector('span').textContent : '', t: t ? t.querySelector('span').textContent : '', texto: v ? v.innerText.trim().length : 0, sobra: document.documentElement.scrollWidth - innerWidth, onde: location.pathname + location.hash }; }, SEP);
     if (r.s === s[0] && r.t === t.nome && r.texto > 10 && r.sobra <= 0) vistos++; else ok(false, t.nome + ' › ' + s[0] + ' ' + JSON.stringify(r)); }
   ok(vistos === MENU.reduce((a, t) => a + t.subs.length, 0), 'chega-se a todos os ecrãs pelo menu (' + vistos + ')');
+  // 9.16: e por fora, com o endereço de cada um (uma ligação partilhada, um favorito), à primeira e ao recarregar
+  if (W === 390 || pc) { let n = 0, d = 0; const pasta = { site: '/', study: '/pronex/', freelancer: '/pronex_link/' };
+    for (const t of MENU) for (const s of [...t.subs, ...(t.dentro || [])]) { n++; const nome = s[6] && (t.dentro || []).includes(s) ? null : s[0];
+      for (const vez of ['de fora', 'ao recarregar']) { if (vez === 'de fora') { await p.goto('about:blank'); await p.goto(BASE + pasta[s[2]] + s[4]); } else await p.reload(); await p.waitForFunction(x => { const a = document.querySelector('#pxn a[aria-current="page"] span'); return x ? a && a.textContent === x : !!a; }, nome, { timeout: 15000 }).catch(() => {});
+        const r = await p.evaluate(() => { const a = document.querySelector('#pxn a[aria-current="page"] span'), v = [...document.querySelectorAll('[data-view]')].find(x => !x.hidden) || document.getElementById('vista') || document.querySelector('main'); return { s: a ? a.textContent : '', texto: v ? v.innerText.trim().length : 0 }; });
+        if ((!nome || r.s === nome) && r.texto > 10) d++; else ok(false, 'o endereço de «' + s[0] + '» abre o ecrã certo, ' + vez + ' ' + JSON.stringify(r)); } }
+    ok(d === n * 2, 'os ' + n + ' endereços do menu abrem o ecrã certo, vindos de fora e ao recarregar'); }
 
   // a gaveta e a pesquisa, iguais nas três partes
   for (const url of ['/', '/pronex/', '/pronex_link/']) {

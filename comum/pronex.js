@@ -66,11 +66,13 @@
     return '<div class="x8row pxle"><div><b>Tamanho da letra</b><span>' + v.t + ' %</span></div><div class="x11seg" role="group" aria-label="Tamanho da letra">' + [[90, 'A−', 'Mais pequena'], [100, 'A', 'Normal'], [115, 'A+', 'Maior'], [130, 'A++', 'Muito maior']].map(function (x) { return '<button type="button" data-let="' + x[0] + '" aria-label="' + x[2] + '" aria-pressed="' + (v.t === x[0]) + '" class="' + (v.t === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>'
       + l('c', 'Alto contraste', 'Texto mais forte e contornos visíveis') + l('f', 'Letra mais fácil de ler', 'Mais espaço entre letras, palavras e linhas. Pode ajudar quem tem dislexia') + l('d', 'Poupar dados', 'Vídeos mais leves, que só tocam quando carregas, e imagens a pedido nos Trabalhos') + (extra || ''); };
   window.pxLeituraLigar = function (el, depois) { [].forEach.call(el.querySelectorAll('[data-let]'), function (b) { b.onclick = function () { pxLeitura.muda('t', +b.getAttribute('data-let')); depois('t'); }; }); [].forEach.call(el.querySelectorAll('[data-le]'), function (i) { i.onchange = function () { pxLeitura.muda(i.getAttribute('data-le'), i.checked ? 1 : 0); depois(i.getAttribute('data-le')); }; }); };
-  /* 9.6: «Perguntar» tem dois lados: o Nex, que responde logo, e as Dúvidas, onde respondem as pessoas. Cada um está na sua parte da app; esta escolha aparece nos dois */
   function lado(aqui) { return function (id, h, t, s) { return '<a href="' + h + '"' + (id === aqui ? ' aria-current="page"' : '') + '><b>' + t + '</b><small>' + s + '</small></a>'; }; }
   // as Definições são uma página só, com dois lados: o que é de Estudar e o que é de Trabalhos e Comunidade. A Acessibilidade está nos dois e vale para a app toda
   window.pxDefinicoesDe = function (aqui) { var b = lado(aqui); return '<nav class="pxper" aria-label="Que definições">' + b('estudar', aqui === 'estudar' ? '#perfil-definicoes' : '../pronex/#perfil-definicoes', 'Estudar', 'Sons, objetivos e lembretes') + b('trabalhos', aqui === 'trabalhos' ? '#perfil-definicoes' : '../pronex_link/#perfil-definicoes', 'Trabalhos', 'Avisos, conversas e pessoas') + '</nav>'; };
-  window.pxQuemPerguntar = function (aqui) { var b = lado(aqui); return '<nav class="pxper" aria-label="A quem perguntar">' + b('nex', aqui === 'nex' ? '#nex' : '../pronex/#nex', 'Ao Nex', 'Responde logo') + b('estudo', aqui === 'estudo' ? '#estudo' : '../pronex_link/#estudo', 'Às pessoas', 'Fica em Dúvidas') + '</nav>'; };
+  /* 9.6: «Perguntar» tem dois lados: o Nex, que responde logo, e as Dúvidas, onde respondem as pessoas. Cada um está na sua parte da app.
+     9.16: uma só fila, igual nos dois. Do Nex para as pessoas muda-se de parte da app; entre pessoas e sessões de estudo, só de separador */
+  window.pxQuemPerguntar = function (aqui) { var nex = aqui === 'nex', a = function (h, t, on) { return '<a href="' + h + '"' + (on ? ' aria-current="page"' : '') + '>' + t + '</a>'; }, s = function (k, t) { return '<button type="button" data-a="estudo-seg" data-s="' + k + '" aria-pressed="' + (aqui === k) + '">' + t + '</button>'; };
+    return '<nav class="seg quem16" aria-label="A quem perguntar">' + a(nex ? '#nex' : '../pronex/#nex', 'Ao Nex', nex) + (nex ? a('../pronex_link/#estudo', 'Às pessoas') + a('../pronex_link/#estudo-sessoes', 'Sessões de estudo') : s('duvidas', 'Às pessoas') + s('sessoes', 'Sessões de estudo')) + '</nav>'; };
   /* 9.6: quem já estudou em cinco dias diferentes conhece os ecrãs: o painel de cima fica mais baixo no telemóvel. Estudar conta os dias; aqui só se lê */
   window.pxJaUsa = function (sim) { try { if (sim != null) localStorage.setItem('pronex-jausa', sim ? '1' : '0'); sim = localStorage.getItem('pronex-jausa') === '1'; } catch (e) { sim = !!sim; } if (document.body) document.body.classList.toggle('px-jausa', sim); };
   if (document.body) window.pxJaUsa(); else document.addEventListener('DOMContentLoaded', function () { window.pxJaUsa(); });
@@ -120,7 +122,7 @@
      Devolve [{ tipo, nome, texto, href, peca }] para juntar aos resultados de cada parte. */
   window.pxDestinos = function (q) {
     var v = norm(q).trim(), out = []; if (v.length < 2) return out;
-    Object.keys(PXD).forEach(function (id) { if (norm(PXD[id][1]).indexOf(v) >= 0) out.push({ tipo: 'Disciplina', nome: PXD[id][1], texto: 'Abrir o trilho', href: pxDisciplina(id), peca: PXD[id][0] }); });
+    Object.keys(PXD).forEach(function (id) { if (norm(PXD[id][1]).indexOf(v) >= 0) out.push({ tipo: 'Matéria', nome: PXD[id][1], texto: 'Abrir os temas', href: pxDisciplina(id), peca: PXD[id][0] }); });
     (window.pxMenu ? pxMenu.menu : []).forEach(function (t) { t.subs.forEach(function (s) { if (norm(s[0] + ' ' + t.nome).indexOf(v) >= 0) out.push({ tipo: 'Ecrã', nome: s[0], texto: t.nome, href: (s[2] === 'study' ? STUDY : s[2] === 'site' ? BASE : LINK) + s[4], peca: t.id }); }); });
     return out.slice(0, 6);
   };
@@ -149,7 +151,7 @@
   // a cor de cada peça quando está num cartão: a mesma peça tem sempre a mesma cor
   var CARTAO = { ficha: '#6DBBFF', teste: '#6DBBFF', renovar: '#35D6A4', rever: '#35D6A4', alvo: '#FF8CC6', dado: '#A48BFF', cartoes: '#FFCC33', texto: '#C0B2FF', lupa: '#FF9A52', calendario: '#FF7F66', cronometro: '#FF7F66', trofeu: '#A48BFF', podio: '#A48BFF', ideia: '#35D6A4', som: '#6DBBFF', fones: '#6DBBFF', ampulheta: '#FF9A52', aula: '#6DBBFF', livro: '#C0B2FF', quadro: '#FF7F66', calculadora: '#FF9A52', mapa: '#35D6A4', pergunta: '#FFCC33', video: '#FF7F66', foto: '#FF8CC6', design: '#FF8CC6', moeda: '#FFCC33' };
   window.pxCorDe = function (id) { return PXM[id] || (PARTE[id] || [])[0] || CARTAO[id] || '#5B7CFF'; };
-  window.pxFigura = function (id, px, classe) { return PXM[id] ? '<img class="px2d' + (classe ? ' ' + classe : '') + '" src="' + BASE + 'comum/materias/' + id + '.webp" width="' + px + '" height="' + px + '" alt="" decoding="async">' : pxPeca((PARTE[id] || [])[1] || id, px, classe); };
+  window.pxFigura = function (id, px, classe) { id = EM2D[id] || id; return PXM[id] ? '<img class="px2d' + (classe ? ' ' + classe : '') + '" src="' + BASE + 'comum/materias/' + id + '.webp" width="' + px + '" height="' + px + '" alt="" decoding="async">' : pxPeca((PARTE[id] || [])[1] || id, px, classe); };
   window.pxPainel = function (o) {
     return '<header class="pxpn pxp9' + (o.classe ? ' ' + o.classe : '') + '" style="--k:' + esc(o.cor || pxCorDe(o.figura)) + '"><div class="pxp9-l">' + (o.cima || '') + '<h1' + (o.idTitulo ? ' id="' + o.idTitulo + '"' : '') + (o.nome && o.nome.length > 14 ? ' class="longo"' : '') + ' style="--pl:' + Math.max.apply(null, String(o.nome || '').split(/\s+/).map(function (p) { return p.length; })) + '">' + esc(o.nome) + '</h1>' + (o.frase ? '<p>' + o.frase + '</p>' : '') + (o.meio || '') + (o.acoes ? '<div class="pxp9-a">' + o.acoes + '</div>' : '') + '</div>'
       + (o.fig != null ? o.fig : o.figura ? '<div class="pxp9-f">' + pxFigura(o.figura, 420) + '</div>' : '') + '</header>';
@@ -229,6 +231,10 @@
   addEventListener('pointerdown', function () { dedo = ja(); }, passivo); addEventListener('pointerup', function () { setTimeout(function () { dedo = 0; }, 80); }, passivo); addEventListener('pointercancel', function () { dedo = 0; rolou = ja(); }, passivo);
   ['click', 'keydown', 'input', 'change', 'submit', 'hashchange', 'popstate'].forEach(function (n) { addEventListener(n, solta, passivo); }); addEventListener('scroll', function () { rolou = ja(); }, passivo);
   var espreita = function () { olhar = 0; if (ocupado()) { olhar = setTimeout(espreita, 60); return; } var L = porDesenhar; porDesenhar = {}; Object.keys(L).forEach(function (k) { try { L[k](); } catch (e) { console.error(e); } }); };
+  /* 9.16: uma fila de separadores que não cabe no ecrã mostra sempre o que está escolhido */
+  var filas = new WeakSet(), porVer = 0;
+  function pxFilas() { porVer = 0; document.querySelectorAll('.pxs9,.seg,.x16modes,.x20sub').forEach(function (f) { if (filas.has(f) || !f.clientWidth) return; filas.add(f); if (f.scrollWidth <= f.clientWidth + 2) return; var s = f.querySelector('[aria-selected="true"],[aria-pressed="true"]'); if (s) f.scrollLeft = s.offsetLeft - f.offsetLeft - (f.clientWidth - s.offsetWidth) / 2; }); }
+  new MutationObserver(function () { if (!porVer) porVer = requestAnimationFrame(pxFilas); }).observe(document.documentElement, { childList: true, subtree: true });
   window.pxSossego = function (nome, f) { if (!ocupado()) return false; porDesenhar[nome] = f; if (!olhar) olhar = setTimeout(espreita, 60); return true; };
 
   /* ---------- 10. Enviar sem ter escrito nada ----------
@@ -261,6 +267,19 @@
     };
     try { segue(); } catch (e) { if (falhou) falhou(); }
   };
+
+  /* 9.16: quem usa o teclado salta o menu com um toque em Tab, como no site. Leva ao título do ecrã que está aberto */
+  var salta = function () {
+    if (!document.getElementById('pxh') || document.querySelector('.px-salta')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'px-salta'; b.textContent = 'Saltar para o conteúdo';
+    b.onclick = function () {
+      var v = function (e) { return e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'; }, a = null;
+      [].some.call(document.querySelectorAll('main'), function (m) { return (a = [].filter.call(m.querySelectorAll('h1,h2'), v)[0] || [].filter.call(m.querySelectorAll('button,a[href],input,select,textarea'), v)[0]); }); if (!a) return;
+      if (!/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && !a.hasAttribute('tabindex')) a.setAttribute('tabindex', '-1'); a.focus();
+    };
+    document.body.insertBefore(b, document.body.firstChild);
+  };
+  if (document.body) salta(); else document.addEventListener('DOMContentLoaded', salta);
 
   /* 9.14: o mesmo filtro em Estudar e em Trabalhos (antes havia duas listas curtas). Só trava insultos e ordens para alguém se magoar; não trava uma palavra
      que também tenha um uso normal («movimento retardado», «o burro do moleiro», «reputação»). Apanha letras repetidas, algarismos no lugar de letras,

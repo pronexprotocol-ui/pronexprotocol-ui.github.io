@@ -69,6 +69,10 @@ try {
   }
   passo('tocar num tópico, passar à aula seguinte e praticar: nada fica em branco');
 
+  // 9.16: «Também aparece em…» abre a aula da outra matéria, e de lá volta-se pela mesma ligação
+  await entrar('#aula/hca/c-hc-renasc'); await page.waitForSelector('.au-tb button'); await page.locator('.au-tb button:has-text("Desenho A")').click(); await page.waitForFunction(() => /PF|[Pp]erspetiva/.test((document.querySelector('.au .pxpn h1') || {}).textContent || ''));
+  assert.equal(await page.evaluate(() => location.hash), '#aula/desenho/c-1pf'); await page.locator('.au-tb button:has-text("Renascimento")').click(); await page.waitForFunction(() => /Renascimento/.test((document.querySelector('.au .pxpn h1') || {}).textContent || '')); passo('a mesma ideia noutra matéria: vai e volta');
+
   await entrar('#aula/filosofia/c-fil-validade'); await page.waitForSelector('.au .pxpn h1'); assert.match(await page.textContent('.au .pxpn h1'), /Validade/); passo('o endereço de uma aula abre-a');
   await page.waitForTimeout(2700); await page.evaluate(() => document.querySelector('.au-fim').scrollIntoView()); await page.waitForFunction(() => (JSON.parse(localStorage.getItem('x70-aulas') || '{}').filosofia || {})['c-fil-validade']); passo('chegar ao fim marca a aula como lida');
   await page.click('#au-volta'); await page.waitForSelector('.apr-temas'); assert.equal(await page.evaluate(() => location.hash), '#aprender');

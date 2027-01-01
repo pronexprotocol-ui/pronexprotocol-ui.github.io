@@ -7,13 +7,13 @@ const SEGMENTOS = [['abertos', 'Abertos'], ['meus', 'Os meus'], ['fazer', 'A faz
 const DIZ_SEG = { vagas: 'Uma vaga é de uma empresa, de uma associação ou da escola: um estágio, um projeto ou voluntariado, com candidatura e data. Um pedido é de uma pessoa.', guardados: 'Os pedidos que marcaste para ver depois.', historico: 'O que já acabou ou foi cancelado, teu e dos trabalhos que fizeste.' };
 const barraSeg = () => '<div class="seg" role="group" aria-label="Que pedidos mostrar">' + SEGMENTOS.slice(0, 3).map(s => '<button type="button" data-a="ped-seg" data-s="' + s[0] + '" aria-pressed="' + (F.pedSeg === s[0]) + '">' + s[1] + '</button>').join('') + '</div>';
 function barraFiltrar(resto) {
-  const seg = SEGMENTOS.slice(3).find(s => s[0] === F.pedSeg), g = grupoDe(F.pedArea), on = [seg && seg[1], g && (g[2].includes(F.pedArea) ? AREA(F.pedArea).nome : g[1]), F.pedQ.trim() && '«' + F.pedQ.trim().slice(0, 18) + '»', F.pedFmt === 'escola' ? 'Na escola' : F.pedFmt === 'online' ? 'Online' : ''].filter(Boolean);
-  return '<div class="afl"><details class="afinar"' + (F.afinar ? ' open' : '') + '><summary>' + pxIco('filtro', 20) + (on.length ? 'Filtrar: ' + esc(on.join(', ')) : 'Filtrar') + '</summary><div><div class="af-g"><b>Ver também</b><div class="filtros" role="group" aria-label="Ver também">' + SEGMENTOS.slice(3).map(s => '<button type="button" data-a="ped-seg" data-s="' + s[0] + '" aria-pressed="' + (F.pedSeg === s[0]) + '">' + s[1] + '</button>').join('') + '</div></div><div class="af-g"><b>Área</b>' + filtrosArea('ped-area', F.pedArea) + '</div>' + (resto || '') + '</div></details>' + (on.length ? '<button type="button" class="ligacao" data-a="ped-limpar">Limpar</button>' : '') + '</div>' + (seg ? '<p class="px-sp">' + DIZ_SEG[seg[0]] + '</p>' : '');
+  const seg = SEGMENTOS.slice(3).find(s => s[0] === F.pedSeg), g = grupoDe(F.pedArea), on = [seg && seg[1], g && (g[2].includes(F.pedArea) ? AREA(F.pedArea).nome : g[1]), F.pedQ.trim() && '«' + F.pedQ.trim().slice(0, 18) + '»', F.pedFmt === 'escola' ? 'Na escola' : F.pedFmt === 'online' ? 'Online' : '', F.pedEscola ? 'Só da minha escola' : '', F.pedOrd === 'prazo' ? 'Prazo mais próximo' : ''].filter(Boolean);
+  return filaFiltrar(barraSeg(), on, 'ped-limpar', '<div class="af-g"><b>Ver também</b><div class="filtros" role="group" aria-label="Ver também">' + SEGMENTOS.slice(3).map(s => '<button type="button" data-a="ped-seg" data-s="' + s[0] + '" aria-pressed="' + (F.pedSeg === s[0]) + '">' + s[1] + '</button>').join('') + '</div></div><div class="af-g"><b>Área</b>' + filtrosArea('ped-area', F.pedArea) + '</div>' + (resto || '')) + (seg ? '<p class="px-sp">' + DIZ_SEG[seg[0]] + '</p>' : '');
 }
 
 function listaPedidos() {
   const q = norm(F.pedQ.trim()), g = Loja.guardados().pedidos;
-  let l = DB.pedidos.filter(p => F.pedSeg === 'abertos' ? (p.estado === 'aberto' || Loja.vagasLivres(p) > 0) && Loja.visivel(p)
+  let l = DB.pedidos.filter(p => F.pedSeg === 'abertos' ? p.uid !== DB.eu && (p.estado === 'aberto' || Loja.vagasLivres(p) > 0) && Loja.visivel(p)
     : F.pedSeg === 'meus' ? p.uid === DB.eu && !['concluido', 'cancelado'].includes(p.estado)
       : F.pedSeg === 'fazer' ? p.freelancerUid === DB.eu && ['em_curso', 'entregue'].includes(p.estado)
         : F.pedSeg === 'guardados' ? g.includes(p.id) && Loja.visivel(p)
@@ -28,16 +28,16 @@ function listaPedidos() {
 function ecraPedidos() {
   if (NAV.sub && NAV.sub.t === 'pedido') return ecraPedido(NAV.sub.id);
   if (NAV.sub && NAV.sub.t === 'vaga') return ecraVaga(NAV.sub.id);
-  if (F.pedSeg === 'vagas') return pagina('Vagas') + barraSeg() + barraFiltrar() + blocoVagas();
+  if (F.pedSeg === 'vagas') return pagina('Vagas') + barraFiltrar() + blocoVagas();
   const l = listaPedidos(), filtrado = F.pedQ.trim() || F.pedArea, publicar = '<button type="button" class="btn pri" data-a="novo-pedido">Fazer um pedido</button>';
   const vz = filtrado ? vazio('Nenhum pedido com esse filtro', 'Experimenta outra área ou apaga a pesquisa.', '', 'lupa')
-    : F.pedSeg === 'abertos' ? vazio('Não há pedidos abertos', 'Sê a primeira pessoa a publicar um.', publicar, 'trabalhos')
+    : F.pedSeg === 'abertos' ? (DB.pedidos.some(p => p.uid === DB.eu && p.estado === 'aberto') ? vazio('Não há pedidos de outras pessoas', 'Os teus estão em «Os meus».', '', 'trabalhos') : vazio('Não há pedidos abertos', 'Sê a primeira pessoa a publicar um.', publicar, 'trabalhos'))
       : F.pedSeg === 'meus' ? vazio('Não tens pedidos a decorrer', 'Explica o que precisas e o que queres alcançar. Quem souber fazer responde-te.', publicar, 'ficha')
         : F.pedSeg === 'fazer' ? vazio('Não estás a fazer trabalhos', 'Responde a um pedido aberto. Se a tua proposta for escolhida, o trabalho aparece aqui.', '', 'foguetao')
-          : F.pedSeg === 'guardados' ? vazio('Ainda não guardaste pedidos', 'Carrega no marcador de um pedido para o encontrares aqui depois.', '', 'marcador')
+          : F.pedSeg === 'guardados' ? vazio('Ainda não guardaste pedidos', 'Toca no marcador de um pedido para o encontrares aqui depois.', '', 'marcador')
             : vazio('Ainda sem histórico', 'Os teus trabalhos concluídos e cancelados ficam aqui.', '', 'trofeu');
   return pagina('Pedidos abertos', '<button type="button" class="pxb1" data-a="novo-pedido">Fazer um pedido</button>')
-    + barraSeg() + barraFiltrar('<label class="procura"><span class="sr">Procurar pedidos</span>' + ico('procurar') + '<input type="search" id="ped-q" placeholder="Procurar pedidos" value="' + esc(F.pedQ) + '" autocomplete="off"></label>'
+    + barraFiltrar('<label class="procura"><span class="sr">Procurar pedidos</span>' + ico('procurar') + '<input type="search" id="ped-q" placeholder="Procurar pedidos" value="' + esc(F.pedQ) + '" autocomplete="off"></label>'
     + '<label class="sr" for="ped-ord">Ordenar</label><select id="ped-ord"><option value="recentes"' + (F.pedOrd === 'recentes' ? ' selected' : '') + '>Mais recentes</option><option value="prazo"' + (F.pedOrd === 'prazo' ? ' selected' : '') + '>Prazo mais próximo</option></select>'
     + '<label class="sr" for="ped-fmt">Formato</label><select id="ped-fmt">' + [['', 'Escola e online'], ['escola', 'Na escola'], ['online', 'Online']].map(o => '<option value="' + o[0] + '"' + (F.pedFmt === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>' + ((Loja.eu().escola || '').trim() ? '<label class="chk"><input type="checkbox" id="ped-escola"' + (F.pedEscola ? ' checked' : '') + '>Só da minha escola</label>' : ''))
     + '<div id="ped-lista" class="grelha">' + (l.length ? l.map(p => cartaoPedido(p, F.pedSeg !== 'abertos' && F.pedSeg !== 'guardados')).join('') : '<div class="tudo">' + vz + '</div>') + '</div>';
@@ -91,6 +91,8 @@ function blocoAvaliacoes(p, dono, f) {
   return h;
 }
 
+// 9.16: em cada proposta, um trabalho que a pessoa já fez; da mesma área, se houver
+const amostra = (uid, area) => { const l = Loja.portefolio(uid), x = l.find(q => q.area === area && imgSegura(q.img)) || l.find(q => q.area === area) || l.find(q => imgSegura(q.img)); return x ? '<button type="button" class="pxp amostra" data-a="ver-peca" data-uid="' + esc(uid) + '" data-id="' + esc(x.id) + '">' + (imgSegura(x.img) ? '<img src="' + imgSegura(x.img) + '" alt="" loading="lazy" decoding="async">' : pxFigura(pecaArea(x.area), 56)) + '<span><b>' + esc(x.titulo) + '</b><small>' + (x.area === area ? 'Já fez nesta área' : 'Um trabalho, ' + esc(AREA(x.area).nome)) + '</small></span>' + pxIco('seguinte', 20) + '</button>' : ''; };
 function ecraPedido(id) {
   const p = Loja.pedido(id);
   if (!p || !Loja.visivel(p)) return btnVoltar() + vazio('Este pedido não está disponível', 'Pode ter sido apagado ou ocultado.');
@@ -107,7 +109,7 @@ function ecraPedido(id) {
   esq += '<div class="card"><dl class="dl"><div><dt>O que é preciso</dt><dd>' + esc(p.precisa) + '</dd></div><div><dt>O que quer alcançar</dt><dd>' + esc(p.objetivo) + '</dd></div>'
     + (p.finalidade ? '<div><dt>Para que é</dt><dd>' + esc(p.finalidade) + '</dd></div>' : '')
     + (p.formato ? '<div><dt>Como</dt><dd>' + esc(FORMATOS.find(x => x.id === p.formato).nome) + '</dd></div>' : '')
-    + (p.prazo ? '<div><dt>Prazo</dt><dd>' + esc(dataPrazo(p.prazo)) + '</dd></div>' : '')
+    + (p.prazo ? '<div><dt>Prazo</dt><dd>' + esc(dataPrazo(p.prazo)) + (souF && p.estado === 'em_curso' ? '<button type="button" class="ligacao" data-a="prazo-ics" data-id="' + esc(p.id) + '">Juntar ao calendário</button>' : '') + '</dd></div>' : '')
     + '<div><dt>Portefólio</dt><dd>' + (p.portefolioOk ? 'Quem fizer pode mostrar este trabalho no portefólio.' : 'Este trabalho não pode ser mostrado no portefólio.') + '</dd></div></dl>'
     + (imgSegura(p.img) ? '<img loading="lazy" decoding="async" class="ref zoom" tabindex="0" src="' + imgSegura(p.img) + '" alt="Imagem de referência do pedido">' : '') + '</div>';
   esq += blocoAcordo(p, meu, souF) + blocoEntregas(p, f) + blocoMentor(p, meu) + blocoAvaliacoes(p, dono, f) + blocoHistorico(p);
@@ -115,7 +117,7 @@ function ecraPedido(id) {
   let dir = '';
   if (p.estado === 'aberto' && meu) {
     const pend = props.filter(x => x.estado === 'pendente'), pr = pend.filter(x => x.origem === 'proposta'), cv = pend.filter(x => x.origem === 'convite'), sug = Loja.sugeridos(p);
-    dir += '<div class="col"><h2 class="h2">Propostas' + (pr.length > 1 ? '<button type="button" data-a="comparar-propostas" data-id="' + esc(p.id) + '">Comparar</button>' : '') + '</h2>' + (pr.length ? pr.map(x => { const q = Loja.pessoa(x.uid), n = Loja.avaliacoes(x.uid).length; return '<div class="prop">' + quemBtn(q, rotuloTipo(q) + ' · ' + quando(x.criadoEm)) + '<p>' + esc(x.texto) + '</p><span class="chips"><span class="chip">' + (x.dias === 1 ? 'Entrega em 1 dia' : 'Entrega em ' + x.dias + ' dias') + '</span>' + (n ? '<span class="chip">' + Loja.media(x.uid).toFixed(1).replace('.', ',') + ' em ' + n + (n === 1 ? ' avaliação' : ' avaliações') + '</span>' : '<span class="chip">Primeiro trabalho aqui</span>') + '</span><div class="acoes"><button type="button" class="btn mini" data-a="recusar" data-id="' + esc(x.id) + '">Recusar</button><button type="button" class="btn mini pri" data-a="aceitar" data-id="' + esc(x.id) + '">Escolher ' + esc(q ? q.nome.split(' ')[0] : '') + '</button></div></div>'; }).join('') : vazio('Ainda sem propostas', 'Podes esperar ou convidar diretamente alguém.'))
+    dir += '<div class="col"><h2 class="h2">Propostas' + (pr.length > 1 ? '<button type="button" data-a="comparar-propostas" data-id="' + esc(p.id) + '">Comparar</button>' : '') + '</h2>' + (pr.length ? pr.map(x => { const q = Loja.pessoa(x.uid), n = Loja.avaliacoes(x.uid).length; return '<div class="prop">' + quemBtn(q, rotuloTipo(q) + ' · ' + quando(x.criadoEm)) + '<p>' + esc(x.texto) + '</p><span class="chips"><span class="chip">' + (x.dias === 1 ? 'Entrega em 1 dia' : 'Entrega em ' + x.dias + ' dias') + '</span>' + (n ? '<span class="chip">' + Loja.media(x.uid).toFixed(1).replace('.', ',') + ' em ' + n + (n === 1 ? ' avaliação' : ' avaliações') + '</span>' : '<span class="chip">Primeiro trabalho aqui</span>') + '</span>' + amostra(x.uid, p.area) + '<div class="acoes"><button type="button" class="btn mini" data-a="recusar" data-id="' + esc(x.id) + '">Recusar</button><button type="button" class="btn mini pri" data-a="aceitar" data-id="' + esc(x.id) + '">Escolher ' + esc(q ? q.nome.split(' ')[0] : '') + '</button></div></div>'; }).join('') : vazio('Ainda sem propostas', 'Podes esperar ou convidar diretamente alguém.'))
       + cv.map(x => { const q = Loja.pessoa(x.uid); return '<div class="aviso">Convite enviado a <b>' + esc(q ? q.nome : '') + '</b>, ' + quando(x.criadoEm) + '. Falta a resposta.</div>'; }).join('') + '</div>';
     if (sug.length) dir += '<div class="card"><h2>Pessoas que podem ajudar</h2>' + sug.map(q => '<div class="exp">' + quemBtn(q, rotuloTipo(q)) + '<button type="button" class="btn mini" data-a="convidar-direto" data-pd="' + esc(p.id) + '" data-uid="' + esc(q.uid) + '">Convidar</button></div>').join('') + '</div>';
     dir += '<div class="acoes"><button type="button" class="btn" data-a="editar-pedido" data-id="' + esc(p.id) + '">' + ico('editar') + 'Editar</button><button type="button" class="btn" data-a="ir" data-v="freelancers">Procurar pessoas</button><button type="button" class="btn perigo" data-a="cancelar-pedido" data-id="' + esc(p.id) + '">Cancelar pedido</button></div>';

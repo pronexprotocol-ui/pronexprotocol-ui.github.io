@@ -36,6 +36,8 @@ const crypto = require('crypto');
 // Pasta de origem (onde corres o comando) e pasta de destino
 const SRC = path.resolve(process.argv[2] || '.');
 const OUT = path.resolve(process.argv[3] || path.join(SRC, '_publicar'));
+// Corrido na raiz do repositório, copiava as apps, os vídeos e as imagens todas (474 MB). A origem é sempre a pasta fonte/.
+if (fs.existsSync(path.join(SRC, '.git'))) { console.error('A origem é a pasta fonte/: node fonte/_nao-publicar/construir.js fonte <destino>'); process.exit(1); }
 // O que nunca vai para o servidor: ficheiros internos, a própria saída e pastas de ferramentas
 const SKIP = new Set(['_nao-publicar', '_publicar', 'node_modules', '.git', '.vscode', '.gitignore']);
 

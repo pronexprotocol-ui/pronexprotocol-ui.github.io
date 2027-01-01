@@ -8,7 +8,7 @@
 .xdhero>div{flex:1;min-width:0}.xdhero .eyebrow{display:block}.xdhero h1{font:800 clamp(24px,6vw,34px) var(--x8-head);margin:2px 0 4px;text-wrap:balance}.xdhero p{margin:0;color:var(--x8-ink2)}
 .xdhero.sm h1{font-size:clamp(20px,5vw,26px)}
 .xdacts{display:flex;flex-wrap:wrap;gap:10px}.xdacts .x8p{flex:1 1 220px;margin:0}
-.xdmodel pre{white-space:pre-wrap;overflow-x:auto;font:13px/1.5 'JetBrains Mono',ui-monospace,monospace;margin:0}
+.xdmodel pre{white-space:pre;overflow-x:auto;font:13px/1.5 'JetBrains Mono',ui-monospace,monospace;margin:0}
 .xdq{flex:1;min-width:0;font-size:14px;line-height:1.4}
 .xdtag{display:inline-block;font:700 11px var(--x8-head);letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--x8-s2,rgba(255,255,255,.08));color:var(--x8-ink2);flex:none}
 .xdtag.ex{background:rgba(255,201,60,.18);color:#FFC93C}

@@ -1,0 +1,117 @@
+// 9.16 · Desenho A: uma pergunta de entrada onde só havia exercícios médios e difíceis, e uma resposta escrita onde só se escolhia
+@ m4 c-formatos
+? 1 Dobras uma folha A4 ao meio. Que folha ficas a ter?
++ Uma A5 | cada formato é metade do anterior.
+- Uma A3 | a A3 é o dobro da A4, não a metade.
+- Uma A2 | são quatro folhas A4.
+- Uma A8 | é muito mais pequena: dezasseis cabem numa A4.
+= O número cresce quando a folha encolhe: A4, A5, A6. E a forma é sempre a mesma, por isso um desenho A4 cabe numa A3 sem ser cortado.
+@ m5 c-sombra
+V 1 A sombra que um copo faz na mesa é mais escura junto do copo do que na ponta.
+= Junto do objeto, a luz quase não entra. Mais longe, entra luz dos lados e a sombra clareia e fica com o bordo mal definido.
+@ m7 c-lh
+E 2 Estás de pé a desenhar uma rua. Sentas-te no passeio e continuas o mesmo desenho. O que muda na linha do horizonte e nas pessoas que passam?
+m A linha do horizonte desce, porque está sempre à altura dos meus olhos. Antes passava pelos olhos das pessoas da minha altura; agora passa mais ou menos pela cintura delas, e as cabeças ficam acima da linha. Se misturar as duas vistas no mesmo desenho, as pessoas parecem ter tamanhos errados.
+c A linha do horizonte desce com os olhos | desce, mais baixa, baixa, altura dos olhos, altura dos meus olhos
+c As pessoas passam a ficar acima da linha | acima, cintura, cabeca, cabecas, maiores, mais altas
+c Não se misturam dois pontos de vista | mistur, mesmo ponto de vista, erra, dois pontos de vista, recomec, incoerent
+= Um truque para confirmar: estende o braço na horizontal, à altura dos olhos. O que a tua mão toca está na linha do horizonte.
+@ m2 c-gestalt
+E 2 Fecha um olho e mede com o lápis duas cadeiras iguais, uma perto e outra longe. Explica porque quase toda a gente as desenha com tamanhos parecidos, e o que deves fazer.
+m O cérebro sabe que as cadeiras são iguais e corrige o que o olho recebe: é a constância do tamanho. Por isso, quem não mede desenha o que sabe e não o que vê. Devo medir com o lápis, de braço esticado e com um olho fechado, e acreditar na medida, mesmo que a cadeira de trás pareça pequena demais.
+c O cérebro corrige: constância do tamanho | constancia, cerebro, corrige, sabe que
+c Desenha-se o que se sabe em vez do que se vê | o que sabe, o que se sabe, sabemos, nao o que ve, em vez de ver
+c Medir por visada e confiar na medida | medir, mede, medida, lapis, visada, confi
+= Medir não é falta de talento: é a maneira de desligar por um momento a correção que o cérebro faz sozinho.
+@ m12 c-cor-meios
+? 1 Estás a pintar com lápis de cor e queres uma sombra bem escura na maçã. Por onde começas?
++ Pelas cores claras, e escureço aos poucos | o lápis não deixa voltar atrás para o claro.
+- Pelo preto, e clareio depois | o claro por cima do preto quase não se vê.
+- Pela sombra, com toda a força | o papel fica vincado e já não agarra mais cor.
+- Tanto faz, porque o lápis cobre tudo | o lápis é transparente: o que está por baixo aparece.
+= Com lápis de cor e aguarela, o branco é o do papel: guarda-se desde o início. Com pastel de óleo ou guache, podes pôr claro por cima.
+@ m9 c-3pf
+? 1 Deitas-te no chão e desenhas uma torre, a olhar para cima. O que acontece às paredes da torre?
++ Aproximam-se uma da outra no topo | com o olhar inclinado, as verticais também fogem.
+- Ficam paralelas | só ficam assim quando olhas a direito.
+- Afastam-se no topo | isso só se via a olhar de cima para baixo.
+- Dobram-se | as retas continuam retas, só convergem.
+= É o terceiro ponto de fuga, que aparece quando o olhar deixa de ser horizontal. Vê-se em muitas fotografias de prédios tiradas da rua.
+E 3 Um colega desenhou uma casa de frente, com o telhado a fugir para o mesmo ponto das janelas. Porque é que o telhado parece plano, e como se corrige?
+m As janelas são horizontais e fogem para um ponto na linha do horizonte. O telhado sobe ao afastar-se, é uma reta inclinada, e por isso foge para um ponto mais alto, na mesma vertical do ponto das janelas. Corrige-se marcando esse ponto por cima da linha do horizonte e levando para lá as arestas inclinadas.
+c As horizontais fogem para a linha do horizonte | linha do horizonte, horizontais, janelas
+c As inclinadas têm outro ponto de fuga | outro ponto, inclinad, ponto diferente
+c Esse ponto está na mesma vertical, acima (se sobe) | vertical, acima, mais alto, por cima
+= Sobe ao afastar-se, ponto acima; desce ao afastar-se, ponto abaixo. Sempre na mesma vertical.
+@ m11 c-ambientes
+? 1 Desenhas uma rua e ninguém percebe se os prédios são altos ou baixos. O que podes juntar para isso se ver logo?
++ Uma pessoa ou uma porta | toda a gente sabe que tamanho têm.
+- Nuvens | há nuvens de todos os tamanhos.
+- Mais sombras | dão volume, mas não dizem o tamanho.
+- Uma moldura | organiza a folha, não dá escala.
+= Chama-se dar escala. Uma porta tem cerca de 2 metros: conta quantas portas cabem na altura do prédio.
+E 2 Vais desenhar o interior de um café em dez minutos. Escreve por que ordem trabalhas e o que deixas de fora.
+m Começo pelas grandes massas: as paredes, o balcão e as mesas, com a linha do horizonte marcada. Depois ponho duas pessoas para dar escala e marco onde está a luz da janela e as sombras principais. Deixo de fora os pormenores, como as chávenas e os letreiros, ou ponho só um, onde quero que se olhe.
+c Massas grandes e linha do horizonte primeiro | massas, grandes, linha do horizonte, paredes, geral, estrutura
+c Escala ou luz a seguir | pessoas, escala, luz, sombra
+c Deixa o pormenor para o fim ou de fora | pormenor, detalhe, de fora, fim, simplific
+= Num desenho rápido, escolher o que não se desenha é metade do trabalho.
+@ m13 c-estrutura
+? 1 Uma figura de pé parece que vai cair para o lado. O que deves verificar primeiro?
++ Se o pé de apoio está na vertical do pescoço | é por aí que passa o peso do corpo.
+- Se as mãos têm cinco dedos | pode estar certo e a figura continuar a cair.
+- Se a roupa tem pregas | a roupa vem quase no fim.
+- Se a cara está parecida | a parecença não dá equilíbrio.
+= Traça uma vertical a partir da cova do pescoço. Se cai fora dos pés, a pessoa estaria mesmo a cair, ou a correr.
+@ m17 c-tracados
+V 1 Um traçado ordenador são linhas que ajudam a organizar a composição e que não têm de se ver no fim.
+= São como os andaimes de um prédio: servem para construir e depois tiram-se.
+@ m17 c-dinamica
+? 1 Num retrato, a pessoa olha para a direita. Onde é melhor deixar mais espaço vazio?
++ À direita, para onde ela olha | o olhar precisa de espaço à frente.
+- À esquerda, atrás dela | parece que está a bater na margem.
+- Em cima | não tem relação com a direção do olhar.
+- Em lado nenhum: ao centro é sempre melhor | o centro é estável, mas não é sempre o melhor.
+= Um olhar funciona como uma seta: puxa o nosso para o mesmo sítio. Se apontar para fora da folha, leva-nos com ele.
+@ m14 c-escorco
+E 2 Alguém aponta o dedo diretamente para ti. Como desenhas esse braço para se perceber que vem na tua direção?
+m Desenho a mão grande, porque está mais perto, e o braço muito curto, porque o vejo quase de topo. A mão tapa parte do braço, por isso uso sobreposições: o contorno da mão passa à frente do do antebraço. Carrego mais no traço da mão do que no do ombro.
+c A mão fica grande | mao grande, maior, grande, perto
+c O braço fica curto | curto, encurt, pequen, escorco
+c Sobreposição ou contorno mais forte à frente | sobrepos, tapa, a frente, mais forte, mais escuro, contorno, traco
+= O erro é desenhar o braço com o comprimento que sabemos que tem. Mede: naquela posição, pode ser mais curto do que a mão.
+@ m19 c-ilustracao
+? 1 O texto diz: «Era um dia como os outros.» A ilustração mostra um dragão a tomar o pequeno-almoço. Que relação há entre os dois?
++ Contraponto: a imagem contradiz o texto | é dessa diferença que nasce a graça.
+- Redundância: a imagem repete o texto | o texto não fala de nenhum dragão.
+- Nenhuma: a imagem está errada | a contradição é de propósito.
+- Legenda: o texto explica a imagem | o texto não a explica, e até engana.
+= Redundância diz o mesmo, complementaridade acrescenta, contraponto contradiz. As três são boas, se forem escolhidas.
+@ m20 c-comunicacao
+? 1 Num cartaz, tudo está a gritar: letras grandes, cinco cores e oito imagens. O que lhe falta?
++ Hierarquia | uma coisa tem de mandar e as outras seguem-na.
+- Mais uma cor, para equilibrar | aumentava a confusão.
+- Uma moldura à volta | arrumava a margem, não o que está dentro.
+- Letras ainda maiores | se tudo é grande, nada se destaca.
+= Experimenta semicerrar os olhos: se não há uma coisa que se veja primeiro, falta hierarquia.
+@ m8 c-rgb
+E 2 Um cliente queixa-se: o verde-vivo que viu no ecrã saiu baço no papel. Explica-lhe porquê, sem termos técnicos a mais, e diz o que fazes na próxima vez.
+m O ecrã faz as cores com luz, e o papel com tinta que reflete a luz que lhe chega. Há verdes muito vivos que um ecrã consegue mostrar e a tinta não. Na próxima vez trabalho desde o início em CMYK, as cores da impressão, e mostro uma prova em papel antes de imprimir tudo.
+c O ecrã usa luz; o papel usa tinta | luz, tinta
+c Há cores do ecrã que a impressão não consegue | nao consegue, nao existe, nem todas, gama, menos cores, mais viv
+c Trabalhar em CMYK ou fazer uma prova | cmyk, prova, teste, amostra
+= Um bom designer avisa antes. Mostrar a prova em papel custa uma folha; repetir mil cartazes custa muito mais.
+@ n2 c-pixel
+? 1 Ampliaste um logótipo e os bordos ficaram aos quadradinhos. Que tipo de imagem era?
++ Matricial, feita de píxeis | ao ampliar, cada píxel vê-se.
+- Vetorial, feita de linhas e formas | essa amplia-se sem perder nada.
+- Impressa | os quadradinhos vêm do ficheiro, não da tinta.
+- A preto e branco | a cor não tem relação com isso.
+= Por isso os logótipos se desenham em vetor: o mesmo ficheiro serve para uma caneta e para um autocarro.
+@ n3 c-hist2
+E 2 Escolhe uma cadeira e diz como a desenharia um cubista e como a desenharia um surrealista.
+m O cubista partia a cadeira em planos e mostrava ao mesmo tempo a frente, o lado e o assento visto de cima, com poucas cores. O surrealista desenhava-a de forma reconhecível, mas num sonho: a derreter, com pernas de pássaro ou a voar sobre o mar. Um muda a maneira de ver, o outro muda o que é possível.
+c Cubista: planos e vários pontos de vista | planos, pontos de vista, geometri, varios lados, ao mesmo tempo, partia, decomp
+c Surrealista: sonho, inconsciente, impossível | sonho, inconsciente, imposs, estranh, derret, voar, absurd
+c Compara os dois ou explica a diferença | enquanto, outro, diferen, ja o, ao contrario, mas
+= Se conseguires imaginar o mesmo objeto nas mãos de cada movimento, já não precisas de decorar a lista de características.
