@@ -4,6 +4,10 @@
 'use strict';
 const t = (pt, en) => ({ pt, en });
 module.exports = [
+  ['9.17', '2027-01', t('O site da PRONEX tem outra cara', 'A new look for the PRONEX site'), [
+    t('O Início mostra logo os sites que já fiz, com o problema de cada um e o que mudou.', 'The home page now leads with sites I have made, the problem behind each one and what changed.'),
+    t('Os preços estão numa lista que se lê de uma vez.', 'Prices are in a list you can take in at a glance.'),
+    t('Se já usas a app neste aparelho, o menu continua igual.', 'If you already use the app on this device, your menu stays the same.')]],
   ['9.16', '2027-01', t('Vídeos refeitos e exercícios que explicam melhor', 'Remade videos and exercises that explain more'), [
     t('Mais 338 exercícios e 840 explicações escritas de novo. Cada treino começa pelo mais fácil e diz-te sempre porquê, também quando acertas.', '338 new exercises and 840 rewritten explanations. Each practice session starts with the easiest ones and always tells you why, even when you get it right.'),
     t('Podes parar um treino a meio e continuar noutro dia, no mesmo sítio.', 'You can stop a session halfway and pick it up another day, right where you left off.'),

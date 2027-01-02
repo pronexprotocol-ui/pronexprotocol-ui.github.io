@@ -3,6 +3,17 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.17 · POR-PUBLICAR · nova imagem do site: o trabalho primeiro (Study 9.17.0, Freelancer 9.17.0)
+Primeira parte da imagem nova, com o sim do Kaizer a 01-01-2027: Início, Serviços, Projetos, menu e rodapé, nas duas línguas.
+- **Início:** abre com «Tens talento. Falta-te o site.» e com dois sites de clientes em grande. Seguem-se os projetos (o problema, um número e o que foi feito), a lista de preços, como se trabalha, quem faz e, no fim, a app.
+- **Um só azul da marca.** As outras cores vêm de cada projeto. Títulos em minúsculas e botões de canto direito. O Nex aparece uma vez, onde o Kaizer se apresenta.
+- **Serviços:** os preços são uma lista. «Para o teu negócio» e o vídeo dos serviços passaram do Início para aqui; nenhum texto saiu do site.
+- **Menu:** quem chega de fora vê só o menu do estúdio, numa linha, com «Calcular o preço» e «A app». Quem já usa a app neste aparelho continua com o menu inteiro (`html.usa`).
+- **Primeira pessoa:** «faço», «respondo», em vez de «fazemos», nestas páginas.
+- As imagens da cena antiga do Início ficam no servidor, para quem tem a versão anterior aberta.
+- **Ensaios:** `montra.mjs` é novo; `movimento.mjs` deixou de medir a cena, que já não existe.
+- **Dados:** nada mudou.
+
 ## site-v9.16 · POR-PUBLICAR · Vídeos sem falhas, exercícios que ensinam mais e textos revistos (Study 9.16.0, Freelancer 9.16.0)
 Segue a lista das 200 coisas (pontos 201, 202, 204 a 206, 209 a 212, 215 a 217, 220 a 223, 225, 230, 234 a 239, 261 a 269, 271, 272, 275, 283 a 285, 289 a 301, 305, 307 a 312, 314, 316, 317, 320 a 335, 337, 338, 346, 364 a 366, 368 a 370, 372, 375, 382, 383, 385, 386, 389, 390 e 392 a 395). Não precisa de regras novas do servidor.
 - **Vídeos.** As quatro apresentações, em português e em inglês, deitadas e ao alto, as versões curtas e os vídeos das matérias foram gravados outra vez. O que falhava: objetos que apareciam e desapareciam de uma imagem para a outra (o livro na mão do Nex, os cartões, o cursor, os contornos), peças 3D a meio transparentes enquanto a mala e o livro se abriam, o comando de jogos a rodar aos saltos, ecrãs de versões antigas da app com os contornos fora do sítio, a passagem às faixas entre cenas e cores um pouco diferentes conforme o aparelho. `SALTOS=1` no `filma-apresenta.mjs` procura agora esses defeitos em cada imagem, e `ecras.mjs` fotografa a app e mede onde está cada coisa (`alvos.json`).

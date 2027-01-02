@@ -174,6 +174,7 @@ X13.applyTheme();
 /* 1.13.1 · cartão App nas Definições: novidades, convidar colegas e página pública */
 const X13A=(()=>{
   const SOBRE=new URL('../study.html',APP_URL).href;
+  CHANGELOG.unshift({v:'9.17.0',d:'jan 2027',items:['O site da PRONEX tem uma imagem nova e mostra os projetos logo no Início.','Em Estudar está tudo no mesmo sítio.']});
   function clHTML(n){return CHANGELOG.slice(0,n||CHANGELOG.length).map(c=>'<div class="x13cl"><div class="x13clh"><b>Versão '+esc(c.v)+'</b><span>'+esc(c.d)+'</span></div><ul>'+c.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div>').join('');}
   function news(all){X11.sheet(all?'Histórico de versões':'O que há de novo','<p class="x8sub">'+(all?'Tudo o que mudou no Study.':'Atualizaste para a versão '+esc(APP_VERSION)+'.')+'</p>'+clHTML(all?0:1)+(all?'':'<button type="button" class="x8p w" id="x13-nw-all" style="width:100%;margin-top:14px">Ver todas as versões</button>'),{wide:true});
     const b=document.getElementById('x13-nw-all');if(b)b.onclick=()=>news(true);}

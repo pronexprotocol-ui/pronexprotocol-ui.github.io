@@ -19,7 +19,7 @@ O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, a
 ## A pasta `comum/`
 | Ficheiro | O que é |
 |---|---|
-| `menu.js` | O menu das três partes: barra de cima, separadores de baixo no telemóvel e gaveta. O site escreve-o ao gerar as páginas; as apps desenham-no ao abrir. |
+| `menu.js` | O menu das três partes (quem chega ao site de fora vê só a linha do estúdio, desde a 9.17): barra de cima, separadores de baixo no telemóvel e gaveta. O site escreve-o ao gerar as páginas; as apps desenham-no ao abrir. |
 | `procurar.js` + `procura-site.json` | A pesquisa: páginas, matérias, aulas, pedidos e pessoas, a partir de qualquer ecrã. O índice do site é escrito por `gerar.js`. |
 | `abertura.js` | A abertura da marca, com a barra de progresso. Uma vez por visita. |
 | `estilo.css` | Cores, letra, painéis, botões e menu, para tudo. |
@@ -68,6 +68,7 @@ O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, a
 
 ## Ensaios que guardam isto (`.github/pronex/app/`)
 - `comunidade.mjs`: uma só caixa de mensagens e um só sítio para publicar; o que vinha do Mural e da Conversa continua lá e os endereços antigos abrem.
+- `montra.mjs`: quem chega de fora vê o trabalho feito no primeiro ecrã e um menu de uma linha; quem usa a app mantém o menu inteiro.
 - `filas.mjs`: em Praticar, Dúvidas, Pessoas e Pedidos há uma só fila de botões antes da lista, em quatro tamanhos de ecrã.
 - `menu.mjs`: o menu é o mesmo nas três partes, chega-se a todos os ecrãs por ele e as passagens funcionam, no telemóvel, no tablet e no computador.
 - `treino.mjs`: no telemóvel, em escuro e em claro, faz um treino, um teste, os cartões, os casos e as contas até ao resultado, abre todos os ecrãs das duas apps e uma aula, e confirma que se lê tudo, que nenhum botão está gigante, por cima de outro ou da cor do fundo.

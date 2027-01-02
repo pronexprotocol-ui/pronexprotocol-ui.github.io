@@ -12,7 +12,7 @@ const srv = createServer(async (q, r) => { try { let p = normalize(decodeURIComp
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const BASE = 'http://127.0.0.1:' + srv.address().port + '/';
 let maus = 0; const ver = (ok, t) => { console.log((ok ? 'ok    ' : 'FALHA ') + t); if (!ok) { maus++; if (process.env.GITHUB_ACTIONS) console.log('::error title=Movimento::' + t); } };
 const conta = d => readdirSync(join(RAIZ, d)).filter(f => f.endsWith('.webp')).length;
-ver(conta('comum/cena/g') === 87 && conta('comum/cena/p') === 87, 'cena do Início: 87 imagens para o computador e 87 para o telemóvel');
+ver(conta('comum/cena/g') === 87 && conta('comum/cena/p') === 87, 'cena do Início até à 9.16: as imagens continuam lá, para quem tem a versão antiga aberta');
 const gira = readdirSync(join(RAIZ, 'comum/objetos/gira')); ver(gira.filter(f => /^\d{3}\.webp$/.test(f)).length === 108, 'peça que roda: 108 imagens'); ver(gira.filter(f => /^\d\d\.webp$/.test(f)).length === 36, 'as 36 imagens que a versão 9.3 ainda pede continuam cá');
 const b = await chromium.launch({ ...(process.env.PW_EXE ? { executablePath: process.env.PW_EXE } : { channel: 'chrome' }), args: ['--autoplay-policy=no-user-gesture-required'] });
 const VISTO = JSON.stringify({ v: { marca: 1, estudar: 1, trabalhos: 1, comunidade: 1 }, t: { site: 1, study: 1, freelancer: 1 } });
@@ -20,18 +20,16 @@ async function nova(w, h, dados) { const c = await b.newContext({ viewport: { wi
 for (const [w, h] of [[390, 844], [1280, 800]]) {
   const p = await nova(w, h, { 'x93-guia': VISTO }); await p.goto(BASE + 'index.html'); await p.waitForTimeout(900);
   const r = await p.evaluate(async () => {
-    const S = '.sec-c,.grelha>*,.obras3>*,.faq>details,.pxfl,.setor,.sec .pxfil,.convite,.rod-w', E = [...document.querySelectorAll(S)].filter(e => e.checkVisibility()), tortos = [], M = e => { const m = new DOMMatrix(getComputedStyle(e).transform), t = getComputedStyle(e), y = parseFloat((t.translate.split(' ')[1]) || 0) || 0, s = t.scale === 'none' ? 1 : parseFloat(t.scale); return { y: y + m.f, s }; };
+    const S = '.par,.caso-t,.caso-l>.janela,.precos li,.passos17 li,.quem-t,.sec-c,.grelha>*,.obras3>*,.faq>details,.pxfl,.setor,.sec .pxfil,.convite,.rod-w', E = [...document.querySelectorAll(S)].filter(e => e.checkVisibility()), tortos = [], M = e => { const m = new DOMMatrix(getComputedStyle(e).transform), t = getComputedStyle(e), y = parseFloat((t.translate.split(' ')[1]) || 0) || 0, s = t.scale === 'none' ? 1 : parseFloat(t.scale); return { y: y + m.f, s }; };
     for (const e of E) { e.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok))); const m = M(e), o = +getComputedStyle(e).opacity; if (Math.abs(m.y) > 1.5 || Math.abs(m.s - 1) > .01 || o < 1) tortos.push(e.className + ' y' + m.y.toFixed(1) + ' x' + m.s.toFixed(3) + ' o' + o); }
     return { n: E.length, tortos };
   });
   ver(r.n > 12 && !r.tortos.length, `Início ${w}px: as ${r.n} peças acabam direitas e inteiras` + (r.tortos.length ? ' · ' + r.tortos.slice(0, 4).join(' | ') : ''));
-  const cena = await p.evaluate(async () => { const c = document.querySelector('#cena'), t = document.querySelector('.cena-c'); scrollTo({ top: c.offsetTop + (c.offsetHeight - innerHeight) * .62, behavior: 'instant' }); for (let i = 0; i < 60; i++) { await new Promise(ok => setTimeout(ok, 100)); const d = t.getContext('2d').getImageData(0, 0, t.width, t.height).data; let n = 0; for (let k = 3; k < d.length; k += 4000) if (d[k] > 200) n++; if (n > 40) { const L = [...document.querySelectorAll('.cena-p li')].filter(l => +l.style.opacity > .02); return { n, frases: L.length }; } } return { n: 0 }; });
-  ver(cena.n > 40, `Início ${w}px: a cena desenha a peça a meio do deslizar`); ver(cena.frases === 1, `Início ${w}px: uma só frase de cada vez`);
   const barra = await p.evaluate(() => getComputedStyle(document.querySelector('.pxh-b>.pxn')).transitionProperty); ver(!/height|all/.test(barra), `Barra de cima ${w}px: recolhe sem refazer a página (${barra})`);
   ver(!p.erros.length, `Início ${w}px: sem erros` + (p.erros.length ? ' · ' + p.erros[0] : '')); await p.context().close();
 }
 { // o Nex fora da linha principal
-  const p = await nova(390, 844, { 'x93-guia': VISTO }); let trabalhadores = 0; p.on('worker', () => { trabalhadores++; }); await p.goto(BASE + 'index.html'); await p.waitForTimeout(2600);
+  const p = await nova(390, 844, { 'x93-guia': VISTO }); let trabalhadores = 0; p.on('worker', () => { trabalhadores++; }); await p.goto(BASE + 'sobre.html'); await p.waitForTimeout(2600);
   ver(trabalhadores > 0 || !(await p.evaluate(() => !!HTMLCanvasElement.prototype.transferControlToOffscreen)), 'O Nex desenha-se fora da linha principal'); await p.context().close();
 }
 { // legendas
@@ -51,6 +49,6 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
   await p.context().close();
 }
 // um aparelho com as animações desligadas: a PRONEX pergunta uma vez, e «Ligar» põe tudo a mexer
-{ const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: 'pt-PT', reducedMotion: 'reduce' }); await c.route(u => u.hostname !== '127.0.0.1', r => r.abort()); await c.addInitScript(v => { sessionStorage.setItem('pronex-splash', '1'); sessionStorage.setItem('px-mov', '1'); if (!localStorage.getItem('x93-guia')) localStorage.setItem('x93-guia', v); }, VISTO); const p = await c.newPage(); await p.goto(BASE + 'index.html'); const q = await p.waitForSelector('.pxmov-s', { timeout: 9000 }).catch(() => null); ver(!!q, 'Animações desligadas no aparelho: a PRONEX pergunta se as quer ligar'); const alto = () => p.evaluate(() => document.querySelector('#cena').offsetHeight);
-  if (q) { const antes = await alto(); await Promise.all([p.waitForNavigation(), q.click()]); await p.waitForTimeout(2500); const depois = await alto(), n = await p.evaluate(() => [document.querySelectorAll('.pxmov').length, matchMedia('(prefers-reduced-motion: reduce)').matches]); ver(depois > antes * 1.5 && !n[0] && !n[1], 'Depois de «Ligar»: a cena do Início volta a rodar e a pergunta não se repete (' + antes + ' para ' + depois + ' px)'); } await c.close(); }
+{ const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', locale: 'pt-PT', reducedMotion: 'reduce' }); await c.route(u => u.hostname !== '127.0.0.1', r => r.abort()); await c.addInitScript(v => { sessionStorage.setItem('pronex-splash', '1'); sessionStorage.setItem('px-mov', '1'); if (!localStorage.getItem('x93-guia')) localStorage.setItem('x93-guia', v); }, VISTO); const p = await c.newPage(); await p.goto(BASE + 'index.html'); const q = await p.waitForSelector('.pxmov-s', { timeout: 9000 }).catch(() => null); ver(!!q, 'Animações desligadas no aparelho: a PRONEX pergunta se as quer ligar');
+  if (q) { await Promise.all([p.waitForNavigation(), q.click()]); await p.waitForTimeout(2500); const n = await p.evaluate(() => [document.querySelectorAll('.pxmov').length, matchMedia('(prefers-reduced-motion: reduce)').matches]); ver(!n[0] && !n[1], 'Depois de «Ligar»: o site volta a mexer e a pergunta não se repete'); } await c.close(); }
 await b.close(); srv.close(); console.log(maus ? maus + ' falha(s)' : 'Tudo mexe como deve.'); process.exit(maus ? 1 : 0);

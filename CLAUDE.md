@@ -55,6 +55,15 @@ O método está em `METODO.md` e corre por um só comando: `node fonte/_nao-publ
 - Ensaio rápido para correções pequenas: `rapido.mjs` (menos de um minuto neste computador). Uma versão com coisas novas passa por todos.
 - Arranque: todos os `<script src>` das apps levam `defer`. O orçamento (`orcamento.mjs`) conta só o que o primeiro ecrã descarrega: 320 KB comprimidos, no máximo.
 
+## A imagem nova (9.17, sim do Kaizer a 01-01-2027: «avança»). Vale por cima do que estiver em baixo
+Faz-se por partes: 9.17 Início, Serviços, Projetos, menu e rodapé; depois o resto do site, Estudar e por fim Trabalhos, Comunidade e Perfil. O que ainda não foi refeito segue as regras antigas.
+- **O trabalho primeiro:** os sites verdadeiros dos clientes veem-se no primeiro ecrã do Início. Cada projeto conta o problema e o que foi feito.
+- **Um só azul da marca** (`--az`). As outras cores vêm dos projetos (`.lifecatch`, `.panificadora`, `.metrodrift`), e não de cada parte do site.
+- **Títulos em minúsculas** e botões de canto de 14 px. Os preços são uma lista, sem figuras.
+- **O Nex aparece uma vez por página,** só onde serve.
+- **O site fala na primeira pessoa do singular:** quem faz é o Kaizer.
+- **O menu:** quem chega de fora vê só o do estúdio; `html.usa` (posto em `base.js` quando há dados da app no aparelho) mostra o menu inteiro. Ensaio: `montra.mjs`.
+
 ## Desenho (palavras do Kaizer nas gravações de 24 e 25-12-2026; substitui todas as regras de desenho anteriores)
 - Painéis de cor sólida, letra grande, uma figura por ecrã.
 - **Máximo de conteúdo, mas arrumado:** nunca resumir nem apagar conteúdo que já existe. Quando é muito, reparte-se por separadores, dobras e filas, para a pessoa ver uma coisa de cada vez. Antes de tirar um texto, confirmar que ele está noutro sítio.
@@ -118,4 +127,4 @@ O método está em `METODO.md` e corre por um só comando: `node fonte/_nao-publ
 ## Antes de publicar
 - **Uma versão por semana (9.6).** Só um defeito grave (não abre, perde dados, um botão essencial sem resposta) sai no próprio dia.
 - Só se publica com o sim do Kaizer, dado para essa versão. O ramo de testes é `app-5`.
-`preservacao.mjs`, `filtro.mjs`, `primeiro.mjs`, `depois.mjs`, `toques.mjs`, `movimento.mjs`, `instrumentos.mjs`, `nex.mjs`, `menu.mjs`, `defeitos.mjs`, `treino.mjs`, `ensina.mjs`, `figuras.mjs`, `prova.mjs`, `zonas.mjs`, `tipos.mjs`, `esquemas.mjs`, `comunidade.mjs`, `filas.mjs`, `aulas.mjs`, `morada.mjs`, `atualizar.mjs`, `link-demo.mjs`, `study-lint.mjs`, `link-lint.mjs`, `.github/pronex/orcamento.mjs`, `validar-conteudo.mjs`, `verificar-seguranca.mjs` e `.github/site/testes.js`, mais os que precisam do Firebase simulado (correm no GitHub: `e2e.mjs`, `link-e2e.mjs`, `entrada-iphone.mjs`).
+`preservacao.mjs`, `filtro.mjs`, `primeiro.mjs`, `depois.mjs`, `toques.mjs`, `movimento.mjs`, `instrumentos.mjs`, `nex.mjs`, `menu.mjs`, `montra.mjs`, `defeitos.mjs`, `treino.mjs`, `ensina.mjs`, `figuras.mjs`, `prova.mjs`, `zonas.mjs`, `tipos.mjs`, `esquemas.mjs`, `comunidade.mjs`, `filas.mjs`, `aulas.mjs`, `morada.mjs`, `atualizar.mjs`, `link-demo.mjs`, `study-lint.mjs`, `link-lint.mjs`, `.github/pronex/orcamento.mjs`, `validar-conteudo.mjs`, `verificar-seguranca.mjs` e `.github/site/testes.js`, mais os que precisam do Firebase simulado (correm no GitHub: `e2e.mjs`, `link-e2e.mjs`, `entrada-iphone.mjs`).

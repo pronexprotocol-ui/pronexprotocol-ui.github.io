@@ -50,7 +50,7 @@
     return '<div class="pxh-b"><a class="pxh-l" href="' + casa(o) + '" aria-label="' + t.ini + '"><img src="' + o.raiz + 'comum/logo-p.webp" width="30" height="44" alt="">' + g.pxNome() + '</a><nav class="pxh-n" id="snav" aria-label="' + t.menu + '">' + abas(o) + '</nav><div class="pxh-a">'
       + b('procurar', t.proc, 'procurar') + (o.avisos == null ? '' : '<button type="button" data-pxa="avisos" id="pxavis" aria-label="' + t.avis + (o.avisos ? ', ' + (o.avisos > 99 ? '99+' : o.avisos) + ' ' + t.ver.trim() : '') + '">' + pxIco('avisos') + ponto(o.avisos, t) + '</button>')
       + (o.outra ? '<a class="so-g" href="' + o.outra + '" hreflang="' + (o.lingua === 'en' ? 'pt' : 'en') + '" lang="' + (o.lingua === 'en' ? 'pt' : 'en') + '" aria-label="' + t.outra + '">' + FLAG[o.lingua] + '</a>' : '') + b('tema', t.tema, 'sol', 'so-g') + b('menu', t.abre, 'linhas', 'm', ' aria-haspopup="dialog"') + '</div>'
-      + '<nav class="pxn" id="pxn" aria-label="' + t.ecras + nome(o, MENU.filter(function (x) { return x.id === o.tab; })[0] || MENU[0]) + '">' + filhos(o) + '</nav></div>';
+      + '<nav class="pxn" id="pxn" aria-label="' + t.ecras + nome(o, MENU.filter(function (x) { return x.id === o.tab; })[0] || MENU[0]) + '">' + (o.aqui === 'site' ? filhos(o).replace('</span><span class="pxn-g" data-de="estudar"', '<a class="pxn-app" href="' + o.raiz + 'pronex/">' + (o.lingua === 'en' ? 'The app' : 'A app') + '</a></span><span class="pxn-g" data-de="estudar"') : filhos(o)) + '</nav></div>';
   }
   function baixo(o) { return abas(o, true); }
   function gaveta(o) {

@@ -44,7 +44,7 @@
       [LIG('portfolio.html'), 'Projetos entregues', 'Sites verdadeiros, feitos para clientes. Podes abri-los e usá-los.', 'cima'],
       [LIG('orcamento.html'), 'Calcular o preço', 'Quatro perguntas simples, e ficas a saber quanto custa o que queres.', 'cima'],
       [LIG('contacto.html'), 'Contacto', 'Falas connosco ou marcas uma conversa.', 'cima'],
-      [TAB('estudar'), 'Estudar', 'A parte para a escola: aulas, exercícios e jogos de dez matérias, sem pagar.', 'mostrar'],
+      [TAB('estudar') + ',.pxn-app,#app .pxb1', 'Estudar', 'A parte para a escola: aulas, exercícios e jogos de dez matérias, sem pagar.', 'mostrar'],
       [TAB('trabalhos'), 'Trabalhos', 'A parte para quem precisa de ajuda num projeto e para quem quer fazer portefólio.', 'certo']]
   };
   if (EN) VOLTAS.site = [
@@ -53,7 +53,7 @@
     [LIG('portfolio.html'), 'Our work', 'Real websites made for clients. Open them and try them.', 'cima'],
     [LIG('quote.html'), 'Get a price', 'Four simple questions, and you know how much it costs.', 'cima'],
     [LIG('contact.html'), 'Contact', 'Write to us or book a call.', 'cima'],
-    [TAB('estudar'), 'Study', 'The school side: lessons, exercises and games in ten subjects, free of charge.', 'mostrar'],
+    [TAB('estudar') + ',.pxn-app,#app .pxb1', 'Study', 'The school side: lessons, exercises and games in ten subjects, free of charge.', 'mostrar'],
     [TAB('trabalhos'), 'Jobs', 'For people who need help with a project and for people building a portfolio.', 'certo']];
   // da primeira vez: só estes três passos (o lugar de cada um em VOLTAS)
   var CURTA = { study: [0, 7, 3], freelancer: [0, 3, 2], site: [0, 1, 5] };

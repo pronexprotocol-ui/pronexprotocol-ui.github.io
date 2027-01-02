@@ -136,7 +136,7 @@
   addEventListener('load', () => setTimeout(() => { if ($('.kz[data-vivo],.pxpn-f>img')) carrega('comum/guia.js', () => {}); }, 900));
   // a primeira vez que alguém chega ao Início: o vídeo dos serviços (salta-se com um toque) e, a seguir, a volta guiada
   let conhece = true; try { conhece = !!((JSON.parse(localStorage.getItem('x93-guia')) || {}).v || {}).marca; } catch (e) { conhece = false; }
-  if ($('#cena') && !conhece && !location.hash && (!navigator.webdriver || sessionStorage.getItem('px-guia') === '1')) { const abre = () => guia(() => window.pxGuia.primeira({ id: 'marca', video: EN ? 'marca-en' : 'marca', titulo: _('O que a PRONEX faz', 'What PRONEX makes'), depois: viu => { if (viu) window.pxGuia.volta('site', null, true); } })); const ver = n => { if (!d.getElementById('pxs')) abre(); else if (n < 40) setTimeout(() => ver(n + 1), 150); }; addEventListener('load', () => setTimeout(() => ver(0), 500)); }
+  if ($('#casa') && !conhece && !location.hash && (!navigator.webdriver || sessionStorage.getItem('px-guia') === '1')) { const abre = () => guia(() => window.pxGuia.primeira({ id: 'marca', video: EN ? 'marca-en' : 'marca', titulo: _('O que a PRONEX faz', 'What PRONEX makes'), depois: viu => { if (viu) window.pxGuia.volta('site', null, true); } })); const ver = n => { if (!d.getElementById('pxs')) abre(); else if (n < 40) setTimeout(() => ver(n + 1), 150); }; addEventListener('load', () => setTimeout(() => ver(0), 500)); }
 
   /* ---------- 5b. Quem já usa a app: «Continua onde ficaste» ----------
      Lê só o resumo que Estudar e Trabalhos deixam neste aparelho (pronex-resumo); nada sai daqui. Sem resumo, não aparece nada. */
@@ -259,7 +259,7 @@
   }
 
   // a página que não existe, em inglês
-  if (/^\/en\//.test(location.pathname) && !EN && $('link[rel=canonical]') === null && !$('#cena')) location.replace('/en/404.html');
+  if (/^\/en\//.test(location.pathname) && !EN && $('link[rel=canonical]') === null && !$('#casa')) location.replace('/en/404.html');
   if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => { /* sem rede guardada, o site funciona na mesma */ }));
   window.PRONEX_OK = true;
 })();
