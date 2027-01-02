@@ -3,6 +3,16 @@
 Cada versão publicada tem uma etiqueta no GitHub (`site-v1.0`, `site-v2.0`…), para se poder voltar atrás.
 As secções da app (Study, em `pronex_study/`, e Freelancer, em `pronex_link/`) têm o seu próprio histórico.
 
+## site-v9.16.1 · POR-PUBLICAR · Mensagens inteiras, Modo foco que acaba mesmo e plano até ao teste em todas as matérias (Study 9.16.1, Freelancer 9.16.1)
+Segue a lista das 200 coisas (pontos 227, 232 e 315; 214 em parte). Não precisa de regras novas do servidor.
+- **Conversas, no telemóvel:** uma mensagem seguida da mesma pessoa aparecia cortada e fora do sítio. A classe `seg` era a mesma das filas de separadores; passa a `segue`. A conversa abre mesmo na última mensagem (faltavam 22 píxeis, no telemóvel e no computador). Em Mensagens, os títulos já não saltam um nível.
+- **Modo foco:** com a folha fechada, o tempo nunca acabava nem avisava. Agora acaba, conta a sessão e diz quantos exercícios se fizeram. Escolhe-se antes o que se vai praticar e abre-se logo. «Parar» só aparece depois de começar.
+- **«Ver o plano»** até ao teste existe nas dez matérias (só havia em Matemática): três tópicos por dia, no máximo, e um teste no último.
+- **Calcular o preço,** no telemóvel: as seis opções veem-se todas, com o preço à direita, sem o botão tapar nenhuma.
+- O lembrete para adiantar uma aula dizia «Amanhã, na escola», mesmo em férias e ao fim de semana.
+- **Ensaio:** `foco.mjs`, que falhava em todos estes pontos antes das correções.
+- **Dados:** nada muda de nome nem sai. `x11-focus` continua igual.
+
 ## site-v9.16 · 02-01-2027 · Vídeos sem falhas, exercícios que ensinam mais e textos revistos (Study 9.16.0, Freelancer 9.16.0)
 Segue a lista das 200 coisas (pontos 201, 202, 204 a 206, 209 a 212, 215 a 217, 220 a 223, 225, 230, 234 a 239, 261 a 269, 271, 272, 275, 283 a 285, 289 a 301, 305, 307 a 312, 314, 316, 317, 320 a 335, 337, 338, 346, 364 a 366, 368 a 370, 372, 375, 382, 383, 385, 386, 389, 390 e 392 a 395). Não precisa de regras novas do servidor.
 - **Vídeos.** As quatro apresentações, em português e em inglês, deitadas e ao alto, as versões curtas e os vídeos das matérias foram gravados outra vez. O que falhava: objetos que apareciam e desapareciam de uma imagem para a outra (o livro na mão do Nex, os cartões, o cursor, os contornos), peças 3D a meio transparentes enquanto a mala e o livro se abriam, o comando de jogos a rodar aos saltos, ecrãs de versões antigas da app com os contornos fora do sítio, a passagem às faixas entre cenas e cores um pouco diferentes conforme o aparelho. `SALTOS=1` no `filma-apresenta.mjs` procura agora esses defeitos em cada imagem, e `ecras.mjs` fotografa a app e mede onde está cada coisa (`alvos.json`).

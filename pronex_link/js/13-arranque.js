@@ -122,7 +122,9 @@ function desenhar(topo) {
   if (fid && !topo) { const el = document.getElementById(fid); if (el) { el.focus({ preventScroll: true }); if (pos != null) try { el.setSelectionRange(pos, pos); } catch (e) { /* campo sem cursor */ } } }
   if (emChat) {
     const ch = $('#chat'), lv = $('#cv-lista'); if (lv) lv.scrollTop = lvTop; window.scrollTo(0, 0);
-    if (ch) { const fim = topo || chFim || chId !== (NAV.sub ? NAV.sub.id : ''); ch.scrollTop = fim ? ch.scrollHeight : chTop; if (fim) { requestAnimationFrame(() => { ch.scrollTop = ch.scrollHeight; }); ch.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => { ch.scrollTop = ch.scrollHeight; }, { once: true }); }); } }
+    if (ch) { const fim = topo || chFim || chId !== (NAV.sub ? NAV.sub.id : ''); ch.scrollTop = fim ? ch.scrollHeight : chTop; if (fim) { requestAnimationFrame(() => { ch.scrollTop = ch.scrollHeight; }); ch.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', () => { ch.scrollTop = ch.scrollHeight; }, { once: true }); });
+      /* 9.16: a letra e a caixa de escrever acabam de chegar depois, e a última mensagem ficava meia tapada. Fica-se no fim até a pessoa mexer na conversa. */
+      if (window.ResizeObserver) { const o = new ResizeObserver(() => { if (ch.isConnected) ch.scrollTop = ch.scrollHeight; else o.disconnect(); }); o.observe(ch); [...ch.children].forEach(e => o.observe(e)); ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(n => ch.addEventListener(n, () => o.disconnect(), { once: true, passive: true })); } } }
     if (NAV.sub && NAV.sub.t === 'conversa') Loja.marcarLida(NAV.sub.id); else if (NAV.sub && NAV.sub.t === 'sala') Loja.marcarLidaSala(NAV.sub.id);
   } else if (topo) window.scrollTo(0, 0);
   if (Loja.semEspaco()) toast('Este aparelho está sem espaço: a última alteração pode não ter ficado guardada.');

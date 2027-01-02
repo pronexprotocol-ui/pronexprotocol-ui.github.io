@@ -102,7 +102,7 @@ const PASSOS = {
   },
 
   ensaiar: async () => {
-    preparar(); const L = ['rapido.mjs'].concat(tem('tudo') ? ['menu.mjs', 'filas.mjs', 'toques.mjs', 'defeitos.mjs', 'treino.mjs', 'ensina.mjs', 'comunidade.mjs', 'instrumentos.mjs', 'figuras.mjs', 'zonas.mjs', 'tipos.mjs', 'esquemas.mjs', 'prova.mjs', 'aulas.mjs', 'atualizar.mjs', 'link-demo.mjs', 'movimento.mjs'] : []), M = [];
+    preparar(); const L = ['rapido.mjs'].concat(tem('tudo') ? ['menu.mjs', 'filas.mjs', 'foco.mjs', 'toques.mjs', 'defeitos.mjs', 'treino.mjs', 'ensina.mjs', 'comunidade.mjs', 'instrumentos.mjs', 'figuras.mjs', 'zonas.mjs', 'tipos.mjs', 'esquemas.mjs', 'prova.mjs', 'aulas.mjs', 'atualizar.mjs', 'link-demo.mjs', 'movimento.mjs'] : []), M = [];
     for (const f of L) { const t = Date.now(), r = spawnSync(process.execPath, [f], { cwd: APP, encoding: 'utf8', env: process.env, maxBuffer: 1 << 28 }), s = ((r.stdout || '') + (r.stderr || '')).trim().split('\n').filter(l => !/agent-proxy|connect_rejected/.test(l)); console.log((r.status ? 'FALHA ' : 'ok    ') + f + ' (' + Math.round((Date.now() - t) / 1000) + ' s)'); if (r.status) { M.push(f); console.log(s.slice(-14).map(l => '      ' + l).join('\n')); } }
     if (M.length) parar('falharam: ' + M.join(', ')); console.log('Tudo certo.');
   },

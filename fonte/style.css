@@ -292,6 +292,11 @@ html:not(.js) .sepx-b{display:none}
 .op.linha>span{flex-direction:row;justify-content:flex-start;text-align:left;gap:6px 14px;flex-wrap:wrap;min-height:64px;padding:14px 22px}
 .op.linha b{font:700 1.02rem/1.35 var(--corpo)}
 .op a{position:relative;z-index:1}
+/* 9.16: no telemóvel, «O que precisas?» é uma lista baixa, com o preço à direita: veem-se as seis opções sem o botão tapar nenhuma */
+@media (max-width:640px){.passos:has([data-p="tipo"]:not([hidden])){gap:14px}[data-p="tipo"] legend{padding-bottom:12px}.pg [data-p="tipo"] legend h1.medio{max-width:none;font-size:1.72rem}[data-p="tipo"]{gap:14px}[data-p="tipo"] .ops{grid-template-columns:1fr;gap:6px}
+  [data-p="tipo"] .op.com:not(.linha)>span{display:grid;grid-template-columns:44px minmax(0,1fr);align-content:center;gap:1px 12px;min-height:60px;padding:6px 96px 6px 12px;border-radius:18px;text-align:left}
+  [data-p="tipo"] .op.com:not(.linha) .px3d{grid-row:1/3;align-self:center;width:44px}[data-p="tipo"] .op b{align-self:end;font-size:1.05rem}[data-p="tipo"] .op small{font-size:.84rem;line-height:1.25;text-wrap:pretty}
+  [data-p="tipo"] .op small i{position:absolute;right:14px;top:50%;margin:0;transform:translateY(-50%);font-size:1.02rem;text-align:right}}
 .ops.dias{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
 .ops.horas{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
 .dias .op b{font-size:1.9rem}

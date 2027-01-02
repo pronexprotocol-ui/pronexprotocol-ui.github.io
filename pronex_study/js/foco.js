@@ -133,14 +133,31 @@ const FOCO = (() => {
         h = '<div class="fp-h"><h2>Os teus últimos 7 dias</h2><p>' + pl(W.reduce((n, w) => n + w.n, 0), 'exercício feito', 'exercícios feitos') + '. O teu objetivo são ' + (ME.goal || 15) + ' por dia.</p></div><div class="fp-sem" style="--k:' + cor(x) + '" role="img" aria-label="Exercícios por dia: ' + W.map(w => w.lab + ' ' + w.n).join(', ') + '">' + W.map((w, i) => '<div><b>' + (w.n || '') + '</b><i class="' + (w.n ? 'on' : '') + '" style="height:' + Math.max(6, Math.round(w.n / wm * 76)) + '%;animation-delay:' + i * 50 + 'ms"></i><span>' + w.lab + '</span></div>').join('') + '</div>';
       } else {
         let dias = null; try { dias = testDays(); } catch (e) { }
-        h = '<div class="vazio">' + pxPeca('calendario', 180) + '<b>' + (dias === null ? 'Quando é o próximo teste?' : dias === 0 ? 'O teste é hoje' : dias === 1 ? 'O teste é amanhã' : 'Faltam ' + dias + ' dias para o teste') + '</b><p>' + (dias === null ? 'Marca a data e dizemos-te o que treinar em cada dia.' : 'O que falhares até lá volta a aparecer antes do teste.') + '</p><div class="pxp9-a"><button type="button" class="pxb1" data-fp="data">' + (dias === null ? 'Marcar a data' : 'Mudar a data') + '</button>' + (x === 'mat' && dias !== null ? '<button type="button" class="pxb1 s" data-fp="t:plan">Ver o plano</button>' : '') + '</div></div>';
+        h = '<div class="vazio">' + pxPeca('calendario', 180) + '<b>' + (dias === null ? 'Quando é o próximo teste?' : dias === 0 ? 'O teste é hoje' : dias === 1 ? 'O teste é amanhã' : 'Faltam ' + dias + ' dias para o teste') + '</b><p>' + (dias === null ? 'Marca a data e dizemos-te o que treinar em cada dia.' : 'O que falhares até lá volta a aparecer antes do teste.') + '</p><div class="pxp9-a"><button type="button" class="pxb1" data-fp="data">' + (dias === null ? 'Marcar a data' : 'Mudar a data') + '</button>' + (dias !== null ? '<button type="button" class="pxb1 s" data-fp="' + (x === 'mat' ? 't:plan' : 'plano') + '">Ver o plano</button>' : '') + '</div></div>';
       }
       el.innerHTML = topo + '<div class="pxs9" role="tablist" aria-label="Praticar">' + SEP.map(t => '<button type="button" role="tab" aria-selected="' + (t[0] === sepPratica) + '" data-sep="' + t[0] + '">' + t[1] + '</button>').join('') + '</div><div class="fp" role="tabpanel">' + h + '</div>';
       el.querySelectorAll('[data-sep]').forEach(b => b.onclick = () => { sepPratica = b.dataset.sep; pinta(M); renderChrome(); el.querySelector('[data-sep="' + sepPratica + '"]').focus({ preventScroll: true }); });
-      el.querySelectorAll('[data-fp]').forEach(b => b.onclick = () => { const [t, a] = b.dataset.fp.split(':'); if (t === 'troca') escolher({ fica: 'pratica' }); else if (t === 'falar') INSTR.ferramenta('falar'); else if (t === 'prova') INSTR.prova(x); else if (t === 'casos') DESAFIOS.abrir(x); else if (t === 'jogo') JOGOS.abrir(a, x); else if (t === 'm') startSess(a); else if (t === 'd') XD.fazer(x, a); else if (t === 't') X11.tool(a); else if (t === 'fc') X10.open(); else if (t === 'duelo') { commTab = 'rank'; go('comm'); } else if (t === 'data') { profTab = 'edit'; go('profile'); } }); };
+      el.querySelectorAll('[data-fp]').forEach(b => b.onclick = () => { const [t, a] = b.dataset.fp.split(':'); if (t === 'troca') escolher({ fica: 'pratica' }); else if (t === 'falar') INSTR.ferramenta('falar'); else if (t === 'prova') INSTR.prova(x); else if (t === 'plano') plano(x); else if (t === 'casos') DESAFIOS.abrir(x); else if (t === 'jogo') JOGOS.abrir(a, x); else if (t === 'm') startSess(a); else if (t === 'd') XD.fazer(x, a); else if (t === 't') X11.tool(a); else if (t === 'fc') X10.open(); else if (t === 'duelo') { commTab = 'rank'; go('comm'); } else if (t === 'data') { profTab = 'edit'; go('profile'); } }); };
     /* 9.13.1: os casos, os jogos e a prova chegam a seguir ao primeiro ecrã (comum/depois.js). Quem entra logo em Praticar, por um endereço ou ao recarregar, espera por eles. */
     if (pxDepois.ja && ultimoM && ultimoM.id === x) pinta(ultimoM); else el.innerHTML = topo + '<div class="pxcarga" role="status"><i></i></div>';
     pxDepois.pronto.then(() => Promise.all([modelo(x), DESAFIOS.carregar(x).catch(() => null)])).then(([M]) => { if (M) ultimoM = M; pinta(M); });
+  }
+
+  /* 9.16: o plano até ao teste, que só havia em Matemática. Reparte pelos dias os tópicos por fazer (três por dia, no máximo) e deixa o último para um teste. */
+  function plano(x) {
+    const dias = testDays(); if (dias === null) return;
+    modelo(x).then(M => {
+      if (!M) return toast('Não foi possível abrir a matéria. Tenta outra vez.');
+      const nos = [].concat(...M.temas.map(t => t.nos)), falta = nos.filter(n => !n.feito), L = falta.length ? falta : nos.filter(n => n.coroas < 3), N = Math.max(1, Math.min(14, dias)), uteis = Math.max(1, N - 1), cada = Math.max(1, Math.min(3, Math.ceil(L.length / uteis)));
+      const bot = (a, t) => '<button type="button" class="x11pi" data-pl="' + E(a) + '">' + E(t) + '</button>'; let k = 0, h = '';
+      for (let d = 0; d < N; d++) {
+        const q = new Date(); q.setDate(q.getDate() + d); const fim = d === N - 1 && dias <= 14, T = dias === 0 || (fim && N > 1) ? [] : L.slice(k, k + cada); k += T.length;
+        const I = (d === 0 && M.rever ? bot('rev', 'Rever ' + pl(M.rever, 'erro', 'erros')) : '') + T.map(n => bot('n:' + n.id, n.lab)).join('') + (fim ? bot('teste', 'Fazer um teste') : '');
+        h += '<div class="x11pd' + (d ? '' : ' now') + '"><span>' + (d === 0 ? 'Hoje' : d === 1 ? 'Amanhã' : q.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'short' })) + '</span><div>' + (I || bot('teste', 'Fazer um teste')) + '</div></div>';
+      }
+      const fora = L.length - k, s = X11.sheet('Plano até ao teste', '<p class="x8sub">' + (dias === 0 ? 'O teste é hoje: revê os erros e faz um teste.' : (dias === 1 ? 'Falta <b>1 dia</b>' : 'Faltam <b>' + dias + ' dias</b>') + '. Toca num tópico para o praticar.') + '</p><div class="x11plan">' + h + '</div>' + (fora > 0 ? '<p class="x8sub">' + (fora === 1 ? 'Fica de fora 1 tópico' : 'Ficam de fora ' + fora + ' tópicos') + '. Pergunta ao professor o que sai e começa por aí.</p>' : ''));
+      s.sh.querySelectorAll('[data-pl]').forEach(b => b.onclick = () => { s.close(); const a = b.dataset.pl; if (a.startsWith('n:')) abrirNo(x, a.slice(2)); else XD.fazer(x, a); });
+    });
   }
 
   /* ---------- Matérias ---------- */

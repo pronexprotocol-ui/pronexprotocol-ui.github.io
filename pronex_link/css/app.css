@@ -556,7 +556,7 @@ dl.ficha{padding:16px 18px;border-radius:20px;font:600 15px/1.45 var(--f-body);a
 .mpainel .chat{flex:1;min-height:0;overflow-y:auto;gap:0;padding:8px 0 12px;overscroll-behavior:contain;outline-offset:-2px}
 .mpainel .vazio{margin:24px 0}
 .chat .mrow{position:relative;max-width:none;align-self:stretch;flex-direction:row;gap:12px;margin-top:14px;padding:3px 44px 3px 6px;border-radius:10px}
-.chat .mrow.seg{margin-top:0}
+.chat .mrow.segue{margin-top:0}
 .chat .mrow:hover,.chat .mrow:focus-within{background:color-mix(in srgb,var(--surface2) 55%,transparent)}
 .chat .mrow .pu{width:40px;height:40px;margin-top:2px}.chat .mrow .pu .av{width:40px;height:40px}
 .mhora{flex:none;width:40px;font:500 12px/24px var(--f-body);color:transparent;text-align:center;user-select:none}

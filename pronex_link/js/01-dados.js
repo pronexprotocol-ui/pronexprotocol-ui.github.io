@@ -3,7 +3,7 @@
    do modo de demonstração. Não tem lógica: só texto e listas. */
 'use strict';
 const APP_NOME = 'PRONEX'; // 0.16: a app chama-se PRONEX; esta secção é o Freelancer
-const APP_VERSION = '9.16.0';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
+const APP_VERSION = '9.16.1';   // desde a 5.0, o site, o Study e o Freelancer têm o mesmo número
 
 // Áreas. grupo 'projeto' = fazer uma coisa; grupo 'materia' = explicar e tirar dúvidas.
 const AREAS = [
@@ -181,6 +181,7 @@ const PERGUNTAS_FREQUENTES = [
   ['Alguém me faltou ao respeito. O que faço?', 'Denuncia o pedido, o perfil ou a conversa. Também podes bloquear a pessoa no perfil dela.']
 ];
 const NOVIDADES = [
+  { v: '9.16.1', d: 'janeiro de 2027', itens: ['No telemóvel, as mensagens seguidas da mesma pessoa voltam a ver-se inteiras.', 'Uma conversa abre sempre na última mensagem.'] },
   { v: '9.16.0', d: 'janeiro de 2027', itens: ['A área e a ordem que escolhes ficam guardadas, e o teu próprio pedido só aparece em «Os meus».', 'Nos grupos, respondes a uma mensagem certa. Qualquer conversa pode ficar sem avisos.', 'Cada proposta mostra uma peça do portefólio de quem a fez. Prazos, reuniões e sessões de estudo vão para o teu calendário.'] },
   { v: '9.15.0', d: 'janeiro de 2027', itens: ['Há uma só página de privacidade para toda a PRONEX, com uma parte só sobre os Trabalhos. Abre-se em Perfil.', 'Quem apaga a conta em Estudar apaga também o perfil de Trabalhos. Com trabalhos a decorrer, é preciso acabá-los ou cancelá-los primeiro.', 'Os contactos de apoio têm agora a linha 1411, grátis, dia e noite.'] },
   { v: '9.14.0', d: 'janeiro de 2027', itens: ['Podes bloquear uma pessoa mesmo com um trabalho a decorrer. Vale em toda a PRONEX, e a moderação ajuda a resolver o trabalho.', 'O sítio de uma sessão de estudo e os nomes de quem vai só os vê quem se inscreveu.', 'Das tuas ligações, os outros veem quantas são, e não com quem.'] },

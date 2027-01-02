@@ -20,7 +20,7 @@
     { id: 'exame-treino', quer: ['exames'], t: 'Porque não treinares um pouco para o exame de {m}?', p: 'Dez perguntas levam cerca de oito minutos.', b: 'Fazer dez perguntas', faz: 'teste' },
     { id: 'exame-erros', quer: ['exames', 'notas'], t: 'Porque não voltares ao que erraste em {m}?', p: 'O que se corrige hoje já não falha no dia da prova.', b: 'Rever os erros', faz: 'rever', so: 'rever' },
     { id: 'exame-desafio', quer: ['exames', 'curso'], t: 'Consegues resolver este caso de {m}?', p: 'Uma situação real, quatro respostas e a explicação de cada uma.', b: 'Ver o caso', faz: 'desafios' },
-    { id: 'notas-aula', quer: ['notas', 'exames'], t: 'Porque não adiantares a próxima aula de {m}?', p: 'São uns minutos de leitura. Amanhã, na escola, já não é novidade.', b: 'Abrir a aula', faz: 'aula' },
+    { id: 'notas-aula', quer: ['notas', 'exames'], t: 'Porque não adiantares a próxima aula de {m}?', p: 'São uns minutos de leitura. Quando for dada na escola, já não é novidade.', b: 'Abrir a aula', faz: 'aula' },
     { id: 'notas-cartoes', quer: ['notas', 'exames'], t: 'Tens cinco minutos para os cartões de {m}?', p: 'É a maneira mais rápida de não esqueceres o que já estudaste.', b: 'Abrir os cartões', faz: 'cartoes' },
     { id: 'curso-caso', quer: ['curso'], t: 'Porque não resolveres um caso como os da universidade?', p: 'Os casos de {m} pedem que decidas, e não só que te lembres.', b: 'Escolher um caso', faz: 'desafios' },
     { id: 'curso-aula', quer: ['curso', 'gosto'], t: 'Porque não leres hoje uma aula mais exigente de {m}?', p: 'Escolhe um tópico que ainda não abriste.', b: 'Ver os tópicos', faz: 'aprender' },

@@ -69,6 +69,7 @@ O mapa dos ecrãs está só em `comum/menu.js` (`MENU`). Para juntar um ecrã, a
 ## Ensaios que guardam isto (`.github/pronex/app/`)
 - `comunidade.mjs`: uma só caixa de mensagens e um só sítio para publicar; o que vinha do Mural e da Conversa continua lá e os endereços antigos abrem.
 - `filas.mjs`: em Praticar, Dúvidas, Pessoas e Pedidos há uma só fila de botões antes da lista, em quatro tamanhos de ecrã.
+- `foco.mjs`: o Modo foco acaba com a folha fechada, o plano até ao teste existe em todas as matérias, as mensagens seguidas veem-se inteiras e os preços cabem acima do botão.
 - `menu.mjs`: o menu é o mesmo nas três partes, chega-se a todos os ecrãs por ele e as passagens funcionam, no telemóvel, no tablet e no computador.
 - `treino.mjs`: no telemóvel, em escuro e em claro, faz um treino, um teste, os cartões, os casos e as contas até ao resultado, abre todos os ecrãs das duas apps e uma aula, e confirma que se lê tudo, que nenhum botão está gigante, por cima de outro ou da cor do fundo.
 - `defeitos.mjs`: em todos os ecrãs e em seis larguras, nenhuma palavra partida, nada fora do sítio, nenhuma imagem em falta.
